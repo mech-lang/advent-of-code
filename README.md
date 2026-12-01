@@ -125,6 +125,13 @@ The compiler checkout is `9d4d9c0b21`. All times below are median milliseconds o
 
 At 1,000 entries the middle 50% of whole-process samples covered 4.352–4.766 ms for raw AOT and 2.391–2.744 ms for Rust. The stdin-to-answer intervals were 0.785–0.817 ms and 0.133–0.141 ms.
 
+A separate 12-run profile of the 1,000-entry JIT process measured 7.864 ms
+to build the function catalog, 5.373 ms to compile Mech source and 7.531 ms
+to lower and compile the Cranelift program. Reading stdin, executing and
+publishing the answer took 0.888 ms. These are medians for individual
+phases. Pass `--timings` before the source filename in `hosted_jit` to print
+them on stderr.
+
 The following sweep kept 120 distinct keys and increased the input length. It used 15 interleaved rounds of the stdin-to-answer measurement.
 
 | Entries | Rust release (ms) | Mech raw AOT (ms) | Mech library AOT (ms) |

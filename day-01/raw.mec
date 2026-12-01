@@ -1,10 +1,15 @@
++> number
 +> sequence
-+> ./input.mec
++> text
++> @input := cli/stdin
++> @output := cli/stdout
 
-keys<[string]> := input/numbers
-unique := {key | key <- keys}
-bins := [key | key <- unique]
+keys := text/lines(@input/text)
+by-key := sequence/sort-indices([0u64 | key <- keys], "asc", keys, "asc")
+sorted := [keys[i] | i <- by-key]
+bins := [sorted[1], [sorted[i] | i <- 2u64..=sequence/length(sorted), sorted[i] != sorted[i - 1u64]]]
 counts := [sequence/length([key | key <- keys, key == bin]) | bin <- bins]
 order := sequence/sort-indices(counts, "desc", bins, "asc")
+answer := counts[order[1]] * counts[order[2]] * counts[order[3]]
 
-counts[order[1]] * counts[order[2]] * counts[order[3]]
+@output/line <- number/format(answer, 0u64)

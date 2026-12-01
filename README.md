@@ -73,7 +73,22 @@ Python's `Counter`. [Benchmark script](day-01/benchmark.py)
 
 A separate `-jv` run confirmed that LuaJIT recorded traces on both inputs.
 
-#### Results
+#### Resident comparison-work configuration gap
+
+On `b195551e26`, the `mech run` resident CPU profile fixes the comparison-work
+budget at 65,536. Both interpreted solutions reached that admission check on
+the 1,000-entry input. The raw solution required 616,008 units and the library
+solution required 164,031.
+
+Mech rejected `runtime.limits.max-comparison-work` in `.mcfg` as an unknown
+field. `--rounds-per-step 1000000` left both reported comparison budgets at
+65,536. The interpreted runner needs a way to configure this budget for trusted
+local workloads. [Resident CPU profile](https://github.com/mech-lang/mech/blob/b195551e263a777df5dc8d37855427d0b9000d54/src/core/src/memory_plan/target.rs#L55-L84)
+
+The resident CPU profile and `.mcfg` limits parser match at the checked
+head of [Mech #1001](https://github.com/mech-lang/mech/pull/1001).
+
+#### Integration branch results
 
 Measured December 1, 2026 on an Apple M1 with macOS 15.6.1. The Mech CLI
 and Rust solution used Rust 1.98.0. Mech linked the AOT hosts with
@@ -83,33 +98,71 @@ and Rust solution used Rust 1.98.0. Mech linked the AOT hosts with
 
 Expected answer `1694`.
 
-| Implementation | Median (ms) | Middle 50% (ms) |
-| --- | ---: | ---: |
-| Rust release | 2.308 | 2.237–2.657 |
-| LuaJIT interpreter (-joff) | 2.756 | 2.487–2.937 |
-| LuaJIT with JIT (-jon) | 2.738 | 2.558–2.975 |
-| Mech raw interpreted | 43.280 | 43.066–44.596 |
-| Mech library interpreted | 15.583 | 15.319–16.289 |
-| Mech raw AOT | 25.501 | 25.279–26.571 |
-| Mech library AOT | 3.688 | 3.453–3.908 |
+| Implementation | Median (ms) | Middle 50% (ms) | Outcome |
+| --- | ---: | ---: | --- |
+| Rust release | 2.308 | 2.237–2.657 | Completed |
+| LuaJIT interpreter (-joff) | 2.756 | 2.487–2.937 | Completed |
+| LuaJIT with JIT (-jon) | 2.738 | 2.558–2.975 | Completed |
+| Mech raw interpreted | 43.280 | 43.066–44.596 | Completed |
+| Mech library interpreted | 15.583 | 15.319–16.289 | Completed |
+| Mech raw AOT | 25.501 | 25.279–26.571 | Completed |
+| Mech library AOT | 3.688 | 3.453–3.908 | Completed |
 
 ##### 1,000 entries across 120 distinct integers
 
 Expected answer `3600`.
 
-| Implementation | Median (ms) | Middle 50% (ms) |
+| Implementation | Median (ms) | Middle 50% (ms) | Outcome |
+| --- | ---: | ---: | --- |
+| Rust release | 2.276 | 2.244–2.348 | Completed |
+| LuaJIT interpreter (-joff) | 2.589 | 2.526–2.667 | Completed |
+| LuaJIT with JIT (-jon) | 2.685 | 2.593–2.997 | Completed |
+| Mech raw interpreted | **Rejected** | — | Resident comparison-work budget. 616,008 units required, 65,536 allowed |
+| Mech library interpreted | **Rejected** | — | Resident comparison-work budget. 164,031 units required, 65,536 allowed |
+| Mech raw AOT | 1857.312 | 1848.956–1876.000 | Completed |
+| Mech library AOT | 3.533 | 3.453–3.629 | Completed |
+
+The baseline timed the two input sizes in separate blocks. The middle 50% of
+library AOT timings overlapped. These process totals include startup, input,
+computation and output.
+
+#### Rust input-size check
+
+The earlier Rust process medians of 2.299 ms and 2.251 ms had overlapping
+middle 50% ranges. Rust consumed 240 bytes for the 100-entry fixture and
+3,304 bytes for the 1,000-entry fixture. The checked answers were `1694` and
+`3600` respectively.
+
+With both fixtures already in memory, the same optimized Rust solver took
+3.280 µs and 32.576 µs per call. The measurement alternated input order over
+40 batches of 500 solves per size. The paired median increase was 29.426 µs,
+about 0.03 ms. That is smaller than the observed spread in process timings.
+
+#### AOT follow-up on Mech #1001
+
+The release Mech executables were built from `71db35867f` and timed with
+the optimized Rust executable. Each of 40 rounds shuffled both input sizes
+and implementations. Cells show the median and middle 50% in milliseconds.
+[Mech #1001](https://github.com/mech-lang/mech/pull/1001)
+
+| Implementation | 100 entries, 12 distinct | 1,000 entries, 120 distinct |
 | --- | ---: | ---: |
-| Rust release | 2.276 | 2.244–2.348 |
-| LuaJIT interpreter (-joff) | 2.589 | 2.526–2.667 |
-| LuaJIT with JIT (-jon) | 2.685 | 2.593–2.997 |
-| Mech raw interpreted | — | — |
-| Mech library interpreted | — | — |
-| Mech raw AOT | 1857.312 | 1848.956–1876.000 |
-| Mech library AOT | 3.533 | 3.453–3.629 |
+| Rust release | 2.637 (2.526–2.816) | 2.718 (2.575–2.904) |
+| Mech raw AOT | 26.959 (26.821–27.131) | 1907.573 (1901.496–1915.499) |
+| Mech library AOT | 4.080 (3.839–4.308) | 3.976 (3.908–4.266) |
 
-Mech raw interpreted was rejected with comparison work 616,008, budget 65,536.
+#### Scaling with 120 distinct integers
 
-Mech library interpreted was rejected with comparison work 164,031, budget 65,536.
+The sweep increased the list length while keeping 120 distinct keys. It ran
+15 interleaved rounds with the same Rust and #1001 library executables.
+Cells show the median and middle 50% in milliseconds.
+
+| Entries | Input bytes | Rust release | Mech library AOT |
+| ---: | ---: | ---: | ---: |
+| 1,000 | 3,304 | 3.204 (3.056–3.339) | 4.444 (4.333–4.611) |
+| 10,000 | 33,486 | 3.620 (3.536–3.649) | 5.224 (5.052–5.353) |
+| 100,000 | 334,349 | 7.862 (7.709–8.092) | 11.727 (11.527–11.816) |
+| 1,000,000 | 3,342,253 | 50.451 (49.614–51.302) | 78.735 (78.319–81.077) |
 
 #### Reproduce
 
@@ -133,6 +186,21 @@ for solution in raw library; do
 done
 rustc +1.98.0 --edition=2024 -O day-01/rust.rs -o target/day-01/bench/rust
 python3 day-01/benchmark.py --mech "$MECH_SOURCE/target/release/mech"
+```
+
+For the #1001 follow-up, build the Cranelift-enabled CLI from commit
+`71db35867f4c87c63235c66336848a1e3c012023`. Set `MECH_SOURCE` to that checkout
+and build the release executables into a separate output directory.
+
+```sh
+mkdir -p target/day-01/bench/pr-1001
+for solution in raw library; do
+  "$MECH_SOURCE/target/debug/mech" build --no-config --backend cranelift \
+    --profile release --workspace-root "$MECH_SOURCE" \
+    --out "target/day-01/bench/pr-1001/$solution" "day-01/$solution.mec"
+done
+python3 day-01/benchmark.py --aot-only --aot-dir target/day-01/bench/pr-1001
+python3 day-01/benchmark.py --scale --rounds 15 --aot-dir target/day-01/bench/pr-1001
 ```
 
 Inline `_length` after a matrix comprehension is tracked in the Mech compiler.

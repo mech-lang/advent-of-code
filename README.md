@@ -108,6 +108,20 @@ in bulk. Short string sort keys with equal primary values can share a machine
 word with the original position, preserving stable ties. The raw Mech source
 uses the same comprehensions throughout.
 
+To check which change mattered, the saved AOT executables were run again with
+identical stdin. Each row used two warmups and nine measured runs in shuffled
+order. Process CPU time includes user and system time. A compiler build was
+running concurrently during this comparison.
+
+| Executable at 1,000 entries | Whole process (ms) | Process CPU (ms) |
+| --- | ---: | ---: |
+| Original raw AOT on Mech #1001 | 1,993.880 | 1,991.329 |
+| Direct UTF-8 equality | 122.445 | 121.290 |
+| Count all filtered lengths in one pass | 32.513 | 31.364 |
+| Bulk gather and adjacent-key checks | 5.691 | 4.473 |
+| Pack short sort keys with their position | 5.492 | 4.311 |
+| Rust release | 3.475 | 2.453 |
+
 #### Optimized compiler results
 
 The compiler checkout is `9d4d9c0b21`. All times below are median milliseconds on the same Apple M1. The 100-entry input is 240 bytes with 12 distinct keys and gives `1694`. The 1,000-entry input is 3,304 bytes with 120 distinct keys and gives `3600`. Each column uses 40 shuffled rounds after three warmups.

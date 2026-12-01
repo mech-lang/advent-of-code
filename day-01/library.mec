@@ -1,0 +1,10 @@
++> map
++> sequence
++> ./input.mec
+
+keys<[string]> := input/numbers
+histogram := map/histogram(keys)
+counts := map/values(histogram)
+order := sequence/sort-indices(counts, "desc", map/keys(histogram), "asc")
+
+counts[order[1]] * counts[order[2]] * counts[order[3]]

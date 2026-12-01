@@ -1,0 +1,10 @@
++> sequence
++> ./input.mec
+
+keys<[string]> := input/numbers
+unique := {key | key <- keys}
+bins := [key | key <- unique]
+counts := [sequence/length([key | key <- keys, key == bin]) | bin <- bins]
+order := sequence/sort-indices(counts, "desc", bins, "asc")
+
+counts[order[1]] * counts[order[2]] * counts[order[3]]

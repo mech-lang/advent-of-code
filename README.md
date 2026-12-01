@@ -53,3 +53,81 @@ target/day-01/library day-01/launch.json - -- < day-01/example.txt
 
 Both print `24` for the sample (`4 × 3 × 2`). Redirect `day-01/input.txt` to run
 the same executables with your own list. Git ignores `input.txt`.
+
+### Benchmark
+
+Rust and Lua count the same input lines in hash tables. [Rust](day-01/rust.rs),
+[Lua](day-01/lua.lua)
+
+LuaJIT runs its assembly interpreter with `-joff`. The Mech interpreted entries
+run through the resident source runner, `mech run`. [LuaJIT overview](https://luajit.org/luajit.html),
+[LuaJIT command-line options](https://luajit.org/running.html)
+
+The benchmark measures whole processes, including startup, input and output.
+`mech run` includes source compilation. The AOT binaries and Rust executable
+are built before timing. Each dataset uses three warmups per implementation and
+40 measured rounds with shuffled order. The runner checks each answer against
+Python's `Counter`. [Benchmark script](day-01/benchmark.py)
+
+#### Results
+
+Measured December 1, 2026 on an Apple M1 with macOS 15.6.1. The Mech CLI
+and Rust solution used Rust 1.98.0. Mech linked the AOT hosts with
+`nightly-2026-03-03`. The interpreter baseline was LuaJIT 2.1.1785763465.
+
+##### 100 entries across 12 distinct integers
+
+Expected answer `1694`.
+
+| Implementation | Median (ms) | Middle 50% (ms) |
+| --- | ---: | ---: |
+| Rust release | 2.299 | 2.191–2.575 |
+| LuaJIT interpreter (-joff) | 2.528 | 2.443–2.874 |
+| Mech raw interpreted | 43.805 | 43.676–44.001 |
+| Mech library interpreted | 16.064 | 15.968–16.215 |
+| Mech raw AOT | 25.378 | 25.193–25.594 |
+| Mech library AOT | 3.675 | 3.365–3.819 |
+
+##### 1,000 entries across 120 distinct integers
+
+Expected answer `3600`.
+
+| Implementation | Median (ms) | Middle 50% (ms) |
+| --- | ---: | ---: |
+| Rust release | 2.251 | 2.173–2.414 |
+| LuaJIT interpreter (-joff) | 2.582 | 2.480–2.724 |
+| Mech raw interpreted | — | — |
+| Mech library interpreted | — | — |
+| Mech raw AOT | 1868.504 | 1853.930–1876.491 |
+| Mech library AOT | 3.618 | 3.447–3.872 |
+
+Mech raw interpreted was rejected with comparison work 616,008, budget 65,536.
+
+Mech library interpreted was rejected with comparison work 164,031, budget 65,536.
+
+#### Reproduce
+
+Build an optimized Mech CLI in the same Mech checkout for the interpreted runs.
+
+```sh
+cargo +1.98.0 build --release --locked --bin mech
+```
+
+From this repository, use the Cranelift-enabled CLI from the build instructions
+above to build the release AOT executables. Run the benchmark with `luajit` on
+`PATH`.
+
+```sh
+MECH_SOURCE=/absolute/path/to/mech
+mkdir -p target/day-01/bench
+for solution in raw library; do
+  "$MECH_SOURCE/target/debug/mech" build --no-config --backend cranelift \
+    --profile release --workspace-root "$MECH_SOURCE" \
+    --out "target/day-01/bench/$solution" "day-01/$solution.mec"
+done
+rustc +1.98.0 --edition=2024 -O day-01/rust.rs -o target/day-01/bench/rust
+python3 day-01/benchmark.py --mech "$MECH_SOURCE/target/release/mech"
+```
+
+Inline `_length` after a matrix comprehension is tracked in the Mech compiler.
+[mech-lang/mech#1012](https://github.com/mech-lang/mech/issues/1012)

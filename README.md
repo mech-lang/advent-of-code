@@ -17,9 +17,10 @@ histogram keys.
 
 ### Build
 
-Build the Mech CLI from `integration/v0.4` with `cranelift_build`. The tested
-revision is `b195551e263a777df5dc8d37855427d0b9000d54`. The `RUSTFLAGS` override
-below allows an unused import in vendored Cranelift on Apple Silicon.
+The optimized compiler is on `codex/v04-sequence-comprehensions`, based on
+`a225dd875f` from the v0.4 integration PR. The original integration
+measurements used `b195551e26`. On Apple Silicon the following flags allow
+an unused import in vendored Cranelift. [Mech #1001](https://github.com/mech-lang/mech/pull/1001)
 
 ```sh
 CARGO_PROFILE_DEV_DEBUG=0 RUSTFLAGS='-D warnings -A unused-imports' \
@@ -54,6 +55,14 @@ target/day-01/library day-01/launch.json - -- < day-01/example.txt
 Both print `24` for the sample (`4 × 3 × 2`). Redirect `day-01/input.txt` to run
 the same executables with your own list. Git ignores `input.txt`.
 
+For the resident interpreter, `run.mcfg` grants the same two operations
+and sets compute work, comparison work and turn duration to `"unlimited"`.
+
+```sh
+"$MECH_SOURCE/target/release/mech" run --config day-01/run.mcfg \
+  --deny-default-capabilities day-01/raw.mec < day-01/example.txt
+```
+
 ### Benchmark
 
 Rust and Lua count the same input lines in hash tables. [Rust](day-01/rust.rs),
@@ -73,7 +82,58 @@ Python's `Counter`. [Benchmark script](day-01/benchmark.py)
 
 A separate `-jv` run confirmed that LuaJIT recorded traces on both inputs.
 
-#### Resident comparison-work configuration gap
+With `--jit`, Mech builds the entire source program with Cranelift in each
+fresh process and delivers the result through the same stdout capability.
+On Unix, `--stdin-to-answer` measures after startup. The harness sends the
+first byte of the real payload, waits until the child has read it, then starts
+the clock, sends the remaining bytes and closes stdin. Timing ends at the
+first complete answer line. Each program reads through EOF. Both measurements
+check the result and successful exit. Each LuaJIT sample starts a new VM.
+
+#### Why the raw AOT program sped up
+
+For 1,000 entries and 120 distinct keys, the source requests 120 filtered
+lengths. Direct native string equality removed general library dispatch
+from the 120,000 comparisons. Whole-process time fell from about 1,908 ms
+in the original PR benchmark to about 121 ms in a preliminary build.
+
+The next compiler build recognized the equality-filtered length inside the
+outer comprehension. With sorted bins, the kernel scans the input once,
+binary-searches for each key and increments its counter. It also avoids
+allocating 120 filtered sequences. The raw AOT median fell to 30.25 ms.
+The program still reads all its input from stdin and prints `3600`.
+
+Later builds gather sorted strings and their changes between adjacent entries
+in bulk. Short string sort keys with equal primary values can share a machine
+word with the original position, preserving stable ties. The raw Mech source
+uses the same comprehensions throughout.
+
+#### Optimized compiler results
+
+The compiler checkout is `9d4d9c0b21`. All times below are median milliseconds on the same Apple M1. The 100-entry input is 240 bytes with 12 distinct keys and gives `1694`. The 1,000-entry input is 3,304 bytes with 120 distinct keys and gives `3600`. Each column uses 40 shuffled rounds after three warmups.
+
+| Implementation | 100, whole process | 1,000, whole process | 100, stdin to answer | 1,000, stdin to answer |
+| --- | ---: | ---: | ---: | ---: |
+| Rust release | 2.626 | 2.595 | 0.110 | 0.138 |
+| Mech raw AOT | 4.315 | 4.420 | 0.590 | 0.805 |
+| Mech library AOT | 3.963 | 3.943 | 0.512 | 0.640 |
+| Mech raw JIT | 28.419 | 28.614 | 0.696 | 0.920 |
+| LuaJIT with JIT (-jon) | 2.831 | 3.027 | 0.166 | 0.302 |
+| Mech raw interpreted | 24.582 | 24.959 | 0.589 | 1.017 |
+| Mech library interpreted | 22.031 | 22.233 | 0.416 | 0.539 |
+| LuaJIT interpreter (-joff) | 2.826 | 2.852 | 0.117 | 0.210 |
+
+At 1,000 entries the middle 50% of whole-process samples covered 4.352–4.766 ms for raw AOT and 2.391–2.744 ms for Rust. The stdin-to-answer intervals were 0.785–0.817 ms and 0.133–0.141 ms.
+
+The following sweep kept 120 distinct keys and increased the input length. It used 15 interleaved rounds of the stdin-to-answer measurement.
+
+| Entries | Rust release (ms) | Mech raw AOT (ms) | Mech library AOT (ms) |
+| ---: | ---: | ---: | ---: |
+| 1,000 | 0.135 | 0.793 | 0.629 |
+| 10,000 | 0.417 | 2.497 | 1.128 |
+| 100,000 | 2.849 | 21.997 | 5.930 |
+
+#### Original resident comparison-work configuration gap
 
 On `b195551e26`, the `mech run` resident CPU profile fixes the comparison-work
 budget at 65,536. Both interpreted solutions reached that admission check on
@@ -82,8 +142,9 @@ solution required 164,031.
 
 Mech rejected `runtime.limits.max-comparison-work` in `.mcfg` as an unknown
 field. `--rounds-per-step 1000000` left both reported comparison budgets at
-65,536. The interpreted runner needs a way to configure this budget for trusted
-local workloads. [Resident CPU profile](https://github.com/mech-lang/mech/blob/b195551e263a777df5dc8d37855427d0b9000d54/src/core/src/memory_plan/target.rs#L55-L84)
+65,536. The compiler branch above now carries explicit work limits through
+planning and execution. With a comparison limit of 15, the raw interpreter
+rejected an operation requiring 16. [Original resident CPU profile](https://github.com/mech-lang/mech/blob/b195551e263a777df5dc8d37855427d0b9000d54/src/core/src/memory_plan/target.rs#L55-L84)
 
 The resident CPU profile and `.mcfg` limits parser match at the checked
 head of [Mech #1001](https://github.com/mech-lang/mech/pull/1001).
@@ -166,10 +227,11 @@ Cells show the median and middle 50% in milliseconds.
 
 #### Reproduce
 
-Build an optimized Mech CLI in the same Mech checkout for the interpreted runs.
+Build the optimized Mech CLI and hosted JIT example in the compiler checkout.
 
 ```sh
-cargo +1.98.0 build --release --locked --bin mech
+RUSTFLAGS='-D warnings -A unused-imports' cargo +1.98.0 build --release \
+  --locked --features cranelift_build --bin mech --example hosted_jit
 ```
 
 From this repository, use the Cranelift-enabled CLI from the build instructions
@@ -180,12 +242,15 @@ above to build the release AOT executables. Run the benchmark with `luajit` on
 MECH_SOURCE=/absolute/path/to/mech
 mkdir -p target/day-01/bench
 for solution in raw library; do
-  "$MECH_SOURCE/target/debug/mech" build --no-config --backend cranelift \
+  "$MECH_SOURCE/target/release/mech" build --no-config --backend cranelift \
     --profile release --workspace-root "$MECH_SOURCE" \
     --out "target/day-01/bench/$solution" "day-01/$solution.mec"
 done
 rustc +1.98.0 --edition=2024 -O day-01/rust.rs -o target/day-01/bench/rust
-python3 day-01/benchmark.py --mech "$MECH_SOURCE/target/release/mech"
+python3 day-01/benchmark.py --mech "$MECH_SOURCE/target/release/mech" \
+  --jit "$MECH_SOURCE/target/release/examples/hosted_jit"
+python3 day-01/benchmark.py --mech "$MECH_SOURCE/target/release/mech" \
+  --jit "$MECH_SOURCE/target/release/examples/hosted_jit" --stdin-to-answer
 ```
 
 For the #1001 follow-up, build the Cranelift-enabled CLI from commit

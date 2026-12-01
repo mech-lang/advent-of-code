@@ -1,4 +1,11 @@
 config := {
+  runtime: {
+    limits: {
+      max-compute-work: "unlimited"
+      max-comparison-work: "unlimited"
+      max-turn-duration-ms: "unlimited"
+    }
+  }
   run: {
     grants: [
       { target: "cli/stdin" operations: ["read"] paths: ["text"] }

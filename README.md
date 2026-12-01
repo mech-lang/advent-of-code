@@ -59,21 +59,25 @@ the same executables with your own list. Git ignores `input.txt`.
 Rust and Lua count the same input lines in hash tables. [Rust](day-01/rust.rs),
 [Lua](day-01/lua.lua)
 
-LuaJIT runs its assembly interpreter with `-joff`. The Mech interpreted entries
-run through the resident source runner, `mech run`. [LuaJIT overview](https://luajit.org/luajit.html),
+LuaJIT runs the same Lua source with `-joff` for its assembly interpreter and
+`-jon` for tracing compilation. The Mech interpreted entries run through the
+resident source runner, `mech run`. [LuaJIT overview](https://luajit.org/luajit.html),
 [LuaJIT command-line options](https://luajit.org/running.html)
 
 The benchmark measures whole processes, including startup, input and output.
-`mech run` includes source compilation. The AOT binaries and Rust executable
-are built before timing. Each dataset uses three warmups per implementation and
-40 measured rounds with shuffled order. The runner checks each answer against
+`mech run` includes source compilation, and `-jon` includes any tracing
+compilation in each process. The AOT binaries and Rust executable are built
+before timing. Each dataset uses three warmups per implementation and 40
+measured rounds with shuffled order. The runner checks each answer against
 Python's `Counter`. [Benchmark script](day-01/benchmark.py)
+
+A separate `-jv` run confirmed that LuaJIT recorded traces on both inputs.
 
 #### Results
 
 Measured December 1, 2026 on an Apple M1 with macOS 15.6.1. The Mech CLI
 and Rust solution used Rust 1.98.0. Mech linked the AOT hosts with
-`nightly-2026-03-03`. The interpreter baseline was LuaJIT 2.1.1785763465.
+`nightly-2026-03-03`. Both Lua runs used LuaJIT 2.1.1785763465.
 
 ##### 100 entries across 12 distinct integers
 
@@ -81,12 +85,13 @@ Expected answer `1694`.
 
 | Implementation | Median (ms) | Middle 50% (ms) |
 | --- | ---: | ---: |
-| Rust release | 2.299 | 2.191–2.575 |
-| LuaJIT interpreter (-joff) | 2.528 | 2.443–2.874 |
-| Mech raw interpreted | 43.805 | 43.676–44.001 |
-| Mech library interpreted | 16.064 | 15.968–16.215 |
-| Mech raw AOT | 25.378 | 25.193–25.594 |
-| Mech library AOT | 3.675 | 3.365–3.819 |
+| Rust release | 2.308 | 2.237–2.657 |
+| LuaJIT interpreter (-joff) | 2.756 | 2.487–2.937 |
+| LuaJIT with JIT (-jon) | 2.738 | 2.558–2.975 |
+| Mech raw interpreted | 43.280 | 43.066–44.596 |
+| Mech library interpreted | 15.583 | 15.319–16.289 |
+| Mech raw AOT | 25.501 | 25.279–26.571 |
+| Mech library AOT | 3.688 | 3.453–3.908 |
 
 ##### 1,000 entries across 120 distinct integers
 
@@ -94,12 +99,13 @@ Expected answer `3600`.
 
 | Implementation | Median (ms) | Middle 50% (ms) |
 | --- | ---: | ---: |
-| Rust release | 2.251 | 2.173–2.414 |
-| LuaJIT interpreter (-joff) | 2.582 | 2.480–2.724 |
+| Rust release | 2.276 | 2.244–2.348 |
+| LuaJIT interpreter (-joff) | 2.589 | 2.526–2.667 |
+| LuaJIT with JIT (-jon) | 2.685 | 2.593–2.997 |
 | Mech raw interpreted | — | — |
 | Mech library interpreted | — | — |
-| Mech raw AOT | 1868.504 | 1853.930–1876.491 |
-| Mech library AOT | 3.618 | 3.447–3.872 |
+| Mech raw AOT | 1857.312 | 1848.956–1876.000 |
+| Mech library AOT | 3.533 | 3.453–3.629 |
 
 Mech raw interpreted was rejected with comparison work 616,008, budget 65,536.
 

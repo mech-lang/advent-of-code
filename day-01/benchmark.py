@@ -93,6 +93,7 @@ def main():
     commands = {
         "Rust release": [BINARIES / "rust"],
         "LuaJIT interpreter (-joff)": ["luajit", "-joff", DAY / "lua.lua"],
+        "LuaJIT with JIT (-jon)": ["luajit", "-jon", DAY / "lua.lua"],
         "Mech raw interpreted": [*interpreted, DAY / "raw.mec"],
         "Mech library interpreted": [*interpreted, DAY / "library.mec"],
         "Mech raw AOT": [BINARIES / "raw", *launch],

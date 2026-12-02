@@ -132,6 +132,8 @@ to its source file and the explicit stdin/stdout grants. [Benchmark script](day-
 
 The [fresh-process benchmark results](day-01/benchmarks/source-launch.md) cover the subsequent compiler startup changes on `b31b8b908d`, with both timing windows and all four raw reference comparisons.
 
+The raw two-part benchmark at `db94eb1415` includes Rust, thin and managed Mech AOT, Mech JIT and interpretation, and LuaJIT with JIT on and off. The reports include both timing windows and the full puzzle input. [Both parts](day-01/benchmarks/startup-set-row.md) · [Part 1 only](day-01/benchmarks/startup-set-row-part1.md)
+
 ### Standalone thin AOT with build-time grants
 
 The same raw program builds for both AOT hosts. With `--host thin`, the compiler binds the `cli/stdin/text` read and `cli/stdout/line` write grants at build time. The executable takes no arguments and reads the whole input at runtime. Cranelift emits the count loops and checked arithmetic. The thin host supplies I/O, conversion, collection storage and sorting. The AOT columns therefore measure differences in collection execution as well as host startup.

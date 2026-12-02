@@ -1,0 +1,5502 @@
+{
+  "compiler_revision": "db94eb1415c3b5fe3841f20ad9543ce64f88722a",
+  "baseline_revision": "8497a7ece0449facdfd181ea2cfbcfe8e8cda6fa",
+  "run_config": "config := {\n  runtime: {\n    limits: {\n      max-steps-per-turn: \"unlimited\"\n      max-output-elements: \"unlimited\"\n      max-output-bytes: \"unlimited\"\n      max-cloned-bytes: \"unlimited\"\n      max-retained-nodes: \"unlimited\"\n      max-temporary-bytes: \"unlimited\"\n      max-compute-work: \"unlimited\"\n      max-comparison-work: \"unlimited\"\n      max-turn-duration-ms: \"unlimited\"\n    }\n  }\n  run: {\n    grants: [\n      { target: \"cli/stdin\" operations: [\"read\"] paths: [\"text\"] }\n      { target: \"cli/stdout\" operations: [\"write\"] paths: [\"line\"] }\n    ]\n  }\n}\n",
+  "launch_config": {
+    "grants": [
+      {
+        "target": "cli/stdin",
+        "operations": [
+          "read"
+        ],
+        "paths": [
+          "text"
+        ]
+      },
+      {
+        "target": "cli/stdout",
+        "operations": [
+          "write"
+        ],
+        "paths": [
+          "line"
+        ]
+      }
+    ],
+    "max_ports": 3,
+    "input_text_bytes": 18446744073709551614,
+    "output_text_bytes": 18446744073709551615,
+    "memory_bytes": 18446744073709551615,
+    "work": 18446744073709551615,
+    "transport_bytes": 18446744073709551615,
+    "native_stack_bytes": 18446744073709551615,
+    "library": {
+      "output_elements": 18446744073709551615,
+      "output_bytes": 18446744073709551615,
+      "temporary_bytes": 18446744073709551615,
+      "cloned_bytes": 18446744073709551615,
+      "retained_nodes": 18446744073709551615,
+      "compute_work": 18446744073709551615,
+      "comparison_work": 18446744073709551615
+    }
+  },
+  "catalog_ab": {
+    "inputs": {
+      "10": "31b6f3b99f86e2e987cf9ff39d9a423a97981270631b362eb47fbb5d363ddbcf",
+      "1000": "26d97192dbb6b4d466419bd3330a21b7bcb19a0d6138aee49f7e3af9b6e61c62",
+      "puzzle": "16d39f21a22aadf112dd5f2fbb986daf45ed68665a42f38be268a289f4d0c38e"
+    },
+    "rounds": 32,
+    "paired_launch_ms": {
+      "10": {
+        "interpreter": [
+          {
+            "after": 19.636167,
+            "before": 22.709042
+          },
+          {
+            "after": 20.354791,
+            "before": 23.031708
+          },
+          {
+            "before": 21.896334,
+            "after": 18.593125
+          },
+          {
+            "before": 23.690625,
+            "after": 20.949042
+          },
+          {
+            "before": 22.535083,
+            "after": 19.437208
+          },
+          {
+            "before": 19.574542,
+            "after": 17.70075
+          },
+          {
+            "before": 19.390125,
+            "after": 17.677625
+          },
+          {
+            "before": 20.169416,
+            "after": 18.411833
+          },
+          {
+            "before": 20.278625,
+            "after": 17.501584
+          },
+          {
+            "after": 17.466792,
+            "before": 19.976417
+          },
+          {
+            "after": 17.248542,
+            "before": 19.750167
+          },
+          {
+            "after": 17.942084,
+            "before": 19.810166
+          },
+          {
+            "before": 20.479542,
+            "after": 17.245416
+          },
+          {
+            "before": 19.280666,
+            "after": 17.655791
+          },
+          {
+            "before": 19.716041,
+            "after": 17.147417
+          },
+          {
+            "after": 18.050625,
+            "before": 19.752333
+          },
+          {
+            "after": 17.110916,
+            "before": 19.781958
+          },
+          {
+            "after": 18.486208,
+            "before": 20.8715
+          },
+          {
+            "after": 17.785167,
+            "before": 20.117416
+          },
+          {
+            "after": 17.2445,
+            "before": 20.068
+          },
+          {
+            "after": 17.065667,
+            "before": 19.759583
+          },
+          {
+            "after": 17.550084,
+            "before": 20.527
+          },
+          {
+            "before": 24.381709,
+            "after": 17.373542
+          },
+          {
+            "before": 20.153041,
+            "after": 17.689959
+          },
+          {
+            "before": 21.070542,
+            "after": 19.823916
+          },
+          {
+            "before": 20.322834,
+            "after": 17.956292
+          },
+          {
+            "after": 18.2375,
+            "before": 19.706334
+          },
+          {
+            "after": 17.539,
+            "before": 19.887917
+          },
+          {
+            "after": 16.969042,
+            "before": 21.039083
+          },
+          {
+            "after": 19.4195,
+            "before": 19.918667
+          },
+          {
+            "before": 21.439333,
+            "after": 19.464166
+          },
+          {
+            "before": 22.084791,
+            "after": 17.687292
+          }
+        ],
+        "jit": [
+          {
+            "after": 19.900958,
+            "before": 21.437209
+          },
+          {
+            "after": 19.858959,
+            "before": 21.866375
+          },
+          {
+            "after": 17.768167,
+            "before": 21.285584
+          },
+          {
+            "after": 18.891167,
+            "before": 21.286542
+          },
+          {
+            "after": 17.878708,
+            "before": 19.9915
+          },
+          {
+            "after": 17.117209,
+            "before": 19.527
+          },
+          {
+            "before": 19.604041,
+            "after": 17.177459
+          },
+          {
+            "before": 19.3885,
+            "after": 17.417042
+          },
+          {
+            "before": 19.235375,
+            "after": 17.999166
+          },
+          {
+            "before": 19.40125,
+            "after": 17.46225
+          },
+          {
+            "before": 19.70975,
+            "after": 17.116542
+          },
+          {
+            "before": 20.011209,
+            "after": 16.8995
+          },
+          {
+            "before": 19.788458,
+            "after": 17.57225
+          },
+          {
+            "before": 19.933792,
+            "after": 17.286042
+          },
+          {
+            "before": 19.869834,
+            "after": 17.274375
+          },
+          {
+            "after": 18.488833,
+            "before": 21.338958
+          },
+          {
+            "before": 19.255667,
+            "after": 16.761166
+          },
+          {
+            "before": 19.437417,
+            "after": 16.526042
+          },
+          {
+            "before": 18.882375,
+            "after": 16.535042
+          },
+          {
+            "before": 19.288167,
+            "after": 17.411542
+          },
+          {
+            "before": 20.47975,
+            "after": 17.426917
+          },
+          {
+            "after": 17.098292,
+            "before": 19.449875
+          },
+          {
+            "after": 18.029,
+            "before": 20.957791
+          },
+          {
+            "before": 19.290375,
+            "after": 17.183792
+          },
+          {
+            "before": 19.731416,
+            "after": 16.796959
+          },
+          {
+            "after": 18.583208,
+            "before": 19.677833
+          },
+          {
+            "after": 16.725042,
+            "before": 19.257542
+          },
+          {
+            "before": 20.94825,
+            "after": 16.899458
+          },
+          {
+            "before": 19.800083,
+            "after": 16.99675
+          },
+          {
+            "before": 19.362125,
+            "after": 16.528042
+          },
+          {
+            "after": 16.973167,
+            "before": 19.440166
+          },
+          {
+            "after": 16.324875,
+            "before": 19.35925
+          }
+        ]
+      },
+      "1000": {
+        "interpreter": [
+          {
+            "before": 23.369542,
+            "after": 20.895625
+          },
+          {
+            "after": 20.866833,
+            "before": 24.857292
+          },
+          {
+            "after": 21.597166,
+            "before": 23.884833
+          },
+          {
+            "after": 20.814583,
+            "before": 23.619917
+          },
+          {
+            "after": 18.917958,
+            "before": 22.049875
+          },
+          {
+            "after": 19.02075,
+            "before": 22.090208
+          },
+          {
+            "before": 21.033333,
+            "after": 19.394167
+          },
+          {
+            "before": 21.961041,
+            "after": 18.905917
+          },
+          {
+            "before": 22.106,
+            "after": 19.613292
+          },
+          {
+            "after": 18.972542,
+            "before": 21.390583
+          },
+          {
+            "before": 22.878667,
+            "after": 19.09175
+          },
+          {
+            "before": 21.559,
+            "after": 21.264416
+          },
+          {
+            "before": 21.834625,
+            "after": 18.685
+          },
+          {
+            "before": 21.813708,
+            "after": 19.17275
+          },
+          {
+            "before": 22.595917,
+            "after": 19.329625
+          },
+          {
+            "after": 19.540166,
+            "before": 26.360417
+          },
+          {
+            "after": 18.529458,
+            "before": 22.109625
+          },
+          {
+            "before": 23.781292,
+            "after": 18.589416
+          },
+          {
+            "after": 19.054625,
+            "before": 21.357333
+          },
+          {
+            "before": 22.683292,
+            "after": 19.985583
+          },
+          {
+            "before": 21.903292,
+            "after": 19.176042
+          },
+          {
+            "before": 21.82125,
+            "after": 18.967209
+          },
+          {
+            "after": 19.022792,
+            "before": 21.394834
+          },
+          {
+            "before": 21.806208,
+            "after": 18.397875
+          },
+          {
+            "after": 18.939959,
+            "before": 21.630542
+          },
+          {
+            "after": 19.096417,
+            "before": 21.842708
+          },
+          {
+            "before": 20.997375,
+            "after": 19.086584
+          },
+          {
+            "before": 21.922167,
+            "after": 19.767292
+          },
+          {
+            "before": 22.024334,
+            "after": 19.104125
+          },
+          {
+            "before": 22.268791,
+            "after": 20.27075
+          },
+          {
+            "before": 21.483541,
+            "after": 20.488792
+          },
+          {
+            "after": 19.185084,
+            "before": 21.701833
+          }
+        ],
+        "jit": [
+          {
+            "before": 20.636709,
+            "after": 19.43525
+          },
+          {
+            "after": 19.163917,
+            "before": 21.755041
+          },
+          {
+            "after": 18.325083,
+            "before": 21.307541
+          },
+          {
+            "before": 21.249959,
+            "after": 19.870375
+          },
+          {
+            "before": 23.015084,
+            "after": 20.3325
+          },
+          {
+            "after": 17.320416,
+            "before": 19.976416
+          },
+          {
+            "before": 19.072125,
+            "after": 16.74675
+          },
+          {
+            "before": 19.942375,
+            "after": 16.663833
+          },
+          {
+            "before": 19.677459,
+            "after": 17.443417
+          },
+          {
+            "after": 16.724458,
+            "before": 19.804042
+          },
+          {
+            "after": 17.6145,
+            "before": 21.104416
+          },
+          {
+            "after": 18.900042,
+            "before": 20.189709
+          },
+          {
+            "before": 19.724166,
+            "after": 17.411125
+          },
+          {
+            "before": 19.740333,
+            "after": 16.70175
+          },
+          {
+            "before": 20.626458,
+            "after": 17.536959
+          },
+          {
+            "after": 17.628083,
+            "before": 20.231458
+          },
+          {
+            "after": 16.956333,
+            "before": 19.000334
+          },
+          {
+            "before": 19.516959,
+            "after": 16.745667
+          },
+          {
+            "before": 19.639209,
+            "after": 16.759792
+          },
+          {
+            "before": 19.270959,
+            "after": 17.010208
+          },
+          {
+            "after": 17.721916,
+            "before": 20.120209
+          },
+          {
+            "before": 19.342834,
+            "after": 18.744708
+          },
+          {
+            "before": 19.500125,
+            "after": 17.117041
+          },
+          {
+            "after": 16.934292,
+            "before": 19.959208
+          },
+          {
+            "after": 17.289458,
+            "before": 19.893
+          },
+          {
+            "before": 18.515417,
+            "after": 16.696125
+          },
+          {
+            "after": 17.024291,
+            "before": 19.391042
+          },
+          {
+            "before": 19.653375,
+            "after": 17.297334
+          },
+          {
+            "before": 20.598666,
+            "after": 20.311
+          },
+          {
+            "after": 18.076708,
+            "before": 23.23775
+          },
+          {
+            "after": 16.885041,
+            "before": 19.6925
+          },
+          {
+            "before": 19.819917,
+            "after": 17.34175
+          }
+        ]
+      },
+      "puzzle": {
+        "interpreter": [
+          {
+            "before": 29.447041,
+            "after": 26.583833
+          },
+          {
+            "after": 27.411834,
+            "before": 30.427209
+          },
+          {
+            "before": 28.773917,
+            "after": 25.878875
+          },
+          {
+            "after": 27.560417,
+            "before": 30.096709
+          },
+          {
+            "before": 30.205417,
+            "after": 28.582917
+          },
+          {
+            "after": 24.282542,
+            "before": 27.265041
+          },
+          {
+            "after": 23.851459,
+            "before": 26.586875
+          },
+          {
+            "after": 23.820125,
+            "before": 26.535208
+          },
+          {
+            "after": 24.579708,
+            "before": 27.08575
+          },
+          {
+            "before": 27.484375,
+            "after": 25.069166
+          },
+          {
+            "after": 24.148833,
+            "before": 26.288833
+          },
+          {
+            "before": 27.861583,
+            "after": 24.32175
+          },
+          {
+            "before": 27.260417,
+            "after": 25.138542
+          },
+          {
+            "after": 24.683,
+            "before": 26.758375
+          },
+          {
+            "after": 24.277916,
+            "before": 27.451708
+          },
+          {
+            "after": 24.285709,
+            "before": 27.772167
+          },
+          {
+            "before": 25.85275,
+            "after": 23.744959
+          },
+          {
+            "before": 26.453917,
+            "after": 24.126041
+          },
+          {
+            "before": 27.374458,
+            "after": 25.113834
+          },
+          {
+            "after": 23.600542,
+            "before": 25.936375
+          },
+          {
+            "after": 26.038541,
+            "before": 26.33275
+          },
+          {
+            "before": 26.535625,
+            "after": 24.255459
+          },
+          {
+            "after": 24.321667,
+            "before": 26.955833
+          },
+          {
+            "before": 26.397625,
+            "after": 23.706166
+          },
+          {
+            "before": 26.132042,
+            "after": 23.627292
+          },
+          {
+            "before": 26.636083,
+            "after": 25.145833
+          },
+          {
+            "before": 26.893,
+            "after": 24.134209
+          },
+          {
+            "before": 27.182167,
+            "after": 24.5775
+          },
+          {
+            "after": 25.198875,
+            "before": 27.353083
+          },
+          {
+            "before": 26.473,
+            "after": 23.567167
+          },
+          {
+            "before": 26.30425,
+            "after": 24.953417
+          },
+          {
+            "before": 27.583917,
+            "after": 24.946667
+          }
+        ],
+        "jit": [
+          {
+            "after": 19.547333,
+            "before": 22.195834
+          },
+          {
+            "after": 19.011708,
+            "before": 22.375917
+          },
+          {
+            "before": 21.552125,
+            "after": 19.409458
+          },
+          {
+            "after": 20.182667,
+            "before": 23.02325
+          },
+          {
+            "after": 18.932959,
+            "before": 22.043625
+          },
+          {
+            "after": 17.087458,
+            "before": 19.531417
+          },
+          {
+            "after": 17.414792,
+            "before": 19.864208
+          },
+          {
+            "before": 20.136416,
+            "after": 17.189875
+          },
+          {
+            "after": 17.874208,
+            "before": 20.242958
+          },
+          {
+            "before": 20.135917,
+            "after": 17.669917
+          },
+          {
+            "after": 17.1915,
+            "before": 20.315417
+          },
+          {
+            "before": 21.46125,
+            "after": 17.032917
+          },
+          {
+            "before": 19.802041,
+            "after": 17.582875
+          },
+          {
+            "before": 20.7685,
+            "after": 18.009792
+          },
+          {
+            "after": 17.887292,
+            "before": 20.450583
+          },
+          {
+            "after": 17.785333,
+            "before": 23.604209
+          },
+          {
+            "after": 17.369417,
+            "before": 19.658334
+          },
+          {
+            "after": 17.501708,
+            "before": 21.536083
+          },
+          {
+            "before": 19.686791,
+            "after": 17.587125
+          },
+          {
+            "after": 17.212166,
+            "before": 19.896584
+          },
+          {
+            "after": 17.204625,
+            "before": 20.168667
+          },
+          {
+            "after": 17.642417,
+            "before": 19.830209
+          },
+          {
+            "before": 21.31925,
+            "after": 18.70925
+          },
+          {
+            "after": 17.436625,
+            "before": 19.633709
+          },
+          {
+            "before": 20.205833,
+            "after": 17.246416
+          },
+          {
+            "before": 19.813417,
+            "after": 17.474917
+          },
+          {
+            "before": 18.744542,
+            "after": 16.885208
+          },
+          {
+            "before": 21.674959,
+            "after": 18.916417
+          },
+          {
+            "before": 20.445,
+            "after": 18.167209
+          },
+          {
+            "after": 18.246291,
+            "before": 20.351833
+          },
+          {
+            "after": 19.359125,
+            "before": 21.261708
+          },
+          {
+            "before": 20.098334,
+            "after": 17.261125
+          }
+        ]
+      }
+    },
+    "ten_line_phase_ms": {
+      "before": [
+        {
+          "Read source and launch config": 2.114,
+          "Build function catalog": 3.558,
+          "Create compiler": 0.107,
+          "Compile Mech source": 6.75,
+          "Lower and compile Cranelift JIT": 2.561,
+          "Create hosted runtime": 0.096,
+          "Read stdin, execute and publish": 0.794
+        },
+        {
+          "Read source and launch config": 2.08,
+          "Build function catalog": 3.479,
+          "Create compiler": 0.082,
+          "Compile Mech source": 6.09,
+          "Lower and compile Cranelift JIT": 2.566,
+          "Create hosted runtime": 0.09,
+          "Read stdin, execute and publish": 0.968
+        },
+        {
+          "Read source and launch config": 2.242,
+          "Build function catalog": 3.678,
+          "Create compiler": 0.08,
+          "Compile Mech source": 6.671,
+          "Lower and compile Cranelift JIT": 2.606,
+          "Create hosted runtime": 0.092,
+          "Read stdin, execute and publish": 0.994
+        },
+        {
+          "Read source and launch config": 2.081,
+          "Build function catalog": 3.553,
+          "Create compiler": 0.086,
+          "Compile Mech source": 6.371,
+          "Lower and compile Cranelift JIT": 2.755,
+          "Create hosted runtime": 0.089,
+          "Read stdin, execute and publish": 0.917
+        },
+        {
+          "Read source and launch config": 1.907,
+          "Build function catalog": 3.36,
+          "Create compiler": 0.101,
+          "Compile Mech source": 5.64,
+          "Lower and compile Cranelift JIT": 2.391,
+          "Create hosted runtime": 0.082,
+          "Read stdin, execute and publish": 0.731
+        },
+        {
+          "Read source and launch config": 1.725,
+          "Build function catalog": 3.225,
+          "Create compiler": 0.104,
+          "Compile Mech source": 5.621,
+          "Lower and compile Cranelift JIT": 2.311,
+          "Create hosted runtime": 0.08,
+          "Read stdin, execute and publish": 0.714
+        },
+        {
+          "Read source and launch config": 1.715,
+          "Build function catalog": 3.29,
+          "Create compiler": 0.093,
+          "Compile Mech source": 5.633,
+          "Lower and compile Cranelift JIT": 2.311,
+          "Create hosted runtime": 0.073,
+          "Read stdin, execute and publish": 0.715
+        },
+        {
+          "Read source and launch config": 1.722,
+          "Build function catalog": 3.295,
+          "Create compiler": 0.107,
+          "Compile Mech source": 5.855,
+          "Lower and compile Cranelift JIT": 2.414,
+          "Create hosted runtime": 0.074,
+          "Read stdin, execute and publish": 0.702
+        },
+        {
+          "Read source and launch config": 1.717,
+          "Build function catalog": 3.246,
+          "Create compiler": 0.093,
+          "Compile Mech source": 5.813,
+          "Lower and compile Cranelift JIT": 2.486,
+          "Create hosted runtime": 0.076,
+          "Read stdin, execute and publish": 0.754
+        },
+        {
+          "Read source and launch config": 1.733,
+          "Build function catalog": 3.397,
+          "Create compiler": 0.101,
+          "Compile Mech source": 5.658,
+          "Lower and compile Cranelift JIT": 2.36,
+          "Create hosted runtime": 0.076,
+          "Read stdin, execute and publish": 0.723
+        },
+        {
+          "Read source and launch config": 1.836,
+          "Build function catalog": 3.4,
+          "Create compiler": 0.103,
+          "Compile Mech source": 5.663,
+          "Lower and compile Cranelift JIT": 2.335,
+          "Create hosted runtime": 0.078,
+          "Read stdin, execute and publish": 0.728
+        },
+        {
+          "Read source and launch config": 1.718,
+          "Build function catalog": 3.297,
+          "Create compiler": 0.101,
+          "Compile Mech source": 5.83,
+          "Lower and compile Cranelift JIT": 2.39,
+          "Create hosted runtime": 0.072,
+          "Read stdin, execute and publish": 0.711
+        },
+        {
+          "Read source and launch config": 1.713,
+          "Build function catalog": 3.24,
+          "Create compiler": 0.1,
+          "Compile Mech source": 5.503,
+          "Lower and compile Cranelift JIT": 2.308,
+          "Create hosted runtime": 0.076,
+          "Read stdin, execute and publish": 0.704
+        },
+        {
+          "Read source and launch config": 1.754,
+          "Build function catalog": 3.293,
+          "Create compiler": 0.095,
+          "Compile Mech source": 5.63,
+          "Lower and compile Cranelift JIT": 2.335,
+          "Create hosted runtime": 0.073,
+          "Read stdin, execute and publish": 0.716
+        },
+        {
+          "Read source and launch config": 1.767,
+          "Build function catalog": 3.46,
+          "Create compiler": 0.114,
+          "Compile Mech source": 6.02,
+          "Lower and compile Cranelift JIT": 2.399,
+          "Create hosted runtime": 0.089,
+          "Read stdin, execute and publish": 0.735
+        },
+        {
+          "Read source and launch config": 1.722,
+          "Build function catalog": 3.275,
+          "Create compiler": 0.091,
+          "Compile Mech source": 5.836,
+          "Lower and compile Cranelift JIT": 2.499,
+          "Create hosted runtime": 0.09,
+          "Read stdin, execute and publish": 0.771
+        },
+        {
+          "Read source and launch config": 1.709,
+          "Build function catalog": 3.22,
+          "Create compiler": 0.081,
+          "Compile Mech source": 5.586,
+          "Lower and compile Cranelift JIT": 2.34,
+          "Create hosted runtime": 0.071,
+          "Read stdin, execute and publish": 0.691
+        },
+        {
+          "Read source and launch config": 1.736,
+          "Build function catalog": 3.399,
+          "Create compiler": 0.107,
+          "Compile Mech source": 6.03,
+          "Lower and compile Cranelift JIT": 2.524,
+          "Create hosted runtime": 0.087,
+          "Read stdin, execute and publish": 0.791
+        },
+        {
+          "Read source and launch config": 1.744,
+          "Build function catalog": 3.289,
+          "Create compiler": 0.097,
+          "Compile Mech source": 5.649,
+          "Lower and compile Cranelift JIT": 2.346,
+          "Create hosted runtime": 0.098,
+          "Read stdin, execute and publish": 0.875
+        },
+        {
+          "Read source and launch config": 1.712,
+          "Build function catalog": 3.282,
+          "Create compiler": 0.096,
+          "Compile Mech source": 5.898,
+          "Lower and compile Cranelift JIT": 2.474,
+          "Create hosted runtime": 0.078,
+          "Read stdin, execute and publish": 0.705
+        },
+        {
+          "Read source and launch config": 1.812,
+          "Build function catalog": 3.374,
+          "Create compiler": 0.091,
+          "Compile Mech source": 5.637,
+          "Lower and compile Cranelift JIT": 2.322,
+          "Create hosted runtime": 0.077,
+          "Read stdin, execute and publish": 0.732
+        },
+        {
+          "Read source and launch config": 2.419,
+          "Build function catalog": 4.041,
+          "Create compiler": 0.135,
+          "Compile Mech source": 8.155,
+          "Lower and compile Cranelift JIT": 2.921,
+          "Create hosted runtime": 0.085,
+          "Read stdin, execute and publish": 1.211
+        },
+        {
+          "Read source and launch config": 1.771,
+          "Build function catalog": 3.449,
+          "Create compiler": 0.104,
+          "Compile Mech source": 5.66,
+          "Lower and compile Cranelift JIT": 2.335,
+          "Create hosted runtime": 0.089,
+          "Read stdin, execute and publish": 0.748
+        },
+        {
+          "Read source and launch config": 1.697,
+          "Build function catalog": 3.201,
+          "Create compiler": 0.087,
+          "Compile Mech source": 5.606,
+          "Lower and compile Cranelift JIT": 2.294,
+          "Create hosted runtime": 0.075,
+          "Read stdin, execute and publish": 0.713
+        },
+        {
+          "Read source and launch config": 1.727,
+          "Build function catalog": 3.294,
+          "Create compiler": 0.104,
+          "Compile Mech source": 5.607,
+          "Lower and compile Cranelift JIT": 2.337,
+          "Create hosted runtime": 0.077,
+          "Read stdin, execute and publish": 0.718
+        },
+        {
+          "Read source and launch config": 1.653,
+          "Build function catalog": 3.123,
+          "Create compiler": 0.079,
+          "Compile Mech source": 5.28,
+          "Lower and compile Cranelift JIT": 2.24,
+          "Create hosted runtime": 0.072,
+          "Read stdin, execute and publish": 0.679
+        },
+        {
+          "Read source and launch config": 1.735,
+          "Build function catalog": 3.317,
+          "Create compiler": 0.089,
+          "Compile Mech source": 5.635,
+          "Lower and compile Cranelift JIT": 2.307,
+          "Create hosted runtime": 0.075,
+          "Read stdin, execute and publish": 0.705
+        },
+        {
+          "Read source and launch config": 1.726,
+          "Build function catalog": 3.66,
+          "Create compiler": 0.09,
+          "Compile Mech source": 5.965,
+          "Lower and compile Cranelift JIT": 2.512,
+          "Create hosted runtime": 0.089,
+          "Read stdin, execute and publish": 0.782
+        },
+        {
+          "Read source and launch config": 1.815,
+          "Build function catalog": 3.462,
+          "Create compiler": 0.081,
+          "Compile Mech source": 6.235,
+          "Lower and compile Cranelift JIT": 2.426,
+          "Create hosted runtime": 0.086,
+          "Read stdin, execute and publish": 0.777
+        },
+        {
+          "Read source and launch config": 1.715,
+          "Build function catalog": 3.213,
+          "Create compiler": 0.091,
+          "Compile Mech source": 5.638,
+          "Lower and compile Cranelift JIT": 2.313,
+          "Create hosted runtime": 0.081,
+          "Read stdin, execute and publish": 0.75
+        },
+        {
+          "Read source and launch config": 1.808,
+          "Build function catalog": 3.231,
+          "Create compiler": 0.089,
+          "Compile Mech source": 5.693,
+          "Lower and compile Cranelift JIT": 2.336,
+          "Create hosted runtime": 0.079,
+          "Read stdin, execute and publish": 0.71
+        },
+        {
+          "Read source and launch config": 1.759,
+          "Build function catalog": 3.273,
+          "Create compiler": 0.093,
+          "Compile Mech source": 5.824,
+          "Lower and compile Cranelift JIT": 2.45,
+          "Create hosted runtime": 0.094,
+          "Read stdin, execute and publish": 0.764
+        }
+      ],
+      "after": [
+        {
+          "Read source and launch config": 2.031,
+          "Build function catalog": 1.144,
+          "Create compiler": 0.089,
+          "Compile Mech source": 6.537,
+          "Lower and compile Cranelift JIT": 2.437,
+          "Create hosted runtime": 0.081,
+          "Read stdin, execute and publish": 0.898
+        },
+        {
+          "Read source and launch config": 1.823,
+          "Build function catalog": 1.08,
+          "Create compiler": 0.081,
+          "Compile Mech source": 6.117,
+          "Lower and compile Cranelift JIT": 2.305,
+          "Create hosted runtime": 0.08,
+          "Read stdin, execute and publish": 0.846
+        },
+        {
+          "Read source and launch config": 2.037,
+          "Build function catalog": 1.079,
+          "Create compiler": 0.079,
+          "Compile Mech source": 6.503,
+          "Lower and compile Cranelift JIT": 2.379,
+          "Create hosted runtime": 0.088,
+          "Read stdin, execute and publish": 0.858
+        },
+        {
+          "Read source and launch config": 2.064,
+          "Build function catalog": 1.192,
+          "Create compiler": 0.085,
+          "Compile Mech source": 6.332,
+          "Lower and compile Cranelift JIT": 2.455,
+          "Create hosted runtime": 0.132,
+          "Read stdin, execute and publish": 0.786
+        },
+        {
+          "Read source and launch config": 1.843,
+          "Build function catalog": 1.16,
+          "Create compiler": 0.086,
+          "Compile Mech source": 5.582,
+          "Lower and compile Cranelift JIT": 2.183,
+          "Create hosted runtime": 0.079,
+          "Read stdin, execute and publish": 0.757
+        },
+        {
+          "Read source and launch config": 1.885,
+          "Build function catalog": 1.201,
+          "Create compiler": 0.086,
+          "Compile Mech source": 5.941,
+          "Lower and compile Cranelift JIT": 2.174,
+          "Create hosted runtime": 0.074,
+          "Read stdin, execute and publish": 0.714
+        },
+        {
+          "Read source and launch config": 1.751,
+          "Build function catalog": 1.08,
+          "Create compiler": 0.084,
+          "Compile Mech source": 5.572,
+          "Lower and compile Cranelift JIT": 2.159,
+          "Create hosted runtime": 0.082,
+          "Read stdin, execute and publish": 0.718
+        },
+        {
+          "Read source and launch config": 1.74,
+          "Build function catalog": 1.098,
+          "Create compiler": 0.081,
+          "Compile Mech source": 5.422,
+          "Lower and compile Cranelift JIT": 2.156,
+          "Create hosted runtime": 0.07,
+          "Read stdin, execute and publish": 0.707
+        },
+        {
+          "Read source and launch config": 1.751,
+          "Build function catalog": 1.096,
+          "Create compiler": 0.091,
+          "Compile Mech source": 5.54,
+          "Lower and compile Cranelift JIT": 2.155,
+          "Create hosted runtime": 0.071,
+          "Read stdin, execute and publish": 0.712
+        },
+        {
+          "Read source and launch config": 1.734,
+          "Build function catalog": 1.097,
+          "Create compiler": 0.092,
+          "Compile Mech source": 5.554,
+          "Lower and compile Cranelift JIT": 2.158,
+          "Create hosted runtime": 0.072,
+          "Read stdin, execute and publish": 0.709
+        },
+        {
+          "Read source and launch config": 1.723,
+          "Build function catalog": 1.118,
+          "Create compiler": 0.089,
+          "Compile Mech source": 5.841,
+          "Lower and compile Cranelift JIT": 2.221,
+          "Create hosted runtime": 0.082,
+          "Read stdin, execute and publish": 0.784
+        },
+        {
+          "Read source and launch config": 1.917,
+          "Build function catalog": 1.055,
+          "Create compiler": 0.084,
+          "Compile Mech source": 5.594,
+          "Lower and compile Cranelift JIT": 2.219,
+          "Create hosted runtime": 0.071,
+          "Read stdin, execute and publish": 0.775
+        },
+        {
+          "Read source and launch config": 1.894,
+          "Build function catalog": 1.147,
+          "Create compiler": 0.085,
+          "Compile Mech source": 5.599,
+          "Lower and compile Cranelift JIT": 2.167,
+          "Create hosted runtime": 0.072,
+          "Read stdin, execute and publish": 0.718
+        },
+        {
+          "Read source and launch config": 1.707,
+          "Build function catalog": 1.091,
+          "Create compiler": 0.09,
+          "Compile Mech source": 5.577,
+          "Lower and compile Cranelift JIT": 2.159,
+          "Create hosted runtime": 0.071,
+          "Read stdin, execute and publish": 0.719
+        },
+        {
+          "Read source and launch config": 1.826,
+          "Build function catalog": 1.063,
+          "Create compiler": 0.077,
+          "Compile Mech source": 5.696,
+          "Lower and compile Cranelift JIT": 2.207,
+          "Create hosted runtime": 0.079,
+          "Read stdin, execute and publish": 0.788
+        },
+        {
+          "Read source and launch config": 1.744,
+          "Build function catalog": 1.094,
+          "Create compiler": 0.095,
+          "Compile Mech source": 5.837,
+          "Lower and compile Cranelift JIT": 2.242,
+          "Create hosted runtime": 0.087,
+          "Read stdin, execute and publish": 0.726
+        },
+        {
+          "Read source and launch config": 1.994,
+          "Build function catalog": 1.199,
+          "Create compiler": 0.083,
+          "Compile Mech source": 6.437,
+          "Lower and compile Cranelift JIT": 2.344,
+          "Create hosted runtime": 0.08,
+          "Read stdin, execute and publish": 0.861
+        },
+        {
+          "Read source and launch config": 2.03,
+          "Build function catalog": 1.229,
+          "Create compiler": 0.106,
+          "Compile Mech source": 6.207,
+          "Lower and compile Cranelift JIT": 2.352,
+          "Create hosted runtime": 0.086,
+          "Read stdin, execute and publish": 0.878
+        },
+        {
+          "Read source and launch config": 1.726,
+          "Build function catalog": 1.047,
+          "Create compiler": 0.091,
+          "Compile Mech source": 5.838,
+          "Lower and compile Cranelift JIT": 2.211,
+          "Create hosted runtime": 0.076,
+          "Read stdin, execute and publish": 0.739
+        },
+        {
+          "Read source and launch config": 1.882,
+          "Build function catalog": 1.134,
+          "Create compiler": 0.094,
+          "Compile Mech source": 5.612,
+          "Lower and compile Cranelift JIT": 2.17,
+          "Create hosted runtime": 0.075,
+          "Read stdin, execute and publish": 0.723
+        },
+        {
+          "Read source and launch config": 1.862,
+          "Build function catalog": 1.082,
+          "Create compiler": 0.088,
+          "Compile Mech source": 5.654,
+          "Lower and compile Cranelift JIT": 2.31,
+          "Create hosted runtime": 0.083,
+          "Read stdin, execute and publish": 0.757
+        },
+        {
+          "Read source and launch config": 2.537,
+          "Build function catalog": 1.588,
+          "Create compiler": 0.092,
+          "Compile Mech source": 6.993,
+          "Lower and compile Cranelift JIT": 2.741,
+          "Create hosted runtime": 0.085,
+          "Read stdin, execute and publish": 0.777
+        },
+        {
+          "Read source and launch config": 1.77,
+          "Build function catalog": 1.116,
+          "Create compiler": 0.095,
+          "Compile Mech source": 5.66,
+          "Lower and compile Cranelift JIT": 2.219,
+          "Create hosted runtime": 0.078,
+          "Read stdin, execute and publish": 0.736
+        },
+        {
+          "Read source and launch config": 1.771,
+          "Build function catalog": 1.104,
+          "Create compiler": 0.096,
+          "Compile Mech source": 5.644,
+          "Lower and compile Cranelift JIT": 2.223,
+          "Create hosted runtime": 0.073,
+          "Read stdin, execute and publish": 0.75
+        },
+        {
+          "Read source and launch config": 1.729,
+          "Build function catalog": 1.117,
+          "Create compiler": 0.099,
+          "Compile Mech source": 5.882,
+          "Lower and compile Cranelift JIT": 2.261,
+          "Create hosted runtime": 0.078,
+          "Read stdin, execute and publish": 0.75
+        },
+        {
+          "Read source and launch config": 1.677,
+          "Build function catalog": 1.033,
+          "Create compiler": 0.086,
+          "Compile Mech source": 5.462,
+          "Lower and compile Cranelift JIT": 2.081,
+          "Create hosted runtime": 0.068,
+          "Read stdin, execute and publish": 0.683
+        },
+        {
+          "Read source and launch config": 1.786,
+          "Build function catalog": 1.066,
+          "Create compiler": 0.09,
+          "Compile Mech source": 5.799,
+          "Lower and compile Cranelift JIT": 2.165,
+          "Create hosted runtime": 0.072,
+          "Read stdin, execute and publish": 0.719
+        },
+        {
+          "Read source and launch config": 1.772,
+          "Build function catalog": 1.096,
+          "Create compiler": 0.088,
+          "Compile Mech source": 5.65,
+          "Lower and compile Cranelift JIT": 2.168,
+          "Create hosted runtime": 0.073,
+          "Read stdin, execute and publish": 0.858
+        },
+        {
+          "Read source and launch config": 1.875,
+          "Build function catalog": 1.1,
+          "Create compiler": 0.087,
+          "Compile Mech source": 5.886,
+          "Lower and compile Cranelift JIT": 2.297,
+          "Create hosted runtime": 0.078,
+          "Read stdin, execute and publish": 0.841
+        },
+        {
+          "Read source and launch config": 1.744,
+          "Build function catalog": 1.082,
+          "Create compiler": 0.079,
+          "Compile Mech source": 5.444,
+          "Lower and compile Cranelift JIT": 2.156,
+          "Create hosted runtime": 0.072,
+          "Read stdin, execute and publish": 0.718
+        },
+        {
+          "Read source and launch config": 1.881,
+          "Build function catalog": 1.227,
+          "Create compiler": 0.082,
+          "Compile Mech source": 6.168,
+          "Lower and compile Cranelift JIT": 2.393,
+          "Create hosted runtime": 0.098,
+          "Read stdin, execute and publish": 1.056
+        },
+        {
+          "Read source and launch config": 1.759,
+          "Build function catalog": 1.121,
+          "Create compiler": 0.082,
+          "Compile Mech source": 5.709,
+          "Lower and compile Cranelift JIT": 2.184,
+          "Create hosted runtime": 0.08,
+          "Read stdin, execute and publish": 0.748
+        }
+      ]
+    }
+  },
+  "catalog_registration_check": {
+    "raw.mec": {
+      "full": "c8b2c6f4f54b067bf32811c4574dd2c37e1095898dcceb1284caf75d56570878",
+      "projected": "c8b2c6f4f54b067bf32811c4574dd2c37e1095898dcceb1284caf75d56570878",
+      "ordinary": "c8b2c6f4f54b067bf32811c4574dd2c37e1095898dcceb1284caf75d56570878"
+    },
+    "library.mec": {
+      "full": "d4e990a90665f4d92a0f11ecd412e11406b8217ec80150015ac1d9ca60124304",
+      "projected": "d4e990a90665f4d92a0f11ecd412e11406b8217ec80150015ac1d9ca60124304",
+      "ordinary": "d4e990a90665f4d92a0f11ecd412e11406b8217ec80150015ac1d9ca60124304"
+    },
+    "both.mec": {
+      "full": "fc4a9110dc5152cb5580dd9d4b5694c9ca5c9d9ca8afe9b9aaa7fa980a6c8a9d",
+      "projected": "fc4a9110dc5152cb5580dd9d4b5694c9ca5c9d9ca8afe9b9aaa7fa980a6c8a9d",
+      "ordinary": "fc4a9110dc5152cb5580dd9d4b5694c9ca5c9d9ca8afe9b9aaa7fa980a6c8a9d"
+    },
+    "library-both.mec": {
+      "full": "37e2e4e3524f7e14ef425c1dbb3f78f3932bf4027c1d9be8e100151e60da022e",
+      "projected": "37e2e4e3524f7e14ef425c1dbb3f78f3932bf4027c1d9be8e100151e60da022e",
+      "ordinary": "37e2e4e3524f7e14ef425c1dbb3f78f3932bf4027c1d9be8e100151e60da022e"
+    },
+    "catalog-visibility-0.mec": {
+      "full": "5c3479f03426abfdde3da24fbc3a30930b6bf2fbe7831958a8c89d12190d9e5c",
+      "projected": "5c3479f03426abfdde3da24fbc3a30930b6bf2fbe7831958a8c89d12190d9e5c",
+      "ordinary": "5c3479f03426abfdde3da24fbc3a30930b6bf2fbe7831958a8c89d12190d9e5c"
+    },
+    "projection-ops.mec": {
+      "full": "9b0b27d6e2ed28db697db91be3902017307e68e2aa9d7bc4dfb541e92dd09c87",
+      "projected": "9b0b27d6e2ed28db697db91be3902017307e68e2aa9d7bc4dfb541e92dd09c87",
+      "ordinary": "9b0b27d6e2ed28db697db91be3902017307e68e2aa9d7bc4dfb541e92dd09c87"
+    }
+  },
+  "lookup_checks": "math/add -> F64(F64Bits(4622382067542392832)) identical concrete result\nmath/sub -> F64(F64Bits(4617315517961601024)) identical concrete result\ncompare/gt -> Bool(true) identical concrete result\n102 named exports, 3290 concrete factories, 5448 selector/target lookups\n",
+  "collection_tests": "\nrunning 11 tests\ntest shared_collection_families_have_only_their_declared_binary_arity ... ok\ntest resident_table_cases::table_join_preserves_dynamic_payload_identity_from_another_schema_arena ... ok\ntest collection_contracts_and_exact_schemas_reach_artifacts_without_providers ... ok\ntest set_union_roundtrip_executes_canonical_values_and_changed_inputs ... ok\ntest table_join_roundtrip_executes_literal_and_changed_u8_rows ... ok\ntest resident_table_cases::table_join_transports_nested_matrix_shape_witnesses ... ok\ntest typed_set_rows_preserve_canonical_order_and_recover_after_denied_growth ... ok\ntest table_source_catalog_contracts_equal_the_source_authority ... ok\ntest resident_table_cases::table_join_preserves_nested_optional_payloads_and_float_language_equality ... ok\ntest resident_table_cases::all_join_modes_preserve_columns_absence_duplicates_and_row_order ... ok\ntest resident_table_cases::table_join_admission_failure_preserves_publication_and_next_turn_recovers ... ok\n\ntest result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s\n\n",
+  "source_and_bytecode_checks": {
+    "compiler": {
+      "baseline": "cf658b065a40723a9390024deccc62136583daab096305ac0f4012e4d788a425",
+      "candidate": "9f1d7817d65e8f47b854f31d6edc37fd34f560e9b91bf478c6e62a4038675e77"
+    },
+    "checks": [
+      {
+        "program": "cast",
+        "fixture": 0,
+        "exits": {
+          "baseline": 0,
+          "candidate": 0
+        }
+      },
+      {
+        "program": "cast",
+        "fixture": 1,
+        "exits": {
+          "baseline": 0,
+          "candidate": 0
+        }
+      },
+      {
+        "program": "cast",
+        "fixture": 2,
+        "exits": {
+          "baseline": 0,
+          "candidate": 0
+        }
+      },
+      {
+        "program": "cast",
+        "fixture": 3,
+        "exits": {
+          "baseline": 0,
+          "candidate": 0
+        }
+      },
+      {
+        "program": "cast",
+        "fixture": 4,
+        "exits": {
+          "baseline": 0,
+          "candidate": 0
+        }
+      },
+      {
+        "program": "cast",
+        "fixture": 5,
+        "exits": {
+          "baseline": 0,
+          "candidate": 0
+        }
+      },
+      {
+        "program": "cast",
+        "fixture": 6,
+        "exits": {
+          "baseline": 0,
+          "candidate": 0
+        }
+      },
+      {
+        "program": "explicit",
+        "fixture": 0,
+        "exits": {
+          "baseline": 0,
+          "candidate": 0
+        }
+      },
+      {
+        "program": "explicit",
+        "fixture": 1,
+        "exits": {
+          "baseline": 0,
+          "candidate": 0
+        }
+      },
+      {
+        "program": "explicit",
+        "fixture": 2,
+        "exits": {
+          "baseline": 0,
+          "candidate": 0
+        }
+      },
+      {
+        "program": "explicit",
+        "fixture": 3,
+        "exits": {
+          "baseline": 0,
+          "candidate": 0
+        }
+      },
+      {
+        "program": "explicit",
+        "fixture": 4,
+        "exits": {
+          "baseline": 0,
+          "candidate": 0
+        }
+      },
+      {
+        "program": "explicit",
+        "fixture": 5,
+        "exits": {
+          "baseline": 0,
+          "candidate": 0
+        }
+      },
+      {
+        "program": "explicit",
+        "fixture": 6,
+        "exits": {
+          "baseline": 0,
+          "candidate": 0
+        }
+      },
+      {
+        "program": "fixed",
+        "fixture": 0,
+        "exits": {
+          "baseline": 1,
+          "candidate": 1
+        }
+      },
+      {
+        "program": "fixed",
+        "fixture": 1,
+        "exits": {
+          "baseline": 1,
+          "candidate": 1
+        }
+      },
+      {
+        "program": "fixed",
+        "fixture": 2,
+        "exits": {
+          "baseline": 0,
+          "candidate": 0
+        }
+      },
+      {
+        "program": "fixed",
+        "fixture": 3,
+        "exits": {
+          "baseline": 0,
+          "candidate": 0
+        }
+      },
+      {
+        "program": "fixed",
+        "fixture": 4,
+        "exits": {
+          "baseline": 1,
+          "candidate": 1
+        }
+      },
+      {
+        "program": "fixed",
+        "fixture": 5,
+        "exits": {
+          "baseline": 0,
+          "candidate": 0
+        }
+      },
+      {
+        "program": "fixed",
+        "fixture": 6,
+        "exits": {
+          "baseline": 1,
+          "candidate": 1
+        }
+      },
+      {
+        "program": "raw.mec",
+        "fixture": "example.txt",
+        "stdout": "186276\n"
+      },
+      {
+        "program": "raw.mec",
+        "fixture": "input.txt",
+        "stdout": "208811148\n"
+      },
+      {
+        "program": "both.mec",
+        "fixture": "example.txt",
+        "stdout": "186276\n193050\n"
+      },
+      {
+        "program": "both.mec",
+        "fixture": "input.txt",
+        "stdout": "208811148\n36672000\n"
+      },
+      {
+        "program": "library.mec",
+        "fixture": "example.txt",
+        "stdout": "186276\n"
+      },
+      {
+        "program": "library.mec",
+        "fixture": "input.txt",
+        "stdout": "208811148\n"
+      },
+      {
+        "program": "library-both.mec",
+        "fixture": "example.txt",
+        "stdout": "186276\n193050\n"
+      },
+      {
+        "program": "library-both.mec",
+        "fixture": "input.txt",
+        "stdout": "208811148\n36672000\n"
+      }
+    ]
+  },
+  "native_compile_pairs": {
+    "iterations": 48,
+    "repeats": 21,
+    "times_microseconds": {
+      "raw": {
+        "control": [
+          [
+            1592,
+            94
+          ],
+          [
+            1653,
+            93
+          ],
+          [
+            1621,
+            93
+          ],
+          [
+            1628,
+            95
+          ],
+          [
+            1797,
+            98
+          ],
+          [
+            1596,
+            93
+          ],
+          [
+            1708,
+            94
+          ],
+          [
+            1579,
+            92
+          ],
+          [
+            1585,
+            93
+          ],
+          [
+            1607,
+            94
+          ],
+          [
+            1606,
+            94
+          ],
+          [
+            1670,
+            94
+          ],
+          [
+            1586,
+            94
+          ],
+          [
+            1608,
+            96
+          ],
+          [
+            1581,
+            93
+          ],
+          [
+            1584,
+            94
+          ],
+          [
+            1582,
+            93
+          ],
+          [
+            1588,
+            93
+          ],
+          [
+            1583,
+            95
+          ],
+          [
+            1597,
+            94
+          ],
+          [
+            1597,
+            94
+          ]
+        ],
+        "candidate": [
+          [
+            1507,
+            96
+          ],
+          [
+            1498,
+            97
+          ],
+          [
+            1482,
+            94
+          ],
+          [
+            1451,
+            92
+          ],
+          [
+            1573,
+            93
+          ],
+          [
+            1505,
+            92
+          ],
+          [
+            1474,
+            92
+          ],
+          [
+            1916,
+            115
+          ],
+          [
+            1452,
+            92
+          ],
+          [
+            1479,
+            93
+          ],
+          [
+            1500,
+            96
+          ],
+          [
+            1502,
+            95
+          ],
+          [
+            1561,
+            94
+          ],
+          [
+            1465,
+            93
+          ],
+          [
+            1479,
+            93
+          ],
+          [
+            1466,
+            92
+          ],
+          [
+            1484,
+            93
+          ],
+          [
+            1494,
+            92
+          ],
+          [
+            1447,
+            93
+          ],
+          [
+            1468,
+            92
+          ],
+          [
+            1526,
+            92
+          ]
+        ]
+      },
+      "both": {
+        "control": [
+          [
+            1906,
+            124
+          ],
+          [
+            1824,
+            123
+          ],
+          [
+            1792,
+            123
+          ],
+          [
+            1849,
+            124
+          ],
+          [
+            1931,
+            122
+          ],
+          [
+            1831,
+            124
+          ],
+          [
+            2106,
+            182
+          ],
+          [
+            1817,
+            123
+          ],
+          [
+            1803,
+            123
+          ],
+          [
+            1843,
+            123
+          ],
+          [
+            1849,
+            126
+          ],
+          [
+            1839,
+            123
+          ],
+          [
+            1840,
+            124
+          ],
+          [
+            1825,
+            122
+          ],
+          [
+            1818,
+            123
+          ],
+          [
+            1812,
+            123
+          ],
+          [
+            1804,
+            123
+          ],
+          [
+            1831,
+            129
+          ],
+          [
+            1804,
+            123
+          ],
+          [
+            1802,
+            123
+          ],
+          [
+            1874,
+            125
+          ]
+        ],
+        "candidate": [
+          [
+            1679,
+            124
+          ],
+          [
+            1748,
+            125
+          ],
+          [
+            1638,
+            122
+          ],
+          [
+            1644,
+            125
+          ],
+          [
+            1809,
+            124
+          ],
+          [
+            1736,
+            123
+          ],
+          [
+            1673,
+            123
+          ],
+          [
+            2010,
+            190
+          ],
+          [
+            1661,
+            122
+          ],
+          [
+            1700,
+            122
+          ],
+          [
+            1711,
+            123
+          ],
+          [
+            1703,
+            125
+          ],
+          [
+            1686,
+            125
+          ],
+          [
+            1791,
+            125
+          ],
+          [
+            1675,
+            120
+          ],
+          [
+            1682,
+            124
+          ],
+          [
+            1684,
+            122
+          ],
+          [
+            1762,
+            127
+          ],
+          [
+            1664,
+            122
+          ],
+          [
+            1666,
+            121
+          ],
+          [
+            1675,
+            123
+          ]
+        ]
+      }
+    }
+  },
+  "source_compile_pairs": {
+    "both": {
+      "summary": {
+        "artifact_sha256": "fc4a9110dc5152cb5580dd9d4b5694c9ca5c9d9ca8afe9b9aaa7fa980a6c8a9d",
+        "source_sha256": "218d88792ddaf825dbba8fdf285f2a0c90f900699c46e3a51a3ce879dbb716fe",
+        "config_sha256": "7e4cfa663a1ec0811e6872ad56d1ad2cc80c7e30d3e4bae906fa406d2df095c4",
+        "binary_sha256": {
+          "control": "1e59c4d131a92b6d4f2ebeda4b83f07b46e5f0bb766047a84d035a7a1992650a",
+          "candidate": "b54aaee81e84ce18f7e16c28c395862144900ac169c07b99d8ceec6e5ff980a8"
+        },
+        "unit": "ns",
+        "control_block_median": 5132708.5,
+        "candidate_block_median": 4794948.0,
+        "paired_diff_ns": -331229.25,
+        "paired_ratio": 0.9350331992438217,
+        "paired_ratio_bootstrap_95": [
+          0.9290816397599941,
+          0.9429482601677327
+        ],
+        "blocks": 24,
+        "batch": 8
+      },
+      "paired_samples": [
+        {
+          "candidate": [
+            7767083,
+            5046000,
+            5163208,
+            5084500,
+            5046458,
+            4983709,
+            7200625,
+            8284375
+          ],
+          "control": [
+            5225500,
+            5153834,
+            5692708,
+            5346458,
+            5187791,
+            5155167,
+            5129542,
+            5112500
+          ]
+        },
+        {
+          "control": [
+            5381916,
+            5355958,
+            5436041,
+            5338666,
+            5352209,
+            5374625,
+            5460875,
+            5300667
+          ],
+          "candidate": [
+            5007834,
+            4916125,
+            4898791,
+            4920750,
+            4913000,
+            5019208,
+            5086750,
+            4999791
+          ]
+        },
+        {
+          "candidate": [
+            4927042,
+            4905875,
+            4842917,
+            4798875,
+            4858542,
+            4883417,
+            4922208,
+            4898625
+          ],
+          "control": [
+            5263000,
+            5161750,
+            5199500,
+            5107459,
+            5118542,
+            5089584,
+            5076833,
+            5053750
+          ]
+        },
+        {
+          "control": [
+            5312625,
+            5110375,
+            5103709,
+            5071000,
+            5103708,
+            5071791,
+            5078000,
+            5059084
+          ],
+          "candidate": [
+            4907000,
+            4819542,
+            4797208,
+            4784500,
+            4768375,
+            4751875,
+            4792208,
+            4786375
+          ]
+        },
+        {
+          "candidate": [
+            4881625,
+            4789500,
+            4799084,
+            4796708,
+            5154041,
+            5182167,
+            4890375,
+            4829917
+          ],
+          "control": [
+            5302042,
+            5219833,
+            5140500,
+            5091833,
+            5158625,
+            5173125,
+            5118042,
+            5134375
+          ]
+        },
+        {
+          "control": [
+            5206125,
+            5126167,
+            5101750,
+            5106917,
+            5106625,
+            5114125,
+            5125458,
+            5153583
+          ],
+          "candidate": [
+            4962500,
+            4806375,
+            4827208,
+            4802916,
+            4794625,
+            4768375,
+            4766667,
+            4755208
+          ]
+        },
+        {
+          "candidate": [
+            4922625,
+            4866459,
+            4791666,
+            4799750,
+            4756625,
+            4758375,
+            4742167,
+            4747375
+          ],
+          "control": [
+            5268042,
+            5276958,
+            5182375,
+            5070583,
+            5071125,
+            5162750,
+            5098375,
+            5074708
+          ]
+        },
+        {
+          "control": [
+            5285959,
+            5160459,
+            5152042,
+            5111917,
+            5129416,
+            5139334,
+            5079209,
+            5060625
+          ],
+          "candidate": [
+            4900042,
+            4824791,
+            4793333,
+            4781666,
+            4776417,
+            4752583,
+            4772875,
+            4729625
+          ]
+        },
+        {
+          "control": [
+            5266041,
+            5310375,
+            5433667,
+            5380209,
+            5136542,
+            5074833,
+            5041458,
+            5030208
+          ],
+          "candidate": [
+            4971834,
+            4816625,
+            4780334,
+            4759916,
+            4771791,
+            4757875,
+            4736500,
+            4781541
+          ]
+        },
+        {
+          "candidate": [
+            5088583,
+            4901916,
+            4797709,
+            4805250,
+            4784542,
+            4784417,
+            4765750,
+            4768500
+          ],
+          "control": [
+            5241625,
+            5090083,
+            5085417,
+            5062791,
+            5166500,
+            5102708,
+            5094167,
+            5076291
+          ]
+        },
+        {
+          "control": [
+            5211791,
+            5157417,
+            5130834,
+            5157500,
+            5088208,
+            5050583,
+            5135083,
+            5108167
+          ],
+          "candidate": [
+            4894458,
+            4753083,
+            4766208,
+            4775084,
+            4809875,
+            4771667,
+            4713292,
+            4715333
+          ]
+        },
+        {
+          "candidate": [
+            4844250,
+            4767333,
+            4739375,
+            4757875,
+            4971958,
+            5295958,
+            5128750,
+            5022666
+          ],
+          "control": [
+            6353000,
+            5772583,
+            5840458,
+            6267250,
+            5868208,
+            6002459,
+            5885750,
+            5312625
+          ]
+        },
+        {
+          "control": [
+            5277708,
+            5183916,
+            5136750,
+            5117000,
+            5098875,
+            5192500,
+            5154083,
+            5115000
+          ],
+          "candidate": [
+            4857750,
+            4883625,
+            4736209,
+            4713791,
+            4751791,
+            4734958,
+            4731750,
+            4725542
+          ]
+        },
+        {
+          "candidate": [
+            4894250,
+            4798417,
+            4821125,
+            4750416,
+            4762209,
+            4755167,
+            4722334,
+            4738667
+          ],
+          "control": [
+            5241667,
+            5167875,
+            5121500,
+            5081208,
+            5085250,
+            5096667,
+            5217583,
+            5088541
+          ]
+        },
+        {
+          "control": [
+            5198625,
+            5132250,
+            5092834,
+            5067917,
+            5046375,
+            5044042,
+            5058291,
+            5085500
+          ],
+          "candidate": [
+            4867667,
+            4814000,
+            4752541,
+            4768459,
+            4707291,
+            4754500,
+            4736250,
+            4703375
+          ]
+        },
+        {
+          "candidate": [
+            4967000,
+            4818500,
+            4790500,
+            4753709,
+            4727375,
+            4740250,
+            4738000,
+            4739709
+          ],
+          "control": [
+            5223333,
+            5144542,
+            5075959,
+            5118500,
+            5117167,
+            5066292,
+            5061292,
+            5107542
+          ]
+        },
+        {
+          "control": [
+            5279833,
+            5113750,
+            5046125,
+            5088917,
+            5067917,
+            5039625,
+            5034916,
+            5017875
+          ],
+          "candidate": [
+            4835375,
+            4714625,
+            4746042,
+            4740209,
+            4768458,
+            4871583,
+            5874375,
+            4773333
+          ]
+        },
+        {
+          "candidate": [
+            4876708,
+            5091875,
+            4970667,
+            4994958,
+            4840208,
+            4772792,
+            4770333,
+            4763541
+          ],
+          "control": [
+            5216584,
+            5160250,
+            5087250,
+            5096292,
+            5056000,
+            5067167,
+            5097709,
+            5079542
+          ]
+        },
+        {
+          "control": [
+            5204709,
+            5345500,
+            5091125,
+            5119875,
+            5135458,
+            5118750,
+            5112542,
+            5074125
+          ],
+          "candidate": [
+            5121334,
+            4835042,
+            4794792,
+            5038250,
+            4765292,
+            4726250,
+            4749667,
+            4764875
+          ]
+        },
+        {
+          "candidate": [
+            4954833,
+            4860584,
+            4835250,
+            4841542,
+            5209833,
+            4920625,
+            4760083,
+            4779833
+          ],
+          "control": [
+            5256500,
+            5155583,
+            5118000,
+            5160792,
+            5306917,
+            5105125,
+            5068083,
+            5109791
+          ]
+        },
+        {
+          "candidate": [
+            4912791,
+            4827292,
+            4801833,
+            4819458,
+            4759708,
+            4776000,
+            4776209,
+            4803333
+          ],
+          "control": [
+            5336000,
+            5337375,
+            5646958,
+            5323083,
+            5286541,
+            5971125,
+            5190083,
+            5149208
+          ]
+        },
+        {
+          "control": [
+            5251292,
+            5172792,
+            5120292,
+            5161417,
+            5123000,
+            5141917,
+            5122417,
+            5091000
+          ],
+          "candidate": [
+            4871042,
+            4813667,
+            4778209,
+            4926209,
+            4914042,
+            5021542,
+            4857000,
+            4786041
+          ]
+        },
+        {
+          "candidate": [
+            4892958,
+            4853500,
+            4864000,
+            5219708,
+            4882125,
+            4789000,
+            4786541,
+            4842209
+          ],
+          "control": [
+            5329209,
+            5275833,
+            5248916,
+            5141166,
+            5113083,
+            5101209,
+            5127500,
+            5104417
+          ]
+        },
+        {
+          "control": [
+            5404417,
+            5462125,
+            5896042,
+            5306500,
+            5245916,
+            5174125,
+            5133417,
+            5250291
+          ],
+          "candidate": [
+            5002500,
+            4885125,
+            4865917,
+            4862667,
+            4853791,
+            5153458,
+            4884208,
+            4790416
+          ]
+        }
+      ]
+    },
+    "raw": {
+      "summary": {
+        "artifact_sha256": "c8b2c6f4f54b067bf32811c4574dd2c37e1095898dcceb1284caf75d56570878",
+        "source_sha256": "c109888e5654de5647f7ab5bff8a2f915ab5c99cbad5f11c1b85feee05e3f806",
+        "config_sha256": "7e4cfa663a1ec0811e6872ad56d1ad2cc80c7e30d3e4bae906fa406d2df095c4",
+        "binary_sha256": {
+          "control": "1e59c4d131a92b6d4f2ebeda4b83f07b46e5f0bb766047a84d035a7a1992650a",
+          "candidate": "b54aaee81e84ce18f7e16c28c395862144900ac169c07b99d8ceec6e5ff980a8"
+        },
+        "unit": "ns",
+        "control_block_median": 4087208.5,
+        "candidate_block_median": 3831219.0,
+        "paired_diff_ns": -250021.0,
+        "paired_ratio": 0.9387920165935579,
+        "paired_ratio_bootstrap_95": [
+          0.9332784741784855,
+          0.9436031505300158
+        ],
+        "blocks": 16,
+        "batch": 8
+      },
+      "paired_samples": [
+        {
+          "candidate": [
+            3966959,
+            3841250,
+            3813750,
+            3804959,
+            3807250,
+            3801125,
+            3852667,
+            3983916
+          ],
+          "control": [
+            4281000,
+            4054416,
+            4048042,
+            4017458,
+            4013083,
+            3994125,
+            4026125,
+            4021959
+          ]
+        },
+        {
+          "control": [
+            4135333,
+            4022250,
+            4009584,
+            4046958,
+            4045250,
+            4008625,
+            4000625,
+            3999250
+          ],
+          "candidate": [
+            3880209,
+            3859500,
+            3849333,
+            3826791,
+            3816917,
+            3764542,
+            3832250,
+            3800125
+          ]
+        },
+        {
+          "candidate": [
+            3919292,
+            3883000,
+            4237417,
+            3914417,
+            3996917,
+            3838458,
+            3821250,
+            3800084
+          ],
+          "control": [
+            4146375,
+            4046959,
+            3990333,
+            4040667,
+            3987917,
+            3981542,
+            3964542,
+            3963042
+          ]
+        },
+        {
+          "control": [
+            4127833,
+            4051583,
+            4002334,
+            4105667,
+            3982042,
+            3974666,
+            3974791,
+            4024125
+          ],
+          "candidate": [
+            3835167,
+            3761333,
+            3737541,
+            3751917,
+            3798167,
+            3836292,
+            3801458,
+            3775625
+          ]
+        },
+        {
+          "candidate": [
+            3891917,
+            3785584,
+            3812416,
+            3765041,
+            3758333,
+            3750209,
+            3776167,
+            3760083
+          ],
+          "control": [
+            4217500,
+            4306000,
+            4156583,
+            4063959,
+            4061875,
+            4079000,
+            4037917,
+            4103708
+          ]
+        },
+        {
+          "control": [
+            4224916,
+            4099250,
+            4076625,
+            4073500,
+            4070042,
+            4063250,
+            4054041,
+            4041875
+          ],
+          "candidate": [
+            3973125,
+            3838917,
+            3820292,
+            3852625,
+            3880417,
+            3793583,
+            3785875,
+            3826917
+          ]
+        },
+        {
+          "candidate": [
+            3970459,
+            3878541,
+            3866458,
+            3825667,
+            4331125,
+            3995916,
+            3888125,
+            3820833
+          ],
+          "control": [
+            4227542,
+            4196542,
+            4142292,
+            4125208,
+            4060834,
+            4228875,
+            4179625,
+            4025000
+          ]
+        },
+        {
+          "control": [
+            4212417,
+            4117166,
+            4054416,
+            4110792,
+            4179584,
+            4076583,
+            4097500,
+            4071458
+          ],
+          "candidate": [
+            4077000,
+            3857375,
+            3876292,
+            3788667,
+            3858542,
+            3850500,
+            3762958,
+            3785583
+          ]
+        },
+        {
+          "control": [
+            4208583,
+            4109291,
+            4139667,
+            4113125,
+            4093000,
+            4275750,
+            4172125,
+            4084875
+          ],
+          "candidate": [
+            3948958,
+            3880833,
+            3806792,
+            3812334,
+            3822459,
+            3863208,
+            3820417,
+            3836375
+          ]
+        },
+        {
+          "candidate": [
+            3936875,
+            3926375,
+            3828125,
+            3835167,
+            3830917,
+            3788750,
+            3798917,
+            3780417
+          ],
+          "control": [
+            4236166,
+            4105417,
+            4127125,
+            4083042,
+            4083084,
+            4062083,
+            4071875,
+            4028959
+          ]
+        },
+        {
+          "control": [
+            4203250,
+            4231084,
+            4204208,
+            4172292,
+            4175708,
+            4173416,
+            4192584,
+            4189667
+          ],
+          "candidate": [
+            4041959,
+            3940417,
+            3928708,
+            3943208,
+            3873667,
+            3782667,
+            3777583,
+            3821083
+          ]
+        },
+        {
+          "candidate": [
+            3944584,
+            3915208,
+            3875709,
+            3867125,
+            3870916,
+            3849959,
+            3832042,
+            3791625
+          ],
+          "control": [
+            4262875,
+            4177209,
+            4138375,
+            4122333,
+            4105542,
+            4125709,
+            4079792,
+            4007166
+          ]
+        },
+        {
+          "control": [
+            4214833,
+            4126250,
+            4158042,
+            4116167,
+            4111666,
+            4113333,
+            4084583,
+            4084292
+          ],
+          "candidate": [
+            3978791,
+            3884583,
+            3836125,
+            3851583,
+            3786084,
+            3755209,
+            3786000,
+            3799625
+          ]
+        },
+        {
+          "candidate": [
+            3936625,
+            3876708,
+            3842666,
+            3889167,
+            3872792,
+            3841750,
+            3823583,
+            3871083
+          ],
+          "control": [
+            4256625,
+            4143667,
+            4113833,
+            4186667,
+            4086666,
+            4079291,
+            4117250,
+            4123417
+          ]
+        },
+        {
+          "control": [
+            4271625,
+            4170125,
+            4084459,
+            4029625,
+            4006167,
+            4081750,
+            4062667,
+            4057000
+          ],
+          "candidate": [
+            3941375,
+            3873792,
+            3826083,
+            3862541,
+            3801125,
+            3867125,
+            3823125,
+            3803667
+          ]
+        },
+        {
+          "candidate": [
+            3974000,
+            3863833,
+            3842791,
+            3841625,
+            3758167,
+            3766125,
+            3749708,
+            3789833
+          ],
+          "control": [
+            4207791,
+            4118167,
+            4045625,
+            4048542,
+            4061708,
+            4062375,
+            4097917,
+            4068750
+          ]
+        }
+      ]
+    }
+  },
+  "allocator_pairs": {
+    "sample": {
+      "control": [
+        {
+          "total_ms": 17.675166,
+          "Read source and launch config": 1.583,
+          "Build function catalog": 1.099,
+          "Create compiler": 0.074,
+          "Compile Mech source": 5.248,
+          "Lower and compile Cranelift JIT": 2.175,
+          "Create hosted runtime": 0.074,
+          "Read stdin, execute and publish": 0.79
+        },
+        {
+          "total_ms": 17.631208,
+          "Read source and launch config": 1.603,
+          "Build function catalog": 1.098,
+          "Create compiler": 0.079,
+          "Compile Mech source": 5.295,
+          "Lower and compile Cranelift JIT": 2.199,
+          "Create hosted runtime": 0.075,
+          "Read stdin, execute and publish": 0.77
+        },
+        {
+          "total_ms": 17.708333,
+          "Read source and launch config": 1.595,
+          "Build function catalog": 1.085,
+          "Create compiler": 0.076,
+          "Compile Mech source": 5.287,
+          "Lower and compile Cranelift JIT": 2.178,
+          "Create hosted runtime": 0.074,
+          "Read stdin, execute and publish": 0.757
+        },
+        {
+          "total_ms": 17.716834,
+          "Read source and launch config": 1.592,
+          "Build function catalog": 1.081,
+          "Create compiler": 0.073,
+          "Compile Mech source": 5.27,
+          "Lower and compile Cranelift JIT": 2.218,
+          "Create hosted runtime": 0.078,
+          "Read stdin, execute and publish": 0.817
+        },
+        {
+          "total_ms": 17.784291,
+          "Read source and launch config": 1.601,
+          "Build function catalog": 1.074,
+          "Create compiler": 0.071,
+          "Compile Mech source": 5.173,
+          "Lower and compile Cranelift JIT": 2.16,
+          "Create hosted runtime": 0.074,
+          "Read stdin, execute and publish": 0.751
+        },
+        {
+          "total_ms": 18.104375,
+          "Read source and launch config": 1.598,
+          "Build function catalog": 1.145,
+          "Create compiler": 0.077,
+          "Compile Mech source": 5.285,
+          "Lower and compile Cranelift JIT": 2.206,
+          "Create hosted runtime": 0.077,
+          "Read stdin, execute and publish": 0.769
+        },
+        {
+          "total_ms": 18.444209,
+          "Read source and launch config": 1.641,
+          "Build function catalog": 1.121,
+          "Create compiler": 0.08,
+          "Compile Mech source": 5.425,
+          "Lower and compile Cranelift JIT": 2.233,
+          "Create hosted runtime": 0.081,
+          "Read stdin, execute and publish": 0.821
+        },
+        {
+          "total_ms": 18.991958,
+          "Read source and launch config": 1.741,
+          "Build function catalog": 1.273,
+          "Create compiler": 0.092,
+          "Compile Mech source": 5.768,
+          "Lower and compile Cranelift JIT": 2.393,
+          "Create hosted runtime": 0.093,
+          "Read stdin, execute and publish": 0.947
+        },
+        {
+          "total_ms": 17.00625,
+          "Read source and launch config": 1.583,
+          "Build function catalog": 1.059,
+          "Create compiler": 0.083,
+          "Compile Mech source": 5.252,
+          "Lower and compile Cranelift JIT": 2.206,
+          "Create hosted runtime": 0.078,
+          "Read stdin, execute and publish": 0.75
+        },
+        {
+          "total_ms": 16.893458,
+          "Read source and launch config": 1.558,
+          "Build function catalog": 1.055,
+          "Create compiler": 0.079,
+          "Compile Mech source": 5.312,
+          "Lower and compile Cranelift JIT": 2.149,
+          "Create hosted runtime": 0.072,
+          "Read stdin, execute and publish": 0.726
+        },
+        {
+          "total_ms": 17.0615,
+          "Read source and launch config": 1.564,
+          "Build function catalog": 1.06,
+          "Create compiler": 0.082,
+          "Compile Mech source": 5.289,
+          "Lower and compile Cranelift JIT": 2.171,
+          "Create hosted runtime": 0.074,
+          "Read stdin, execute and publish": 0.751
+        },
+        {
+          "total_ms": 17.131625,
+          "Read source and launch config": 1.577,
+          "Build function catalog": 1.083,
+          "Create compiler": 0.082,
+          "Compile Mech source": 5.262,
+          "Lower and compile Cranelift JIT": 2.158,
+          "Create hosted runtime": 0.073,
+          "Read stdin, execute and publish": 0.763
+        },
+        {
+          "total_ms": 17.425042,
+          "Read source and launch config": 1.58,
+          "Build function catalog": 1.09,
+          "Create compiler": 0.076,
+          "Compile Mech source": 5.281,
+          "Lower and compile Cranelift JIT": 2.172,
+          "Create hosted runtime": 0.075,
+          "Read stdin, execute and publish": 0.772
+        },
+        {
+          "total_ms": 17.854834,
+          "Read source and launch config": 1.589,
+          "Build function catalog": 1.085,
+          "Create compiler": 0.073,
+          "Compile Mech source": 5.294,
+          "Lower and compile Cranelift JIT": 2.202,
+          "Create hosted runtime": 0.076,
+          "Read stdin, execute and publish": 0.831
+        },
+        {
+          "total_ms": 18.076375,
+          "Read source and launch config": 1.589,
+          "Build function catalog": 1.071,
+          "Create compiler": 0.074,
+          "Compile Mech source": 5.698,
+          "Lower and compile Cranelift JIT": 2.298,
+          "Create hosted runtime": 0.086,
+          "Read stdin, execute and publish": 0.849
+        },
+        {
+          "total_ms": 19.380666,
+          "Read source and launch config": 1.765,
+          "Build function catalog": 1.128,
+          "Create compiler": 0.078,
+          "Compile Mech source": 5.953,
+          "Lower and compile Cranelift JIT": 2.446,
+          "Create hosted runtime": 0.092,
+          "Read stdin, execute and publish": 1.122
+        },
+        {
+          "total_ms": 18.386792,
+          "Read source and launch config": 1.623,
+          "Build function catalog": 1.097,
+          "Create compiler": 0.079,
+          "Compile Mech source": 5.499,
+          "Lower and compile Cranelift JIT": 2.265,
+          "Create hosted runtime": 0.084,
+          "Read stdin, execute and publish": 0.807
+        },
+        {
+          "total_ms": 18.843959,
+          "Read source and launch config": 1.667,
+          "Build function catalog": 1.103,
+          "Create compiler": 0.074,
+          "Compile Mech source": 5.35,
+          "Lower and compile Cranelift JIT": 2.343,
+          "Create hosted runtime": 0.085,
+          "Read stdin, execute and publish": 0.85
+        },
+        {
+          "total_ms": 18.56225,
+          "Read source and launch config": 1.742,
+          "Build function catalog": 1.094,
+          "Create compiler": 0.084,
+          "Compile Mech source": 5.805,
+          "Lower and compile Cranelift JIT": 2.402,
+          "Create hosted runtime": 0.08,
+          "Read stdin, execute and publish": 0.846
+        },
+        {
+          "total_ms": 18.654709,
+          "Read source and launch config": 1.728,
+          "Build function catalog": 1.101,
+          "Create compiler": 0.081,
+          "Compile Mech source": 5.627,
+          "Lower and compile Cranelift JIT": 2.319,
+          "Create hosted runtime": 0.086,
+          "Read stdin, execute and publish": 0.816
+        },
+        {
+          "total_ms": 18.17525,
+          "Read source and launch config": 1.809,
+          "Build function catalog": 1.095,
+          "Create compiler": 0.081,
+          "Compile Mech source": 5.406,
+          "Lower and compile Cranelift JIT": 2.184,
+          "Create hosted runtime": 0.077,
+          "Read stdin, execute and publish": 0.763
+        },
+        {
+          "total_ms": 18.504709,
+          "Read source and launch config": 1.639,
+          "Build function catalog": 1.098,
+          "Create compiler": 0.076,
+          "Compile Mech source": 5.42,
+          "Lower and compile Cranelift JIT": 2.237,
+          "Create hosted runtime": 0.078,
+          "Read stdin, execute and publish": 0.774
+        },
+        {
+          "total_ms": 28.758959,
+          "Read source and launch config": 2.72,
+          "Build function catalog": 2.369,
+          "Create compiler": 0.084,
+          "Compile Mech source": 5.267,
+          "Lower and compile Cranelift JIT": 2.185,
+          "Create hosted runtime": 0.076,
+          "Read stdin, execute and publish": 0.759
+        },
+        {
+          "total_ms": 27.551583,
+          "Read source and launch config": 3.111,
+          "Build function catalog": 2.49,
+          "Create compiler": 0.103,
+          "Compile Mech source": 5.362,
+          "Lower and compile Cranelift JIT": 2.19,
+          "Create hosted runtime": 0.079,
+          "Read stdin, execute and publish": 0.769
+        },
+        {
+          "total_ms": 23.790708,
+          "Read source and launch config": 3.26,
+          "Build function catalog": 1.089,
+          "Create compiler": 0.078,
+          "Compile Mech source": 5.323,
+          "Lower and compile Cranelift JIT": 2.218,
+          "Create hosted runtime": 0.093,
+          "Read stdin, execute and publish": 0.793
+        },
+        {
+          "total_ms": 107.3395,
+          "Read source and launch config": 3.174,
+          "Build function catalog": 28.205,
+          "Create compiler": 0.197,
+          "Compile Mech source": 17.562,
+          "Lower and compile Cranelift JIT": 2.258,
+          "Create hosted runtime": 0.081,
+          "Read stdin, execute and publish": 0.779
+        },
+        {
+          "total_ms": 37.366875,
+          "Read source and launch config": 2.942,
+          "Build function catalog": 2.478,
+          "Create compiler": 0.155,
+          "Compile Mech source": 12.77,
+          "Lower and compile Cranelift JIT": 2.27,
+          "Create hosted runtime": 0.082,
+          "Read stdin, execute and publish": 0.811
+        },
+        {
+          "total_ms": 32.512583,
+          "Read source and launch config": 3.167,
+          "Build function catalog": 2.381,
+          "Create compiler": 0.162,
+          "Compile Mech source": 11.756,
+          "Lower and compile Cranelift JIT": 2.18,
+          "Create hosted runtime": 0.079,
+          "Read stdin, execute and publish": 0.763
+        },
+        {
+          "total_ms": 32.387875,
+          "Read source and launch config": 1.623,
+          "Build function catalog": 6.035,
+          "Create compiler": 0.177,
+          "Compile Mech source": 11.952,
+          "Lower and compile Cranelift JIT": 2.207,
+          "Create hosted runtime": 0.077,
+          "Read stdin, execute and publish": 0.774
+        },
+        {
+          "total_ms": 22.159708,
+          "Read source and launch config": 1.632,
+          "Build function catalog": 2.524,
+          "Create compiler": 0.099,
+          "Compile Mech source": 5.404,
+          "Lower and compile Cranelift JIT": 2.187,
+          "Create hosted runtime": 0.078,
+          "Read stdin, execute and publish": 0.769
+        },
+        {
+          "total_ms": 18.934334,
+          "Read source and launch config": 1.663,
+          "Build function catalog": 1.171,
+          "Create compiler": 0.084,
+          "Compile Mech source": 5.464,
+          "Lower and compile Cranelift JIT": 2.245,
+          "Create hosted runtime": 0.084,
+          "Read stdin, execute and publish": 0.792
+        },
+        {
+          "total_ms": 18.005375,
+          "Read source and launch config": 1.6,
+          "Build function catalog": 1.095,
+          "Create compiler": 0.077,
+          "Compile Mech source": 5.299,
+          "Lower and compile Cranelift JIT": 2.173,
+          "Create hosted runtime": 0.075,
+          "Read stdin, execute and publish": 0.75
+        },
+        {
+          "total_ms": 17.818333,
+          "Read source and launch config": 1.591,
+          "Build function catalog": 1.093,
+          "Create compiler": 0.079,
+          "Compile Mech source": 5.249,
+          "Lower and compile Cranelift JIT": 2.209,
+          "Create hosted runtime": 0.076,
+          "Read stdin, execute and publish": 0.757
+        },
+        {
+          "total_ms": 18.106542,
+          "Read source and launch config": 1.635,
+          "Build function catalog": 1.068,
+          "Create compiler": 0.072,
+          "Compile Mech source": 5.199,
+          "Lower and compile Cranelift JIT": 2.189,
+          "Create hosted runtime": 0.076,
+          "Read stdin, execute and publish": 0.783
+        },
+        {
+          "total_ms": 26.481833,
+          "Read source and launch config": 1.626,
+          "Build function catalog": 1.133,
+          "Create compiler": 0.08,
+          "Compile Mech source": 9.911,
+          "Lower and compile Cranelift JIT": 4.881,
+          "Create hosted runtime": 0.196,
+          "Read stdin, execute and publish": 1.689
+        },
+        {
+          "total_ms": 22.520917,
+          "Read source and launch config": 1.925,
+          "Build function catalog": 1.152,
+          "Create compiler": 0.084,
+          "Compile Mech source": 6.242,
+          "Lower and compile Cranelift JIT": 2.488,
+          "Create hosted runtime": 0.082,
+          "Read stdin, execute and publish": 0.861
+        }
+      ],
+      "candidate": [
+        {
+          "total_ms": 17.235958,
+          "Read source and launch config": 1.486,
+          "Build function catalog": 1.257,
+          "Create compiler": 0.073,
+          "Compile Mech source": 4.643,
+          "Lower and compile Cranelift JIT": 2.074,
+          "Create hosted runtime": 0.07,
+          "Read stdin, execute and publish": 0.662
+        },
+        {
+          "total_ms": 17.6955,
+          "Read source and launch config": 1.472,
+          "Build function catalog": 1.449,
+          "Create compiler": 0.076,
+          "Compile Mech source": 4.739,
+          "Lower and compile Cranelift JIT": 2.08,
+          "Create hosted runtime": 0.073,
+          "Read stdin, execute and publish": 0.669
+        },
+        {
+          "total_ms": 17.210417,
+          "Read source and launch config": 1.521,
+          "Build function catalog": 1.214,
+          "Create compiler": 0.068,
+          "Compile Mech source": 4.603,
+          "Lower and compile Cranelift JIT": 2.058,
+          "Create hosted runtime": 0.066,
+          "Read stdin, execute and publish": 0.62
+        },
+        {
+          "total_ms": 17.859708,
+          "Read source and launch config": 1.474,
+          "Build function catalog": 1.224,
+          "Create compiler": 0.072,
+          "Compile Mech source": 4.594,
+          "Lower and compile Cranelift JIT": 2.105,
+          "Create hosted runtime": 0.07,
+          "Read stdin, execute and publish": 0.684
+        },
+        {
+          "total_ms": 17.384166,
+          "Read source and launch config": 1.519,
+          "Build function catalog": 1.231,
+          "Create compiler": 0.069,
+          "Compile Mech source": 4.622,
+          "Lower and compile Cranelift JIT": 2.093,
+          "Create hosted runtime": 0.07,
+          "Read stdin, execute and publish": 0.664
+        },
+        {
+          "total_ms": 16.90625,
+          "Read source and launch config": 1.471,
+          "Build function catalog": 1.208,
+          "Create compiler": 0.067,
+          "Compile Mech source": 4.569,
+          "Lower and compile Cranelift JIT": 2.097,
+          "Create hosted runtime": 0.069,
+          "Read stdin, execute and publish": 0.682
+        },
+        {
+          "total_ms": 17.29425,
+          "Read source and launch config": 1.488,
+          "Build function catalog": 1.284,
+          "Create compiler": 0.075,
+          "Compile Mech source": 4.669,
+          "Lower and compile Cranelift JIT": 2.071,
+          "Create hosted runtime": 0.067,
+          "Read stdin, execute and publish": 0.636
+        },
+        {
+          "total_ms": 17.105667,
+          "Read source and launch config": 1.498,
+          "Build function catalog": 1.215,
+          "Create compiler": 0.069,
+          "Compile Mech source": 4.602,
+          "Lower and compile Cranelift JIT": 2.077,
+          "Create hosted runtime": 0.068,
+          "Read stdin, execute and publish": 0.651
+        },
+        {
+          "total_ms": 17.211667,
+          "Read source and launch config": 1.471,
+          "Build function catalog": 1.227,
+          "Create compiler": 0.068,
+          "Compile Mech source": 4.638,
+          "Lower and compile Cranelift JIT": 2.057,
+          "Create hosted runtime": 0.069,
+          "Read stdin, execute and publish": 0.673
+        },
+        {
+          "total_ms": 16.619709,
+          "Read source and launch config": 1.481,
+          "Build function catalog": 1.187,
+          "Create compiler": 0.068,
+          "Compile Mech source": 4.622,
+          "Lower and compile Cranelift JIT": 2.044,
+          "Create hosted runtime": 0.067,
+          "Read stdin, execute and publish": 0.619
+        },
+        {
+          "total_ms": 16.507792,
+          "Read source and launch config": 1.447,
+          "Build function catalog": 1.203,
+          "Create compiler": 0.069,
+          "Compile Mech source": 4.613,
+          "Lower and compile Cranelift JIT": 2.049,
+          "Create hosted runtime": 0.067,
+          "Read stdin, execute and publish": 0.634
+        },
+        {
+          "total_ms": 16.517166,
+          "Read source and launch config": 1.468,
+          "Build function catalog": 1.211,
+          "Create compiler": 0.07,
+          "Compile Mech source": 4.602,
+          "Lower and compile Cranelift JIT": 2.042,
+          "Create hosted runtime": 0.069,
+          "Read stdin, execute and publish": 0.629
+        },
+        {
+          "total_ms": 17.369583,
+          "Read source and launch config": 1.519,
+          "Build function catalog": 1.236,
+          "Create compiler": 0.069,
+          "Compile Mech source": 4.708,
+          "Lower and compile Cranelift JIT": 2.136,
+          "Create hosted runtime": 0.067,
+          "Read stdin, execute and publish": 0.651
+        },
+        {
+          "total_ms": 19.158541,
+          "Read source and launch config": 1.657,
+          "Build function catalog": 1.323,
+          "Create compiler": 0.157,
+          "Compile Mech source": 5.897,
+          "Lower and compile Cranelift JIT": 2.125,
+          "Create hosted runtime": 0.07,
+          "Read stdin, execute and publish": 0.664
+        },
+        {
+          "total_ms": 17.34875,
+          "Read source and launch config": 1.541,
+          "Build function catalog": 1.254,
+          "Create compiler": 0.07,
+          "Compile Mech source": 4.653,
+          "Lower and compile Cranelift JIT": 2.103,
+          "Create hosted runtime": 0.076,
+          "Read stdin, execute and publish": 0.71
+        },
+        {
+          "total_ms": 17.410375,
+          "Read source and launch config": 1.582,
+          "Build function catalog": 1.244,
+          "Create compiler": 0.07,
+          "Compile Mech source": 4.726,
+          "Lower and compile Cranelift JIT": 2.158,
+          "Create hosted runtime": 0.084,
+          "Read stdin, execute and publish": 0.691
+        },
+        {
+          "total_ms": 17.789625,
+          "Read source and launch config": 1.49,
+          "Build function catalog": 1.292,
+          "Create compiler": 0.097,
+          "Compile Mech source": 4.937,
+          "Lower and compile Cranelift JIT": 2.099,
+          "Create hosted runtime": 0.084,
+          "Read stdin, execute and publish": 0.683
+        },
+        {
+          "total_ms": 17.857,
+          "Read source and launch config": 1.634,
+          "Build function catalog": 1.281,
+          "Create compiler": 0.074,
+          "Compile Mech source": 4.978,
+          "Lower and compile Cranelift JIT": 2.192,
+          "Create hosted runtime": 0.078,
+          "Read stdin, execute and publish": 0.739
+        },
+        {
+          "total_ms": 17.650875,
+          "Read source and launch config": 1.495,
+          "Build function catalog": 1.299,
+          "Create compiler": 0.072,
+          "Compile Mech source": 4.669,
+          "Lower and compile Cranelift JIT": 2.112,
+          "Create hosted runtime": 0.076,
+          "Read stdin, execute and publish": 0.696
+        },
+        {
+          "total_ms": 17.698959,
+          "Read source and launch config": 1.473,
+          "Build function catalog": 1.225,
+          "Create compiler": 0.071,
+          "Compile Mech source": 4.629,
+          "Lower and compile Cranelift JIT": 2.099,
+          "Create hosted runtime": 0.072,
+          "Read stdin, execute and publish": 0.687
+        },
+        {
+          "total_ms": 17.411292,
+          "Read source and launch config": 1.51,
+          "Build function catalog": 1.242,
+          "Create compiler": 0.069,
+          "Compile Mech source": 4.634,
+          "Lower and compile Cranelift JIT": 2.064,
+          "Create hosted runtime": 0.067,
+          "Read stdin, execute and publish": 0.647
+        },
+        {
+          "total_ms": 34.310125,
+          "Read source and launch config": 2.113,
+          "Build function catalog": 1.475,
+          "Create compiler": 0.151,
+          "Compile Mech source": 12.987,
+          "Lower and compile Cranelift JIT": 2.109,
+          "Create hosted runtime": 0.074,
+          "Read stdin, execute and publish": 0.691
+        },
+        {
+          "total_ms": 35.679459,
+          "Read source and launch config": 1.505,
+          "Build function catalog": 1.993,
+          "Create compiler": 0.166,
+          "Compile Mech source": 11.74,
+          "Lower and compile Cranelift JIT": 2.047,
+          "Create hosted runtime": 0.069,
+          "Read stdin, execute and publish": 0.632
+        },
+        {
+          "total_ms": 29.616041,
+          "Read source and launch config": 2.503,
+          "Build function catalog": 1.333,
+          "Create compiler": 0.139,
+          "Compile Mech source": 10.015,
+          "Lower and compile Cranelift JIT": 2.09,
+          "Create hosted runtime": 0.074,
+          "Read stdin, execute and publish": 0.68
+        },
+        {
+          "total_ms": 18.276708,
+          "Read source and launch config": 1.524,
+          "Build function catalog": 1.233,
+          "Create compiler": 0.073,
+          "Compile Mech source": 4.659,
+          "Lower and compile Cranelift JIT": 2.086,
+          "Create hosted runtime": 0.072,
+          "Read stdin, execute and publish": 0.686
+        },
+        {
+          "total_ms": 18.522625,
+          "Read source and launch config": 1.511,
+          "Build function catalog": 1.247,
+          "Create compiler": 0.069,
+          "Compile Mech source": 4.763,
+          "Lower and compile Cranelift JIT": 2.077,
+          "Create hosted runtime": 0.072,
+          "Read stdin, execute and publish": 0.683
+        },
+        {
+          "total_ms": 28.284,
+          "Read source and launch config": 2.647,
+          "Build function catalog": 2.644,
+          "Create compiler": 0.08,
+          "Compile Mech source": 4.647,
+          "Lower and compile Cranelift JIT": 2.055,
+          "Create hosted runtime": 0.069,
+          "Read stdin, execute and publish": 0.641
+        },
+        {
+          "total_ms": 35.108334,
+          "Read source and launch config": 2.567,
+          "Build function catalog": 1.424,
+          "Create compiler": 0.134,
+          "Compile Mech source": 12.685,
+          "Lower and compile Cranelift JIT": 2.098,
+          "Create hosted runtime": 0.078,
+          "Read stdin, execute and publish": 0.695
+        },
+        {
+          "total_ms": 26.474375,
+          "Read source and launch config": 2.609,
+          "Build function catalog": 2.543,
+          "Create compiler": 0.081,
+          "Compile Mech source": 4.8,
+          "Lower and compile Cranelift JIT": 2.078,
+          "Create hosted runtime": 0.075,
+          "Read stdin, execute and publish": 0.701
+        },
+        {
+          "total_ms": 30.123541,
+          "Read source and launch config": 2.56,
+          "Build function catalog": 1.353,
+          "Create compiler": 0.138,
+          "Compile Mech source": 11.177,
+          "Lower and compile Cranelift JIT": 2.065,
+          "Create hosted runtime": 0.074,
+          "Read stdin, execute and publish": 0.66
+        },
+        {
+          "total_ms": 19.178167,
+          "Read source and launch config": 1.535,
+          "Build function catalog": 1.428,
+          "Create compiler": 0.078,
+          "Compile Mech source": 4.824,
+          "Lower and compile Cranelift JIT": 2.115,
+          "Create hosted runtime": 0.071,
+          "Read stdin, execute and publish": 0.687
+        },
+        {
+          "total_ms": 17.333792,
+          "Read source and launch config": 1.494,
+          "Build function catalog": 1.234,
+          "Create compiler": 0.068,
+          "Compile Mech source": 4.63,
+          "Lower and compile Cranelift JIT": 2.065,
+          "Create hosted runtime": 0.07,
+          "Read stdin, execute and publish": 0.659
+        },
+        {
+          "total_ms": 17.253458,
+          "Read source and launch config": 1.476,
+          "Build function catalog": 1.229,
+          "Create compiler": 0.068,
+          "Compile Mech source": 4.641,
+          "Lower and compile Cranelift JIT": 2.09,
+          "Create hosted runtime": 0.068,
+          "Read stdin, execute and publish": 0.668
+        },
+        {
+          "total_ms": 17.225333,
+          "Read source and launch config": 1.482,
+          "Build function catalog": 1.242,
+          "Create compiler": 0.066,
+          "Compile Mech source": 4.697,
+          "Lower and compile Cranelift JIT": 2.077,
+          "Create hosted runtime": 0.07,
+          "Read stdin, execute and publish": 0.668
+        },
+        {
+          "total_ms": 23.406833,
+          "Read source and launch config": 2.071,
+          "Build function catalog": 1.357,
+          "Create compiler": 0.122,
+          "Compile Mech source": 5.305,
+          "Lower and compile Cranelift JIT": 2.221,
+          "Create hosted runtime": 0.086,
+          "Read stdin, execute and publish": 0.826
+        },
+        {
+          "total_ms": 22.09525,
+          "Read source and launch config": 1.82,
+          "Build function catalog": 1.636,
+          "Create compiler": 0.077,
+          "Compile Mech source": 6.144,
+          "Lower and compile Cranelift JIT": 2.549,
+          "Create hosted runtime": 0.086,
+          "Read stdin, execute and publish": 0.997
+        }
+      ]
+    },
+    "puzzle": {
+      "control": [
+        {
+          "total_ms": 17.807541,
+          "Read source and launch config": 1.601,
+          "Build function catalog": 1.094,
+          "Create compiler": 0.076,
+          "Compile Mech source": 5.305,
+          "Lower and compile Cranelift JIT": 2.207,
+          "Create hosted runtime": 0.078,
+          "Read stdin, execute and publish": 1.218
+        },
+        {
+          "total_ms": 18.474917,
+          "Read source and launch config": 1.611,
+          "Build function catalog": 1.069,
+          "Create compiler": 0.073,
+          "Compile Mech source": 5.271,
+          "Lower and compile Cranelift JIT": 2.188,
+          "Create hosted runtime": 0.075,
+          "Read stdin, execute and publish": 1.204
+        },
+        {
+          "total_ms": 18.437417,
+          "Read source and launch config": 1.632,
+          "Build function catalog": 1.081,
+          "Create compiler": 0.072,
+          "Compile Mech source": 5.315,
+          "Lower and compile Cranelift JIT": 2.212,
+          "Create hosted runtime": 0.075,
+          "Read stdin, execute and publish": 1.195
+        },
+        {
+          "total_ms": 18.1375,
+          "Read source and launch config": 1.638,
+          "Build function catalog": 1.089,
+          "Create compiler": 0.079,
+          "Compile Mech source": 5.304,
+          "Lower and compile Cranelift JIT": 2.179,
+          "Create hosted runtime": 0.075,
+          "Read stdin, execute and publish": 1.2
+        },
+        {
+          "total_ms": 18.299333,
+          "Read source and launch config": 1.581,
+          "Build function catalog": 1.122,
+          "Create compiler": 0.079,
+          "Compile Mech source": 5.315,
+          "Lower and compile Cranelift JIT": 2.18,
+          "Create hosted runtime": 0.075,
+          "Read stdin, execute and publish": 1.204
+        },
+        {
+          "total_ms": 19.118875,
+          "Read source and launch config": 1.72,
+          "Build function catalog": 1.21,
+          "Create compiler": 0.089,
+          "Compile Mech source": 5.443,
+          "Lower and compile Cranelift JIT": 2.175,
+          "Create hosted runtime": 0.075,
+          "Read stdin, execute and publish": 1.19
+        },
+        {
+          "total_ms": 21.702209,
+          "Read source and launch config": 2.114,
+          "Build function catalog": 1.357,
+          "Create compiler": 0.096,
+          "Compile Mech source": 6.264,
+          "Lower and compile Cranelift JIT": 2.495,
+          "Create hosted runtime": 0.143,
+          "Read stdin, execute and publish": 1.64
+        },
+        {
+          "total_ms": 18.3785,
+          "Read source and launch config": 1.618,
+          "Build function catalog": 1.113,
+          "Create compiler": 0.078,
+          "Compile Mech source": 5.241,
+          "Lower and compile Cranelift JIT": 2.18,
+          "Create hosted runtime": 0.075,
+          "Read stdin, execute and publish": 1.189
+        },
+        {
+          "total_ms": 17.577,
+          "Read source and launch config": 1.575,
+          "Build function catalog": 1.061,
+          "Create compiler": 0.082,
+          "Compile Mech source": 5.249,
+          "Lower and compile Cranelift JIT": 2.151,
+          "Create hosted runtime": 0.073,
+          "Read stdin, execute and publish": 1.158
+        },
+        {
+          "total_ms": 17.479333,
+          "Read source and launch config": 1.58,
+          "Build function catalog": 1.055,
+          "Create compiler": 0.081,
+          "Compile Mech source": 5.259,
+          "Lower and compile Cranelift JIT": 2.151,
+          "Create hosted runtime": 0.072,
+          "Read stdin, execute and publish": 1.147
+        },
+        {
+          "total_ms": 17.511958,
+          "Read source and launch config": 1.58,
+          "Build function catalog": 1.055,
+          "Create compiler": 0.084,
+          "Compile Mech source": 5.285,
+          "Lower and compile Cranelift JIT": 2.161,
+          "Create hosted runtime": 0.071,
+          "Read stdin, execute and publish": 1.151
+        },
+        {
+          "total_ms": 17.66375,
+          "Read source and launch config": 1.575,
+          "Build function catalog": 1.059,
+          "Create compiler": 0.083,
+          "Compile Mech source": 5.301,
+          "Lower and compile Cranelift JIT": 2.169,
+          "Create hosted runtime": 0.074,
+          "Read stdin, execute and publish": 1.16
+        },
+        {
+          "total_ms": 18.820875,
+          "Read source and launch config": 1.607,
+          "Build function catalog": 1.094,
+          "Create compiler": 0.077,
+          "Compile Mech source": 5.259,
+          "Lower and compile Cranelift JIT": 2.211,
+          "Create hosted runtime": 0.075,
+          "Read stdin, execute and publish": 1.215
+        },
+        {
+          "total_ms": 20.565458,
+          "Read source and launch config": 1.589,
+          "Build function catalog": 1.112,
+          "Create compiler": 0.163,
+          "Compile Mech source": 6.954,
+          "Lower and compile Cranelift JIT": 2.198,
+          "Create hosted runtime": 0.08,
+          "Read stdin, execute and publish": 1.21
+        },
+        {
+          "total_ms": 18.870708,
+          "Read source and launch config": 1.749,
+          "Build function catalog": 1.119,
+          "Create compiler": 0.081,
+          "Compile Mech source": 5.662,
+          "Lower and compile Cranelift JIT": 2.243,
+          "Create hosted runtime": 0.086,
+          "Read stdin, execute and publish": 1.264
+        },
+        {
+          "total_ms": 18.5945,
+          "Read source and launch config": 1.752,
+          "Build function catalog": 1.085,
+          "Create compiler": 0.08,
+          "Compile Mech source": 5.667,
+          "Lower and compile Cranelift JIT": 2.249,
+          "Create hosted runtime": 0.089,
+          "Read stdin, execute and publish": 1.264
+        },
+        {
+          "total_ms": 19.603167,
+          "Read source and launch config": 1.776,
+          "Build function catalog": 1.117,
+          "Create compiler": 0.078,
+          "Compile Mech source": 6.056,
+          "Lower and compile Cranelift JIT": 2.269,
+          "Create hosted runtime": 0.078,
+          "Read stdin, execute and publish": 1.33
+        },
+        {
+          "total_ms": 20.560833,
+          "Read source and launch config": 1.839,
+          "Build function catalog": 1.22,
+          "Create compiler": 0.09,
+          "Compile Mech source": 6.007,
+          "Lower and compile Cranelift JIT": 2.353,
+          "Create hosted runtime": 0.092,
+          "Read stdin, execute and publish": 1.411
+        },
+        {
+          "total_ms": 20.153417,
+          "Read source and launch config": 1.877,
+          "Build function catalog": 1.185,
+          "Create compiler": 0.084,
+          "Compile Mech source": 5.789,
+          "Lower and compile Cranelift JIT": 2.309,
+          "Create hosted runtime": 0.092,
+          "Read stdin, execute and publish": 1.262
+        },
+        {
+          "total_ms": 18.400084,
+          "Read source and launch config": 1.593,
+          "Build function catalog": 1.102,
+          "Create compiler": 0.078,
+          "Compile Mech source": 5.274,
+          "Lower and compile Cranelift JIT": 2.179,
+          "Create hosted runtime": 0.076,
+          "Read stdin, execute and publish": 1.227
+        },
+        {
+          "total_ms": 18.536125,
+          "Read source and launch config": 1.596,
+          "Build function catalog": 1.092,
+          "Create compiler": 0.075,
+          "Compile Mech source": 5.358,
+          "Lower and compile Cranelift JIT": 2.309,
+          "Create hosted runtime": 0.077,
+          "Read stdin, execute and publish": 1.321
+        },
+        {
+          "total_ms": 33.937125,
+          "Read source and launch config": 2.952,
+          "Build function catalog": 9.106,
+          "Create compiler": 0.163,
+          "Compile Mech source": 6.032,
+          "Lower and compile Cranelift JIT": 2.236,
+          "Create hosted runtime": 0.085,
+          "Read stdin, execute and publish": 1.263
+        },
+        {
+          "total_ms": 33.753791,
+          "Read source and launch config": 3.074,
+          "Build function catalog": 1.097,
+          "Create compiler": 0.163,
+          "Compile Mech source": 11.785,
+          "Lower and compile Cranelift JIT": 2.199,
+          "Create hosted runtime": 0.079,
+          "Read stdin, execute and publish": 1.18
+        },
+        {
+          "total_ms": 36.146084,
+          "Read source and launch config": 1.572,
+          "Build function catalog": 1.134,
+          "Create compiler": 0.17,
+          "Compile Mech source": 11.838,
+          "Lower and compile Cranelift JIT": 2.222,
+          "Create hosted runtime": 0.082,
+          "Read stdin, execute and publish": 1.221
+        },
+        {
+          "total_ms": 27.678125,
+          "Read source and launch config": 1.59,
+          "Build function catalog": 2.535,
+          "Create compiler": 0.165,
+          "Compile Mech source": 12.219,
+          "Lower and compile Cranelift JIT": 2.249,
+          "Create hosted runtime": 0.08,
+          "Read stdin, execute and publish": 1.199
+        },
+        {
+          "total_ms": 18.439083,
+          "Read source and launch config": 1.595,
+          "Build function catalog": 1.085,
+          "Create compiler": 0.076,
+          "Compile Mech source": 5.249,
+          "Lower and compile Cranelift JIT": 2.201,
+          "Create hosted runtime": 0.076,
+          "Read stdin, execute and publish": 1.214
+        },
+        {
+          "total_ms": 23.616834,
+          "Read source and launch config": 1.572,
+          "Build function catalog": 2.426,
+          "Create compiler": 0.099,
+          "Compile Mech source": 5.395,
+          "Lower and compile Cranelift JIT": 2.185,
+          "Create hosted runtime": 0.078,
+          "Read stdin, execute and publish": 1.182
+        },
+        {
+          "total_ms": 27.58575,
+          "Read source and launch config": 3.049,
+          "Build function catalog": 2.363,
+          "Create compiler": 0.102,
+          "Compile Mech source": 5.379,
+          "Lower and compile Cranelift JIT": 2.179,
+          "Create hosted runtime": 0.081,
+          "Read stdin, execute and publish": 1.199
+        },
+        {
+          "total_ms": 25.344125,
+          "Read source and launch config": 2.945,
+          "Build function catalog": 2.382,
+          "Create compiler": 0.084,
+          "Compile Mech source": 5.316,
+          "Lower and compile Cranelift JIT": 2.191,
+          "Create hosted runtime": 0.082,
+          "Read stdin, execute and publish": 1.216
+        },
+        {
+          "total_ms": 28.395125,
+          "Read source and launch config": 3.728,
+          "Build function catalog": 3.055,
+          "Create compiler": 0.133,
+          "Compile Mech source": 6.345,
+          "Lower and compile Cranelift JIT": 2.211,
+          "Create hosted runtime": 0.083,
+          "Read stdin, execute and publish": 1.251
+        },
+        {
+          "total_ms": 18.339416,
+          "Read source and launch config": 1.594,
+          "Build function catalog": 1.089,
+          "Create compiler": 0.077,
+          "Compile Mech source": 5.247,
+          "Lower and compile Cranelift JIT": 2.178,
+          "Create hosted runtime": 0.075,
+          "Read stdin, execute and publish": 1.201
+        },
+        {
+          "total_ms": 18.189,
+          "Read source and launch config": 1.589,
+          "Build function catalog": 1.088,
+          "Create compiler": 0.074,
+          "Compile Mech source": 5.222,
+          "Lower and compile Cranelift JIT": 2.203,
+          "Create hosted runtime": 0.089,
+          "Read stdin, execute and publish": 1.211
+        },
+        {
+          "total_ms": 18.017041,
+          "Read source and launch config": 1.586,
+          "Build function catalog": 1.1,
+          "Create compiler": 0.074,
+          "Compile Mech source": 5.223,
+          "Lower and compile Cranelift JIT": 2.168,
+          "Create hosted runtime": 0.073,
+          "Read stdin, execute and publish": 1.175
+        },
+        {
+          "total_ms": 18.156833,
+          "Read source and launch config": 1.61,
+          "Build function catalog": 1.132,
+          "Create compiler": 0.074,
+          "Compile Mech source": 5.28,
+          "Lower and compile Cranelift JIT": 2.197,
+          "Create hosted runtime": 0.076,
+          "Read stdin, execute and publish": 1.19
+        },
+        {
+          "total_ms": 36.640125,
+          "Read source and launch config": 3.577,
+          "Build function catalog": 2.681,
+          "Create compiler": 0.127,
+          "Compile Mech source": 11.803,
+          "Lower and compile Cranelift JIT": 4.2,
+          "Create hosted runtime": 0.096,
+          "Read stdin, execute and publish": 1.974
+        },
+        {
+          "total_ms": 22.130083,
+          "Read source and launch config": 2.18,
+          "Build function catalog": 1.21,
+          "Create compiler": 0.089,
+          "Compile Mech source": 6.521,
+          "Lower and compile Cranelift JIT": 2.621,
+          "Create hosted runtime": 0.1,
+          "Read stdin, execute and publish": 1.454
+        }
+      ],
+      "candidate": [
+        {
+          "total_ms": 17.153041,
+          "Read source and launch config": 1.487,
+          "Build function catalog": 1.237,
+          "Create compiler": 0.073,
+          "Compile Mech source": 4.661,
+          "Lower and compile Cranelift JIT": 2.111,
+          "Create hosted runtime": 0.071,
+          "Read stdin, execute and publish": 1.146
+        },
+        {
+          "total_ms": 17.859834,
+          "Read source and launch config": 1.471,
+          "Build function catalog": 1.226,
+          "Create compiler": 0.069,
+          "Compile Mech source": 4.653,
+          "Lower and compile Cranelift JIT": 2.093,
+          "Create hosted runtime": 0.066,
+          "Read stdin, execute and publish": 1.108
+        },
+        {
+          "total_ms": 18.227125,
+          "Read source and launch config": 1.487,
+          "Build function catalog": 1.323,
+          "Create compiler": 0.072,
+          "Compile Mech source": 4.713,
+          "Lower and compile Cranelift JIT": 2.109,
+          "Create hosted runtime": 0.071,
+          "Read stdin, execute and publish": 1.167
+        },
+        {
+          "total_ms": 17.426959,
+          "Read source and launch config": 1.496,
+          "Build function catalog": 1.237,
+          "Create compiler": 0.07,
+          "Compile Mech source": 4.673,
+          "Lower and compile Cranelift JIT": 2.058,
+          "Create hosted runtime": 0.069,
+          "Read stdin, execute and publish": 1.134
+        },
+        {
+          "total_ms": 17.905417,
+          "Read source and launch config": 1.586,
+          "Build function catalog": 1.261,
+          "Create compiler": 0.07,
+          "Compile Mech source": 4.66,
+          "Lower and compile Cranelift JIT": 2.098,
+          "Create hosted runtime": 0.071,
+          "Read stdin, execute and publish": 1.157
+        },
+        {
+          "total_ms": 17.586958,
+          "Read source and launch config": 1.48,
+          "Build function catalog": 1.239,
+          "Create compiler": 0.07,
+          "Compile Mech source": 4.622,
+          "Lower and compile Cranelift JIT": 2.048,
+          "Create hosted runtime": 0.07,
+          "Read stdin, execute and publish": 1.148
+        },
+        {
+          "total_ms": 17.718292,
+          "Read source and launch config": 1.493,
+          "Build function catalog": 1.218,
+          "Create compiler": 0.068,
+          "Compile Mech source": 4.565,
+          "Lower and compile Cranelift JIT": 2.042,
+          "Create hosted runtime": 0.092,
+          "Read stdin, execute and publish": 1.158
+        },
+        {
+          "total_ms": 18.961208,
+          "Read source and launch config": 1.475,
+          "Build function catalog": 1.237,
+          "Create compiler": 0.069,
+          "Compile Mech source": 4.639,
+          "Lower and compile Cranelift JIT": 2.053,
+          "Create hosted runtime": 0.071,
+          "Read stdin, execute and publish": 1.1
+        },
+        {
+          "total_ms": 18.161916,
+          "Read source and launch config": 1.535,
+          "Build function catalog": 1.28,
+          "Create compiler": 0.073,
+          "Compile Mech source": 4.705,
+          "Lower and compile Cranelift JIT": 2.095,
+          "Create hosted runtime": 0.074,
+          "Read stdin, execute and publish": 1.209
+        },
+        {
+          "total_ms": 17.180459,
+          "Read source and launch config": 1.501,
+          "Build function catalog": 1.209,
+          "Create compiler": 0.071,
+          "Compile Mech source": 4.655,
+          "Lower and compile Cranelift JIT": 2.054,
+          "Create hosted runtime": 0.076,
+          "Read stdin, execute and publish": 1.127
+        },
+        {
+          "total_ms": 16.991834,
+          "Read source and launch config": 1.48,
+          "Build function catalog": 1.214,
+          "Create compiler": 0.071,
+          "Compile Mech source": 4.625,
+          "Lower and compile Cranelift JIT": 2.063,
+          "Create hosted runtime": 0.068,
+          "Read stdin, execute and publish": 1.085
+        },
+        {
+          "total_ms": 17.048166,
+          "Read source and launch config": 1.487,
+          "Build function catalog": 1.225,
+          "Create compiler": 0.068,
+          "Compile Mech source": 4.602,
+          "Lower and compile Cranelift JIT": 2.039,
+          "Create hosted runtime": 0.068,
+          "Read stdin, execute and publish": 1.076
+        },
+        {
+          "total_ms": 17.423333,
+          "Read source and launch config": 1.471,
+          "Build function catalog": 1.235,
+          "Create compiler": 0.075,
+          "Compile Mech source": 4.725,
+          "Lower and compile Cranelift JIT": 2.089,
+          "Create hosted runtime": 0.072,
+          "Read stdin, execute and publish": 1.18
+        },
+        {
+          "total_ms": 17.732958,
+          "Read source and launch config": 1.475,
+          "Build function catalog": 1.254,
+          "Create compiler": 0.071,
+          "Compile Mech source": 4.644,
+          "Lower and compile Cranelift JIT": 2.089,
+          "Create hosted runtime": 0.072,
+          "Read stdin, execute and publish": 1.129
+        },
+        {
+          "total_ms": 18.26625,
+          "Read source and launch config": 1.598,
+          "Build function catalog": 1.281,
+          "Create compiler": 0.073,
+          "Compile Mech source": 5.017,
+          "Lower and compile Cranelift JIT": 2.132,
+          "Create hosted runtime": 0.071,
+          "Read stdin, execute and publish": 1.196
+        },
+        {
+          "total_ms": 18.141583,
+          "Read source and launch config": 1.589,
+          "Build function catalog": 1.259,
+          "Create compiler": 0.07,
+          "Compile Mech source": 4.984,
+          "Lower and compile Cranelift JIT": 2.164,
+          "Create hosted runtime": 0.072,
+          "Read stdin, execute and publish": 1.197
+        },
+        {
+          "total_ms": 18.42875,
+          "Read source and launch config": 1.751,
+          "Build function catalog": 1.269,
+          "Create compiler": 0.071,
+          "Compile Mech source": 4.999,
+          "Lower and compile Cranelift JIT": 2.152,
+          "Create hosted runtime": 0.073,
+          "Read stdin, execute and publish": 1.15
+        },
+        {
+          "total_ms": 18.313584,
+          "Read source and launch config": 1.548,
+          "Build function catalog": 1.33,
+          "Create compiler": 0.072,
+          "Compile Mech source": 5.016,
+          "Lower and compile Cranelift JIT": 2.124,
+          "Create hosted runtime": 0.076,
+          "Read stdin, execute and publish": 1.175
+        },
+        {
+          "total_ms": 18.301292,
+          "Read source and launch config": 1.527,
+          "Build function catalog": 1.277,
+          "Create compiler": 0.072,
+          "Compile Mech source": 4.808,
+          "Lower and compile Cranelift JIT": 2.19,
+          "Create hosted runtime": 0.082,
+          "Read stdin, execute and publish": 1.23
+        },
+        {
+          "total_ms": 20.161541,
+          "Read source and launch config": 1.508,
+          "Build function catalog": 1.27,
+          "Create compiler": 0.145,
+          "Compile Mech source": 5.732,
+          "Lower and compile Cranelift JIT": 2.12,
+          "Create hosted runtime": 0.077,
+          "Read stdin, execute and publish": 1.165
+        },
+        {
+          "total_ms": 18.143,
+          "Read source and launch config": 1.52,
+          "Build function catalog": 1.263,
+          "Create compiler": 0.071,
+          "Compile Mech source": 4.678,
+          "Lower and compile Cranelift JIT": 2.149,
+          "Create hosted runtime": 0.075,
+          "Read stdin, execute and publish": 1.135
+        },
+        {
+          "total_ms": 45.892,
+          "Read source and launch config": 1.488,
+          "Build function catalog": 6.025,
+          "Create compiler": 0.151,
+          "Compile Mech source": 11.434,
+          "Lower and compile Cranelift JIT": 2.078,
+          "Create hosted runtime": 0.068,
+          "Read stdin, execute and publish": 1.068
+        },
+        {
+          "total_ms": 26.831208,
+          "Read source and launch config": 2.41,
+          "Build function catalog": 2.467,
+          "Create compiler": 0.077,
+          "Compile Mech source": 4.669,
+          "Lower and compile Cranelift JIT": 2.052,
+          "Create hosted runtime": 0.07,
+          "Read stdin, execute and publish": 1.08
+        },
+        {
+          "total_ms": 33.095208,
+          "Read source and launch config": 1.512,
+          "Build function catalog": 1.293,
+          "Create compiler": 0.144,
+          "Compile Mech source": 12.007,
+          "Lower and compile Cranelift JIT": 2.075,
+          "Create hosted runtime": 0.072,
+          "Read stdin, execute and publish": 1.104
+        },
+        {
+          "total_ms": 25.329625,
+          "Read source and launch config": 2.657,
+          "Build function catalog": 2.581,
+          "Create compiler": 0.085,
+          "Compile Mech source": 4.735,
+          "Lower and compile Cranelift JIT": 2.091,
+          "Create hosted runtime": 0.073,
+          "Read stdin, execute and publish": 1.142
+        },
+        {
+          "total_ms": 17.748,
+          "Read source and launch config": 1.488,
+          "Build function catalog": 1.222,
+          "Create compiler": 0.067,
+          "Compile Mech source": 4.627,
+          "Lower and compile Cranelift JIT": 2.072,
+          "Create hosted runtime": 0.073,
+          "Read stdin, execute and publish": 1.164
+        },
+        {
+          "total_ms": 25.736708,
+          "Read source and launch config": 1.527,
+          "Build function catalog": 2.525,
+          "Create compiler": 0.082,
+          "Compile Mech source": 4.722,
+          "Lower and compile Cranelift JIT": 2.112,
+          "Create hosted runtime": 0.072,
+          "Read stdin, execute and publish": 1.109
+        },
+        {
+          "total_ms": 35.561416,
+          "Read source and launch config": 2.624,
+          "Build function catalog": 2.504,
+          "Create compiler": 0.146,
+          "Compile Mech source": 11.586,
+          "Lower and compile Cranelift JIT": 2.059,
+          "Create hosted runtime": 0.071,
+          "Read stdin, execute and publish": 1.073
+        },
+        {
+          "total_ms": 24.486834,
+          "Read source and launch config": 1.492,
+          "Build function catalog": 1.293,
+          "Create compiler": 0.14,
+          "Compile Mech source": 11.213,
+          "Lower and compile Cranelift JIT": 2.075,
+          "Create hosted runtime": 0.075,
+          "Read stdin, execute and publish": 1.095
+        },
+        {
+          "total_ms": 24.353083,
+          "Read source and launch config": 1.576,
+          "Build function catalog": 1.349,
+          "Create compiler": 0.228,
+          "Compile Mech source": 7.478,
+          "Lower and compile Cranelift JIT": 2.205,
+          "Create hosted runtime": 0.077,
+          "Read stdin, execute and publish": 1.188
+        },
+        {
+          "total_ms": 17.879042,
+          "Read source and launch config": 1.493,
+          "Build function catalog": 1.238,
+          "Create compiler": 0.073,
+          "Compile Mech source": 4.631,
+          "Lower and compile Cranelift JIT": 2.071,
+          "Create hosted runtime": 0.069,
+          "Read stdin, execute and publish": 1.139
+        },
+        {
+          "total_ms": 17.963292,
+          "Read source and launch config": 1.514,
+          "Build function catalog": 1.238,
+          "Create compiler": 0.071,
+          "Compile Mech source": 4.681,
+          "Lower and compile Cranelift JIT": 2.104,
+          "Create hosted runtime": 0.071,
+          "Read stdin, execute and publish": 1.168
+        },
+        {
+          "total_ms": 17.659834,
+          "Read source and launch config": 1.479,
+          "Build function catalog": 1.224,
+          "Create compiler": 0.069,
+          "Compile Mech source": 4.659,
+          "Lower and compile Cranelift JIT": 2.07,
+          "Create hosted runtime": 0.068,
+          "Read stdin, execute and publish": 1.163
+        },
+        {
+          "total_ms": 18.259083,
+          "Read source and launch config": 1.529,
+          "Build function catalog": 1.257,
+          "Create compiler": 0.071,
+          "Compile Mech source": 4.669,
+          "Lower and compile Cranelift JIT": 2.084,
+          "Create hosted runtime": 0.07,
+          "Read stdin, execute and publish": 1.175
+        },
+        {
+          "total_ms": 32.692666,
+          "Read source and launch config": 1.823,
+          "Build function catalog": 2.922,
+          "Create compiler": 0.176,
+          "Compile Mech source": 7.339,
+          "Lower and compile Cranelift JIT": 3.889,
+          "Create hosted runtime": 0.133,
+          "Read stdin, execute and publish": 1.726
+        },
+        {
+          "total_ms": 21.314084,
+          "Read source and launch config": 1.749,
+          "Build function catalog": 1.401,
+          "Create compiler": 0.081,
+          "Compile Mech source": 6.091,
+          "Lower and compile Cranelift JIT": 2.705,
+          "Create hosted runtime": 0.089,
+          "Read stdin, execute and publish": 1.53
+        }
+      ]
+    }
+  },
+  "baseline_eager_phases": {
+    "jit_profile": [
+      {
+        "wall": 21.083959,
+        "Read source and launch config": 1.778,
+        "Build function catalog": 3.313,
+        "Create compiler": 0.079,
+        "Compile Mech source": 5.597,
+        "Lower and compile Cranelift JIT": 2.347,
+        "Create hosted runtime": 0.075,
+        "Read stdin, execute and publish": 0.788,
+        "Outside phase timers": 7.106959
+      },
+      {
+        "wall": 20.038083,
+        "Read source and launch config": 1.792,
+        "Build function catalog": 3.36,
+        "Create compiler": 0.085,
+        "Compile Mech source": 5.579,
+        "Lower and compile Cranelift JIT": 2.364,
+        "Create hosted runtime": 0.078,
+        "Read stdin, execute and publish": 0.764,
+        "Outside phase timers": 6.016083
+      },
+      {
+        "wall": 20.555875,
+        "Read source and launch config": 1.832,
+        "Build function catalog": 3.432,
+        "Create compiler": 0.081,
+        "Compile Mech source": 5.626,
+        "Lower and compile Cranelift JIT": 2.371,
+        "Create hosted runtime": 0.079,
+        "Read stdin, execute and publish": 0.775,
+        "Outside phase timers": 6.359875000000001
+      },
+      {
+        "wall": 21.163708,
+        "Read source and launch config": 1.761,
+        "Build function catalog": 3.472,
+        "Create compiler": 0.084,
+        "Compile Mech source": 5.664,
+        "Lower and compile Cranelift JIT": 2.405,
+        "Create hosted runtime": 0.082,
+        "Read stdin, execute and publish": 0.778,
+        "Outside phase timers": 6.917708000000001
+      },
+      {
+        "wall": 20.858625,
+        "Read source and launch config": 1.85,
+        "Build function catalog": 3.364,
+        "Create compiler": 0.153,
+        "Compile Mech source": 5.607,
+        "Lower and compile Cranelift JIT": 2.409,
+        "Create hosted runtime": 0.079,
+        "Read stdin, execute and publish": 0.76,
+        "Outside phase timers": 6.636625
+      },
+      {
+        "wall": 19.953083,
+        "Read source and launch config": 1.748,
+        "Build function catalog": 3.451,
+        "Create compiler": 0.088,
+        "Compile Mech source": 5.6,
+        "Lower and compile Cranelift JIT": 2.35,
+        "Create hosted runtime": 0.078,
+        "Read stdin, execute and publish": 0.759,
+        "Outside phase timers": 5.879083
+      },
+      {
+        "wall": 26.225416,
+        "Read source and launch config": 1.785,
+        "Build function catalog": 3.435,
+        "Create compiler": 0.175,
+        "Compile Mech source": 9.384,
+        "Lower and compile Cranelift JIT": 2.406,
+        "Create hosted runtime": 0.078,
+        "Read stdin, execute and publish": 0.747,
+        "Outside phase timers": 8.215415999999998
+      },
+      {
+        "wall": 27.373915999999998,
+        "Read source and launch config": 1.787,
+        "Build function catalog": 3.409,
+        "Create compiler": 0.176,
+        "Compile Mech source": 10.848,
+        "Lower and compile Cranelift JIT": 2.722,
+        "Create hosted runtime": 0.086,
+        "Read stdin, execute and publish": 1.026,
+        "Outside phase timers": 7.319915999999996
+      },
+      {
+        "wall": 24.941542,
+        "Read source and launch config": 2.056,
+        "Build function catalog": 4.05,
+        "Create compiler": 0.122,
+        "Compile Mech source": 7.521,
+        "Lower and compile Cranelift JIT": 2.417,
+        "Create hosted runtime": 0.087,
+        "Read stdin, execute and publish": 0.895,
+        "Outside phase timers": 7.793541999999999
+      },
+      {
+        "wall": 24.377125,
+        "Read source and launch config": 2.201,
+        "Build function catalog": 3.798,
+        "Create compiler": 0.165,
+        "Compile Mech source": 7.881,
+        "Lower and compile Cranelift JIT": 2.499,
+        "Create hosted runtime": 0.087,
+        "Read stdin, execute and publish": 0.932,
+        "Outside phase timers": 6.814125000000001
+      },
+      {
+        "wall": 28.147875,
+        "Read source and launch config": 2.254,
+        "Build function catalog": 5.272,
+        "Create compiler": 0.164,
+        "Compile Mech source": 8.777,
+        "Lower and compile Cranelift JIT": 3.096,
+        "Create hosted runtime": 0.088,
+        "Read stdin, execute and publish": 1.1,
+        "Outside phase timers": 7.396874999999998
+      },
+      {
+        "wall": 32.985375,
+        "Read source and launch config": 2.597,
+        "Build function catalog": 5.039,
+        "Create compiler": 0.308,
+        "Compile Mech source": 9.199,
+        "Lower and compile Cranelift JIT": 3.712,
+        "Create hosted runtime": 0.091,
+        "Read stdin, execute and publish": 0.811,
+        "Outside phase timers": 11.228374999999996
+      },
+      {
+        "wall": 23.688084,
+        "Read source and launch config": 2.214,
+        "Build function catalog": 4.968,
+        "Create compiler": 0.163,
+        "Compile Mech source": 6.244,
+        "Lower and compile Cranelift JIT": 2.354,
+        "Create hosted runtime": 0.08,
+        "Read stdin, execute and publish": 0.767,
+        "Outside phase timers": 6.898084000000001
+      },
+      {
+        "wall": 22.791625,
+        "Read source and launch config": 1.777,
+        "Build function catalog": 3.442,
+        "Create compiler": 0.082,
+        "Compile Mech source": 5.568,
+        "Lower and compile Cranelift JIT": 2.703,
+        "Create hosted runtime": 0.177,
+        "Read stdin, execute and publish": 2.491,
+        "Outside phase timers": 6.551625000000001
+      },
+      {
+        "wall": 26.982958,
+        "Read source and launch config": 1.874,
+        "Build function catalog": 3.528,
+        "Create compiler": 0.18,
+        "Compile Mech source": 10.815,
+        "Lower and compile Cranelift JIT": 2.376,
+        "Create hosted runtime": 0.085,
+        "Read stdin, execute and publish": 0.81,
+        "Outside phase timers": 7.314958000000001
+      },
+      {
+        "wall": 29.875708,
+        "Read source and launch config": 2.713,
+        "Build function catalog": 3.453,
+        "Create compiler": 0.176,
+        "Compile Mech source": 12.174,
+        "Lower and compile Cranelift JIT": 2.443,
+        "Create hosted runtime": 0.097,
+        "Read stdin, execute and publish": 1.436,
+        "Outside phase timers": 7.383707999999999
+      },
+      {
+        "wall": 23.789875,
+        "Read source and launch config": 2.088,
+        "Build function catalog": 3.757,
+        "Create compiler": 0.087,
+        "Compile Mech source": 7.036,
+        "Lower and compile Cranelift JIT": 2.957,
+        "Create hosted runtime": 0.154,
+        "Read stdin, execute and publish": 0.888,
+        "Outside phase timers": 6.822875
+      },
+      {
+        "wall": 25.037,
+        "Read source and launch config": 2.385,
+        "Build function catalog": 4.038,
+        "Create compiler": 0.098,
+        "Compile Mech source": 7.272,
+        "Lower and compile Cranelift JIT": 2.701,
+        "Create hosted runtime": 0.097,
+        "Read stdin, execute and publish": 0.926,
+        "Outside phase timers": 7.52
+      },
+      {
+        "wall": 25.740707999999998,
+        "Read source and launch config": 2.452,
+        "Build function catalog": 4.308,
+        "Create compiler": 0.183,
+        "Compile Mech source": 6.931,
+        "Lower and compile Cranelift JIT": 2.828,
+        "Create hosted runtime": 0.09,
+        "Read stdin, execute and publish": 0.832,
+        "Outside phase timers": 8.116708
+      },
+      {
+        "wall": 27.446209,
+        "Read source and launch config": 3.243,
+        "Build function catalog": 3.375,
+        "Create compiler": 0.168,
+        "Compile Mech source": 6.06,
+        "Lower and compile Cranelift JIT": 2.362,
+        "Create hosted runtime": 0.08,
+        "Read stdin, execute and publish": 0.753,
+        "Outside phase timers": 11.405209
+      },
+      {
+        "wall": 25.375125,
+        "Read source and launch config": 1.723,
+        "Build function catalog": 3.469,
+        "Create compiler": 0.168,
+        "Compile Mech source": 7.983,
+        "Lower and compile Cranelift JIT": 2.362,
+        "Create hosted runtime": 0.082,
+        "Read stdin, execute and publish": 0.85,
+        "Outside phase timers": 8.738125
+      },
+      {
+        "wall": 23.637166999999998,
+        "Read source and launch config": 1.769,
+        "Build function catalog": 4.633,
+        "Create compiler": 0.085,
+        "Compile Mech source": 5.839,
+        "Lower and compile Cranelift JIT": 2.426,
+        "Create hosted runtime": 0.079,
+        "Read stdin, execute and publish": 0.763,
+        "Outside phase timers": 8.043166999999997
+      },
+      {
+        "wall": 20.592917,
+        "Read source and launch config": 1.785,
+        "Build function catalog": 3.393,
+        "Create compiler": 0.085,
+        "Compile Mech source": 5.815,
+        "Lower and compile Cranelift JIT": 2.379,
+        "Create hosted runtime": 0.081,
+        "Read stdin, execute and publish": 0.759,
+        "Outside phase timers": 6.295916999999999
+      },
+      {
+        "wall": 20.559791,
+        "Read source and launch config": 1.769,
+        "Build function catalog": 3.408,
+        "Create compiler": 0.088,
+        "Compile Mech source": 5.602,
+        "Lower and compile Cranelift JIT": 2.375,
+        "Create hosted runtime": 0.077,
+        "Read stdin, execute and publish": 0.762,
+        "Outside phase timers": 6.478791000000001
+      },
+      {
+        "wall": 20.457041999999998,
+        "Read source and launch config": 1.836,
+        "Build function catalog": 3.379,
+        "Create compiler": 0.081,
+        "Compile Mech source": 5.6,
+        "Lower and compile Cranelift JIT": 2.387,
+        "Create hosted runtime": 0.082,
+        "Read stdin, execute and publish": 0.765,
+        "Outside phase timers": 6.327041999999999
+      },
+      {
+        "wall": 20.729,
+        "Read source and launch config": 1.822,
+        "Build function catalog": 3.404,
+        "Create compiler": 0.084,
+        "Compile Mech source": 5.628,
+        "Lower and compile Cranelift JIT": 2.385,
+        "Create hosted runtime": 0.082,
+        "Read stdin, execute and publish": 0.807,
+        "Outside phase timers": 6.5169999999999995
+      },
+      {
+        "wall": 20.646333,
+        "Read source and launch config": 1.794,
+        "Build function catalog": 3.441,
+        "Create compiler": 0.087,
+        "Compile Mech source": 5.582,
+        "Lower and compile Cranelift JIT": 2.358,
+        "Create hosted runtime": 0.081,
+        "Read stdin, execute and publish": 0.742,
+        "Outside phase timers": 6.561332999999999
+      },
+      {
+        "wall": 20.642374999999998,
+        "Read source and launch config": 1.822,
+        "Build function catalog": 3.333,
+        "Create compiler": 0.085,
+        "Compile Mech source": 5.636,
+        "Lower and compile Cranelift JIT": 2.371,
+        "Create hosted runtime": 0.08,
+        "Read stdin, execute and publish": 0.814,
+        "Outside phase timers": 6.501374999999998
+      },
+      {
+        "wall": 20.639709,
+        "Read source and launch config": 1.81,
+        "Build function catalog": 3.366,
+        "Create compiler": 0.086,
+        "Compile Mech source": 5.636,
+        "Lower and compile Cranelift JIT": 2.37,
+        "Create hosted runtime": 0.081,
+        "Read stdin, execute and publish": 0.821,
+        "Outside phase timers": 6.469709
+      },
+      {
+        "wall": 23.24175,
+        "Read source and launch config": 1.856,
+        "Build function catalog": 3.673,
+        "Create compiler": 0.082,
+        "Compile Mech source": 7.129,
+        "Lower and compile Cranelift JIT": 2.358,
+        "Create hosted runtime": 0.084,
+        "Read stdin, execute and publish": 1.31,
+        "Outside phase timers": 6.749749999999999
+      },
+      {
+        "wall": 20.897333,
+        "Read source and launch config": 1.784,
+        "Build function catalog": 3.437,
+        "Create compiler": 0.081,
+        "Compile Mech source": 5.623,
+        "Lower and compile Cranelift JIT": 2.395,
+        "Create hosted runtime": 0.08,
+        "Read stdin, execute and publish": 0.808,
+        "Outside phase timers": 6.6893329999999995
+      },
+      {
+        "wall": 20.431458,
+        "Read source and launch config": 1.802,
+        "Build function catalog": 3.36,
+        "Create compiler": 0.08,
+        "Compile Mech source": 5.645,
+        "Lower and compile Cranelift JIT": 2.383,
+        "Create hosted runtime": 0.078,
+        "Read stdin, execute and publish": 0.764,
+        "Outside phase timers": 6.319457999999999
+      }
+    ],
+    "jit": [
+      {
+        "wall": 20.204625
+      },
+      {
+        "wall": 20.415542
+      },
+      {
+        "wall": 20.418667
+      },
+      {
+        "wall": 21.323166
+      },
+      {
+        "wall": 22.461
+      },
+      {
+        "wall": 20.175957999999998
+      },
+      {
+        "wall": 30.366583
+      },
+      {
+        "wall": 23.284
+      },
+      {
+        "wall": 27.2745
+      },
+      {
+        "wall": 24.215374999999998
+      },
+      {
+        "wall": 26.120708
+      },
+      {
+        "wall": 24.914915999999998
+      },
+      {
+        "wall": 22.741334
+      },
+      {
+        "wall": 24.587958
+      },
+      {
+        "wall": 25.599124999999997
+      },
+      {
+        "wall": 22.726333
+      },
+      {
+        "wall": 25.477417
+      },
+      {
+        "wall": 23.21575
+      },
+      {
+        "wall": 24.579541
+      },
+      {
+        "wall": 21.861416
+      },
+      {
+        "wall": 22.913083
+      },
+      {
+        "wall": 20.524834
+      },
+      {
+        "wall": 20.748791999999998
+      },
+      {
+        "wall": 20.247999999999998
+      },
+      {
+        "wall": 20.675874999999998
+      },
+      {
+        "wall": 20.865624999999998
+      },
+      {
+        "wall": 20.187832999999998
+      },
+      {
+        "wall": 20.715540999999998
+      },
+      {
+        "wall": 20.844125
+      },
+      {
+        "wall": 20.040083
+      },
+      {
+        "wall": 20.7945
+      },
+      {
+        "wall": 19.92425
+      }
+    ],
+    "lua": [
+      {
+        "wall": 3.402958
+      },
+      {
+        "wall": 3.8860419999999998
+      },
+      {
+        "wall": 3.594875
+      },
+      {
+        "wall": 3.5044999999999997
+      },
+      {
+        "wall": 3.872375
+      },
+      {
+        "wall": 4.705708
+      },
+      {
+        "wall": 6.197833
+      },
+      {
+        "wall": 4.095959
+      },
+      {
+        "wall": 4.326957999999999
+      },
+      {
+        "wall": 4.406416999999999
+      },
+      {
+        "wall": 3.888
+      },
+      {
+        "wall": 4.238709
+      },
+      {
+        "wall": 3.811458
+      },
+      {
+        "wall": 3.3663749999999997
+      },
+      {
+        "wall": 8.848167
+      },
+      {
+        "wall": 3.860334
+      },
+      {
+        "wall": 4.46675
+      },
+      {
+        "wall": 4.805458
+      },
+      {
+        "wall": 5.144540999999999
+      },
+      {
+        "wall": 4.994167
+      },
+      {
+        "wall": 4.7931669999999995
+      },
+      {
+        "wall": 6.1555
+      },
+      {
+        "wall": 3.819083
+      },
+      {
+        "wall": 3.5772079999999997
+      },
+      {
+        "wall": 3.5552919999999997
+      },
+      {
+        "wall": 3.745958
+      },
+      {
+        "wall": 3.4736659999999997
+      },
+      {
+        "wall": 3.89425
+      },
+      {
+        "wall": 3.766666
+      },
+      {
+        "wall": 3.3495
+      },
+      {
+        "wall": 3.911625
+      },
+      {
+        "wall": 3.7439579999999997
+      }
+    ]
+  },
+  "lua_traces": {
+    "10": [],
+    "100": [
+      "[TRACE   1 raw.lua:6 stitch string.gsub]",
+      "[TRACE   2 (1/stitch) raw.lua:7 stitch string.match]",
+      "[TRACE   3 (2/stitch) raw.lua:8 stitch string.gmatch_aux]",
+      "[TRACE   4 (3/stitch) raw.lua:6 -> 1]",
+      "[TRACE   5 raw.lua:20 loop]",
+      "[TRACE   6 (5/4) raw.lua:21 -> 5]",
+      "[TRACE   7 (5/1) raw.lua:21 -> 5]"
+    ],
+    "1000": [
+      "[TRACE   1 raw.lua:6 stitch string.gsub]",
+      "[TRACE   2 (1/stitch) raw.lua:7 stitch string.match]",
+      "[TRACE   3 (2/stitch) raw.lua:8 stitch string.gmatch_aux]",
+      "[TRACE   4 (3/stitch) raw.lua:6 -> 1]",
+      "[TRACE   5 (3/2) raw.lua:10 stitch string.gmatch_aux]",
+      "[TRACE   6 (5/1) raw.lua:14 stitch string.gmatch_aux]",
+      "[TRACE   7 (6/stitch) raw.lua:6 -> 1]",
+      "[TRACE   8 (5/stitch) raw.lua:6 -> 1]",
+      "[TRACE   9 raw.lua:20 loop]",
+      "[TRACE  10 (9/4) raw.lua:21 -> 9]",
+      "[TRACE  11 (9/5) raw.lua:20 -> 9]",
+      "[TRACE  12 raw.lua:26 return]",
+      "[TRACE  13 (12/1) raw.lua:28 return]",
+      "[TRACE  14 (12/2) raw.lua:27 return]",
+      "[TRACE  15 (13/2) raw.lua:29 return]"
+    ],
+    "puzzle": [
+      "[TRACE   1 raw.lua:6 stitch string.gsub]",
+      "[TRACE   2 (1/stitch) raw.lua:7 stitch string.match]",
+      "[TRACE   3 (2/stitch) raw.lua:8 stitch string.gmatch_aux]",
+      "[TRACE   4 (3/stitch) raw.lua:6 -> 1]",
+      "[TRACE   5 (3/2) raw.lua:10 stitch string.gmatch_aux]",
+      "[TRACE   6 (5/stitch) raw.lua:6 -> 1]",
+      "[TRACE   7 raw.lua:20 loop]",
+      "[TRACE   8 (7/4) raw.lua:21 -> 7]",
+      "[TRACE   9 (7/5) raw.lua:20 -> 7]",
+      "[TRACE  10 raw.lua:26 return]",
+      "[TRACE  11 (10/2) raw.lua:27 return]",
+      "[TRACE  12 (10/1) raw.lua:28 return]",
+      "[TRACE  13 (12/2) raw.lua:29 return]"
+    ]
+  },
+  "puzzle_input_sha256": "16d39f21a22aadf112dd5f2fbb986daf45ed68665a42f38be268a289f4d0c38e",
+  "program_sha256": "218d88792ddaf825dbba8fdf285f2a0c90f900699c46e3a51a3ce879dbb716fe",
+  "part1_cli_checks": {
+    "commands": [
+      [
+        "--version"
+      ],
+      [
+        "--help"
+      ],
+      [
+        "run",
+        "--help"
+      ],
+      [
+        "format",
+        "--help"
+      ],
+      [
+        "serve",
+        "--help"
+      ],
+      [
+        "build",
+        "--help"
+      ],
+      [
+        "run",
+        "--not-a-real-switch"
+      ]
+    ],
+    "html_sha256": "60fcd998096d33e5b1996e2994805b7aee602eef942732af78b0a97d375ba39f",
+    "bytecode_sha256": "541e9f83884bb9c994e0ef50d57b4fe117f0d8a0b9f0a04ff9257367ab853687",
+    "identical_managed_object": true,
+    "identical_managed_descriptor": true,
+    "identical_thin_object": true
+  },
+  "two_part_execution_checks": {
+    "source": "/Users/coreymontella/mech-lang/advent-of-code/day-01/both.mec",
+    "source_sha256": "218d88792ddaf825dbba8fdf285f2a0c90f900699c46e3a51a3ce879dbb716fe",
+    "config_sha256": "7e4cfa663a1ec0811e6872ad56d1ad2cc80c7e30d3e4bae906fa406d2df095c4",
+    "launch_sha256": "6d028ac49adfc062c176fd64fe56a6c688bbd4d40d1bff5cf11fa6dd30f106c9",
+    "private_input_sha256": "16d39f21a22aadf112dd5f2fbb986daf45ed68665a42f38be268a289f4d0c38e",
+    "compiler_sha256": "9f1d7817d65e8f47b854f31d6edc37fd34f560e9b91bf478c6e62a4038675e77",
+    "original_bytecode_sha256": "6a3a01265959237ca17491bf447c32579ee7029092749f19f0515af40de933ad",
+    "source_emitted_bytecode_sha256": "6a3a01265959237ca17491bf447c32579ee7029092749f19f0515af40de933ad",
+    "source_interpreter": {
+      "results": {
+        "example": {
+          "matches": true,
+          "expected": "186276\n193050\n",
+          "exit": 0,
+          "stdout": "186276\n193050\n",
+          "stderr": ""
+        },
+        "puzzle": {
+          "matches": true,
+          "expected": "208811148\n36672000\n",
+          "exit": 0,
+          "stdout": "208811148\n36672000\n",
+          "stderr": ""
+        },
+        "five-way-tie": {
+          "matches": true,
+          "expected": "30\n385\n",
+          "exit": 0,
+          "stdout": "30\n385\n",
+          "stderr": ""
+        },
+        "three-ids": {
+          "matches": true,
+          "expected": "105\n105\n",
+          "exit": 0,
+          "stdout": "105\n105\n",
+          "stderr": ""
+        },
+        "with-zero": {
+          "matches": true,
+          "expected": "0\n0\n",
+          "exit": 0,
+          "stdout": "0\n0\n",
+          "stderr": ""
+        },
+        "invalid-lines": {
+          "matches": true,
+          "expected": "231\n105\n",
+          "exit": 0,
+          "stdout": "231\n105\n",
+          "stderr": ""
+        },
+        "empty": {
+          "matches": true,
+          "expected": null,
+          "exit": 1,
+          "stdout": "",
+          "stderr": "Error: MechError { kind name: \"ResidentRouteFailure\", kind message: \"ActivationFailure: driverless resident observation did not complete cleanly: MechError { kind name: \\\"ResidentHostTurnFailed\\\", kind message: \\\"resident host turn 1 completed as rejected during Execution with 1 reported failures: ResidentExternalCoordinatorInvalid: MechError { kin"
+        },
+        "only-invalid": {
+          "matches": true,
+          "expected": null,
+          "exit": 1,
+          "stdout": "",
+          "stderr": "Error: MechError { kind name: \"ResidentRouteFailure\", kind message: \"ActivationFailure: driverless resident observation did not complete cleanly: MechError { kind name: \\\"ResidentHostTurnFailed\\\", kind message: \\\"resident host turn 1 completed as rejected during Execution with 1 reported failures: ResidentExternalCoordinatorInvalid: MechError { kin"
+        },
+        "two-ids": {
+          "matches": true,
+          "expected": null,
+          "exit": 1,
+          "stdout": "",
+          "stderr": "Error: MechError { kind name: \"ResidentRouteFailure\", kind message: \"ActivationFailure: driverless resident observation did not complete cleanly: MechError { kind name: \\\"ResidentHostTurnFailed\\\", kind message: \\\"resident host turn 1 completed as rejected during Execution with 1 reported failures: ResidentExternalCoordinatorInvalid: MechError { kin"
+        },
+        "overflow-most": {
+          "matches": true,
+          "expected": null,
+          "exit": 1,
+          "stdout": "",
+          "stderr": "Error: MechError { kind name: \"ResidentRouteFailure\", kind message: \"ActivationFailure: driverless resident observation did not complete cleanly: MechError { kind name: \\\"ResidentHostTurnFailed\\\", kind message: \\\"resident host turn 1 completed as rejected during Execution with 1 reported failures: ResidentExternalCoordinatorInvalid: MechError { kin"
+        },
+        "overflow-least": {
+          "matches": true,
+          "expected": null,
+          "exit": 1,
+          "stdout": "",
+          "stderr": "Error: MechError { kind name: \"ResidentRouteFailure\", kind message: \"ActivationFailure: driverless resident observation did not complete cleanly: MechError { kind name: \\\"ResidentHostTurnFailed\\\", kind message: \\\"resident host turn 1 completed as rejected during Execution with 1 reported failures: ResidentExternalCoordinatorInvalid: MechError { kin"
+        }
+      },
+      "failures": []
+    },
+    "source_jit": {
+      "results": {
+        "example": {
+          "matches": true,
+          "expected": "186276\n193050\n",
+          "exit": 0,
+          "stdout": "186276\n193050\n",
+          "stderr": ""
+        },
+        "puzzle": {
+          "matches": true,
+          "expected": "208811148\n36672000\n",
+          "exit": 0,
+          "stdout": "208811148\n36672000\n",
+          "stderr": ""
+        },
+        "five-way-tie": {
+          "matches": true,
+          "expected": "30\n385\n",
+          "exit": 0,
+          "stdout": "30\n385\n",
+          "stderr": ""
+        },
+        "three-ids": {
+          "matches": true,
+          "expected": "105\n105\n",
+          "exit": 0,
+          "stdout": "105\n105\n",
+          "stderr": ""
+        },
+        "with-zero": {
+          "matches": true,
+          "expected": "0\n0\n",
+          "exit": 0,
+          "stdout": "0\n0\n",
+          "stderr": ""
+        },
+        "invalid-lines": {
+          "matches": true,
+          "expected": "231\n105\n",
+          "exit": 0,
+          "stdout": "231\n105\n",
+          "stderr": ""
+        },
+        "empty": {
+          "matches": true,
+          "expected": null,
+          "exit": 1,
+          "stdout": "",
+          "stderr": "canonical native resource execution: BeforeCommit { phase: \"native execution\", error: MechError { kind name: \"NativeProgramExecutionError\", kind message: \"canonical native program: Library { origin: NativeMatchOrigin { node: NodeId(14), block: None, local: None }, error: Kernel(InvalidInput) }\", message: None, program_range: None, annotations: [], "
+        },
+        "only-invalid": {
+          "matches": true,
+          "expected": null,
+          "exit": 1,
+          "stdout": "",
+          "stderr": "canonical native resource execution: BeforeCommit { phase: \"native execution\", error: MechError { kind name: \"NativeProgramExecutionError\", kind message: \"canonical native program: Library { origin: NativeMatchOrigin { node: NodeId(14), block: None, local: None }, error: Kernel(InvalidInput) }\", message: None, program_range: None, annotations: [], "
+        },
+        "two-ids": {
+          "matches": true,
+          "expected": null,
+          "exit": 1,
+          "stdout": "",
+          "stderr": "canonical native resource execution: BeforeCommit { phase: \"native execution\", error: MechError { kind name: \"NativeProgramExecutionError\", kind message: \"canonical native program: Library { origin: NativeMatchOrigin { node: NodeId(14), block: None, local: None }, error: Kernel(InvalidInput) }\", message: None, program_range: None, annotations: [], "
+        },
+        "overflow-most": {
+          "matches": true,
+          "expected": null,
+          "exit": 1,
+          "stdout": "",
+          "stderr": "canonical native resource execution: BeforeCommit { phase: \"native execution\", error: MechError { kind name: \"NativeProgramExecutionError\", kind message: \"canonical native program: Control(Arithmetic { origin: NativeMatchOrigin { node: NodeId(21), block: None, local: None } })\", message: None, program_range: None, annotations: [], tokens: [], compi"
+        },
+        "overflow-least": {
+          "matches": true,
+          "expected": null,
+          "exit": 1,
+          "stdout": "",
+          "stderr": "canonical native resource execution: BeforeCommit { phase: \"native execution\", error: MechError { kind name: \"NativeProgramExecutionError\", kind message: \"canonical native program: Control(Arithmetic { origin: NativeMatchOrigin { node: NodeId(24), block: None, local: None } })\", message: None, program_range: None, annotations: [], tokens: [], compi"
+        }
+      },
+      "failures": []
+    },
+    "managed_sha256": "aca20857d448ec7a6edefc039560214ee757ad4fe3dadee166210fb0fced9d3d",
+    "managed_object_sha256": "ea8a2b2511fbe6fc9fac710bf3e78230f05b0c4a63aa97c27914607036539ff9",
+    "managed_embedded_bytecode_sha256": "6a3a01265959237ca17491bf447c32579ee7029092749f19f0515af40de933ad",
+    "managed": {
+      "results": {
+        "example": {
+          "matches": true,
+          "expected": "186276\n193050\n",
+          "exit": 0,
+          "stdout": "186276\n193050\n",
+          "stderr": ""
+        },
+        "puzzle": {
+          "matches": true,
+          "expected": "208811148\n36672000\n",
+          "exit": 0,
+          "stdout": "208811148\n36672000\n",
+          "stderr": ""
+        },
+        "five-way-tie": {
+          "matches": true,
+          "expected": "30\n385\n",
+          "exit": 0,
+          "stdout": "30\n385\n",
+          "stderr": ""
+        },
+        "three-ids": {
+          "matches": true,
+          "expected": "105\n105\n",
+          "exit": 0,
+          "stdout": "105\n105\n",
+          "stderr": ""
+        },
+        "with-zero": {
+          "matches": true,
+          "expected": "0\n0\n",
+          "exit": 0,
+          "stdout": "0\n0\n",
+          "stderr": ""
+        },
+        "invalid-lines": {
+          "matches": true,
+          "expected": "231\n105\n",
+          "exit": 0,
+          "stdout": "231\n105\n",
+          "stderr": ""
+        },
+        "empty": {
+          "matches": true,
+          "expected": null,
+          "exit": 1,
+          "stdout": "",
+          "stderr": "BeforeCommit { phase: \"native execution\", error: MechError { kind name: \"NativeProgramExecutionError\", kind message: \"canonical native program: Library { origin: NativeMatchOrigin { node: NodeId(14), block: None, local: None }, error: Kernel(InvalidInput) }\", message: None, program_range: None, annotations: [], tokens: [], compiler_location: None, "
+        },
+        "only-invalid": {
+          "matches": true,
+          "expected": null,
+          "exit": 1,
+          "stdout": "",
+          "stderr": "BeforeCommit { phase: \"native execution\", error: MechError { kind name: \"NativeProgramExecutionError\", kind message: \"canonical native program: Library { origin: NativeMatchOrigin { node: NodeId(14), block: None, local: None }, error: Kernel(InvalidInput) }\", message: None, program_range: None, annotations: [], tokens: [], compiler_location: None, "
+        },
+        "two-ids": {
+          "matches": true,
+          "expected": null,
+          "exit": 1,
+          "stdout": "",
+          "stderr": "BeforeCommit { phase: \"native execution\", error: MechError { kind name: \"NativeProgramExecutionError\", kind message: \"canonical native program: Library { origin: NativeMatchOrigin { node: NodeId(14), block: None, local: None }, error: Kernel(InvalidInput) }\", message: None, program_range: None, annotations: [], tokens: [], compiler_location: None, "
+        },
+        "overflow-most": {
+          "matches": true,
+          "expected": null,
+          "exit": 1,
+          "stdout": "",
+          "stderr": "BeforeCommit { phase: \"native execution\", error: MechError { kind name: \"NativeProgramExecutionError\", kind message: \"canonical native program: Control(Arithmetic { origin: NativeMatchOrigin { node: NodeId(21), block: None, local: None } })\", message: None, program_range: None, annotations: [], tokens: [], compiler_location: None, source: None }, c"
+        },
+        "overflow-least": {
+          "matches": true,
+          "expected": null,
+          "exit": 1,
+          "stdout": "",
+          "stderr": "BeforeCommit { phase: \"native execution\", error: MechError { kind name: \"NativeProgramExecutionError\", kind message: \"canonical native program: Control(Arithmetic { origin: NativeMatchOrigin { node: NodeId(24), block: None, local: None } })\", message: None, program_range: None, annotations: [], tokens: [], compiler_location: None, source: None }, c"
+        }
+      },
+      "failures": []
+    },
+    "standalone_sha256": "c517ae81a40e7b46a35dcb6db35d5f3ffdc4cdb3ede11491b8f4512ecdc23412",
+    "standalone": {
+      "results": {
+        "example": {
+          "matches": true,
+          "expected": "186276\n193050\n",
+          "exit": 0,
+          "stdout": "186276\n193050\n",
+          "stderr": ""
+        },
+        "puzzle": {
+          "matches": true,
+          "expected": "208811148\n36672000\n",
+          "exit": 0,
+          "stdout": "208811148\n36672000\n",
+          "stderr": ""
+        },
+        "five-way-tie": {
+          "matches": true,
+          "expected": "30\n385\n",
+          "exit": 0,
+          "stdout": "30\n385\n",
+          "stderr": ""
+        },
+        "three-ids": {
+          "matches": true,
+          "expected": "105\n105\n",
+          "exit": 0,
+          "stdout": "105\n105\n",
+          "stderr": ""
+        },
+        "with-zero": {
+          "matches": true,
+          "expected": "0\n0\n",
+          "exit": 0,
+          "stdout": "0\n0\n",
+          "stderr": ""
+        },
+        "invalid-lines": {
+          "matches": true,
+          "expected": "231\n105\n",
+          "exit": 0,
+          "stdout": "231\n105\n",
+          "stderr": ""
+        },
+        "empty": {
+          "matches": true,
+          "expected": null,
+          "exit": 1,
+          "stdout": "",
+          "stderr": "position outside the collection\n"
+        },
+        "only-invalid": {
+          "matches": true,
+          "expected": null,
+          "exit": 1,
+          "stdout": "",
+          "stderr": "position outside the collection\n"
+        },
+        "two-ids": {
+          "matches": true,
+          "expected": null,
+          "exit": 1,
+          "stdout": "",
+          "stderr": "position outside the collection\n"
+        },
+        "overflow-most": {
+          "matches": true,
+          "expected": null,
+          "exit": 1,
+          "stdout": "",
+          "stderr": "arithmetic overflow\n"
+        },
+        "overflow-least": {
+          "matches": true,
+          "expected": null,
+          "exit": 1,
+          "stdout": "",
+          "stderr": "arithmetic overflow\n"
+        }
+      },
+      "failures": []
+    },
+    "standalone_decoded_sha256": "c517ae81a40e7b46a35dcb6db35d5f3ffdc4cdb3ede11491b8f4512ecdc23412",
+    "standalone_decoded": {
+      "results": {
+        "example": {
+          "matches": true,
+          "expected": "186276\n193050\n",
+          "exit": 0,
+          "stdout": "186276\n193050\n",
+          "stderr": ""
+        },
+        "puzzle": {
+          "matches": true,
+          "expected": "208811148\n36672000\n",
+          "exit": 0,
+          "stdout": "208811148\n36672000\n",
+          "stderr": ""
+        },
+        "five-way-tie": {
+          "matches": true,
+          "expected": "30\n385\n",
+          "exit": 0,
+          "stdout": "30\n385\n",
+          "stderr": ""
+        },
+        "three-ids": {
+          "matches": true,
+          "expected": "105\n105\n",
+          "exit": 0,
+          "stdout": "105\n105\n",
+          "stderr": ""
+        },
+        "with-zero": {
+          "matches": true,
+          "expected": "0\n0\n",
+          "exit": 0,
+          "stdout": "0\n0\n",
+          "stderr": ""
+        },
+        "invalid-lines": {
+          "matches": true,
+          "expected": "231\n105\n",
+          "exit": 0,
+          "stdout": "231\n105\n",
+          "stderr": ""
+        },
+        "empty": {
+          "matches": true,
+          "expected": null,
+          "exit": 1,
+          "stdout": "",
+          "stderr": "position outside the collection\n"
+        },
+        "only-invalid": {
+          "matches": true,
+          "expected": null,
+          "exit": 1,
+          "stdout": "",
+          "stderr": "position outside the collection\n"
+        },
+        "two-ids": {
+          "matches": true,
+          "expected": null,
+          "exit": 1,
+          "stdout": "",
+          "stderr": "position outside the collection\n"
+        },
+        "overflow-most": {
+          "matches": true,
+          "expected": null,
+          "exit": 1,
+          "stdout": "",
+          "stderr": "arithmetic overflow\n"
+        },
+        "overflow-least": {
+          "matches": true,
+          "expected": null,
+          "exit": 1,
+          "stdout": "",
+          "stderr": "arithmetic overflow\n"
+        }
+      },
+      "failures": []
+    },
+    "standalone_source_object_sha256": "e938a5b5752cee4c113e02dc4f34b415d57052d52c8b860e36ab0bba1a51dc82",
+    "standalone_decoded_object_sha256": "e938a5b5752cee4c113e02dc4f34b415d57052d52c8b860e36ab0bba1a51dc82",
+    "standalone_bindings": {
+      "entry": "mech_standalone_entry",
+      "memory_layout": {
+        "output_lines": 2,
+        "value_slots": 15
+      },
+      "program_revision": "38dc02d3fde79d8264a44f586448e46a1c545ed93ddeef5777ad7d5513dbb854",
+      "resources": [
+        {
+          "operation": "read",
+          "path": "text",
+          "target": "cli/stdin"
+        },
+        {
+          "operation": "write",
+          "path": "line",
+          "target": "cli/stdout"
+        }
+      ],
+      "schema": "mech.canonical-thin-host-bindings.v1"
+    },
+    "source_build_command": "mech build --offline --profile release --backend cranelift --no-config --workspace-root V04 --keep-project --out both day-01/both.mec",
+    "standalone_build_command": "mech build --offline --profile release --backend cranelift --host thin --config day-01/run.mcfg --workspace-root V04 --keep-project --out both-thin day-01/both.mec",
+    "archived_bytecode_for_decoded_control": "/private/tmp/mech-launch-index.0QFeYs/both.final.mecb",
+    "standalone_runtime": "only executable in directory, empty environment, no arguments, input through stdin, answers on stdout",
+    "managed_runtime": "both day-01/launch.json - --",
+    "fixture_oracle": "unsigned decimal IDs in range, count descending and ID ascending, checked u64 product of first three/last three traversed from the end",
+    "control_notes": "Inputs with less than three unique IDs or product overflow require a failure exit and no stdout."
+  },
+  "type_name_inferred_from_dotted_filename": {
+    "dotted_filename_stderr": "Error: MechError { kind name: \"GenericError\", kind message: \"Error: canonical native build: \\\"canonical linked binary names must be 1..64 ASCII letters/digits/hyphens, starting with a letter: canonical native application generation: Invalid(\\\\\\\"invalid binary name\\\\\\\")\\\"\", message: None, program_range: None, annotations: [], tokens: [], compiler_location: None, source: None }\n",
+    "explicit_name_control": "[Output] Canonical Cranelift AOT Mech application written to: /private/tmp/day1-source-startup-2/dotted-explicit\n[Launch] /private/tmp/day1-source-startup-2/dotted-explicit\n",
+    "simple_stem_control": "[Output] Canonical Cranelift AOT Mech application written to: /private/tmp/day1-source-startup-2/dotted-control\n[Launch] /private/tmp/day1-source-startup-2/dotted-control\n"
+  }
+}

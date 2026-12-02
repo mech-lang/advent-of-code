@@ -109,42 +109,52 @@ and warm the OS cache. [LuaJIT command-line options](https://luajit.org/running.
 
 #### Audited raw benchmarks
 
-These measurements used compiler `2031042553` on an Apple M1 with macOS 15.6.1. Each case had three warmups and 40 timed rounds. Each round shuffled all nine implementations and all input sizes. The tables report medians. The recorded samples include the command lines, source and executable hashes, exact answers and fixture hashes. [Launch through exit](day-01/benchmarks/whole-process.json), [stdin to answer](day-01/benchmarks/stdin-to-answer.json)
+These measurements used compiler `6dccef8c65` on an Apple M1 with macOS 15.6.1. Each case had three warmups and 40 timed rounds. Each round shuffled all nine implementations and all input sizes. The tables report medians. The recorded samples include the command lines, source and executable hashes, exact answers and fixture hashes. [Launch through exit](day-01/benchmarks/whole-process.json), [stdin to answer](day-01/benchmarks/stdin-to-answer.json)
 
 Each ratio pair gives Mech time divided by the one-pass hash reference, then by the raw reference that follows the Mech source algorithm. Each column uses the corresponding language and execution mode.
 
 | Lines | Distinct | Launch AOT / Rust | Launch JIT / Lua on | Launch interpreted / Lua off | Stdin AOT / Rust | Stdin JIT / Lua on | Stdin interpreted / Lua off |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 10 | 4 | 1.75× / 1.77× | 10.57× / 10.45× | 9.06× / 9.08× | 4.95× / 5.19× | 5.85× / 5.94× | 4.67× / 4.69× |
-| 100 | 4 | 1.73× / 1.76× | 10.66× / 9.82× | 9.27× / 8.78× | 4.86× / 4.74× | 4.38× / 2.65× | 4.96× / 3.45× |
-| 1,000 | 4 | 1.86× / 1.81× | 10.40× / 8.69× | 9.09× / 7.09× | 4.85× / 3.49× | 3.53× / 1.21× | 3.76× / 0.78× |
-| 10,000 | 4 | 1.89× / 1.67× | 8.47× / 3.53× | 7.38× / 2.03× | 4.53× / 1.89× | 2.09× / 0.32× | 2.32× / 0.19× |
-| 20,000 | 4 | 2.13× / 1.59× | 7.09× / 2.10× | 6.36× / 1.15× | 4.58× / 1.68× | 1.92× / 0.25× | 2.18× / 0.16× |
-| 100,000 | 4 | 2.69× / 1.44× | 3.78× / 0.55× | 3.64× / 0.31× | 4.52× / 1.47× | 1.75× / 0.17× | 1.99× / 0.11× |
-| 100 | 12 | 1.81× / 1.80× | 10.39× / 9.88× | 9.02× / 8.66× | 4.99× / 4.72× | 4.31× / 2.42× | 4.75× / 3.20× |
-| 1,000 | 120 | 1.72× / 1.50× | 10.00× / 8.46× | 8.86× / 5.07× | 4.56× / 1.17× | 2.85× / 1.01× | 3.29× / 0.32× |
-| 10,000 | 120 | 1.99× / 0.59× | 8.02× / 3.08× | 7.11× / 1.00× | 4.49× / 0.26× | 1.84× / 0.28× | 2.13× / 0.09× |
-| 20,000 | 120 | 2.08× / 0.41× | 6.58× / 1.79× | 6.04× / 0.54× | 4.62× / 0.21× | 1.71× / 0.22× | 2.00× / 0.07× |
-| 100,000 | 120 | 2.58× / 0.23× | 3.36× / 0.49× | 3.27× / 0.16× | 4.59× / 0.17× | 1.63× / 0.16× | 1.88× / 0.06× |
+| 10 | 4 | 1.64× / 1.62× | 9.26× / 9.33× | 8.01× / 8.16× | 5.82× / 5.66× | 7.63× / 6.80× | 5.85× / 5.36× |
+| 100 | 4 | 1.67× / 1.68× | 9.75× / 8.97× | 8.14× / 7.84× | 5.53× / 5.22× | 4.57× / 2.60× | 5.59× / 3.47× |
+| 1,000 | 4 | 1.66× / 1.67× | 9.19× / 7.84× | 7.92× / 6.41× | 5.00× / 3.47× | 3.71× / 1.19× | 4.05× / 0.76× |
+| 10,000 | 4 | 1.82× / 1.61× | 7.71× / 3.41× | 6.68× / 2.02× | 4.54× / 1.83× | 2.15× / 0.32× | 2.35× / 0.19× |
+| 20,000 | 4 | 2.05× / 1.54× | 6.63× / 2.07× | 5.98× / 1.16× | 4.65× / 1.65× | 1.94× / 0.25× | 2.18× / 0.16× |
+| 100,000 | 4 | 2.60× / 1.43× | 3.73× / 0.55× | 3.56× / 0.31× | 4.54× / 1.48× | 1.79× / 0.17× | 2.00× / 0.11× |
+| 100 | 12 | 1.68× / 1.71× | 9.34× / 8.78× | 8.21× / 7.75× | 5.56× / 4.96× | 4.49× / 2.42× | 5.47× / 3.19× |
+| 1,000 | 120 | 1.68× / 1.45× | 8.75× / 7.77× | 7.94× / 4.86× | 4.83× / 1.08× | 2.87× / 0.98× | 3.43× / 0.31× |
+| 10,000 | 120 | 1.90× / 0.61× | 7.35× / 3.02× | 6.51× / 1.01× | 4.47× / 0.24× | 1.89× / 0.28× | 2.14× / 0.09× |
+| 20,000 | 120 | 2.02× / 0.44× | 6.21× / 1.78× | 5.61× / 0.55× | 4.55× / 0.20× | 1.74× / 0.22× | 2.00× / 0.07× |
+| 100,000 | 120 | 2.55× / 0.25× | 3.35× / 0.49× | 3.25× / 0.16× | 4.73× / 0.17× | 1.65× / 0.16× | 1.88× / 0.06× |
 
 The absolute input-response medians below show the effect of input size on elapsed time. All cells are milliseconds. Each reference cell gives hash then raw.
 
 | Lines | Distinct | Rust | Mech AOT | LuaJIT on | Mech JIT | LuaJIT off | Mech interpreted |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 10 | 4 | 0.112 / 0.106 | 0.553 | 0.111 / 0.109 | 0.650 | 0.108 / 0.107 | 0.504 |
-| 100 | 4 | 0.116 / 0.119 | 0.565 | 0.152 / 0.252 | 0.668 | 0.106 / 0.153 | 0.528 |
-| 1,000 | 4 | 0.136 / 0.188 | 0.657 | 0.212 / 0.616 | 0.748 | 0.165 / 0.801 | 0.621 |
-| 100,000 | 4 | 2.283 / 7.030 | 10.315 | 6.243 / 64.514 | 10.934 | 6.359 / 112.689 | 12.648 |
-| 1,000 | 120 | 0.152 / 0.592 | 0.691 | 0.281 / 0.792 | 0.803 | 0.204 / 2.068 | 0.670 |
-| 100,000 | 120 | 2.431 / 65.993 | 11.161 | 7.249 / 75.086 | 11.784 | 7.228 / 233.425 | 13.590 |
+| 10 | 4 | 0.088 / 0.090 | 0.511 | 0.086 / 0.097 | 0.657 | 0.086 / 0.094 | 0.502 |
+| 100 | 4 | 0.095 / 0.101 | 0.525 | 0.146 / 0.256 | 0.666 | 0.094 / 0.152 | 0.527 |
+| 1,000 | 4 | 0.124 / 0.178 | 0.619 | 0.206 / 0.645 | 0.766 | 0.157 / 0.842 | 0.636 |
+| 100,000 | 4 | 2.465 / 7.579 | 11.200 | 6.662 / 69.385 | 11.904 | 6.772 / 121.583 | 13.528 |
+| 1,000 | 120 | 0.138 / 0.614 | 0.666 | 0.283 / 0.830 | 0.812 | 0.199 / 2.200 | 0.684 |
+| 100,000 | 120 | 2.573 / 70.925 | 12.163 | 7.821 / 80.624 | 12.934 | 7.787 / 251.337 | 14.641 |
 
-At four distinct values, the 100,000-line runs expose work that is hard to distinguish from startup and pipe latency at 10 or 100 lines. At 120 distinct values the literal Rust and Lua reference loops scan the input for every bin. The optimized Mech counting pass avoids these repeated scans. The one-pass hash programs are still faster on all measured cases.
+With four distinct values, the growth from 1,000 to 100,000 lines is visible in every implementation. The raw Rust and Lua programs scan the input for each bin. The Mech compiler combines these counts into one pass. The one-pass hash references provide a separate comparison for the same answer.
 
-On the 10-line input, a separate profile built the Cranelift program once
-and invoked it 16,362 times with the same 25 bytes. The checked native
-resume took a median 270 μs. Sampled stacks included native library binding,
-call memory planning and scalar access to snapshots. The official JIT
-benchmarks above compile fresh source and read real stdin in every process.
+#### Call planning on the 10-line input
+
+The earlier compiler resolved each port’s schema and shape three times to build one physical layout. It also copied the entire bound call to supply a turn’s current output regions. Compiler `6dccef8c65` carries the checked contract into layout planning, borrows the template, and installs the allocation list after final placement. Shape, storage, current-footprint, publication and finite-limit checks still run.
+
+The following measurements pair the previous and current executable on the same 25 input bytes. Every trial starts a fresh process, uses the same stdin/stdout grants and prints `18`. Each of 64 rounds shuffles the cases and execution modes, then the order of the two executables in each adjacent pair. The last column is a distribution-free 95% interval for the median paired change. Negative values mean the new build was faster.
+
+| Raw Mech | Previous ms | Current ms | Paired change µs | 95% interval µs |
+| --- | ---: | ---: | ---: | ---: |
+| AOT | 0.578 | 0.530 | -45.8 | -55.3 to -39.8 |
+| JIT | 0.694 | 0.650 | -43.6 | -55.7 to -34.3 |
+| interpreter | 0.534 | 0.506 | -29.7 | -38.5 to -21.3 |
+
+A separate diagnostic compiled the same Cranelift program once per process and created a fresh runtime and grant set for each invocation. It checked every output. Across five shuffled process pairs, the median checked native turn went from **277 to 243 µs**. This interval covers the compiled turn, including its runtime helpers. Input capture, host publication and process launch are timed by the end-to-end benchmarks above. [Paired samples, compiler hashes and diagnostic source](day-01/benchmarks/turn-planning.json)
+
+In 20 fresh JIT processes with the same 10 lines, the median was 6.291 ms to build the function catalog, 5.515 ms to compile Mech source, 7.619 ms to lower and compile Cranelift code, and 0.671 ms in the phase that reads stdin, executes and publishes. The hosted JIT’s `--timings` option reports these phases on stderr. [Per-process measurements](day-01/benchmarks/turn-planning.json)
 
 #### Resident memory for the sorted keys
 
@@ -456,6 +466,15 @@ python3 day-01/benchmark.py --mech "$MECH_SOURCE/target/release/mech" \
   --rounds 40 --case 10 4 --case 100 4 --case 1000 4 \
   --case 10000 4 --case 20000 4 --case 100000 4 --case 100 12 \
   --case 1000 120 --case 10000 120 --case 20000 120 --case 100000 120
+```
+
+To measure a compiler change with adjacent trials, supply the two sets of release executables. Each set contains the Mech CLI, hosted JIT, and raw AOT application in that order.
+
+```sh
+python3 day-01/compare_compilers.py \
+  --previous "$PREVIOUS_MECH" "$PREVIOUS_JIT" "$PREVIOUS_AOT" \
+  --current "$CURRENT_MECH" "$CURRENT_JIT" "$CURRENT_AOT" \
+  --rounds 64 --samples target/day-01/paired.json
 ```
 
 For the #1001 follow-up, build the Cranelift-enabled CLI from commit

@@ -153,6 +153,11 @@ def stdin_to_answer(command, payload, expected):
                     child.kill()
 
 
+def interpreted_command(mech, source):
+    return [mech.resolve(), "run", "--quiet", "--config", DAY / "run.mcfg", "--deny-default-capabilities",
+            "--no-default-capabilities", "--allow-read", source, source]
+
+
 def references(name):
     if name.endswith("interpreted") or "-joff" in name:
         return "LuaJIT interpreter (-joff)", "LuaJIT raw (-joff)", "LuaJIT -joff"
@@ -286,19 +291,16 @@ def main():
         luajit = which("luajit")
         if luajit is None:
             parser.error("LuaJIT is required for interpreted comparisons")
-        def interpreted(source):
-            return [args.mech.resolve(), "run", "--quiet", "--config", DAY / "run.mcfg", "--deny-default-capabilities",
-                    "--no-default-capabilities", "--allow-read", source, source]
         commands.update({
             "LuaJIT interpreter (-joff)": [luajit, "-joff", DAY / "lua.lua"],
             "LuaJIT with JIT (-jon)": [luajit, "-jon", DAY / "lua.lua"],
-            "Mech raw interpreted": interpreted(DAY / "raw.mec"),
+            "Mech raw interpreted": interpreted_command(args.mech, DAY / "raw.mec"),
         })
         if args.raw_only:
             commands["LuaJIT raw (-joff)"] = [luajit, "-joff", DAY / "raw.lua"]
             commands["LuaJIT raw (-jon)"] = [luajit, "-jon", DAY / "raw.lua"]
         else:
-            commands["Mech library interpreted"] = interpreted(DAY / "library.mec")
+            commands["Mech library interpreted"] = interpreted_command(args.mech, DAY / "library.mec")
         if args.jit:
             commands["Mech raw JIT"] = [args.jit.resolve(), DAY / "raw.mec", DAY / "run.mcfg"]
     launch = [DAY / "launch.json", "-", "--"]

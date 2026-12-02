@@ -371,6 +371,53 @@ time was 1.80× raw Rust at 10 lines and 1.03× at 100,000 lines.
 [Rebuilt AOT launch](day-01/benchmarks/catalog-init-rebuilt-aot-launch.json),
 [rebuilt AOT input response](day-01/benchmarks/catalog-init-rebuilt-aot-response.json)
 
+### Document parser continuation storage
+
+Compiler `9ca0259d07` keeps the active delegated parser in a separate
+slot and polls it in place. Grammar stack entries on Apple M1 decreased from
+568 to 120 bytes. The generated grammar resolves rule IDs directly.
+Syntax trees, diagnostics and work counts matched `fc3e51ebe8` across 466
+documents at three parser budgets. Two existing remainder-offset assertions
+failed identically in both builds.
+
+In an isolated probe, Day 1 source parsing fell from 3.537 to 3.180 ms.
+Launch configuration parsing fell from 1.341 to 1.223 ms. At 10 lines, the
+hosted JIT's source and configuration read phase fell from 1.748 to 1.635 ms
+and its source compilation phase from 4.994 to 4.654 ms. Across 10, 100 and
+1,000 lines, the first 32 launch pairs measured JIT taking 0.130 to 0.229 ms
+longer and interpretation taking 0.466 to 0.501 ms longer. The 64-pair repeat
+measured JIT taking 0.463 to 0.467 ms less and interpretation taking 0.339
+to 0.450 ms less. Both builds emitted identical bytecode and used the same
+AOT executable built with `fc3e51ebe8`.
+[Hosted phases](day-01/benchmarks/parser-dispatch-hosted-phases.json),
+[launch pairs](day-01/benchmarks/parser-dispatch-paired-launch.json),
+[launch repeat](day-01/benchmarks/parser-dispatch-paired-launch-recheck.json),
+[input-response pairs](day-01/benchmarks/parser-dispatch-paired-response.json)
+
+Each ratio divides Mech's median by the median of the matching raw Rust or
+raw LuaJIT program on identical input. Launch runs from process start through
+exit. Input response starts when the timer releases the rest of stdin after
+confirming the first byte was read and ends at the answer line. Each synthetic
+case used 32 shuffled rounds. The puzzle input used 24, all with answer
+`208811148`. The source builds shared the same launch configuration with its
+runtime limits set to unlimited. The samples also include absolute times and
+the one-pass hash references.
+[Launch samples](day-01/benchmarks/parser-dispatch-launch.json),
+[response samples](day-01/benchmarks/parser-dispatch-response.json),
+[puzzle input launch](day-01/benchmarks/parser-dispatch-input-launch.json),
+[puzzle input response](day-01/benchmarks/parser-dispatch-input-response.json)
+
+| Lines | IDs | AOT launch vs Rust | JIT launch vs Lua on | Interpreted launch vs Lua off | AOT response vs Rust | JIT response vs Lua on | Interpreted response vs Lua off |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 10 | 4 | 1.76× | 9.29× | 8.06× | 4.70× | 4.66× | 4.73× |
+| 100 | 4 | 1.77× | 9.12× | 8.00× | 3.56× | 2.45× | 4.05× |
+| 1,000 | 4 | 1.80× | 8.25× | 7.32× | 3.28× | 1.34× | 1.46× |
+| 100 | 12 | 1.67× | 9.03× | 8.17× | 3.95× | 2.40× | 4.37× |
+| 1,000 | 120 | 1.78× | 8.05× | 5.77× | 3.13× | 1.06× | 1.46× |
+| 10,000 | 120 | 1.51× | 3.98× | 1.48× | 1.33× | 0.25× | 0.19× |
+| 100,000 | 120 | 1.04× | 0.74× | 0.22× | 0.69× | 0.09× | 0.05× |
+| 2,012 | 500 | 1.77× | 6.25× | 2.41× | 2.89× | 0.56× | 0.76× |
+
 ### Historical measurements for the product of the counts
 
 The timings, profiles and answers below come from the earlier program that

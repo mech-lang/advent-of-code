@@ -131,9 +131,13 @@ sorts a packed copy. The same build also skips serializing a redundant
 bytecode copy when loading source for immediate execution. In 24 paired
 rounds at 10,000 lines, AOT input response fell from 6.342 to 4.443 ms,
 JIT from 6.663 to 4.881 ms, and interpretation from 9.940 to 8.683 ms.
-Interpreter launch medians rose by about 1 ms at 10, 100 and 1,000 lines
-for this combined change. [Paired launch samples](day-01/benchmarks/packed-set-paired-launch.json)
-[Paired input-response samples](day-01/benchmarks/packed-set-paired-response.json)
+The first launch comparison showed a roughly 1 ms interpreter slowdown
+at 10, 100 and 1,000 lines. In 32 repeat pairs, interpreter launch medians
+were 0.08 to 0.14 ms lower. An additional 48 pairs running the same source
+or the same bytecode also found changes under 0.17 ms.
+[Startup controls](day-01/benchmarks/packed-set-startup-controls.json),
+[initial launch pairs](day-01/benchmarks/packed-set-paired-launch.json),
+[input-response pairs](day-01/benchmarks/packed-set-paired-response.json)
 
 Compiler `1d990f1d55` ran 32 shuffled rounds per synthetic case and 24 on the
 2,012-line puzzle input on Apple M1. Each cell shows Mech time divided by

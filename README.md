@@ -319,6 +319,50 @@ the full input. The timing files also include the one-pass hash references.
 | 100,000 | 120 | 1.04× | 0.78× | 0.23× | 0.69× | 0.09× | 0.05× |
 | 2,012 | 500 | 1.81× | 6.74× | 2.55× | 2.75× | 0.55× | 0.75× |
 
+### Faster function catalog construction
+
+Compiler `fc3e51ebe8` indexes each fixed operation signature once with
+all of its execution targets, shares the factory's operation contract across
+its bindings, and collects native Cargo features without a temporary tree.
+The runtime, source, and native planning catalog inventories matched
+`9b58607226` entry by entry. All 14 catalog tests passed, including
+collision order, failed-insertion recovery, and native linkage validation.
+
+At 10 lines, the hosted JIT's catalog phase fell from 5.713 to 4.631 ms.
+Across 10, 100, and 1,000 lines, the first 32-pair launch run measured drops
+of 0.370 to 0.456 ms in JIT and 0.062 to 0.110 ms in interpretation.
+A 64-pair repeat measured drops of 1.250 to 1.339 ms in JIT and 1.063 to
+1.170 ms in interpretation. The Mech release CLI went from 94.6 to 82.9 MiB.
+Both arms emitted identical Day 1 bytecode and used the same prebuilt AOT
+executable for the timing control.
+[Hosted phase samples](day-01/benchmarks/catalog-init-hosted-phases.json),
+[launch pairs](day-01/benchmarks/catalog-init-paired-launch.json),
+[launch repeat](day-01/benchmarks/catalog-init-paired-launch-recheck.json),
+[input-response pairs](day-01/benchmarks/catalog-init-paired-response.json)
+
+The table divides each Mech median by the corresponding raw reference median.
+Launch includes process start through exit. Input response starts after the
+first byte is read, when the harness releases the rest of stdin, and ends
+at the answer line. The reference runs used 32 shuffled rounds per synthetic
+case and 24 on the puzzle input. All timed solvers produced their expected
+answers, including `208811148` on the full input. The files include absolute
+times and the one-pass hash comparisons.
+[Launch samples](day-01/benchmarks/catalog-init-launch.json),
+[input-response samples](day-01/benchmarks/catalog-init-response.json),
+[puzzle input launch samples](day-01/benchmarks/catalog-init-input-launch.json),
+[puzzle input response samples](day-01/benchmarks/catalog-init-input-response.json)
+
+| Lines | IDs | AOT launch vs Rust | JIT launch vs Lua on | Interpreted launch vs Lua off | AOT response vs Rust | JIT response vs Lua on | Interpreted response vs Lua off |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 10 | 4 | 1.80× | 9.64× | 8.41× | 4.03× | 5.06× | 4.65× |
+| 100 | 4 | 1.78× | 9.32× | 8.31× | 3.66× | 2.46× | 3.83× |
+| 1,000 | 4 | 1.78× | 8.55× | 7.61× | 3.39× | 1.34× | 1.45× |
+| 100 | 12 | 1.69× | 9.27× | 8.45× | 3.85× | 2.39× | 4.36× |
+| 1,000 | 120 | 1.76× | 8.23× | 5.95× | 3.29× | 1.08× | 1.46× |
+| 10,000 | 120 | 1.51× | 4.04× | 1.51× | 1.32× | 0.25× | 0.20× |
+| 100,000 | 120 | 1.04× | 0.75× | 0.22× | 0.69× | 0.09× | 0.05× |
+| 2,012 | 500 | 1.77× | 6.33× | 2.44× | 2.82× | 0.57× | 0.76× |
+
 ### Historical measurements for the product of the counts
 
 The timings, profiles and answers below come from the earlier program that

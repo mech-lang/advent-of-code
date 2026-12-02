@@ -125,23 +125,34 @@ over 24 adjacent randomized pairs. AOT made 638 execution visits, down from
 8,638 for the same source and input. [Filter sample pairs](day-01/benchmarks/typed-filter-paired.json)
 [Native execution and JIT phase measurements](day-01/benchmarks/typed-filter-diagnostics.json)
 
-Compiler `a6dbb4289f` ran 32 shuffled rounds per synthetic case and 24 on the
+On the merged integration branch, the runtime now constructs the distinct
+U64 keys from packed words. A small key span uses a bitmap. A wider span
+sorts a packed copy. The same build also skips serializing a redundant
+bytecode copy when loading source for immediate execution. In 24 paired
+rounds at 10,000 lines, AOT input response fell from 6.342 to 4.443 ms,
+JIT from 6.663 to 4.881 ms, and interpretation from 9.940 to 8.683 ms.
+Interpreter launch medians rose by about 1 ms at 10, 100 and 1,000 lines
+for this combined change. [Paired launch samples](day-01/benchmarks/packed-set-paired-launch.json)
+[Paired input-response samples](day-01/benchmarks/packed-set-paired-response.json)
+
+Compiler `1d990f1d55` ran 32 shuffled rounds per synthetic case and 24 on the
 2,012-line puzzle input on Apple M1. Each cell shows Mech time divided by
 the matching raw reference, followed by Mech time divided by the one-pass
-hash reference. [Launch samples](day-01/benchmarks/typed-filter-launch.json),
-[stdin-to-answer samples](day-01/benchmarks/typed-filter-response.json),
-[puzzle input launch samples](day-01/benchmarks/typed-filter-input-launch.json),
-[puzzle input stdin-to-answer samples](day-01/benchmarks/typed-filter-input-response.json)
+hash reference. [Launch samples](day-01/benchmarks/packed-set-launch.json),
+[stdin-to-answer samples](day-01/benchmarks/packed-set-response.json),
+[puzzle input launch samples](day-01/benchmarks/packed-set-input-launch.json),
+[puzzle input stdin-to-answer samples](day-01/benchmarks/packed-set-input-response.json)
 
 | Lines | IDs | Launch AOT / Rust | Launch JIT / Lua on | Launch interpreted / Lua off | Stdin AOT / Rust | Stdin JIT / Lua on | Stdin interpreted / Lua off |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 10 | 4 | 1.81× / 1.82× | 10.48× / 10.22× | 9.10× / 9.44× | 4.74× / 6.19× | 5.23× / 5.25× | 4.53× / 4.59× |
-| 100 | 4 | 1.78× / 1.84× | 9.74× / 10.00× | 9.19× / 9.27× | 4.38× / 4.88× | 2.91× / 3.46× | 4.60× / 4.32× |
-| 1,000 | 4 | 2.00× / 2.03× | 9.49× / 9.52× | 8.56× / 8.74× | 7.07× / 8.53× | 2.76× / 3.13× | 3.33× / 3.82× |
-| 100 | 12 | 1.79× / 1.81× | 9.89× / 10.06× | 9.30× / 9.18× | 4.69× / 4.99× | 2.82× / 3.36× | 5.05× / 5.14× |
-| 1,000 | 120 | 1.91× / 2.03× | 8.93× / 9.35× | 6.78× / 9.18× | 6.56× / 8.75× | 2.09× / 2.72× | 1.99× / 6.85× |
-| 10,000 | 120 | 3.47× / 3.80× | 5.39× / 6.58× | 2.22× / 6.57× | 11.55× / 21.46× | 2.00× / 2.94× | 0.83× / 4.13× |
-| 2,012 | 500 | 2.24× / 2.23× | 7.03× / 8.17× | 2.70× / 9.18× | 7.37× / 11.07× | 1.35× / 2.24× | 0.92× / 8.50× |
+| 10 | 4 | 1.78× / 1.72× | 10.00× / 10.38× | 8.56× / 8.57× | 4.35× / 5.60× | 5.06× / 5.11× | 4.39× / 4.64× |
+| 100 | 4 | 1.79× / 1.79× | 9.85× / 9.66× | 8.55× / 8.71× | 4.23× / 4.67× | 2.91× / 3.30× | 4.22× / 4.58× |
+| 1,000 | 4 | 1.97× / 1.92× | 9.26× / 9.48× | 8.09× / 8.23× | 6.60× / 7.13× | 2.42× / 2.74× | 3.13× / 3.66× |
+| 100 | 12 | 1.69× / 1.73× | 9.72× / 9.70× | 8.62× / 8.37× | 4.20× / 4.60× | 2.69× / 3.16× | 4.66× / 5.08× |
+| 1,000 | 120 | 1.91× / 1.99× | 8.88× / 9.16× | 6.29× / 8.51× | 5.74× / 7.46× | 1.84× / 2.39× | 1.94× / 6.76× |
+| 10,000 | 120 | 2.79× / 3.17× | 5.07× / 6.20× | 2.03× / 6.00× | 8.26× / 15.41× | 1.49× / 2.19× | 0.73× / 3.61× |
+| 100,000 | 120 | 6.22× / 7.95× | 1.99× / 2.90× | 0.75× / 3.46× | 11.85× / 23.20× | 1.43× / 2.22× | 0.58× / 3.06× |
+| 2,012 | 500 | 2.09× / 2.10× | 6.90× / 7.96× | 2.68× / 9.00× | 5.72× / 8.60× | 1.17× / 1.91× | 0.91× / 8.40× |
 
 The raw and library solutions both returned `208811148` on all 2,012 lines
 in the interpreter, fresh Cranelift JIT, and native AOT.

@@ -132,7 +132,7 @@ to its source file and the explicit stdin/stdout grants. [Benchmark script](day-
 
 The [fresh-process benchmark results](day-01/benchmarks/source-launch.md) cover the subsequent compiler startup changes on `b31b8b908d`, with both timing windows and all four raw reference comparisons.
 
-The raw two-part benchmark at `db94eb1415` includes Rust, thin and managed Mech AOT, Mech JIT and interpretation, and LuaJIT with JIT on and off. The reports include both timing windows and the full puzzle input. [Both parts](day-01/benchmarks/startup-set-row.md) · [Part 1 only](day-01/benchmarks/startup-set-row-part1.md)
+The raw two-part benchmark at `db94eb1415` includes Rust, thin and managed Mech AOT, Mech JIT and interpretation, and LuaJIT with JIT on and off. The reports include both timing windows and the full puzzle input. [Both parts](day-01/benchmarks/startup-set-row.md) · [Part 1 only](day-01/benchmarks/startup-set-row-part1.md) · [100,000 and 1,000,000 IDs at 120 and 500 distinct IDs](day-01/benchmarks/large-two-part.md)
 
 ### Standalone thin AOT with build-time grants
 

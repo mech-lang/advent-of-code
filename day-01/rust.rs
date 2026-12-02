@@ -1,10 +1,12 @@
 use std::collections::HashMap;
-use std::io::{self, Read};
+use std::io::{self, Read, Write};
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut input = String::new();
     io::stdin().read_to_string(&mut input)?;
-    println!("{}", solve(&input)?);
+    let mut output = io::stdout().lock();
+    writeln!(output, "{}", solve(&input)?)?;
+    output.flush()?;
     Ok(())
 }
 

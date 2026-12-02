@@ -1,10 +1,15 @@
 import argparse
+import hashlib
+import json
 import os
+import platform
 import re
+import signal
 from collections import Counter
 from math import prod
 from pathlib import Path
 from random import Random
+from shutil import which
 from statistics import median, quantiles
 from subprocess import PIPE, Popen, TimeoutExpired, run
 from time import monotonic, perf_counter_ns, sleep
@@ -24,9 +29,15 @@ def workload(entries, distinct):
     keys = list(range(first_key, first_key + distinct))
     random = Random(2026)
     numbers = keys + [random.choice(keys) for _ in range(entries - distinct)]
-    counts = sorted(Counter(numbers).values(), reverse=True)
     payload = ("\n".join(map(str, numbers)) + "\n").encode()
-    return payload, str(prod(counts[:3])).encode()
+    lines = payload.splitlines()
+    counts = Counter(lines)
+    if len(lines) != entries or len(counts) != distinct:
+        raise ValueError("fixture size or cardinality differs from its label")
+    answer = prod(sorted(counts.values(), reverse=True)[:3])
+    if answer > 2**53:
+        raise ValueError("the expected product exceeds Lua's exact integer range")
+    return payload, str(answer).encode()
 
 
 def check_result(command, returncode, stdout, stderr, expected):
@@ -47,14 +58,28 @@ def check_result(command, returncode, stdout, stderr, expected):
                 f"({int(retained):,} retained and {int(reserved):,} reserved)"
             )
         raise RuntimeError(f"{command} exited {returncode}\n{error}")
-    if stdout.splitlines()[-1:] != [expected]:
+    if stdout != expected + b"\n":
         raise RuntimeError(f"{command} expected {expected!r}, got {stdout!r}")
 
 
 def timed_run(command, payload, expected):
-    start = perf_counter_ns()
-    result = run(command, cwd=ROOT, input=payload, capture_output=True, timeout=30)
-    elapsed_ms = (perf_counter_ns() - start) / 1_000_000
+    # A timeout passed to Popen.wait enables millisecond polling on POSIX.
+    # Keep the watchdog outside the measurement and block on actual exit.
+    def expired(signum, frame):
+        raise TimeoutExpired(command, 30)
+
+    use_alarm = hasattr(signal, "setitimer")
+    if use_alarm:
+        previous = signal.signal(signal.SIGALRM, expired)
+        signal.setitimer(signal.ITIMER_REAL, 30)
+    try:
+        start = perf_counter_ns()
+        result = run(command, cwd=ROOT, input=payload, capture_output=True, timeout=None if use_alarm else 30)
+        elapsed_ms = (perf_counter_ns() - start) / 1_000_000
+    finally:
+        if use_alarm:
+            signal.setitimer(signal.ITIMER_REAL, 0)
+            signal.signal(signal.SIGALRM, previous)
     check_result(command, result.returncode, result.stdout, result.stderr, expected)
     return elapsed_ms
 
@@ -85,7 +110,6 @@ def stdin_to_answer(command, payload, expected):
                     if monotonic() >= deadline:
                         raise TimeoutExpired(command, 30)
                     sleep(0.0002)
-                witness.close()
                 os.set_blocking(writer.fileno(), False)
                 remaining = memoryview(payload)[1:]
                 received = bytearray()
@@ -114,6 +138,9 @@ def stdin_to_answer(command, payload, expected):
                         *lines, partial = (partial + chunk).split(b"\n")
                         if any(line.removesuffix(b"\r") == expected for line in lines):
                             elapsed_ms = (perf_counter_ns() - start) / 1_000_000
+                            ioctl(witness, FIONREAD, queued)
+                            if remaining or queued[0] or not writer.closed:
+                                raise RuntimeError(f"{command} printed its answer before consuming the full input")
                 writer.close()
                 stdout, _ = child.communicate(timeout=30)
                 diagnostics.seek(0)
@@ -126,7 +153,32 @@ def stdin_to_answer(command, payload, expected):
                     child.kill()
 
 
-def benchmark(commands, cases, rounds, measure=timed_run):
+def references(name):
+    if name.endswith("interpreted") or "-joff" in name:
+        return "LuaJIT interpreter (-joff)", "LuaJIT raw (-joff)", "LuaJIT -joff"
+    if name.endswith(" JIT") or "-jon" in name:
+        return "LuaJIT with JIT (-jon)", "LuaJIT raw (-jon)", "LuaJIT -jon"
+    return "Rust release", "Rust raw", "Rust"
+
+
+def verify_fixtures(commands):
+    sample = (DAY / "example.txt").read_bytes()
+    prefix = b"0\n1\n2\n3\n0\n1\n0\n1\n2\n"
+    fixtures = [sample, sample.replace(b"\n", b"\r\n"), sample.rstrip(b"\n"),
+                prefix + b"0\n", prefix + b"2\n", b"-9\n10\n2\n0\n"]
+    for payload in fixtures:
+        counts = Counter(payload.splitlines())
+        expected = str(prod(sorted(counts.values(), reverse=True)[:3])).encode()
+        for command in commands.values():
+            result = run(command, cwd=ROOT, input=payload, capture_output=True, timeout=30)
+            check_result(command, result.returncode, result.stdout, result.stderr, expected)
+    return len(fixtures)
+
+
+def benchmark(commands, cases, rounds, measure=timed_run, sample_path=None):
+    commands = {name: list(map(os.fspath, command)) for name, command in commands.items()}
+    verified = verify_fixtures(commands)
+    print(f"Verified {verified} untimed fixtures for each of {len(commands)} commands.")
     workloads = {case: workload(*case) for case in cases}
     samples = {}
     rejected = {}
@@ -151,29 +203,51 @@ def benchmark(commands, cases, rounds, measure=timed_run):
             payload, expected = workloads[case]
             samples[(case, name)].append(measure(commands[name], payload, expected))
 
+    results = []
     for case, (payload, expected) in workloads.items():
         entries, distinct = case
+        digest = hashlib.sha256(payload).hexdigest()
         print(f"\n## {entries:,} entries across {distinct} distinct integers\n")
-        print(f"Input size {len(payload):,} bytes. Expected answer `{expected.decode()}`.\n")
-        print("| Implementation | Median (ms) | Middle 50% (ms) | Time / reference | Outcome |")
-        print("| --- | ---: | ---: | ---: | --- |")
+        print(f"Input size {len(payload):,} bytes. Expected answer `{expected.decode()}`. SHA-256 `{digest}`.\n")
+        include_raw = "Rust raw" in commands
+        extra_header = " Time / raw reference |" if include_raw else ""
+        print(f"| Implementation | Median (ms) | Middle 50% (ms) | Time / hash reference |{extra_header} Outcome |")
+        print("| --- | ---: | ---: | ---: |" + (" ---: |" if include_raw else "") + " --- |")
+        case_samples = {}
+        case_rejections = {}
         for name in commands:
             key = (case, name)
             if key in rejected:
-                print(f"| {name} | **Rejected** | — | — | {rejected[key]} |")
+                case_rejections[name] = str(rejected[key])
+                print(f"| {name} | **Rejected** | — | — |" + (" — |" if include_raw else "") + f" {rejected[key]} |")
             else:
-                times = samples[key]
+                times = case_samples[name] = samples[key]
                 first, _, third = quantiles(times, method="inclusive")
-                if name.endswith("interpreted") or name == "LuaJIT interpreter (-joff)":
-                    reference, label = "LuaJIT interpreter (-joff)", "LuaJIT -joff"
-                elif name.endswith(" JIT") or name == "LuaJIT with JIT (-jon)":
-                    reference, label = "LuaJIT with JIT (-jon)", "LuaJIT -jon"
-                else:
-                    reference, label = "Rust release", "Rust"
                 elapsed = median(times)
-                multiple = elapsed / median(samples[(case, reference)])
+                hash_reference, raw_reference, label = references(name)
+                multiple = elapsed / median(samples[(case, hash_reference)])
+                raw = f" {elapsed / median(samples[(case, raw_reference)]):.2f}× {label} |" if include_raw else ""
                 print(f"| {name} | {elapsed:.3f} | {first:.3f}–{third:.3f} "
-                      f"| {multiple:.2f}× {label} | Completed |")
+                      f"| {multiple:.2f}× {label} |{raw} Completed |")
+        results.append(dict(entries=entries, distinct=distinct, bytes=len(payload), sha256=digest,
+                            answer=expected.decode(), milliseconds=case_samples, rejections=case_rejections))
+    if sample_path is not None:
+        files = {}
+        def identify(argument):
+            path = Path(argument)
+            if not path.is_absolute() or not path.is_file():
+                return argument
+            label = str(path.relative_to(ROOT)) if path.is_relative_to(ROOT) else path.name
+            if label not in files:
+                with path.open("rb") as source:
+                    files[label] = hashlib.file_digest(source, "sha256").hexdigest()
+            return label
+        invocations = {name: [identify(arg) for arg in command] for name, command in commands.items()}
+        for source in (DAY / "benchmark.py", DAY / "raw.rs", DAY / "rust.rs"):
+            identify(str(source))
+        sample_path.write_text(json.dumps(dict(timer=measure.__name__, rounds=rounds, warmups=3, verified_fixtures=verified,
+                                               shuffle_seed=2026, platform=platform.platform(), commands=invocations,
+                                               file_sha256=files, cases=results), indent=2) + "\n")
 
 
 def main():
@@ -193,6 +267,7 @@ def main():
         help="directory containing the raw and library AOT executables",
     )
     parser.add_argument("--rounds", type=int, default=40)
+    parser.add_argument("--samples", type=Path, help="write every measured round, command and fixture digest to JSON")
     args = parser.parse_args()
     if args.rounds < 4:
         parser.error("--rounds must be at least 4")
@@ -205,15 +280,25 @@ def main():
         parser.error("--mech is required for interpreted runs")
 
     commands = {"Rust release": [BINARIES / "rust"]}
+    if args.raw_only:
+        commands["Rust raw"] = [BINARIES / "rust-raw"]
     if include_interpreters:
-        interpreted = [args.mech.resolve(), "run", "--config", DAY / "run.mcfg", "--deny-default-capabilities"]
+        luajit = which("luajit")
+        if luajit is None:
+            parser.error("LuaJIT is required for interpreted comparisons")
+        def interpreted(source):
+            return [args.mech.resolve(), "run", "--quiet", "--config", DAY / "run.mcfg", "--deny-default-capabilities",
+                    "--no-default-capabilities", "--allow-read", source, source]
         commands.update({
-            "LuaJIT interpreter (-joff)": ["luajit", "-joff", DAY / "lua.lua"],
-            "LuaJIT with JIT (-jon)": ["luajit", "-jon", DAY / "lua.lua"],
-            "Mech raw interpreted": [*interpreted, DAY / "raw.mec"],
+            "LuaJIT interpreter (-joff)": [luajit, "-joff", DAY / "lua.lua"],
+            "LuaJIT with JIT (-jon)": [luajit, "-jon", DAY / "lua.lua"],
+            "Mech raw interpreted": interpreted(DAY / "raw.mec"),
         })
-        if not args.raw_only:
-            commands["Mech library interpreted"] = [*interpreted, DAY / "library.mec"]
+        if args.raw_only:
+            commands["LuaJIT raw (-joff)"] = [luajit, "-joff", DAY / "raw.lua"]
+            commands["LuaJIT raw (-jon)"] = [luajit, "-jon", DAY / "raw.lua"]
+        else:
+            commands["Mech library interpreted"] = interpreted(DAY / "library.mec")
         if args.jit:
             commands["Mech raw JIT"] = [args.jit.resolve(), DAY / "raw.mec", DAY / "run.mcfg"]
     launch = [DAY / "launch.json", "-", "--"]
@@ -221,7 +306,7 @@ def main():
     if args.scale:
         cases = ((1000, 120), (10000, 120), (100000, 120), (1000000, 120))
     else:
-        cases = [tuple(case) for case in args.case] if args.case else ((100, 12), (1000, 120))
+        cases = [tuple(case) for case in args.case] if args.case else ((10, 4), (100, 12), (1000, 120))
         commands["Mech raw AOT"] = [aot / "raw", *launch]
     if not args.raw_only:
         commands["Mech library AOT"] = [aot / "library", *launch]
@@ -229,7 +314,7 @@ def main():
         print("Timing from the first confirmed stdin read to the answer line.")
     else:
         print("Timing from process launch through exit.")
-    benchmark(commands, cases, args.rounds, stdin_to_answer if args.stdin_to_answer else timed_run)
+    benchmark(commands, cases, args.rounds, stdin_to_answer if args.stdin_to_answer else timed_run, args.samples)
 
 
 if __name__ == "__main__":

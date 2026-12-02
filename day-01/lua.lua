@@ -12,4 +12,5 @@ end
 table.sort(counts, function(left, right) return left > right end)
 
 assert(#counts >= 3, "expected at least three distinct integers")
-print(counts[1] * counts[2] * counts[3])
+io.write(string.format("%.0f\n", counts[1] * counts[2] * counts[3]))
+assert(io.flush())

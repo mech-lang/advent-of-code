@@ -61,35 +61,82 @@ comparison work and turn duration to `"unlimited"`.
 
 ```sh
 "$MECH_SOURCE/target/release/mech" run --config day-01/run.mcfg \
-  --deny-default-capabilities day-01/raw.mec < day-01/example.txt
+  --quiet --deny-default-capabilities --no-default-capabilities \
+  --allow-read "$PWD/day-01/raw.mec" "$PWD/day-01/raw.mec" < day-01/example.txt
 ```
 
 ### Benchmark
 
-Rust and Lua count the same input lines in hash tables. [Rust](day-01/rust.rs),
-[Lua](day-01/lua.lua)
+The raw solver has two reference implementations in each language. One
+expresses the same algorithm as the Mech source. It sorts indices by key,
+gathers the ordered keys, takes adjacent distinct values, counts matches for
+each bin, sorts by descending count with ascending key as the tiebreaker, and
+multiplies the top three counts. Rust borrows line slices. Lua uses its own
+string and table representations. The Mech compiler can fuse the filtered
+counts and group repeated sort keys. [Raw Mech](day-01/raw.mec),
+[raw Rust](day-01/raw.rs), [raw Lua](day-01/raw.lua)
 
-LuaJIT runs the same Lua source with `-joff` for its assembly interpreter and
-`-jon` for tracing compilation. The Mech interpreted entries run through the
-resident source runner, `mech run`. [LuaJIT overview](https://luajit.org/luajit.html),
-[LuaJIT command-line options](https://luajit.org/running.html)
+The other reference builds a hash table in one pass, then sorts its counts.
+This is the idiomatic performance target for the same puzzle. The raw benchmark
+reports both denominators. AOT uses release Rust, JIT uses LuaJIT `-jon`, and
+the resident interpreter uses LuaJIT `-joff`. A ratio of 1.00× is equal elapsed
+time. [Hash-table Rust](day-01/rust.rs), [hash-table Lua](day-01/lua.lua)
 
-The benchmark measures whole processes, including startup, input and output.
-`mech run` includes source compilation, and `-jon` includes any tracing
-compilation in each process. The AOT binaries and Rust executable are built
-before timing. Each dataset uses three warmups per implementation and 40
-measured rounds with shuffled order. The runner checks each answer against
-Python's `Counter`. [Benchmark script](day-01/benchmark.py)
+Each trial receives the same immutable bytes through stdin. Every fixture
+contains canonical decimal strings and has an exactly representable product
+in all three languages. The harness checks the line count, cardinality and
+answer, prints the SHA-256 of the input, and requires a successful exit and one
+exact answer line. Six extra fixtures check ties, negative numbers, CRLF, a
+missing final newline and two inputs whose last number changes the answer.
+The interpreter runs the production `mech run --quiet` command with read access
+to its source file and the explicit stdin/stdout grants. [Benchmark script](day-01/benchmark.py)
 
-A separate `-jv` run confirmed that LuaJIT recorded traces on both inputs.
+- **Launch through exit.** Both AOT binaries are prebuilt. Every interpreter
+  and JIT trial starts a new process from source. On macOS the harness waits
+  for the child with blocking `waitpid` and a separate watchdog.
+- **Stdin to answer.** The harness sends one real byte, waits until the child
+  consumes it, then times the rest of the input, EOF and the flushed answer.
+  It also checks the pipe for unread bytes. Mech has already compiled its JIT
+  code at the first read. LuaJIT records hot traces during execution. This
+  window measures response to input and includes pipe and OS scheduling costs.
 
-With `--jit`, Mech builds the entire source program with Cranelift in each
-fresh process and delivers the result through the same stdout capability.
-On Unix, `--stdin-to-answer` measures after startup. The harness sends the
-first byte of the real payload, waits until the child has read it, then starts
-the clock, sends the remaining bytes and closes stdin. Timing ends at the
-first complete answer line. Each program reads through EOF. Both measurements
-check the result and successful exit. Each LuaJIT sample starts a new VM.
+LuaJIT `-jon -jv` recorded no traces for either Lua solver at 10 entries. At
+100 and 1,000 entries the hash version recorded two and seven traces and the
+raw version recorded fourteen and seventeen. Warmups launch fresh processes
+and warm the OS cache. [LuaJIT command-line options](https://luajit.org/running.html)
+
+#### Audited raw benchmarks
+
+These measurements used compiler `44c4e3ee5f` on an Apple M1 with macOS 15.6.1. Each case had three warmups and 40 timed rounds. Each round shuffled all nine implementations and all input sizes. The tables report medians. The recorded samples include the command lines, source and executable hashes, exact answers and fixture hashes. [Launch through exit](day-01/benchmarks/whole-process.json), [stdin to answer](day-01/benchmarks/stdin-to-answer.json)
+
+Each ratio pair gives Mech time divided by the one-pass hash reference, then by the raw reference that follows the Mech source algorithm. Each column uses the corresponding language and execution mode.
+
+| Lines | Distinct | Launch AOT / Rust | Launch JIT / Lua on | Launch interpreted / Lua off | Stdin AOT / Rust | Stdin JIT / Lua on | Stdin interpreted / Lua off |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 10 | 4 | 1.66× / 1.64× | 8.53× / 8.40× | 7.54× / 7.45× | 4.22× / 4.20× | 5.03× / 4.83× | 4.07× / 3.93× |
+| 100 | 4 | 1.64× / 1.63× | 8.14× / 7.93× | 7.60× / 7.32× | 4.48× / 4.27× | 3.87× / 2.45× | 4.35× / 3.14× |
+| 1,000 | 4 | 1.68× / 1.61× | 8.12× / 7.07× | 7.50× / 6.33× | 4.32× / 3.27× | 3.20× / 1.22× | 3.54× / 0.83× |
+| 10,000 | 4 | 1.82× / 1.56× | 7.11× / 3.23× | 6.52× / 2.10× | 4.37× / 1.89× | 2.15× / 0.34× | 2.33× / 0.21× |
+| 20,000 | 4 | 1.93× / 1.53× | 6.27× / 2.05× | 5.77× / 1.23× | 4.50× / 1.75× | 2.00× / 0.26× | 2.22× / 0.17× |
+| 100,000 | 4 | 2.53× / 1.45× | 3.69× / 0.55× | 3.61× / 0.33× | 4.67× / 1.51× | 1.84× / 0.17× | 2.03× / 0.11× |
+| 100 | 12 | 1.63× / 1.64× | 8.35× / 7.93× | 7.62× / 7.29× | 4.43× / 4.20× | 3.77× / 2.35× | 4.38× / 3.02× |
+| 1,000 | 120 | 1.65× / 1.44× | 7.95× / 6.89× | 7.44× / 4.71× | 4.23× / 1.20× | 2.57× / 1.00× | 3.15× / 0.36× |
+| 10,000 | 120 | 1.82× / 0.65× | 6.73× / 2.89× | 6.09× / 1.06× | 4.30× / 0.27× | 1.87× / 0.30× | 2.15× / 0.09× |
+| 20,000 | 120 | 1.96× / 0.46× | 5.78× / 1.75× | 5.57× / 0.59× | 4.45× / 0.22× | 1.80× / 0.23× | 2.03× / 0.08× |
+| 100,000 | 120 | 2.75× / 0.27× | 3.47× / 0.50× | 3.39× / 0.17× | 5.28× / 0.20× | 1.90× / 0.18× | 2.03× / 0.06× |
+
+The absolute input-response medians below show the effect of input size on elapsed time. All cells are milliseconds. Each reference cell gives hash then raw.
+
+| Lines | Distinct | Rust | Mech AOT | LuaJIT on | Mech JIT | LuaJIT off | Mech interpreted |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 10 | 4 | 0.155 / 0.155 | 0.652 | 0.152 / 0.158 | 0.766 | 0.151 / 0.157 | 0.616 |
+| 100 | 4 | 0.153 / 0.160 | 0.685 | 0.202 / 0.319 | 0.783 | 0.142 / 0.196 | 0.616 |
+| 1,000 | 4 | 0.177 / 0.233 | 0.764 | 0.273 / 0.719 | 0.875 | 0.208 / 0.885 | 0.738 |
+| 100,000 | 4 | 2.421 / 7.501 | 11.310 | 6.524 / 68.874 | 12.023 | 6.647 / 118.484 | 13.491 |
+| 1,000 | 120 | 0.190 / 0.667 | 0.804 | 0.349 / 0.899 | 0.899 | 0.248 / 2.199 | 0.783 |
+| 100,000 | 120 | 2.605 / 68.632 | 13.748 | 7.695 / 82.103 | 14.586 | 7.624 / 250.216 | 15.496 |
+
+At four distinct values, the 100,000-line runs expose work that is hard to distinguish from startup and pipe latency at 10 or 100 lines. At 120 distinct values the literal Rust and Lua reference loops scan the input for every bin. The optimized Mech counting pass avoids these repeated scans. The one-pass hash programs are still faster on all measured cases.
 
 #### Why the raw AOT program sped up
 
@@ -123,9 +170,10 @@ running concurrently during this comparison.
 | Pack short sort keys with their position | 5.492 | 4.311 |
 | Rust release | 3.475 | 2.453 |
 
-#### Raw solution on the current compiler
+#### Before the comparison audit, compiler `99da8f23c5`
 
-The raw program still reads stdin through its capability and computes its
+These historical ratios use the hash-table references and the original timer.
+The raw program reads stdin through its capability and computes its
 counts with a filtered comprehension. The measured compiler is `99da8f23c5`.
 The sorting change is `8e8e8fc110`. When primary sort keys are constant and
 secondary keys repeat, the sorter counts short
@@ -138,11 +186,14 @@ sequence and the index sequence. [Raw source](day-01/raw.mec)
 All cells give median milliseconds. Parentheses give Mech time divided by the
 matching reference time immediately to its left. The reference for AOT is
 Rust, for JIT it is LuaJIT with tracing enabled, and for interpretation it is
-LuaJIT with tracing disabled. The two smaller fixtures used 40 interleaved
-rounds per timer on an Apple M1.
+LuaJIT with tracing disabled. On an Apple M1, the 10-entry fixture used 100
+interleaved rounds per timer. It contains four distinct integers in 25 bytes
+and gives `18`. The 100- and 1,000-entry fixtures used 40 rounds per timer.
 
 | Dataset and timer | Rust (ms) | Mech raw AOT | LuaJIT -jon (ms) | Mech raw JIT | LuaJIT -joff (ms) | Mech raw interpreted |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 10 entries, whole process | 2.698 | 4.349 (1.61×) | 2.952 | 26.950 (9.13×) | 2.935 | 23.146 (7.89×) |
+| 10 entries, stdin to answer | 0.081 | 0.563 (6.95×) | 0.108 | 0.669 (6.18×) | 0.108 | 0.557 (5.14×) |
 | 100 entries, whole process | 2.617 | 4.365 (1.67×) | 2.834 | 27.142 (9.58×) | 2.922 | 23.298 (7.97×) |
 | 100 entries, stdin to answer | 0.107 | 0.587 (5.50×) | 0.172 | 0.689 (4.01×) | 0.117 | 0.586 (4.99×) |
 | 1,000 entries, whole process | 2.789 | 4.460 (1.60×) | 3.126 | 27.233 (8.71×) | 3.023 | 23.629 (7.82×) |
@@ -325,6 +376,7 @@ for solution in raw library; do
     --out "target/day-01/bench/$solution" "day-01/$solution.mec"
 done
 rustc +1.98.0 --edition=2024 -O day-01/rust.rs -o target/day-01/bench/rust
+rustc +1.98.0 --edition=2024 -O day-01/raw.rs -o target/day-01/bench/rust-raw
 python3 day-01/benchmark.py --mech "$MECH_SOURCE/target/release/mech" \
   --jit "$MECH_SOURCE/target/release/examples/hosted_jit"
 python3 day-01/benchmark.py --mech "$MECH_SOURCE/target/release/mech" \
@@ -332,15 +384,17 @@ python3 day-01/benchmark.py --mech "$MECH_SOURCE/target/release/mech" \
 ```
 
 To compare the raw solution against Rust and both LuaJIT modes at fixed
-cardinality, run the same six executables with the following options. A time
+cardinality, run the nine implementations with the following options. A time
 ratio of 1× means equal elapsed time. Raw AOT uses Rust as its reference.
 Raw JIT uses LuaJIT `-jon`, and raw interpretation uses LuaJIT `-joff`.
 
 ```sh
 python3 day-01/benchmark.py --mech "$MECH_SOURCE/target/release/mech" \
   --jit "$MECH_SOURCE/target/release/examples/hosted_jit" --raw-only \
-  --stdin-to-answer --rounds 15 --case 1000 120 --case 10000 120 \
-  --case 20000 120 --case 100000 120
+  --stdin-to-answer --samples target/day-01/input-response.json \
+  --rounds 40 --case 10 4 --case 100 4 --case 1000 4 \
+  --case 10000 4 --case 20000 4 --case 100000 4 --case 100 12 \
+  --case 1000 120 --case 10000 120 --case 20000 120 --case 100000 120
 ```
 
 For the #1001 follow-up, build the Cranelift-enabled CLI from commit

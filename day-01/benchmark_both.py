@@ -30,6 +30,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for option in ["mech", "jit", "managed", "thin", "rust", "input", "samples"]:
         parser.add_argument("--" + option, type=Path, required=True)
+    parser.add_argument("--case", nargs=2, type=int, action="append",
+                        metavar=("IDS", "DISTINCT"),
+                        help="generated workload to measure alongside the puzzle (repeatable)")
     parser.add_argument("--rounds", type=int, default=40)
     args = parser.parse_args()
     if args.rounds < 1:
@@ -47,8 +50,10 @@ def main():
         "lua-off": [Path(lua), "-joff", DAY / "raw.lua", "--both-parts"],
         "interpreter": interpreted_command(args.mech, source),
     }
-    sizes = [(10, 4), (100, 4), (1000, 4), (100, 12), (1000, 120),
-             (10000, 120), (100000, 120)]
+    sizes = args.case or [(10, 4), (100, 4), (1000, 4), (100, 12),
+                          (1000, 120), (10000, 120), (100000, 120)]
+    if any(distinct < 3 or entries < distinct for entries, distinct in sizes):
+        parser.error("each case requires at least three distinct IDs and as many total IDs")
     inputs = {f"{n}/{k}": workload(n, k)[0] for n, k in sizes}
     inputs["puzzle"] = args.input.read_bytes()
     expected = {case: solve_fixture(payload) for case, payload in inputs.items()}

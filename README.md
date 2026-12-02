@@ -26,14 +26,14 @@ Each pair names a column and its direction.
 
 ### Build
 
-The optimized compiler is on `codex/v04-sequence-comprehensions`. It includes
-v0.4 integration commit `0d151c09d4`. The timing receipts identify the compiler
+The optimized compiler is on `codex/v04-sequence-comprehensions`, which merges
+the v0.4 integration work at `e58c726478`. The timing receipts identify the compiler
 used for each comparison. On Apple Silicon the following flags allow an unused
 import in vendored Cranelift. [Mech #1001](https://github.com/mech-lang/mech/pull/1001)
 
 ```sh
-CARGO_PROFILE_DEV_DEBUG=0 RUSTFLAGS='-D warnings -A unused-imports' \
-  cargo +1.98.0 build --locked --bin mech --features cranelift_build
+RUSTFLAGS='-D warnings -A unused-imports' \
+  cargo +1.98.0 build --release --locked --features cranelift_build --bin mech --example hosted_jit
 ```
 
 From this Advent of Code repository, set `MECH_SOURCE` to that checkout and
@@ -43,9 +43,9 @@ build both executables.
 MECH_SOURCE=/absolute/path/to/mech
 mkdir -p target/day-01
 for solution in raw library; do
-  RUSTUP_TOOLCHAIN=1.98.0 CARGO_PROFILE_DEV_DEBUG=0 \
-    "$MECH_SOURCE/target/debug/mech" build --no-config --backend cranelift \
-    --profile debug --workspace-root "$MECH_SOURCE" \
+  RUSTUP_TOOLCHAIN=1.98.0 \
+    "$MECH_SOURCE/target/release/mech" build --no-config --backend cranelift \
+    --profile release --workspace-root "$MECH_SOURCE" \
     --out "target/day-01/$solution" "day-01/$solution.mec"
 done
 ```
@@ -258,6 +258,66 @@ input. Every timed solver produced the expected answer, including
 | 10,000 | 120 | 1.65× | 4.40× | 1.64× | 1.95× | 0.34× | 0.19× |
 | 100,000 | 120 | 1.45× | 0.88× | 0.24× | 1.57× | 0.18× | 0.05× |
 | 2,012 | 500 | 1.83× | 6.70× | 2.53× | 3.23× | 0.63× | 0.74× |
+
+### Borrowing input lines during native integer conversion
+
+Compiler `9b58607226` proves when the optional unsigned cast is the sole
+consumer of `text/lines`. Cranelift JIT and AOT then borrow the original String
+through the cast and build the packed `[u64?]` output directly. The standalone
+build selected one private line-matrix region. Day 1 source bytecode matched
+`94b0af772a` byte for byte. Six focused line-matrix tests passed, including
+the cast on source-compiled and decoded artifacts with CRLF, malformed IDs, and
+finite limits.
+
+The input-response times below are medians from 32 adjacent randomized
+before-and-after pairs with 120 distinct IDs in each input.
+[Input-response pairs](day-01/benchmarks/borrowed-parse-paired-response.json)
+
+| Lines | AOT before → after | JIT before → after | Interpreted before → after |
+| ---: | ---: | ---: | ---: |
+| 1,000 | 0.585 → 0.520 ms | 0.664 → 0.599 ms | 1.897 → 1.892 ms |
+| 10,000 | 1.037 → 0.689 ms | 1.135 → 0.800 ms | 2.298 → 2.296 ms |
+| 100,000 | 5.411 → 2.403 ms | 5.745 → 2.762 ms | 6.246 → 6.315 ms |
+
+At 100,000 lines, AOT took 7.829 ms versus 7.521 ms for raw Rust from
+launch to exit, and 2.400 ms versus 3.458 ms from stdin to
+answer. Compared with the one-pass Rust hash reference, those ratios were
+1.34× and 1.35× respectively. In the
+separate 64-pair launch repeat, AOT medians fell from 11.383 to 8.411 ms.
+
+For 10 through 1,000 lines, the initial paired launch changes ranged from
++0.716 to +0.789 ms in JIT and +1.059 to +1.155 ms in
+interpretation. The repeat measured −0.139 to −0.053 ms in JIT and
++0.033 to +0.103 ms in interpretation. The AOT changes
+in the short repeat were +0.021 to +0.085 ms.
+[Launch pairs](day-01/benchmarks/borrowed-parse-paired-launch.json),
+[launch repeat](day-01/benchmarks/borrowed-parse-paired-launch-recheck.json),
+[hosted phase samples](day-01/benchmarks/borrowed-parse-hosted-phases.json)
+
+Each ratio below divides the Mech median by the matching raw reference median.
+The AOT executable and Rust reference were prebuilt release binaries. JIT and
+interpretation started from source in each fresh process, with LuaJIT `-jon`
+and `-joff` respectively. Launch covers process start through exit. Input
+response starts when the harness releases the rest of stdin after observing
+the first byte was read and ends at the answer line. The runs used 32
+shuffled rounds per synthetic case and 24 on the 2,012-line puzzle input.
+Every timed solver produced its expected answer, including `208811148` on
+the full input. The timing files also include the one-pass hash references.
+[Launch samples](day-01/benchmarks/borrowed-parse-launch.json),
+[input-response samples](day-01/benchmarks/borrowed-parse-response.json),
+[puzzle input launch samples](day-01/benchmarks/borrowed-parse-input-launch.json),
+[puzzle input response samples](day-01/benchmarks/borrowed-parse-input-response.json)
+
+| Lines | IDs | AOT launch vs Rust | JIT launch vs Lua on | Interpreted launch vs Lua off | AOT response vs Rust | JIT response vs Lua on | Interpreted response vs Lua off |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 10 | 4 | 1.76× | 10.00× | 8.73× | 4.53× | 4.60× | 4.37× |
+| 100 | 4 | 1.75× | 9.69× | 8.52× | 3.71× | 2.33× | 3.71× |
+| 1,000 | 4 | 1.78× | 8.77× | 7.77× | 3.47× | 1.28× | 1.39× |
+| 100 | 12 | 1.65× | 9.61× | 8.68× | 3.75× | 2.37× | 4.15× |
+| 1,000 | 120 | 1.72× | 8.41× | 6.12× | 3.35× | 1.03× | 1.43× |
+| 10,000 | 120 | 1.52× | 4.19× | 1.58× | 1.31× | 0.24× | 0.19× |
+| 100,000 | 120 | 1.04× | 0.78× | 0.23× | 0.69× | 0.09× | 0.05× |
+| 2,012 | 500 | 1.81× | 6.74× | 2.55× | 2.75× | 0.55× | 0.75× |
 
 ### Historical measurements for the product of the counts
 

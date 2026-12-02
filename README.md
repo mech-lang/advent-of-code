@@ -469,6 +469,37 @@ used 32 shuffled rounds. The puzzle input used 24, all with answer
 | 100,000 | 120 | 1.04× | 0.74× | 0.22× | 0.68× | 0.09× | 0.05× |
 | 2,012 | 500 | 1.78× | 6.24× | 2.38× | 2.64× | 0.54× | 0.75× |
 
+### Managed execution startup
+
+Compiler `781174f26c` skips Cargo packaging metadata when the interpreter or hosted JIT constructs the standard function catalog. Native application builds retain the packaging catalog. During JIT preparation and AOT loading, the compiler reuses control-flow validation while the plan is immutably borrowed and skips matrix and worker searches when the required operations are absent. The Cranelift object, compiled native descriptor, bytecode matched byte for byte across builds.
+
+At 10 lines, fresh hosted JIT processes measured 4.439 to 3.093 ms for catalog construction and 5.689 to 5.532 ms for native JIT preparation and compilation. The release measurements below used the same raw Day 1 source, input bytes, work settings, and read/write permissions in both arms. Every trial checked the output. The 2,012-line puzzle input yielded `208811148` in every mode. [Hosted phases](day-01/benchmarks/managed-startup-hosted-phases.json)
+
+| 10-line process, previous → current (ms) | AOT | JIT | Interpreter |
+| --- | ---: | ---: | ---: |
+| Launch, 32 pairs | 3.988 → 3.865 | 22.055 → 21.255 | 19.212 → 18.847 |
+| Launch, 64-pair repeat | 4.010 → 3.924 | 22.654 → 21.109 | 20.061 → 18.758 |
+| Input to answer, 32 pairs | 0.391 → 0.388 | 0.443 → 0.448 | 0.481 → 0.470 |
+
+Each arm ran adjacent to the other on identical data with randomized execution order. [Launch pairs](day-01/benchmarks/managed-startup-paired-launch.json), [launch repeat](day-01/benchmarks/managed-startup-paired-launch-recheck.json), [input-to-answer pairs](day-01/benchmarks/managed-startup-paired-response.json)
+
+All 37 focused tests passed. [Verification and AOT execution report](day-01/benchmarks/managed-startup-verification.json)
+
+The AOT executable and the hosted JIT use managed native execution. The interpreter uses the resident runtime. All three acquire stdin and publish stdout under the program’s grants. The configured work limits are unlimited. The compact diagnostic native entry cannot accept Day 1’s stdin observation and stdout effect, so an end-to-end managed/unmanaged comparison is still open.
+
+Launch covers process creation through exit. Input to answer starts when the harness releases the remaining stdin bytes after the first byte was read and ends with the answer line. The ratios divide the Mech median by raw Rust, LuaJIT on, or LuaJIT off respectively. Synthetic cases used 32 shuffled rounds each and the puzzle input used 24. [Launch samples](day-01/benchmarks/managed-startup-launch.json), [input-to-answer samples](day-01/benchmarks/managed-startup-response.json), [puzzle launch](day-01/benchmarks/managed-startup-real-launch.json), [puzzle input to answer](day-01/benchmarks/managed-startup-real-response.json)
+
+| Lines | IDs | Raw Rust launch (ms) | AOT launch / Rust | JIT launch / Lua on | Interpreter launch / Lua off | AOT input / Rust | JIT input / Lua on | Interpreter input / Lua off |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 10 | 4 | 2.165 | 1.73× | 8.60× | 7.91× | 3.68× | 4.20× | 5.15× |
+| 100 | 4 | 2.219 | 1.66× | 8.25× | 7.58× | 3.07× | 2.17× | 3.87× |
+| 1,000 | 4 | 2.247 | 1.69× | 7.40× | 7.00× | 2.98× | 1.19× | 1.40× |
+| 100 | 12 | 2.319 | 1.59× | 8.05× | 7.88× | 3.33× | 2.13× | 4.29× |
+| 1,000 | 120 | 2.385 | 1.59× | 7.21× | 5.44× | 2.81× | 0.94× | 1.44× |
+| 10,000 | 120 | 2.853 | 1.44× | 3.69× | 1.43× | 1.20× | 0.23× | 0.19× |
+| 100,000 | 120 | 7.455 | 1.02× | 0.69× | 0.21× | 0.67× | 0.09× | 0.05× |
+| 2,012 | 500 | 2.304 | 1.73× | 5.76× | 2.25× | 2.61× | 0.52× | 0.75× |
+
 ### Historical measurements for the product of the counts
 
 The timings, profiles and answers below come from the earlier program that

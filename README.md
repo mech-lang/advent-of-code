@@ -92,7 +92,9 @@ The interpreter runs the production `mech run --quiet` command with read access
 to its source file and the explicit stdin/stdout grants. [Benchmark script](day-01/benchmark.py)
 
 - **Launch through exit.** Both AOT binaries are prebuilt. Every interpreter
-  and JIT trial starts a new process from source. On macOS the harness waits
+  and JIT trial starts a new process from source. Mech reads its launch policy
+  and enforces the requested capabilities. Rust and Lua use process stdin and
+  stdout directly. On macOS the harness waits
   for the child with blocking `waitpid` and a separate watchdog.
 - **Stdin to answer.** The harness sends one real byte, waits until the child
   consumes it, then times the rest of the input, EOF and the flushed answer.
@@ -107,36 +109,95 @@ and warm the OS cache. [LuaJIT command-line options](https://luajit.org/running.
 
 #### Audited raw benchmarks
 
-These measurements used compiler `44c4e3ee5f` on an Apple M1 with macOS 15.6.1. Each case had three warmups and 40 timed rounds. Each round shuffled all nine implementations and all input sizes. The tables report medians. The recorded samples include the command lines, source and executable hashes, exact answers and fixture hashes. [Launch through exit](day-01/benchmarks/whole-process.json), [stdin to answer](day-01/benchmarks/stdin-to-answer.json)
+These measurements used compiler `2031042553` on an Apple M1 with macOS 15.6.1. Each case had three warmups and 40 timed rounds. Each round shuffled all nine implementations and all input sizes. The tables report medians. The recorded samples include the command lines, source and executable hashes, exact answers and fixture hashes. [Launch through exit](day-01/benchmarks/whole-process.json), [stdin to answer](day-01/benchmarks/stdin-to-answer.json)
 
 Each ratio pair gives Mech time divided by the one-pass hash reference, then by the raw reference that follows the Mech source algorithm. Each column uses the corresponding language and execution mode.
 
 | Lines | Distinct | Launch AOT / Rust | Launch JIT / Lua on | Launch interpreted / Lua off | Stdin AOT / Rust | Stdin JIT / Lua on | Stdin interpreted / Lua off |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 10 | 4 | 1.66× / 1.64× | 8.53× / 8.40× | 7.54× / 7.45× | 4.22× / 4.20× | 5.03× / 4.83× | 4.07× / 3.93× |
-| 100 | 4 | 1.64× / 1.63× | 8.14× / 7.93× | 7.60× / 7.32× | 4.48× / 4.27× | 3.87× / 2.45× | 4.35× / 3.14× |
-| 1,000 | 4 | 1.68× / 1.61× | 8.12× / 7.07× | 7.50× / 6.33× | 4.32× / 3.27× | 3.20× / 1.22× | 3.54× / 0.83× |
-| 10,000 | 4 | 1.82× / 1.56× | 7.11× / 3.23× | 6.52× / 2.10× | 4.37× / 1.89× | 2.15× / 0.34× | 2.33× / 0.21× |
-| 20,000 | 4 | 1.93× / 1.53× | 6.27× / 2.05× | 5.77× / 1.23× | 4.50× / 1.75× | 2.00× / 0.26× | 2.22× / 0.17× |
-| 100,000 | 4 | 2.53× / 1.45× | 3.69× / 0.55× | 3.61× / 0.33× | 4.67× / 1.51× | 1.84× / 0.17× | 2.03× / 0.11× |
-| 100 | 12 | 1.63× / 1.64× | 8.35× / 7.93× | 7.62× / 7.29× | 4.43× / 4.20× | 3.77× / 2.35× | 4.38× / 3.02× |
-| 1,000 | 120 | 1.65× / 1.44× | 7.95× / 6.89× | 7.44× / 4.71× | 4.23× / 1.20× | 2.57× / 1.00× | 3.15× / 0.36× |
-| 10,000 | 120 | 1.82× / 0.65× | 6.73× / 2.89× | 6.09× / 1.06× | 4.30× / 0.27× | 1.87× / 0.30× | 2.15× / 0.09× |
-| 20,000 | 120 | 1.96× / 0.46× | 5.78× / 1.75× | 5.57× / 0.59× | 4.45× / 0.22× | 1.80× / 0.23× | 2.03× / 0.08× |
-| 100,000 | 120 | 2.75× / 0.27× | 3.47× / 0.50× | 3.39× / 0.17× | 5.28× / 0.20× | 1.90× / 0.18× | 2.03× / 0.06× |
+| 10 | 4 | 1.75× / 1.77× | 10.57× / 10.45× | 9.06× / 9.08× | 4.95× / 5.19× | 5.85× / 5.94× | 4.67× / 4.69× |
+| 100 | 4 | 1.73× / 1.76× | 10.66× / 9.82× | 9.27× / 8.78× | 4.86× / 4.74× | 4.38× / 2.65× | 4.96× / 3.45× |
+| 1,000 | 4 | 1.86× / 1.81× | 10.40× / 8.69× | 9.09× / 7.09× | 4.85× / 3.49× | 3.53× / 1.21× | 3.76× / 0.78× |
+| 10,000 | 4 | 1.89× / 1.67× | 8.47× / 3.53× | 7.38× / 2.03× | 4.53× / 1.89× | 2.09× / 0.32× | 2.32× / 0.19× |
+| 20,000 | 4 | 2.13× / 1.59× | 7.09× / 2.10× | 6.36× / 1.15× | 4.58× / 1.68× | 1.92× / 0.25× | 2.18× / 0.16× |
+| 100,000 | 4 | 2.69× / 1.44× | 3.78× / 0.55× | 3.64× / 0.31× | 4.52× / 1.47× | 1.75× / 0.17× | 1.99× / 0.11× |
+| 100 | 12 | 1.81× / 1.80× | 10.39× / 9.88× | 9.02× / 8.66× | 4.99× / 4.72× | 4.31× / 2.42× | 4.75× / 3.20× |
+| 1,000 | 120 | 1.72× / 1.50× | 10.00× / 8.46× | 8.86× / 5.07× | 4.56× / 1.17× | 2.85× / 1.01× | 3.29× / 0.32× |
+| 10,000 | 120 | 1.99× / 0.59× | 8.02× / 3.08× | 7.11× / 1.00× | 4.49× / 0.26× | 1.84× / 0.28× | 2.13× / 0.09× |
+| 20,000 | 120 | 2.08× / 0.41× | 6.58× / 1.79× | 6.04× / 0.54× | 4.62× / 0.21× | 1.71× / 0.22× | 2.00× / 0.07× |
+| 100,000 | 120 | 2.58× / 0.23× | 3.36× / 0.49× | 3.27× / 0.16× | 4.59× / 0.17× | 1.63× / 0.16× | 1.88× / 0.06× |
 
 The absolute input-response medians below show the effect of input size on elapsed time. All cells are milliseconds. Each reference cell gives hash then raw.
 
 | Lines | Distinct | Rust | Mech AOT | LuaJIT on | Mech JIT | LuaJIT off | Mech interpreted |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 10 | 4 | 0.155 / 0.155 | 0.652 | 0.152 / 0.158 | 0.766 | 0.151 / 0.157 | 0.616 |
-| 100 | 4 | 0.153 / 0.160 | 0.685 | 0.202 / 0.319 | 0.783 | 0.142 / 0.196 | 0.616 |
-| 1,000 | 4 | 0.177 / 0.233 | 0.764 | 0.273 / 0.719 | 0.875 | 0.208 / 0.885 | 0.738 |
-| 100,000 | 4 | 2.421 / 7.501 | 11.310 | 6.524 / 68.874 | 12.023 | 6.647 / 118.484 | 13.491 |
-| 1,000 | 120 | 0.190 / 0.667 | 0.804 | 0.349 / 0.899 | 0.899 | 0.248 / 2.199 | 0.783 |
-| 100,000 | 120 | 2.605 / 68.632 | 13.748 | 7.695 / 82.103 | 14.586 | 7.624 / 250.216 | 15.496 |
+| 10 | 4 | 0.112 / 0.106 | 0.553 | 0.111 / 0.109 | 0.650 | 0.108 / 0.107 | 0.504 |
+| 100 | 4 | 0.116 / 0.119 | 0.565 | 0.152 / 0.252 | 0.668 | 0.106 / 0.153 | 0.528 |
+| 1,000 | 4 | 0.136 / 0.188 | 0.657 | 0.212 / 0.616 | 0.748 | 0.165 / 0.801 | 0.621 |
+| 100,000 | 4 | 2.283 / 7.030 | 10.315 | 6.243 / 64.514 | 10.934 | 6.359 / 112.689 | 12.648 |
+| 1,000 | 120 | 0.152 / 0.592 | 0.691 | 0.281 / 0.792 | 0.803 | 0.204 / 2.068 | 0.670 |
+| 100,000 | 120 | 2.431 / 65.993 | 11.161 | 7.249 / 75.086 | 11.784 | 7.228 / 233.425 | 13.590 |
 
 At four distinct values, the 100,000-line runs expose work that is hard to distinguish from startup and pipe latency at 10 or 100 lines. At 120 distinct values the literal Rust and Lua reference loops scan the input for every bin. The optimized Mech counting pass avoids these repeated scans. The one-pass hash programs are still faster on all measured cases.
+
+On the 10-line input, a separate profile built the Cranelift program once
+and invoked it 16,362 times with the same 25 bytes. The checked native
+resume took a median 270 μs. Sampled stacks included native library binding,
+call memory planning and scalar access to snapshots. The official JIT
+benchmarks above compile fresh source and read real stdin in every process.
+
+#### Resident memory for the sorted keys
+
+The 100,000-line, 120-key fixture contains 334,349 input bytes. The strings
+in the gathered matrix contain 234,349 bytes of text. Its 100,000 string
+headers occupy another 1,600,000 bytes on arm64, giving 1.75 MiB before
+allocator and matrix metadata. The input, sort indices, result and transaction
+storage can all be live at once.
+
+Only `max-temporary-bytes` varied in the cap experiment. Each boundary was
+checked at the lowest passing cap and one byte below it. The programs use the
+same stdin and output grants, and the complete solver prints `782982144`.
+
+| Minimum passing cap in bytes | Before (`44c4e3ee5f`) | After (`2031042553`) |
+| --- | ---: | ---: |
+| Stop after sorting indices | 13,035,825 | 13,035,825 |
+| Also gather the sorted strings | 24,611,210 | 13,035,825 |
+| Full raw solver | 24,611,210 | 13,035,825 |
+
+The previous planner reserved a generic draft array for a constructor that
+writes directly into packed storage. It also used the total live-node count
+as the candidate's size. The corrected plan measures the candidate separately
+and retains its finalization, transaction and live-input costs. The full
+solver now passes a 16 MiB temporary cap. At 13,035,824 bytes the preceding
+index sort rejects the turn. Invalid gather indices, missing capability grants,
+and the independent element and retained-node limits still reject execution.
+
+In nine interleaved launches per executable and stage, macOS reported median
+peak RSS of **41.28 MiB before and 41.33 MiB after** for the full resident CLI.
+The new build peaked at 37.64 MiB through index sorting and 39.88 MiB with the
+gather included. These whole-process peaks include source compilation and the
+runtime. The 47% improvement is in the minimum passing workspace cap.
+
+In 40 interleaved runs of the same stage programs on the new build, the
+median from the first stdin read to the answer was 6.383 ms through index
+sorting and 10.063 ms with the gather. Subtracting the two times within each
+round gives a median
+added cost of 3.676 ms for 100,000 lines and 0.016 ms for 10. The full
+resident solver measured 13.554 ms before and 13.572 ms after the planner
+change. Its median paired change was +0.017 ms, with a two-sided 95% sign
+interval of −0.010 to +0.073 ms. [Stage sources, samples, cap boundaries and peak RSS](day-01/benchmarks/resident-stages.json)
+
+The following command reproduces the 16 MiB run on the audited fixture.
+
+```sh
+mkdir -p target/day-01
+sed 's/max-temporary-bytes: "unlimited"/max-temporary-bytes: 16777216/' \
+  day-01/run.mcfg > target/day-01/finite.mcfg
+PYTHONPATH=day-01 python3 -B -c 'import benchmark, sys; sys.stdout.buffer.write(benchmark.workload(100000, 120)[0])' | \
+  "$MECH_SOURCE/target/release/mech" run --quiet --config target/day-01/finite.mcfg \
+  --deny-default-capabilities --no-default-capabilities \
+  --allow-read "$PWD/day-01/raw.mec" "$PWD/day-01/raw.mec"
+```
 
 #### Why the raw AOT program sped up
 

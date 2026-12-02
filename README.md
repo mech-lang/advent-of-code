@@ -60,7 +60,7 @@ done
 ### Run
 
 The [launch policy](day-01/launch.json) grants `cli/stdin/text` read access and
-`cli/stdout/line` write access. It sets execution and library work budgets to
+`cli/stdout/line` write access. Its three resource sites cover one read and both output lines. It sets execution and library work budgets to
 `u64::MAX`, the native unlimited setting.
 
 ```sh
@@ -95,7 +95,7 @@ target/day-01/both-thin < day-01/input.txt
 
 ### Benchmark
 
-The raw Mech, Rust and Lua benchmark measures Part 1. The programs collect distinct IDs, scan the input for
+The raw Mech, Rust and Lua benchmark measures Part 1. The recorded managed runs used a two-site limit for one read and one write. The programs collect distinct IDs, scan the input for
 each bin, rank by descending count and ascending numeric ID, then multiply
 the three selected IDs. Rust stores unsigned integers. LuaJIT keeps canonical
 decimal keys and uses unsigned 64-bit arithmetic for the product.

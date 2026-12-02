@@ -418,6 +418,57 @@ the one-pass hash references.
 | 100,000 | 120 | 1.04× | 0.74× | 0.22× | 0.69× | 0.09× | 0.05× |
 | 2,012 | 500 | 1.77× | 6.25× | 2.41× | 2.89× | 0.56× | 0.76× |
 
+### Native matrix reads with floating-point selectors
+
+In a release timing probe at 10 lines, the earlier AOT host spent 245 µs
+inside the native entry after stdin closed. Library helpers accounted for
+236 µs, including about 48 µs across the three final scalar reads. The
+compiled descriptor took about 0.59 ms to restore. This diagnostic build
+recorded phases and callback sites separately from the benchmark.
+[Timing probe](day-01/benchmarks/f64-native-index-baseline-profile.json)
+
+Compiler `f454a83830` extends the selected native word read to floating-point
+positions. It uses the maintained positional conversion and the same
+one-based bounds, schema checks, and finite call admission as the selected
+integer read. The focused tests compared successful reads with the resident
+reference, including fractional positions and wide U64 values. They also
+exercised invalid positions, finite limits, failure cleanup, and recovery
+using original and decoded artifacts. The Day 1 bytecode matched
+`9ca0259d07` byte for byte. The AOT executable was built from the new compiler
+through the normal Cranelift build path.
+
+At 10 lines the 32 paired runs measured AOT input response at
+0.448 to 0.391 ms (-0.060 ms median paired difference) and hosted JIT input response at
+0.527 to 0.464 ms (-0.064 ms median paired difference). AOT launch measured
+4.437 to 4.415 ms (-0.279 ms median paired difference). The 64-pair launch repeat measured
+4.076 to 4.038 ms (-0.201 ms median paired difference).
+[Launch pairs](day-01/benchmarks/f64-native-index-paired-launch.json),
+[launch repeat](day-01/benchmarks/f64-native-index-paired-launch-recheck.json),
+[input response pairs](day-01/benchmarks/f64-native-index-paired-response.json),
+[hosted phases](day-01/benchmarks/f64-native-index-hosted-phases.json)
+
+Each cell divides the Mech median by the median of the indicated raw
+reference on the same input. Launch covers process start to exit. Input
+response starts when the harness releases the rest of stdin after confirming
+its first byte was read and ends at the answer line. Each synthetic case
+used 32 shuffled rounds. The puzzle input used 24, all with answer
+`208811148`. The timed runs use the benchmark's unlimited work policies.
+[Launch samples](day-01/benchmarks/f64-native-index-launch.json),
+[response samples](day-01/benchmarks/f64-native-index-response.json),
+[puzzle input launch](day-01/benchmarks/f64-native-index-input-launch.json),
+[puzzle input response](day-01/benchmarks/f64-native-index-input-response.json)
+
+| Lines | IDs | AOT launch vs Rust | JIT launch vs Lua on | Interpreted launch vs Lua off | AOT response vs Rust | JIT response vs Lua on | Interpreted response vs Lua off |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 10 | 4 | 1.72× | 8.72× | 7.80× | 3.20× | 3.98× | 4.57× |
+| 100 | 4 | 1.68× | 8.62× | 7.43× | 3.05× | 2.08× | 3.51× |
+| 1,000 | 4 | 1.72× | 7.71× | 6.88× | 2.84× | 1.18× | 1.42× |
+| 100 | 12 | 1.62× | 8.42× | 7.44× | 3.33× | 2.10× | 4.15× |
+| 1,000 | 120 | 1.65× | 7.62× | 5.49× | 2.88× | 0.93× | 1.44× |
+| 10,000 | 120 | 1.44× | 3.84× | 1.47× | 1.21× | 0.23× | 0.19× |
+| 100,000 | 120 | 1.04× | 0.74× | 0.22× | 0.68× | 0.09× | 0.05× |
+| 2,012 | 500 | 1.78× | 6.24× | 2.38× | 2.64× | 0.54× | 0.75× |
+
 ### Historical measurements for the product of the counts
 
 The timings, profiles and answers below come from the earlier program that

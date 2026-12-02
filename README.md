@@ -109,34 +109,42 @@ to its source file and the explicit stdin/stdout grants. [Benchmark script](day-
   code at the first read. LuaJIT records hot traces during execution. This
   window measures response to input and includes pipe and OS scheduling costs.
 
-### Checked numeric counts
+### Typed raw benchmarks
 
-Compiler `975d885521` recognizes the equality-filtered length over native
-`u64` values in both the interpreter and the Cranelift backend. It makes one
-pass over the input when the bins are contiguous. Ordered sparse bins use a
-binary search, and duplicate or unordered probes retain their input positions.
-The raw Mech source still uses its two comprehensions.
+The compiler recognizes the equality-filtered length over `u64`. It makes
+one pass over the input when the bins are contiguous. Ordered sparse bins
+use a binary search. Duplicate or unordered probes retain their input
+positions. On 1,000 lines with 120 distinct IDs, the same source and stdin
+went from 31.441 to 2.002 ms in AOT, 34.454 to 2.177 ms in JIT, and 1,743.473
+to 15.401 ms in interpretation. [Count reduction sample pairs](day-01/benchmarks/typed-count-paired.json)
 
-On Apple M1, 32 shuffled rounds per size and measurement window produced
-the ratios below. Each cell shows Mech time divided by the matching raw
-reference, followed by Mech time divided by the one-pass hash reference.
-[Rust and Lua launch samples](day-01/benchmarks/typed-count-whole.json),
-[stdin-to-answer samples](day-01/benchmarks/typed-count-response.json)
+The typed generator then gained a bulk path for the present IDs in an optional
+matrix. The 1,000-line stdin-to-answer medians moved from 2.006 to 1.095 ms
+in AOT, 2.133 to 1.182 ms in JIT, and 15.391 to 2.656 ms in interpretation
+over 24 adjacent randomized pairs. AOT made 638 execution visits, down from
+8,638 for the same source and input. [Filter sample pairs](day-01/benchmarks/typed-filter-paired.json)
+[Native execution and JIT phase measurements](day-01/benchmarks/typed-filter-diagnostics.json)
+
+Compiler `a6dbb4289f` ran 32 shuffled rounds per synthetic case and 24 on the
+2,012-line puzzle input on Apple M1. Each cell shows Mech time divided by
+the matching raw reference, followed by Mech time divided by the one-pass
+hash reference. [Launch samples](day-01/benchmarks/typed-filter-launch.json),
+[stdin-to-answer samples](day-01/benchmarks/typed-filter-response.json),
+[puzzle input launch samples](day-01/benchmarks/typed-filter-input-launch.json),
+[puzzle input stdin-to-answer samples](day-01/benchmarks/typed-filter-input-response.json)
 
 | Lines | IDs | Launch AOT / Rust | Launch JIT / Lua on | Launch interpreted / Lua off | Stdin AOT / Rust | Stdin JIT / Lua on | Stdin interpreted / Lua off |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 10 | 4 | 1.77× / 1.78× | 10.34× / 10.20× | 9.18× / 9.41× | 4.43× / 5.09× | 5.15× / 5.27× | 5.56× / 5.37× |
-| 100 | 4 | 1.85× / 1.87× | 9.87× / 9.85× | 9.85× / 9.72× | 5.12× / 5.86× | 3.28× / 3.70× | 13.49× / 13.61× |
-| 1,000 | 4 | 2.41× / 2.41× | 9.71× / 9.90× | 13.47× / 13.65× | 14.00× / 15.63× | 4.94× / 5.60× | 36.29× / 42.10× |
-| 100 | 12 | 1.82× / 1.86× | 9.88× / 9.96× | 9.79× / 9.72× | 5.59× / 5.73× | 3.23× / 3.77× | 13.77× / 14.05× |
-| 1,000 | 120 | 2.32× / 2.41× | 9.14× / 9.55× | 10.28× / 13.87× | 11.58× / 15.44× | 3.68× / 4.73× | 11.53× / 39.53× |
-| 10,000 | 120 | 6.67× / 7.27× | 7.06× / 8.62× | 11.72× / 34.98× | 28.06× / 51.55× | 4.83× / 7.07× | 12.24× / 60.39× |
+| 10 | 4 | 1.81× / 1.82× | 10.48× / 10.22× | 9.10× / 9.44× | 4.74× / 6.19× | 5.23× / 5.25× | 4.53× / 4.59× |
+| 100 | 4 | 1.78× / 1.84× | 9.74× / 10.00× | 9.19× / 9.27× | 4.38× / 4.88× | 2.91× / 3.46× | 4.60× / 4.32× |
+| 1,000 | 4 | 2.00× / 2.03× | 9.49× / 9.52× | 8.56× / 8.74× | 7.07× / 8.53× | 2.76× / 3.13× | 3.33× / 3.82× |
+| 100 | 12 | 1.79× / 1.81× | 9.89× / 10.06× | 9.30× / 9.18× | 4.69× / 4.99× | 2.82× / 3.36× | 5.05× / 5.14× |
+| 1,000 | 120 | 1.91× / 2.03× | 8.93× / 9.35× | 6.78× / 9.18× | 6.56× / 8.75× | 2.09× / 2.72× | 1.99× / 6.85× |
+| 10,000 | 120 | 3.47× / 3.80× | 5.39× / 6.58× | 2.22× / 6.57× | 11.55× / 21.46× | 2.00× / 2.94× | 0.83× / 4.13× |
+| 2,012 | 500 | 2.24× / 2.23× | 7.03× / 8.17× | 2.70× / 9.18× | 7.37× / 11.07× | 1.35× / 2.24× | 0.92× / 8.50× |
 
-In 12 adjacent randomized pairs on the same 1,000 lines and 120 bins,
-stdin-to-answer medians went from 31.441 to 2.002 ms for AOT, 34.454 to
-2.177 ms for JIT, and 1,743.473 to 15.401 ms for interpretation. Those
-comparisons use the same Day 1 source, input, and launch permissions.
-[Before and after samples](day-01/benchmarks/typed-count-paired.json)
+The raw and library solutions both returned `208811148` on all 2,012 lines
+in the interpreter, fresh Cranelift JIT, and native AOT.
 
 ### Historical measurements for the product of the counts
 

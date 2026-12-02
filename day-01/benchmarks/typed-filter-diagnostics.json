@@ -1,0 +1,1032 @@
+{
+  "compiler_revisions": {
+    "count": "975d8855211c6d22e8aeb8d4b8433b7f992c1b2e",
+    "filter": "a6dbb4289f9c8d28acc1860499b27e235ee02fea"
+  },
+  "native_checks": {
+    "count": {
+      "effects": 1,
+      "host_result_carrier_bytes": 192,
+      "hosted_phases": "admit-activate-capture-resume",
+      "input_acquisition_byte_cap": 18446744073709551614,
+      "input_storage": "snapshot",
+      "jit": false,
+      "launch_sha256": "a3207003ad1fb09878e01c49a8a77ec77c005f60a7be63f23e922cbb2da55b42",
+      "native_aot": true,
+      "native_comparison_work": 180764,
+      "native_direct_lookup_regions": 0,
+      "native_frozen_map_reads": 0,
+      "native_frozen_map_regions": 0,
+      "native_fused_string_map_bytes": 0,
+      "native_guarded_call_regions": 0,
+      "native_guarded_loop_regions": 0,
+      "native_hash_table_regions": 0,
+      "native_hash_table_updates": 0,
+      "native_packed_map_regions": 0,
+      "native_packed_map_updates": 0,
+      "native_packed_ssa_regions": 0,
+      "native_parallel_batches": 0,
+      "native_parallel_peak_workers": 0,
+      "native_parallel_regions": 0,
+      "native_parallel_tasks": 0,
+      "native_transport_bytes": 10000,
+      "native_visits": 8638,
+      "native_work": 446324575,
+      "native_worker_credit_batches": 0,
+      "native_worker_credit_claims": 0,
+      "native_worker_credit_reclaims": 0,
+      "observations": 1,
+      "payload_argument_snapshot_reserved_bytes": 16,
+      "policy": "secured",
+      "program_revision": "0d9e624ec7fd8dc34afd7f05e7fd88bfd2bbf20d6f302de94c6bcf45ca452070",
+      "requirements": 2,
+      "resident_body_evaluation": false,
+      "route": "canonical-artifact-program-object-secured-cli",
+      "schema": "mech.canonical-hosted-native-execution.v1",
+      "scope": "complete original canonical artifact; shared CLI capability/provider/transaction services; argv snapshot has an aggregate acquisition cap and same-account reservation; OS/Rust argv acquisition and stdin provider cache bytes are outside the managed account",
+      "shutdown": "completed",
+      "source_parser": false
+    },
+    "present": {
+      "effects": 1,
+      "host_result_carrier_bytes": 192,
+      "hosted_phases": "admit-activate-capture-resume",
+      "input_acquisition_byte_cap": 18446744073709551614,
+      "input_storage": "snapshot",
+      "jit": false,
+      "launch_sha256": "a3207003ad1fb09878e01c49a8a77ec77c005f60a7be63f23e922cbb2da55b42",
+      "native_aot": true,
+      "native_comparison_work": 180764,
+      "native_direct_lookup_regions": 0,
+      "native_frozen_map_reads": 0,
+      "native_frozen_map_regions": 0,
+      "native_fused_string_map_bytes": 0,
+      "native_guarded_call_regions": 0,
+      "native_guarded_loop_regions": 0,
+      "native_hash_table_regions": 0,
+      "native_hash_table_updates": 0,
+      "native_packed_map_regions": 0,
+      "native_packed_map_updates": 0,
+      "native_packed_ssa_regions": 0,
+      "native_parallel_batches": 0,
+      "native_parallel_peak_workers": 0,
+      "native_parallel_regions": 0,
+      "native_parallel_tasks": 0,
+      "native_transport_bytes": 10000,
+      "native_visits": 638,
+      "native_work": 163641903,
+      "native_worker_credit_batches": 0,
+      "native_worker_credit_claims": 0,
+      "native_worker_credit_reclaims": 0,
+      "observations": 1,
+      "payload_argument_snapshot_reserved_bytes": 16,
+      "policy": "secured",
+      "program_revision": "0d9e624ec7fd8dc34afd7f05e7fd88bfd2bbf20d6f302de94c6bcf45ca452070",
+      "requirements": 2,
+      "resident_body_evaluation": false,
+      "route": "canonical-artifact-program-object-secured-cli",
+      "schema": "mech.canonical-hosted-native-execution.v1",
+      "scope": "complete original canonical artifact; shared CLI capability/provider/transaction services; argv snapshot has an aggregate acquisition cap and same-account reservation; OS/Rust argv acquisition and stdin provider cache bytes are outside the managed account",
+      "shutdown": "completed",
+      "source_parser": false
+    }
+  },
+  "jit_phase_milliseconds": {
+    "10": {
+      "count": [
+        {
+          "Read source and launch config": 1.752,
+          "Build function catalog": 5.724,
+          "Create compiler": 0.076,
+          "Compile Mech source": 5.179,
+          "Lower and compile Cranelift JIT": 5.628,
+          "Create hosted runtime": 0.062,
+          "Read stdin, execute and publish": 0.694
+        },
+        {
+          "Read source and launch config": 1.739,
+          "Build function catalog": 5.784,
+          "Create compiler": 0.072,
+          "Compile Mech source": 5.088,
+          "Lower and compile Cranelift JIT": 5.628,
+          "Create hosted runtime": 0.063,
+          "Read stdin, execute and publish": 0.705
+        },
+        {
+          "Read source and launch config": 1.742,
+          "Build function catalog": 5.721,
+          "Create compiler": 0.071,
+          "Compile Mech source": 5.069,
+          "Lower and compile Cranelift JIT": 5.59,
+          "Create hosted runtime": 0.059,
+          "Read stdin, execute and publish": 0.748
+        },
+        {
+          "Read source and launch config": 1.753,
+          "Build function catalog": 5.767,
+          "Create compiler": 0.073,
+          "Compile Mech source": 5.072,
+          "Lower and compile Cranelift JIT": 5.601,
+          "Create hosted runtime": 0.067,
+          "Read stdin, execute and publish": 0.71
+        },
+        {
+          "Read source and launch config": 1.744,
+          "Build function catalog": 5.697,
+          "Create compiler": 0.073,
+          "Compile Mech source": 5.121,
+          "Lower and compile Cranelift JIT": 5.625,
+          "Create hosted runtime": 0.065,
+          "Read stdin, execute and publish": 0.704
+        },
+        {
+          "Read source and launch config": 1.75,
+          "Build function catalog": 5.719,
+          "Create compiler": 0.072,
+          "Compile Mech source": 5.071,
+          "Lower and compile Cranelift JIT": 5.595,
+          "Create hosted runtime": 0.064,
+          "Read stdin, execute and publish": 0.705
+        },
+        {
+          "Read source and launch config": 1.737,
+          "Build function catalog": 5.638,
+          "Create compiler": 0.07,
+          "Compile Mech source": 5.11,
+          "Lower and compile Cranelift JIT": 5.604,
+          "Create hosted runtime": 0.064,
+          "Read stdin, execute and publish": 0.7
+        },
+        {
+          "Read source and launch config": 1.736,
+          "Build function catalog": 5.713,
+          "Create compiler": 0.07,
+          "Compile Mech source": 5.061,
+          "Lower and compile Cranelift JIT": 5.609,
+          "Create hosted runtime": 0.064,
+          "Read stdin, execute and publish": 0.713
+        },
+        {
+          "Read source and launch config": 1.731,
+          "Build function catalog": 5.643,
+          "Create compiler": 0.074,
+          "Compile Mech source": 5.085,
+          "Lower and compile Cranelift JIT": 5.612,
+          "Create hosted runtime": 0.061,
+          "Read stdin, execute and publish": 0.714
+        },
+        {
+          "Read source and launch config": 1.751,
+          "Build function catalog": 5.695,
+          "Create compiler": 0.075,
+          "Compile Mech source": 5.072,
+          "Lower and compile Cranelift JIT": 5.607,
+          "Create hosted runtime": 0.063,
+          "Read stdin, execute and publish": 0.694
+        },
+        {
+          "Read source and launch config": 1.725,
+          "Build function catalog": 5.65,
+          "Create compiler": 0.07,
+          "Compile Mech source": 5.08,
+          "Lower and compile Cranelift JIT": 5.626,
+          "Create hosted runtime": 0.059,
+          "Read stdin, execute and publish": 0.7
+        },
+        {
+          "Read source and launch config": 1.733,
+          "Build function catalog": 5.702,
+          "Create compiler": 0.07,
+          "Compile Mech source": 5.075,
+          "Lower and compile Cranelift JIT": 5.604,
+          "Create hosted runtime": 0.062,
+          "Read stdin, execute and publish": 0.708
+        },
+        {
+          "Read source and launch config": 1.728,
+          "Build function catalog": 5.621,
+          "Create compiler": 0.073,
+          "Compile Mech source": 5.102,
+          "Lower and compile Cranelift JIT": 5.609,
+          "Create hosted runtime": 0.061,
+          "Read stdin, execute and publish": 0.712
+        },
+        {
+          "Read source and launch config": 1.802,
+          "Build function catalog": 5.651,
+          "Create compiler": 0.07,
+          "Compile Mech source": 5.082,
+          "Lower and compile Cranelift JIT": 5.608,
+          "Create hosted runtime": 0.06,
+          "Read stdin, execute and publish": 0.695
+        },
+        {
+          "Read source and launch config": 1.748,
+          "Build function catalog": 5.773,
+          "Create compiler": 0.069,
+          "Compile Mech source": 5.101,
+          "Lower and compile Cranelift JIT": 5.611,
+          "Create hosted runtime": 0.063,
+          "Read stdin, execute and publish": 0.696
+        },
+        {
+          "Read source and launch config": 1.755,
+          "Build function catalog": 5.628,
+          "Create compiler": 0.07,
+          "Compile Mech source": 5.066,
+          "Lower and compile Cranelift JIT": 5.603,
+          "Create hosted runtime": 0.067,
+          "Read stdin, execute and publish": 0.699
+        },
+        {
+          "Read source and launch config": 1.737,
+          "Build function catalog": 5.703,
+          "Create compiler": 0.07,
+          "Compile Mech source": 5.089,
+          "Lower and compile Cranelift JIT": 5.592,
+          "Create hosted runtime": 0.063,
+          "Read stdin, execute and publish": 0.705
+        }
+      ],
+      "present": [
+        {
+          "Read source and launch config": 1.731,
+          "Build function catalog": 5.688,
+          "Create compiler": 0.073,
+          "Compile Mech source": 5.088,
+          "Lower and compile Cranelift JIT": 5.684,
+          "Create hosted runtime": 0.066,
+          "Read stdin, execute and publish": 0.694
+        },
+        {
+          "Read source and launch config": 1.727,
+          "Build function catalog": 5.722,
+          "Create compiler": 0.074,
+          "Compile Mech source": 5.062,
+          "Lower and compile Cranelift JIT": 5.689,
+          "Create hosted runtime": 0.064,
+          "Read stdin, execute and publish": 0.685
+        },
+        {
+          "Read source and launch config": 1.852,
+          "Build function catalog": 5.69,
+          "Create compiler": 0.076,
+          "Compile Mech source": 5.13,
+          "Lower and compile Cranelift JIT": 5.669,
+          "Create hosted runtime": 0.062,
+          "Read stdin, execute and publish": 0.686
+        },
+        {
+          "Read source and launch config": 1.727,
+          "Build function catalog": 5.656,
+          "Create compiler": 0.074,
+          "Compile Mech source": 5.075,
+          "Lower and compile Cranelift JIT": 5.698,
+          "Create hosted runtime": 0.06,
+          "Read stdin, execute and publish": 0.694
+        },
+        {
+          "Read source and launch config": 1.718,
+          "Build function catalog": 5.63,
+          "Create compiler": 0.071,
+          "Compile Mech source": 5.076,
+          "Lower and compile Cranelift JIT": 5.718,
+          "Create hosted runtime": 0.07,
+          "Read stdin, execute and publish": 0.728
+        },
+        {
+          "Read source and launch config": 1.953,
+          "Build function catalog": 5.776,
+          "Create compiler": 0.073,
+          "Compile Mech source": 5.083,
+          "Lower and compile Cranelift JIT": 5.695,
+          "Create hosted runtime": 0.061,
+          "Read stdin, execute and publish": 0.69
+        },
+        {
+          "Read source and launch config": 1.73,
+          "Build function catalog": 5.706,
+          "Create compiler": 0.073,
+          "Compile Mech source": 5.066,
+          "Lower and compile Cranelift JIT": 5.698,
+          "Create hosted runtime": 0.062,
+          "Read stdin, execute and publish": 0.695
+        },
+        {
+          "Read source and launch config": 1.734,
+          "Build function catalog": 5.677,
+          "Create compiler": 0.076,
+          "Compile Mech source": 5.053,
+          "Lower and compile Cranelift JIT": 5.693,
+          "Create hosted runtime": 0.06,
+          "Read stdin, execute and publish": 0.69
+        },
+        {
+          "Read source and launch config": 1.732,
+          "Build function catalog": 5.684,
+          "Create compiler": 0.072,
+          "Compile Mech source": 5.086,
+          "Lower and compile Cranelift JIT": 5.717,
+          "Create hosted runtime": 0.058,
+          "Read stdin, execute and publish": 0.686
+        },
+        {
+          "Read source and launch config": 1.754,
+          "Build function catalog": 5.74,
+          "Create compiler": 0.075,
+          "Compile Mech source": 5.071,
+          "Lower and compile Cranelift JIT": 5.673,
+          "Create hosted runtime": 0.058,
+          "Read stdin, execute and publish": 0.683
+        },
+        {
+          "Read source and launch config": 1.728,
+          "Build function catalog": 5.723,
+          "Create compiler": 0.072,
+          "Compile Mech source": 5.064,
+          "Lower and compile Cranelift JIT": 5.698,
+          "Create hosted runtime": 0.062,
+          "Read stdin, execute and publish": 0.695
+        },
+        {
+          "Read source and launch config": 1.743,
+          "Build function catalog": 5.637,
+          "Create compiler": 0.072,
+          "Compile Mech source": 5.06,
+          "Lower and compile Cranelift JIT": 5.691,
+          "Create hosted runtime": 0.06,
+          "Read stdin, execute and publish": 0.7
+        },
+        {
+          "Read source and launch config": 1.746,
+          "Build function catalog": 5.787,
+          "Create compiler": 0.073,
+          "Compile Mech source": 5.145,
+          "Lower and compile Cranelift JIT": 5.678,
+          "Create hosted runtime": 0.06,
+          "Read stdin, execute and publish": 0.693
+        },
+        {
+          "Read source and launch config": 1.728,
+          "Build function catalog": 5.782,
+          "Create compiler": 0.074,
+          "Compile Mech source": 5.129,
+          "Lower and compile Cranelift JIT": 5.641,
+          "Create hosted runtime": 0.061,
+          "Read stdin, execute and publish": 0.693
+        },
+        {
+          "Read source and launch config": 1.734,
+          "Build function catalog": 5.708,
+          "Create compiler": 0.073,
+          "Compile Mech source": 5.077,
+          "Lower and compile Cranelift JIT": 5.698,
+          "Create hosted runtime": 0.064,
+          "Read stdin, execute and publish": 0.691
+        },
+        {
+          "Read source and launch config": 1.743,
+          "Build function catalog": 5.712,
+          "Create compiler": 0.076,
+          "Compile Mech source": 5.075,
+          "Lower and compile Cranelift JIT": 5.682,
+          "Create hosted runtime": 0.069,
+          "Read stdin, execute and publish": 0.7
+        },
+        {
+          "Read source and launch config": 1.733,
+          "Build function catalog": 5.644,
+          "Create compiler": 0.078,
+          "Compile Mech source": 5.094,
+          "Lower and compile Cranelift JIT": 5.736,
+          "Create hosted runtime": 0.065,
+          "Read stdin, execute and publish": 0.694
+        }
+      ]
+    },
+    "1000": {
+      "count": [
+        {
+          "Read source and launch config": 1.728,
+          "Build function catalog": 5.661,
+          "Create compiler": 0.073,
+          "Compile Mech source": 5.08,
+          "Lower and compile Cranelift JIT": 5.623,
+          "Create hosted runtime": 0.063,
+          "Read stdin, execute and publish": 2.258
+        },
+        {
+          "Read source and launch config": 1.74,
+          "Build function catalog": 5.655,
+          "Create compiler": 0.075,
+          "Compile Mech source": 5.07,
+          "Lower and compile Cranelift JIT": 5.609,
+          "Create hosted runtime": 0.061,
+          "Read stdin, execute and publish": 2.251
+        },
+        {
+          "Read source and launch config": 1.739,
+          "Build function catalog": 5.711,
+          "Create compiler": 0.072,
+          "Compile Mech source": 5.078,
+          "Lower and compile Cranelift JIT": 5.616,
+          "Create hosted runtime": 0.065,
+          "Read stdin, execute and publish": 2.241
+        },
+        {
+          "Read source and launch config": 1.751,
+          "Build function catalog": 5.631,
+          "Create compiler": 0.069,
+          "Compile Mech source": 5.081,
+          "Lower and compile Cranelift JIT": 5.591,
+          "Create hosted runtime": 0.063,
+          "Read stdin, execute and publish": 2.246
+        },
+        {
+          "Read source and launch config": 1.741,
+          "Build function catalog": 5.622,
+          "Create compiler": 0.07,
+          "Compile Mech source": 5.055,
+          "Lower and compile Cranelift JIT": 5.6,
+          "Create hosted runtime": 0.063,
+          "Read stdin, execute and publish": 2.246
+        },
+        {
+          "Read source and launch config": 1.759,
+          "Build function catalog": 5.79,
+          "Create compiler": 0.07,
+          "Compile Mech source": 5.075,
+          "Lower and compile Cranelift JIT": 5.633,
+          "Create hosted runtime": 0.064,
+          "Read stdin, execute and publish": 2.252
+        },
+        {
+          "Read source and launch config": 1.749,
+          "Build function catalog": 5.693,
+          "Create compiler": 0.073,
+          "Compile Mech source": 5.081,
+          "Lower and compile Cranelift JIT": 5.612,
+          "Create hosted runtime": 0.06,
+          "Read stdin, execute and publish": 2.228
+        },
+        {
+          "Read source and launch config": 1.748,
+          "Build function catalog": 5.702,
+          "Create compiler": 0.07,
+          "Compile Mech source": 5.082,
+          "Lower and compile Cranelift JIT": 5.627,
+          "Create hosted runtime": 0.063,
+          "Read stdin, execute and publish": 2.252
+        },
+        {
+          "Read source and launch config": 1.749,
+          "Build function catalog": 5.663,
+          "Create compiler": 0.073,
+          "Compile Mech source": 5.066,
+          "Lower and compile Cranelift JIT": 5.603,
+          "Create hosted runtime": 0.063,
+          "Read stdin, execute and publish": 2.246
+        },
+        {
+          "Read source and launch config": 1.742,
+          "Build function catalog": 5.723,
+          "Create compiler": 0.073,
+          "Compile Mech source": 5.087,
+          "Lower and compile Cranelift JIT": 5.594,
+          "Create hosted runtime": 0.06,
+          "Read stdin, execute and publish": 2.237
+        },
+        {
+          "Read source and launch config": 1.748,
+          "Build function catalog": 5.704,
+          "Create compiler": 0.07,
+          "Compile Mech source": 5.074,
+          "Lower and compile Cranelift JIT": 5.595,
+          "Create hosted runtime": 0.065,
+          "Read stdin, execute and publish": 2.276
+        },
+        {
+          "Read source and launch config": 1.738,
+          "Build function catalog": 5.697,
+          "Create compiler": 0.069,
+          "Compile Mech source": 5.067,
+          "Lower and compile Cranelift JIT": 5.608,
+          "Create hosted runtime": 0.064,
+          "Read stdin, execute and publish": 2.248
+        },
+        {
+          "Read source and launch config": 1.749,
+          "Build function catalog": 5.731,
+          "Create compiler": 0.072,
+          "Compile Mech source": 5.081,
+          "Lower and compile Cranelift JIT": 5.595,
+          "Create hosted runtime": 0.061,
+          "Read stdin, execute and publish": 2.256
+        },
+        {
+          "Read source and launch config": 1.751,
+          "Build function catalog": 5.771,
+          "Create compiler": 0.07,
+          "Compile Mech source": 5.173,
+          "Lower and compile Cranelift JIT": 5.597,
+          "Create hosted runtime": 0.063,
+          "Read stdin, execute and publish": 2.25
+        },
+        {
+          "Read source and launch config": 1.939,
+          "Build function catalog": 6.096,
+          "Create compiler": 0.076,
+          "Compile Mech source": 5.461,
+          "Lower and compile Cranelift JIT": 5.739,
+          "Create hosted runtime": 0.067,
+          "Read stdin, execute and publish": 2.265
+        },
+        {
+          "Read source and launch config": 1.747,
+          "Build function catalog": 5.78,
+          "Create compiler": 0.073,
+          "Compile Mech source": 5.115,
+          "Lower and compile Cranelift JIT": 5.669,
+          "Create hosted runtime": 0.059,
+          "Read stdin, execute and publish": 2.268
+        },
+        {
+          "Read source and launch config": 1.778,
+          "Build function catalog": 5.767,
+          "Create compiler": 0.072,
+          "Compile Mech source": 5.078,
+          "Lower and compile Cranelift JIT": 5.627,
+          "Create hosted runtime": 0.062,
+          "Read stdin, execute and publish": 2.251
+        }
+      ],
+      "present": [
+        {
+          "Read source and launch config": 1.742,
+          "Build function catalog": 5.715,
+          "Create compiler": 0.072,
+          "Compile Mech source": 5.065,
+          "Lower and compile Cranelift JIT": 5.668,
+          "Create hosted runtime": 0.061,
+          "Read stdin, execute and publish": 1.296
+        },
+        {
+          "Read source and launch config": 1.741,
+          "Build function catalog": 5.728,
+          "Create compiler": 0.073,
+          "Compile Mech source": 5.063,
+          "Lower and compile Cranelift JIT": 5.716,
+          "Create hosted runtime": 0.061,
+          "Read stdin, execute and publish": 1.31
+        },
+        {
+          "Read source and launch config": 1.737,
+          "Build function catalog": 5.755,
+          "Create compiler": 0.076,
+          "Compile Mech source": 5.076,
+          "Lower and compile Cranelift JIT": 5.687,
+          "Create hosted runtime": 0.059,
+          "Read stdin, execute and publish": 1.291
+        },
+        {
+          "Read source and launch config": 1.748,
+          "Build function catalog": 5.738,
+          "Create compiler": 0.077,
+          "Compile Mech source": 5.066,
+          "Lower and compile Cranelift JIT": 5.713,
+          "Create hosted runtime": 0.065,
+          "Read stdin, execute and publish": 1.304
+        },
+        {
+          "Read source and launch config": 1.734,
+          "Build function catalog": 5.711,
+          "Create compiler": 0.075,
+          "Compile Mech source": 5.442,
+          "Lower and compile Cranelift JIT": 5.717,
+          "Create hosted runtime": 0.06,
+          "Read stdin, execute and publish": 1.31
+        },
+        {
+          "Read source and launch config": 1.737,
+          "Build function catalog": 5.703,
+          "Create compiler": 0.075,
+          "Compile Mech source": 5.078,
+          "Lower and compile Cranelift JIT": 5.688,
+          "Create hosted runtime": 0.064,
+          "Read stdin, execute and publish": 1.305
+        },
+        {
+          "Read source and launch config": 1.74,
+          "Build function catalog": 5.755,
+          "Create compiler": 0.074,
+          "Compile Mech source": 5.075,
+          "Lower and compile Cranelift JIT": 5.664,
+          "Create hosted runtime": 0.061,
+          "Read stdin, execute and publish": 1.309
+        },
+        {
+          "Read source and launch config": 1.735,
+          "Build function catalog": 5.684,
+          "Create compiler": 0.073,
+          "Compile Mech source": 5.076,
+          "Lower and compile Cranelift JIT": 5.696,
+          "Create hosted runtime": 0.061,
+          "Read stdin, execute and publish": 1.314
+        },
+        {
+          "Read source and launch config": 1.737,
+          "Build function catalog": 5.733,
+          "Create compiler": 0.072,
+          "Compile Mech source": 5.08,
+          "Lower and compile Cranelift JIT": 5.676,
+          "Create hosted runtime": 0.06,
+          "Read stdin, execute and publish": 1.298
+        },
+        {
+          "Read source and launch config": 1.729,
+          "Build function catalog": 5.745,
+          "Create compiler": 0.076,
+          "Compile Mech source": 5.066,
+          "Lower and compile Cranelift JIT": 5.704,
+          "Create hosted runtime": 0.057,
+          "Read stdin, execute and publish": 1.299
+        },
+        {
+          "Read source and launch config": 1.727,
+          "Build function catalog": 5.704,
+          "Create compiler": 0.073,
+          "Compile Mech source": 5.065,
+          "Lower and compile Cranelift JIT": 5.71,
+          "Create hosted runtime": 0.059,
+          "Read stdin, execute and publish": 1.306
+        },
+        {
+          "Read source and launch config": 1.744,
+          "Build function catalog": 5.691,
+          "Create compiler": 0.072,
+          "Compile Mech source": 5.108,
+          "Lower and compile Cranelift JIT": 5.685,
+          "Create hosted runtime": 0.062,
+          "Read stdin, execute and publish": 1.296
+        },
+        {
+          "Read source and launch config": 1.744,
+          "Build function catalog": 5.708,
+          "Create compiler": 0.071,
+          "Compile Mech source": 5.086,
+          "Lower and compile Cranelift JIT": 5.713,
+          "Create hosted runtime": 0.06,
+          "Read stdin, execute and publish": 1.305
+        },
+        {
+          "Read source and launch config": 1.734,
+          "Build function catalog": 5.636,
+          "Create compiler": 0.075,
+          "Compile Mech source": 5.082,
+          "Lower and compile Cranelift JIT": 5.664,
+          "Create hosted runtime": 0.057,
+          "Read stdin, execute and publish": 1.285
+        },
+        {
+          "Read source and launch config": 1.746,
+          "Build function catalog": 5.698,
+          "Create compiler": 0.075,
+          "Compile Mech source": 5.12,
+          "Lower and compile Cranelift JIT": 5.679,
+          "Create hosted runtime": 0.06,
+          "Read stdin, execute and publish": 1.302
+        },
+        {
+          "Read source and launch config": 1.756,
+          "Build function catalog": 5.806,
+          "Create compiler": 0.077,
+          "Compile Mech source": 5.087,
+          "Lower and compile Cranelift JIT": 5.77,
+          "Create hosted runtime": 0.061,
+          "Read stdin, execute and publish": 1.301
+        },
+        {
+          "Read source and launch config": 1.732,
+          "Build function catalog": 5.776,
+          "Create compiler": 0.073,
+          "Compile Mech source": 5.096,
+          "Lower and compile Cranelift JIT": 5.771,
+          "Create hosted runtime": 0.065,
+          "Read stdin, execute and publish": 1.31
+        }
+      ]
+    },
+    "10000": {
+      "count": [
+        {
+          "Read source and launch config": 1.756,
+          "Build function catalog": 5.8,
+          "Create compiler": 0.072,
+          "Compile Mech source": 5.088,
+          "Lower and compile Cranelift JIT": 5.66,
+          "Create hosted runtime": 0.06,
+          "Read stdin, execute and publish": 16.262
+        },
+        {
+          "Read source and launch config": 1.783,
+          "Build function catalog": 5.923,
+          "Create compiler": 0.079,
+          "Compile Mech source": 5.079,
+          "Lower and compile Cranelift JIT": 5.692,
+          "Create hosted runtime": 0.06,
+          "Read stdin, execute and publish": 16.375
+        },
+        {
+          "Read source and launch config": 1.782,
+          "Build function catalog": 5.748,
+          "Create compiler": 0.071,
+          "Compile Mech source": 5.151,
+          "Lower and compile Cranelift JIT": 5.709,
+          "Create hosted runtime": 0.062,
+          "Read stdin, execute and publish": 16.307
+        },
+        {
+          "Read source and launch config": 1.742,
+          "Build function catalog": 5.796,
+          "Create compiler": 0.073,
+          "Compile Mech source": 5.082,
+          "Lower and compile Cranelift JIT": 5.636,
+          "Create hosted runtime": 0.067,
+          "Read stdin, execute and publish": 16.352
+        },
+        {
+          "Read source and launch config": 1.742,
+          "Build function catalog": 5.668,
+          "Create compiler": 0.07,
+          "Compile Mech source": 5.062,
+          "Lower and compile Cranelift JIT": 5.61,
+          "Create hosted runtime": 0.063,
+          "Read stdin, execute and publish": 16.324
+        },
+        {
+          "Read source and launch config": 1.746,
+          "Build function catalog": 5.796,
+          "Create compiler": 0.069,
+          "Compile Mech source": 5.081,
+          "Lower and compile Cranelift JIT": 5.652,
+          "Create hosted runtime": 0.062,
+          "Read stdin, execute and publish": 16.408
+        },
+        {
+          "Read source and launch config": 1.735,
+          "Build function catalog": 5.727,
+          "Create compiler": 0.071,
+          "Compile Mech source": 5.091,
+          "Lower and compile Cranelift JIT": 5.613,
+          "Create hosted runtime": 0.061,
+          "Read stdin, execute and publish": 16.409
+        },
+        {
+          "Read source and launch config": 1.738,
+          "Build function catalog": 5.719,
+          "Create compiler": 0.07,
+          "Compile Mech source": 5.087,
+          "Lower and compile Cranelift JIT": 5.659,
+          "Create hosted runtime": 0.063,
+          "Read stdin, execute and publish": 16.207
+        },
+        {
+          "Read source and launch config": 1.747,
+          "Build function catalog": 5.735,
+          "Create compiler": 0.072,
+          "Compile Mech source": 5.087,
+          "Lower and compile Cranelift JIT": 5.598,
+          "Create hosted runtime": 0.06,
+          "Read stdin, execute and publish": 16.283
+        },
+        {
+          "Read source and launch config": 1.736,
+          "Build function catalog": 5.806,
+          "Create compiler": 0.074,
+          "Compile Mech source": 5.079,
+          "Lower and compile Cranelift JIT": 5.573,
+          "Create hosted runtime": 0.061,
+          "Read stdin, execute and publish": 16.3
+        },
+        {
+          "Read source and launch config": 1.723,
+          "Build function catalog": 5.673,
+          "Create compiler": 0.075,
+          "Compile Mech source": 5.086,
+          "Lower and compile Cranelift JIT": 5.661,
+          "Create hosted runtime": 0.061,
+          "Read stdin, execute and publish": 16.275
+        },
+        {
+          "Read source and launch config": 1.734,
+          "Build function catalog": 5.683,
+          "Create compiler": 0.07,
+          "Compile Mech source": 5.077,
+          "Lower and compile Cranelift JIT": 5.645,
+          "Create hosted runtime": 0.061,
+          "Read stdin, execute and publish": 16.524
+        },
+        {
+          "Read source and launch config": 1.748,
+          "Build function catalog": 5.643,
+          "Create compiler": 0.071,
+          "Compile Mech source": 5.087,
+          "Lower and compile Cranelift JIT": 5.63,
+          "Create hosted runtime": 0.063,
+          "Read stdin, execute and publish": 16.306
+        },
+        {
+          "Read source and launch config": 1.748,
+          "Build function catalog": 5.748,
+          "Create compiler": 0.069,
+          "Compile Mech source": 5.111,
+          "Lower and compile Cranelift JIT": 5.602,
+          "Create hosted runtime": 0.064,
+          "Read stdin, execute and publish": 16.252
+        },
+        {
+          "Read source and launch config": 1.749,
+          "Build function catalog": 5.694,
+          "Create compiler": 0.074,
+          "Compile Mech source": 5.083,
+          "Lower and compile Cranelift JIT": 5.601,
+          "Create hosted runtime": 0.058,
+          "Read stdin, execute and publish": 16.415
+        },
+        {
+          "Read source and launch config": 1.746,
+          "Build function catalog": 5.641,
+          "Create compiler": 0.079,
+          "Compile Mech source": 5.081,
+          "Lower and compile Cranelift JIT": 5.599,
+          "Create hosted runtime": 0.064,
+          "Read stdin, execute and publish": 16.367
+        },
+        {
+          "Read source and launch config": 1.742,
+          "Build function catalog": 5.656,
+          "Create compiler": 0.073,
+          "Compile Mech source": 5.07,
+          "Lower and compile Cranelift JIT": 5.585,
+          "Create hosted runtime": 0.064,
+          "Read stdin, execute and publish": 16.376
+        }
+      ],
+      "present": [
+        {
+          "Read source and launch config": 1.737,
+          "Build function catalog": 5.744,
+          "Create compiler": 0.077,
+          "Compile Mech source": 5.055,
+          "Lower and compile Cranelift JIT": 5.79,
+          "Create hosted runtime": 0.061,
+          "Read stdin, execute and publish": 6.973
+        },
+        {
+          "Read source and launch config": 1.731,
+          "Build function catalog": 5.708,
+          "Create compiler": 0.074,
+          "Compile Mech source": 5.111,
+          "Lower and compile Cranelift JIT": 5.79,
+          "Create hosted runtime": 0.063,
+          "Read stdin, execute and publish": 6.991
+        },
+        {
+          "Read source and launch config": 1.77,
+          "Build function catalog": 5.857,
+          "Create compiler": 0.081,
+          "Compile Mech source": 5.091,
+          "Lower and compile Cranelift JIT": 5.747,
+          "Create hosted runtime": 0.06,
+          "Read stdin, execute and publish": 6.851
+        },
+        {
+          "Read source and launch config": 1.72,
+          "Build function catalog": 5.753,
+          "Create compiler": 0.078,
+          "Compile Mech source": 5.088,
+          "Lower and compile Cranelift JIT": 5.7,
+          "Create hosted runtime": 0.061,
+          "Read stdin, execute and publish": 6.914
+        },
+        {
+          "Read source and launch config": 1.755,
+          "Build function catalog": 5.781,
+          "Create compiler": 0.074,
+          "Compile Mech source": 5.083,
+          "Lower and compile Cranelift JIT": 5.741,
+          "Create hosted runtime": 0.06,
+          "Read stdin, execute and publish": 6.989
+        },
+        {
+          "Read source and launch config": 1.761,
+          "Build function catalog": 5.686,
+          "Create compiler": 0.071,
+          "Compile Mech source": 5.073,
+          "Lower and compile Cranelift JIT": 5.704,
+          "Create hosted runtime": 0.06,
+          "Read stdin, execute and publish": 6.915
+        },
+        {
+          "Read source and launch config": 1.742,
+          "Build function catalog": 5.819,
+          "Create compiler": 0.079,
+          "Compile Mech source": 5.108,
+          "Lower and compile Cranelift JIT": 5.705,
+          "Create hosted runtime": 0.057,
+          "Read stdin, execute and publish": 6.905
+        },
+        {
+          "Read source and launch config": 1.724,
+          "Build function catalog": 5.744,
+          "Create compiler": 0.072,
+          "Compile Mech source": 5.066,
+          "Lower and compile Cranelift JIT": 5.692,
+          "Create hosted runtime": 0.06,
+          "Read stdin, execute and publish": 6.805
+        },
+        {
+          "Read source and launch config": 1.75,
+          "Build function catalog": 5.748,
+          "Create compiler": 0.075,
+          "Compile Mech source": 5.077,
+          "Lower and compile Cranelift JIT": 5.691,
+          "Create hosted runtime": 0.059,
+          "Read stdin, execute and publish": 6.781
+        },
+        {
+          "Read source and launch config": 1.743,
+          "Build function catalog": 5.723,
+          "Create compiler": 0.077,
+          "Compile Mech source": 5.061,
+          "Lower and compile Cranelift JIT": 5.674,
+          "Create hosted runtime": 0.062,
+          "Read stdin, execute and publish": 6.931
+        },
+        {
+          "Read source and launch config": 1.735,
+          "Build function catalog": 5.703,
+          "Create compiler": 0.071,
+          "Compile Mech source": 5.093,
+          "Lower and compile Cranelift JIT": 5.697,
+          "Create hosted runtime": 0.061,
+          "Read stdin, execute and publish": 6.915
+        },
+        {
+          "Read source and launch config": 1.718,
+          "Build function catalog": 5.683,
+          "Create compiler": 0.072,
+          "Compile Mech source": 5.09,
+          "Lower and compile Cranelift JIT": 5.686,
+          "Create hosted runtime": 0.062,
+          "Read stdin, execute and publish": 6.93
+        },
+        {
+          "Read source and launch config": 1.732,
+          "Build function catalog": 5.74,
+          "Create compiler": 0.071,
+          "Compile Mech source": 5.095,
+          "Lower and compile Cranelift JIT": 5.716,
+          "Create hosted runtime": 0.061,
+          "Read stdin, execute and publish": 6.901
+        },
+        {
+          "Read source and launch config": 1.741,
+          "Build function catalog": 5.729,
+          "Create compiler": 0.076,
+          "Compile Mech source": 5.076,
+          "Lower and compile Cranelift JIT": 5.697,
+          "Create hosted runtime": 0.063,
+          "Read stdin, execute and publish": 6.798
+        },
+        {
+          "Read source and launch config": 1.732,
+          "Build function catalog": 5.716,
+          "Create compiler": 0.076,
+          "Compile Mech source": 5.064,
+          "Lower and compile Cranelift JIT": 5.682,
+          "Create hosted runtime": 0.063,
+          "Read stdin, execute and publish": 6.961
+        },
+        {
+          "Read source and launch config": 1.736,
+          "Build function catalog": 5.724,
+          "Create compiler": 0.074,
+          "Compile Mech source": 5.076,
+          "Lower and compile Cranelift JIT": 6.051,
+          "Create hosted runtime": 0.061,
+          "Read stdin, execute and publish": 6.809
+        },
+        {
+          "Read source and launch config": 1.737,
+          "Build function catalog": 5.719,
+          "Create compiler": 0.076,
+          "Compile Mech source": 5.093,
+          "Lower and compile Cranelift JIT": 5.684,
+          "Create hosted runtime": 0.057,
+          "Read stdin, execute and publish": 6.836
+        }
+      ]
+    }
+  }
+}

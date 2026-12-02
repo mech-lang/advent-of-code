@@ -1,21 +1,43 @@
+Advent of Code 2026: Day 1
+==========================
 +> sequence
 +> table
 +> text
 +> @input := cli/stdin
 +> @output := cli/stdout
+==========================
 
-keys<[u64?]> := text/lines(@input/text)
-ids := [id | id<u64> <- keys]
-unique<{u64}> := ids
-bins<[u64]> := unique
-counts := [sequence/length([id | id <- ids, id == bin]) | bin <- bins]
-inventory := | count<u64> id<u64> | counts bins |
-order := inventory_sort-indices([(.count, :desc), (.id, :asc)])
-ranked := bins[order]
-top := ranked[1..=3]
-bottom := ranked[-1..=-3]
-most := top[1] * top[2] * top[3]
-least := bottom[1] * bottom[2] * bottom[3]
+First, we read the text from stdin, parse it, and discard any malformed inputs.
 
-@output/line <- most<string>
-@output/line <- least<string>
+  keys<[u64?]> := text/lines(@input/text)
+  ids := [id | id<u64> <- keys]
+
+Then, we deduplicate the IDs to get only the unique ones, and we allocate a bin for each ID.
+
+  unique<{u64}> := ids
+  bins<[u64]> := unique
+
+This is the crucial part, where we do the counting of each one. This is a double nested loop, through bins and ids, the inner loop matches with each ID, and then we get the length of that loop and add it to the count, which is a vector of u64 numbers.
+
+  counts := [sequence/length([id | id <- ids, id == bin]) | bin <- bins]
+
+We form the counts and bins into a table, which we can sort by count and then id.
+
+  inventory := | count<u64> id<u64> | counts bins |
+  order := inventory_sort-indices([(.count, :desc), (.id, :asc)])
+
+Once we have the order, we can use that to get the ranked list of all IDs.
+
+  ranked := bins[order]
+
+From there, we just get the top 3 and bottom 3, then multiply them together.
+
+  top := ranked[1..=3]
+  bottom := ranked[-1..=-3]
+  most := top[1] * top[2] * top[3]
+  least := bottom[1] * bottom[2] * bottom[3]
+
+Finally, we print both results to stdout.
+
+  @output/line <- most<string>
+  @output/line <- least<string>

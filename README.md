@@ -77,7 +77,7 @@ comparison work and turn duration to `"unlimited"`.
 ### Benchmark
 
 The raw Mech, Rust and Lua programs collect distinct IDs, scan the input for
-each bin, rank by descending count and ascending decimal label, then multiply
+each bin, rank by descending count and ascending numeric ID, then multiply
 the three selected IDs. Rust stores unsigned integers. LuaJIT keeps canonical
 decimal keys and uses unsigned 64-bit arithmetic for the product.
 [Raw Mech](day-01/raw.mec),
@@ -108,6 +108,35 @@ to its source file and the explicit stdin/stdout grants. [Benchmark script](day-
   It also checks the pipe for unread bytes. Mech has already compiled its JIT
   code at the first read. LuaJIT records hot traces during execution. This
   window measures response to input and includes pipe and OS scheduling costs.
+
+### Checked numeric counts
+
+Compiler `975d885521` recognizes the equality-filtered length over native
+`u64` values in both the interpreter and the Cranelift backend. It makes one
+pass over the input when the bins are contiguous. Ordered sparse bins use a
+binary search, and duplicate or unordered probes retain their input positions.
+The raw Mech source still uses its two comprehensions.
+
+On Apple M1, 32 shuffled rounds per size and measurement window produced
+the ratios below. Each cell shows Mech time divided by the matching raw
+reference, followed by Mech time divided by the one-pass hash reference.
+[Rust and Lua launch samples](day-01/benchmarks/typed-count-whole.json),
+[stdin-to-answer samples](day-01/benchmarks/typed-count-response.json)
+
+| Lines | IDs | Launch AOT / Rust | Launch JIT / Lua on | Launch interpreted / Lua off | Stdin AOT / Rust | Stdin JIT / Lua on | Stdin interpreted / Lua off |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 10 | 4 | 1.77× / 1.78× | 10.34× / 10.20× | 9.18× / 9.41× | 4.43× / 5.09× | 5.15× / 5.27× | 5.56× / 5.37× |
+| 100 | 4 | 1.85× / 1.87× | 9.87× / 9.85× | 9.85× / 9.72× | 5.12× / 5.86× | 3.28× / 3.70× | 13.49× / 13.61× |
+| 1,000 | 4 | 2.41× / 2.41× | 9.71× / 9.90× | 13.47× / 13.65× | 14.00× / 15.63× | 4.94× / 5.60× | 36.29× / 42.10× |
+| 100 | 12 | 1.82× / 1.86× | 9.88× / 9.96× | 9.79× / 9.72× | 5.59× / 5.73× | 3.23× / 3.77× | 13.77× / 14.05× |
+| 1,000 | 120 | 2.32× / 2.41× | 9.14× / 9.55× | 10.28× / 13.87× | 11.58× / 15.44× | 3.68× / 4.73× | 11.53× / 39.53× |
+| 10,000 | 120 | 6.67× / 7.27× | 7.06× / 8.62× | 11.72× / 34.98× | 28.06× / 51.55× | 4.83× / 7.07× | 12.24× / 60.39× |
+
+In 12 adjacent randomized pairs on the same 1,000 lines and 120 bins,
+stdin-to-answer medians went from 31.441 to 2.002 ms for AOT, 34.454 to
+2.177 ms for JIT, and 1,743.473 to 15.401 ms for interpretation. Those
+comparisons use the same Day 1 source, input, and launch permissions.
+[Before and after samples](day-01/benchmarks/typed-count-paired.json)
 
 ### Historical measurements for the product of the counts
 

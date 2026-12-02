@@ -115,7 +115,7 @@ def stdin_to_answer(command, payload, expected):
                 os.set_blocking(writer.fileno(), False)
                 remaining = memoryview(payload)[1:]
                 received = bytearray()
-                partial = b""
+                answer = expected + b"\n"
                 elapsed_ms = None
                 start = perf_counter_ns()
                 deadline = monotonic() + 30
@@ -137,8 +137,7 @@ def stdin_to_answer(command, payload, expected):
                         if not chunk:
                             break
                         received.extend(chunk)
-                        *lines, partial = (partial + chunk).split(b"\n")
-                        if any(line.removesuffix(b"\r") == expected for line in lines):
+                        if received.startswith(answer):
                             elapsed_ms = (perf_counter_ns() - start) / 1_000_000
                             ioctl(witness, FIONREAD, queued)
                             if remaining or queued[0] or not writer.closed:
@@ -148,7 +147,7 @@ def stdin_to_answer(command, payload, expected):
                 diagnostics.seek(0)
                 check_result(command, child.returncode, bytes(received) + stdout, diagnostics.read(), expected)
                 if elapsed_ms is None:
-                    raise RuntimeError(f"{command} did not publish a complete answer line")
+                    raise RuntimeError(f"{command} did not publish a complete answer")
                 return elapsed_ms
             finally:
                 if child.poll() is None:

@@ -30,12 +30,22 @@ table.sort(ids, function(left, right)
 end)
 
 assert(#ids >= 3, "expected at least three distinct IDs")
-local product = 1ULL
-for i = 1, 3 do
-    local n = 0ULL
-    for j = 1, #ids[i] do n = n * 10ULL + (ids[i]:byte(j) - 48) end
-    assert(n == 0ULL or product <= 18446744073709551615ULL / n, "ID product exceeds u64")
-    product = product * n
+local function product(first, step)
+    local result = 1ULL
+    for i = first, first + 2 * step, step do
+        local n = 0ULL
+        for j = 1, #ids[i] do n = n * 10ULL + (ids[i]:byte(j) - 48) end
+        assert(n == 0ULL or result <= 18446744073709551615ULL / n, "ID product exceeds u64")
+        result = result * n
+    end
+    return (tostring(result):gsub("ULL$", ""))
 end
-io.write((tostring(product):gsub("ULL$", "")), "\n")
+
+local most = product(1, 1)
+if arg[1] == "--both-parts" then
+    local least = product(#ids, -1)
+    io.write(most, "\n", least, "\n")
+else
+    io.write(most, "\n")
+end
 assert(io.flush())

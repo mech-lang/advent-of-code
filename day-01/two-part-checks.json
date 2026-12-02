@@ -1,0 +1,140 @@
+{
+  "compiler_revision": "8497a7ece0449facdfd181ea2cfbcfe8e8cda6fa",
+  "compiler_sha256": "cf658b065a40723a9390024deccc62136583daab096305ac0f4012e4d788a425",
+  "source_sha256": {
+    "both.mec": "218d88792ddaf825dbba8fdf285f2a0c90f900699c46e3a51a3ce879dbb716fe",
+    "library-both.mec": "5c5ddc7f0359e61c62f5aed07d622f27356879c79f817b99b2473a1736cf1900"
+  },
+  "input_sha256": "16d39f21a22aadf112dd5f2fbb986daf45ed68665a42f38be268a289f4d0c38e",
+  "bytecode_sha256": {
+    "both": "6a3a01265959237ca17491bf447c32579ee7029092749f19f0515af40de933ad",
+    "library-both": "a33a420c1a80593994054c95a25fa7d9df63de6c7b2a928a74cf575219a68969"
+  },
+  "tested_solutions": [
+    "raw interpreter",
+    "raw JIT",
+    "raw managed",
+    "raw thin",
+    "library interpreter",
+    "library JIT",
+    "library managed"
+  ],
+  "ordered_id_checks": [
+    "ordered interpreter",
+    "ordered JIT",
+    "ordered thin"
+  ],
+  "cases": {
+    "sample": {
+      "exit": 0,
+      "output": [
+        "186276",
+        "193050"
+      ],
+      "last_ids": [
+        "55",
+        "45",
+        "78"
+      ]
+    },
+    "puzzle": {
+      "exit": 0,
+      "output": [
+        "208811148",
+        "36672000"
+      ],
+      "last_ids": [
+        "384",
+        "250",
+        "382"
+      ]
+    },
+    "ties": {
+      "exit": 0,
+      "output": [
+        "30",
+        "385"
+      ],
+      "last_ids": [
+        "11",
+        "7",
+        "5"
+      ]
+    },
+    "three": {
+      "exit": 0,
+      "output": [
+        "105",
+        "105"
+      ],
+      "last_ids": [
+        "7",
+        "5",
+        "3"
+      ]
+    },
+    "with-zero": {
+      "exit": 0,
+      "output": [
+        "0",
+        "0"
+      ],
+      "last_ids": [
+        "7",
+        "3",
+        "0"
+      ]
+    },
+    "invalid-lines": {
+      "exit": 0,
+      "output": [
+        "231",
+        "105"
+      ],
+      "last_ids": [
+        "5",
+        "3",
+        "7"
+      ]
+    },
+    "two": {
+      "exit": 1,
+      "output": [],
+      "last_ids": []
+    },
+    "empty": {
+      "exit": 1,
+      "output": [],
+      "last_ids": []
+    }
+  },
+  "standalone_raw": {
+    "sha256": "c517ae81a40e7b46a35dcb6db35d5f3ffdc4cdb3ede11491b8f4512ecdc23412",
+    "object_sha256": "e938a5b5752cee4c113e02dc4f34b415d57052d52c8b860e36ab0bba1a51dc82",
+    "arguments": [],
+    "environment": {},
+    "additional_files_in_working_directory": 0,
+    "bindings": {
+      "entry": "mech_standalone_entry",
+      "memory_layout": {
+        "output_lines": 2,
+        "value_slots": 15
+      },
+      "program_revision": "38dc02d3fde79d8264a44f586448e46a1c545ed93ddeef5777ad7d5513dbb854",
+      "resources": [
+        {
+          "operation": "read",
+          "path": "text",
+          "target": "cli/stdin"
+        },
+        {
+          "operation": "write",
+          "path": "line",
+          "target": "cli/stdout"
+        }
+      ],
+      "schema": "mech.canonical-thin-host-bindings.v1"
+    }
+  },
+  "managed_launch_sha256": "6d028ac49adfc062c176fd64fe56a6c688bbd4d40d1bff5cf11fa6dd30f106c9"
+}

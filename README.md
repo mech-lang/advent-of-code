@@ -16,6 +16,8 @@ three least frequent IDs. The input must contain at least three distinct IDs.
 | Published example | 186276 | 193050 |
 | Supplied puzzle input | 208811148 | 36672000 |
 
+On the supplied input, the reverse slice returns `[384, 250, 382]`. Both programs printed the two answers above in the interpreter, JIT and managed AOT. The raw standalone executable also produced both lines with only stdin. [Two-part verification](day-01/two-part-checks.json)
+
 All four programs read stdin through EOF. The declaration
 `keys<[u64?]> := text/lines(@input/text)` parses one unsigned decimal ID per
 line. A malformed or out-of-range line becomes `_` and is skipped when counting.

@@ -161,6 +161,57 @@ hash reference. [Launch samples](day-01/benchmarks/packed-set-launch.json),
 The raw and library solutions both returned `208811148` on all 2,012 lines
 in the interpreter, fresh Cranelift JIT, and native AOT.
 
+### Packed optional unsigned conversion
+
+Compiler `aed67882f9` writes the result of converting a String matrix to
+a `[u64?]` matrix directly into one packed buffer. The typed generator reads its
+unsigned values in source order. The wire encoding and the handling of
+malformed and out-of-range text retain their existing semantics.
+
+Compared with `e58c726478` on the same v0.4 integration revision, median
+input response changed as follows in 24 adjacent randomized pairs per case.
+[Paired input-response samples](day-01/benchmarks/packed-parse-paired-response.json)
+
+| Lines | IDs | AOT before → after | JIT before → after | Interpreted before → after |
+| ---: | ---: | ---: | ---: | ---: |
+| 1,000 | 120 | 0.963 → 0.586 ms | 1.052 → 0.660 ms | 2.622 → 1.938 ms |
+| 10,000 | 120 | 4.609 → 1.043 ms | 4.974 → 1.133 ms | 8.990 → 2.342 ms |
+| 100,000 | 120 | 43.805 → 5.581 ms | 45.762 → 5.938 ms | 71.478 → 6.346 ms |
+
+At 100,000 lines, AOT launch fell from 52.006 to 12.795 ms in the paired run.
+The first launch comparison showed a roughly 1 ms increase for short JIT
+and interpreter runs. In a separate 48-pair rerun, the paired median
+launch changes across all modes at 10 and 100 lines were within 0.10 ms.
+[Paired launch samples](day-01/benchmarks/packed-parse-paired-launch.json),
+[short-launch rerun](day-01/benchmarks/packed-parse-paired-launch-short-recheck.json),
+[JIT phase measurements](day-01/benchmarks/packed-parse-hosted-phases.json)
+
+The reference comparisons used 32 shuffled rounds per synthetic case and
+24 for the puzzle input on Apple M1. Each cell divides the Mech median by
+the median of the corresponding raw Rust or LuaJIT program. Launch covers
+process start through exit. Input response starts when the harness releases
+the rest of stdin after observing the first byte was read. The archived
+samples also include absolute times and the one-pass hash controls.
+[Launch samples](day-01/benchmarks/packed-parse-launch.json),
+[input-response samples](day-01/benchmarks/packed-parse-response.json),
+[puzzle input launch samples](day-01/benchmarks/packed-parse-input-launch.json),
+[puzzle input response samples](day-01/benchmarks/packed-parse-input-response.json)
+
+| Lines | IDs | AOT launch vs Rust | JIT launch vs Lua on | Interpreted launch vs Lua off | AOT response vs Rust | JIT response vs Lua on | Interpreted response vs Lua off |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 10 | 4 | 1.76× | 9.30× | 7.99× | 4.66× | 5.11× | 4.70× |
+| 100 | 4 | 1.82× | 8.68× | 8.27× | 3.95× | 2.55× | 3.64× |
+| 1,000 | 4 | 1.75× | 8.53× | 7.22× | 3.90× | 1.53× | 1.38× |
+| 100 | 12 | 1.68× | 8.67× | 7.98× | 4.53× | 2.48× | 4.17× |
+| 1,000 | 120 | 1.65× | 8.13× | 6.10× | 3.54× | 1.13× | 1.46× |
+| 10,000 | 120 | 1.58× | 4.45× | 1.67× | 1.94× | 0.34× | 0.19× |
+| 100,000 | 120 | 1.44× | 0.91× | 0.24× | 1.63× | 0.19× | 0.05× |
+| 2,012 | 500 | 1.84× | 6.76× | 2.55× | 3.39× | 0.63× | 0.75× |
+
+The full puzzle input returned `208811148` in all three Mech modes. The
+benchmarks used explicit unlimited work settings and required every timed
+process to publish the expected answer.
+
 ### Historical measurements for the product of the counts
 
 The timings, profiles and answers below come from the earlier program that

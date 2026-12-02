@@ -1,6 +1,9 @@
 config := {
   runtime: {
     limits: {
+      max-output-elements: "unlimited"
+      max-retained-nodes: "unlimited"
+      max-temporary-bytes: "unlimited"
       max-compute-work: "unlimited"
       max-comparison-work: "unlimited"
       max-turn-duration-ms: "unlimited"

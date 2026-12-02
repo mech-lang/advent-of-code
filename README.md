@@ -56,7 +56,8 @@ Both print `24` for the sample (`4 × 3 × 2`). Redirect `day-01/input.txt` to r
 the same executables with your own list. Git ignores `input.txt`.
 
 For the resident interpreter, `run.mcfg` grants the same two operations
-and sets compute work, comparison work and turn duration to `"unlimited"`.
+and sets output elements, retained nodes, temporary workspace, compute work,
+comparison work and turn duration to `"unlimited"`.
 
 ```sh
 "$MECH_SOURCE/target/release/mech" run --config day-01/run.mcfg \
@@ -122,9 +123,65 @@ running concurrently during this comparison.
 | Pack short sort keys with their position | 5.492 | 4.311 |
 | Rust release | 3.475 | 2.453 |
 
-#### Optimized compiler results
+#### Raw solution on the current compiler
 
-The compiler checkout is `9d4d9c0b21`. All times below are median milliseconds on the same Apple M1. The 100-entry input is 240 bytes with 12 distinct keys and gives `1694`. The 1,000-entry input is 3,304 bytes with 120 distinct keys and gives `3600`. Each column uses 40 shuffled rounds after three warmups.
+The raw program still reads stdin through its capability and computes its
+counts with a filtered comprehension. The measured compiler is `99da8f23c5`.
+The sorting change is `8e8e8fc110`. When primary sort keys are constant and
+secondary keys repeat, the sorter counts short
+UTF-8 keys, sorts the distinct keys and writes their one-based input
+positions in stable order. It reuses the result buffer. Long keys and crowded
+lookup tables use the ordinary comparison sort. On the 100,000-entry fixture,
+this orders 120 distinct keys. The program still builds the sorted string
+sequence and the index sequence. [Raw source](day-01/raw.mec)
+
+All cells give median milliseconds. Parentheses give Mech time divided by the
+matching reference time immediately to its left. The reference for AOT is
+Rust, for JIT it is LuaJIT with tracing enabled, and for interpretation it is
+LuaJIT with tracing disabled. The two smaller fixtures used 40 interleaved
+rounds per timer on an Apple M1.
+
+| Dataset and timer | Rust (ms) | Mech raw AOT | LuaJIT -jon (ms) | Mech raw JIT | LuaJIT -joff (ms) | Mech raw interpreted |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 100 entries, whole process | 2.617 | 4.365 (1.67×) | 2.834 | 27.142 (9.58×) | 2.922 | 23.298 (7.97×) |
+| 100 entries, stdin to answer | 0.107 | 0.587 (5.50×) | 0.172 | 0.689 (4.01×) | 0.117 | 0.586 (4.99×) |
+| 1,000 entries, whole process | 2.789 | 4.460 (1.60×) | 3.126 | 27.233 (8.71×) | 3.023 | 23.629 (7.82×) |
+| 1,000 entries, stdin to answer | 0.139 | 0.720 (5.17×) | 0.306 | 0.839 (2.74×) | 0.212 | 0.899 (4.24×) |
+
+The following sweep keeps 120 distinct keys. Each entry uses 15 interleaved
+rounds from the first confirmed stdin read to the answer line.
+
+| Dataset and timer | Rust (ms) | Mech raw AOT | LuaJIT -jon (ms) | Mech raw JIT | LuaJIT -joff (ms) | Mech raw interpreted |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1,000 entries | 0.140 | 0.736 (5.28×) | 0.298 | 0.822 (2.75×) | 0.211 | 0.901 (4.28×) |
+| 10,000 entries | 0.400 | 1.719 (4.29×) | 0.990 | 1.914 (1.93×) | 0.906 | 3.634 (4.01×) |
+| 20,000 entries | 0.713 | 2.832 (3.97×) | 1.744 | 3.009 (1.73×) | 1.641 | 6.728 (4.10×) |
+| 100,000 entries | 2.988 | 12.153 (4.07×) | 7.861 | 12.664 (1.61×) | 7.724 | 31.567 (4.09×) |
+
+At 100,000 entries the raw interpreter consumed all 334,349 input bytes and
+printed `782982144`. For this run the resident configuration selects unlimited
+output elements, retained nodes and temporary workspace. With the default output
+limit the interpreter rejects 100,000 elements against 65,536. With finite
+temporary workspace, the raw zero-key comprehension requests 26,637,227
+bytes against 16,777,216. Its packed `u64` payload alone occupies 800,000
+bytes. An isolated program that only constructs the zeros reproduces this
+request. A program that just reads the lines and prints their length returns
+100,000 under the same finite workspace limit. Independently finite element
+and node limits still reject the 1,000-entry workload. [Run configuration](day-01/run.mcfg)
+
+The following 20-round comparison interleaved the saved previous and current
+raw AOT binaries with Rust on identical stdin. The AOT changes between these
+builds affect the sorting of repeated short keys.
+
+| Entries | Rust (ms) | Previous raw AOT (ms) | Current raw AOT (ms) | Previous / current |
+| ---: | ---: | ---: | ---: | ---: |
+| 1,000 | 0.148 | 0.739 (4.98×) | 0.725 (4.89×) | 1.02× |
+| 10,000 | 0.403 | 1.884 (4.67×) | 1.731 (4.29×) | 1.09× |
+| 100,000 | 2.963 | 14.791 (4.99×) | 11.770 (3.97×) | 1.26× |
+
+#### Earlier optimized compiler results
+
+The compiler checkout for this comparison was `9d4d9c0b21`. All times below are median milliseconds on the same Apple M1. The 100-entry input is 240 bytes with 12 distinct keys and gives `1694`. The 1,000-entry input is 3,304 bytes with 120 distinct keys and gives `3600`. Each column uses 40 shuffled rounds after three warmups.
 
 | Implementation | 100, whole process | 1,000, whole process | 100, stdin to answer | 1,000, stdin to answer |
 | --- | ---: | ---: | ---: | ---: |
@@ -272,6 +329,18 @@ python3 day-01/benchmark.py --mech "$MECH_SOURCE/target/release/mech" \
   --jit "$MECH_SOURCE/target/release/examples/hosted_jit"
 python3 day-01/benchmark.py --mech "$MECH_SOURCE/target/release/mech" \
   --jit "$MECH_SOURCE/target/release/examples/hosted_jit" --stdin-to-answer
+```
+
+To compare the raw solution against Rust and both LuaJIT modes at fixed
+cardinality, run the same six executables with the following options. A time
+ratio of 1× means equal elapsed time. Raw AOT uses Rust as its reference.
+Raw JIT uses LuaJIT `-jon`, and raw interpretation uses LuaJIT `-joff`.
+
+```sh
+python3 day-01/benchmark.py --mech "$MECH_SOURCE/target/release/mech" \
+  --jit "$MECH_SOURCE/target/release/examples/hosted_jit" --raw-only \
+  --stdin-to-answer --rounds 15 --case 1000 120 --case 10000 120 \
+  --case 20000 120 --case 100000 120
 ```
 
 For the #1001 follow-up, build the Cranelift-enabled CLI from commit

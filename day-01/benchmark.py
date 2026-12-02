@@ -15,7 +15,7 @@ ROOT = DAY.parent
 BINARIES = ROOT / "target" / "day-01" / "bench"
 
 
-class ComparisonLimit(Exception):
+class ResidentLimit(Exception):
     pass
 
 
@@ -32,10 +32,20 @@ def workload(entries, distinct):
 def check_result(command, returncode, stdout, stderr, expected):
     if returncode:
         error = stderr.decode(errors="replace")
-        limit = re.search(r"dimension: ComparisonWork, required: (\d+), limit: (\d+)", error)
+        limit = re.search(r"dimension: (\w+), required: (\d+), limit: (\d+)", error)
         if limit:
-            required, allowed = map(int, limit.groups())
-            raise ComparisonLimit(f"{required:,} units required, {allowed:,} allowed")
+            dimension, required, allowed = limit.groups()
+            raise ResidentLimit(f"{dimension} requires {int(required):,}, with {int(allowed):,} allowed")
+        ledger = re.search(
+            r"ledger ([a-z ]+) capacity exceeded: retained (\d+), reserved (\d+), requested (\d+), maximum (\d+)",
+            error,
+        )
+        if ledger:
+            resource, retained, reserved, requested, maximum = ledger.groups()
+            raise ResidentLimit(
+                f"Ledger {resource} requires {int(requested):,}, with {int(maximum):,} allowed "
+                f"({int(retained):,} retained and {int(reserved):,} reserved)"
+            )
         raise RuntimeError(f"{command} exited {returncode}\n{error}")
     if stdout.splitlines()[-1:] != [expected]:
         raise RuntimeError(f"{command} expected {expected!r}, got {stdout!r}")
@@ -126,7 +136,7 @@ def benchmark(commands, cases, rounds, measure=timed_run):
             try:
                 for _ in range(3):
                     measure(command, payload, expected)
-            except ComparisonLimit as error:
+            except ResidentLimit as error:
                 if not name.startswith("Mech") or not name.endswith("interpreted"):
                     raise
                 rejected[key] = error
@@ -145,16 +155,25 @@ def benchmark(commands, cases, rounds, measure=timed_run):
         entries, distinct = case
         print(f"\n## {entries:,} entries across {distinct} distinct integers\n")
         print(f"Input size {len(payload):,} bytes. Expected answer `{expected.decode()}`.\n")
-        print("| Implementation | Median (ms) | Middle 50% (ms) | Outcome |")
-        print("| --- | ---: | ---: | --- |")
+        print("| Implementation | Median (ms) | Middle 50% (ms) | Time / reference | Outcome |")
+        print("| --- | ---: | ---: | ---: | --- |")
         for name in commands:
             key = (case, name)
             if key in rejected:
-                print(f"| {name} | **Rejected** | — | Resident comparison-work budget. {rejected[key]} |")
+                print(f"| {name} | **Rejected** | — | — | {rejected[key]} |")
             else:
                 times = samples[key]
                 first, _, third = quantiles(times, method="inclusive")
-                print(f"| {name} | {median(times):.3f} | {first:.3f}–{third:.3f} | Completed |")
+                if name.endswith("interpreted") or name == "LuaJIT interpreter (-joff)":
+                    reference, label = "LuaJIT interpreter (-joff)", "LuaJIT -joff"
+                elif name.endswith(" JIT") or name == "LuaJIT with JIT (-jon)":
+                    reference, label = "LuaJIT with JIT (-jon)", "LuaJIT -jon"
+                else:
+                    reference, label = "Rust release", "Rust"
+                elapsed = median(times)
+                multiple = elapsed / median(samples[(case, reference)])
+                print(f"| {name} | {elapsed:.3f} | {first:.3f}–{third:.3f} "
+                      f"| {multiple:.2f}× {label} | Completed |")
 
 
 def main():

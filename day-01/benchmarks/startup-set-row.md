@@ -68,3 +68,9 @@ Reproduction uses the build and timing commands in the earlier two-part report, 
 The interpreter, JIT, managed AOT and both standalone builds passed 11 fixtures each. Compiling the two-part source and its archived bytecode produced byte-identical standalone executables. The full puzzle input returned 208811148 and 36672000 in every mode.
 
 The native builder derives an application name from its input filename. A dotted stem such as `both.final.mecb` produces an invalid application name when only `--out` is supplied. Passing `--name both` works with the same bytecode and produces the same binary. [Build checks and error output](startup-set-row-diagnostics.json)
+
+## Rejected eager native call layouts
+
+The candidate prepared shared layouts for native calls before execution. Six scalar reads in the two-part program already use a dedicated path. Preparing layouts for these sites shifted allocations to JIT preparation. The full 10-ID run went from 76,593 to 76,587 allocations for two answers and from 64,984 to 65,021 for one.
+
+Across 64 randomized trials with the baseline and candidate launchers copied into the same directory, the median paired change on 10 IDs was +0.019 ms from launch and +0.007 ms from the first input byte through both answers. We reverted the candidate. [Paired timings, call sites and allocation counts](fixed-layout-evaluation.json)

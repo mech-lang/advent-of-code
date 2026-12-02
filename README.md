@@ -19,9 +19,8 @@ three least frequent IDs. The input must contain at least three distinct IDs.
 All four programs read stdin through EOF. The declaration
 `keys<[u64?]> := text/lines(@input/text)` parses one unsigned decimal ID per
 line. A malformed or out-of-range line becomes `_` and is skipped when counting.
-`007` and `7` count as the same ID, and zero is a valid ID. The product must fit
-in a `u64`. Equal counts are ordered by increasing numeric ID.
-The two-part programs take the first and last three IDs in this ranking. Neither cutoff splits a tie in the published example or supplied puzzle input.
+`007` and `7` count as the same ID, and zero is a valid ID. The multiplications use checked `u64` arithmetic. Equal counts are ordered by increasing numeric ID.
+The two-part programs select the first three IDs with `ranked[1..=3]` and the last three with `ranked[-1..=-3]`. The latter reads from the end of the ranking toward the front, including both endpoints. Neither cutoff splits a tie in the published example or supplied puzzle input.
 
 Raw Mech converts the valid IDs to a set. The declaration `bins<[u64]> := unique`
 materializes its members as a row in ascending numeric order, including an empty row for an empty set. The library version
@@ -85,6 +84,15 @@ solution="$PWD/day-01/both.mec"
 
 This runs both parts. Set `solution="$PWD/day-01/library-both.mec"` for the histogram version or `solution="$PWD/day-01/raw.mec"` for Part 1 alone. Redirect `day-01/input.txt` to solve your own input.
 
+To run both parts as a standalone binary, build the raw solver once and pass the puzzle input on stdin.
+
+```sh
+"$MECH_SOURCE/target/release/mech" build --offline --backend cranelift --host thin \
+  --profile release --config day-01/run.mcfg --workspace-root "$MECH_SOURCE" \
+  --out target/day-01/both-thin day-01/both.mec
+target/day-01/both-thin < day-01/input.txt
+```
+
 ### Benchmark
 
 The raw Mech, Rust and Lua benchmark measures Part 1. The programs collect distinct IDs, scan the input for
@@ -120,11 +128,13 @@ to its source file and the explicit stdin/stdout grants. [Benchmark script](day-
   code at the first read. LuaJIT records hot traces during execution. This
   window measures response to input and includes pipe and OS scheduling costs.
 
+The [fresh-process benchmark results](day-01/benchmarks/source-launch.md) cover the subsequent compiler startup changes on `b31b8b908d`, with both timing windows and all four raw reference comparisons.
+
 ### Standalone thin AOT with build-time grants
 
 The same raw program builds for both AOT hosts. With `--host thin`, the compiler binds the `cli/stdin/text` read and `cli/stdout/line` write grants at build time. The executable takes no arguments and reads the whole input at runtime. Cranelift emits the count loops and checked arithmetic. The thin host supplies I/O, conversion, collection storage and sorting. The AOT columns therefore measure differences in collection execution as well as host startup.
 
-The initial thin backend supports one text observation, one line effect, and the U64 operations used here. It reports unsupported operations at build time. The measured run configuration sets `max-steps-per-turn`, `max-output-bytes` and `max-cloned-bytes` to unlimited along with the other work limits. [Exact configuration and correctness checks](day-01/benchmarks/thin-aot-equivalence.json)
+The thin backend reads stdin through EOF and supports multiple writes to the granted stdout line route. The two-part raw program uses two writes. The compiler determines the number of result handles and output lines from the program and reserves those slots in the standalone binary. The binary sizes its input-dependent collections at runtime. It reports unsupported operations at build time. The measured run configuration sets `max-steps-per-turn`, `max-output-bytes` and `max-cloned-bytes` to unlimited along with the other work limits. [Exact configuration and correctness checks](day-01/benchmarks/thin-aot-equivalence.json)
 
 The main tables give medians over 40 shuffled rounds for each synthetic input and 32 for the puzzle. AOT uses prebuilt executables. The thin host and raw Rust use the same pinned Rust compiler (`ec818fda3`), release optimization, fat LTO, one codegen unit and stripped symbols. Each Mech and Lua source trial starts a fresh process. Mech compiles its JIT program before reading input. LuaJIT traces hot code during execution. Its raw solver uses canonical decimal strings for IDs and checked unsigned 64-bit arithmetic for the product.
 

@@ -1,0 +1,415 @@
+{
+  "standard_fixtures": 11,
+  "commands": [
+    "thin",
+    "managed",
+    "interpreter",
+    "JIT",
+    "raw Rust"
+  ],
+  "cases": [
+    {
+      "case": "empty",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "expected": null
+    },
+    {
+      "case": "short",
+      "bytes": 7,
+      "sha256": "c6603a52a14f27f020da2d9d22788a1f97cc3818c24e15b37b91023c389b634f",
+      "expected": null
+    },
+    {
+      "case": "overflow",
+      "bytes": 25,
+      "sha256": "a929f136d046685fff404cc94c9e676ea86249105b95537fb0bf06be1fdc753c",
+      "expected": null
+    },
+    {
+      "case": "upper-bound-dense",
+      "bytes": 63,
+      "sha256": "43a026e111ad934235d07cc2d15d9adda1a30ca1e122b0f0af9a4d1a5c100dda",
+      "expected": null
+    },
+    {
+      "case": "example",
+      "bytes": 63,
+      "sha256": "7c651646822a8a6124f5be1242b0815fec4ca64ced6565e1b116d713315b70a4",
+      "expected": "186276"
+    },
+    {
+      "case": "puzzle",
+      "bytes": 10058,
+      "sha256": "16d39f21a22aadf112dd5f2fbb986daf45ed68665a42f38be268a289f4d0c38e",
+      "expected": "208811148"
+    },
+    {
+      "case": "generated-0",
+      "bytes": 1469,
+      "sha256": "cb3650c6f653d6f88360885fc1922db25d523150ea6e4006b585e94907958a1e",
+      "expected": "270"
+    },
+    {
+      "case": "generated-1",
+      "bytes": 2805,
+      "sha256": "0bda61c377251cbdadc114d3ebf34788ca0357927ef2ca1c3f3bb3f24e991fe9",
+      "expected": "217661325024"
+    },
+    {
+      "case": "generated-2",
+      "bytes": 837,
+      "sha256": "a981fca9a12dcab4edf6ef351dad667c0d45c121fadb1dfe3d9ceafa7cada848",
+      "expected": "2688"
+    },
+    {
+      "case": "generated-3",
+      "bytes": 1325,
+      "sha256": "d45114d2f39a859c89ff62c21c35b30c744c91f4fe903012b5d77e20ad7e816f",
+      "expected": "7148786404848"
+    },
+    {
+      "case": "generated-4",
+      "bytes": 291,
+      "sha256": "03850697262da43a67272d28bf6a60a635a8b8d06e712210d780c17a493df6b2",
+      "expected": "450"
+    },
+    {
+      "case": "generated-5",
+      "bytes": 833,
+      "sha256": "de16de434c48f8d70996941e0601083bb645863f55ffababc3e3fe32259bdcb9",
+      "expected": "496840919400"
+    },
+    {
+      "case": "generated-6",
+      "bytes": 590,
+      "sha256": "968f070355fb6e8c7d5142b14159b9b71dbf3d8a164af35aff544775f2b66a23",
+      "expected": "2400"
+    },
+    {
+      "case": "generated-7",
+      "bytes": 2859,
+      "sha256": "44e8e99cb222a1dfdfcb046daa915c42d0b2d29c2a5bf331d5e392ce4db55938",
+      "expected": "1446195012036"
+    },
+    {
+      "case": "generated-8",
+      "bytes": 1748,
+      "sha256": "eff4a8124a085422a752eb12ac8eaf1d597932cf05d875ce239b5f150ff25141",
+      "expected": "560"
+    },
+    {
+      "case": "generated-9",
+      "bytes": 3008,
+      "sha256": "902ca5bb5e4b1601c5d91da0cab76638686c75a7ee3a81b5895011dac6969094",
+      "expected": "550987844616"
+    },
+    {
+      "case": "generated-10",
+      "bytes": 1226,
+      "sha256": "86f90a440347eae9b2291c7603d616efb4f6d49c1d8ecbe9dc8e74458b9a87d9",
+      "expected": "0"
+    },
+    {
+      "case": "generated-11",
+      "bytes": 1567,
+      "sha256": "54b38039ba4fa88ee15715de1f51c30ed896712b49b73a814daf3a11fa7f3ada",
+      "expected": "1115484094032"
+    },
+    {
+      "case": "generated-12",
+      "bytes": 1507,
+      "sha256": "2afc460017e656c03c68cc374ac40b88b9782ffdd1355a5d45cb14d6efa96d4a",
+      "expected": "616"
+    },
+    {
+      "case": "generated-13",
+      "bytes": 271,
+      "sha256": "1a1557fe9c5297e40e574bb35857040440137a8338dc3f79b077f1a650aabe74",
+      "expected": "68803560"
+    },
+    {
+      "case": "generated-14",
+      "bytes": 884,
+      "sha256": "65313b9d808ed4cdc0e72cf5c7d6c28f7e976161bb76692dcfcb11b838b34366",
+      "expected": "1008"
+    },
+    {
+      "case": "generated-15",
+      "bytes": 1860,
+      "sha256": "dfbf7c9967fc1c016fec513d77621a46177468627ab9293415410006824f0a4e",
+      "expected": "15098832072"
+    },
+    {
+      "case": "generated-16",
+      "bytes": 1816,
+      "sha256": "85d458759202f31a8c3c69cce36937a495b4e0cd062e0667420524966db589b5",
+      "expected": "5184"
+    },
+    {
+      "case": "generated-17",
+      "bytes": 1529,
+      "sha256": "41e9feafc8567587ab798ad6b24cf8781397b7e24d3e3719dc2744c7914efa16",
+      "expected": "6873582692736"
+    },
+    {
+      "case": "generated-18",
+      "bytes": 996,
+      "sha256": "364d3f3e294637eca38a51a066f1744ce63ec5c47b703e2807359f50de8fb1f2",
+      "expected": "96"
+    },
+    {
+      "case": "generated-19",
+      "bytes": 788,
+      "sha256": "0b248453bf134f7f85fd1c4a154ee3c87ab606f57bfdc2c5073ee635f8c338f1",
+      "expected": "8252308252800"
+    },
+    {
+      "case": "generated-20",
+      "bytes": 653,
+      "sha256": "64f4cc613ee06921b9f08dc47fdb909e2364df5c7fd04f3a781b8f035d499745",
+      "expected": "120"
+    },
+    {
+      "case": "generated-21",
+      "bytes": 1377,
+      "sha256": "fe00e23d4f80f988772002efa169cca49d7a20e7f45306c9d39ad7c9627e7978",
+      "expected": "54156639240"
+    },
+    {
+      "case": "generated-22",
+      "bytes": 954,
+      "sha256": "5c747b78e585ca79a16118cc8dd3a8c61cb20da5e686bf44b670d57299746c0b",
+      "expected": "810"
+    },
+    {
+      "case": "generated-23",
+      "bytes": 1850,
+      "sha256": "11e8cb1c405c0f8684b27e577589fb51608cd5dc62457ae3362af87443316b0d",
+      "expected": "5265361905300"
+    },
+    {
+      "case": "generated-24",
+      "bytes": 1876,
+      "sha256": "63f1c1d95ed00fb50472d3eb8d40985a0c92d517b366716fcd7a17d93392546f",
+      "expected": "0"
+    },
+    {
+      "case": "generated-25",
+      "bytes": 2290,
+      "sha256": "ab9636a6f0d8530f0cc00477647b9ce33bb71a20b4ddada1a588869e15e115dc",
+      "expected": "383446637088"
+    },
+    {
+      "case": "generated-26",
+      "bytes": 1290,
+      "sha256": "97de9898b77e04d0502dcf856f4417ee56f3b2c44f82cf8523b41b24889f9331",
+      "expected": "78"
+    },
+    {
+      "case": "generated-27",
+      "bytes": 945,
+      "sha256": "fccff65939ed899103582d82af862bb0ae9f078718828c6c11df9d59ebbca39f",
+      "expected": "251176032240"
+    },
+    {
+      "case": "generated-28",
+      "bytes": 684,
+      "sha256": "66cb190710d8e3be256d6905d3b0f9c9cfb006dedfc922a2f5131c59d64283f8",
+      "expected": "30"
+    },
+    {
+      "case": "generated-29",
+      "bytes": 983,
+      "sha256": "154bc70f1628a41952ccc5a8fa613819e346e36ca533bfc92a3ea5cb15928c0b",
+      "expected": "1148825462400"
+    },
+    {
+      "case": "generated-30",
+      "bytes": 232,
+      "sha256": "4c89d3374a657a91851ad908e09aa84b8ebafd332b15103ee598496c1e96193e",
+      "expected": "0"
+    },
+    {
+      "case": "generated-31",
+      "bytes": 2400,
+      "sha256": "5b7fa18d0d0f9777ce00762c6d9c9a0ddbc34d6c34afb2cd6e22fde733b2d85c",
+      "expected": "5287893291450"
+    },
+    {
+      "case": "generated-32",
+      "bytes": 1438,
+      "sha256": "a04b33f8a922690e907f0ac60b205d49d52ad2161860e7890eddbdfaddc0e8e6",
+      "expected": "22080"
+    },
+    {
+      "case": "generated-33",
+      "bytes": 1261,
+      "sha256": "f7228a52f859160447e72da0b58c55b23089c414037a66458265b6de28f4d190",
+      "expected": "4491388235880"
+    },
+    {
+      "case": "generated-34",
+      "bytes": 1474,
+      "sha256": "e53844069d658ded0cdc43caa70610493631904ef8afb9275637447398f5f455",
+      "expected": "0"
+    },
+    {
+      "case": "generated-35",
+      "bytes": 106,
+      "sha256": "714d5fd652801455773a4111430e3555ee2bb7059c0b1d002c4adb48555d4617",
+      "expected": "1567247283"
+    }
+  ],
+  "thin_executable_bytes": 352672,
+  "managed_executable_bytes": 10594720,
+  "rust_executable_bytes": 319216,
+  "raw_source_sha256": "c109888e5654de5647f7ab5bff8a2f915ab5c99cbad5f11c1b85feee05e3f806",
+  "object_sha256": "5690ee999af38bcdcda3be87e87920c4a9614955adbb3aa1175c032566a04440",
+  "decoded_object_sha256": "5690ee999af38bcdcda3be87e87920c4a9614955adbb3aa1175c032566a04440",
+  "object_imports": [
+    "_calloc",
+    "_free",
+    "_mech_thin_at",
+    "_mech_thin_data",
+    "_mech_thin_data_mut",
+    "_mech_thin_gather",
+    "_mech_thin_len",
+    "_mech_thin_optional_u64",
+    "_mech_thin_present_u64",
+    "_mech_thin_range",
+    "_mech_thin_sort_indices",
+    "_mech_thin_stdin_text",
+    "_mech_thin_stdout_line",
+    "_mech_thin_table_u64",
+    "_mech_thin_text_lines",
+    "_mech_thin_text_u64",
+    "_mech_thin_unique_u64",
+    "_mech_thin_zeroed"
+  ],
+  "static_bindings": {
+    "entry": "mech_standalone_entry",
+    "program_revision": "0d9e624ec7fd8dc34afd7f05e7fd88bfd2bbf20d6f302de94c6bcf45ca452070",
+    "resources": [
+      {
+        "operation": "read",
+        "path": "text",
+        "target": "cli/stdin"
+      },
+      {
+        "operation": "write",
+        "path": "line",
+        "target": "cli/stdout"
+      }
+    ],
+    "schema": "mech.canonical-thin-host-bindings.v1"
+  },
+  "run_configuration": {
+    "sha256": "7e4cfa663a1ec0811e6872ad56d1ad2cc80c7e30d3e4bae906fa406d2df095c4",
+    "source": "config := {\n  runtime: {\n    limits: {\n      max-steps-per-turn: \"unlimited\"\n      max-output-elements: \"unlimited\"\n      max-output-bytes: \"unlimited\"\n      max-cloned-bytes: \"unlimited\"\n      max-retained-nodes: \"unlimited\"\n      max-temporary-bytes: \"unlimited\"\n      max-compute-work: \"unlimited\"\n      max-comparison-work: \"unlimited\"\n      max-turn-duration-ms: \"unlimited\"\n    }\n  }\n  run: {\n    grants: [\n      { target: \"cli/stdin\" operations: [\"read\"] paths: [\"text\"] }\n      { target: \"cli/stdout\" operations: [\"write\"] paths: [\"line\"] }\n    ]\n  }\n}\n"
+  },
+  "managed_launch_configuration": {
+    "grants": [
+      {
+        "target": "cli/stdin",
+        "operations": [
+          "read"
+        ],
+        "paths": [
+          "text"
+        ]
+      },
+      {
+        "target": "cli/stdout",
+        "operations": [
+          "write"
+        ],
+        "paths": [
+          "line"
+        ]
+      }
+    ],
+    "max_ports": 2,
+    "input_text_bytes": 18446744073709551614,
+    "output_text_bytes": 18446744073709551615,
+    "memory_bytes": 18446744073709551615,
+    "work": 18446744073709551615,
+    "transport_bytes": 18446744073709551615,
+    "native_stack_bytes": 18446744073709551615,
+    "library": {
+      "output_elements": 18446744073709551615,
+      "output_bytes": 18446744073709551615,
+      "temporary_bytes": 18446744073709551615,
+      "cloned_bytes": 18446744073709551615,
+      "retained_nodes": 18446744073709551615,
+      "compute_work": 18446744073709551615,
+      "comparison_work": 18446744073709551615
+    }
+  },
+  "benchmark_source_sha256": "f3e8704cabcfc0239f61e0da00923010be1a9d508fbea7e230a8237794003563",
+  "sparse_probes": {
+    "verified": [
+      "day1/dense-zero",
+      "day1/dense-nonzero",
+      "day1/holes-everywhere",
+      "day1/density-n8-width-63",
+      "day1/density-n8-width-64",
+      "day1/density-n8-width-65",
+      "day1/absolute-cap-width-65535",
+      "day1/absolute-cap-width-65536",
+      "day1/absolute-cap-width-65537",
+      "day1/u64-entire-domain",
+      "day1/many-holes",
+      "independent/consecutive",
+      "independent/empty-interior-holes",
+      "independent/unordered-consecutive",
+      "independent/false-contiguous-duplicate",
+      "independent/equal-endpoints-middle-far",
+      "independent/all-duplicates-at-max",
+      "independent/interior-outside-endpoints",
+      "independent/near-max-dense",
+      "independent/near-max-holes",
+      "independent/near-max-reversed",
+      "independent/around-sign-bit",
+      "independent/huge-gap",
+      "independent/density-n8-width-63",
+      "independent/density-n8-width-64",
+      "independent/density-n8-width-65",
+      "independent/no-hits"
+    ],
+    "independent_mech_source": "+> sequence\n+> table\n+> text\n+> @input := cli/stdin\n+> @output := cli/stdout\n\nlines<[u64?]> := text/lines(@input/text)\nids := [id | id<u64> <- lines]\npayload := ids[9..=40]\nmarkers := ids[41..=48]\nunique<{u64}> := markers\nlabels<[u64]> := unique\nones := [sequence/length([id | id <- markers, id == label]) | label <- labels]\ninventory := | a<u64> b<u64> | ones ones |\norder := inventory_sort-indices([(.a, :asc), (.b, :asc)])\nprobes := ids[order]\ncounts := [sequence/length([id | id <- payload, id == bin]) | bin <- probes]\nx := counts[1] * 33u64 + counts[2]\ny := x * 33u64 + counts[3]\nz := y * 33u64 + counts[4]\np := z * 33u64 + counts[5]\nq := p * 33u64 + counts[6]\nr := q * 33u64 + counts[7]\nanswer := r * 33u64 + counts[8]\n@output/line <- answer<string>\n",
+    "day1_references": [
+      "raw Rust",
+      "Python"
+    ],
+    "independent_references": [
+      "resident Mech",
+      "Python"
+    ]
+  },
+  "fixture_scope": "Timed inputs are ASCII decimal IDs. Untimed correctness checks include malformed decimal lines in valid UTF-8.",
+  "rust_release_flags": [
+    "-O",
+    "-C",
+    "lto=fat",
+    "-C",
+    "codegen-units=1",
+    "-C",
+    "strip=symbols"
+  ],
+  "rust_toolchain": [
+    "rustc 1.96.0-nightly (ec818fda3 2026-03-02)",
+    "binary: rustc",
+    "commit-hash: ec818fda361ca216eb186f5cf45131bd9c776bb4",
+    "commit-date: 2026-03-02",
+    "host: aarch64-apple-darwin",
+    "release: 1.96.0-nightly",
+    "LLVM version: 22.1.0"
+  ],
+  "native_embedded_rust_compiler": {
+    "thin": "ec818fda361ca216eb186f5cf45131bd9c776bb4",
+    "raw": "ec818fda361ca216eb186f5cf45131bd9c776bb4",
+    "rust-raw": "ec818fda361ca216eb186f5cf45131bd9c776bb4"
+  },
+  "compiler_revision": "bc22063b1991c49d2a6f480344bcc5d7e1fa76c0"
+}

@@ -18,11 +18,14 @@ line. A malformed or out-of-range line becomes `_` and is skipped when counting.
 in a `u64`. Equal counts are ordered by increasing numeric ID.
 The published example and puzzle input each have an unambiguous set of three winners.
 
-Raw Mech converts the valid IDs to a set to find the bins. The library version
+Raw Mech converts the valid IDs to a set. The declaration `bins<[u64]> := unique`
+materializes its members as a row in ascending numeric order, including an empty row for an empty set. The library version
 converts valid IDs to decimal strings because `map/histogram` currently takes
 string keys. It converts the distinct labels back to numbers before ranking them.
 Both programs rank the inventory with `inventory_sort-indices([(.count, :desc), (.id, :asc)])`.
 Each pair names a column and its direction.
+
+One separate resident compiler gap remains. Constructing a U64 set with a filtered comprehension such as `{id | id <- [1u64 3u64], id == 2u64}` fails with `UnsupportedControlLayout`. Day 1 creates its set with `unique<{u64}> := ids`.
 
 ### Build
 
@@ -108,6 +111,83 @@ to its source file and the explicit stdin/stdout grants. [Benchmark script](day-
   It also checks the pipe for unread bytes. Mech has already compiled its JIT
   code at the first read. LuaJIT records hot traces during execution. This
   window measures response to input and includes pipe and OS scheduling costs.
+
+### Standalone thin AOT with build-time grants
+
+The same raw program builds for both AOT hosts. With `--host thin`, the compiler binds the `cli/stdin/text` read and `cli/stdout/line` write grants at build time. The executable takes no arguments and reads the whole input at runtime. Cranelift emits the count loops and checked arithmetic. The thin host supplies I/O, conversion, collection storage and sorting. The AOT columns therefore measure differences in collection execution as well as host startup.
+
+The initial thin backend supports one text observation, one line effect, and the U64 operations used here. It reports unsupported operations at build time. The measured run configuration sets `max-steps-per-turn`, `max-output-bytes` and `max-cloned-bytes` to unlimited along with the other work limits. [Exact configuration and correctness checks](day-01/benchmarks/thin-aot-equivalence.json)
+
+The main tables give medians over 40 shuffled rounds for each synthetic input and 32 for the puzzle. AOT uses prebuilt executables. The thin host and raw Rust use the same pinned Rust compiler (`ec818fda3`), release optimization, fat LTO, one codegen unit and stripped symbols. Each Mech and Lua source trial starts a fresh process. Mech compiles its JIT program before reading input. LuaJIT traces hot code during execution. Its raw solver uses canonical decimal strings for IDs and checked unsigned 64-bit arithmetic for the product.
+
+Each multiplier divides the Mech median by the median for the named raw reference. All synthetic inputs in the main tables have consecutive IDs. The puzzle has 500 distinct IDs spread across 100–999. The thin compiler recognizes the equality-count loop and emits a runtime check. Both distributions qualify for a single counting pass. Raw Rust and Lua scan once per distinct ID. The paired comparison below also covers a distribution too wide for the optimization. All ten commands returned `208811148` for the puzzle.
+
+**Launch through exit**
+
+| Lines | Distinct IDs | Raw Rust | Managed AOT / Rust | Thin AOT / Rust | JIT / Lua on | Interpreter / Lua off |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 10 | 4 | 2.241 ms | 3.731 ms · 1.665× | 2.218 ms · 0.990× | 8.941× | 8.003× |
+| 100 | 4 | 2.222 ms | 3.761 ms · 1.693× | 2.224 ms · 1.001× | 8.366× | 7.601× |
+| 1,000 | 4 | 2.258 ms | 3.776 ms · 1.673× | 2.251 ms · 0.997× | 7.731× | 7.045× |
+| 100 | 12 | 2.249 ms | 3.750 ms · 1.667× | 2.285 ms · 1.016× | 8.419× | 7.777× |
+| 1,000 | 120 | 2.265 ms | 3.840 ms · 1.695× | 2.287 ms · 1.009× | 7.257× | 5.583× |
+| 10,000 | 120 | 2.777 ms | 4.180 ms · 1.505× | 2.594 ms · 0.934× | 3.773× | 1.432× |
+| 100,000 | 120 | 7.428 ms | 7.714 ms · 1.038× | 6.177 ms · 0.832× | 0.710× | 0.216× |
+| 2,012 | 500 | 2.329 ms | 3.998 ms · 1.717× | 2.276 ms · 0.977× | 5.768× | 2.246× |
+
+[Synthetic launch samples](day-01/benchmarks/thin-aot-launch.json) · [Puzzle launch samples](day-01/benchmarks/thin-aot-input-launch.json)
+
+**Stdin to answer**
+
+After observing that the child has consumed the first input byte, the harness starts the timer, releases the remaining input and waits for the answer line. This includes pipe transfer and scheduling.
+
+| Lines | Distinct IDs | Raw Rust | Managed AOT / Rust | Thin AOT / Rust | JIT / Lua on | Interpreter / Lua off |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 10 | 4 | 0.075 ms | 0.413 ms · 5.505× | 0.110 ms · 1.461× | 4.298× | 4.490× |
+| 100 | 4 | 0.105 ms | 0.419 ms · 3.989× | 0.111 ms · 1.052× | 2.258× | 3.798× |
+| 1,000 | 4 | 0.122 ms | 0.424 ms · 3.469× | 0.129 ms · 1.054× | 1.226× | 1.438× |
+| 100 | 12 | 0.113 ms | 0.419 ms · 3.719× | 0.109 ms · 0.969× | 2.156× | 4.134× |
+| 1,000 | 120 | 0.152 ms | 0.490 ms · 3.215× | 0.135 ms · 0.885× | 0.968× | 1.454× |
+| 10,000 | 120 | 0.506 ms | 0.660 ms · 1.304× | 0.318 ms · 0.627× | 0.236× | 0.193× |
+| 100,000 | 120 | 3.298 ms | 2.341 ms · 0.710× | 1.996 ms · 0.605× | 0.088× | 0.052× |
+| 2,012 | 500 | 0.259 ms | 0.712 ms · 2.750× | 0.175 ms · 0.676× | 0.530× | 0.752× |
+
+[Synthetic stdin-to-answer samples](day-01/benchmarks/thin-aot-response.json) · [Puzzle stdin-to-answer samples](day-01/benchmarks/thin-aot-input-response.json)
+
+The native-only repeat ran all six process orders 12 times per input, for 72 trials per executable. Times below are median milliseconds from launch through exit. Each multiplier divides the thin median by the Rust median. Both native-only receipts include order and individual times. [Native launch repeat](day-01/benchmarks/thin-aot-native-paired-launch.json) · [Native stdin-to-answer repeat](day-01/benchmarks/thin-aot-native-paired-response.json)
+
+| Lines / distinct IDs | Raw Rust | Managed AOT | Thin AOT | Thin / Rust |
+| --- | ---: | ---: | ---: | ---: |
+| 10 / 4 | 2.179 | 3.513 | 2.177 | 0.999× |
+| 100 / 12 | 2.191 | 3.545 | 2.201 | 1.004× |
+| 1000 / 120 | 2.238 | 3.623 | 2.224 | 0.994× |
+| 100000 / 120 | 7.421 | 7.601 | 6.131 | 0.826× |
+| 2012 / 500 | 2.333 | 3.850 | 2.279 | 0.977× |
+
+The first thin build counted nonconsecutive probes by rescanning all IDs for each probe. The revised build can allocate a small counter array for a bounded span, count once, then gather counts in the original probe order. Consecutive probes count directly into the output buffer. Wider spans use the general per-probe scan. The independent repeat below interleaved the two thin binaries with the same raw Rust executable, covering all six orders eight times per case. Both timers report median milliseconds. Span includes both endpoints. [Paired revision samples](day-01/benchmarks/thin-aot-sparse-counts.json)
+
+| Lines | Distinct IDs | Span | First thin launch | Revised thin launch | Rust launch | Revised / Rust | Thin stdin to answer, first → revised | Rust stdin to answer |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 10 | 4 | 4 | 2.091 | 2.110 | 2.070 | 1.019× | 0.101 → 0.072 | 0.068 |
+| 1,000 | 120 | 892 | 2.215 | 2.150 | 2.158 | 0.997× | 0.201 → 0.129 | 0.143 |
+| 1,000 | 120 | 3,989 | 2.207 | 2.217 | 2.153 | 1.030× | 0.203 → 0.201 | 0.143 |
+| 2,012 | 500 | 900 | 2.819 | 2.187 | 2.273 | 0.962× | 0.801 → 0.169 | 0.251 |
+| 100,000 | 120 | 120 | 5.975 | 6.002 | 7.287 | 0.824× | 1.956 → 1.974 | 3.265 |
+
+From the Advent of Code repository, set `MECH` to a release Mech CLI built with `cranelift_build`, `HOSTED_JIT` to its release JIT runner, and `MECH_ROOT` to its compiler checkout. This run used compiler `bc22063b19`. These commands use the same code generation settings for the Rust support code and reference.
+
+```sh
+mkdir -p target/day-01/bench
+"$MECH" build --no-config --offline --backend cranelift --profile release --workspace-root "$MECH_ROOT" --out target/day-01/bench/raw day-01/raw.mec
+"$MECH" build --backend cranelift --host thin \
+  --config day-01/run.mcfg --workspace-root "$MECH_ROOT" --profile release --out target/day-01/bench/thin day-01/raw.mec
+rustc +nightly-2026-03-03 --edition=2024 -O -C lto=fat -C codegen-units=1 -C strip=symbols \
+  day-01/raw.rs -o target/day-01/bench/rust-raw-matched
+target/day-01/bench/thin < day-01/input.txt
+python3 day-01/benchmark.py --raw-only --mech "$MECH" --jit "$HOSTED_JIT" \
+  --aot-dir target/day-01/bench --thin-aot target/day-01/bench/thin --rust-raw target/day-01/bench/rust-raw-matched \
+  --rounds 40 --case 10 4 --case 100 12 --case 1000 120 --case 100000 120
+```
 
 ### Typed raw benchmarks
 
@@ -485,7 +565,7 @@ Each arm ran adjacent to the other on identical data with randomized execution o
 
 All 37 focused tests passed. [Verification and AOT execution report](day-01/benchmarks/managed-startup-verification.json)
 
-The AOT executable and the hosted JIT use managed native execution. The interpreter uses the resident runtime. All three acquire stdin and publish stdout under the program’s grants. The configured work limits are unlimited. The compact diagnostic native entry cannot accept Day 1’s stdin observation and stdout effect, so an end-to-end managed/unmanaged comparison is still open.
+The AOT executable and the hosted JIT use managed native execution. The interpreter uses the resident runtime. All three acquire stdin and publish stdout under the program’s grants. The configured work limits are unlimited. At that revision, only the managed host could run Day 1 end to end. The standalone thin AOT measurements use the newer compiler and a separately built, matched Rust baseline.
 
 Launch covers process creation through exit. Input to answer starts when the harness releases the remaining stdin bytes after the first byte was read and ends with the answer line. The ratios divide the Mech median by raw Rust, LuaJIT on, or LuaJIT off respectively. Synthetic cases used 32 shuffled rounds each and the puzzle input used 24. [Launch samples](day-01/benchmarks/managed-startup-launch.json), [input-to-answer samples](day-01/benchmarks/managed-startup-response.json), [puzzle launch](day-01/benchmarks/managed-startup-real-launch.json), [puzzle input to answer](day-01/benchmarks/managed-startup-real-response.json)
 

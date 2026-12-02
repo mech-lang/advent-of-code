@@ -1,17 +1,19 @@
 +> map
 +> number
-+> sequence
++> table
 +> text
 +> @input := cli/stdin
 +> @output := cli/stdout
 
 keys<[u64?]> := text/lines(@input/text)
-ids := [entry.2 | key <- keys, entry := (key? | id => (true,id) | * => (false,0u64)), entry.1]
-labels := number/format(ids, 0u64)
+ids := [id | id<u64> <- keys]
+labels<[string]> := ids
 histogram := map/histogram(labels)
-bins := map/keys(histogram)
-order := sequence/sort-indices(map/values(histogram), "desc", bins, "asc")
-top := [number/parse-u64(bins[order[i]]) | i <- 1u64..=3u64]
+bins := [number/parse-u64(label) | label <- map/keys(histogram)]
+counts := map/values(histogram)
+inventory := | count<u64> id<u64> | counts bins |
+order := inventory_sort-indices([(.count, :desc), (.id, :asc)])
+top := bins[order[1..=3]]
 answer := top[1] * top[2] * top[3]
 
-@output/line <- number/format(answer, 0u64)
+@output/line <- answer<string>

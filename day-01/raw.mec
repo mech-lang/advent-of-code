@@ -1,16 +1,17 @@
-+> number
 +> sequence
++> table
 +> text
 +> @input := cli/stdin
 +> @output := cli/stdout
 
 keys<[u64?]> := text/lines(@input/text)
-ids := [entry.2 | key <- keys, entry := (key? | id => (true,id) | * => (false,0u64)), entry.1]
+ids := [id | id<u64> <- keys]
 unique<{u64}> := ids
 bins := [id | id <- unique]
 counts := [sequence/length([id | id <- ids, id == bin]) | bin <- bins]
-order := sequence/sort-indices(counts, "desc", number/format(bins, 0u64), "asc")
-top := bins[order[1u64..=3u64]]
+inventory := | count<u64> id<u64> | counts bins |
+order := inventory_sort-indices([(.count, :desc), (.id, :asc)])
+top := bins[order[1..=3]]
 answer := top[1] * top[2] * top[3]
 
-@output/line <- number/format(answer, 0u64)
+@output/line <- answer<string>

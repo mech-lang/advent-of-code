@@ -9,18 +9,20 @@ multiply the three most frequent IDs. The input must contain at least three
 distinct IDs.
 
 - [Raw Mech](day-01/raw.mec) finds the distinct keys and counts the matching entries with a comprehension.
-- [Library solution](day-01/library.mec) uses `map/histogram` and `sequence/sort-indices`.
+- [Library solution](day-01/library.mec) uses `map/histogram` and `table/sort-indices`.
 
 Both programs read stdin through EOF. The declaration
 `keys<[u64?]> := text/lines(@input/text)` parses one unsigned decimal ID per
 line. A malformed or out-of-range line becomes `_` and is skipped when counting.
 `007` and `7` count as the same ID, and zero is a valid ID. The product must fit
-in a `u64`. Equal counts are ordered by the canonical decimal text of the ID.
+in a `u64`. Equal counts are ordered by increasing numeric ID.
 The published example and puzzle input each have an unambiguous set of three winners.
 
 Raw Mech converts the valid IDs to a set to find the bins. The library version
-formats valid IDs as decimal text because `map/histogram` currently takes
-string keys. It converts the three selected labels back to numbers for multiplication.
+converts valid IDs to decimal strings because `map/histogram` currently takes
+string keys. It converts the distinct labels back to numbers before ranking them.
+Both programs rank the inventory with `inventory_sort-indices([(.count, :desc), (.id, :asc)])`.
+Each pair names a column and its direction.
 
 ### Build
 

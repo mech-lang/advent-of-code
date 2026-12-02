@@ -16,16 +16,16 @@ fn solve(input: &str) -> Result<u64, &'static str> {
         .into_iter()
         .map(|id| {
             let count = ids.iter().filter(|&&entry| entry == id).count();
-            (id, count, id.to_string())
+            (id, count)
         })
         .collect();
-    ranked.sort_unstable_by(|(_, a, label_a), (_, b, label_b)| {
-        b.cmp(a).then_with(|| label_a.cmp(label_b))
+    ranked.sort_unstable_by(|(id_a, a), (id_b, b)| {
+        b.cmp(a).then_with(|| id_a.cmp(id_b))
     });
     let top = ranked
         .get(..3)
         .ok_or("expected at least three distinct IDs")?;
-    top.iter().try_fold(1u64, |product, (id, _, _)| {
+    top.iter().try_fold(1u64, |product, (id, _)| {
         product.checked_mul(*id).ok_or("ID product exceeds u64")
     })
 }

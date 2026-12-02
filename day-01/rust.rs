@@ -14,17 +14,14 @@ fn solve(input: &str) -> Result<u64, &'static str> {
     for id in input.lines().filter_map(parse_id) {
         *histogram.entry(id).or_insert(0u64) += 1;
     }
-    let mut ranked: Vec<_> = histogram
-        .into_iter()
-        .map(|(id, count)| (id, count, id.to_string()))
-        .collect();
-    ranked.sort_unstable_by(|(_, a, label_a), (_, b, label_b)| {
-        b.cmp(a).then_with(|| label_a.cmp(label_b))
+    let mut ranked: Vec<_> = histogram.into_iter().collect();
+    ranked.sort_unstable_by(|(id_a, a), (id_b, b)| {
+        b.cmp(a).then_with(|| id_a.cmp(id_b))
     });
     let top = ranked
         .get(..3)
         .ok_or("expected at least three distinct IDs")?;
-    top.iter().try_fold(1u64, |product, (id, _, _)| {
+    top.iter().try_fold(1u64, |product, (id, _)| {
         product.checked_mul(*id).ok_or("ID product exceeds u64")
     })
 }

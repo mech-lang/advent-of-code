@@ -29,7 +29,7 @@ def workload(entries, distinct):
     numbers = keys + [random.choice(keys) for _ in range(entries - distinct)]
     payload = ("\n".join(map(str, numbers)) + "\n").encode()
     lines = payload.splitlines()
-    counts = Counter(lines)
+    counts = Counter(map(int, lines))
     if len(lines) != entries or len(counts) != distinct:
         raise ValueError("fixture size or cardinality differs from its label")
     winners = sorted(counts, key=lambda key: (-counts[key], key))[:3]
@@ -178,7 +178,7 @@ def verify_fixtures(commands):
         (prefix + b"11\n", b"385"),
         (prefix + b"13\n", b"455"),
         (b"9\n5\n-4\n9\n5\n9\n2\n-4\n9\n5\n", b"90"),
-        (b"2\n3\n10\n11\n", b"220"),
+        (b"2\n3\n10\n11\n", b"60"),
         (b"9\n10\n0\n", b"0"),
         (b"007\n7\n11\n11\n5\n005\n5\n7\n0\n0007\nbad\nbad\nbad\nbad\n"
          b"\n-7\n+7\n 7\n7 \n18446744073709551616\n", b"385"),

@@ -24,8 +24,9 @@ for _, bin in ipairs(ids) do
 end
 
 table.sort(ids, function(left, right)
-    if counts[left] == counts[right] then return left < right end
-    return counts[left] > counts[right]
+    if counts[left] ~= counts[right] then return counts[left] > counts[right] end
+    if #left ~= #right then return #left < #right end
+    return left < right
 end)
 
 assert(#ids >= 3, "expected at least three distinct IDs")

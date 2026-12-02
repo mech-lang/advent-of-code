@@ -250,18 +250,24 @@ def benchmark(commands, cases, rounds, measure=timed_run, sample_path=None):
                             answer=expected.decode(), milliseconds=case_samples, rejections=case_rejections))
     if sample_path is not None:
         files = {}
+        paths = {}
         def identify(argument):
             path = Path(argument)
             if not path.is_absolute() or not path.is_file():
                 return argument
             label = str(path.relative_to(ROOT)) if path.is_relative_to(ROOT) else path.name
+            if label in paths and paths[label] != path:
+                label = str(path)
             if label not in files:
+                paths[label] = path
                 with path.open("rb") as source:
                     files[label] = hashlib.file_digest(source, "sha256").hexdigest()
             return label
         invocations = {name: [identify(arg) for arg in command] for name, command in commands.items()}
         for source in (DAY / "benchmark.py", DAY / "raw.rs", DAY / "rust.rs"):
             identify(str(source))
+        if "Mech raw AOT (thin host)" in commands:
+            identify(str(DAY / "raw.mec"))
         sample_path.write_text(json.dumps(dict(timer=measure.__name__, rounds=rounds, warmups=3, verified_fixtures=verified,
                                                shuffle_seed=2026, platform=platform.platform(), commands=invocations,
                                                file_sha256=files, cases=results), indent=2) + "\n")
@@ -271,6 +277,10 @@ def main():
     parser = argparse.ArgumentParser(description="Time Day 1 CLI processes and check each result.")
     parser.add_argument("--mech", type=Path, help="path to a release Mech CLI for interpreted runs")
     parser.add_argument("--jit", type=Path, help="release hosted_jit executable for a fresh source-to-JIT run in each process")
+    parser.add_argument("--thin-aot", type=Path, metavar="PATH",
+                        help="also compare a prebuilt raw Mech thin-host executable reading stdin")
+    parser.add_argument("--rust-raw", type=Path, metavar="PATH",
+                        help="use this prebuilt raw Rust reference in the comparison")
     parser.add_argument("--raw-only", action="store_true", help="compare the raw program alone against Rust and LuaJIT")
     parser.add_argument("--stdin-to-answer", action="store_true",
                         help="on Unix, time from a confirmed first stdin read to the printed answer")
@@ -297,8 +307,9 @@ def main():
         parser.error("--mech is required for interpreted runs")
 
     commands = {"Rust release": [BINARIES / "rust"]}
-    if args.raw_only:
-        commands["Rust raw"] = [BINARIES / "rust-raw"]
+    raw_references = args.raw_only or args.thin_aot is not None or args.rust_raw is not None
+    if raw_references:
+        commands["Rust raw"] = [args.rust_raw.resolve() if args.rust_raw else BINARIES / "rust-raw"]
     if include_interpreters:
         luajit = which("luajit")
         if luajit is None:
@@ -308,10 +319,10 @@ def main():
             "LuaJIT with JIT (-jon)": [luajit, "-jon", DAY / "lua.lua"],
             "Mech raw interpreted": interpreted_command(args.mech, DAY / "raw.mec"),
         })
-        if args.raw_only:
+        if raw_references:
             commands["LuaJIT raw (-joff)"] = [luajit, "-joff", DAY / "raw.lua"]
             commands["LuaJIT raw (-jon)"] = [luajit, "-jon", DAY / "raw.lua"]
-        else:
+        if not args.raw_only:
             commands["Mech library interpreted"] = interpreted_command(args.mech, DAY / "library.mec")
         if args.jit:
             commands["Mech raw JIT"] = [args.jit.resolve(), DAY / "raw.mec", DAY / "run.mcfg"]
@@ -322,6 +333,8 @@ def main():
     else:
         cases = [tuple(case) for case in args.case] if args.case else ((10, 4), (100, 12), (1000, 120))
         commands["Mech raw AOT"] = [aot / "raw", *launch]
+    if args.thin_aot is not None:
+        commands["Mech raw AOT (thin host)"] = [args.thin_aot.resolve()]
     if not args.raw_only:
         commands["Mech library AOT"] = [aot / "library", *launch]
     if args.stdin_to_answer:

@@ -363,6 +363,14 @@ times and the one-pass hash comparisons.
 | 100,000 | 120 | 1.04× | 0.75× | 0.22× | 0.69× | 0.09× | 0.05× |
 | 2,012 | 500 | 1.77× | 6.33× | 2.44× | 2.82× | 0.57× | 0.76× |
 
+A separate release rebuild reproduced the native Object and descriptor
+byte for byte. Across five sizes in 32 shuffled rounds, the rebuilt host's
+medians differed from the prior host by at most 0.075 ms at launch
+and 0.006 ms during input response. The rebuilt host's launch
+time was 1.80× raw Rust at 10 lines and 1.03× at 100,000 lines.
+[Rebuilt AOT launch](day-01/benchmarks/catalog-init-rebuilt-aot-launch.json),
+[rebuilt AOT input response](day-01/benchmarks/catalog-init-rebuilt-aot-response.json)
+
 ### Historical measurements for the product of the counts
 
 The timings, profiles and answers below come from the earlier program that

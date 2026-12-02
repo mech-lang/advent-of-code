@@ -1,0 +1,2058 @@
+{
+  "timer": "timed_run",
+  "rounds": 32,
+  "warmups": 3,
+  "shuffle_seed": 2026,
+  "platform": "macOS-15.6.1-arm64-arm-64bit-Mach-O",
+  "revisions": [
+    "bc22063b19",
+    "b31b8b908dc04bc9cfdb943f140890c3bb3d948a"
+  ],
+  "commands": {
+    "previous": {
+      "AOT": [
+        "previous/AOT",
+        "day-01/launch.json",
+        "-",
+        "--"
+      ],
+      "JIT": [
+        "previous/JIT",
+        "day-01/raw.mec",
+        "day-01/run.mcfg"
+      ],
+      "interpreter": [
+        "previous/interpreter",
+        "run",
+        "--quiet",
+        "--config",
+        "day-01/run.mcfg",
+        "--deny-default-capabilities",
+        "--no-default-capabilities",
+        "--allow-read",
+        "day-01/raw.mec",
+        "day-01/raw.mec"
+      ]
+    },
+    "current": {
+      "AOT": [
+        "current/AOT",
+        "day-01/launch.json",
+        "-",
+        "--"
+      ],
+      "JIT": [
+        "current/JIT",
+        "day-01/raw.mec",
+        "day-01/run.mcfg"
+      ],
+      "interpreter": [
+        "current/interpreter",
+        "run",
+        "--quiet",
+        "--config",
+        "day-01/run.mcfg",
+        "--deny-default-capabilities",
+        "--no-default-capabilities",
+        "--allow-read",
+        "day-01/raw.mec",
+        "day-01/raw.mec"
+      ]
+    }
+  },
+  "file_sha256": {
+    "day-01/launch.json": "a3207003ad1fb09878e01c49a8a77ec77c005f60a7be63f23e922cbb2da55b42",
+    "day-01/raw.mec": "c109888e5654de5647f7ab5bff8a2f915ab5c99cbad5f11c1b85feee05e3f806",
+    "day-01/benchmark.py": "f3e8704cabcfc0239f61e0da00923010be1a9d508fbea7e230a8237794003563",
+    "day-01/compare_compilers.py": "b046db244039479a1c4ef57fcddfa5e1e4d4426dc157bca846d54fb923af02b3",
+    "day-01/run.mcfg": "7e4cfa663a1ec0811e6872ad56d1ad2cc80c7e30d3e4bae906fa406d2df095c4",
+    "previous/AOT": "39366226fe32d20ada072b26484f13614ad43c1ce658264ec4c46e27173cd56e",
+    "previous/JIT": "81c03aa4a29b73c3aa3b93dc318b99d752937b46490beb448ff0d9b7dc37ab6c",
+    "previous/interpreter": "9b2dfb2f27575c8865156db2574312bbfec33a9eee175bb506f19ebf2117aff2",
+    "current/AOT": "820b84041fc2312aa28ebdcfccbf500328da9aee83f1b4e25830b85042b15af3",
+    "current/JIT": "8653ed372bc53dbb5318c859dc3cd7b4b806dea03c7a8b76a815dac98aaae8b0",
+    "current/interpreter": "4df258ef751139af24f4640c1ad74dc113fa4a97f602035cd515bdd52ed64848"
+  },
+  "cases": [
+    {
+      "entries": 10,
+      "distinct": 4,
+      "bytes": 40,
+      "sha256": "31b6f3b99f86e2e987cf9ff39d9a423a97981270631b362eb47fbb5d363ddbcf",
+      "answer": "1040300",
+      "milliseconds": {
+        "AOT": [
+          {
+            "first": "previous",
+            "previous": 4.632834,
+            "current": 4.695875
+          },
+          {
+            "first": "current",
+            "current": 4.850667,
+            "previous": 4.6325
+          },
+          {
+            "first": "current",
+            "current": 4.632833,
+            "previous": 4.350875
+          },
+          {
+            "first": "previous",
+            "previous": 4.418875,
+            "current": 4.470416
+          },
+          {
+            "first": "previous",
+            "previous": 4.345,
+            "current": 4.376292
+          },
+          {
+            "first": "current",
+            "current": 4.577292,
+            "previous": 4.2965
+          },
+          {
+            "first": "previous",
+            "previous": 4.543291,
+            "current": 4.433875
+          },
+          {
+            "first": "current",
+            "current": 4.621916,
+            "previous": 4.35425
+          },
+          {
+            "first": "previous",
+            "previous": 4.454,
+            "current": 4.315125
+          },
+          {
+            "first": "previous",
+            "previous": 4.030041,
+            "current": 4.326959
+          },
+          {
+            "first": "previous",
+            "previous": 4.480292,
+            "current": 4.454042
+          },
+          {
+            "first": "current",
+            "current": 4.350667,
+            "previous": 4.237291
+          },
+          {
+            "first": "previous",
+            "previous": 4.597916,
+            "current": 4.375584
+          },
+          {
+            "first": "current",
+            "current": 5.129958,
+            "previous": 5.398917
+          },
+          {
+            "first": "current",
+            "current": 4.651333,
+            "previous": 4.597916
+          },
+          {
+            "first": "current",
+            "current": 4.661292,
+            "previous": 4.516166
+          },
+          {
+            "first": "previous",
+            "previous": 4.47825,
+            "current": 4.300792
+          },
+          {
+            "first": "previous",
+            "previous": 4.589083,
+            "current": 4.243458
+          },
+          {
+            "first": "previous",
+            "previous": 4.690416,
+            "current": 4.361875
+          },
+          {
+            "first": "previous",
+            "previous": 4.43525,
+            "current": 4.262209
+          },
+          {
+            "first": "previous",
+            "previous": 4.437333,
+            "current": 4.108709
+          },
+          {
+            "first": "previous",
+            "previous": 4.478583,
+            "current": 4.261916
+          },
+          {
+            "first": "previous",
+            "previous": 3.9895,
+            "current": 4.102917
+          },
+          {
+            "first": "current",
+            "current": 4.4735,
+            "previous": 4.180584
+          },
+          {
+            "first": "current",
+            "current": 5.63525,
+            "previous": 5.246417
+          },
+          {
+            "first": "previous",
+            "previous": 4.6825,
+            "current": 4.651
+          },
+          {
+            "first": "current",
+            "current": 5.144292,
+            "previous": 5.342583
+          },
+          {
+            "first": "current",
+            "current": 4.5445,
+            "previous": 4.198708
+          },
+          {
+            "first": "current",
+            "current": 4.529417,
+            "previous": 4.152
+          },
+          {
+            "first": "current",
+            "current": 5.025292,
+            "previous": 5.136542
+          },
+          {
+            "first": "previous",
+            "previous": 4.417416,
+            "current": 4.389625
+          },
+          {
+            "first": "current",
+            "current": 4.7345,
+            "previous": 4.535333
+          }
+        ],
+        "JIT": [
+          {
+            "first": "current",
+            "current": 17.245167,
+            "previous": 22.095291
+          },
+          {
+            "first": "previous",
+            "previous": 22.957917,
+            "current": 19.112584
+          },
+          {
+            "first": "current",
+            "current": 17.151958,
+            "previous": 21.844791
+          },
+          {
+            "first": "previous",
+            "previous": 21.991833,
+            "current": 17.414791
+          },
+          {
+            "first": "previous",
+            "previous": 21.780792,
+            "current": 17.338833
+          },
+          {
+            "first": "current",
+            "current": 17.659375,
+            "previous": 22.989917
+          },
+          {
+            "first": "previous",
+            "previous": 21.806166,
+            "current": 17.369959
+          },
+          {
+            "first": "previous",
+            "previous": 21.999708,
+            "current": 17.363875
+          },
+          {
+            "first": "current",
+            "current": 17.133917,
+            "previous": 21.788458
+          },
+          {
+            "first": "current",
+            "current": 17.006959,
+            "previous": 21.802334
+          },
+          {
+            "first": "current",
+            "current": 18.062416,
+            "previous": 22.509792
+          },
+          {
+            "first": "previous",
+            "previous": 22.666,
+            "current": 18.034833
+          },
+          {
+            "first": "current",
+            "current": 26.704625,
+            "previous": 49.986167
+          },
+          {
+            "first": "previous",
+            "previous": 49.366041,
+            "current": 111.19525
+          },
+          {
+            "first": "previous",
+            "previous": 22.887041,
+            "current": 17.827291
+          },
+          {
+            "first": "previous",
+            "previous": 22.7755,
+            "current": 18.368166
+          },
+          {
+            "first": "current",
+            "current": 17.323208,
+            "previous": 22.021208
+          },
+          {
+            "first": "previous",
+            "previous": 21.644709,
+            "current": 17.152833
+          },
+          {
+            "first": "current",
+            "current": 17.892541,
+            "previous": 22.957417
+          },
+          {
+            "first": "previous",
+            "previous": 21.74825,
+            "current": 17.144083
+          },
+          {
+            "first": "current",
+            "current": 16.997375,
+            "previous": 21.66225
+          },
+          {
+            "first": "current",
+            "current": 17.290167,
+            "previous": 21.603958
+          },
+          {
+            "first": "current",
+            "current": 17.005375,
+            "previous": 21.756584
+          },
+          {
+            "first": "current",
+            "current": 17.39125,
+            "previous": 21.805084
+          },
+          {
+            "first": "current",
+            "current": 19.4615,
+            "previous": 25.304916
+          },
+          {
+            "first": "previous",
+            "previous": 22.265542,
+            "current": 17.987875
+          },
+          {
+            "first": "current",
+            "current": 17.309583,
+            "previous": 21.747833
+          },
+          {
+            "first": "current",
+            "current": 17.266125,
+            "previous": 21.776458
+          },
+          {
+            "first": "current",
+            "current": 17.069208,
+            "previous": 21.790125
+          },
+          {
+            "first": "current",
+            "current": 17.540333,
+            "previous": 22.011625
+          },
+          {
+            "first": "previous",
+            "previous": 23.449375,
+            "current": 17.637917
+          },
+          {
+            "first": "previous",
+            "previous": 127.622042,
+            "current": 100.695292
+          }
+        ],
+        "interpreter": [
+          {
+            "first": "current",
+            "current": 17.452166,
+            "previous": 19.203
+          },
+          {
+            "first": "previous",
+            "previous": 21.492458,
+            "current": 18.969208
+          },
+          {
+            "first": "previous",
+            "previous": 19.220875,
+            "current": 17.714875
+          },
+          {
+            "first": "current",
+            "current": 17.5855,
+            "previous": 19.342458
+          },
+          {
+            "first": "current",
+            "current": 17.915,
+            "previous": 19.053667
+          },
+          {
+            "first": "previous",
+            "previous": 19.412958,
+            "current": 18.28075
+          },
+          {
+            "first": "current",
+            "current": 17.95,
+            "previous": 19.234917
+          },
+          {
+            "first": "previous",
+            "previous": 19.139792,
+            "current": 17.997209
+          },
+          {
+            "first": "current",
+            "current": 17.793916,
+            "previous": 19.208667
+          },
+          {
+            "first": "current",
+            "current": 17.722875,
+            "previous": 19.24525
+          },
+          {
+            "first": "current",
+            "current": 17.747208,
+            "previous": 19.198875
+          },
+          {
+            "first": "current",
+            "current": 17.585667,
+            "previous": 19.905
+          },
+          {
+            "first": "previous",
+            "previous": 19.723667,
+            "current": 19.88375
+          },
+          {
+            "first": "current",
+            "current": 28.111458,
+            "previous": 20.846
+          },
+          {
+            "first": "previous",
+            "previous": 19.733167,
+            "current": 18.349083
+          },
+          {
+            "first": "previous",
+            "previous": 20.441167,
+            "current": 17.882417
+          },
+          {
+            "first": "current",
+            "current": 17.922417,
+            "previous": 19.304833
+          },
+          {
+            "first": "current",
+            "current": 17.766792,
+            "previous": 19.095209
+          },
+          {
+            "first": "current",
+            "current": 17.513792,
+            "previous": 19.357667
+          },
+          {
+            "first": "previous",
+            "previous": 18.968125,
+            "current": 17.50425
+          },
+          {
+            "first": "current",
+            "current": 17.6495,
+            "previous": 18.962666
+          },
+          {
+            "first": "current",
+            "current": 17.733917,
+            "previous": 19.128167
+          },
+          {
+            "first": "previous",
+            "previous": 18.971,
+            "current": 17.541625
+          },
+          {
+            "first": "current",
+            "current": 17.675708,
+            "previous": 18.884334
+          },
+          {
+            "first": "current",
+            "current": 18.858625,
+            "previous": 20.096875
+          },
+          {
+            "first": "previous",
+            "previous": 19.7035,
+            "current": 18.4695
+          },
+          {
+            "first": "previous",
+            "previous": 20.88075,
+            "current": 19.425084
+          },
+          {
+            "first": "previous",
+            "previous": 19.085208,
+            "current": 17.579583
+          },
+          {
+            "first": "current",
+            "current": 17.702167,
+            "previous": 19.295292
+          },
+          {
+            "first": "current",
+            "current": 19.561209,
+            "previous": 20.692042
+          },
+          {
+            "first": "current",
+            "current": 17.6095,
+            "previous": 19.005625
+          },
+          {
+            "first": "previous",
+            "previous": 19.167208,
+            "current": 17.943667
+          }
+        ]
+      }
+    },
+    {
+      "entries": 100,
+      "distinct": 12,
+      "bytes": 400,
+      "sha256": "7d47fa541149635d675d6826ff43e5e4bd80b152287a910896d14fa6499d3109",
+      "answer": "1188972",
+      "milliseconds": {
+        "AOT": [
+          {
+            "first": "current",
+            "current": 4.670625,
+            "previous": 4.360292
+          },
+          {
+            "first": "previous",
+            "previous": 4.896792,
+            "current": 4.695667
+          },
+          {
+            "first": "current",
+            "current": 4.548959,
+            "previous": 4.415042
+          },
+          {
+            "first": "previous",
+            "previous": 4.385167,
+            "current": 4.26725
+          },
+          {
+            "first": "current",
+            "current": 4.5765,
+            "previous": 4.364458
+          },
+          {
+            "first": "previous",
+            "previous": 4.469,
+            "current": 4.412625
+          },
+          {
+            "first": "previous",
+            "previous": 4.599,
+            "current": 4.401541
+          },
+          {
+            "first": "current",
+            "current": 4.548334,
+            "previous": 4.188458
+          },
+          {
+            "first": "previous",
+            "previous": 4.501792,
+            "current": 4.357541
+          },
+          {
+            "first": "previous",
+            "previous": 4.517208,
+            "current": 4.306167
+          },
+          {
+            "first": "current",
+            "current": 4.632916,
+            "previous": 4.328625
+          },
+          {
+            "first": "current",
+            "current": 4.548125,
+            "previous": 4.310709
+          },
+          {
+            "first": "previous",
+            "previous": 4.506375,
+            "current": 4.951667
+          },
+          {
+            "first": "current",
+            "current": 6.76175,
+            "previous": 4.846417
+          },
+          {
+            "first": "current",
+            "current": 4.793166,
+            "previous": 4.375084
+          },
+          {
+            "first": "current",
+            "current": 4.7415,
+            "previous": 4.432459
+          },
+          {
+            "first": "previous",
+            "previous": 4.7045,
+            "current": 4.8
+          },
+          {
+            "first": "current",
+            "current": 4.522334,
+            "previous": 4.201042
+          },
+          {
+            "first": "previous",
+            "previous": 4.82475,
+            "current": 4.604458
+          },
+          {
+            "first": "previous",
+            "previous": 4.619875,
+            "current": 4.663417
+          },
+          {
+            "first": "previous",
+            "previous": 4.06725,
+            "current": 4.261292
+          },
+          {
+            "first": "current",
+            "current": 4.578,
+            "previous": 4.405875
+          },
+          {
+            "first": "previous",
+            "previous": 4.468625,
+            "current": 4.358417
+          },
+          {
+            "first": "previous",
+            "previous": 4.190667,
+            "current": 4.190042
+          },
+          {
+            "first": "previous",
+            "previous": 5.096042,
+            "current": 4.983292
+          },
+          {
+            "first": "previous",
+            "previous": 4.698583,
+            "current": 4.720292
+          },
+          {
+            "first": "previous",
+            "previous": 5.179208,
+            "current": 5.298292
+          },
+          {
+            "first": "current",
+            "current": 4.24075,
+            "previous": 4.057042
+          },
+          {
+            "first": "previous",
+            "previous": 4.408667,
+            "current": 4.257167
+          },
+          {
+            "first": "current",
+            "current": 4.973334,
+            "previous": 4.889667
+          },
+          {
+            "first": "current",
+            "current": 4.39825,
+            "previous": 4.333459
+          },
+          {
+            "first": "current",
+            "current": 4.614,
+            "previous": 4.317958
+          }
+        ],
+        "JIT": [
+          {
+            "first": "previous",
+            "previous": 21.527125,
+            "current": 17.299584
+          },
+          {
+            "first": "current",
+            "current": 17.405125,
+            "previous": 21.813458
+          },
+          {
+            "first": "current",
+            "current": 18.617709,
+            "previous": 21.858792
+          },
+          {
+            "first": "current",
+            "current": 17.157792,
+            "previous": 21.855208
+          },
+          {
+            "first": "previous",
+            "previous": 21.938208,
+            "current": 17.278375
+          },
+          {
+            "first": "current",
+            "current": 17.3325,
+            "previous": 21.959083
+          },
+          {
+            "first": "previous",
+            "previous": 23.107666,
+            "current": 17.479125
+          },
+          {
+            "first": "current",
+            "current": 17.531209,
+            "previous": 21.896959
+          },
+          {
+            "first": "current",
+            "current": 17.340958,
+            "previous": 21.882208
+          },
+          {
+            "first": "previous",
+            "previous": 21.734541,
+            "current": 17.549333
+          },
+          {
+            "first": "previous",
+            "previous": 21.62475,
+            "current": 17.502333
+          },
+          {
+            "first": "current",
+            "current": 17.25925,
+            "previous": 22.005375
+          },
+          {
+            "first": "current",
+            "current": 38.739917,
+            "previous": 45.845167
+          },
+          {
+            "first": "current",
+            "current": 26.97975,
+            "previous": 32.469708
+          },
+          {
+            "first": "current",
+            "current": 18.080417,
+            "previous": 22.825375
+          },
+          {
+            "first": "current",
+            "current": 17.842625,
+            "previous": 22.960667
+          },
+          {
+            "first": "previous",
+            "previous": 22.330125,
+            "current": 17.748791
+          },
+          {
+            "first": "current",
+            "current": 17.20175,
+            "previous": 21.809458
+          },
+          {
+            "first": "current",
+            "current": 17.76575,
+            "previous": 22.697333
+          },
+          {
+            "first": "previous",
+            "previous": 23.116417,
+            "current": 17.028666
+          },
+          {
+            "first": "previous",
+            "previous": 21.906791,
+            "current": 16.981375
+          },
+          {
+            "first": "previous",
+            "previous": 21.750667,
+            "current": 17.128667
+          },
+          {
+            "first": "current",
+            "current": 17.300417,
+            "previous": 21.747709
+          },
+          {
+            "first": "current",
+            "current": 17.237833,
+            "previous": 21.736916
+          },
+          {
+            "first": "current",
+            "current": 18.358541,
+            "previous": 24.160458
+          },
+          {
+            "first": "previous",
+            "previous": 24.009292,
+            "current": 19.226875
+          },
+          {
+            "first": "current",
+            "current": 18.3305,
+            "previous": 23.336583
+          },
+          {
+            "first": "current",
+            "current": 16.960833,
+            "previous": 21.803166
+          },
+          {
+            "first": "previous",
+            "previous": 22.046584,
+            "current": 17.493917
+          },
+          {
+            "first": "previous",
+            "previous": 23.0545,
+            "current": 18.658833
+          },
+          {
+            "first": "current",
+            "current": 17.010458,
+            "previous": 21.832125
+          },
+          {
+            "first": "previous",
+            "previous": 26.590083,
+            "current": 18.82625
+          }
+        ],
+        "interpreter": [
+          {
+            "first": "previous",
+            "previous": 18.921541,
+            "current": 17.622333
+          },
+          {
+            "first": "previous",
+            "previous": 20.213834,
+            "current": 18.53625
+          },
+          {
+            "first": "current",
+            "current": 17.757708,
+            "previous": 20.69575
+          },
+          {
+            "first": "current",
+            "current": 17.794542,
+            "previous": 19.376958
+          },
+          {
+            "first": "previous",
+            "previous": 19.33175,
+            "current": 18.043958
+          },
+          {
+            "first": "current",
+            "current": 17.733708,
+            "previous": 19.680875
+          },
+          {
+            "first": "previous",
+            "previous": 19.4415,
+            "current": 17.895834
+          },
+          {
+            "first": "current",
+            "current": 18.043792,
+            "previous": 19.357209
+          },
+          {
+            "first": "current",
+            "current": 18.149417,
+            "previous": 19.28525
+          },
+          {
+            "first": "current",
+            "current": 17.968291,
+            "previous": 19.085708
+          },
+          {
+            "first": "previous",
+            "previous": 19.314625,
+            "current": 17.809292
+          },
+          {
+            "first": "current",
+            "current": 17.907166,
+            "previous": 19.095708
+          },
+          {
+            "first": "previous",
+            "previous": 19.474792,
+            "current": 18.638875
+          },
+          {
+            "first": "previous",
+            "previous": 21.296667,
+            "current": 18.35525
+          },
+          {
+            "first": "current",
+            "current": 18.535416,
+            "previous": 19.929416
+          },
+          {
+            "first": "current",
+            "current": 18.341041,
+            "previous": 19.971625
+          },
+          {
+            "first": "previous",
+            "previous": 19.3025,
+            "current": 18.130417
+          },
+          {
+            "first": "previous",
+            "previous": 19.135542,
+            "current": 17.734291
+          },
+          {
+            "first": "current",
+            "current": 18.216666,
+            "previous": 19.002875
+          },
+          {
+            "first": "previous",
+            "previous": 19.885917,
+            "current": 18.543375
+          },
+          {
+            "first": "previous",
+            "previous": 19.029,
+            "current": 17.4795
+          },
+          {
+            "first": "previous",
+            "previous": 19.177458,
+            "current": 17.703
+          },
+          {
+            "first": "current",
+            "current": 17.393584,
+            "previous": 19.066167
+          },
+          {
+            "first": "previous",
+            "previous": 19.082708,
+            "current": 17.646417
+          },
+          {
+            "first": "previous",
+            "previous": 20.166666,
+            "current": 18.905375
+          },
+          {
+            "first": "previous",
+            "previous": 20.016208,
+            "current": 19.396459
+          },
+          {
+            "first": "current",
+            "current": 20.202667,
+            "previous": 21.655625
+          },
+          {
+            "first": "previous",
+            "previous": 19.168959,
+            "current": 17.775625
+          },
+          {
+            "first": "previous",
+            "previous": 19.055458,
+            "current": 17.826792
+          },
+          {
+            "first": "previous",
+            "previous": 20.18275,
+            "current": 19.63075
+          },
+          {
+            "first": "current",
+            "current": 17.787459,
+            "previous": 19.124416
+          },
+          {
+            "first": "previous",
+            "previous": 33.46475,
+            "current": 144.713708
+          }
+        ]
+      }
+    },
+    {
+      "entries": 1000,
+      "distinct": 120,
+      "bytes": 4000,
+      "sha256": "26d97192dbb6b4d466419bd3330a21b7bcb19a0d6138aee49f7e3af9b6e61c62",
+      "answer": "3694600",
+      "milliseconds": {
+        "AOT": [
+          {
+            "first": "current",
+            "current": 4.570208,
+            "previous": 4.686041
+          },
+          {
+            "first": "previous",
+            "previous": 4.78525,
+            "current": 5.02725
+          },
+          {
+            "first": "previous",
+            "previous": 4.480583,
+            "current": 4.443709
+          },
+          {
+            "first": "previous",
+            "previous": 4.527916,
+            "current": 4.426917
+          },
+          {
+            "first": "current",
+            "current": 4.6635,
+            "previous": 4.358083
+          },
+          {
+            "first": "previous",
+            "previous": 4.364667,
+            "current": 4.494
+          },
+          {
+            "first": "current",
+            "current": 4.745625,
+            "previous": 4.417333
+          },
+          {
+            "first": "previous",
+            "previous": 4.569542,
+            "current": 4.535125
+          },
+          {
+            "first": "current",
+            "current": 4.601083,
+            "previous": 4.354417
+          },
+          {
+            "first": "current",
+            "current": 4.397166,
+            "previous": 4.401375
+          },
+          {
+            "first": "current",
+            "current": 4.503917,
+            "previous": 4.281208
+          },
+          {
+            "first": "current",
+            "current": 4.595875,
+            "previous": 4.387667
+          },
+          {
+            "first": "previous",
+            "previous": 7.058083,
+            "current": 5.630458
+          },
+          {
+            "first": "current",
+            "current": 7.009959,
+            "previous": 8.578375
+          },
+          {
+            "first": "previous",
+            "previous": 4.965333,
+            "current": 4.8245
+          },
+          {
+            "first": "current",
+            "current": 4.725125,
+            "previous": 4.635042
+          },
+          {
+            "first": "current",
+            "current": 4.520583,
+            "previous": 4.518
+          },
+          {
+            "first": "previous",
+            "previous": 4.516708,
+            "current": 4.401125
+          },
+          {
+            "first": "previous",
+            "previous": 4.019208,
+            "current": 4.334083
+          },
+          {
+            "first": "current",
+            "current": 4.552458,
+            "previous": 4.52175
+          },
+          {
+            "first": "previous",
+            "previous": 4.434541,
+            "current": 4.33525
+          },
+          {
+            "first": "previous",
+            "previous": 4.5925,
+            "current": 4.49
+          },
+          {
+            "first": "current",
+            "current": 5.007166,
+            "previous": 4.36225
+          },
+          {
+            "first": "previous",
+            "previous": 4.52325,
+            "current": 4.362167
+          },
+          {
+            "first": "previous",
+            "previous": 5.744667,
+            "current": 4.743833
+          },
+          {
+            "first": "current",
+            "current": 5.278084,
+            "previous": 4.616375
+          },
+          {
+            "first": "previous",
+            "previous": 4.590792,
+            "current": 4.547542
+          },
+          {
+            "first": "current",
+            "current": 4.412125,
+            "previous": 4.205833
+          },
+          {
+            "first": "previous",
+            "previous": 4.212542,
+            "current": 4.343209
+          },
+          {
+            "first": "current",
+            "current": 4.744542,
+            "previous": 4.517375
+          },
+          {
+            "first": "current",
+            "current": 4.462667,
+            "previous": 4.232083
+          },
+          {
+            "first": "current",
+            "current": 48.565958,
+            "previous": 50.332958
+          }
+        ],
+        "JIT": [
+          {
+            "first": "current",
+            "current": 17.346292,
+            "previous": 21.702
+          },
+          {
+            "first": "previous",
+            "previous": 21.967917,
+            "current": 17.31325
+          },
+          {
+            "first": "current",
+            "current": 17.189708,
+            "previous": 22.071583
+          },
+          {
+            "first": "current",
+            "current": 17.369041,
+            "previous": 21.910166
+          },
+          {
+            "first": "previous",
+            "previous": 22.002041,
+            "current": 18.284042
+          },
+          {
+            "first": "current",
+            "current": 17.367042,
+            "previous": 21.909125
+          },
+          {
+            "first": "current",
+            "current": 17.53825,
+            "previous": 21.961375
+          },
+          {
+            "first": "previous",
+            "previous": 21.828916,
+            "current": 17.499709
+          },
+          {
+            "first": "previous",
+            "previous": 22.096583,
+            "current": 17.490583
+          },
+          {
+            "first": "previous",
+            "previous": 21.709667,
+            "current": 17.226583
+          },
+          {
+            "first": "current",
+            "current": 17.252416,
+            "previous": 21.991209
+          },
+          {
+            "first": "previous",
+            "previous": 21.899458,
+            "current": 17.397916
+          },
+          {
+            "first": "previous",
+            "previous": 23.021458,
+            "current": 17.391334
+          },
+          {
+            "first": "previous",
+            "previous": 37.646917,
+            "current": 36.311042
+          },
+          {
+            "first": "previous",
+            "previous": 23.712292,
+            "current": 18.779584
+          },
+          {
+            "first": "previous",
+            "previous": 22.631958,
+            "current": 18.030667
+          },
+          {
+            "first": "previous",
+            "previous": 22.079167,
+            "current": 17.511042
+          },
+          {
+            "first": "current",
+            "current": 17.202416,
+            "previous": 21.894792
+          },
+          {
+            "first": "current",
+            "current": 17.413959,
+            "previous": 22.048208
+          },
+          {
+            "first": "previous",
+            "previous": 21.720083,
+            "current": 17.241459
+          },
+          {
+            "first": "current",
+            "current": 17.237167,
+            "previous": 21.999041
+          },
+          {
+            "first": "current",
+            "current": 16.961792,
+            "previous": 21.651125
+          },
+          {
+            "first": "previous",
+            "previous": 21.896709,
+            "current": 17.33125
+          },
+          {
+            "first": "current",
+            "current": 16.956208,
+            "previous": 21.779792
+          },
+          {
+            "first": "current",
+            "current": 18.361542,
+            "previous": 23.196125
+          },
+          {
+            "first": "current",
+            "current": 18.070208,
+            "previous": 24.105584
+          },
+          {
+            "first": "previous",
+            "previous": 21.764458,
+            "current": 17.463958
+          },
+          {
+            "first": "previous",
+            "previous": 22.2245,
+            "current": 17.506375
+          },
+          {
+            "first": "previous",
+            "previous": 22.181625,
+            "current": 17.407584
+          },
+          {
+            "first": "current",
+            "current": 17.521417,
+            "previous": 22.2465
+          },
+          {
+            "first": "current",
+            "current": 18.2995,
+            "previous": 24.889792
+          },
+          {
+            "first": "current",
+            "current": 17.899042,
+            "previous": 22.03625
+          }
+        ],
+        "interpreter": [
+          {
+            "first": "previous",
+            "previous": 20.370708,
+            "current": 19.209625
+          },
+          {
+            "first": "previous",
+            "previous": 22.489125,
+            "current": 19.196125
+          },
+          {
+            "first": "current",
+            "current": 19.184708,
+            "previous": 20.605875
+          },
+          {
+            "first": "current",
+            "current": 19.25225,
+            "previous": 20.584625
+          },
+          {
+            "first": "previous",
+            "previous": 20.595083,
+            "current": 19.165791
+          },
+          {
+            "first": "current",
+            "current": 19.201709,
+            "previous": 20.814958
+          },
+          {
+            "first": "previous",
+            "previous": 20.575625,
+            "current": 19.216417
+          },
+          {
+            "first": "current",
+            "current": 19.72825,
+            "previous": 21.663791
+          },
+          {
+            "first": "previous",
+            "previous": 20.372375,
+            "current": 19.154958
+          },
+          {
+            "first": "previous",
+            "previous": 20.128917,
+            "current": 19.197458
+          },
+          {
+            "first": "current",
+            "current": 19.343125,
+            "previous": 20.628666
+          },
+          {
+            "first": "previous",
+            "previous": 20.602459,
+            "current": 19.466459
+          },
+          {
+            "first": "previous",
+            "previous": 22.949917,
+            "current": 21.261833
+          },
+          {
+            "first": "current",
+            "current": 35.605875,
+            "previous": 39.822917
+          },
+          {
+            "first": "previous",
+            "previous": 21.455833,
+            "current": 20.026667
+          },
+          {
+            "first": "previous",
+            "previous": 22.177625,
+            "current": 20.67
+          },
+          {
+            "first": "previous",
+            "previous": 20.747125,
+            "current": 19.070792
+          },
+          {
+            "first": "previous",
+            "previous": 20.290542,
+            "current": 19.200083
+          },
+          {
+            "first": "current",
+            "current": 19.125042,
+            "previous": 21.335583
+          },
+          {
+            "first": "current",
+            "current": 18.700542,
+            "previous": 20.634458
+          },
+          {
+            "first": "previous",
+            "previous": 21.102,
+            "current": 19.648208
+          },
+          {
+            "first": "previous",
+            "previous": 20.26425,
+            "current": 19.018791
+          },
+          {
+            "first": "previous",
+            "previous": 20.267125,
+            "current": 18.978291
+          },
+          {
+            "first": "previous",
+            "previous": 20.54125,
+            "current": 19.400709
+          },
+          {
+            "first": "current",
+            "current": 20.636125,
+            "previous": 21.955583
+          },
+          {
+            "first": "previous",
+            "previous": 21.803042,
+            "current": 20.62
+          },
+          {
+            "first": "current",
+            "current": 18.798458,
+            "previous": 20.5655
+          },
+          {
+            "first": "current",
+            "current": 19.244458,
+            "previous": 20.563
+          },
+          {
+            "first": "previous",
+            "previous": 20.668917,
+            "current": 19.139416
+          },
+          {
+            "first": "current",
+            "current": 20.996542,
+            "previous": 22.961667
+          },
+          {
+            "first": "current",
+            "current": 19.081,
+            "previous": 20.392541
+          },
+          {
+            "first": "previous",
+            "previous": 210.130333,
+            "current": 137.118459
+          }
+        ]
+      }
+    },
+    {
+      "entries": 100000,
+      "distinct": 120,
+      "bytes": 400000,
+      "sha256": "0cf3b4e134da18ddf5d55f420389ca9e1a51074d36f4dde1467cd645017b581f",
+      "answer": "3657000",
+      "milliseconds": {
+        "AOT": [
+          {
+            "first": "current",
+            "current": 8.414,
+            "previous": 8.429917
+          },
+          {
+            "first": "previous",
+            "previous": 8.85475,
+            "current": 8.989333
+          },
+          {
+            "first": "previous",
+            "previous": 8.613417,
+            "current": 8.732375
+          },
+          {
+            "first": "previous",
+            "previous": 8.382625,
+            "current": 8.660625
+          },
+          {
+            "first": "current",
+            "current": 8.4985,
+            "previous": 8.579666
+          },
+          {
+            "first": "previous",
+            "previous": 8.352291,
+            "current": 8.658209
+          },
+          {
+            "first": "current",
+            "current": 8.647625,
+            "previous": 8.551875
+          },
+          {
+            "first": "current",
+            "current": 8.683833,
+            "previous": 8.688833
+          },
+          {
+            "first": "current",
+            "current": 8.698084,
+            "previous": 8.498375
+          },
+          {
+            "first": "previous",
+            "previous": 8.437,
+            "current": 8.523875
+          },
+          {
+            "first": "previous",
+            "previous": 8.655375,
+            "current": 8.599666
+          },
+          {
+            "first": "current",
+            "current": 8.599166,
+            "previous": 8.647792
+          },
+          {
+            "first": "current",
+            "current": 9.175875,
+            "previous": 9.372125
+          },
+          {
+            "first": "current",
+            "current": 18.024042,
+            "previous": 13.461167
+          },
+          {
+            "first": "current",
+            "current": 9.216375,
+            "previous": 8.800292
+          },
+          {
+            "first": "current",
+            "current": 9.034167,
+            "previous": 8.9975
+          },
+          {
+            "first": "current",
+            "current": 8.699625,
+            "previous": 8.593083
+          },
+          {
+            "first": "previous",
+            "previous": 8.717958,
+            "current": 8.818667
+          },
+          {
+            "first": "previous",
+            "previous": 8.333084,
+            "current": 8.678375
+          },
+          {
+            "first": "previous",
+            "previous": 9.2825,
+            "current": 8.925375
+          },
+          {
+            "first": "previous",
+            "previous": 8.259667,
+            "current": 8.624125
+          },
+          {
+            "first": "previous",
+            "previous": 8.382417,
+            "current": 8.533625
+          },
+          {
+            "first": "previous",
+            "previous": 8.547208,
+            "current": 8.703625
+          },
+          {
+            "first": "previous",
+            "previous": 8.561667,
+            "current": 8.610542
+          },
+          {
+            "first": "previous",
+            "previous": 9.3125,
+            "current": 9.38325
+          },
+          {
+            "first": "previous",
+            "previous": 9.106583,
+            "current": 8.886792
+          },
+          {
+            "first": "previous",
+            "previous": 9.182459,
+            "current": 9.459542
+          },
+          {
+            "first": "current",
+            "current": 8.619458,
+            "previous": 8.419083
+          },
+          {
+            "first": "current",
+            "current": 8.394,
+            "previous": 8.622541
+          },
+          {
+            "first": "previous",
+            "previous": 8.641083,
+            "current": 8.698708
+          },
+          {
+            "first": "previous",
+            "previous": 8.605167,
+            "current": 8.695542
+          },
+          {
+            "first": "previous",
+            "previous": 35.198583,
+            "current": 73.605959
+          }
+        ],
+        "JIT": [
+          {
+            "first": "current",
+            "current": 21.442875,
+            "previous": 26.242291
+          },
+          {
+            "first": "previous",
+            "previous": 26.191583,
+            "current": 21.976375
+          },
+          {
+            "first": "previous",
+            "previous": 26.138166,
+            "current": 21.8815
+          },
+          {
+            "first": "previous",
+            "previous": 26.200417,
+            "current": 21.940625
+          },
+          {
+            "first": "previous",
+            "previous": 26.306417,
+            "current": 21.835708
+          },
+          {
+            "first": "previous",
+            "previous": 26.09875,
+            "current": 21.874375
+          },
+          {
+            "first": "current",
+            "current": 21.7695,
+            "previous": 26.338125
+          },
+          {
+            "first": "previous",
+            "previous": 26.351375,
+            "current": 22.128167
+          },
+          {
+            "first": "previous",
+            "previous": 26.326,
+            "current": 21.904958
+          },
+          {
+            "first": "current",
+            "current": 21.946625,
+            "previous": 26.40975
+          },
+          {
+            "first": "current",
+            "current": 21.874833,
+            "previous": 26.545417
+          },
+          {
+            "first": "previous",
+            "previous": 26.521458,
+            "current": 21.915709
+          },
+          {
+            "first": "current",
+            "current": 21.813958,
+            "previous": 26.621333
+          },
+          {
+            "first": "current",
+            "current": 39.454541,
+            "previous": 56.626292
+          },
+          {
+            "first": "previous",
+            "previous": 28.756916,
+            "current": 23.425125
+          },
+          {
+            "first": "current",
+            "current": 22.332583,
+            "previous": 27.300875
+          },
+          {
+            "first": "current",
+            "current": 22.7245,
+            "previous": 26.689083
+          },
+          {
+            "first": "current",
+            "current": 21.680542,
+            "previous": 26.238541
+          },
+          {
+            "first": "current",
+            "current": 22.526958,
+            "previous": 26.580125
+          },
+          {
+            "first": "current",
+            "current": 22.551708,
+            "previous": 27.611917
+          },
+          {
+            "first": "previous",
+            "previous": 27.087167,
+            "current": 22.850792
+          },
+          {
+            "first": "previous",
+            "previous": 26.19575,
+            "current": 21.744834
+          },
+          {
+            "first": "previous",
+            "previous": 26.013333,
+            "current": 21.555209
+          },
+          {
+            "first": "previous",
+            "previous": 26.269875,
+            "current": 22.341417
+          },
+          {
+            "first": "current",
+            "current": 23.450333,
+            "previous": 27.867167
+          },
+          {
+            "first": "current",
+            "current": 22.31725,
+            "previous": 27.079375
+          },
+          {
+            "first": "previous",
+            "previous": 28.797625,
+            "current": 23.05975
+          },
+          {
+            "first": "current",
+            "current": 21.736708,
+            "previous": 26.295042
+          },
+          {
+            "first": "current",
+            "current": 21.981125,
+            "previous": 26.610333
+          },
+          {
+            "first": "current",
+            "current": 22.141542,
+            "previous": 26.428041
+          },
+          {
+            "first": "previous",
+            "previous": 26.1725,
+            "current": 21.650916
+          },
+          {
+            "first": "previous",
+            "previous": 110.23075,
+            "current": 47.615875
+          }
+        ],
+        "interpreter": [
+          {
+            "first": "previous",
+            "previous": 27.414375,
+            "current": 25.990875
+          },
+          {
+            "first": "current",
+            "current": 27.5795,
+            "previous": 29.209666
+          },
+          {
+            "first": "previous",
+            "previous": 27.375958,
+            "current": 25.87375
+          },
+          {
+            "first": "previous",
+            "previous": 27.395792,
+            "current": 26.1105
+          },
+          {
+            "first": "previous",
+            "previous": 28.545584,
+            "current": 26.277084
+          },
+          {
+            "first": "current",
+            "current": 25.821708,
+            "previous": 27.611709
+          },
+          {
+            "first": "current",
+            "current": 26.197958,
+            "previous": 27.44975
+          },
+          {
+            "first": "current",
+            "current": 26.08175,
+            "previous": 27.551625
+          },
+          {
+            "first": "previous",
+            "previous": 27.756666,
+            "current": 26.041209
+          },
+          {
+            "first": "current",
+            "current": 26.13075,
+            "previous": 27.600542
+          },
+          {
+            "first": "previous",
+            "previous": 27.458083,
+            "current": 25.901334
+          },
+          {
+            "first": "previous",
+            "previous": 27.493416,
+            "current": 26.227709
+          },
+          {
+            "first": "previous",
+            "previous": 74.399791,
+            "current": 82.352625
+          },
+          {
+            "first": "current",
+            "current": 43.51825,
+            "previous": 39.785583
+          },
+          {
+            "first": "previous",
+            "previous": 28.731708,
+            "current": 27.212084
+          },
+          {
+            "first": "previous",
+            "previous": 28.380583,
+            "current": 26.475125
+          },
+          {
+            "first": "previous",
+            "previous": 28.728083,
+            "current": 27.023167
+          },
+          {
+            "first": "current",
+            "current": 25.926583,
+            "previous": 27.420708
+          },
+          {
+            "first": "current",
+            "current": 25.798709,
+            "previous": 27.489958
+          },
+          {
+            "first": "current",
+            "current": 25.794041,
+            "previous": 27.180084
+          },
+          {
+            "first": "previous",
+            "previous": 27.099042,
+            "current": 25.797166
+          },
+          {
+            "first": "previous",
+            "previous": 27.074125,
+            "current": 25.789375
+          },
+          {
+            "first": "previous",
+            "previous": 27.422833,
+            "current": 26.340875
+          },
+          {
+            "first": "current",
+            "current": 25.758917,
+            "previous": 27.240625
+          },
+          {
+            "first": "current",
+            "current": 28.519458,
+            "previous": 29.883375
+          },
+          {
+            "first": "current",
+            "current": 26.961333,
+            "previous": 29.26825
+          },
+          {
+            "first": "previous",
+            "previous": 30.252416,
+            "current": 28.272417
+          },
+          {
+            "first": "previous",
+            "previous": 27.397584,
+            "current": 25.957125
+          },
+          {
+            "first": "current",
+            "current": 25.920458,
+            "previous": 27.614042
+          },
+          {
+            "first": "previous",
+            "previous": 28.15125,
+            "current": 27.826291
+          },
+          {
+            "first": "current",
+            "current": 25.92875,
+            "previous": 27.570417
+          },
+          {
+            "first": "current",
+            "current": 26.147208,
+            "previous": 27.560875
+          }
+        ]
+      }
+    }
+  ]
+}

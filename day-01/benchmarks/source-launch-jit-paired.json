@@ -1,0 +1,5062 @@
+{
+  "rounds": 24,
+  "binary": "target/day-01/puzzle-ids-work/source-launch/hosted_jit",
+  "sha256": "8653ed372bc53dbb5318c859dc3cd7b4b806dea03c7a8b76a815dac98aaae8b0",
+  "source_sha256": "c109888e5654de5647f7ab5bff8a2f915ab5c99cbad5f11c1b85feee05e3f806",
+  "cases": {
+    "10/4": [
+      {
+        "throughput": {
+          "process_ms": 22.079208,
+          "native_compile_ms": 5.781,
+          "native_execution_ms": 0.637,
+          "phases_ms": {
+            "Read source and launch config": 1.653,
+            "Build function catalog": 3.246,
+            "Create compiler": 0.077,
+            "Compile Mech source": 4.328,
+            "Lower and compile Cranelift JIT": 5.781,
+            "Create hosted runtime": 0.087,
+            "Read stdin, execute and publish": 0.637
+          }
+        },
+        "low_latency": {
+          "process_ms": 17.893125,
+          "native_compile_ms": 2.028,
+          "native_execution_ms": 0.592,
+          "phases_ms": {
+            "Read source and launch config": 1.691,
+            "Build function catalog": 3.129,
+            "Create compiler": 0.073,
+            "Compile Mech source": 4.286,
+            "Lower and compile Cranelift JIT": 2.028,
+            "Create hosted runtime": 0.064,
+            "Read stdin, execute and publish": 0.592
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 22.087667,
+          "native_compile_ms": 5.767,
+          "native_execution_ms": 0.633,
+          "phases_ms": {
+            "Read source and launch config": 1.681,
+            "Build function catalog": 3.172,
+            "Create compiler": 0.087,
+            "Compile Mech source": 4.515,
+            "Lower and compile Cranelift JIT": 5.767,
+            "Create hosted runtime": 0.073,
+            "Read stdin, execute and publish": 0.633
+          }
+        },
+        "low_latency": {
+          "process_ms": 17.91325,
+          "native_compile_ms": 2.039,
+          "native_execution_ms": 0.606,
+          "phases_ms": {
+            "Read source and launch config": 1.663,
+            "Build function catalog": 3.156,
+            "Create compiler": 0.08,
+            "Compile Mech source": 4.279,
+            "Lower and compile Cranelift JIT": 2.039,
+            "Create hosted runtime": 0.068,
+            "Read stdin, execute and publish": 0.606
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 18.004125,
+          "native_compile_ms": 2.023,
+          "native_execution_ms": 0.595,
+          "phases_ms": {
+            "Read source and launch config": 1.688,
+            "Build function catalog": 3.173,
+            "Create compiler": 0.078,
+            "Compile Mech source": 4.301,
+            "Lower and compile Cranelift JIT": 2.023,
+            "Create hosted runtime": 0.069,
+            "Read stdin, execute and publish": 0.595
+          }
+        },
+        "throughput": {
+          "process_ms": 21.715459,
+          "native_compile_ms": 5.778,
+          "native_execution_ms": 0.645,
+          "phases_ms": {
+            "Read source and launch config": 1.683,
+            "Build function catalog": 3.119,
+            "Create compiler": 0.077,
+            "Compile Mech source": 4.305,
+            "Lower and compile Cranelift JIT": 5.778,
+            "Create hosted runtime": 0.082,
+            "Read stdin, execute and publish": 0.645
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 17.880042,
+          "native_compile_ms": 2.026,
+          "native_execution_ms": 0.606,
+          "phases_ms": {
+            "Read source and launch config": 1.674,
+            "Build function catalog": 3.169,
+            "Create compiler": 0.077,
+            "Compile Mech source": 4.311,
+            "Lower and compile Cranelift JIT": 2.026,
+            "Create hosted runtime": 0.068,
+            "Read stdin, execute and publish": 0.606
+          }
+        },
+        "throughput": {
+          "process_ms": 21.783791,
+          "native_compile_ms": 5.818,
+          "native_execution_ms": 0.648,
+          "phases_ms": {
+            "Read source and launch config": 1.682,
+            "Build function catalog": 3.164,
+            "Create compiler": 0.075,
+            "Compile Mech source": 4.31,
+            "Lower and compile Cranelift JIT": 5.818,
+            "Create hosted runtime": 0.078,
+            "Read stdin, execute and publish": 0.648
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 17.903333,
+          "native_compile_ms": 2.026,
+          "native_execution_ms": 0.603,
+          "phases_ms": {
+            "Read source and launch config": 1.682,
+            "Build function catalog": 3.108,
+            "Create compiler": 0.074,
+            "Compile Mech source": 4.295,
+            "Lower and compile Cranelift JIT": 2.026,
+            "Create hosted runtime": 0.066,
+            "Read stdin, execute and publish": 0.603
+          }
+        },
+        "throughput": {
+          "process_ms": 21.744792,
+          "native_compile_ms": 5.784,
+          "native_execution_ms": 0.623,
+          "phases_ms": {
+            "Read source and launch config": 1.681,
+            "Build function catalog": 3.123,
+            "Create compiler": 0.078,
+            "Compile Mech source": 4.289,
+            "Lower and compile Cranelift JIT": 5.784,
+            "Create hosted runtime": 0.081,
+            "Read stdin, execute and publish": 0.623
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 21.748958,
+          "native_compile_ms": 5.775,
+          "native_execution_ms": 0.638,
+          "phases_ms": {
+            "Read source and launch config": 1.67,
+            "Build function catalog": 3.178,
+            "Create compiler": 0.076,
+            "Compile Mech source": 4.299,
+            "Lower and compile Cranelift JIT": 5.775,
+            "Create hosted runtime": 0.081,
+            "Read stdin, execute and publish": 0.638
+          }
+        },
+        "low_latency": {
+          "process_ms": 18.278167,
+          "native_compile_ms": 2.028,
+          "native_execution_ms": 0.611,
+          "phases_ms": {
+            "Read source and launch config": 1.692,
+            "Build function catalog": 3.254,
+            "Create compiler": 0.076,
+            "Compile Mech source": 4.367,
+            "Lower and compile Cranelift JIT": 2.028,
+            "Create hosted runtime": 0.064,
+            "Read stdin, execute and publish": 0.611
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 18.069041,
+          "native_compile_ms": 2.095,
+          "native_execution_ms": 0.681,
+          "phases_ms": {
+            "Read source and launch config": 1.663,
+            "Build function catalog": 3.138,
+            "Create compiler": 0.075,
+            "Compile Mech source": 4.298,
+            "Lower and compile Cranelift JIT": 2.095,
+            "Create hosted runtime": 0.08,
+            "Read stdin, execute and publish": 0.681
+          }
+        },
+        "throughput": {
+          "process_ms": 23.173,
+          "native_compile_ms": 5.811,
+          "native_execution_ms": 0.62,
+          "phases_ms": {
+            "Read source and launch config": 1.752,
+            "Build function catalog": 3.339,
+            "Create compiler": 0.088,
+            "Compile Mech source": 4.647,
+            "Lower and compile Cranelift JIT": 5.811,
+            "Create hosted runtime": 0.08,
+            "Read stdin, execute and publish": 0.62
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 21.829542,
+          "native_compile_ms": 5.774,
+          "native_execution_ms": 0.632,
+          "phases_ms": {
+            "Read source and launch config": 1.658,
+            "Build function catalog": 3.137,
+            "Create compiler": 0.077,
+            "Compile Mech source": 4.296,
+            "Lower and compile Cranelift JIT": 5.774,
+            "Create hosted runtime": 0.074,
+            "Read stdin, execute and publish": 0.632
+          }
+        },
+        "low_latency": {
+          "process_ms": 18.242875,
+          "native_compile_ms": 2.041,
+          "native_execution_ms": 0.597,
+          "phases_ms": {
+            "Read source and launch config": 1.681,
+            "Build function catalog": 3.221,
+            "Create compiler": 0.087,
+            "Compile Mech source": 4.513,
+            "Lower and compile Cranelift JIT": 2.041,
+            "Create hosted runtime": 0.069,
+            "Read stdin, execute and publish": 0.597
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 18.036667,
+          "native_compile_ms": 2.056,
+          "native_execution_ms": 0.593,
+          "phases_ms": {
+            "Read source and launch config": 1.653,
+            "Build function catalog": 3.232,
+            "Create compiler": 0.078,
+            "Compile Mech source": 4.302,
+            "Lower and compile Cranelift JIT": 2.056,
+            "Create hosted runtime": 0.069,
+            "Read stdin, execute and publish": 0.593
+          }
+        },
+        "throughput": {
+          "process_ms": 22.173625,
+          "native_compile_ms": 6.043,
+          "native_execution_ms": 0.729,
+          "phases_ms": {
+            "Read source and launch config": 1.658,
+            "Build function catalog": 3.184,
+            "Create compiler": 0.074,
+            "Compile Mech source": 4.356,
+            "Lower and compile Cranelift JIT": 6.043,
+            "Create hosted runtime": 0.083,
+            "Read stdin, execute and publish": 0.729
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 22.974625,
+          "native_compile_ms": 5.884,
+          "native_execution_ms": 0.623,
+          "phases_ms": {
+            "Read source and launch config": 1.769,
+            "Build function catalog": 3.333,
+            "Create compiler": 0.089,
+            "Compile Mech source": 4.681,
+            "Lower and compile Cranelift JIT": 5.884,
+            "Create hosted runtime": 0.077,
+            "Read stdin, execute and publish": 0.623
+          }
+        },
+        "low_latency": {
+          "process_ms": 17.929041,
+          "native_compile_ms": 2.018,
+          "native_execution_ms": 0.591,
+          "phases_ms": {
+            "Read source and launch config": 1.67,
+            "Build function catalog": 3.181,
+            "Create compiler": 0.077,
+            "Compile Mech source": 4.292,
+            "Lower and compile Cranelift JIT": 2.018,
+            "Create hosted runtime": 0.064,
+            "Read stdin, execute and publish": 0.591
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 21.833375,
+          "native_compile_ms": 5.823,
+          "native_execution_ms": 0.633,
+          "phases_ms": {
+            "Read source and launch config": 1.66,
+            "Build function catalog": 3.197,
+            "Create compiler": 0.081,
+            "Compile Mech source": 4.288,
+            "Lower and compile Cranelift JIT": 5.823,
+            "Create hosted runtime": 0.08,
+            "Read stdin, execute and publish": 0.633
+          }
+        },
+        "low_latency": {
+          "process_ms": 17.895875,
+          "native_compile_ms": 2.047,
+          "native_execution_ms": 0.596,
+          "phases_ms": {
+            "Read source and launch config": 1.693,
+            "Build function catalog": 3.11,
+            "Create compiler": 0.073,
+            "Compile Mech source": 4.277,
+            "Lower and compile Cranelift JIT": 2.047,
+            "Create hosted runtime": 0.065,
+            "Read stdin, execute and publish": 0.596
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 18.018541,
+          "native_compile_ms": 2.015,
+          "native_execution_ms": 0.597,
+          "phases_ms": {
+            "Read source and launch config": 1.696,
+            "Build function catalog": 3.175,
+            "Create compiler": 0.075,
+            "Compile Mech source": 4.304,
+            "Lower and compile Cranelift JIT": 2.015,
+            "Create hosted runtime": 0.067,
+            "Read stdin, execute and publish": 0.597
+          }
+        },
+        "throughput": {
+          "process_ms": 21.824416,
+          "native_compile_ms": 5.828,
+          "native_execution_ms": 0.635,
+          "phases_ms": {
+            "Read source and launch config": 1.641,
+            "Build function catalog": 3.176,
+            "Create compiler": 0.08,
+            "Compile Mech source": 4.302,
+            "Lower and compile Cranelift JIT": 5.828,
+            "Create hosted runtime": 0.078,
+            "Read stdin, execute and publish": 0.635
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 17.947542,
+          "native_compile_ms": 2.027,
+          "native_execution_ms": 0.601,
+          "phases_ms": {
+            "Read source and launch config": 1.672,
+            "Build function catalog": 3.159,
+            "Create compiler": 0.075,
+            "Compile Mech source": 4.298,
+            "Lower and compile Cranelift JIT": 2.027,
+            "Create hosted runtime": 0.068,
+            "Read stdin, execute and publish": 0.601
+          }
+        },
+        "throughput": {
+          "process_ms": 21.506167,
+          "native_compile_ms": 5.784,
+          "native_execution_ms": 0.623,
+          "phases_ms": {
+            "Read source and launch config": 1.661,
+            "Build function catalog": 3.109,
+            "Create compiler": 0.075,
+            "Compile Mech source": 4.273,
+            "Lower and compile Cranelift JIT": 5.784,
+            "Create hosted runtime": 0.072,
+            "Read stdin, execute and publish": 0.623
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 17.798792,
+          "native_compile_ms": 2.02,
+          "native_execution_ms": 0.608,
+          "phases_ms": {
+            "Read source and launch config": 1.657,
+            "Build function catalog": 3.108,
+            "Create compiler": 0.079,
+            "Compile Mech source": 4.366,
+            "Lower and compile Cranelift JIT": 2.02,
+            "Create hosted runtime": 0.06,
+            "Read stdin, execute and publish": 0.608
+          }
+        },
+        "throughput": {
+          "process_ms": 21.508042,
+          "native_compile_ms": 5.781,
+          "native_execution_ms": 0.631,
+          "phases_ms": {
+            "Read source and launch config": 1.667,
+            "Build function catalog": 3.219,
+            "Create compiler": 0.076,
+            "Compile Mech source": 4.3,
+            "Lower and compile Cranelift JIT": 5.781,
+            "Create hosted runtime": 0.076,
+            "Read stdin, execute and publish": 0.631
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 21.544708,
+          "native_compile_ms": 5.773,
+          "native_execution_ms": 0.635,
+          "phases_ms": {
+            "Read source and launch config": 1.639,
+            "Build function catalog": 3.12,
+            "Create compiler": 0.074,
+            "Compile Mech source": 4.278,
+            "Lower and compile Cranelift JIT": 5.773,
+            "Create hosted runtime": 0.082,
+            "Read stdin, execute and publish": 0.635
+          }
+        },
+        "low_latency": {
+          "process_ms": 18.016708,
+          "native_compile_ms": 2.04,
+          "native_execution_ms": 0.603,
+          "phases_ms": {
+            "Read source and launch config": 1.696,
+            "Build function catalog": 3.152,
+            "Create compiler": 0.077,
+            "Compile Mech source": 4.326,
+            "Lower and compile Cranelift JIT": 2.04,
+            "Create hosted runtime": 0.067,
+            "Read stdin, execute and publish": 0.603
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 21.702625,
+          "native_compile_ms": 5.81,
+          "native_execution_ms": 0.638,
+          "phases_ms": {
+            "Read source and launch config": 1.692,
+            "Build function catalog": 3.143,
+            "Create compiler": 0.074,
+            "Compile Mech source": 4.289,
+            "Lower and compile Cranelift JIT": 5.81,
+            "Create hosted runtime": 0.078,
+            "Read stdin, execute and publish": 0.638
+          }
+        },
+        "low_latency": {
+          "process_ms": 17.85875,
+          "native_compile_ms": 2.024,
+          "native_execution_ms": 0.593,
+          "phases_ms": {
+            "Read source and launch config": 1.669,
+            "Build function catalog": 3.127,
+            "Create compiler": 0.077,
+            "Compile Mech source": 4.303,
+            "Lower and compile Cranelift JIT": 2.024,
+            "Create hosted runtime": 0.069,
+            "Read stdin, execute and publish": 0.593
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 21.745459,
+          "native_compile_ms": 5.755,
+          "native_execution_ms": 0.655,
+          "phases_ms": {
+            "Read source and launch config": 1.677,
+            "Build function catalog": 3.11,
+            "Create compiler": 0.077,
+            "Compile Mech source": 4.362,
+            "Lower and compile Cranelift JIT": 5.755,
+            "Create hosted runtime": 0.072,
+            "Read stdin, execute and publish": 0.655
+          }
+        },
+        "low_latency": {
+          "process_ms": 18.058416,
+          "native_compile_ms": 2.032,
+          "native_execution_ms": 0.61,
+          "phases_ms": {
+            "Read source and launch config": 1.674,
+            "Build function catalog": 3.196,
+            "Create compiler": 0.078,
+            "Compile Mech source": 4.329,
+            "Lower and compile Cranelift JIT": 2.032,
+            "Create hosted runtime": 0.073,
+            "Read stdin, execute and publish": 0.61
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 18.07025,
+          "native_compile_ms": 2.023,
+          "native_execution_ms": 0.603,
+          "phases_ms": {
+            "Read source and launch config": 1.695,
+            "Build function catalog": 3.147,
+            "Create compiler": 0.079,
+            "Compile Mech source": 4.324,
+            "Lower and compile Cranelift JIT": 2.023,
+            "Create hosted runtime": 0.066,
+            "Read stdin, execute and publish": 0.603
+          }
+        },
+        "throughput": {
+          "process_ms": 21.71025,
+          "native_compile_ms": 5.817,
+          "native_execution_ms": 0.654,
+          "phases_ms": {
+            "Read source and launch config": 1.678,
+            "Build function catalog": 3.123,
+            "Create compiler": 0.075,
+            "Compile Mech source": 4.298,
+            "Lower and compile Cranelift JIT": 5.817,
+            "Create hosted runtime": 0.081,
+            "Read stdin, execute and publish": 0.654
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 18.01975,
+          "native_compile_ms": 2.066,
+          "native_execution_ms": 0.61,
+          "phases_ms": {
+            "Read source and launch config": 1.706,
+            "Build function catalog": 3.128,
+            "Create compiler": 0.074,
+            "Compile Mech source": 4.331,
+            "Lower and compile Cranelift JIT": 2.066,
+            "Create hosted runtime": 0.068,
+            "Read stdin, execute and publish": 0.61
+          }
+        },
+        "throughput": {
+          "process_ms": 21.871334,
+          "native_compile_ms": 5.78,
+          "native_execution_ms": 0.649,
+          "phases_ms": {
+            "Read source and launch config": 1.684,
+            "Build function catalog": 3.162,
+            "Create compiler": 0.075,
+            "Compile Mech source": 4.287,
+            "Lower and compile Cranelift JIT": 5.78,
+            "Create hosted runtime": 0.083,
+            "Read stdin, execute and publish": 0.649
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 21.680375,
+          "native_compile_ms": 5.808,
+          "native_execution_ms": 0.631,
+          "phases_ms": {
+            "Read source and launch config": 1.662,
+            "Build function catalog": 3.144,
+            "Create compiler": 0.077,
+            "Compile Mech source": 4.299,
+            "Lower and compile Cranelift JIT": 5.808,
+            "Create hosted runtime": 0.074,
+            "Read stdin, execute and publish": 0.631
+          }
+        },
+        "low_latency": {
+          "process_ms": 17.94025,
+          "native_compile_ms": 2.062,
+          "native_execution_ms": 0.606,
+          "phases_ms": {
+            "Read source and launch config": 1.684,
+            "Build function catalog": 3.115,
+            "Create compiler": 0.077,
+            "Compile Mech source": 4.334,
+            "Lower and compile Cranelift JIT": 2.062,
+            "Create hosted runtime": 0.07,
+            "Read stdin, execute and publish": 0.606
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 18.028917,
+          "native_compile_ms": 2.032,
+          "native_execution_ms": 0.591,
+          "phases_ms": {
+            "Read source and launch config": 1.699,
+            "Build function catalog": 3.195,
+            "Create compiler": 0.077,
+            "Compile Mech source": 4.348,
+            "Lower and compile Cranelift JIT": 2.032,
+            "Create hosted runtime": 0.063,
+            "Read stdin, execute and publish": 0.591
+          }
+        },
+        "throughput": {
+          "process_ms": 22.095042,
+          "native_compile_ms": 5.822,
+          "native_execution_ms": 0.67,
+          "phases_ms": {
+            "Read source and launch config": 1.718,
+            "Build function catalog": 3.214,
+            "Create compiler": 0.082,
+            "Compile Mech source": 4.402,
+            "Lower and compile Cranelift JIT": 5.822,
+            "Create hosted runtime": 0.085,
+            "Read stdin, execute and publish": 0.67
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 17.931875,
+          "native_compile_ms": 2.022,
+          "native_execution_ms": 0.614,
+          "phases_ms": {
+            "Read source and launch config": 1.694,
+            "Build function catalog": 3.107,
+            "Create compiler": 0.074,
+            "Compile Mech source": 4.29,
+            "Lower and compile Cranelift JIT": 2.022,
+            "Create hosted runtime": 0.067,
+            "Read stdin, execute and publish": 0.614
+          }
+        },
+        "throughput": {
+          "process_ms": 21.749458,
+          "native_compile_ms": 5.853,
+          "native_execution_ms": 0.662,
+          "phases_ms": {
+            "Read source and launch config": 1.661,
+            "Build function catalog": 3.183,
+            "Create compiler": 0.072,
+            "Compile Mech source": 4.294,
+            "Lower and compile Cranelift JIT": 5.853,
+            "Create hosted runtime": 0.085,
+            "Read stdin, execute and publish": 0.662
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 17.831292,
+          "native_compile_ms": 2.022,
+          "native_execution_ms": 0.593,
+          "phases_ms": {
+            "Read source and launch config": 1.716,
+            "Build function catalog": 3.144,
+            "Create compiler": 0.076,
+            "Compile Mech source": 4.286,
+            "Lower and compile Cranelift JIT": 2.022,
+            "Create hosted runtime": 0.063,
+            "Read stdin, execute and publish": 0.593
+          }
+        },
+        "throughput": {
+          "process_ms": 21.587167,
+          "native_compile_ms": 5.782,
+          "native_execution_ms": 0.615,
+          "phases_ms": {
+            "Read source and launch config": 1.704,
+            "Build function catalog": 3.096,
+            "Create compiler": 0.071,
+            "Compile Mech source": 4.275,
+            "Lower and compile Cranelift JIT": 5.782,
+            "Create hosted runtime": 0.078,
+            "Read stdin, execute and publish": 0.615
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 17.683125,
+          "native_compile_ms": 2.041,
+          "native_execution_ms": 0.58,
+          "phases_ms": {
+            "Read source and launch config": 1.671,
+            "Build function catalog": 3.12,
+            "Create compiler": 0.074,
+            "Compile Mech source": 4.26,
+            "Lower and compile Cranelift JIT": 2.041,
+            "Create hosted runtime": 0.06,
+            "Read stdin, execute and publish": 0.58
+          }
+        },
+        "throughput": {
+          "process_ms": 21.478125,
+          "native_compile_ms": 5.742,
+          "native_execution_ms": 0.609,
+          "phases_ms": {
+            "Read source and launch config": 1.632,
+            "Build function catalog": 3.11,
+            "Create compiler": 0.071,
+            "Compile Mech source": 4.299,
+            "Lower and compile Cranelift JIT": 5.742,
+            "Create hosted runtime": 0.071,
+            "Read stdin, execute and publish": 0.609
+          }
+        }
+      }
+    ],
+    "100/4": [
+      {
+        "throughput": {
+          "process_ms": 21.398542,
+          "native_compile_ms": 5.762,
+          "native_execution_ms": 0.603,
+          "phases_ms": {
+            "Read source and launch config": 1.672,
+            "Build function catalog": 3.102,
+            "Create compiler": 0.071,
+            "Compile Mech source": 4.311,
+            "Lower and compile Cranelift JIT": 5.762,
+            "Create hosted runtime": 0.066,
+            "Read stdin, execute and publish": 0.603
+          }
+        },
+        "low_latency": {
+          "process_ms": 17.872125,
+          "native_compile_ms": 2.066,
+          "native_execution_ms": 0.591,
+          "phases_ms": {
+            "Read source and launch config": 1.703,
+            "Build function catalog": 3.129,
+            "Create compiler": 0.077,
+            "Compile Mech source": 4.347,
+            "Lower and compile Cranelift JIT": 2.066,
+            "Create hosted runtime": 0.062,
+            "Read stdin, execute and publish": 0.591
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 21.677292,
+          "native_compile_ms": 5.767,
+          "native_execution_ms": 0.611,
+          "phases_ms": {
+            "Read source and launch config": 1.642,
+            "Build function catalog": 3.18,
+            "Create compiler": 0.075,
+            "Compile Mech source": 4.271,
+            "Lower and compile Cranelift JIT": 5.767,
+            "Create hosted runtime": 0.067,
+            "Read stdin, execute and publish": 0.611
+          }
+        },
+        "low_latency": {
+          "process_ms": 17.631333,
+          "native_compile_ms": 2.018,
+          "native_execution_ms": 0.598,
+          "phases_ms": {
+            "Read source and launch config": 1.655,
+            "Build function catalog": 3.095,
+            "Create compiler": 0.074,
+            "Compile Mech source": 4.274,
+            "Lower and compile Cranelift JIT": 2.018,
+            "Create hosted runtime": 0.063,
+            "Read stdin, execute and publish": 0.598
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 21.490209,
+          "native_compile_ms": 5.767,
+          "native_execution_ms": 0.613,
+          "phases_ms": {
+            "Read source and launch config": 1.656,
+            "Build function catalog": 3.115,
+            "Create compiler": 0.077,
+            "Compile Mech source": 4.308,
+            "Lower and compile Cranelift JIT": 5.767,
+            "Create hosted runtime": 0.072,
+            "Read stdin, execute and publish": 0.613
+          }
+        },
+        "low_latency": {
+          "process_ms": 17.765333,
+          "native_compile_ms": 2.019,
+          "native_execution_ms": 0.594,
+          "phases_ms": {
+            "Read source and launch config": 1.653,
+            "Build function catalog": 3.137,
+            "Create compiler": 0.076,
+            "Compile Mech source": 4.329,
+            "Lower and compile Cranelift JIT": 2.019,
+            "Create hosted runtime": 0.067,
+            "Read stdin, execute and publish": 0.594
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 17.659167,
+          "native_compile_ms": 2.016,
+          "native_execution_ms": 0.594,
+          "phases_ms": {
+            "Read source and launch config": 1.666,
+            "Build function catalog": 3.095,
+            "Create compiler": 0.072,
+            "Compile Mech source": 4.296,
+            "Lower and compile Cranelift JIT": 2.016,
+            "Create hosted runtime": 0.065,
+            "Read stdin, execute and publish": 0.594
+          }
+        },
+        "throughput": {
+          "process_ms": 21.56925,
+          "native_compile_ms": 5.755,
+          "native_execution_ms": 0.612,
+          "phases_ms": {
+            "Read source and launch config": 1.652,
+            "Build function catalog": 3.107,
+            "Create compiler": 0.072,
+            "Compile Mech source": 4.277,
+            "Lower and compile Cranelift JIT": 5.755,
+            "Create hosted runtime": 0.071,
+            "Read stdin, execute and publish": 0.612
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 17.735,
+          "native_compile_ms": 2.027,
+          "native_execution_ms": 0.588,
+          "phases_ms": {
+            "Read source and launch config": 1.659,
+            "Build function catalog": 3.098,
+            "Create compiler": 0.074,
+            "Compile Mech source": 4.278,
+            "Lower and compile Cranelift JIT": 2.027,
+            "Create hosted runtime": 0.06,
+            "Read stdin, execute and publish": 0.588
+          }
+        },
+        "throughput": {
+          "process_ms": 21.449875,
+          "native_compile_ms": 5.746,
+          "native_execution_ms": 0.614,
+          "phases_ms": {
+            "Read source and launch config": 1.725,
+            "Build function catalog": 3.106,
+            "Create compiler": 0.074,
+            "Compile Mech source": 4.276,
+            "Lower and compile Cranelift JIT": 5.746,
+            "Create hosted runtime": 0.065,
+            "Read stdin, execute and publish": 0.614
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 17.785959,
+          "native_compile_ms": 2.021,
+          "native_execution_ms": 0.625,
+          "phases_ms": {
+            "Read source and launch config": 1.674,
+            "Build function catalog": 3.121,
+            "Create compiler": 0.074,
+            "Compile Mech source": 4.329,
+            "Lower and compile Cranelift JIT": 2.021,
+            "Create hosted runtime": 0.058,
+            "Read stdin, execute and publish": 0.625
+          }
+        },
+        "throughput": {
+          "process_ms": 21.398542,
+          "native_compile_ms": 5.774,
+          "native_execution_ms": 0.609,
+          "phases_ms": {
+            "Read source and launch config": 1.659,
+            "Build function catalog": 3.127,
+            "Create compiler": 0.078,
+            "Compile Mech source": 4.275,
+            "Lower and compile Cranelift JIT": 5.774,
+            "Create hosted runtime": 0.072,
+            "Read stdin, execute and publish": 0.609
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 21.464542,
+          "native_compile_ms": 5.775,
+          "native_execution_ms": 0.61,
+          "phases_ms": {
+            "Read source and launch config": 1.647,
+            "Build function catalog": 3.109,
+            "Create compiler": 0.073,
+            "Compile Mech source": 4.286,
+            "Lower and compile Cranelift JIT": 5.775,
+            "Create hosted runtime": 0.067,
+            "Read stdin, execute and publish": 0.61
+          }
+        },
+        "low_latency": {
+          "process_ms": 17.649666,
+          "native_compile_ms": 2.029,
+          "native_execution_ms": 0.598,
+          "phases_ms": {
+            "Read source and launch config": 1.659,
+            "Build function catalog": 3.103,
+            "Create compiler": 0.075,
+            "Compile Mech source": 4.246,
+            "Lower and compile Cranelift JIT": 2.029,
+            "Create hosted runtime": 0.059,
+            "Read stdin, execute and publish": 0.598
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 21.47,
+          "native_compile_ms": 5.768,
+          "native_execution_ms": 0.597,
+          "phases_ms": {
+            "Read source and launch config": 1.687,
+            "Build function catalog": 3.093,
+            "Create compiler": 0.073,
+            "Compile Mech source": 4.275,
+            "Lower and compile Cranelift JIT": 5.768,
+            "Create hosted runtime": 0.065,
+            "Read stdin, execute and publish": 0.597
+          }
+        },
+        "low_latency": {
+          "process_ms": 17.844333,
+          "native_compile_ms": 2.019,
+          "native_execution_ms": 0.608,
+          "phases_ms": {
+            "Read source and launch config": 1.658,
+            "Build function catalog": 3.142,
+            "Create compiler": 0.075,
+            "Compile Mech source": 4.336,
+            "Lower and compile Cranelift JIT": 2.019,
+            "Create hosted runtime": 0.059,
+            "Read stdin, execute and publish": 0.608
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 21.393666,
+          "native_compile_ms": 5.781,
+          "native_execution_ms": 0.608,
+          "phases_ms": {
+            "Read source and launch config": 1.656,
+            "Build function catalog": 3.114,
+            "Create compiler": 0.076,
+            "Compile Mech source": 4.264,
+            "Lower and compile Cranelift JIT": 5.781,
+            "Create hosted runtime": 0.067,
+            "Read stdin, execute and publish": 0.608
+          }
+        },
+        "low_latency": {
+          "process_ms": 17.811208,
+          "native_compile_ms": 2.039,
+          "native_execution_ms": 0.621,
+          "phases_ms": {
+            "Read source and launch config": 1.647,
+            "Build function catalog": 3.122,
+            "Create compiler": 0.075,
+            "Compile Mech source": 4.297,
+            "Lower and compile Cranelift JIT": 2.039,
+            "Create hosted runtime": 0.071,
+            "Read stdin, execute and publish": 0.621
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 21.789583,
+          "native_compile_ms": 5.826,
+          "native_execution_ms": 0.64,
+          "phases_ms": {
+            "Read source and launch config": 1.689,
+            "Build function catalog": 3.123,
+            "Create compiler": 0.08,
+            "Compile Mech source": 4.289,
+            "Lower and compile Cranelift JIT": 5.826,
+            "Create hosted runtime": 0.081,
+            "Read stdin, execute and publish": 0.64
+          }
+        },
+        "low_latency": {
+          "process_ms": 17.851917,
+          "native_compile_ms": 2.011,
+          "native_execution_ms": 0.595,
+          "phases_ms": {
+            "Read source and launch config": 1.675,
+            "Build function catalog": 3.112,
+            "Create compiler": 0.078,
+            "Compile Mech source": 4.29,
+            "Lower and compile Cranelift JIT": 2.011,
+            "Create hosted runtime": 0.067,
+            "Read stdin, execute and publish": 0.595
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 21.555709,
+          "native_compile_ms": 5.779,
+          "native_execution_ms": 0.639,
+          "phases_ms": {
+            "Read source and launch config": 1.66,
+            "Build function catalog": 3.11,
+            "Create compiler": 0.075,
+            "Compile Mech source": 4.266,
+            "Lower and compile Cranelift JIT": 5.779,
+            "Create hosted runtime": 0.091,
+            "Read stdin, execute and publish": 0.639
+          }
+        },
+        "low_latency": {
+          "process_ms": 17.859167,
+          "native_compile_ms": 2.015,
+          "native_execution_ms": 0.591,
+          "phases_ms": {
+            "Read source and launch config": 1.685,
+            "Build function catalog": 3.09,
+            "Create compiler": 0.086,
+            "Compile Mech source": 4.283,
+            "Lower and compile Cranelift JIT": 2.015,
+            "Create hosted runtime": 0.064,
+            "Read stdin, execute and publish": 0.591
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 17.91625,
+          "native_compile_ms": 2.037,
+          "native_execution_ms": 0.594,
+          "phases_ms": {
+            "Read source and launch config": 1.701,
+            "Build function catalog": 3.147,
+            "Create compiler": 0.077,
+            "Compile Mech source": 4.311,
+            "Lower and compile Cranelift JIT": 2.037,
+            "Create hosted runtime": 0.07,
+            "Read stdin, execute and publish": 0.594
+          }
+        },
+        "throughput": {
+          "process_ms": 21.745459,
+          "native_compile_ms": 5.788,
+          "native_execution_ms": 0.637,
+          "phases_ms": {
+            "Read source and launch config": 1.69,
+            "Build function catalog": 3.133,
+            "Create compiler": 0.074,
+            "Compile Mech source": 4.291,
+            "Lower and compile Cranelift JIT": 5.788,
+            "Create hosted runtime": 0.079,
+            "Read stdin, execute and publish": 0.637
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 21.909083,
+          "native_compile_ms": 5.833,
+          "native_execution_ms": 0.651,
+          "phases_ms": {
+            "Read source and launch config": 1.678,
+            "Build function catalog": 3.241,
+            "Create compiler": 0.076,
+            "Compile Mech source": 4.329,
+            "Lower and compile Cranelift JIT": 5.833,
+            "Create hosted runtime": 0.082,
+            "Read stdin, execute and publish": 0.651
+          }
+        },
+        "low_latency": {
+          "process_ms": 17.995959,
+          "native_compile_ms": 2.075,
+          "native_execution_ms": 0.598,
+          "phases_ms": {
+            "Read source and launch config": 1.677,
+            "Build function catalog": 3.176,
+            "Create compiler": 0.077,
+            "Compile Mech source": 4.307,
+            "Lower and compile Cranelift JIT": 2.075,
+            "Create hosted runtime": 0.064,
+            "Read stdin, execute and publish": 0.598
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 21.891583,
+          "native_compile_ms": 5.876,
+          "native_execution_ms": 0.704,
+          "phases_ms": {
+            "Read source and launch config": 1.674,
+            "Build function catalog": 3.158,
+            "Create compiler": 0.079,
+            "Compile Mech source": 4.298,
+            "Lower and compile Cranelift JIT": 5.876,
+            "Create hosted runtime": 0.087,
+            "Read stdin, execute and publish": 0.704
+          }
+        },
+        "low_latency": {
+          "process_ms": 19.180292,
+          "native_compile_ms": 2.069,
+          "native_execution_ms": 0.657,
+          "phases_ms": {
+            "Read source and launch config": 1.723,
+            "Build function catalog": 3.273,
+            "Create compiler": 0.081,
+            "Compile Mech source": 4.435,
+            "Lower and compile Cranelift JIT": 2.069,
+            "Create hosted runtime": 0.078,
+            "Read stdin, execute and publish": 0.657
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 22.725625,
+          "native_compile_ms": 5.976,
+          "native_execution_ms": 0.715,
+          "phases_ms": {
+            "Read source and launch config": 1.721,
+            "Build function catalog": 3.256,
+            "Create compiler": 0.083,
+            "Compile Mech source": 4.413,
+            "Lower and compile Cranelift JIT": 5.976,
+            "Create hosted runtime": 0.088,
+            "Read stdin, execute and publish": 0.715
+          }
+        },
+        "low_latency": {
+          "process_ms": 19.14975,
+          "native_compile_ms": 2.051,
+          "native_execution_ms": 0.605,
+          "phases_ms": {
+            "Read source and launch config": 1.757,
+            "Build function catalog": 3.364,
+            "Create compiler": 0.09,
+            "Compile Mech source": 4.473,
+            "Lower and compile Cranelift JIT": 2.051,
+            "Create hosted runtime": 0.073,
+            "Read stdin, execute and publish": 0.605
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 19.466958,
+          "native_compile_ms": 2.115,
+          "native_execution_ms": 0.693,
+          "phases_ms": {
+            "Read source and launch config": 1.771,
+            "Build function catalog": 3.341,
+            "Create compiler": 0.082,
+            "Compile Mech source": 4.568,
+            "Lower and compile Cranelift JIT": 2.115,
+            "Create hosted runtime": 0.087,
+            "Read stdin, execute and publish": 0.693
+          }
+        },
+        "throughput": {
+          "process_ms": 23.355833,
+          "native_compile_ms": 6.08,
+          "native_execution_ms": 0.724,
+          "phases_ms": {
+            "Read source and launch config": 1.688,
+            "Build function catalog": 3.312,
+            "Create compiler": 0.089,
+            "Compile Mech source": 4.44,
+            "Lower and compile Cranelift JIT": 6.08,
+            "Create hosted runtime": 0.106,
+            "Read stdin, execute and publish": 0.724
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 23.163916,
+          "native_compile_ms": 6.019,
+          "native_execution_ms": 0.689,
+          "phases_ms": {
+            "Read source and launch config": 1.686,
+            "Build function catalog": 3.268,
+            "Create compiler": 0.087,
+            "Compile Mech source": 4.37,
+            "Lower and compile Cranelift JIT": 6.019,
+            "Create hosted runtime": 0.083,
+            "Read stdin, execute and publish": 0.689
+          }
+        },
+        "low_latency": {
+          "process_ms": 19.083291,
+          "native_compile_ms": 2.107,
+          "native_execution_ms": 0.665,
+          "phases_ms": {
+            "Read source and launch config": 1.751,
+            "Build function catalog": 3.259,
+            "Create compiler": 0.079,
+            "Compile Mech source": 4.375,
+            "Lower and compile Cranelift JIT": 2.107,
+            "Create hosted runtime": 0.075,
+            "Read stdin, execute and publish": 0.665
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 22.014375,
+          "native_compile_ms": 5.837,
+          "native_execution_ms": 0.671,
+          "phases_ms": {
+            "Read source and launch config": 1.709,
+            "Build function catalog": 3.154,
+            "Create compiler": 0.076,
+            "Compile Mech source": 4.314,
+            "Lower and compile Cranelift JIT": 5.837,
+            "Create hosted runtime": 0.085,
+            "Read stdin, execute and publish": 0.671
+          }
+        },
+        "low_latency": {
+          "process_ms": 18.139875,
+          "native_compile_ms": 2.032,
+          "native_execution_ms": 0.62,
+          "phases_ms": {
+            "Read source and launch config": 1.707,
+            "Build function catalog": 3.17,
+            "Create compiler": 0.087,
+            "Compile Mech source": 4.394,
+            "Lower and compile Cranelift JIT": 2.032,
+            "Create hosted runtime": 0.069,
+            "Read stdin, execute and publish": 0.62
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 18.093042,
+          "native_compile_ms": 2.044,
+          "native_execution_ms": 0.607,
+          "phases_ms": {
+            "Read source and launch config": 1.717,
+            "Build function catalog": 3.158,
+            "Create compiler": 0.08,
+            "Compile Mech source": 4.31,
+            "Lower and compile Cranelift JIT": 2.044,
+            "Create hosted runtime": 0.07,
+            "Read stdin, execute and publish": 0.607
+          }
+        },
+        "throughput": {
+          "process_ms": 22.044417,
+          "native_compile_ms": 5.86,
+          "native_execution_ms": 0.666,
+          "phases_ms": {
+            "Read source and launch config": 1.695,
+            "Build function catalog": 3.181,
+            "Create compiler": 0.077,
+            "Compile Mech source": 4.365,
+            "Lower and compile Cranelift JIT": 5.86,
+            "Create hosted runtime": 0.086,
+            "Read stdin, execute and publish": 0.666
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 18.031875,
+          "native_compile_ms": 2.033,
+          "native_execution_ms": 0.609,
+          "phases_ms": {
+            "Read source and launch config": 1.695,
+            "Build function catalog": 3.157,
+            "Create compiler": 0.078,
+            "Compile Mech source": 4.318,
+            "Lower and compile Cranelift JIT": 2.033,
+            "Create hosted runtime": 0.07,
+            "Read stdin, execute and publish": 0.609
+          }
+        },
+        "throughput": {
+          "process_ms": 22.012,
+          "native_compile_ms": 5.826,
+          "native_execution_ms": 0.652,
+          "phases_ms": {
+            "Read source and launch config": 1.698,
+            "Build function catalog": 3.163,
+            "Create compiler": 0.079,
+            "Compile Mech source": 4.316,
+            "Lower and compile Cranelift JIT": 5.826,
+            "Create hosted runtime": 0.079,
+            "Read stdin, execute and publish": 0.652
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 21.965,
+          "native_compile_ms": 5.79,
+          "native_execution_ms": 0.651,
+          "phases_ms": {
+            "Read source and launch config": 1.696,
+            "Build function catalog": 3.136,
+            "Create compiler": 0.075,
+            "Compile Mech source": 4.371,
+            "Lower and compile Cranelift JIT": 5.79,
+            "Create hosted runtime": 0.078,
+            "Read stdin, execute and publish": 0.651
+          }
+        },
+        "low_latency": {
+          "process_ms": 18.643125,
+          "native_compile_ms": 2.074,
+          "native_execution_ms": 0.644,
+          "phases_ms": {
+            "Read source and launch config": 1.674,
+            "Build function catalog": 3.309,
+            "Create compiler": 0.082,
+            "Compile Mech source": 4.414,
+            "Lower and compile Cranelift JIT": 2.074,
+            "Create hosted runtime": 0.08,
+            "Read stdin, execute and publish": 0.644
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 18.975541,
+          "native_compile_ms": 2.071,
+          "native_execution_ms": 0.673,
+          "phases_ms": {
+            "Read source and launch config": 1.757,
+            "Build function catalog": 3.288,
+            "Create compiler": 0.084,
+            "Compile Mech source": 4.46,
+            "Lower and compile Cranelift JIT": 2.071,
+            "Create hosted runtime": 0.076,
+            "Read stdin, execute and publish": 0.673
+          }
+        },
+        "throughput": {
+          "process_ms": 22.865042,
+          "native_compile_ms": 5.876,
+          "native_execution_ms": 0.652,
+          "phases_ms": {
+            "Read source and launch config": 1.776,
+            "Build function catalog": 3.306,
+            "Create compiler": 0.078,
+            "Compile Mech source": 4.48,
+            "Lower and compile Cranelift JIT": 5.876,
+            "Create hosted runtime": 0.087,
+            "Read stdin, execute and publish": 0.652
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 22.168625,
+          "native_compile_ms": 5.851,
+          "native_execution_ms": 0.702,
+          "phases_ms": {
+            "Read source and launch config": 1.698,
+            "Build function catalog": 3.22,
+            "Create compiler": 0.079,
+            "Compile Mech source": 4.344,
+            "Lower and compile Cranelift JIT": 5.851,
+            "Create hosted runtime": 0.09,
+            "Read stdin, execute and publish": 0.702
+          }
+        },
+        "low_latency": {
+          "process_ms": 18.454917,
+          "native_compile_ms": 2.043,
+          "native_execution_ms": 0.633,
+          "phases_ms": {
+            "Read source and launch config": 1.695,
+            "Build function catalog": 3.268,
+            "Create compiler": 0.084,
+            "Compile Mech source": 4.358,
+            "Lower and compile Cranelift JIT": 2.043,
+            "Create hosted runtime": 0.077,
+            "Read stdin, execute and publish": 0.633
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 22.355208,
+          "native_compile_ms": 5.933,
+          "native_execution_ms": 0.7,
+          "phases_ms": {
+            "Read source and launch config": 1.722,
+            "Build function catalog": 3.198,
+            "Create compiler": 0.076,
+            "Compile Mech source": 4.373,
+            "Lower and compile Cranelift JIT": 5.933,
+            "Create hosted runtime": 0.082,
+            "Read stdin, execute and publish": 0.7
+          }
+        },
+        "low_latency": {
+          "process_ms": 18.430459,
+          "native_compile_ms": 2.045,
+          "native_execution_ms": 0.644,
+          "phases_ms": {
+            "Read source and launch config": 1.72,
+            "Build function catalog": 3.224,
+            "Create compiler": 0.081,
+            "Compile Mech source": 4.428,
+            "Lower and compile Cranelift JIT": 2.045,
+            "Create hosted runtime": 0.079,
+            "Read stdin, execute and publish": 0.644
+          }
+        }
+      }
+    ],
+    "1000/4": [
+      {
+        "low_latency": {
+          "process_ms": 19.073333,
+          "native_compile_ms": 2.104,
+          "native_execution_ms": 0.689,
+          "phases_ms": {
+            "Read source and launch config": 1.753,
+            "Build function catalog": 3.338,
+            "Create compiler": 0.081,
+            "Compile Mech source": 4.505,
+            "Lower and compile Cranelift JIT": 2.104,
+            "Create hosted runtime": 0.077,
+            "Read stdin, execute and publish": 0.689
+          }
+        },
+        "throughput": {
+          "process_ms": 22.644625,
+          "native_compile_ms": 5.836,
+          "native_execution_ms": 0.676,
+          "phases_ms": {
+            "Read source and launch config": 1.683,
+            "Build function catalog": 3.207,
+            "Create compiler": 0.078,
+            "Compile Mech source": 4.559,
+            "Lower and compile Cranelift JIT": 5.836,
+            "Create hosted runtime": 0.08,
+            "Read stdin, execute and publish": 0.676
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 18.276375,
+          "native_compile_ms": 2.049,
+          "native_execution_ms": 0.62,
+          "phases_ms": {
+            "Read source and launch config": 1.672,
+            "Build function catalog": 3.186,
+            "Create compiler": 0.08,
+            "Compile Mech source": 4.294,
+            "Lower and compile Cranelift JIT": 2.049,
+            "Create hosted runtime": 0.067,
+            "Read stdin, execute and publish": 0.62
+          }
+        },
+        "throughput": {
+          "process_ms": 21.789625,
+          "native_compile_ms": 5.802,
+          "native_execution_ms": 0.697,
+          "phases_ms": {
+            "Read source and launch config": 1.678,
+            "Build function catalog": 3.087,
+            "Create compiler": 0.077,
+            "Compile Mech source": 4.275,
+            "Lower and compile Cranelift JIT": 5.802,
+            "Create hosted runtime": 0.084,
+            "Read stdin, execute and publish": 0.697
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 21.923917,
+          "native_compile_ms": 5.77,
+          "native_execution_ms": 0.664,
+          "phases_ms": {
+            "Read source and launch config": 1.648,
+            "Build function catalog": 3.132,
+            "Create compiler": 0.078,
+            "Compile Mech source": 4.297,
+            "Lower and compile Cranelift JIT": 5.77,
+            "Create hosted runtime": 0.087,
+            "Read stdin, execute and publish": 0.664
+          }
+        },
+        "low_latency": {
+          "process_ms": 18.068167,
+          "native_compile_ms": 2.045,
+          "native_execution_ms": 0.614,
+          "phases_ms": {
+            "Read source and launch config": 1.665,
+            "Build function catalog": 3.134,
+            "Create compiler": 0.079,
+            "Compile Mech source": 4.296,
+            "Lower and compile Cranelift JIT": 2.045,
+            "Create hosted runtime": 0.065,
+            "Read stdin, execute and publish": 0.614
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 21.716375,
+          "native_compile_ms": 5.794,
+          "native_execution_ms": 0.655,
+          "phases_ms": {
+            "Read source and launch config": 1.671,
+            "Build function catalog": 3.122,
+            "Create compiler": 0.093,
+            "Compile Mech source": 4.308,
+            "Lower and compile Cranelift JIT": 5.794,
+            "Create hosted runtime": 0.075,
+            "Read stdin, execute and publish": 0.655
+          }
+        },
+        "low_latency": {
+          "process_ms": 17.9745,
+          "native_compile_ms": 2.032,
+          "native_execution_ms": 0.623,
+          "phases_ms": {
+            "Read source and launch config": 1.674,
+            "Build function catalog": 3.12,
+            "Create compiler": 0.076,
+            "Compile Mech source": 4.283,
+            "Lower and compile Cranelift JIT": 2.032,
+            "Create hosted runtime": 0.07,
+            "Read stdin, execute and publish": 0.623
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 18.003042,
+          "native_compile_ms": 2.037,
+          "native_execution_ms": 0.637,
+          "phases_ms": {
+            "Read source and launch config": 1.676,
+            "Build function catalog": 3.143,
+            "Create compiler": 0.079,
+            "Compile Mech source": 4.321,
+            "Lower and compile Cranelift JIT": 2.037,
+            "Create hosted runtime": 0.073,
+            "Read stdin, execute and publish": 0.637
+          }
+        },
+        "throughput": {
+          "process_ms": 21.996458,
+          "native_compile_ms": 5.814,
+          "native_execution_ms": 0.679,
+          "phases_ms": {
+            "Read source and launch config": 1.677,
+            "Build function catalog": 3.141,
+            "Create compiler": 0.084,
+            "Compile Mech source": 4.307,
+            "Lower and compile Cranelift JIT": 5.814,
+            "Create hosted runtime": 0.083,
+            "Read stdin, execute and publish": 0.679
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 21.953375,
+          "native_compile_ms": 5.794,
+          "native_execution_ms": 0.683,
+          "phases_ms": {
+            "Read source and launch config": 1.682,
+            "Build function catalog": 3.135,
+            "Create compiler": 0.082,
+            "Compile Mech source": 4.321,
+            "Lower and compile Cranelift JIT": 5.794,
+            "Create hosted runtime": 0.083,
+            "Read stdin, execute and publish": 0.683
+          }
+        },
+        "low_latency": {
+          "process_ms": 18.227459,
+          "native_compile_ms": 2.039,
+          "native_execution_ms": 0.623,
+          "phases_ms": {
+            "Read source and launch config": 1.678,
+            "Build function catalog": 3.222,
+            "Create compiler": 0.08,
+            "Compile Mech source": 4.335,
+            "Lower and compile Cranelift JIT": 2.039,
+            "Create hosted runtime": 0.068,
+            "Read stdin, execute and publish": 0.623
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 22.109833,
+          "native_compile_ms": 5.789,
+          "native_execution_ms": 0.667,
+          "phases_ms": {
+            "Read source and launch config": 1.669,
+            "Build function catalog": 3.178,
+            "Create compiler": 0.087,
+            "Compile Mech source": 4.318,
+            "Lower and compile Cranelift JIT": 5.789,
+            "Create hosted runtime": 0.084,
+            "Read stdin, execute and publish": 0.667
+          }
+        },
+        "low_latency": {
+          "process_ms": 18.3205,
+          "native_compile_ms": 2.063,
+          "native_execution_ms": 0.619,
+          "phases_ms": {
+            "Read source and launch config": 1.683,
+            "Build function catalog": 3.233,
+            "Create compiler": 0.088,
+            "Compile Mech source": 4.39,
+            "Lower and compile Cranelift JIT": 2.063,
+            "Create hosted runtime": 0.071,
+            "Read stdin, execute and publish": 0.619
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 21.873,
+          "native_compile_ms": 5.8,
+          "native_execution_ms": 0.632,
+          "phases_ms": {
+            "Read source and launch config": 1.653,
+            "Build function catalog": 3.173,
+            "Create compiler": 0.106,
+            "Compile Mech source": 4.316,
+            "Lower and compile Cranelift JIT": 5.8,
+            "Create hosted runtime": 0.074,
+            "Read stdin, execute and publish": 0.632
+          }
+        },
+        "low_latency": {
+          "process_ms": 17.873,
+          "native_compile_ms": 2.022,
+          "native_execution_ms": 0.614,
+          "phases_ms": {
+            "Read source and launch config": 1.656,
+            "Build function catalog": 3.135,
+            "Create compiler": 0.075,
+            "Compile Mech source": 4.358,
+            "Lower and compile Cranelift JIT": 2.022,
+            "Create hosted runtime": 0.063,
+            "Read stdin, execute and publish": 0.614
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 21.503833,
+          "native_compile_ms": 5.78,
+          "native_execution_ms": 0.634,
+          "phases_ms": {
+            "Read source and launch config": 1.652,
+            "Build function catalog": 3.103,
+            "Create compiler": 0.073,
+            "Compile Mech source": 4.273,
+            "Lower and compile Cranelift JIT": 5.78,
+            "Create hosted runtime": 0.074,
+            "Read stdin, execute and publish": 0.634
+          }
+        },
+        "low_latency": {
+          "process_ms": 17.635042,
+          "native_compile_ms": 2.017,
+          "native_execution_ms": 0.61,
+          "phases_ms": {
+            "Read source and launch config": 1.653,
+            "Build function catalog": 3.094,
+            "Create compiler": 0.074,
+            "Compile Mech source": 4.266,
+            "Lower and compile Cranelift JIT": 2.017,
+            "Create hosted runtime": 0.062,
+            "Read stdin, execute and publish": 0.61
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 21.643084,
+          "native_compile_ms": 5.834,
+          "native_execution_ms": 0.66,
+          "phases_ms": {
+            "Read source and launch config": 1.663,
+            "Build function catalog": 3.112,
+            "Create compiler": 0.075,
+            "Compile Mech source": 4.275,
+            "Lower and compile Cranelift JIT": 5.834,
+            "Create hosted runtime": 0.081,
+            "Read stdin, execute and publish": 0.66
+          }
+        },
+        "low_latency": {
+          "process_ms": 17.803,
+          "native_compile_ms": 2.048,
+          "native_execution_ms": 0.612,
+          "phases_ms": {
+            "Read source and launch config": 1.661,
+            "Build function catalog": 3.161,
+            "Create compiler": 0.076,
+            "Compile Mech source": 4.271,
+            "Lower and compile Cranelift JIT": 2.048,
+            "Create hosted runtime": 0.069,
+            "Read stdin, execute and publish": 0.612
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 17.786166,
+          "native_compile_ms": 2.015,
+          "native_execution_ms": 0.616,
+          "phases_ms": {
+            "Read source and launch config": 1.643,
+            "Build function catalog": 3.122,
+            "Create compiler": 0.076,
+            "Compile Mech source": 4.323,
+            "Lower and compile Cranelift JIT": 2.015,
+            "Create hosted runtime": 0.066,
+            "Read stdin, execute and publish": 0.616
+          }
+        },
+        "throughput": {
+          "process_ms": 21.64725,
+          "native_compile_ms": 5.775,
+          "native_execution_ms": 0.651,
+          "phases_ms": {
+            "Read source and launch config": 1.651,
+            "Build function catalog": 3.122,
+            "Create compiler": 0.074,
+            "Compile Mech source": 4.288,
+            "Lower and compile Cranelift JIT": 5.775,
+            "Create hosted runtime": 0.076,
+            "Read stdin, execute and publish": 0.651
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 17.648792,
+          "native_compile_ms": 2.028,
+          "native_execution_ms": 0.62,
+          "phases_ms": {
+            "Read source and launch config": 1.649,
+            "Build function catalog": 3.136,
+            "Create compiler": 0.076,
+            "Compile Mech source": 4.285,
+            "Lower and compile Cranelift JIT": 2.028,
+            "Create hosted runtime": 0.065,
+            "Read stdin, execute and publish": 0.62
+          }
+        },
+        "throughput": {
+          "process_ms": 21.586041,
+          "native_compile_ms": 5.803,
+          "native_execution_ms": 0.641,
+          "phases_ms": {
+            "Read source and launch config": 1.673,
+            "Build function catalog": 3.141,
+            "Create compiler": 0.075,
+            "Compile Mech source": 4.273,
+            "Lower and compile Cranelift JIT": 5.803,
+            "Create hosted runtime": 0.077,
+            "Read stdin, execute and publish": 0.641
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 17.704792,
+          "native_compile_ms": 2.02,
+          "native_execution_ms": 0.61,
+          "phases_ms": {
+            "Read source and launch config": 1.656,
+            "Build function catalog": 3.096,
+            "Create compiler": 0.075,
+            "Compile Mech source": 4.282,
+            "Lower and compile Cranelift JIT": 2.02,
+            "Create hosted runtime": 0.062,
+            "Read stdin, execute and publish": 0.61
+          }
+        },
+        "throughput": {
+          "process_ms": 21.699375,
+          "native_compile_ms": 5.794,
+          "native_execution_ms": 0.641,
+          "phases_ms": {
+            "Read source and launch config": 1.654,
+            "Build function catalog": 3.121,
+            "Create compiler": 0.072,
+            "Compile Mech source": 4.285,
+            "Lower and compile Cranelift JIT": 5.794,
+            "Create hosted runtime": 0.071,
+            "Read stdin, execute and publish": 0.641
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 21.488167,
+          "native_compile_ms": 5.769,
+          "native_execution_ms": 0.632,
+          "phases_ms": {
+            "Read source and launch config": 1.645,
+            "Build function catalog": 3.081,
+            "Create compiler": 0.072,
+            "Compile Mech source": 4.277,
+            "Lower and compile Cranelift JIT": 5.769,
+            "Create hosted runtime": 0.072,
+            "Read stdin, execute and publish": 0.632
+          }
+        },
+        "low_latency": {
+          "process_ms": 17.71925,
+          "native_compile_ms": 2.023,
+          "native_execution_ms": 0.609,
+          "phases_ms": {
+            "Read source and launch config": 1.653,
+            "Build function catalog": 3.097,
+            "Create compiler": 0.075,
+            "Compile Mech source": 4.295,
+            "Lower and compile Cranelift JIT": 2.023,
+            "Create hosted runtime": 0.065,
+            "Read stdin, execute and publish": 0.609
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 17.653458,
+          "native_compile_ms": 2.018,
+          "native_execution_ms": 0.609,
+          "phases_ms": {
+            "Read source and launch config": 1.669,
+            "Build function catalog": 3.091,
+            "Create compiler": 0.075,
+            "Compile Mech source": 4.275,
+            "Lower and compile Cranelift JIT": 2.018,
+            "Create hosted runtime": 0.06,
+            "Read stdin, execute and publish": 0.609
+          }
+        },
+        "throughput": {
+          "process_ms": 21.378625,
+          "native_compile_ms": 5.75,
+          "native_execution_ms": 0.627,
+          "phases_ms": {
+            "Read source and launch config": 1.652,
+            "Build function catalog": 3.175,
+            "Create compiler": 0.072,
+            "Compile Mech source": 4.3,
+            "Lower and compile Cranelift JIT": 5.75,
+            "Create hosted runtime": 0.068,
+            "Read stdin, execute and publish": 0.627
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 17.956,
+          "native_compile_ms": 2.016,
+          "native_execution_ms": 0.614,
+          "phases_ms": {
+            "Read source and launch config": 1.664,
+            "Build function catalog": 3.152,
+            "Create compiler": 0.077,
+            "Compile Mech source": 4.339,
+            "Lower and compile Cranelift JIT": 2.016,
+            "Create hosted runtime": 0.06,
+            "Read stdin, execute and publish": 0.614
+          }
+        },
+        "throughput": {
+          "process_ms": 21.623958,
+          "native_compile_ms": 5.778,
+          "native_execution_ms": 0.642,
+          "phases_ms": {
+            "Read source and launch config": 1.649,
+            "Build function catalog": 3.127,
+            "Create compiler": 0.074,
+            "Compile Mech source": 4.331,
+            "Lower and compile Cranelift JIT": 5.778,
+            "Create hosted runtime": 0.077,
+            "Read stdin, execute and publish": 0.642
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 21.53525,
+          "native_compile_ms": 5.775,
+          "native_execution_ms": 0.638,
+          "phases_ms": {
+            "Read source and launch config": 1.628,
+            "Build function catalog": 3.106,
+            "Create compiler": 0.073,
+            "Compile Mech source": 4.344,
+            "Lower and compile Cranelift JIT": 5.775,
+            "Create hosted runtime": 0.069,
+            "Read stdin, execute and publish": 0.638
+          }
+        },
+        "low_latency": {
+          "process_ms": 17.650875,
+          "native_compile_ms": 2.021,
+          "native_execution_ms": 0.623,
+          "phases_ms": {
+            "Read source and launch config": 1.671,
+            "Build function catalog": 3.106,
+            "Create compiler": 0.081,
+            "Compile Mech source": 4.279,
+            "Lower and compile Cranelift JIT": 2.021,
+            "Create hosted runtime": 0.067,
+            "Read stdin, execute and publish": 0.623
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 17.833,
+          "native_compile_ms": 2.019,
+          "native_execution_ms": 0.615,
+          "phases_ms": {
+            "Read source and launch config": 1.672,
+            "Build function catalog": 3.137,
+            "Create compiler": 0.078,
+            "Compile Mech source": 4.299,
+            "Lower and compile Cranelift JIT": 2.019,
+            "Create hosted runtime": 0.068,
+            "Read stdin, execute and publish": 0.615
+          }
+        },
+        "throughput": {
+          "process_ms": 22.150458,
+          "native_compile_ms": 5.929,
+          "native_execution_ms": 0.724,
+          "phases_ms": {
+            "Read source and launch config": 1.666,
+            "Build function catalog": 3.136,
+            "Create compiler": 0.079,
+            "Compile Mech source": 4.447,
+            "Lower and compile Cranelift JIT": 5.929,
+            "Create hosted runtime": 0.094,
+            "Read stdin, execute and publish": 0.724
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 18.952167,
+          "native_compile_ms": 2.101,
+          "native_execution_ms": 0.679,
+          "phases_ms": {
+            "Read source and launch config": 1.688,
+            "Build function catalog": 3.334,
+            "Create compiler": 0.09,
+            "Compile Mech source": 4.455,
+            "Lower and compile Cranelift JIT": 2.101,
+            "Create hosted runtime": 0.085,
+            "Read stdin, execute and publish": 0.679
+          }
+        },
+        "throughput": {
+          "process_ms": 22.994333,
+          "native_compile_ms": 5.943,
+          "native_execution_ms": 0.725,
+          "phases_ms": {
+            "Read source and launch config": 1.742,
+            "Build function catalog": 3.251,
+            "Create compiler": 0.085,
+            "Compile Mech source": 4.518,
+            "Lower and compile Cranelift JIT": 5.943,
+            "Create hosted runtime": 0.086,
+            "Read stdin, execute and publish": 0.725
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 23.15075,
+          "native_compile_ms": 5.983,
+          "native_execution_ms": 0.719,
+          "phases_ms": {
+            "Read source and launch config": 1.761,
+            "Build function catalog": 3.362,
+            "Create compiler": 0.082,
+            "Compile Mech source": 4.532,
+            "Lower and compile Cranelift JIT": 5.983,
+            "Create hosted runtime": 0.089,
+            "Read stdin, execute and publish": 0.719
+          }
+        },
+        "low_latency": {
+          "process_ms": 19.937333,
+          "native_compile_ms": 2.221,
+          "native_execution_ms": 0.764,
+          "phases_ms": {
+            "Read source and launch config": 1.81,
+            "Build function catalog": 3.534,
+            "Create compiler": 0.096,
+            "Compile Mech source": 4.577,
+            "Lower and compile Cranelift JIT": 2.221,
+            "Create hosted runtime": 0.088,
+            "Read stdin, execute and publish": 0.764
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 19.740292,
+          "native_compile_ms": 2.137,
+          "native_execution_ms": 0.724,
+          "phases_ms": {
+            "Read source and launch config": 1.742,
+            "Build function catalog": 3.377,
+            "Create compiler": 0.092,
+            "Compile Mech source": 4.52,
+            "Lower and compile Cranelift JIT": 2.137,
+            "Create hosted runtime": 0.082,
+            "Read stdin, execute and publish": 0.724
+          }
+        },
+        "throughput": {
+          "process_ms": 23.065792,
+          "native_compile_ms": 5.897,
+          "native_execution_ms": 0.712,
+          "phases_ms": {
+            "Read source and launch config": 1.808,
+            "Build function catalog": 3.251,
+            "Create compiler": 0.077,
+            "Compile Mech source": 4.47,
+            "Lower and compile Cranelift JIT": 5.897,
+            "Create hosted runtime": 0.085,
+            "Read stdin, execute and publish": 0.712
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 18.878583,
+          "native_compile_ms": 2.163,
+          "native_execution_ms": 0.676,
+          "phases_ms": {
+            "Read source and launch config": 1.754,
+            "Build function catalog": 3.276,
+            "Create compiler": 0.083,
+            "Compile Mech source": 4.509,
+            "Lower and compile Cranelift JIT": 2.163,
+            "Create hosted runtime": 0.084,
+            "Read stdin, execute and publish": 0.676
+          }
+        },
+        "throughput": {
+          "process_ms": 22.633708,
+          "native_compile_ms": 5.885,
+          "native_execution_ms": 0.705,
+          "phases_ms": {
+            "Read source and launch config": 1.728,
+            "Build function catalog": 3.277,
+            "Create compiler": 0.079,
+            "Compile Mech source": 4.439,
+            "Lower and compile Cranelift JIT": 5.885,
+            "Create hosted runtime": 0.085,
+            "Read stdin, execute and publish": 0.705
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 22.326709,
+          "native_compile_ms": 5.89,
+          "native_execution_ms": 0.733,
+          "phases_ms": {
+            "Read source and launch config": 1.69,
+            "Build function catalog": 3.258,
+            "Create compiler": 0.088,
+            "Compile Mech source": 4.412,
+            "Lower and compile Cranelift JIT": 5.89,
+            "Create hosted runtime": 0.092,
+            "Read stdin, execute and publish": 0.733
+          }
+        },
+        "low_latency": {
+          "process_ms": 18.682708,
+          "native_compile_ms": 2.057,
+          "native_execution_ms": 0.658,
+          "phases_ms": {
+            "Read source and launch config": 1.685,
+            "Build function catalog": 3.262,
+            "Create compiler": 0.079,
+            "Compile Mech source": 4.409,
+            "Lower and compile Cranelift JIT": 2.057,
+            "Create hosted runtime": 0.081,
+            "Read stdin, execute and publish": 0.658
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 18.723542,
+          "native_compile_ms": 2.053,
+          "native_execution_ms": 0.666,
+          "phases_ms": {
+            "Read source and launch config": 1.741,
+            "Build function catalog": 3.244,
+            "Create compiler": 0.081,
+            "Compile Mech source": 4.363,
+            "Lower and compile Cranelift JIT": 2.053,
+            "Create hosted runtime": 0.077,
+            "Read stdin, execute and publish": 0.666
+          }
+        },
+        "throughput": {
+          "process_ms": 23.536083,
+          "native_compile_ms": 6.109,
+          "native_execution_ms": 0.738,
+          "phases_ms": {
+            "Read source and launch config": 1.806,
+            "Build function catalog": 3.239,
+            "Create compiler": 0.083,
+            "Compile Mech source": 4.439,
+            "Lower and compile Cranelift JIT": 6.109,
+            "Create hosted runtime": 0.091,
+            "Read stdin, execute and publish": 0.738
+          }
+        }
+      }
+    ],
+    "100/12": [
+      {
+        "low_latency": {
+          "process_ms": 19.031542,
+          "native_compile_ms": 2.139,
+          "native_execution_ms": 0.657,
+          "phases_ms": {
+            "Read source and launch config": 1.758,
+            "Build function catalog": 3.299,
+            "Create compiler": 0.095,
+            "Compile Mech source": 4.634,
+            "Lower and compile Cranelift JIT": 2.139,
+            "Create hosted runtime": 0.073,
+            "Read stdin, execute and publish": 0.657
+          }
+        },
+        "throughput": {
+          "process_ms": 22.437791,
+          "native_compile_ms": 6.01,
+          "native_execution_ms": 0.678,
+          "phases_ms": {
+            "Read source and launch config": 1.755,
+            "Build function catalog": 3.242,
+            "Create compiler": 0.082,
+            "Compile Mech source": 4.631,
+            "Lower and compile Cranelift JIT": 6.01,
+            "Create hosted runtime": 0.079,
+            "Read stdin, execute and publish": 0.678
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 18.257542,
+          "native_compile_ms": 2.059,
+          "native_execution_ms": 0.619,
+          "phases_ms": {
+            "Read source and launch config": 1.661,
+            "Build function catalog": 3.188,
+            "Create compiler": 0.079,
+            "Compile Mech source": 4.523,
+            "Lower and compile Cranelift JIT": 2.059,
+            "Create hosted runtime": 0.07,
+            "Read stdin, execute and publish": 0.619
+          }
+        },
+        "throughput": {
+          "process_ms": 23.24175,
+          "native_compile_ms": 6.087,
+          "native_execution_ms": 0.714,
+          "phases_ms": {
+            "Read source and launch config": 1.811,
+            "Build function catalog": 3.44,
+            "Create compiler": 0.087,
+            "Compile Mech source": 4.682,
+            "Lower and compile Cranelift JIT": 6.087,
+            "Create hosted runtime": 0.087,
+            "Read stdin, execute and publish": 0.714
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 18.219917,
+          "native_compile_ms": 2.028,
+          "native_execution_ms": 0.598,
+          "phases_ms": {
+            "Read source and launch config": 1.712,
+            "Build function catalog": 3.139,
+            "Create compiler": 0.072,
+            "Compile Mech source": 4.277,
+            "Lower and compile Cranelift JIT": 2.028,
+            "Create hosted runtime": 0.065,
+            "Read stdin, execute and publish": 0.598
+          }
+        },
+        "throughput": {
+          "process_ms": 21.774042,
+          "native_compile_ms": 5.801,
+          "native_execution_ms": 0.645,
+          "phases_ms": {
+            "Read source and launch config": 1.671,
+            "Build function catalog": 3.127,
+            "Create compiler": 0.091,
+            "Compile Mech source": 4.331,
+            "Lower and compile Cranelift JIT": 5.801,
+            "Create hosted runtime": 0.081,
+            "Read stdin, execute and publish": 0.645
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 21.6795,
+          "native_compile_ms": 5.777,
+          "native_execution_ms": 0.62,
+          "phases_ms": {
+            "Read source and launch config": 1.681,
+            "Build function catalog": 3.148,
+            "Create compiler": 0.078,
+            "Compile Mech source": 4.291,
+            "Lower and compile Cranelift JIT": 5.777,
+            "Create hosted runtime": 0.071,
+            "Read stdin, execute and publish": 0.62
+          }
+        },
+        "low_latency": {
+          "process_ms": 17.923708,
+          "native_compile_ms": 2.021,
+          "native_execution_ms": 0.604,
+          "phases_ms": {
+            "Read source and launch config": 1.674,
+            "Build function catalog": 3.103,
+            "Create compiler": 0.081,
+            "Compile Mech source": 4.33,
+            "Lower and compile Cranelift JIT": 2.021,
+            "Create hosted runtime": 0.066,
+            "Read stdin, execute and publish": 0.604
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 21.785542,
+          "native_compile_ms": 5.849,
+          "native_execution_ms": 0.639,
+          "phases_ms": {
+            "Read source and launch config": 1.676,
+            "Build function catalog": 3.171,
+            "Create compiler": 0.076,
+            "Compile Mech source": 4.28,
+            "Lower and compile Cranelift JIT": 5.849,
+            "Create hosted runtime": 0.078,
+            "Read stdin, execute and publish": 0.639
+          }
+        },
+        "low_latency": {
+          "process_ms": 17.998416,
+          "native_compile_ms": 2.031,
+          "native_execution_ms": 0.595,
+          "phases_ms": {
+            "Read source and launch config": 1.695,
+            "Build function catalog": 3.194,
+            "Create compiler": 0.079,
+            "Compile Mech source": 4.32,
+            "Lower and compile Cranelift JIT": 2.031,
+            "Create hosted runtime": 0.062,
+            "Read stdin, execute and publish": 0.595
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 18.084833,
+          "native_compile_ms": 2.037,
+          "native_execution_ms": 0.621,
+          "phases_ms": {
+            "Read source and launch config": 1.672,
+            "Build function catalog": 3.235,
+            "Create compiler": 0.081,
+            "Compile Mech source": 4.318,
+            "Lower and compile Cranelift JIT": 2.037,
+            "Create hosted runtime": 0.071,
+            "Read stdin, execute and publish": 0.621
+          }
+        },
+        "throughput": {
+          "process_ms": 22.693667,
+          "native_compile_ms": 5.964,
+          "native_execution_ms": 0.745,
+          "phases_ms": {
+            "Read source and launch config": 1.719,
+            "Build function catalog": 3.265,
+            "Create compiler": 0.081,
+            "Compile Mech source": 4.512,
+            "Lower and compile Cranelift JIT": 5.964,
+            "Create hosted runtime": 0.09,
+            "Read stdin, execute and publish": 0.745
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 19.270208,
+          "native_compile_ms": 2.067,
+          "native_execution_ms": 0.686,
+          "phases_ms": {
+            "Read source and launch config": 1.736,
+            "Build function catalog": 3.344,
+            "Create compiler": 0.086,
+            "Compile Mech source": 4.457,
+            "Lower and compile Cranelift JIT": 2.067,
+            "Create hosted runtime": 0.089,
+            "Read stdin, execute and publish": 0.686
+          }
+        },
+        "throughput": {
+          "process_ms": 23.189458,
+          "native_compile_ms": 6.027,
+          "native_execution_ms": 0.721,
+          "phases_ms": {
+            "Read source and launch config": 1.725,
+            "Build function catalog": 3.314,
+            "Create compiler": 0.079,
+            "Compile Mech source": 4.432,
+            "Lower and compile Cranelift JIT": 6.027,
+            "Create hosted runtime": 0.093,
+            "Read stdin, execute and publish": 0.721
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 22.270417,
+          "native_compile_ms": 5.78,
+          "native_execution_ms": 0.632,
+          "phases_ms": {
+            "Read source and launch config": 1.656,
+            "Build function catalog": 3.164,
+            "Create compiler": 0.078,
+            "Compile Mech source": 4.483,
+            "Lower and compile Cranelift JIT": 5.78,
+            "Create hosted runtime": 0.073,
+            "Read stdin, execute and publish": 0.632
+          }
+        },
+        "low_latency": {
+          "process_ms": 17.944417,
+          "native_compile_ms": 2.054,
+          "native_execution_ms": 0.632,
+          "phases_ms": {
+            "Read source and launch config": 1.667,
+            "Build function catalog": 3.149,
+            "Create compiler": 0.076,
+            "Compile Mech source": 4.346,
+            "Lower and compile Cranelift JIT": 2.054,
+            "Create hosted runtime": 0.073,
+            "Read stdin, execute and publish": 0.632
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 17.7825,
+          "native_compile_ms": 2.039,
+          "native_execution_ms": 0.6,
+          "phases_ms": {
+            "Read source and launch config": 1.675,
+            "Build function catalog": 3.142,
+            "Create compiler": 0.074,
+            "Compile Mech source": 4.282,
+            "Lower and compile Cranelift JIT": 2.039,
+            "Create hosted runtime": 0.067,
+            "Read stdin, execute and publish": 0.6
+          }
+        },
+        "throughput": {
+          "process_ms": 21.836417,
+          "native_compile_ms": 5.792,
+          "native_execution_ms": 0.627,
+          "phases_ms": {
+            "Read source and launch config": 1.691,
+            "Build function catalog": 3.147,
+            "Create compiler": 0.074,
+            "Compile Mech source": 4.316,
+            "Lower and compile Cranelift JIT": 5.792,
+            "Create hosted runtime": 0.076,
+            "Read stdin, execute and publish": 0.627
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 21.700625,
+          "native_compile_ms": 5.809,
+          "native_execution_ms": 0.63,
+          "phases_ms": {
+            "Read source and launch config": 1.676,
+            "Build function catalog": 3.127,
+            "Create compiler": 0.075,
+            "Compile Mech source": 4.3,
+            "Lower and compile Cranelift JIT": 5.809,
+            "Create hosted runtime": 0.077,
+            "Read stdin, execute and publish": 0.63
+          }
+        },
+        "low_latency": {
+          "process_ms": 17.936417,
+          "native_compile_ms": 2.026,
+          "native_execution_ms": 0.599,
+          "phases_ms": {
+            "Read source and launch config": 1.693,
+            "Build function catalog": 3.128,
+            "Create compiler": 0.078,
+            "Compile Mech source": 4.306,
+            "Lower and compile Cranelift JIT": 2.026,
+            "Create hosted runtime": 0.061,
+            "Read stdin, execute and publish": 0.599
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 17.787208,
+          "native_compile_ms": 2.045,
+          "native_execution_ms": 0.612,
+          "phases_ms": {
+            "Read source and launch config": 1.676,
+            "Build function catalog": 3.116,
+            "Create compiler": 0.076,
+            "Compile Mech source": 4.291,
+            "Lower and compile Cranelift JIT": 2.045,
+            "Create hosted runtime": 0.066,
+            "Read stdin, execute and publish": 0.612
+          }
+        },
+        "throughput": {
+          "process_ms": 21.600708,
+          "native_compile_ms": 5.765,
+          "native_execution_ms": 0.646,
+          "phases_ms": {
+            "Read source and launch config": 1.69,
+            "Build function catalog": 3.127,
+            "Create compiler": 0.073,
+            "Compile Mech source": 4.279,
+            "Lower and compile Cranelift JIT": 5.765,
+            "Create hosted runtime": 0.069,
+            "Read stdin, execute and publish": 0.646
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 21.963625,
+          "native_compile_ms": 5.798,
+          "native_execution_ms": 0.63,
+          "phases_ms": {
+            "Read source and launch config": 1.68,
+            "Build function catalog": 3.16,
+            "Create compiler": 0.082,
+            "Compile Mech source": 4.476,
+            "Lower and compile Cranelift JIT": 5.798,
+            "Create hosted runtime": 0.081,
+            "Read stdin, execute and publish": 0.63
+          }
+        },
+        "low_latency": {
+          "process_ms": 18.001,
+          "native_compile_ms": 2.04,
+          "native_execution_ms": 0.595,
+          "phases_ms": {
+            "Read source and launch config": 1.685,
+            "Build function catalog": 3.139,
+            "Create compiler": 0.074,
+            "Compile Mech source": 4.341,
+            "Lower and compile Cranelift JIT": 2.04,
+            "Create hosted runtime": 0.065,
+            "Read stdin, execute and publish": 0.595
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 18.032584,
+          "native_compile_ms": 2.027,
+          "native_execution_ms": 0.604,
+          "phases_ms": {
+            "Read source and launch config": 1.766,
+            "Build function catalog": 3.212,
+            "Create compiler": 0.074,
+            "Compile Mech source": 4.295,
+            "Lower and compile Cranelift JIT": 2.027,
+            "Create hosted runtime": 0.068,
+            "Read stdin, execute and publish": 0.604
+          }
+        },
+        "throughput": {
+          "process_ms": 21.723167,
+          "native_compile_ms": 5.773,
+          "native_execution_ms": 0.612,
+          "phases_ms": {
+            "Read source and launch config": 1.716,
+            "Build function catalog": 3.171,
+            "Create compiler": 0.074,
+            "Compile Mech source": 4.28,
+            "Lower and compile Cranelift JIT": 5.773,
+            "Create hosted runtime": 0.068,
+            "Read stdin, execute and publish": 0.612
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 17.718833,
+          "native_compile_ms": 2.017,
+          "native_execution_ms": 0.6,
+          "phases_ms": {
+            "Read source and launch config": 1.687,
+            "Build function catalog": 3.129,
+            "Create compiler": 0.072,
+            "Compile Mech source": 4.268,
+            "Lower and compile Cranelift JIT": 2.017,
+            "Create hosted runtime": 0.066,
+            "Read stdin, execute and publish": 0.6
+          }
+        },
+        "throughput": {
+          "process_ms": 23.348958,
+          "native_compile_ms": 5.983,
+          "native_execution_ms": 0.681,
+          "phases_ms": {
+            "Read source and launch config": 1.73,
+            "Build function catalog": 3.431,
+            "Create compiler": 0.079,
+            "Compile Mech source": 4.404,
+            "Lower and compile Cranelift JIT": 5.983,
+            "Create hosted runtime": 0.074,
+            "Read stdin, execute and publish": 0.681
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 22.081042,
+          "native_compile_ms": 5.874,
+          "native_execution_ms": 0.656,
+          "phases_ms": {
+            "Read source and launch config": 1.698,
+            "Build function catalog": 3.273,
+            "Create compiler": 0.073,
+            "Compile Mech source": 4.34,
+            "Lower and compile Cranelift JIT": 5.874,
+            "Create hosted runtime": 0.08,
+            "Read stdin, execute and publish": 0.656
+          }
+        },
+        "low_latency": {
+          "process_ms": 17.950417,
+          "native_compile_ms": 2.033,
+          "native_execution_ms": 0.615,
+          "phases_ms": {
+            "Read source and launch config": 1.669,
+            "Build function catalog": 3.133,
+            "Create compiler": 0.075,
+            "Compile Mech source": 4.318,
+            "Lower and compile Cranelift JIT": 2.033,
+            "Create hosted runtime": 0.066,
+            "Read stdin, execute and publish": 0.615
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 21.533334,
+          "native_compile_ms": 5.779,
+          "native_execution_ms": 0.611,
+          "phases_ms": {
+            "Read source and launch config": 1.7,
+            "Build function catalog": 3.1,
+            "Create compiler": 0.073,
+            "Compile Mech source": 4.326,
+            "Lower and compile Cranelift JIT": 5.779,
+            "Create hosted runtime": 0.071,
+            "Read stdin, execute and publish": 0.611
+          }
+        },
+        "low_latency": {
+          "process_ms": 17.892125,
+          "native_compile_ms": 2.035,
+          "native_execution_ms": 0.616,
+          "phases_ms": {
+            "Read source and launch config": 1.661,
+            "Build function catalog": 3.129,
+            "Create compiler": 0.073,
+            "Compile Mech source": 4.291,
+            "Lower and compile Cranelift JIT": 2.035,
+            "Create hosted runtime": 0.081,
+            "Read stdin, execute and publish": 0.616
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 17.788375,
+          "native_compile_ms": 2.011,
+          "native_execution_ms": 0.59,
+          "phases_ms": {
+            "Read source and launch config": 1.682,
+            "Build function catalog": 3.12,
+            "Create compiler": 0.077,
+            "Compile Mech source": 4.292,
+            "Lower and compile Cranelift JIT": 2.011,
+            "Create hosted runtime": 0.062,
+            "Read stdin, execute and publish": 0.59
+          }
+        },
+        "throughput": {
+          "process_ms": 21.745375,
+          "native_compile_ms": 5.841,
+          "native_execution_ms": 0.647,
+          "phases_ms": {
+            "Read source and launch config": 1.691,
+            "Build function catalog": 3.133,
+            "Create compiler": 0.075,
+            "Compile Mech source": 4.312,
+            "Lower and compile Cranelift JIT": 5.841,
+            "Create hosted runtime": 0.074,
+            "Read stdin, execute and publish": 0.647
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 17.8415,
+          "native_compile_ms": 2.026,
+          "native_execution_ms": 0.603,
+          "phases_ms": {
+            "Read source and launch config": 1.685,
+            "Build function catalog": 3.126,
+            "Create compiler": 0.075,
+            "Compile Mech source": 4.276,
+            "Lower and compile Cranelift JIT": 2.026,
+            "Create hosted runtime": 0.067,
+            "Read stdin, execute and publish": 0.603
+          }
+        },
+        "throughput": {
+          "process_ms": 21.830583,
+          "native_compile_ms": 5.804,
+          "native_execution_ms": 0.652,
+          "phases_ms": {
+            "Read source and launch config": 1.672,
+            "Build function catalog": 3.182,
+            "Create compiler": 0.076,
+            "Compile Mech source": 4.282,
+            "Lower and compile Cranelift JIT": 5.804,
+            "Create hosted runtime": 0.08,
+            "Read stdin, execute and publish": 0.652
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 17.777291,
+          "native_compile_ms": 2.03,
+          "native_execution_ms": 0.609,
+          "phases_ms": {
+            "Read source and launch config": 1.696,
+            "Build function catalog": 3.137,
+            "Create compiler": 0.077,
+            "Compile Mech source": 4.311,
+            "Lower and compile Cranelift JIT": 2.03,
+            "Create hosted runtime": 0.066,
+            "Read stdin, execute and publish": 0.609
+          }
+        },
+        "throughput": {
+          "process_ms": 21.754375,
+          "native_compile_ms": 5.778,
+          "native_execution_ms": 0.634,
+          "phases_ms": {
+            "Read source and launch config": 1.687,
+            "Build function catalog": 3.149,
+            "Create compiler": 0.077,
+            "Compile Mech source": 4.298,
+            "Lower and compile Cranelift JIT": 5.778,
+            "Create hosted runtime": 0.08,
+            "Read stdin, execute and publish": 0.634
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 21.538666,
+          "native_compile_ms": 5.794,
+          "native_execution_ms": 0.622,
+          "phases_ms": {
+            "Read source and launch config": 1.666,
+            "Build function catalog": 3.123,
+            "Create compiler": 0.076,
+            "Compile Mech source": 4.291,
+            "Lower and compile Cranelift JIT": 5.794,
+            "Create hosted runtime": 0.073,
+            "Read stdin, execute and publish": 0.622
+          }
+        },
+        "low_latency": {
+          "process_ms": 17.941958,
+          "native_compile_ms": 2.026,
+          "native_execution_ms": 0.6,
+          "phases_ms": {
+            "Read source and launch config": 1.663,
+            "Build function catalog": 3.147,
+            "Create compiler": 0.074,
+            "Compile Mech source": 4.291,
+            "Lower and compile Cranelift JIT": 2.026,
+            "Create hosted runtime": 0.062,
+            "Read stdin, execute and publish": 0.6
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 21.753083,
+          "native_compile_ms": 5.776,
+          "native_execution_ms": 0.631,
+          "phases_ms": {
+            "Read source and launch config": 1.659,
+            "Build function catalog": 3.128,
+            "Create compiler": 0.076,
+            "Compile Mech source": 4.315,
+            "Lower and compile Cranelift JIT": 5.776,
+            "Create hosted runtime": 0.075,
+            "Read stdin, execute and publish": 0.631
+          }
+        },
+        "low_latency": {
+          "process_ms": 17.781125,
+          "native_compile_ms": 2.028,
+          "native_execution_ms": 0.597,
+          "phases_ms": {
+            "Read source and launch config": 1.657,
+            "Build function catalog": 3.154,
+            "Create compiler": 0.073,
+            "Compile Mech source": 4.312,
+            "Lower and compile Cranelift JIT": 2.028,
+            "Create hosted runtime": 0.064,
+            "Read stdin, execute and publish": 0.597
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 21.743583,
+          "native_compile_ms": 5.796,
+          "native_execution_ms": 0.635,
+          "phases_ms": {
+            "Read source and launch config": 1.652,
+            "Build function catalog": 3.119,
+            "Create compiler": 0.074,
+            "Compile Mech source": 4.322,
+            "Lower and compile Cranelift JIT": 5.796,
+            "Create hosted runtime": 0.078,
+            "Read stdin, execute and publish": 0.635
+          }
+        },
+        "low_latency": {
+          "process_ms": 17.9515,
+          "native_compile_ms": 2.058,
+          "native_execution_ms": 0.611,
+          "phases_ms": {
+            "Read source and launch config": 1.675,
+            "Build function catalog": 3.132,
+            "Create compiler": 0.075,
+            "Compile Mech source": 4.291,
+            "Lower and compile Cranelift JIT": 2.058,
+            "Create hosted runtime": 0.063,
+            "Read stdin, execute and publish": 0.611
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 21.68475,
+          "native_compile_ms": 5.797,
+          "native_execution_ms": 0.639,
+          "phases_ms": {
+            "Read source and launch config": 1.674,
+            "Build function catalog": 3.112,
+            "Create compiler": 0.074,
+            "Compile Mech source": 4.299,
+            "Lower and compile Cranelift JIT": 5.797,
+            "Create hosted runtime": 0.071,
+            "Read stdin, execute and publish": 0.639
+          }
+        },
+        "low_latency": {
+          "process_ms": 17.835417,
+          "native_compile_ms": 2.028,
+          "native_execution_ms": 0.602,
+          "phases_ms": {
+            "Read source and launch config": 1.723,
+            "Build function catalog": 3.123,
+            "Create compiler": 0.075,
+            "Compile Mech source": 4.292,
+            "Lower and compile Cranelift JIT": 2.028,
+            "Create hosted runtime": 0.067,
+            "Read stdin, execute and publish": 0.602
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 21.734959,
+          "native_compile_ms": 5.793,
+          "native_execution_ms": 0.649,
+          "phases_ms": {
+            "Read source and launch config": 1.704,
+            "Build function catalog": 3.163,
+            "Create compiler": 0.076,
+            "Compile Mech source": 4.299,
+            "Lower and compile Cranelift JIT": 5.793,
+            "Create hosted runtime": 0.073,
+            "Read stdin, execute and publish": 0.649
+          }
+        },
+        "low_latency": {
+          "process_ms": 17.932708,
+          "native_compile_ms": 2.039,
+          "native_execution_ms": 0.604,
+          "phases_ms": {
+            "Read source and launch config": 1.692,
+            "Build function catalog": 3.156,
+            "Create compiler": 0.074,
+            "Compile Mech source": 4.314,
+            "Lower and compile Cranelift JIT": 2.039,
+            "Create hosted runtime": 0.072,
+            "Read stdin, execute and publish": 0.604
+          }
+        }
+      }
+    ],
+    "1000/120": [
+      {
+        "low_latency": {
+          "process_ms": 17.932875,
+          "native_compile_ms": 2.017,
+          "native_execution_ms": 0.671,
+          "phases_ms": {
+            "Read source and launch config": 1.669,
+            "Build function catalog": 3.112,
+            "Create compiler": 0.072,
+            "Compile Mech source": 4.264,
+            "Lower and compile Cranelift JIT": 2.017,
+            "Create hosted runtime": 0.063,
+            "Read stdin, execute and publish": 0.671
+          }
+        },
+        "throughput": {
+          "process_ms": 21.897417,
+          "native_compile_ms": 5.81,
+          "native_execution_ms": 0.703,
+          "phases_ms": {
+            "Read source and launch config": 1.649,
+            "Build function catalog": 3.179,
+            "Create compiler": 0.076,
+            "Compile Mech source": 4.294,
+            "Lower and compile Cranelift JIT": 5.81,
+            "Create hosted runtime": 0.078,
+            "Read stdin, execute and publish": 0.703
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 22.061292,
+          "native_compile_ms": 5.782,
+          "native_execution_ms": 0.712,
+          "phases_ms": {
+            "Read source and launch config": 1.681,
+            "Build function catalog": 3.438,
+            "Create compiler": 0.073,
+            "Compile Mech source": 4.284,
+            "Lower and compile Cranelift JIT": 5.782,
+            "Create hosted runtime": 0.073,
+            "Read stdin, execute and publish": 0.712
+          }
+        },
+        "low_latency": {
+          "process_ms": 17.875334,
+          "native_compile_ms": 2.018,
+          "native_execution_ms": 0.67,
+          "phases_ms": {
+            "Read source and launch config": 1.697,
+            "Build function catalog": 3.12,
+            "Create compiler": 0.076,
+            "Compile Mech source": 4.291,
+            "Lower and compile Cranelift JIT": 2.018,
+            "Create hosted runtime": 0.064,
+            "Read stdin, execute and publish": 0.67
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 18.051958,
+          "native_compile_ms": 2.018,
+          "native_execution_ms": 0.686,
+          "phases_ms": {
+            "Read source and launch config": 1.718,
+            "Build function catalog": 3.131,
+            "Create compiler": 0.075,
+            "Compile Mech source": 4.315,
+            "Lower and compile Cranelift JIT": 2.018,
+            "Create hosted runtime": 0.065,
+            "Read stdin, execute and publish": 0.686
+          }
+        },
+        "throughput": {
+          "process_ms": 21.755417,
+          "native_compile_ms": 5.769,
+          "native_execution_ms": 0.709,
+          "phases_ms": {
+            "Read source and launch config": 1.692,
+            "Build function catalog": 3.101,
+            "Create compiler": 0.072,
+            "Compile Mech source": 4.284,
+            "Lower and compile Cranelift JIT": 5.769,
+            "Create hosted runtime": 0.07,
+            "Read stdin, execute and publish": 0.709
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 18.002416,
+          "native_compile_ms": 2.066,
+          "native_execution_ms": 0.689,
+          "phases_ms": {
+            "Read source and launch config": 1.677,
+            "Build function catalog": 3.122,
+            "Create compiler": 0.078,
+            "Compile Mech source": 4.288,
+            "Lower and compile Cranelift JIT": 2.066,
+            "Create hosted runtime": 0.069,
+            "Read stdin, execute and publish": 0.689
+          }
+        },
+        "throughput": {
+          "process_ms": 21.678041,
+          "native_compile_ms": 5.76,
+          "native_execution_ms": 0.749,
+          "phases_ms": {
+            "Read source and launch config": 1.67,
+            "Build function catalog": 3.099,
+            "Create compiler": 0.073,
+            "Compile Mech source": 4.321,
+            "Lower and compile Cranelift JIT": 5.76,
+            "Create hosted runtime": 0.074,
+            "Read stdin, execute and publish": 0.749
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 17.884292,
+          "native_compile_ms": 2.026,
+          "native_execution_ms": 0.68,
+          "phases_ms": {
+            "Read source and launch config": 1.655,
+            "Build function catalog": 3.177,
+            "Create compiler": 0.075,
+            "Compile Mech source": 4.269,
+            "Lower and compile Cranelift JIT": 2.026,
+            "Create hosted runtime": 0.064,
+            "Read stdin, execute and publish": 0.68
+          }
+        },
+        "throughput": {
+          "process_ms": 21.92525,
+          "native_compile_ms": 5.828,
+          "native_execution_ms": 0.722,
+          "phases_ms": {
+            "Read source and launch config": 1.674,
+            "Build function catalog": 3.143,
+            "Create compiler": 0.076,
+            "Compile Mech source": 4.358,
+            "Lower and compile Cranelift JIT": 5.828,
+            "Create hosted runtime": 0.078,
+            "Read stdin, execute and publish": 0.722
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 21.868125,
+          "native_compile_ms": 5.795,
+          "native_execution_ms": 0.706,
+          "phases_ms": {
+            "Read source and launch config": 1.687,
+            "Build function catalog": 3.135,
+            "Create compiler": 0.075,
+            "Compile Mech source": 4.314,
+            "Lower and compile Cranelift JIT": 5.795,
+            "Create hosted runtime": 0.075,
+            "Read stdin, execute and publish": 0.706
+          }
+        },
+        "low_latency": {
+          "process_ms": 17.970334,
+          "native_compile_ms": 2.03,
+          "native_execution_ms": 0.696,
+          "phases_ms": {
+            "Read source and launch config": 1.65,
+            "Build function catalog": 3.15,
+            "Create compiler": 0.076,
+            "Compile Mech source": 4.357,
+            "Lower and compile Cranelift JIT": 2.03,
+            "Create hosted runtime": 0.066,
+            "Read stdin, execute and publish": 0.696
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 17.75875,
+          "native_compile_ms": 2.022,
+          "native_execution_ms": 0.674,
+          "phases_ms": {
+            "Read source and launch config": 1.667,
+            "Build function catalog": 3.126,
+            "Create compiler": 0.074,
+            "Compile Mech source": 4.27,
+            "Lower and compile Cranelift JIT": 2.022,
+            "Create hosted runtime": 0.067,
+            "Read stdin, execute and publish": 0.674
+          }
+        },
+        "throughput": {
+          "process_ms": 21.93275,
+          "native_compile_ms": 5.796,
+          "native_execution_ms": 0.752,
+          "phases_ms": {
+            "Read source and launch config": 1.687,
+            "Build function catalog": 3.14,
+            "Create compiler": 0.074,
+            "Compile Mech source": 4.312,
+            "Lower and compile Cranelift JIT": 5.796,
+            "Create hosted runtime": 0.083,
+            "Read stdin, execute and publish": 0.752
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 21.834334,
+          "native_compile_ms": 5.859,
+          "native_execution_ms": 0.702,
+          "phases_ms": {
+            "Read source and launch config": 1.695,
+            "Build function catalog": 3.168,
+            "Create compiler": 0.076,
+            "Compile Mech source": 4.294,
+            "Lower and compile Cranelift JIT": 5.859,
+            "Create hosted runtime": 0.078,
+            "Read stdin, execute and publish": 0.702
+          }
+        },
+        "low_latency": {
+          "process_ms": 18.065333,
+          "native_compile_ms": 2.029,
+          "native_execution_ms": 0.704,
+          "phases_ms": {
+            "Read source and launch config": 1.655,
+            "Build function catalog": 3.134,
+            "Create compiler": 0.076,
+            "Compile Mech source": 4.301,
+            "Lower and compile Cranelift JIT": 2.029,
+            "Create hosted runtime": 0.069,
+            "Read stdin, execute and publish": 0.704
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 17.86,
+          "native_compile_ms": 2.028,
+          "native_execution_ms": 0.68,
+          "phases_ms": {
+            "Read source and launch config": 1.663,
+            "Build function catalog": 3.176,
+            "Create compiler": 0.076,
+            "Compile Mech source": 4.277,
+            "Lower and compile Cranelift JIT": 2.028,
+            "Create hosted runtime": 0.063,
+            "Read stdin, execute and publish": 0.68
+          }
+        },
+        "throughput": {
+          "process_ms": 21.845667,
+          "native_compile_ms": 5.787,
+          "native_execution_ms": 0.705,
+          "phases_ms": {
+            "Read source and launch config": 1.684,
+            "Build function catalog": 3.132,
+            "Create compiler": 0.076,
+            "Compile Mech source": 4.307,
+            "Lower and compile Cranelift JIT": 5.787,
+            "Create hosted runtime": 0.07,
+            "Read stdin, execute and publish": 0.705
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 18.249583,
+          "native_compile_ms": 2.043,
+          "native_execution_ms": 0.681,
+          "phases_ms": {
+            "Read source and launch config": 1.663,
+            "Build function catalog": 3.204,
+            "Create compiler": 0.081,
+            "Compile Mech source": 4.391,
+            "Lower and compile Cranelift JIT": 2.043,
+            "Create hosted runtime": 0.066,
+            "Read stdin, execute and publish": 0.681
+          }
+        },
+        "throughput": {
+          "process_ms": 21.684417,
+          "native_compile_ms": 5.805,
+          "native_execution_ms": 0.705,
+          "phases_ms": {
+            "Read source and launch config": 1.677,
+            "Build function catalog": 3.135,
+            "Create compiler": 0.08,
+            "Compile Mech source": 4.293,
+            "Lower and compile Cranelift JIT": 5.805,
+            "Create hosted runtime": 0.073,
+            "Read stdin, execute and publish": 0.705
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 18.029916,
+          "native_compile_ms": 2.036,
+          "native_execution_ms": 0.684,
+          "phases_ms": {
+            "Read source and launch config": 1.682,
+            "Build function catalog": 3.148,
+            "Create compiler": 0.076,
+            "Compile Mech source": 4.302,
+            "Lower and compile Cranelift JIT": 2.036,
+            "Create hosted runtime": 0.066,
+            "Read stdin, execute and publish": 0.684
+          }
+        },
+        "throughput": {
+          "process_ms": 21.718042,
+          "native_compile_ms": 5.823,
+          "native_execution_ms": 0.715,
+          "phases_ms": {
+            "Read source and launch config": 1.684,
+            "Build function catalog": 3.134,
+            "Create compiler": 0.075,
+            "Compile Mech source": 4.316,
+            "Lower and compile Cranelift JIT": 5.823,
+            "Create hosted runtime": 0.086,
+            "Read stdin, execute and publish": 0.715
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 18.400583,
+          "native_compile_ms": 2.103,
+          "native_execution_ms": 0.705,
+          "phases_ms": {
+            "Read source and launch config": 1.676,
+            "Build function catalog": 3.185,
+            "Create compiler": 0.091,
+            "Compile Mech source": 4.624,
+            "Lower and compile Cranelift JIT": 2.103,
+            "Create hosted runtime": 0.078,
+            "Read stdin, execute and publish": 0.705
+          }
+        },
+        "throughput": {
+          "process_ms": 21.758416,
+          "native_compile_ms": 5.788,
+          "native_execution_ms": 0.729,
+          "phases_ms": {
+            "Read source and launch config": 1.666,
+            "Build function catalog": 3.127,
+            "Create compiler": 0.073,
+            "Compile Mech source": 4.284,
+            "Lower and compile Cranelift JIT": 5.788,
+            "Create hosted runtime": 0.072,
+            "Read stdin, execute and publish": 0.729
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 18.662709,
+          "native_compile_ms": 2.138,
+          "native_execution_ms": 0.737,
+          "phases_ms": {
+            "Read source and launch config": 1.679,
+            "Build function catalog": 3.253,
+            "Create compiler": 0.085,
+            "Compile Mech source": 4.698,
+            "Lower and compile Cranelift JIT": 2.138,
+            "Create hosted runtime": 0.072,
+            "Read stdin, execute and publish": 0.737
+          }
+        },
+        "throughput": {
+          "process_ms": 23.057916,
+          "native_compile_ms": 5.797,
+          "native_execution_ms": 0.705,
+          "phases_ms": {
+            "Read source and launch config": 1.736,
+            "Build function catalog": 3.31,
+            "Create compiler": 0.091,
+            "Compile Mech source": 4.674,
+            "Lower and compile Cranelift JIT": 5.797,
+            "Create hosted runtime": 0.074,
+            "Read stdin, execute and publish": 0.705
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 18.127375,
+          "native_compile_ms": 2.025,
+          "native_execution_ms": 0.68,
+          "phases_ms": {
+            "Read source and launch config": 1.661,
+            "Build function catalog": 3.147,
+            "Create compiler": 0.076,
+            "Compile Mech source": 4.32,
+            "Lower and compile Cranelift JIT": 2.025,
+            "Create hosted runtime": 0.067,
+            "Read stdin, execute and publish": 0.68
+          }
+        },
+        "throughput": {
+          "process_ms": 22.021167,
+          "native_compile_ms": 5.781,
+          "native_execution_ms": 0.694,
+          "phases_ms": {
+            "Read source and launch config": 1.691,
+            "Build function catalog": 3.2,
+            "Create compiler": 0.079,
+            "Compile Mech source": 4.414,
+            "Lower and compile Cranelift JIT": 5.781,
+            "Create hosted runtime": 0.071,
+            "Read stdin, execute and publish": 0.694
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 18.05625,
+          "native_compile_ms": 2.033,
+          "native_execution_ms": 0.675,
+          "phases_ms": {
+            "Read source and launch config": 1.665,
+            "Build function catalog": 3.193,
+            "Create compiler": 0.075,
+            "Compile Mech source": 4.317,
+            "Lower and compile Cranelift JIT": 2.033,
+            "Create hosted runtime": 0.068,
+            "Read stdin, execute and publish": 0.675
+          }
+        },
+        "throughput": {
+          "process_ms": 21.650333,
+          "native_compile_ms": 5.773,
+          "native_execution_ms": 0.693,
+          "phases_ms": {
+            "Read source and launch config": 1.681,
+            "Build function catalog": 3.137,
+            "Create compiler": 0.074,
+            "Compile Mech source": 4.274,
+            "Lower and compile Cranelift JIT": 5.773,
+            "Create hosted runtime": 0.071,
+            "Read stdin, execute and publish": 0.693
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 21.904375,
+          "native_compile_ms": 5.864,
+          "native_execution_ms": 0.706,
+          "phases_ms": {
+            "Read source and launch config": 1.67,
+            "Build function catalog": 3.127,
+            "Create compiler": 0.075,
+            "Compile Mech source": 4.291,
+            "Lower and compile Cranelift JIT": 5.864,
+            "Create hosted runtime": 0.074,
+            "Read stdin, execute and publish": 0.706
+          }
+        },
+        "low_latency": {
+          "process_ms": 18.032042,
+          "native_compile_ms": 2.039,
+          "native_execution_ms": 0.687,
+          "phases_ms": {
+            "Read source and launch config": 1.686,
+            "Build function catalog": 3.124,
+            "Create compiler": 0.075,
+            "Compile Mech source": 4.305,
+            "Lower and compile Cranelift JIT": 2.039,
+            "Create hosted runtime": 0.063,
+            "Read stdin, execute and publish": 0.687
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 17.784833,
+          "native_compile_ms": 2.027,
+          "native_execution_ms": 0.678,
+          "phases_ms": {
+            "Read source and launch config": 1.684,
+            "Build function catalog": 3.087,
+            "Create compiler": 0.075,
+            "Compile Mech source": 4.283,
+            "Lower and compile Cranelift JIT": 2.027,
+            "Create hosted runtime": 0.063,
+            "Read stdin, execute and publish": 0.678
+          }
+        },
+        "throughput": {
+          "process_ms": 21.78675,
+          "native_compile_ms": 5.797,
+          "native_execution_ms": 0.708,
+          "phases_ms": {
+            "Read source and launch config": 1.664,
+            "Build function catalog": 3.202,
+            "Create compiler": 0.077,
+            "Compile Mech source": 4.283,
+            "Lower and compile Cranelift JIT": 5.797,
+            "Create hosted runtime": 0.076,
+            "Read stdin, execute and publish": 0.708
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 21.899917,
+          "native_compile_ms": 5.77,
+          "native_execution_ms": 0.744,
+          "phases_ms": {
+            "Read source and launch config": 1.686,
+            "Build function catalog": 3.135,
+            "Create compiler": 0.076,
+            "Compile Mech source": 4.308,
+            "Lower and compile Cranelift JIT": 5.77,
+            "Create hosted runtime": 0.072,
+            "Read stdin, execute and publish": 0.744
+          }
+        },
+        "low_latency": {
+          "process_ms": 17.922916,
+          "native_compile_ms": 2.039,
+          "native_execution_ms": 0.68,
+          "phases_ms": {
+            "Read source and launch config": 1.685,
+            "Build function catalog": 3.148,
+            "Create compiler": 0.075,
+            "Compile Mech source": 4.271,
+            "Lower and compile Cranelift JIT": 2.039,
+            "Create hosted runtime": 0.065,
+            "Read stdin, execute and publish": 0.68
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 18.034209,
+          "native_compile_ms": 2.037,
+          "native_execution_ms": 0.679,
+          "phases_ms": {
+            "Read source and launch config": 1.684,
+            "Build function catalog": 3.157,
+            "Create compiler": 0.074,
+            "Compile Mech source": 4.32,
+            "Lower and compile Cranelift JIT": 2.037,
+            "Create hosted runtime": 0.068,
+            "Read stdin, execute and publish": 0.679
+          }
+        },
+        "throughput": {
+          "process_ms": 21.815375,
+          "native_compile_ms": 5.855,
+          "native_execution_ms": 0.711,
+          "phases_ms": {
+            "Read source and launch config": 1.672,
+            "Build function catalog": 3.147,
+            "Create compiler": 0.076,
+            "Compile Mech source": 4.292,
+            "Lower and compile Cranelift JIT": 5.855,
+            "Create hosted runtime": 0.077,
+            "Read stdin, execute and publish": 0.711
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 18.030125,
+          "native_compile_ms": 2.02,
+          "native_execution_ms": 0.671,
+          "phases_ms": {
+            "Read source and launch config": 1.651,
+            "Build function catalog": 3.21,
+            "Create compiler": 0.074,
+            "Compile Mech source": 4.297,
+            "Lower and compile Cranelift JIT": 2.02,
+            "Create hosted runtime": 0.068,
+            "Read stdin, execute and publish": 0.671
+          }
+        },
+        "throughput": {
+          "process_ms": 21.93375,
+          "native_compile_ms": 5.826,
+          "native_execution_ms": 0.709,
+          "phases_ms": {
+            "Read source and launch config": 1.687,
+            "Build function catalog": 3.146,
+            "Create compiler": 0.073,
+            "Compile Mech source": 4.293,
+            "Lower and compile Cranelift JIT": 5.826,
+            "Create hosted runtime": 0.079,
+            "Read stdin, execute and publish": 0.709
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 18.011209,
+          "native_compile_ms": 2.025,
+          "native_execution_ms": 0.675,
+          "phases_ms": {
+            "Read source and launch config": 1.7,
+            "Build function catalog": 3.124,
+            "Create compiler": 0.076,
+            "Compile Mech source": 4.301,
+            "Lower and compile Cranelift JIT": 2.025,
+            "Create hosted runtime": 0.063,
+            "Read stdin, execute and publish": 0.675
+          }
+        },
+        "throughput": {
+          "process_ms": 21.772209,
+          "native_compile_ms": 5.795,
+          "native_execution_ms": 0.722,
+          "phases_ms": {
+            "Read source and launch config": 1.683,
+            "Build function catalog": 3.145,
+            "Create compiler": 0.075,
+            "Compile Mech source": 4.302,
+            "Lower and compile Cranelift JIT": 5.795,
+            "Create hosted runtime": 0.08,
+            "Read stdin, execute and publish": 0.722
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 17.923625,
+          "native_compile_ms": 2.032,
+          "native_execution_ms": 0.683,
+          "phases_ms": {
+            "Read source and launch config": 1.69,
+            "Build function catalog": 3.132,
+            "Create compiler": 0.074,
+            "Compile Mech source": 4.285,
+            "Lower and compile Cranelift JIT": 2.032,
+            "Create hosted runtime": 0.064,
+            "Read stdin, execute and publish": 0.683
+          }
+        },
+        "throughput": {
+          "process_ms": 21.826541,
+          "native_compile_ms": 5.787,
+          "native_execution_ms": 0.715,
+          "phases_ms": {
+            "Read source and launch config": 1.698,
+            "Build function catalog": 3.165,
+            "Create compiler": 0.074,
+            "Compile Mech source": 4.291,
+            "Lower and compile Cranelift JIT": 5.787,
+            "Create hosted runtime": 0.075,
+            "Read stdin, execute and publish": 0.715
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 17.951417,
+          "native_compile_ms": 2.05,
+          "native_execution_ms": 0.69,
+          "phases_ms": {
+            "Read source and launch config": 1.653,
+            "Build function catalog": 3.175,
+            "Create compiler": 0.077,
+            "Compile Mech source": 4.277,
+            "Lower and compile Cranelift JIT": 2.05,
+            "Create hosted runtime": 0.069,
+            "Read stdin, execute and publish": 0.69
+          }
+        },
+        "throughput": {
+          "process_ms": 21.770125,
+          "native_compile_ms": 5.779,
+          "native_execution_ms": 0.7,
+          "phases_ms": {
+            "Read source and launch config": 1.677,
+            "Build function catalog": 3.124,
+            "Create compiler": 0.077,
+            "Compile Mech source": 4.289,
+            "Lower and compile Cranelift JIT": 5.779,
+            "Create hosted runtime": 0.076,
+            "Read stdin, execute and publish": 0.7
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 21.760541,
+          "native_compile_ms": 5.838,
+          "native_execution_ms": 0.709,
+          "phases_ms": {
+            "Read source and launch config": 1.68,
+            "Build function catalog": 3.123,
+            "Create compiler": 0.075,
+            "Compile Mech source": 4.289,
+            "Lower and compile Cranelift JIT": 5.838,
+            "Create hosted runtime": 0.076,
+            "Read stdin, execute and publish": 0.709
+          }
+        },
+        "low_latency": {
+          "process_ms": 17.940791,
+          "native_compile_ms": 2.034,
+          "native_execution_ms": 0.674,
+          "phases_ms": {
+            "Read source and launch config": 1.692,
+            "Build function catalog": 3.116,
+            "Create compiler": 0.076,
+            "Compile Mech source": 4.32,
+            "Lower and compile Cranelift JIT": 2.034,
+            "Create hosted runtime": 0.067,
+            "Read stdin, execute and publish": 0.674
+          }
+        }
+      }
+    ],
+    "10000/120": [
+      {
+        "throughput": {
+          "process_ms": 22.463042,
+          "native_compile_ms": 5.783,
+          "native_execution_ms": 1.128,
+          "phases_ms": {
+            "Read source and launch config": 1.642,
+            "Build function catalog": 3.37,
+            "Create compiler": 0.072,
+            "Compile Mech source": 4.363,
+            "Lower and compile Cranelift JIT": 5.783,
+            "Create hosted runtime": 0.077,
+            "Read stdin, execute and publish": 1.128
+          }
+        },
+        "low_latency": {
+          "process_ms": 18.374166,
+          "native_compile_ms": 2.033,
+          "native_execution_ms": 1.111,
+          "phases_ms": {
+            "Read source and launch config": 1.684,
+            "Build function catalog": 3.207,
+            "Create compiler": 0.075,
+            "Compile Mech source": 4.333,
+            "Lower and compile Cranelift JIT": 2.033,
+            "Create hosted runtime": 0.065,
+            "Read stdin, execute and publish": 1.111
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 21.965542,
+          "native_compile_ms": 5.777,
+          "native_execution_ms": 1.14,
+          "phases_ms": {
+            "Read source and launch config": 1.666,
+            "Build function catalog": 3.135,
+            "Create compiler": 0.073,
+            "Compile Mech source": 4.295,
+            "Lower and compile Cranelift JIT": 5.777,
+            "Create hosted runtime": 0.073,
+            "Read stdin, execute and publish": 1.14
+          }
+        },
+        "low_latency": {
+          "process_ms": 18.228125,
+          "native_compile_ms": 2.032,
+          "native_execution_ms": 1.042,
+          "phases_ms": {
+            "Read source and launch config": 1.68,
+            "Build function catalog": 3.123,
+            "Create compiler": 0.074,
+            "Compile Mech source": 4.295,
+            "Lower and compile Cranelift JIT": 2.032,
+            "Create hosted runtime": 0.065,
+            "Read stdin, execute and publish": 1.042
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 18.571667,
+          "native_compile_ms": 2.045,
+          "native_execution_ms": 1.131,
+          "phases_ms": {
+            "Read source and launch config": 1.683,
+            "Build function catalog": 3.183,
+            "Create compiler": 0.079,
+            "Compile Mech source": 4.371,
+            "Lower and compile Cranelift JIT": 2.045,
+            "Create hosted runtime": 0.068,
+            "Read stdin, execute and publish": 1.131
+          }
+        },
+        "throughput": {
+          "process_ms": 21.976042,
+          "native_compile_ms": 5.8,
+          "native_execution_ms": 1.158,
+          "phases_ms": {
+            "Read source and launch config": 1.634,
+            "Build function catalog": 3.132,
+            "Create compiler": 0.076,
+            "Compile Mech source": 4.276,
+            "Lower and compile Cranelift JIT": 5.8,
+            "Create hosted runtime": 0.073,
+            "Read stdin, execute and publish": 1.158
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 18.365584,
+          "native_compile_ms": 2.017,
+          "native_execution_ms": 1.119,
+          "phases_ms": {
+            "Read source and launch config": 1.671,
+            "Build function catalog": 3.155,
+            "Create compiler": 0.075,
+            "Compile Mech source": 4.296,
+            "Lower and compile Cranelift JIT": 2.017,
+            "Create hosted runtime": 0.07,
+            "Read stdin, execute and publish": 1.119
+          }
+        },
+        "throughput": {
+          "process_ms": 22.246583,
+          "native_compile_ms": 5.788,
+          "native_execution_ms": 1.179,
+          "phases_ms": {
+            "Read source and launch config": 1.672,
+            "Build function catalog": 3.176,
+            "Create compiler": 0.076,
+            "Compile Mech source": 4.296,
+            "Lower and compile Cranelift JIT": 5.788,
+            "Create hosted runtime": 0.079,
+            "Read stdin, execute and publish": 1.179
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 18.353958,
+          "native_compile_ms": 2.033,
+          "native_execution_ms": 1.113,
+          "phases_ms": {
+            "Read source and launch config": 1.665,
+            "Build function catalog": 3.151,
+            "Create compiler": 0.075,
+            "Compile Mech source": 4.298,
+            "Lower and compile Cranelift JIT": 2.033,
+            "Create hosted runtime": 0.067,
+            "Read stdin, execute and publish": 1.113
+          }
+        },
+        "throughput": {
+          "process_ms": 22.195166,
+          "native_compile_ms": 5.802,
+          "native_execution_ms": 1.141,
+          "phases_ms": {
+            "Read source and launch config": 1.649,
+            "Build function catalog": 3.136,
+            "Create compiler": 0.081,
+            "Compile Mech source": 4.316,
+            "Lower and compile Cranelift JIT": 5.802,
+            "Create hosted runtime": 0.075,
+            "Read stdin, execute and publish": 1.141
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 22.198583,
+          "native_compile_ms": 5.787,
+          "native_execution_ms": 1.18,
+          "phases_ms": {
+            "Read source and launch config": 1.679,
+            "Build function catalog": 3.14,
+            "Create compiler": 0.075,
+            "Compile Mech source": 4.299,
+            "Lower and compile Cranelift JIT": 5.787,
+            "Create hosted runtime": 0.069,
+            "Read stdin, execute and publish": 1.18
+          }
+        },
+        "low_latency": {
+          "process_ms": 18.262375,
+          "native_compile_ms": 2.035,
+          "native_execution_ms": 1.115,
+          "phases_ms": {
+            "Read source and launch config": 1.653,
+            "Build function catalog": 3.163,
+            "Create compiler": 0.075,
+            "Compile Mech source": 4.285,
+            "Lower and compile Cranelift JIT": 2.035,
+            "Create hosted runtime": 0.068,
+            "Read stdin, execute and publish": 1.115
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 22.099916,
+          "native_compile_ms": 5.795,
+          "native_execution_ms": 1.133,
+          "phases_ms": {
+            "Read source and launch config": 1.679,
+            "Build function catalog": 3.139,
+            "Create compiler": 0.075,
+            "Compile Mech source": 4.306,
+            "Lower and compile Cranelift JIT": 5.795,
+            "Create hosted runtime": 0.074,
+            "Read stdin, execute and publish": 1.133
+          }
+        },
+        "low_latency": {
+          "process_ms": 18.46175,
+          "native_compile_ms": 2.034,
+          "native_execution_ms": 1.024,
+          "phases_ms": {
+            "Read source and launch config": 1.67,
+            "Build function catalog": 3.164,
+            "Create compiler": 0.081,
+            "Compile Mech source": 4.406,
+            "Lower and compile Cranelift JIT": 2.034,
+            "Create hosted runtime": 0.062,
+            "Read stdin, execute and publish": 1.024
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 22.247875,
+          "native_compile_ms": 5.782,
+          "native_execution_ms": 1.161,
+          "phases_ms": {
+            "Read source and launch config": 1.7,
+            "Build function catalog": 3.144,
+            "Create compiler": 0.075,
+            "Compile Mech source": 4.283,
+            "Lower and compile Cranelift JIT": 5.782,
+            "Create hosted runtime": 0.072,
+            "Read stdin, execute and publish": 1.161
+          }
+        },
+        "low_latency": {
+          "process_ms": 18.280375,
+          "native_compile_ms": 2.021,
+          "native_execution_ms": 1.112,
+          "phases_ms": {
+            "Read source and launch config": 1.654,
+            "Build function catalog": 3.173,
+            "Create compiler": 0.076,
+            "Compile Mech source": 4.293,
+            "Lower and compile Cranelift JIT": 2.021,
+            "Create hosted runtime": 0.06,
+            "Read stdin, execute and publish": 1.112
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 18.327375,
+          "native_compile_ms": 2.023,
+          "native_execution_ms": 1.045,
+          "phases_ms": {
+            "Read source and launch config": 1.658,
+            "Build function catalog": 3.17,
+            "Create compiler": 0.075,
+            "Compile Mech source": 4.336,
+            "Lower and compile Cranelift JIT": 2.023,
+            "Create hosted runtime": 0.064,
+            "Read stdin, execute and publish": 1.045
+          }
+        },
+        "throughput": {
+          "process_ms": 22.207292,
+          "native_compile_ms": 5.805,
+          "native_execution_ms": 1.062,
+          "phases_ms": {
+            "Read source and launch config": 1.677,
+            "Build function catalog": 3.137,
+            "Create compiler": 0.077,
+            "Compile Mech source": 4.327,
+            "Lower and compile Cranelift JIT": 5.805,
+            "Create hosted runtime": 0.072,
+            "Read stdin, execute and publish": 1.062
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 18.397208,
+          "native_compile_ms": 2.025,
+          "native_execution_ms": 1.09,
+          "phases_ms": {
+            "Read source and launch config": 1.713,
+            "Build function catalog": 3.108,
+            "Create compiler": 0.074,
+            "Compile Mech source": 4.29,
+            "Lower and compile Cranelift JIT": 2.025,
+            "Create hosted runtime": 0.066,
+            "Read stdin, execute and publish": 1.09
+          }
+        },
+        "throughput": {
+          "process_ms": 22.033958,
+          "native_compile_ms": 5.771,
+          "native_execution_ms": 1.064,
+          "phases_ms": {
+            "Read source and launch config": 1.656,
+            "Build function catalog": 3.157,
+            "Create compiler": 0.073,
+            "Compile Mech source": 4.292,
+            "Lower and compile Cranelift JIT": 5.771,
+            "Create hosted runtime": 0.074,
+            "Read stdin, execute and publish": 1.064
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 22.329375,
+          "native_compile_ms": 5.811,
+          "native_execution_ms": 1.099,
+          "phases_ms": {
+            "Read source and launch config": 1.688,
+            "Build function catalog": 3.14,
+            "Create compiler": 0.079,
+            "Compile Mech source": 4.401,
+            "Lower and compile Cranelift JIT": 5.811,
+            "Create hosted runtime": 0.08,
+            "Read stdin, execute and publish": 1.099
+          }
+        },
+        "low_latency": {
+          "process_ms": 18.35075,
+          "native_compile_ms": 2.036,
+          "native_execution_ms": 1.024,
+          "phases_ms": {
+            "Read source and launch config": 1.646,
+            "Build function catalog": 3.18,
+            "Create compiler": 0.077,
+            "Compile Mech source": 4.284,
+            "Lower and compile Cranelift JIT": 2.036,
+            "Create hosted runtime": 0.067,
+            "Read stdin, execute and publish": 1.024
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 22.22775,
+          "native_compile_ms": 5.783,
+          "native_execution_ms": 1.145,
+          "phases_ms": {
+            "Read source and launch config": 1.68,
+            "Build function catalog": 3.111,
+            "Create compiler": 0.075,
+            "Compile Mech source": 4.296,
+            "Lower and compile Cranelift JIT": 5.783,
+            "Create hosted runtime": 0.078,
+            "Read stdin, execute and publish": 1.145
+          }
+        },
+        "low_latency": {
+          "process_ms": 18.260958,
+          "native_compile_ms": 2.028,
+          "native_execution_ms": 1.053,
+          "phases_ms": {
+            "Read source and launch config": 1.683,
+            "Build function catalog": 3.117,
+            "Create compiler": 0.079,
+            "Compile Mech source": 4.301,
+            "Lower and compile Cranelift JIT": 2.028,
+            "Create hosted runtime": 0.067,
+            "Read stdin, execute and publish": 1.053
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 22.195709,
+          "native_compile_ms": 5.795,
+          "native_execution_ms": 1.08,
+          "phases_ms": {
+            "Read source and launch config": 1.698,
+            "Build function catalog": 3.164,
+            "Create compiler": 0.074,
+            "Compile Mech source": 4.349,
+            "Lower and compile Cranelift JIT": 5.795,
+            "Create hosted runtime": 0.078,
+            "Read stdin, execute and publish": 1.08
+          }
+        },
+        "low_latency": {
+          "process_ms": 18.399208,
+          "native_compile_ms": 2.037,
+          "native_execution_ms": 1.098,
+          "phases_ms": {
+            "Read source and launch config": 1.684,
+            "Build function catalog": 3.131,
+            "Create compiler": 0.076,
+            "Compile Mech source": 4.305,
+            "Lower and compile Cranelift JIT": 2.037,
+            "Create hosted runtime": 0.067,
+            "Read stdin, execute and publish": 1.098
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 18.3385,
+          "native_compile_ms": 2.029,
+          "native_execution_ms": 1.133,
+          "phases_ms": {
+            "Read source and launch config": 1.678,
+            "Build function catalog": 3.14,
+            "Create compiler": 0.073,
+            "Compile Mech source": 4.29,
+            "Lower and compile Cranelift JIT": 2.029,
+            "Create hosted runtime": 0.067,
+            "Read stdin, execute and publish": 1.133
+          }
+        },
+        "throughput": {
+          "process_ms": 22.141583,
+          "native_compile_ms": 5.789,
+          "native_execution_ms": 1.063,
+          "phases_ms": {
+            "Read source and launch config": 1.672,
+            "Build function catalog": 3.145,
+            "Create compiler": 0.073,
+            "Compile Mech source": 4.326,
+            "Lower and compile Cranelift JIT": 5.789,
+            "Create hosted runtime": 0.08,
+            "Read stdin, execute and publish": 1.063
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 18.434625,
+          "native_compile_ms": 2.032,
+          "native_execution_ms": 1.132,
+          "phases_ms": {
+            "Read source and launch config": 1.7,
+            "Build function catalog": 3.116,
+            "Create compiler": 0.078,
+            "Compile Mech source": 4.317,
+            "Lower and compile Cranelift JIT": 2.032,
+            "Create hosted runtime": 0.068,
+            "Read stdin, execute and publish": 1.132
+          }
+        },
+        "throughput": {
+          "process_ms": 22.1905,
+          "native_compile_ms": 5.779,
+          "native_execution_ms": 1.146,
+          "phases_ms": {
+            "Read source and launch config": 1.676,
+            "Build function catalog": 3.158,
+            "Create compiler": 0.074,
+            "Compile Mech source": 4.284,
+            "Lower and compile Cranelift JIT": 5.779,
+            "Create hosted runtime": 0.071,
+            "Read stdin, execute and publish": 1.146
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 22.293542,
+          "native_compile_ms": 5.87,
+          "native_execution_ms": 1.081,
+          "phases_ms": {
+            "Read source and launch config": 1.659,
+            "Build function catalog": 3.162,
+            "Create compiler": 0.076,
+            "Compile Mech source": 4.302,
+            "Lower and compile Cranelift JIT": 5.87,
+            "Create hosted runtime": 0.072,
+            "Read stdin, execute and publish": 1.081
+          }
+        },
+        "low_latency": {
+          "process_ms": 18.313083,
+          "native_compile_ms": 2.015,
+          "native_execution_ms": 1.094,
+          "phases_ms": {
+            "Read source and launch config": 1.686,
+            "Build function catalog": 3.11,
+            "Create compiler": 0.076,
+            "Compile Mech source": 4.283,
+            "Lower and compile Cranelift JIT": 2.015,
+            "Create hosted runtime": 0.066,
+            "Read stdin, execute and publish": 1.094
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 18.380083,
+          "native_compile_ms": 2.025,
+          "native_execution_ms": 1.099,
+          "phases_ms": {
+            "Read source and launch config": 1.66,
+            "Build function catalog": 3.239,
+            "Create compiler": 0.076,
+            "Compile Mech source": 4.361,
+            "Lower and compile Cranelift JIT": 2.025,
+            "Create hosted runtime": 0.064,
+            "Read stdin, execute and publish": 1.099
+          }
+        },
+        "throughput": {
+          "process_ms": 22.06325,
+          "native_compile_ms": 5.797,
+          "native_execution_ms": 1.146,
+          "phases_ms": {
+            "Read source and launch config": 1.663,
+            "Build function catalog": 3.136,
+            "Create compiler": 0.075,
+            "Compile Mech source": 4.285,
+            "Lower and compile Cranelift JIT": 5.797,
+            "Create hosted runtime": 0.074,
+            "Read stdin, execute and publish": 1.146
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 22.171459,
+          "native_compile_ms": 5.76,
+          "native_execution_ms": 1.059,
+          "phases_ms": {
+            "Read source and launch config": 1.647,
+            "Build function catalog": 3.244,
+            "Create compiler": 0.077,
+            "Compile Mech source": 4.304,
+            "Lower and compile Cranelift JIT": 5.76,
+            "Create hosted runtime": 0.076,
+            "Read stdin, execute and publish": 1.059
+          }
+        },
+        "low_latency": {
+          "process_ms": 18.415333,
+          "native_compile_ms": 2.02,
+          "native_execution_ms": 1.111,
+          "phases_ms": {
+            "Read source and launch config": 1.696,
+            "Build function catalog": 3.136,
+            "Create compiler": 0.074,
+            "Compile Mech source": 4.305,
+            "Lower and compile Cranelift JIT": 2.02,
+            "Create hosted runtime": 0.066,
+            "Read stdin, execute and publish": 1.111
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 22.050083,
+          "native_compile_ms": 5.777,
+          "native_execution_ms": 1.066,
+          "phases_ms": {
+            "Read source and launch config": 1.65,
+            "Build function catalog": 3.143,
+            "Create compiler": 0.075,
+            "Compile Mech source": 4.294,
+            "Lower and compile Cranelift JIT": 5.777,
+            "Create hosted runtime": 0.073,
+            "Read stdin, execute and publish": 1.066
+          }
+        },
+        "low_latency": {
+          "process_ms": 18.475042,
+          "native_compile_ms": 2.05,
+          "native_execution_ms": 1.056,
+          "phases_ms": {
+            "Read source and launch config": 1.68,
+            "Build function catalog": 3.128,
+            "Create compiler": 0.078,
+            "Compile Mech source": 4.288,
+            "Lower and compile Cranelift JIT": 2.05,
+            "Create hosted runtime": 0.07,
+            "Read stdin, execute and publish": 1.056
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 18.537042,
+          "native_compile_ms": 2.037,
+          "native_execution_ms": 1.128,
+          "phases_ms": {
+            "Read source and launch config": 1.696,
+            "Build function catalog": 3.139,
+            "Create compiler": 0.075,
+            "Compile Mech source": 4.303,
+            "Lower and compile Cranelift JIT": 2.037,
+            "Create hosted runtime": 0.068,
+            "Read stdin, execute and publish": 1.128
+          }
+        },
+        "throughput": {
+          "process_ms": 22.193708,
+          "native_compile_ms": 5.794,
+          "native_execution_ms": 1.063,
+          "phases_ms": {
+            "Read source and launch config": 1.66,
+            "Build function catalog": 3.144,
+            "Create compiler": 0.076,
+            "Compile Mech source": 4.284,
+            "Lower and compile Cranelift JIT": 5.794,
+            "Create hosted runtime": 0.078,
+            "Read stdin, execute and publish": 1.063
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 22.352792,
+          "native_compile_ms": 5.798,
+          "native_execution_ms": 1.089,
+          "phases_ms": {
+            "Read source and launch config": 1.684,
+            "Build function catalog": 3.151,
+            "Create compiler": 0.075,
+            "Compile Mech source": 4.381,
+            "Lower and compile Cranelift JIT": 5.798,
+            "Create hosted runtime": 0.074,
+            "Read stdin, execute and publish": 1.089
+          }
+        },
+        "low_latency": {
+          "process_ms": 18.341125,
+          "native_compile_ms": 2.034,
+          "native_execution_ms": 1.129,
+          "phases_ms": {
+            "Read source and launch config": 1.677,
+            "Build function catalog": 3.213,
+            "Create compiler": 0.079,
+            "Compile Mech source": 4.287,
+            "Lower and compile Cranelift JIT": 2.034,
+            "Create hosted runtime": 0.066,
+            "Read stdin, execute and publish": 1.129
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 22.309166,
+          "native_compile_ms": 5.777,
+          "native_execution_ms": 1.077,
+          "phases_ms": {
+            "Read source and launch config": 1.68,
+            "Build function catalog": 3.171,
+            "Create compiler": 0.073,
+            "Compile Mech source": 4.285,
+            "Lower and compile Cranelift JIT": 5.777,
+            "Create hosted runtime": 0.074,
+            "Read stdin, execute and publish": 1.077
+          }
+        },
+        "low_latency": {
+          "process_ms": 18.50775,
+          "native_compile_ms": 2.059,
+          "native_execution_ms": 1.108,
+          "phases_ms": {
+            "Read source and launch config": 1.678,
+            "Build function catalog": 3.149,
+            "Create compiler": 0.077,
+            "Compile Mech source": 4.294,
+            "Lower and compile Cranelift JIT": 2.059,
+            "Create hosted runtime": 0.067,
+            "Read stdin, execute and publish": 1.108
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 22.263667,
+          "native_compile_ms": 5.803,
+          "native_execution_ms": 1.103,
+          "phases_ms": {
+            "Read source and launch config": 1.672,
+            "Build function catalog": 3.168,
+            "Create compiler": 0.073,
+            "Compile Mech source": 4.298,
+            "Lower and compile Cranelift JIT": 5.803,
+            "Create hosted runtime": 0.076,
+            "Read stdin, execute and publish": 1.103
+          }
+        },
+        "low_latency": {
+          "process_ms": 18.442208,
+          "native_compile_ms": 2.03,
+          "native_execution_ms": 1.051,
+          "phases_ms": {
+            "Read source and launch config": 1.658,
+            "Build function catalog": 3.211,
+            "Create compiler": 0.075,
+            "Compile Mech source": 4.303,
+            "Lower and compile Cranelift JIT": 2.03,
+            "Create hosted runtime": 0.069,
+            "Read stdin, execute and publish": 1.051
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 22.361583,
+          "native_compile_ms": 5.839,
+          "native_execution_ms": 1.157,
+          "phases_ms": {
+            "Read source and launch config": 1.677,
+            "Build function catalog": 3.165,
+            "Create compiler": 0.077,
+            "Compile Mech source": 4.299,
+            "Lower and compile Cranelift JIT": 5.839,
+            "Create hosted runtime": 0.074,
+            "Read stdin, execute and publish": 1.157
+          }
+        },
+        "low_latency": {
+          "process_ms": 18.480584,
+          "native_compile_ms": 2.026,
+          "native_execution_ms": 1.138,
+          "phases_ms": {
+            "Read source and launch config": 1.728,
+            "Build function catalog": 3.135,
+            "Create compiler": 0.076,
+            "Compile Mech source": 4.277,
+            "Lower and compile Cranelift JIT": 2.026,
+            "Create hosted runtime": 0.07,
+            "Read stdin, execute and publish": 1.138
+          }
+        }
+      }
+    ],
+    "100000/120": [
+      {
+        "low_latency": {
+          "process_ms": 22.544,
+          "native_compile_ms": 2.037,
+          "native_execution_ms": 5.082,
+          "phases_ms": {
+            "Read source and launch config": 1.644,
+            "Build function catalog": 3.208,
+            "Create compiler": 0.08,
+            "Compile Mech source": 4.33,
+            "Lower and compile Cranelift JIT": 2.037,
+            "Create hosted runtime": 0.066,
+            "Read stdin, execute and publish": 5.082
+          }
+        },
+        "throughput": {
+          "process_ms": 26.464,
+          "native_compile_ms": 5.818,
+          "native_execution_ms": 5.114,
+          "phases_ms": {
+            "Read source and launch config": 1.687,
+            "Build function catalog": 3.129,
+            "Create compiler": 0.076,
+            "Compile Mech source": 4.322,
+            "Lower and compile Cranelift JIT": 5.818,
+            "Create hosted runtime": 0.077,
+            "Read stdin, execute and publish": 5.114
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 22.551083,
+          "native_compile_ms": 2.037,
+          "native_execution_ms": 5.047,
+          "phases_ms": {
+            "Read source and launch config": 1.707,
+            "Build function catalog": 3.14,
+            "Create compiler": 0.076,
+            "Compile Mech source": 4.316,
+            "Lower and compile Cranelift JIT": 2.037,
+            "Create hosted runtime": 0.069,
+            "Read stdin, execute and publish": 5.047
+          }
+        },
+        "throughput": {
+          "process_ms": 26.230291,
+          "native_compile_ms": 5.836,
+          "native_execution_ms": 5.112,
+          "phases_ms": {
+            "Read source and launch config": 1.665,
+            "Build function catalog": 3.112,
+            "Create compiler": 0.078,
+            "Compile Mech source": 4.302,
+            "Lower and compile Cranelift JIT": 5.836,
+            "Create hosted runtime": 0.077,
+            "Read stdin, execute and publish": 5.112
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 22.531625,
+          "native_compile_ms": 2.033,
+          "native_execution_ms": 5.138,
+          "phases_ms": {
+            "Read source and launch config": 1.666,
+            "Build function catalog": 3.156,
+            "Create compiler": 0.078,
+            "Compile Mech source": 4.29,
+            "Lower and compile Cranelift JIT": 2.033,
+            "Create hosted runtime": 0.065,
+            "Read stdin, execute and publish": 5.138
+          }
+        },
+        "throughput": {
+          "process_ms": 26.398791,
+          "native_compile_ms": 5.79,
+          "native_execution_ms": 5.102,
+          "phases_ms": {
+            "Read source and launch config": 1.71,
+            "Build function catalog": 3.161,
+            "Create compiler": 0.079,
+            "Compile Mech source": 4.283,
+            "Lower and compile Cranelift JIT": 5.79,
+            "Create hosted runtime": 0.075,
+            "Read stdin, execute and publish": 5.102
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 26.342792,
+          "native_compile_ms": 5.795,
+          "native_execution_ms": 5.1,
+          "phases_ms": {
+            "Read source and launch config": 1.668,
+            "Build function catalog": 3.188,
+            "Create compiler": 0.078,
+            "Compile Mech source": 4.299,
+            "Lower and compile Cranelift JIT": 5.795,
+            "Create hosted runtime": 0.078,
+            "Read stdin, execute and publish": 5.1
+          }
+        },
+        "low_latency": {
+          "process_ms": 22.57275,
+          "native_compile_ms": 2.041,
+          "native_execution_ms": 5.132,
+          "phases_ms": {
+            "Read source and launch config": 1.687,
+            "Build function catalog": 3.135,
+            "Create compiler": 0.076,
+            "Compile Mech source": 4.28,
+            "Lower and compile Cranelift JIT": 2.041,
+            "Create hosted runtime": 0.069,
+            "Read stdin, execute and publish": 5.132
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 26.500167,
+          "native_compile_ms": 5.867,
+          "native_execution_ms": 5.161,
+          "phases_ms": {
+            "Read source and launch config": 1.665,
+            "Build function catalog": 3.158,
+            "Create compiler": 0.082,
+            "Compile Mech source": 4.302,
+            "Lower and compile Cranelift JIT": 5.867,
+            "Create hosted runtime": 0.083,
+            "Read stdin, execute and publish": 5.161
+          }
+        },
+        "low_latency": {
+          "process_ms": 22.588875,
+          "native_compile_ms": 2.031,
+          "native_execution_ms": 5.087,
+          "phases_ms": {
+            "Read source and launch config": 1.682,
+            "Build function catalog": 3.174,
+            "Create compiler": 0.078,
+            "Compile Mech source": 4.292,
+            "Lower and compile Cranelift JIT": 2.031,
+            "Create hosted runtime": 0.063,
+            "Read stdin, execute and publish": 5.087
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 22.500041,
+          "native_compile_ms": 2.034,
+          "native_execution_ms": 5.073,
+          "phases_ms": {
+            "Read source and launch config": 1.658,
+            "Build function catalog": 3.116,
+            "Create compiler": 0.078,
+            "Compile Mech source": 4.318,
+            "Lower and compile Cranelift JIT": 2.034,
+            "Create hosted runtime": 0.067,
+            "Read stdin, execute and publish": 5.073
+          }
+        },
+        "throughput": {
+          "process_ms": 26.107958,
+          "native_compile_ms": 5.785,
+          "native_execution_ms": 5.085,
+          "phases_ms": {
+            "Read source and launch config": 1.637,
+            "Build function catalog": 3.155,
+            "Create compiler": 0.078,
+            "Compile Mech source": 4.29,
+            "Lower and compile Cranelift JIT": 5.785,
+            "Create hosted runtime": 0.066,
+            "Read stdin, execute and publish": 5.085
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 26.201125,
+          "native_compile_ms": 5.772,
+          "native_execution_ms": 5.056,
+          "phases_ms": {
+            "Read source and launch config": 1.647,
+            "Build function catalog": 3.205,
+            "Create compiler": 0.078,
+            "Compile Mech source": 4.305,
+            "Lower and compile Cranelift JIT": 5.772,
+            "Create hosted runtime": 0.074,
+            "Read stdin, execute and publish": 5.056
+          }
+        },
+        "low_latency": {
+          "process_ms": 22.671833,
+          "native_compile_ms": 2.029,
+          "native_execution_ms": 5.083,
+          "phases_ms": {
+            "Read source and launch config": 1.646,
+            "Build function catalog": 3.16,
+            "Create compiler": 0.08,
+            "Compile Mech source": 4.323,
+            "Lower and compile Cranelift JIT": 2.029,
+            "Create hosted runtime": 0.068,
+            "Read stdin, execute and publish": 5.083
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 26.286208,
+          "native_compile_ms": 5.79,
+          "native_execution_ms": 5.022,
+          "phases_ms": {
+            "Read source and launch config": 1.695,
+            "Build function catalog": 3.165,
+            "Create compiler": 0.076,
+            "Compile Mech source": 4.347,
+            "Lower and compile Cranelift JIT": 5.79,
+            "Create hosted runtime": 0.08,
+            "Read stdin, execute and publish": 5.022
+          }
+        },
+        "low_latency": {
+          "process_ms": 22.478458,
+          "native_compile_ms": 2.031,
+          "native_execution_ms": 5.074,
+          "phases_ms": {
+            "Read source and launch config": 1.678,
+            "Build function catalog": 3.104,
+            "Create compiler": 0.073,
+            "Compile Mech source": 4.316,
+            "Lower and compile Cranelift JIT": 2.031,
+            "Create hosted runtime": 0.07,
+            "Read stdin, execute and publish": 5.074
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 26.438166,
+          "native_compile_ms": 5.83,
+          "native_execution_ms": 5.085,
+          "phases_ms": {
+            "Read source and launch config": 1.668,
+            "Build function catalog": 3.183,
+            "Create compiler": 0.079,
+            "Compile Mech source": 4.306,
+            "Lower and compile Cranelift JIT": 5.83,
+            "Create hosted runtime": 0.083,
+            "Read stdin, execute and publish": 5.085
+          }
+        },
+        "low_latency": {
+          "process_ms": 22.540792,
+          "native_compile_ms": 2.039,
+          "native_execution_ms": 5.1,
+          "phases_ms": {
+            "Read source and launch config": 1.699,
+            "Build function catalog": 3.124,
+            "Create compiler": 0.077,
+            "Compile Mech source": 4.292,
+            "Lower and compile Cranelift JIT": 2.039,
+            "Create hosted runtime": 0.067,
+            "Read stdin, execute and publish": 5.1
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 22.61525,
+          "native_compile_ms": 2.067,
+          "native_execution_ms": 5.06,
+          "phases_ms": {
+            "Read source and launch config": 1.698,
+            "Build function catalog": 3.147,
+            "Create compiler": 0.074,
+            "Compile Mech source": 4.291,
+            "Lower and compile Cranelift JIT": 2.067,
+            "Create hosted runtime": 0.07,
+            "Read stdin, execute and publish": 5.06
+          }
+        },
+        "throughput": {
+          "process_ms": 26.515334,
+          "native_compile_ms": 5.809,
+          "native_execution_ms": 5.069,
+          "phases_ms": {
+            "Read source and launch config": 1.681,
+            "Build function catalog": 3.197,
+            "Create compiler": 0.079,
+            "Compile Mech source": 4.311,
+            "Lower and compile Cranelift JIT": 5.809,
+            "Create hosted runtime": 0.081,
+            "Read stdin, execute and publish": 5.069
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 26.382875,
+          "native_compile_ms": 5.809,
+          "native_execution_ms": 5.094,
+          "phases_ms": {
+            "Read source and launch config": 1.661,
+            "Build function catalog": 3.18,
+            "Create compiler": 0.084,
+            "Compile Mech source": 4.312,
+            "Lower and compile Cranelift JIT": 5.809,
+            "Create hosted runtime": 0.079,
+            "Read stdin, execute and publish": 5.094
+          }
+        },
+        "low_latency": {
+          "process_ms": 22.544375,
+          "native_compile_ms": 2.041,
+          "native_execution_ms": 5.129,
+          "phases_ms": {
+            "Read source and launch config": 1.683,
+            "Build function catalog": 3.162,
+            "Create compiler": 0.079,
+            "Compile Mech source": 4.311,
+            "Lower and compile Cranelift JIT": 2.041,
+            "Create hosted runtime": 0.073,
+            "Read stdin, execute and publish": 5.129
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 26.304333,
+          "native_compile_ms": 5.79,
+          "native_execution_ms": 5.083,
+          "phases_ms": {
+            "Read source and launch config": 1.7,
+            "Build function catalog": 3.141,
+            "Create compiler": 0.076,
+            "Compile Mech source": 4.293,
+            "Lower and compile Cranelift JIT": 5.79,
+            "Create hosted runtime": 0.079,
+            "Read stdin, execute and publish": 5.083
+          }
+        },
+        "low_latency": {
+          "process_ms": 22.4685,
+          "native_compile_ms": 2.015,
+          "native_execution_ms": 5.05,
+          "phases_ms": {
+            "Read source and launch config": 1.684,
+            "Build function catalog": 3.128,
+            "Create compiler": 0.078,
+            "Compile Mech source": 4.286,
+            "Lower and compile Cranelift JIT": 2.015,
+            "Create hosted runtime": 0.069,
+            "Read stdin, execute and publish": 5.05
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 26.526667,
+          "native_compile_ms": 5.783,
+          "native_execution_ms": 5.153,
+          "phases_ms": {
+            "Read source and launch config": 1.679,
+            "Build function catalog": 3.146,
+            "Create compiler": 0.081,
+            "Compile Mech source": 4.363,
+            "Lower and compile Cranelift JIT": 5.783,
+            "Create hosted runtime": 0.081,
+            "Read stdin, execute and publish": 5.153
+          }
+        },
+        "low_latency": {
+          "process_ms": 22.706375,
+          "native_compile_ms": 2.036,
+          "native_execution_ms": 5.056,
+          "phases_ms": {
+            "Read source and launch config": 1.688,
+            "Build function catalog": 3.219,
+            "Create compiler": 0.075,
+            "Compile Mech source": 4.313,
+            "Lower and compile Cranelift JIT": 2.036,
+            "Create hosted runtime": 0.065,
+            "Read stdin, execute and publish": 5.056
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 26.344375,
+          "native_compile_ms": 5.84,
+          "native_execution_ms": 5.099,
+          "phases_ms": {
+            "Read source and launch config": 1.663,
+            "Build function catalog": 3.166,
+            "Create compiler": 0.079,
+            "Compile Mech source": 4.293,
+            "Lower and compile Cranelift JIT": 5.84,
+            "Create hosted runtime": 0.078,
+            "Read stdin, execute and publish": 5.099
+          }
+        },
+        "low_latency": {
+          "process_ms": 22.625083,
+          "native_compile_ms": 2.033,
+          "native_execution_ms": 5.113,
+          "phases_ms": {
+            "Read source and launch config": 1.671,
+            "Build function catalog": 3.169,
+            "Create compiler": 0.078,
+            "Compile Mech source": 4.3,
+            "Lower and compile Cranelift JIT": 2.033,
+            "Create hosted runtime": 0.069,
+            "Read stdin, execute and publish": 5.113
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 22.584041,
+          "native_compile_ms": 2.024,
+          "native_execution_ms": 5.113,
+          "phases_ms": {
+            "Read source and launch config": 1.678,
+            "Build function catalog": 3.156,
+            "Create compiler": 0.08,
+            "Compile Mech source": 4.302,
+            "Lower and compile Cranelift JIT": 2.024,
+            "Create hosted runtime": 0.062,
+            "Read stdin, execute and publish": 5.113
+          }
+        },
+        "throughput": {
+          "process_ms": 26.535125,
+          "native_compile_ms": 5.794,
+          "native_execution_ms": 5.186,
+          "phases_ms": {
+            "Read source and launch config": 1.67,
+            "Build function catalog": 3.163,
+            "Create compiler": 0.083,
+            "Compile Mech source": 4.324,
+            "Lower and compile Cranelift JIT": 5.794,
+            "Create hosted runtime": 0.073,
+            "Read stdin, execute and publish": 5.186
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 26.46125,
+          "native_compile_ms": 5.796,
+          "native_execution_ms": 5.219,
+          "phases_ms": {
+            "Read source and launch config": 1.655,
+            "Build function catalog": 3.144,
+            "Create compiler": 0.079,
+            "Compile Mech source": 4.303,
+            "Lower and compile Cranelift JIT": 5.796,
+            "Create hosted runtime": 0.072,
+            "Read stdin, execute and publish": 5.219
+          }
+        },
+        "low_latency": {
+          "process_ms": 22.443375,
+          "native_compile_ms": 2.01,
+          "native_execution_ms": 5.072,
+          "phases_ms": {
+            "Read source and launch config": 1.675,
+            "Build function catalog": 3.138,
+            "Create compiler": 0.083,
+            "Compile Mech source": 4.309,
+            "Lower and compile Cranelift JIT": 2.01,
+            "Create hosted runtime": 0.067,
+            "Read stdin, execute and publish": 5.072
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 22.616458,
+          "native_compile_ms": 2.03,
+          "native_execution_ms": 5.057,
+          "phases_ms": {
+            "Read source and launch config": 1.685,
+            "Build function catalog": 3.189,
+            "Create compiler": 0.081,
+            "Compile Mech source": 4.287,
+            "Lower and compile Cranelift JIT": 2.03,
+            "Create hosted runtime": 0.073,
+            "Read stdin, execute and publish": 5.057
+          }
+        },
+        "throughput": {
+          "process_ms": 26.3675,
+          "native_compile_ms": 5.811,
+          "native_execution_ms": 5.083,
+          "phases_ms": {
+            "Read source and launch config": 1.688,
+            "Build function catalog": 3.123,
+            "Create compiler": 0.076,
+            "Compile Mech source": 4.286,
+            "Lower and compile Cranelift JIT": 5.811,
+            "Create hosted runtime": 0.078,
+            "Read stdin, execute and publish": 5.083
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 26.322917,
+          "native_compile_ms": 5.831,
+          "native_execution_ms": 5.107,
+          "phases_ms": {
+            "Read source and launch config": 1.669,
+            "Build function catalog": 3.143,
+            "Create compiler": 0.076,
+            "Compile Mech source": 4.286,
+            "Lower and compile Cranelift JIT": 5.831,
+            "Create hosted runtime": 0.075,
+            "Read stdin, execute and publish": 5.107
+          }
+        },
+        "low_latency": {
+          "process_ms": 22.507042,
+          "native_compile_ms": 2.029,
+          "native_execution_ms": 5.11,
+          "phases_ms": {
+            "Read source and launch config": 1.662,
+            "Build function catalog": 3.167,
+            "Create compiler": 0.074,
+            "Compile Mech source": 4.302,
+            "Lower and compile Cranelift JIT": 2.029,
+            "Create hosted runtime": 0.065,
+            "Read stdin, execute and publish": 5.11
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 22.543291,
+          "native_compile_ms": 2.029,
+          "native_execution_ms": 5.08,
+          "phases_ms": {
+            "Read source and launch config": 1.658,
+            "Build function catalog": 3.177,
+            "Create compiler": 0.075,
+            "Compile Mech source": 4.293,
+            "Lower and compile Cranelift JIT": 2.029,
+            "Create hosted runtime": 0.062,
+            "Read stdin, execute and publish": 5.08
+          }
+        },
+        "throughput": {
+          "process_ms": 26.270125,
+          "native_compile_ms": 5.798,
+          "native_execution_ms": 5.024,
+          "phases_ms": {
+            "Read source and launch config": 1.695,
+            "Build function catalog": 3.146,
+            "Create compiler": 0.076,
+            "Compile Mech source": 4.294,
+            "Lower and compile Cranelift JIT": 5.798,
+            "Create hosted runtime": 0.077,
+            "Read stdin, execute and publish": 5.024
+          }
+        }
+      },
+      {
+        "low_latency": {
+          "process_ms": 22.380125,
+          "native_compile_ms": 2.013,
+          "native_execution_ms": 5.037,
+          "phases_ms": {
+            "Read source and launch config": 1.662,
+            "Build function catalog": 3.147,
+            "Create compiler": 0.08,
+            "Compile Mech source": 4.286,
+            "Lower and compile Cranelift JIT": 2.013,
+            "Create hosted runtime": 0.065,
+            "Read stdin, execute and publish": 5.037
+          }
+        },
+        "throughput": {
+          "process_ms": 26.278375,
+          "native_compile_ms": 5.786,
+          "native_execution_ms": 5.013,
+          "phases_ms": {
+            "Read source and launch config": 1.679,
+            "Build function catalog": 3.208,
+            "Create compiler": 0.076,
+            "Compile Mech source": 4.3,
+            "Lower and compile Cranelift JIT": 5.786,
+            "Create hosted runtime": 0.083,
+            "Read stdin, execute and publish": 5.013
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 26.277708,
+          "native_compile_ms": 5.785,
+          "native_execution_ms": 4.968,
+          "phases_ms": {
+            "Read source and launch config": 1.691,
+            "Build function catalog": 3.149,
+            "Create compiler": 0.072,
+            "Compile Mech source": 4.268,
+            "Lower and compile Cranelift JIT": 5.785,
+            "Create hosted runtime": 0.082,
+            "Read stdin, execute and publish": 4.968
+          }
+        },
+        "low_latency": {
+          "process_ms": 27.256125,
+          "native_compile_ms": 2.169,
+          "native_execution_ms": 8.755,
+          "phases_ms": {
+            "Read source and launch config": 1.787,
+            "Build function catalog": 3.368,
+            "Create compiler": 0.083,
+            "Compile Mech source": 4.506,
+            "Lower and compile Cranelift JIT": 2.169,
+            "Create hosted runtime": 0.072,
+            "Read stdin, execute and publish": 8.755
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 34.281167,
+          "native_compile_ms": 6.71,
+          "native_execution_ms": 7.21,
+          "phases_ms": {
+            "Read source and launch config": 1.77,
+            "Build function catalog": 3.57,
+            "Create compiler": 0.19,
+            "Compile Mech source": 6.799,
+            "Lower and compile Cranelift JIT": 6.71,
+            "Create hosted runtime": 0.088,
+            "Read stdin, execute and publish": 7.21
+          }
+        },
+        "low_latency": {
+          "process_ms": 22.948167,
+          "native_compile_ms": 2.026,
+          "native_execution_ms": 5.574,
+          "phases_ms": {
+            "Read source and launch config": 1.688,
+            "Build function catalog": 3.146,
+            "Create compiler": 0.077,
+            "Compile Mech source": 4.296,
+            "Lower and compile Cranelift JIT": 2.026,
+            "Create hosted runtime": 0.066,
+            "Read stdin, execute and publish": 5.574
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 28.30025,
+          "native_compile_ms": 6.104,
+          "native_execution_ms": 5.403,
+          "phases_ms": {
+            "Read source and launch config": 1.772,
+            "Build function catalog": 3.264,
+            "Create compiler": 0.084,
+            "Compile Mech source": 4.66,
+            "Lower and compile Cranelift JIT": 6.104,
+            "Create hosted runtime": 0.079,
+            "Read stdin, execute and publish": 5.403
+          }
+        },
+        "low_latency": {
+          "process_ms": 22.632708,
+          "native_compile_ms": 2.037,
+          "native_execution_ms": 5.062,
+          "phases_ms": {
+            "Read source and launch config": 1.665,
+            "Build function catalog": 3.156,
+            "Create compiler": 0.077,
+            "Compile Mech source": 4.328,
+            "Lower and compile Cranelift JIT": 2.037,
+            "Create hosted runtime": 0.071,
+            "Read stdin, execute and publish": 5.062
+          }
+        }
+      },
+      {
+        "throughput": {
+          "process_ms": 26.287292,
+          "native_compile_ms": 5.802,
+          "native_execution_ms": 5.09,
+          "phases_ms": {
+            "Read source and launch config": 1.656,
+            "Build function catalog": 3.123,
+            "Create compiler": 0.076,
+            "Compile Mech source": 4.363,
+            "Lower and compile Cranelift JIT": 5.802,
+            "Create hosted runtime": 0.072,
+            "Read stdin, execute and publish": 5.09
+          }
+        },
+        "low_latency": {
+          "process_ms": 22.602209,
+          "native_compile_ms": 2.028,
+          "native_execution_ms": 5.103,
+          "phases_ms": {
+            "Read source and launch config": 1.664,
+            "Build function catalog": 3.178,
+            "Create compiler": 0.077,
+            "Compile Mech source": 4.363,
+            "Lower and compile Cranelift JIT": 2.028,
+            "Create hosted runtime": 0.068,
+            "Read stdin, execute and publish": 5.103
+          }
+        }
+      }
+    ]
+  }
+}

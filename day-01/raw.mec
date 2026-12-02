@@ -4,20 +4,13 @@
 +> @input := cli/stdin
 +> @output := cli/stdout
 
-parse-id(id<string>) => (value<i64>) :=
-  negative := id[1u64] == "-"
-  digits := (negative? | true => id[2u64..=sequence/length(id)] | false => id)
-  n := number/parse-u64(digits)
-  offset<i64> := (negative? | true => n - 1u64 | false => n)
-  value := (negative? | true => -1i64 - offset | false => offset).
-
-keys := text/lines(@input/text)
-by-key := sequence/sort-indices([0u64 | key <- keys], "asc", keys, "asc")
-sorted := [keys[i] | i <- by-key]
-bins := [sorted[1], [sorted[i] | i <- 2u64..=sequence/length(sorted), sorted[i] != sorted[i - 1u64]]]
-counts := [sequence/length([key | key <- keys, key == bin]) | bin <- bins]
-order := sequence/sort-indices(counts, "desc", bins, "asc")
-top-ids := [parse-id(bins[order[i]]) | i <- 1u64..=3u64]
-answer := top-ids[1] * top-ids[2] * top-ids[3]
+keys<[u64?]> := text/lines(@input/text)
+ids := [entry.2 | key <- keys, entry := (key? | id => (true,id) | * => (false,0u64)), entry.1]
+unique<{u64}> := ids
+bins := [id | id <- unique]
+counts := [sequence/length([id | id <- ids, id == bin]) | bin <- bins]
+order := sequence/sort-indices(counts, "desc", number/format(bins, 0u64), "asc")
+top := bins[order[1u64..=3u64]]
+answer := top[1] * top[2] * top[3]
 
 @output/line <- number/format(answer, 0u64)

@@ -24,8 +24,7 @@ class ResidentLimit(Exception):
 
 
 def workload(entries, distinct):
-    first_key = -(distinct // 2)
-    keys = list(range(first_key, first_key + distinct))
+    keys = list(range(100, 100 + distinct))
     random = Random(2026)
     numbers = keys + [random.choice(keys) for _ in range(entries - distinct)]
     payload = ("\n".join(map(str, numbers)) + "\n").encode()
@@ -38,8 +37,8 @@ def workload(entries, distinct):
     for key in winners:
         value = int(key)
         answer *= value
-        if abs(value) > 2**53 or abs(answer) > 2**53:
-            raise ValueError("the selected IDs or their product exceed Lua's exact integer range")
+        if answer > 2**64 - 1:
+            raise ValueError("the selected ID product exceeds u64")
     return payload, str(answer).encode()
 
 
@@ -178,9 +177,13 @@ def verify_fixtures(commands):
         (sample.rstrip(b"\n"), b"186276"),
         (prefix + b"11\n", b"385"),
         (prefix + b"13\n", b"455"),
-        (b"9\n5\n-4\n9\n5\n9\n2\n-4\n9\n5\n", b"-180"),
+        (b"9\n5\n-4\n9\n5\n9\n2\n-4\n9\n5\n", b"90"),
         (b"2\n3\n10\n11\n", b"220"),
-        (b"-9\n10\n0\n", b"0"),
+        (b"9\n10\n0\n", b"0"),
+        (b"007\n7\n11\n11\n5\n005\n5\n7\n0\n0007\nbad\nbad\nbad\nbad\n"
+         b"\n-7\n+7\n 7\n7 \n18446744073709551616\n", b"385"),
+        (b"18446744073709551615\n1\n0\n", b"0"),
+        (b"9007199254740993\n2\n1\n", b"18014398509481986"),
     ]
     for payload, expected in fixtures:
         for command in commands.values():

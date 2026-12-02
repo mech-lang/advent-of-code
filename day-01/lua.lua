@@ -1,21 +1,31 @@
 local input = assert(io.read("*a"))
-local histogram = {}
+local max_id = "18446744073709551615"
+local ids, counts = {}, {}
 
-for key in input:gmatch("[^\r\n]+") do
-    histogram[key] = (histogram[key] or 0) + 1
+for line, newline in input:gmatch("([^\n]+)(\n?)") do
+    if newline == "\n" then line = line:gsub("\r$", "") end
+    local id = line:match("^0*(%d+)$")
+    if id and (#id < #max_id or (#id == #max_id and id <= max_id)) then
+        if counts[id] == nil then
+            ids[#ids + 1] = id
+            counts[id] = 0
+        end
+        counts[id] = counts[id] + 1
+    end
 end
 
-local ids = {}
-for id in pairs(histogram) do
-    ids[#ids + 1] = id
-end
 table.sort(ids, function(left, right)
-    if histogram[left] == histogram[right] then return left < right end
-    return histogram[left] > histogram[right]
+    if counts[left] == counts[right] then return left < right end
+    return counts[left] > counts[right]
 end)
 
 assert(#ids >= 3, "expected at least three distinct IDs")
-local product = 1
-for i = 1, 3 do product = product * assert(tonumber(ids[i])) end
-io.write(string.format("%.0f\n", product == 0 and 0 or product))
+local product = 1ULL
+for i = 1, 3 do
+    local n = 0ULL
+    for j = 1, #ids[i] do n = n * 10ULL + (ids[i]:byte(j) - 48) end
+    assert(n == 0ULL or product <= 18446744073709551615ULL / n, "ID product exceeds u64")
+    product = product * n
+end
+io.write((tostring(product):gsub("ULL$", "")), "\n")
 assert(io.flush())

@@ -1,41 +1,40 @@
-local function sort_indices(primary, keys, descending)
-    local order = {}
-    for i = 1, #primary do order[i] = i end
-    table.sort(order, function(left, right)
-        if primary[left] ~= primary[right] then
-            if descending then return primary[left] > primary[right] end
-            return primary[left] < primary[right]
+local input = assert(io.read("*a"))
+local max_id = "18446744073709551615"
+local ids, counts = {}, {}
+local keys = {}
+
+for line, newline in input:gmatch("([^\n]+)(\n?)") do
+    if newline == "\n" then line = line:gsub("\r$", "") end
+    local id = line:match("^0*(%d+)$")
+    if id and (#id < #max_id or (#id == #max_id and id <= max_id)) then
+        if counts[id] == nil then
+            ids[#ids + 1] = id
+            counts[id] = 0
         end
-        if keys[left] ~= keys[right] then return keys[left] < keys[right] end
-        return left < right
-    end)
-    return order
+        keys[#keys + 1] = id
+    end
 end
 
-local input = assert(io.read("*a"))
-local keys, zeros = {}, {}
-for key in input:gmatch("[^\r\n]+") do
-    keys[#keys + 1] = key
-    zeros[#zeros + 1] = 0
-end
-local by_key = sort_indices(zeros, keys, false)
-local sorted = {}
-for i = 1, #by_key do sorted[i] = keys[by_key[i]] end
-local bins = {}
-for i = 1, #sorted do
-    if i == 1 or sorted[i] ~= sorted[i - 1] then bins[#bins + 1] = sorted[i] end
-end
-local counts = {}
-for i = 1, #bins do
-    local bin, count = bins[i], 0
-    for j = 1, #keys do
-        if keys[j] == bin then count = count + 1 end
+for _, bin in ipairs(ids) do
+    local count = 0
+    for _, key in ipairs(keys) do
+        if key == bin then count = count + 1 end
     end
-    counts[i] = count
+    counts[bin] = count
 end
-assert(#bins >= 3, "expected at least three distinct integers")
-local order = sort_indices(counts, bins, true)
-local product = 1
-for i = 1, 3 do product = product * assert(tonumber(bins[order[i]])) end
-io.write(string.format("%.0f\n", product == 0 and 0 or product))
+
+table.sort(ids, function(left, right)
+    if counts[left] == counts[right] then return left < right end
+    return counts[left] > counts[right]
+end)
+
+assert(#ids >= 3, "expected at least three distinct IDs")
+local product = 1ULL
+for i = 1, 3 do
+    local n = 0ULL
+    for j = 1, #ids[i] do n = n * 10ULL + (ids[i]:byte(j) - 48) end
+    assert(n == 0ULL or product <= 18446744073709551615ULL / n, "ID product exceeds u64")
+    product = product * n
+end
+io.write((tostring(product):gsub("ULL$", "")), "\n")
 assert(io.flush())

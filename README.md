@@ -11,11 +11,16 @@ distinct IDs.
 - [Raw Mech](day-01/raw.mec) finds the distinct keys and counts the matching entries with a comprehension.
 - [Library solution](day-01/library.mec) uses `map/histogram` and `sequence/sort-indices`.
 
-Both programs read all of stdin through EOF and split the text into lines. Use
-one canonical decimal integer per line. The programs use the lines as histogram
-keys and parse the three winning IDs for signed 64-bit multiplication. Equal
-counts are ordered by the decimal text of the ID. The published example and
-puzzle input each have an unambiguous set of three winners.
+Both programs read stdin through EOF. The declaration
+`keys<[u64?]> := text/lines(@input/text)` parses one unsigned decimal ID per
+line. A malformed or out-of-range line becomes `_` and is skipped when counting.
+`007` and `7` count as the same ID, and zero is a valid ID. The product must fit
+in a `u64`. Equal counts are ordered by the canonical decimal text of the ID.
+The published example and puzzle input each have an unambiguous set of three winners.
+
+Raw Mech converts the valid IDs to a set to find the bins. The library version
+formats valid IDs as decimal text because `map/histogram` currently takes
+string keys. It converts the three selected labels back to numbers for multiplication.
 
 ### Build
 
@@ -69,13 +74,11 @@ comparison work and turn duration to `"unlimited"`.
 
 ### Benchmark
 
-The raw solver has two reference implementations in each language. One
-expresses the same algorithm as the Mech source. It sorts indices by key,
-gathers the ordered keys, takes adjacent distinct values, counts matches for
-each bin, sorts by descending count with ascending key as the tiebreaker, and
-multiplies the three selected IDs. Rust borrows line slices. Lua uses its own
-string and table representations. The Mech compiler can fuse the filtered
-counts and group repeated sort keys. [Raw Mech](day-01/raw.mec),
+The raw Mech, Rust and Lua programs collect distinct IDs, scan the input for
+each bin, rank by descending count and ascending decimal label, then multiply
+the three selected IDs. Rust stores unsigned integers. LuaJIT keeps canonical
+decimal keys and uses unsigned 64-bit arithmetic for the product.
+[Raw Mech](day-01/raw.mec),
 [raw Rust](day-01/raw.rs), [raw Lua](day-01/raw.lua)
 
 The other reference builds a hash table in one pass, then ranks the IDs by count.
@@ -84,13 +87,12 @@ reports both denominators. AOT uses release Rust, JIT uses LuaJIT `-jon`, and
 the resident interpreter uses LuaJIT `-joff`. A ratio of 1.00× is equal elapsed
 time. [Hash-table Rust](day-01/rust.rs), [hash-table Lua](day-01/lua.lua)
 
-Each trial receives the same immutable bytes through stdin. Every fixture
-contains canonical decimal strings and has an exactly representable product
-in all three languages. The harness checks the line count, cardinality and
+Each trial receives the same immutable bytes through stdin. Timed fixtures
+contain unsigned decimal IDs. The harness checks the line count, cardinality and
 answer, prints the SHA-256 of the input, and requires a successful exit and one
-exact answer line. Eight untimed checks cover the published example, CRLF,
-a missing final newline, negative and zero products, a tie at third place,
-and two inputs whose final ID changes the winning set.
+exact answer line. Eleven untimed checks cover the published example, CRLF,
+a missing final newline, zero, a tie at third place, a last-line change in the
+winning set, decimal aliases, malformed and out-of-range IDs, and exact 64-bit arithmetic.
 The interpreter runs the production `mech run --quiet` command with read access
 to its source file and the explicit stdin/stdout grants. [Benchmark script](day-01/benchmark.py)
 

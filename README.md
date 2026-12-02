@@ -26,10 +26,10 @@ Each pair names a column and its direction.
 
 ### Build
 
-The optimized compiler is on `codex/v04-sequence-comprehensions`, based on
-`a225dd875f` from the v0.4 integration PR. The original integration
-measurements used `b195551e26`. On Apple Silicon the following flags allow
-an unused import in vendored Cranelift. [Mech #1001](https://github.com/mech-lang/mech/pull/1001)
+The optimized compiler is on `codex/v04-sequence-comprehensions`. It includes
+v0.4 integration commit `0d151c09d4`. The timing receipts identify the compiler
+used for each comparison. On Apple Silicon the following flags allow an unused
+import in vendored Cranelift. [Mech #1001](https://github.com/mech-lang/mech/pull/1001)
 
 ```sh
 CARGO_PROFILE_DEV_DEBUG=0 RUSTFLAGS='-D warnings -A unused-imports' \

@@ -7,7 +7,7 @@ from pathlib import Path
 from random import Random
 from statistics import median
 
-from benchmark import DAY, ROOT, interpreted_command, stdin_to_answer, verify_fixtures, workload
+from benchmark import DAY, ROOT, interpreted_command, stdin_to_answer, timed_run, verify_fixtures, workload
 
 
 def commands(paths):
@@ -32,6 +32,8 @@ def main():
     parser.add_argument("--revisions", nargs=2, metavar=("PREVIOUS", "CURRENT"))
     parser.add_argument("--case", action="append", nargs=2, type=int, metavar=("LINES", "DISTINCT"))
     parser.add_argument("--rounds", type=int, default=64)
+    parser.add_argument("--whole-process", action="store_true",
+                        help="measure launch through exit instead of stdin to answer")
     parser.add_argument("--samples", type=Path, required=True)
     args = parser.parse_args()
     cases = [tuple(case) for case in args.case] if args.case else [(10, 4), (100, 4), (1000, 4), (1000, 120), (100000, 120)]
@@ -42,11 +44,12 @@ def main():
     for runners in builds.values():
         verify_fixtures(runners)
     inputs = {case: workload(*case) for case in cases}
+    measure = timed_run if args.whole_process else stdin_to_answer
     pairs = {(case, mode): [] for case in cases for mode in builds["current"]}
     for case, mode in pairs:
         for _ in range(3):
             for runners in builds.values():
-                stdin_to_answer(runners[mode], *inputs[case])
+                measure(runners[mode], *inputs[case])
 
     rng = Random(2026)
     order = list(pairs)
@@ -55,7 +58,7 @@ def main():
         for case, mode in order:
             versions = list(builds)
             rng.shuffle(versions)
-            times = {v: stdin_to_answer(builds[v][mode], *inputs[case]) for v in versions}
+            times = {v: measure(builds[v][mode], *inputs[case]) for v in versions}
             pairs[case, mode].append({"first": versions[0], **times})
 
     files = {"day-01/" + name: file_digest(DAY / name) for name in (
@@ -84,7 +87,7 @@ def main():
                   f"  paired change {change * 1000:+.1f} us")
 
     args.samples.write_text(json.dumps(dict(
-        timer="stdin_to_answer", rounds=args.rounds, warmups=3, shuffle_seed=2026, platform=platform.platform(),
+        timer=measure.__name__, rounds=args.rounds, warmups=3, shuffle_seed=2026, platform=platform.platform(),
         revisions=args.revisions, commands=invocations, file_sha256=files, cases=rows,
     ), indent=2) + "\n")
 

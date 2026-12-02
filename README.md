@@ -212,6 +212,53 @@ The full puzzle input returned `208811148` in all three Mech modes. The
 benchmarks used explicit unlimited work settings and required every timed
 process to publish the expected answer.
 
+### Reusing the compiled source artifact
+
+Compiler `94b0af772a` checks resource writes against the artifact it will run.
+The previous compiler built an additional artifact for the check. Both versions
+emitted identical Day 1 bytecode, and the comparison used the same AOT
+executable in both arms. The actual stdin read still occurs during execution.
+
+Compared with `aed67882f9`, median source compilation fell by about 0.10 ms
+at 10, 1,000, and 10,000 lines. Another 48 paired launches per input size at
+10, 100, and 1,000 lines found changes of −0.097 to −0.100 ms for source
+and −0.005 to −0.046 ms when running identical bytecode.
+[Hosted phase samples](day-01/benchmarks/single-artifact-hosted-phases.json),
+[source and bytecode samples](day-01/benchmarks/single-artifact-source-startup-controls.json)
+
+The initial paired launch run measured the candidate about 0.7 ms slower
+in JIT and 1.0 ms slower in interpretation. A 64-pair repeat at 10, 100,
+and 1,000 lines found JIT changes of −0.157 to −0.126 ms, interpreted changes
+of −0.109 to −0.013 ms, and fixed-AOT changes of −0.185 to +0.062 ms.
+[Initial launch pairs](day-01/benchmarks/single-artifact-paired-launch.json),
+[short-launch repeat](day-01/benchmarks/single-artifact-paired-launch-short-recheck.json),
+[paired input response](day-01/benchmarks/single-artifact-paired-response.json)
+
+Each ratio is the Mech median divided by the median of the corresponding
+raw reference. The JIT comparison uses LuaJIT `-jon` and the interpreted
+comparison uses `-joff`. Launch covers process start through exit. Input
+response begins when the harness releases the rest of stdin after the
+solver reads the first byte and ends when the answer line arrives. The
+archives include absolute times and the one-pass hash references. On Apple
+M1, there were 32 shuffled rounds per synthetic case and 24 on the actual
+input. Every timed solver produced the expected answer, including
+`208811148` on the full puzzle input.
+[Launch samples](day-01/benchmarks/single-artifact-launch.json),
+[input-response samples](day-01/benchmarks/single-artifact-response.json),
+[puzzle input launch samples](day-01/benchmarks/single-artifact-input-launch.json),
+[puzzle input response samples](day-01/benchmarks/single-artifact-input-response.json)
+
+| Lines | IDs | AOT launch vs Rust | JIT launch vs Lua on | Interpreted launch vs Lua off | AOT response vs Rust | JIT response vs Lua on | Interpreted response vs Lua off |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 10 | 4 | 1.80× | 10.45× | 9.10× | 4.32× | 5.09× | 4.34× |
+| 100 | 4 | 1.79× | 9.98× | 8.91× | 3.92× | 2.67× | 3.86× |
+| 1,000 | 4 | 1.86× | 9.19× | 8.32× | 4.01× | 1.49× | 1.38× |
+| 100 | 12 | 1.73× | 10.06× | 9.28× | 4.05× | 2.55× | 4.30× |
+| 1,000 | 120 | 1.78× | 8.94× | 6.47× | 3.67× | 1.16× | 1.43× |
+| 10,000 | 120 | 1.65× | 4.40× | 1.64× | 1.95× | 0.34× | 0.19× |
+| 100,000 | 120 | 1.45× | 0.88× | 0.24× | 1.57× | 0.18× | 0.05× |
+| 2,012 | 500 | 1.83× | 6.70× | 2.53× | 3.23× | 0.63× | 0.74× |
+
 ### Historical measurements for the product of the counts
 
 The timings, profiles and answers below come from the earlier program that

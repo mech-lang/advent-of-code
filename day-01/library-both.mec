@@ -1,0 +1,24 @@
++> map
++> number
++> sequence
++> table
++> text
++> @input := cli/stdin
++> @output := cli/stdout
+
+keys<[u64?]> := text/lines(@input/text)
+ids := [id | id<u64> <- keys]
+labels<[string]> := ids
+histogram := map/histogram(labels)
+bins := [number/parse-u64(label) | label <- map/keys(histogram)]
+counts := map/values(histogram)
+inventory := | count<u64> id<u64> | counts bins |
+order := inventory_sort-indices([(.count, :desc), (.id, :asc)])
+top := bins[order[1..=3]]
+last := order_length
+bottom := bins[order[(last - 2u64)..=last]]
+most := top[1] * top[2] * top[3]
+least := bottom[1] * bottom[2] * bottom[3]
+
+@output/line <- most<string>
+@output/line <- least<string>

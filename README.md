@@ -4,25 +4,30 @@ The `2026` branch contains this year's solutions. Start future years from `main`
 
 ## Day 1
 
-Count how often each container ID occurs. Rank the IDs by frequency and
-multiply the three most frequent IDs. The input must contain at least three
-distinct IDs.
+Part 1 multiplies the three most frequent container IDs. Part 2 multiplies the
+three least frequent IDs. The input must contain at least three distinct IDs.
 
-- [Raw Mech](day-01/raw.mec) finds the distinct keys and counts the matching entries with a comprehension.
-- [Library solution](day-01/library.mec) uses `map/histogram` and `table/sort-indices`.
+- [Raw Mech, Part 1](day-01/raw.mec) finds the distinct keys and counts the matching entries with a comprehension.
+- [Library Mech, Part 1](day-01/library.mec) uses `map/histogram` and `table/sort-indices`.
+- [Raw Mech, both parts](day-01/both.mec) and [library Mech, both parts](day-01/library-both.mec) rank the IDs once. They print Part 1 on the first line and Part 2 on the second.
 
-Both programs read stdin through EOF. The declaration
+| Input | Part 1 | Part 2 |
+| --- | ---: | ---: |
+| Published example | 186276 | 193050 |
+| Supplied puzzle input | 208811148 | 36672000 |
+
+All four programs read stdin through EOF. The declaration
 `keys<[u64?]> := text/lines(@input/text)` parses one unsigned decimal ID per
 line. A malformed or out-of-range line becomes `_` and is skipped when counting.
 `007` and `7` count as the same ID, and zero is a valid ID. The product must fit
 in a `u64`. Equal counts are ordered by increasing numeric ID.
-The published example and puzzle input each have an unambiguous set of three winners.
+The two-part programs take the first and last three IDs in this ranking. Neither cutoff splits a tie in the published example or supplied puzzle input.
 
 Raw Mech converts the valid IDs to a set. The declaration `bins<[u64]> := unique`
 materializes its members as a row in ascending numeric order, including an empty row for an empty set. The library version
 converts valid IDs to decimal strings because `map/histogram` currently takes
 string keys. It converts the distinct labels back to numbers before ranking them.
-Both programs rank the inventory with `inventory_sort-indices([(.count, :desc), (.id, :asc)])`.
+All four programs rank the inventory with `inventory_sort-indices([(.count, :desc), (.id, :asc)])`.
 Each pair names a column and its direction.
 
 One separate resident compiler gap remains. Constructing a U64 set with a filtered comprehension such as `{id | id <- [1u64 3u64], id == 2u64}` fails with `UnsupportedControlLayout`. Day 1 creates its set with `unique<{u64}> := ids`.
@@ -72,14 +77,17 @@ and sets output elements, retained nodes, temporary workspace, compute work,
 comparison work and turn duration to `"unlimited"`.
 
 ```sh
+solution="$PWD/day-01/both.mec"
 "$MECH_SOURCE/target/release/mech" run --config day-01/run.mcfg \
   --quiet --deny-default-capabilities --no-default-capabilities \
-  --allow-read "$PWD/day-01/raw.mec" "$PWD/day-01/raw.mec" < day-01/example.txt
+  --allow-read "$solution" "$solution" < day-01/example.txt
 ```
+
+This runs both parts. Set `solution="$PWD/day-01/library-both.mec"` for the histogram version or `solution="$PWD/day-01/raw.mec"` for Part 1 alone. Redirect `day-01/input.txt` to solve your own input.
 
 ### Benchmark
 
-The raw Mech, Rust and Lua programs collect distinct IDs, scan the input for
+The raw Mech, Rust and Lua benchmark measures Part 1. The programs collect distinct IDs, scan the input for
 each bin, rank by descending count and ascending numeric ID, then multiply
 the three selected IDs. Rust stores unsigned integers. LuaJIT keeps canonical
 decimal keys and uses unsigned 64-bit arithmetic for the product.

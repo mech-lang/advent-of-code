@@ -35,5 +35,7 @@ for i = 1, #bins do
 end
 assert(#bins >= 3, "expected at least three distinct integers")
 local order = sort_indices(counts, bins, true)
-io.write(string.format("%.0f\n", counts[order[1]] * counts[order[2]] * counts[order[3]]))
+local product = 1
+for i = 1, 3 do product = product * assert(tonumber(bins[order[i]])) end
+io.write(string.format("%.0f\n", product == 0 and 0 or product))
 assert(io.flush())

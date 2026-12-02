@@ -4,16 +4,18 @@ The `2026` branch contains this year's solutions. Start future years from `main`
 
 ## Day 1
 
-Count the occurrences of each integer, sort the counts from highest to lowest,
-and multiply the three highest counts. The list must contain at least three
-distinct integers.
+Count how often each container ID occurs. Rank the IDs by frequency and
+multiply the three most frequent IDs. The input must contain at least three
+distinct IDs.
 
 - [Raw Mech](day-01/raw.mec) finds the distinct keys and counts the matching entries with a comprehension.
 - [Library solution](day-01/library.mec) uses `map/histogram` and `sequence/sort-indices`.
 
 Both programs read all of stdin through EOF and split the text into lines. Use
-one canonical decimal integer per line, such as `-4` or `9`. The lines are the
-histogram keys.
+one canonical decimal integer per line. The programs use the lines as histogram
+keys and parse the three winning IDs for signed 64-bit multiplication. Equal
+counts are ordered by the decimal text of the ID. The published example and
+puzzle input each have an unambiguous set of three winners.
 
 ### Build
 
@@ -52,7 +54,7 @@ target/day-01/raw day-01/launch.json - -- < day-01/example.txt
 target/day-01/library day-01/launch.json - -- < day-01/example.txt
 ```
 
-Both print `24` for the sample (`4 × 3 × 2`). Redirect `day-01/input.txt` to run
+Both print `186276` for the published example (`57 × 43 × 76`). Redirect `day-01/input.txt` to run
 the same executables with your own list. Git ignores `input.txt`.
 
 For the resident interpreter, `run.mcfg` grants the same two operations
@@ -71,12 +73,12 @@ The raw solver has two reference implementations in each language. One
 expresses the same algorithm as the Mech source. It sorts indices by key,
 gathers the ordered keys, takes adjacent distinct values, counts matches for
 each bin, sorts by descending count with ascending key as the tiebreaker, and
-multiplies the top three counts. Rust borrows line slices. Lua uses its own
+multiplies the three selected IDs. Rust borrows line slices. Lua uses its own
 string and table representations. The Mech compiler can fuse the filtered
 counts and group repeated sort keys. [Raw Mech](day-01/raw.mec),
 [raw Rust](day-01/raw.rs), [raw Lua](day-01/raw.lua)
 
-The other reference builds a hash table in one pass, then sorts its counts.
+The other reference builds a hash table in one pass, then ranks the IDs by count.
 This is the idiomatic performance target for the same puzzle. The raw benchmark
 reports both denominators. AOT uses release Rust, JIT uses LuaJIT `-jon`, and
 the resident interpreter uses LuaJIT `-joff`. A ratio of 1.00× is equal elapsed
@@ -86,8 +88,9 @@ Each trial receives the same immutable bytes through stdin. Every fixture
 contains canonical decimal strings and has an exactly representable product
 in all three languages. The harness checks the line count, cardinality and
 answer, prints the SHA-256 of the input, and requires a successful exit and one
-exact answer line. Six extra fixtures check ties, negative numbers, CRLF, a
-missing final newline and two inputs whose last number changes the answer.
+exact answer line. Eight untimed checks cover the published example, CRLF,
+a missing final newline, negative and zero products, a tie at third place,
+and two inputs whose final ID changes the winning set.
 The interpreter runs the production `mech run --quiet` command with read access
 to its source file and the explicit stdin/stdout grants. [Benchmark script](day-01/benchmark.py)
 
@@ -101,6 +104,13 @@ to its source file and the explicit stdin/stdout grants. [Benchmark script](day-
   It also checks the pipe for unread bytes. Mech has already compiled its JIT
   code at the first read. LuaJIT records hot traces during execution. This
   window measures response to input and includes pipe and OS scheduling costs.
+
+### Historical measurements for the product of the counts
+
+The timings, profiles and answers below come from the earlier program that
+multiplied three frequencies. Its sources and fixtures are preserved in the
+Advent of Code repository at commit `b4706cc`. The current programs multiply
+IDs and are checked against the published example.
 
 LuaJIT `-jon -jv` recorded no traces for either Lua solver at 10 entries. At
 100 and 1,000 entries the hash version recorded two and seven traces and the
@@ -425,7 +435,7 @@ Cells show the median and middle 50% in milliseconds.
 | 100,000 | 334,349 | 7.862 (7.709–8.092) | 11.727 (11.527–11.816) |
 | 1,000,000 | 3,342,253 | 50.451 (49.614–51.302) | 78.735 (78.319–81.077) |
 
-#### Reproduce
+### Run the benchmarks
 
 Build the optimized Mech CLI and hosted JIT example in the compiler checkout.
 

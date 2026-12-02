@@ -10,7 +10,7 @@ fn sort_indices(primary: &[u64], keys: &[&str], descending: bool) -> Vec<usize> 
     order
 }
 
-fn solve(input: &str) -> Result<u64, &'static str> {
+fn solve(input: &str) -> Result<i64, &'static str> {
     let keys: Vec<_> = input.lines().collect();
     let by_key = sort_indices(&vec![0; keys.len()], &keys, false);
     let sorted: Vec<_> = by_key.into_iter().map(|i| keys[i]).collect();
@@ -25,13 +25,15 @@ fn solve(input: &str) -> Result<u64, &'static str> {
         .map(|bin| keys.iter().filter(|&key| key == bin).count() as u64)
         .collect();
     let order = sort_indices(&counts, &bins, true);
-    let [first, second, third, ..] = order.as_slice() else {
-        return Err("expected at least three distinct integers");
-    };
-    counts[*first]
-        .checked_mul(counts[*second])
-        .and_then(|pair| pair.checked_mul(counts[*third]))
-        .ok_or("product exceeds u64")
+    let top = order
+        .get(..3)
+        .ok_or("expected at least three distinct IDs")?;
+    top.iter().try_fold(1_i64, |product, &index| {
+        let id = bins[index]
+            .parse::<i64>()
+            .map_err(|_| "invalid integer ID")?;
+        product.checked_mul(id).ok_or("ID product exceeds i64")
+    })
 }
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {

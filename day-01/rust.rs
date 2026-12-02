@@ -10,19 +10,21 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     Ok(())
 }
 
-fn solve(input: &str) -> Result<u64, &'static str> {
+fn solve(input: &str) -> Result<i64, &'static str> {
     let mut histogram = HashMap::new();
     for key in input.lines() {
         *histogram.entry(key).or_insert(0u64) += 1;
     }
 
-    let mut counts: Vec<_> = histogram.into_values().collect();
-    counts.sort_unstable_by(|left, right| right.cmp(left));
-    let [first, second, third, ..] = counts.as_slice() else {
-        return Err("expected at least three distinct integers");
-    };
-    first
-        .checked_mul(*second)
-        .and_then(|pair| pair.checked_mul(*third))
-        .ok_or("product exceeds u64")
+    let mut ranked: Vec<_> = histogram.into_iter().collect();
+    ranked.sort_unstable_by(|(id_a, count_a), (id_b, count_b)| {
+        count_b.cmp(count_a).then_with(|| id_a.cmp(id_b))
+    });
+    let top = ranked
+        .get(..3)
+        .ok_or("expected at least three distinct IDs")?;
+    top.iter().try_fold(1_i64, |product, (id, _)| {
+        let id = id.parse::<i64>().map_err(|_| "invalid integer ID")?;
+        product.checked_mul(id).ok_or("ID product exceeds i64")
+    })
 }

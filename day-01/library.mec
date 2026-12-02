@@ -5,10 +5,19 @@
 +> @input := cli/stdin
 +> @output := cli/stdout
 
+parse-id(id<string>) => (value<i64>) :=
+  negative := id[1u64] == "-"
+  digits := (negative? | true => id[2u64..=sequence/length(id)] | false => id)
+  n := number/parse-u64(digits)
+  offset<i64> := (negative? | true => n - 1u64 | false => n)
+  value := (negative? | true => -1i64 - offset | false => offset).
+
 keys := text/lines(@input/text)
 histogram := map/histogram(keys)
+ids := map/keys(histogram)
 counts := map/values(histogram)
-order := sequence/sort-indices(counts, "desc", map/keys(histogram), "asc")
-answer := counts[order[1]] * counts[order[2]] * counts[order[3]]
+order := sequence/sort-indices(counts, "desc", ids, "asc")
+top-ids := [parse-id(ids[order[i]]) | i <- 1u64..=3u64]
+answer := top-ids[1] * top-ids[2] * top-ids[3]
 
 @output/line <- number/format(answer, 0u64)

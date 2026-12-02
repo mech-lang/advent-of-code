@@ -5,12 +5,17 @@ for key in input:gmatch("[^\r\n]+") do
     histogram[key] = (histogram[key] or 0) + 1
 end
 
-local counts = {}
-for _, count in pairs(histogram) do
-    counts[#counts + 1] = count
+local ids = {}
+for id in pairs(histogram) do
+    ids[#ids + 1] = id
 end
-table.sort(counts, function(left, right) return left > right end)
+table.sort(ids, function(left, right)
+    if histogram[left] == histogram[right] then return left < right end
+    return histogram[left] > histogram[right]
+end)
 
-assert(#counts >= 3, "expected at least three distinct integers")
-io.write(string.format("%.0f\n", counts[1] * counts[2] * counts[3]))
+assert(#ids >= 3, "expected at least three distinct IDs")
+local product = 1
+for i = 1, 3 do product = product * assert(tonumber(ids[i])) end
+io.write(string.format("%.0f\n", product == 0 and 0 or product))
 assert(io.flush())

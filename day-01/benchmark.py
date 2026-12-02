@@ -6,7 +6,6 @@ import platform
 import re
 import signal
 from collections import Counter
-from math import prod
 from pathlib import Path
 from random import Random
 from shutil import which
@@ -34,9 +33,13 @@ def workload(entries, distinct):
     counts = Counter(lines)
     if len(lines) != entries or len(counts) != distinct:
         raise ValueError("fixture size or cardinality differs from its label")
-    answer = prod(sorted(counts.values(), reverse=True)[:3])
-    if answer > 2**53:
-        raise ValueError("the expected product exceeds Lua's exact integer range")
+    winners = sorted(counts, key=lambda key: (-counts[key], key))[:3]
+    answer = 1
+    for key in winners:
+        value = int(key)
+        answer *= value
+        if abs(value) > 2**53 or abs(answer) > 2**53:
+            raise ValueError("the selected IDs or their product exceed Lua's exact integer range")
     return payload, str(answer).encode()
 
 
@@ -168,12 +171,18 @@ def references(name):
 
 def verify_fixtures(commands):
     sample = (DAY / "example.txt").read_bytes()
-    prefix = b"0\n1\n2\n3\n0\n1\n0\n1\n2\n"
-    fixtures = [sample, sample.replace(b"\n", b"\r\n"), sample.rstrip(b"\n"),
-                prefix + b"0\n", prefix + b"2\n", b"-9\n10\n2\n0\n"]
-    for payload in fixtures:
-        counts = Counter(payload.splitlines())
-        expected = str(prod(sorted(counts.values(), reverse=True)[:3])).encode()
+    prefix = b"5\n5\n5\n7\n7\n11\n13\n"
+    fixtures = [
+        (sample, b"186276"),
+        (sample.replace(b"\n", b"\r\n"), b"186276"),
+        (sample.rstrip(b"\n"), b"186276"),
+        (prefix + b"11\n", b"385"),
+        (prefix + b"13\n", b"455"),
+        (b"9\n5\n-4\n9\n5\n9\n2\n-4\n9\n5\n", b"-180"),
+        (b"2\n3\n10\n11\n", b"220"),
+        (b"-9\n10\n0\n", b"0"),
+    ]
+    for payload, expected in fixtures:
         for command in commands.values():
             result = run(command, cwd=ROOT, input=payload, capture_output=True, timeout=30)
             check_result(command, result.returncode, result.stdout, result.stderr, expected)

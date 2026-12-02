@@ -69,3 +69,15 @@ python3 -B day-01/benchmark_both.py --mech "$BUILD/mech" --jit "$BUILD/hosted_ji
 The raw Rust and Lua implementations scan the input once per distinct ID. On these consecutive-ID fixtures, thin AOT recognizes the equality-count comprehension and emits a single counting pass. These elapsed times include each implementation’s generated or handwritten algorithm.
 
 The generated fixtures use consecutive three-digit IDs and a seeded, approximately uniform distribution. The puzzle row uses the original input and its observed frequencies.
+
+## Input-pipe control
+
+At one million IDs, the launch measurement includes enough input-pipe overhead to affect the comparison. A separate run changed only the maximum size of each write the parent offered to stdin, using the same binaries and the same captured two-line answers. Each program ran 24 times per setting in randomized adjacent pairs. The last column gives the median of the differences within pairs. [Control samples and procedure](large-input-transport.json)
+
+| One million IDs, 500 distinct | 512-byte writes (ms) | 64 KiB writes (ms) | Paired saving (ms) |
+| --- | ---: | ---: | ---: |
+| Rust | 102.715 | 81.426 | 21.753 |
+| Thin AOT | 43.490 | 22.206 | 21.283 |
+| Mech JIT | 60.300 | 39.276 | 21.064 |
+
+On 100,000 IDs at 500 distinct, the paired savings ranged from 2.04 to 2.23 ms. At 10 IDs the whole input fits in a single write under both policies.

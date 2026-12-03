@@ -1,6 +1,5 @@
 Advent of Code 2026: Day 2
 ==========================
-+> sequence
 +> text
 +> @input := cli/stdin
 +> @output := cli/stdout
@@ -14,13 +13,13 @@ Number the waypoints from zero to five, starting with red. Join the input lines 
 
 Each time the next offset is less than or equal to the current one, the robot crosses into the next six-waypoint cycle. A repeated color therefore advances a full cycle.
 
-  n := sequence/length(waypoints)
-  wraps := [
+  n := waypoints_length
+  wrap_count := [
     i
     | i <- 1u64..=n,
       i > 1u64,
       waypoints[i] <= waypoints[i - 1u64]
-  ]
-  distance := 6u64 * sequence/length(wraps) + waypoints[-1]
+  ]_length
+  distance := 6u64 * wrap_count + waypoints[-1]
 
   @output/line <- distance<string>

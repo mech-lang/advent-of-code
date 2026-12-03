@@ -1,0 +1,5923 @@
+{
+  "day": 2,
+  "part": 1,
+  "compiler": {
+    "thin_before": "b50ced310c",
+    "thin_and_hosted_cli": "7a02cf85791118e68dcc47a3099c670ac906c2ae",
+    "managed_artifact_program_revision": "c8740c3934bcbbb0552523791d673510a9a278bbd22e699b13d3d8bb4c98bc82"
+  },
+  "toolchains": {
+    "rust_reference_and_thin_host": "rustc 1.96.0-nightly (ec818fda3 2026-03-02)",
+    "compiler_and_hosted_jit": "rustc 1.98.0 (88d9e12ae 2026-08-18)",
+    "luajit": "LuaJIT 2.1.1785763465"
+  },
+  "standalone_native_entry": {
+    "program_revision": "c8740c3934bcbbb0552523791d673510a9a278bbd22e699b13d3d8bb4c98bc82",
+    "bytecode_sha256": "9bbf3665f1934fd74cd78e7b079293173c7233e29d72ee979bb1c8de49ca1916",
+    "source_and_bytecode_object_sha256": "58eff3133644ed8c4b327eab9a6d526af22192492d8961b34d9a760950b53e77",
+    "thin_value_slots_before": 8,
+    "thin_value_slots_after": 3,
+    "verification": "Standalone builds from source and canonical bytecode produce identical Cranelift objects."
+  },
+  "fast_modes": {
+    "seed": 202612032,
+    "fixture_seed": 20261202,
+    "rounds": 64,
+    "warmups": 2,
+    "platform": "macOS-15.6.1-arm64-arm-64bit-Mach-O",
+    "windows": {
+      "launch_to_exit": "Measure a fresh process from launch through exit; deliver all bytes on stdin and verify exact stdout.",
+      "stdin_to_answer": "Wait until a child has consumed the first input byte, then time the rest of stdin through a complete answer on stdout. Verify full stdin consumption and successful exit."
+    },
+    "ordering": "Randomized adjacent five-arm groups with identical payloads. Native binaries co-located with byte-identical copies.",
+    "commands": {
+      "Rust": [
+        "/private/tmp/mech-thin-day2.FKofNv/scale-1m/matched-executables/reference"
+      ],
+      "Mech thin AOT before": [
+        "/private/tmp/mech-thin-day2.FKofNv/scale-1m/matched-executables/old-build"
+      ],
+      "Mech thin AOT": [
+        "/private/tmp/mech-thin-day2.FKofNv/scale-1m/matched-executables/new-build"
+      ],
+      "LuaJIT -jon": [
+        "/opt/homebrew/bin/luajit",
+        "-jon",
+        "/Users/coreymontella/mech-lang/advent-of-code/day-02/raw.lua"
+      ],
+      "LuaJIT -joff": [
+        "/opt/homebrew/bin/luajit",
+        "-joff",
+        "/Users/coreymontella/mech-lang/advent-of-code/day-02/raw.lua"
+      ]
+    },
+    "sha256": {
+      "Rust": "69513966e7811f2dfe801a936c7c9377734c20c25394bac60d9111fc5eb7ee16",
+      "Mech thin AOT before": "c377df3cfb2d99bded694023368ca8754c5d0b4edc5b5d7ae3d9baebb75b9206",
+      "Mech thin AOT": "198dddcf265934f98aa45346abbfb4911848438f94e888120e790b4472a55ca2",
+      "LuaJIT -jon": "7b03967ffffe28a0d582124bc17d514d42d2e9b45027fc9b55f18abfdb8c3c43",
+      "LuaJIT -joff": "7b03967ffffe28a0d582124bc17d514d42d2e9b45027fc9b55f18abfdb8c3c43"
+    },
+    "sources_sha256": {
+      "part1.mec": "d92848c50dcddefcf6a9b2f40f9768ac86300cb0beb49b2428c2fb1e12bdd6e4",
+      "raw.rs": "6b61fd12c46602d29f5603723b7803ced6c8f1ae2360ba7279409ff0db65d0c7",
+      "raw.lua": "6b56d6e1c7bbb0c07f0ab3bc57516ed6051bf24fc538b278c504fbdcfa150a80",
+      "run.mcfg": "7e4cfa663a1ec0811e6872ad56d1ad2cc80c7e30d3e4bae906fa406d2df095c4",
+      "launch.json": "b176aafbba72456aabb2a5be512ddbd5e63dd8f6915f6dda934a8861ca835a29"
+    },
+    "inputs": {
+      "10": {
+        "sha256": "21f0d31e9bf22c078cc11a163b7d8c1c895d2099a4b8f58b4ccbafed0339aca0",
+        "bytes": 11,
+        "distance": 31
+      },
+      "100": {
+        "sha256": "f8bf3f5fc7ded3c8250dd56ed802e5a78cda9cb5410dd7ca9c681f239d2b9f85",
+        "bytes": 101,
+        "distance": 352
+      },
+      "1000": {
+        "sha256": "530dbe9bfa4d2bbe10b57ba9ddbf27467cfe911db546441ea6f8f1881582d248",
+        "bytes": 1001,
+        "distance": 3477
+      },
+      "10000": {
+        "sha256": "75616d6e1c1237468339a8aec54ce1c2db66d94fec78d69f570373d191539e01",
+        "bytes": 10001,
+        "distance": 35145
+      },
+      "100000": {
+        "sha256": "4c7615a4670a4d949803909de48a6a9b4f788bcf89585c8403a9a9443d606f45",
+        "bytes": 100001,
+        "distance": 350158
+      },
+      "1000000": {
+        "sha256": "00851dc4a9e30ca72acabbe311d9acc49ed0e0ebd2bf32f28e97b4352418b50a",
+        "bytes": 1000001,
+        "distance": 3501176
+      }
+    },
+    "summary": {
+      "launch_to_exit": {
+        "10": {
+          "median_ms": {
+            "Rust": 2.129979,
+            "Mech thin AOT before": 2.1461875,
+            "Mech thin AOT": 2.144833,
+            "LuaJIT -jon": 2.2588749999999997,
+            "LuaJIT -joff": 2.2501255000000002
+          },
+          "paired_thin_ratio": {
+            "Rust": {
+              "median_ratio": 1.007690672026218,
+              "bootstrap_95_percent_interval": [
+                0.9967837138150154,
+                1.0219910739489957
+              ]
+            },
+            "Mech thin AOT before": {
+              "median_ratio": 0.9995699872437098,
+              "bootstrap_95_percent_interval": [
+                0.9898208753801461,
+                1.007595459602002
+              ]
+            }
+          }
+        },
+        "100": {
+          "median_ms": {
+            "Rust": 2.1579375,
+            "Mech thin AOT before": 2.1489585,
+            "Mech thin AOT": 2.1455830000000002,
+            "LuaJIT -jon": 2.3362295,
+            "LuaJIT -joff": 2.2632085
+          },
+          "paired_thin_ratio": {
+            "Rust": {
+              "median_ratio": 0.9926664287539549,
+              "bootstrap_95_percent_interval": [
+                0.9812869394556227,
+                1.003192394398573
+              ]
+            },
+            "Mech thin AOT before": {
+              "median_ratio": 0.9970313723122141,
+              "bootstrap_95_percent_interval": [
+                0.9883794407272498,
+                1.006545169485549
+              ]
+            }
+          }
+        },
+        "1000": {
+          "median_ms": {
+            "Rust": 2.143792,
+            "Mech thin AOT before": 2.1496874999999998,
+            "Mech thin AOT": 2.1592919999999998,
+            "LuaJIT -jon": 2.3603750000000003,
+            "LuaJIT -joff": 2.3285419999999997
+          },
+          "paired_thin_ratio": {
+            "Rust": {
+              "median_ratio": 1.0012994988051735,
+              "bootstrap_95_percent_interval": [
+                0.994902681448503,
+                1.01122603435285
+              ]
+            },
+            "Mech thin AOT before": {
+              "median_ratio": 1.0012882913200079,
+              "bootstrap_95_percent_interval": [
+                0.9950082250836688,
+                1.0097566641500668
+              ]
+            }
+          }
+        },
+        "10000": {
+          "median_ms": {
+            "Rust": 2.2628545,
+            "Mech thin AOT before": 2.2271665,
+            "Mech thin AOT": 2.2297705,
+            "LuaJIT -jon": 2.6395835,
+            "LuaJIT -joff": 3.0164584999999997
+          },
+          "paired_thin_ratio": {
+            "Rust": {
+              "median_ratio": 0.9828264551750225,
+              "bootstrap_95_percent_interval": [
+                0.9754306727717209,
+                0.9920143591474296
+              ]
+            },
+            "Mech thin AOT before": {
+              "median_ratio": 0.9999909547860641,
+              "bootstrap_95_percent_interval": [
+                0.9906134496314275,
+                1.0077261803063955
+              ]
+            }
+          }
+        },
+        "100000": {
+          "median_ms": {
+            "Rust": 3.4740835,
+            "Mech thin AOT before": 3.2447920000000003,
+            "Mech thin AOT": 3.182833,
+            "LuaJIT -jon": 5.7326455,
+            "LuaJIT -joff": 9.8380625
+          },
+          "paired_thin_ratio": {
+            "Rust": {
+              "median_ratio": 0.9149965975382188,
+              "bootstrap_95_percent_interval": [
+                0.9091777199459278,
+                0.920559771935819
+              ]
+            },
+            "Mech thin AOT before": {
+              "median_ratio": 0.9857641647017064,
+              "bootstrap_95_percent_interval": [
+                0.9731586107275978,
+                0.9965427978902746
+              ]
+            }
+          }
+        },
+        "1000000": {
+          "median_ms": {
+            "Rust": 16.040125,
+            "Mech thin AOT before": 13.4455205,
+            "Mech thin AOT": 13.0925415,
+            "LuaJIT -jon": 33.199646,
+            "LuaJIT -joff": 72.80012500000001
+          },
+          "paired_thin_ratio": {
+            "Rust": {
+              "median_ratio": 0.8164590901530797,
+              "bootstrap_95_percent_interval": [
+                0.8123257003158738,
+                0.8195970715909697
+              ]
+            },
+            "Mech thin AOT before": {
+              "median_ratio": 0.9740191658693764,
+              "bootstrap_95_percent_interval": [
+                0.9629489267758752,
+                0.9795388750980184
+              ]
+            }
+          }
+        }
+      },
+      "stdin_to_answer": {
+        "10": {
+          "median_ms": {
+            "Rust": 0.050125,
+            "Mech thin AOT before": 0.049187,
+            "Mech thin AOT": 0.0489375,
+            "LuaJIT -jon": 0.0899375,
+            "LuaJIT -joff": 0.0919375
+          },
+          "paired_thin_ratio": {
+            "Rust": {
+              "median_ratio": 0.9728517988355785,
+              "bootstrap_95_percent_interval": [
+                0.9548541666666666,
+                1.0123070627080524
+              ]
+            },
+            "Mech thin AOT before": {
+              "median_ratio": 0.9913300449903043,
+              "bootstrap_95_percent_interval": [
+                0.9644544594534311,
+                1.0221582356141035
+              ]
+            }
+          }
+        },
+        "100": {
+          "median_ms": {
+            "Rust": 0.051375000000000004,
+            "Mech thin AOT before": 0.0878335,
+            "Mech thin AOT": 0.052875,
+            "LuaJIT -jon": 0.1667295,
+            "LuaJIT -joff": 0.094083
+          },
+          "paired_thin_ratio": {
+            "Rust": {
+              "median_ratio": 1.0402714121234593,
+              "bootstrap_95_percent_interval": [
+                0.9832380952380951,
+                1.104413906174131
+              ]
+            },
+            "Mech thin AOT before": {
+              "median_ratio": 0.8862139452009217,
+              "bootstrap_95_percent_interval": [
+                0.6423495474536669,
+                0.9594725310040616
+              ]
+            }
+          }
+        },
+        "1000": {
+          "median_ms": {
+            "Rust": 0.090958,
+            "Mech thin AOT before": 0.09025,
+            "Mech thin AOT": 0.08952099999999999,
+            "LuaJIT -jon": 0.192479,
+            "LuaJIT -joff": 0.154396
+          },
+          "paired_thin_ratio": {
+            "Rust": {
+              "median_ratio": 0.9962896379525593,
+              "bootstrap_95_percent_interval": [
+                0.9706889298015117,
+                1.0179058919627695
+              ]
+            },
+            "Mech thin AOT before": {
+              "median_ratio": 0.9967032343905933,
+              "bootstrap_95_percent_interval": [
+                0.9753853453265467,
+                1.0070966233891463
+              ]
+            }
+          }
+        },
+        "10000": {
+          "median_ms": {
+            "Rust": 0.159729,
+            "Mech thin AOT before": 0.137917,
+            "Mech thin AOT": 0.13368750000000001,
+            "LuaJIT -jon": 0.4683125,
+            "LuaJIT -joff": 0.824854
+          },
+          "paired_thin_ratio": {
+            "Rust": {
+              "median_ratio": 0.8404282103183294,
+              "bootstrap_95_percent_interval": [
+                0.8028694510241904,
+                0.8554308005851536
+              ]
+            },
+            "Mech thin AOT before": {
+              "median_ratio": 0.9730077798823917,
+              "bootstrap_95_percent_interval": [
+                0.9504639421963532,
+                0.9956192751891677
+              ]
+            }
+          }
+        },
+        "100000": {
+          "median_ms": {
+            "Rust": 0.9037705,
+            "Mech thin AOT before": 0.658146,
+            "Mech thin AOT": 0.6194585,
+            "LuaJIT -jon": 3.120458,
+            "LuaJIT -joff": 7.1732499999999995
+          },
+          "paired_thin_ratio": {
+            "Rust": {
+              "median_ratio": 0.6850777467735055,
+              "bootstrap_95_percent_interval": [
+                0.676954615277196,
+                0.6955093451474457
+              ]
+            },
+            "Mech thin AOT before": {
+              "median_ratio": 0.9400630146477611,
+              "bootstrap_95_percent_interval": [
+                0.9296933590117413,
+                0.9605050566417128
+              ]
+            }
+          }
+        },
+        "1000000": {
+          "median_ms": {
+            "Rust": 8.2622085,
+            "Mech thin AOT before": 5.7529795,
+            "Mech thin AOT": 5.402875,
+            "LuaJIT -jon": 25.996291499999998,
+            "LuaJIT -joff": 65.1775625
+          },
+          "paired_thin_ratio": {
+            "Rust": {
+              "median_ratio": 0.6529541775941338,
+              "bootstrap_95_percent_interval": [
+                0.6507612411101239,
+                0.6563023128590831
+              ]
+            },
+            "Mech thin AOT before": {
+              "median_ratio": 0.939524653060241,
+              "bootstrap_95_percent_interval": [
+                0.9346350115313132,
+                0.9430201912395721
+              ]
+            }
+          }
+        }
+      }
+    },
+    "samples_ms": {
+      "launch_to_exit": {
+        "10": [
+          {
+            "LuaJIT -jon": 2.253625,
+            "LuaJIT -joff": 2.27625,
+            "Mech thin AOT before": 2.105666,
+            "Rust": 2.143208,
+            "Mech thin AOT": 2.115958
+          },
+          {
+            "Mech thin AOT before": 2.675875,
+            "Mech thin AOT": 2.198166,
+            "LuaJIT -joff": 2.326209,
+            "LuaJIT -jon": 2.2335,
+            "Rust": 2.156167
+          },
+          {
+            "Rust": 2.099792,
+            "LuaJIT -joff": 2.23775,
+            "Mech thin AOT before": 2.134542,
+            "Mech thin AOT": 2.154666,
+            "LuaJIT -jon": 2.237875
+          },
+          {
+            "LuaJIT -jon": 2.206417,
+            "Mech thin AOT before": 2.118708,
+            "Mech thin AOT": 2.174208,
+            "LuaJIT -joff": 2.207292,
+            "Rust": 2.12175
+          },
+          {
+            "LuaJIT -joff": 2.887292,
+            "Mech thin AOT": 2.231542,
+            "LuaJIT -jon": 2.362375,
+            "Mech thin AOT before": 2.138667,
+            "Rust": 2.129833
+          },
+          {
+            "LuaJIT -jon": 2.281083,
+            "LuaJIT -joff": 2.292625,
+            "Mech thin AOT before": 2.144834,
+            "Mech thin AOT": 2.161125,
+            "Rust": 2.174375
+          },
+          {
+            "Rust": 2.099958,
+            "Mech thin AOT before": 2.168125,
+            "LuaJIT -joff": 2.256042,
+            "LuaJIT -jon": 2.301125,
+            "Mech thin AOT": 2.114209
+          },
+          {
+            "Rust": 2.126042,
+            "Mech thin AOT": 2.183667,
+            "LuaJIT -joff": 2.224208,
+            "LuaJIT -jon": 2.236709,
+            "Mech thin AOT before": 2.147458
+          },
+          {
+            "LuaJIT -joff": 2.386417,
+            "LuaJIT -jon": 2.253875,
+            "Mech thin AOT before": 2.150334,
+            "Rust": 2.118709,
+            "Mech thin AOT": 2.170625
+          },
+          {
+            "LuaJIT -joff": 2.887042,
+            "Mech thin AOT": 2.2435,
+            "LuaJIT -jon": 2.259083,
+            "Mech thin AOT before": 2.140625,
+            "Rust": 2.109292
+          },
+          {
+            "Rust": 2.699167,
+            "Mech thin AOT before": 2.236,
+            "LuaJIT -jon": 2.317208,
+            "LuaJIT -joff": 2.217917,
+            "Mech thin AOT": 2.129458
+          },
+          {
+            "Mech thin AOT before": 2.113834,
+            "LuaJIT -jon": 2.278208,
+            "LuaJIT -joff": 2.20875,
+            "Mech thin AOT": 2.124083,
+            "Rust": 2.114834
+          },
+          {
+            "LuaJIT -jon": 2.248625,
+            "Mech thin AOT before": 2.231542,
+            "LuaJIT -joff": 2.233375,
+            "Mech thin AOT": 2.116916,
+            "Rust": 2.099917
+          },
+          {
+            "LuaJIT -joff": 2.207583,
+            "Mech thin AOT": 2.138875,
+            "Mech thin AOT before": 2.133208,
+            "Rust": 2.135084,
+            "LuaJIT -jon": 2.217042
+          },
+          {
+            "LuaJIT -joff": 2.227958,
+            "Mech thin AOT before": 2.168083,
+            "Mech thin AOT": 2.087792,
+            "LuaJIT -jon": 2.224292,
+            "Rust": 2.097583
+          },
+          {
+            "LuaJIT -joff": 2.275834,
+            "LuaJIT -jon": 2.263083,
+            "Rust": 2.130792,
+            "Mech thin AOT": 2.111,
+            "Mech thin AOT before": 2.129
+          },
+          {
+            "Rust": 2.7775,
+            "LuaJIT -joff": 2.318541,
+            "LuaJIT -jon": 2.2595,
+            "Mech thin AOT": 2.114667,
+            "Mech thin AOT before": 2.165875
+          },
+          {
+            "LuaJIT -joff": 2.696791,
+            "Rust": 2.211708,
+            "LuaJIT -jon": 2.271875,
+            "Mech thin AOT": 2.099042,
+            "Mech thin AOT before": 2.182833
+          },
+          {
+            "Mech thin AOT": 2.248667,
+            "LuaJIT -jon": 2.324542,
+            "Rust": 2.117583,
+            "Mech thin AOT before": 2.19375,
+            "LuaJIT -joff": 2.247834
+          },
+          {
+            "Mech thin AOT": 2.685917,
+            "Rust": 2.215,
+            "LuaJIT -jon": 2.339959,
+            "Mech thin AOT before": 2.107375,
+            "LuaJIT -joff": 2.270292
+          },
+          {
+            "LuaJIT -joff": 2.215375,
+            "Rust": 2.159042,
+            "Mech thin AOT before": 2.116292,
+            "Mech thin AOT": 2.09475,
+            "LuaJIT -jon": 2.266709
+          },
+          {
+            "Mech thin AOT before": 2.120209,
+            "LuaJIT -joff": 2.292875,
+            "LuaJIT -jon": 2.29425,
+            "Rust": 2.1245,
+            "Mech thin AOT": 2.117667
+          },
+          {
+            "LuaJIT -joff": 2.229958,
+            "Rust": 2.15025,
+            "Mech thin AOT": 2.138708,
+            "Mech thin AOT before": 2.158459,
+            "LuaJIT -jon": 2.206208
+          },
+          {
+            "Mech thin AOT before": 2.112333,
+            "LuaJIT -jon": 2.243166,
+            "Rust": 2.205459,
+            "Mech thin AOT": 2.099625,
+            "LuaJIT -joff": 2.238709
+          },
+          {
+            "Mech thin AOT": 2.745041,
+            "LuaJIT -jon": 2.376791,
+            "LuaJIT -joff": 2.266292,
+            "Mech thin AOT before": 2.148125,
+            "Rust": 2.130333
+          },
+          {
+            "Mech thin AOT before": 2.166833,
+            "Mech thin AOT": 2.214125,
+            "LuaJIT -jon": 2.21075,
+            "LuaJIT -joff": 2.237875,
+            "Rust": 2.122042
+          },
+          {
+            "Rust": 2.095083,
+            "LuaJIT -joff": 2.296125,
+            "Mech thin AOT": 2.079167,
+            "LuaJIT -jon": 2.300459,
+            "Mech thin AOT before": 2.104792
+          },
+          {
+            "Rust": 2.127291,
+            "LuaJIT -jon": 2.329,
+            "LuaJIT -joff": 2.275084,
+            "Mech thin AOT": 2.142791,
+            "Mech thin AOT before": 2.119625
+          },
+          {
+            "Mech thin AOT": 2.744625,
+            "Rust": 2.191459,
+            "Mech thin AOT before": 2.135416,
+            "LuaJIT -joff": 2.261,
+            "LuaJIT -jon": 2.27575
+          },
+          {
+            "Mech thin AOT": 2.145916,
+            "Rust": 2.107167,
+            "Mech thin AOT before": 2.170042,
+            "LuaJIT -jon": 2.246834,
+            "LuaJIT -joff": 2.258
+          },
+          {
+            "LuaJIT -joff": 2.227083,
+            "Mech thin AOT": 2.096458,
+            "Mech thin AOT before": 2.095375,
+            "Rust": 2.093292,
+            "LuaJIT -jon": 2.307125
+          },
+          {
+            "Mech thin AOT before": 2.726625,
+            "LuaJIT -jon": 2.384875,
+            "Mech thin AOT": 2.227083,
+            "Rust": 2.134292,
+            "LuaJIT -joff": 2.231334
+          },
+          {
+            "Rust": 2.184708,
+            "Mech thin AOT before": 2.101791,
+            "Mech thin AOT": 2.125584,
+            "LuaJIT -joff": 2.259,
+            "LuaJIT -jon": 2.298
+          },
+          {
+            "LuaJIT -jon": 2.227208,
+            "LuaJIT -joff": 2.298875,
+            "Mech thin AOT before": 2.155917,
+            "Mech thin AOT": 2.1415,
+            "Rust": 2.08475
+          },
+          {
+            "LuaJIT -joff": 2.23725,
+            "Rust": 2.096042,
+            "LuaJIT -jon": 2.125458,
+            "Mech thin AOT": 2.068625,
+            "Mech thin AOT before": 2.13625
+          },
+          {
+            "LuaJIT -jon": 2.154542,
+            "Rust": 2.081,
+            "LuaJIT -joff": 2.1515,
+            "Mech thin AOT before": 2.083375,
+            "Mech thin AOT": 2.05525
+          },
+          {
+            "LuaJIT -joff": 2.274334,
+            "Mech thin AOT": 2.2225,
+            "LuaJIT -jon": 2.233959,
+            "Rust": 2.159,
+            "Mech thin AOT before": 2.147958
+          },
+          {
+            "LuaJIT -jon": 2.249167,
+            "Mech thin AOT": 2.203875,
+            "LuaJIT -joff": 2.184833,
+            "Mech thin AOT before": 2.144375,
+            "Rust": 2.095417
+          },
+          {
+            "LuaJIT -jon": 2.286125,
+            "Mech thin AOT before": 2.21675,
+            "LuaJIT -joff": 2.265417,
+            "Mech thin AOT": 2.151333,
+            "Rust": 2.122542
+          },
+          {
+            "LuaJIT -joff": 2.233875,
+            "LuaJIT -jon": 2.198041,
+            "Mech thin AOT before": 2.185083,
+            "Rust": 2.100709,
+            "Mech thin AOT": 2.14375
+          },
+          {
+            "Rust": 2.758167,
+            "LuaJIT -joff": 2.376333,
+            "LuaJIT -jon": 2.234833,
+            "Mech thin AOT": 2.1775,
+            "Mech thin AOT before": 2.166167
+          },
+          {
+            "LuaJIT -joff": 2.21375,
+            "Rust": 2.166416,
+            "LuaJIT -jon": 2.229916,
+            "Mech thin AOT before": 2.115291,
+            "Mech thin AOT": 2.120166
+          },
+          {
+            "LuaJIT -joff": 2.269083,
+            "Mech thin AOT before": 2.218625,
+            "Mech thin AOT": 2.138791,
+            "Rust": 2.135125,
+            "LuaJIT -jon": 2.331458
+          },
+          {
+            "LuaJIT -jon": 2.2865,
+            "Mech thin AOT before": 2.125209,
+            "Mech thin AOT": 2.112,
+            "LuaJIT -joff": 2.243375,
+            "Rust": 2.161458
+          },
+          {
+            "Mech thin AOT before": 2.141,
+            "Mech thin AOT": 2.108584,
+            "Rust": 2.159333,
+            "LuaJIT -joff": 2.215542,
+            "LuaJIT -jon": 2.271292
+          },
+          {
+            "LuaJIT -jon": 2.8405,
+            "Mech thin AOT before": 2.273417,
+            "Rust": 2.229458,
+            "LuaJIT -joff": 2.276084,
+            "Mech thin AOT": 2.176625
+          },
+          {
+            "LuaJIT -joff": 2.759375,
+            "Mech thin AOT": 2.195916,
+            "LuaJIT -jon": 2.248833,
+            "Mech thin AOT before": 2.17425,
+            "Rust": 2.142791
+          },
+          {
+            "Mech thin AOT": 2.101041,
+            "Rust": 2.159041,
+            "Mech thin AOT before": 2.08325,
+            "LuaJIT -joff": 2.22725,
+            "LuaJIT -jon": 2.214916
+          },
+          {
+            "Mech thin AOT": 2.17725,
+            "LuaJIT -jon": 2.307167,
+            "Rust": 2.107125,
+            "Mech thin AOT before": 2.127834,
+            "LuaJIT -joff": 2.29575
+          },
+          {
+            "Mech thin AOT before": 2.763791,
+            "LuaJIT -joff": 2.361708,
+            "Mech thin AOT": 2.162334,
+            "LuaJIT -jon": 2.228917,
+            "Rust": 2.129291
+          },
+          {
+            "Mech thin AOT before": 2.212958,
+            "Mech thin AOT": 2.213708,
+            "LuaJIT -jon": 2.248958,
+            "Rust": 2.172125,
+            "LuaJIT -joff": 2.2235
+          },
+          {
+            "Mech thin AOT": 2.225917,
+            "LuaJIT -jon": 2.301375,
+            "Mech thin AOT before": 2.178708,
+            "Rust": 2.130125,
+            "LuaJIT -joff": 2.28175
+          },
+          {
+            "LuaJIT -joff": 2.195375,
+            "Mech thin AOT": 2.118459,
+            "LuaJIT -jon": 2.269125,
+            "Mech thin AOT before": 2.161834,
+            "Rust": 2.066916
+          },
+          {
+            "Mech thin AOT before": 2.714708,
+            "Rust": 2.220209,
+            "Mech thin AOT": 2.182042,
+            "LuaJIT -jon": 2.299458,
+            "LuaJIT -joff": 2.236917
+          },
+          {
+            "LuaJIT -joff": 2.188375,
+            "Mech thin AOT": 2.139375,
+            "LuaJIT -jon": 2.2445,
+            "Mech thin AOT before": 2.191542,
+            "Rust": 2.098625
+          },
+          {
+            "Mech thin AOT": 2.1565,
+            "LuaJIT -jon": 2.258667,
+            "Mech thin AOT before": 2.137416,
+            "Rust": 2.163458,
+            "LuaJIT -joff": 2.271542
+          },
+          {
+            "Mech thin AOT": 2.207542,
+            "LuaJIT -jon": 2.2285,
+            "Rust": 2.119666,
+            "LuaJIT -joff": 2.227125,
+            "Mech thin AOT before": 2.126791
+          },
+          {
+            "Mech thin AOT": 2.13025,
+            "Mech thin AOT before": 2.113792,
+            "LuaJIT -joff": 2.221667,
+            "Rust": 2.14225,
+            "LuaJIT -jon": 2.178666
+          },
+          {
+            "LuaJIT -jon": 2.9285,
+            "Mech thin AOT before": 2.230375,
+            "Mech thin AOT": 2.197417,
+            "Rust": 2.104917,
+            "LuaJIT -joff": 2.252417
+          },
+          {
+            "Mech thin AOT before": 2.60025,
+            "LuaJIT -jon": 2.386959,
+            "Mech thin AOT": 2.1945,
+            "Rust": 2.126917,
+            "LuaJIT -joff": 2.237375
+          },
+          {
+            "Mech thin AOT before": 2.144917,
+            "LuaJIT -jon": 2.271083,
+            "LuaJIT -joff": 2.20275,
+            "Mech thin AOT": 2.186625,
+            "Rust": 2.089209
+          },
+          {
+            "Mech thin AOT": 2.124875,
+            "LuaJIT -joff": 2.303042,
+            "Mech thin AOT before": 2.14375,
+            "LuaJIT -jon": 2.247458,
+            "Rust": 2.146042
+          },
+          {
+            "Mech thin AOT": 2.125125,
+            "Mech thin AOT before": 2.156666,
+            "LuaJIT -jon": 2.23475,
+            "Rust": 2.1455,
+            "LuaJIT -joff": 2.178917
+          },
+          {
+            "Mech thin AOT": 2.151208,
+            "Mech thin AOT before": 2.121333,
+            "Rust": 2.099292,
+            "LuaJIT -joff": 2.27625,
+            "LuaJIT -jon": 2.247542
+          }
+        ],
+        "100": [
+          {
+            "LuaJIT -jon": 2.369042,
+            "Rust": 2.235417,
+            "Mech thin AOT before": 2.219125,
+            "LuaJIT -joff": 2.251958,
+            "Mech thin AOT": 2.150208
+          },
+          {
+            "Mech thin AOT": 2.189084,
+            "LuaJIT -jon": 2.384292,
+            "Rust": 2.130917,
+            "Mech thin AOT before": 2.106292,
+            "LuaJIT -joff": 2.253708
+          },
+          {
+            "Mech thin AOT": 2.138625,
+            "Rust": 2.154375,
+            "LuaJIT -jon": 2.422667,
+            "Mech thin AOT before": 2.146042,
+            "LuaJIT -joff": 2.2625
+          },
+          {
+            "LuaJIT -jon": 2.463,
+            "Mech thin AOT": 2.148959,
+            "LuaJIT -joff": 2.261,
+            "Mech thin AOT before": 2.135833,
+            "Rust": 2.193458
+          },
+          {
+            "Mech thin AOT before": 2.112375,
+            "Rust": 2.232,
+            "Mech thin AOT": 2.114208,
+            "LuaJIT -joff": 2.260083,
+            "LuaJIT -jon": 2.32825
+          },
+          {
+            "LuaJIT -jon": 2.298709,
+            "LuaJIT -joff": 2.271041,
+            "Mech thin AOT": 2.1335,
+            "Rust": 2.118459,
+            "Mech thin AOT before": 2.0535
+          },
+          {
+            "Mech thin AOT before": 2.178291,
+            "Mech thin AOT": 2.145625,
+            "Rust": 2.16625,
+            "LuaJIT -jon": 2.335542,
+            "LuaJIT -joff": 2.249459
+          },
+          {
+            "Mech thin AOT before": 2.161834,
+            "Mech thin AOT": 2.071209,
+            "LuaJIT -joff": 2.258833,
+            "LuaJIT -jon": 2.302292,
+            "Rust": 2.156958
+          },
+          {
+            "LuaJIT -jon": 2.321125,
+            "Mech thin AOT": 2.202833,
+            "Mech thin AOT before": 2.09925,
+            "LuaJIT -joff": 2.237916,
+            "Rust": 2.175833
+          },
+          {
+            "LuaJIT -joff": 2.225875,
+            "Mech thin AOT": 2.174875,
+            "Mech thin AOT before": 2.114416,
+            "LuaJIT -jon": 2.345791,
+            "Rust": 2.137875
+          },
+          {
+            "Mech thin AOT before": 2.156458,
+            "LuaJIT -joff": 2.274584,
+            "Rust": 2.167708,
+            "LuaJIT -jon": 2.277917,
+            "Mech thin AOT": 2.176375
+          },
+          {
+            "Mech thin AOT": 2.1815,
+            "Rust": 2.197667,
+            "Mech thin AOT before": 2.129791,
+            "LuaJIT -joff": 2.299084,
+            "LuaJIT -jon": 2.279875
+          },
+          {
+            "Rust": 2.207167,
+            "LuaJIT -jon": 2.361042,
+            "Mech thin AOT": 2.167375,
+            "Mech thin AOT before": 2.157375,
+            "LuaJIT -joff": 2.234708
+          },
+          {
+            "LuaJIT -joff": 2.294833,
+            "Mech thin AOT": 2.104,
+            "Mech thin AOT before": 2.138125,
+            "LuaJIT -jon": 2.327875,
+            "Rust": 2.155167
+          },
+          {
+            "Mech thin AOT before": 2.154917,
+            "Mech thin AOT": 2.087375,
+            "LuaJIT -joff": 2.259625,
+            "LuaJIT -jon": 2.294916,
+            "Rust": 2.175667
+          },
+          {
+            "Rust": 2.131125,
+            "Mech thin AOT": 2.184875,
+            "LuaJIT -jon": 2.323708,
+            "Mech thin AOT before": 2.140875,
+            "LuaJIT -joff": 2.246667
+          },
+          {
+            "LuaJIT -jon": 2.496083,
+            "LuaJIT -joff": 2.308917,
+            "Rust": 2.164625,
+            "Mech thin AOT before": 2.13625,
+            "Mech thin AOT": 2.169791
+          },
+          {
+            "LuaJIT -joff": 2.259625,
+            "LuaJIT -jon": 2.308833,
+            "Rust": 2.167542,
+            "Mech thin AOT": 2.101125,
+            "Mech thin AOT before": 2.124625
+          },
+          {
+            "Mech thin AOT": 2.1265,
+            "Mech thin AOT before": 2.205375,
+            "LuaJIT -joff": 2.26875,
+            "LuaJIT -jon": 2.290125,
+            "Rust": 2.123041
+          },
+          {
+            "LuaJIT -joff": 2.198792,
+            "Mech thin AOT": 2.129792,
+            "Rust": 2.096375,
+            "Mech thin AOT before": 2.163792,
+            "LuaJIT -jon": 2.303208
+          },
+          {
+            "Mech thin AOT": 2.173458,
+            "Mech thin AOT before": 2.204833,
+            "LuaJIT -joff": 2.291333,
+            "Rust": 2.16925,
+            "LuaJIT -jon": 2.272334
+          },
+          {
+            "Mech thin AOT": 2.172166,
+            "Rust": 2.210708,
+            "LuaJIT -jon": 2.311291,
+            "Mech thin AOT before": 2.161333,
+            "LuaJIT -joff": 2.226625
+          },
+          {
+            "Mech thin AOT before": 2.738709,
+            "LuaJIT -joff": 2.396791,
+            "LuaJIT -jon": 2.367375,
+            "Mech thin AOT": 2.181,
+            "Rust": 2.141583
+          },
+          {
+            "LuaJIT -jon": 2.288625,
+            "Mech thin AOT": 2.132417,
+            "Rust": 2.095375,
+            "LuaJIT -joff": 2.291125,
+            "Mech thin AOT before": 2.103708
+          },
+          {
+            "LuaJIT -jon": 2.414833,
+            "Mech thin AOT before": 2.172583,
+            "LuaJIT -joff": 2.235542,
+            "Mech thin AOT": 2.1765,
+            "Rust": 2.136834
+          },
+          {
+            "Rust": 2.123125,
+            "LuaJIT -joff": 2.23975,
+            "Mech thin AOT": 2.184833,
+            "Mech thin AOT before": 2.102916,
+            "LuaJIT -jon": 2.346041
+          },
+          {
+            "Rust": 2.102875,
+            "Mech thin AOT": 2.076667,
+            "LuaJIT -jon": 2.387834,
+            "LuaJIT -joff": 2.204208,
+            "Mech thin AOT before": 2.161709
+          },
+          {
+            "Rust": 2.681542,
+            "LuaJIT -joff": 2.354042,
+            "LuaJIT -jon": 2.281417,
+            "Mech thin AOT": 2.205042,
+            "Mech thin AOT before": 2.133209
+          },
+          {
+            "LuaJIT -joff": 2.313667,
+            "Rust": 2.183625,
+            "LuaJIT -jon": 2.347209,
+            "Mech thin AOT": 2.114833,
+            "Mech thin AOT before": 2.137375
+          },
+          {
+            "Rust": 2.101625,
+            "Mech thin AOT": 2.14375,
+            "LuaJIT -joff": 2.205667,
+            "LuaJIT -jon": 2.302875,
+            "Mech thin AOT before": 2.104292
+          },
+          {
+            "Mech thin AOT before": 2.105375,
+            "LuaJIT -jon": 2.310917,
+            "LuaJIT -joff": 2.244917,
+            "Rust": 2.1955,
+            "Mech thin AOT": 2.07675
+          },
+          {
+            "Rust": 2.63075,
+            "LuaJIT -joff": 2.436084,
+            "Mech thin AOT": 2.186083,
+            "LuaJIT -jon": 2.307333,
+            "Mech thin AOT before": 2.126208
+          },
+          {
+            "Mech thin AOT before": 2.70975,
+            "LuaJIT -jon": 2.407292,
+            "Mech thin AOT": 2.181042,
+            "LuaJIT -joff": 2.252,
+            "Rust": 2.189125
+          },
+          {
+            "Rust": 2.133833,
+            "Mech thin AOT": 2.060292,
+            "Mech thin AOT before": 2.159375,
+            "LuaJIT -joff": 2.23925,
+            "LuaJIT -jon": 2.321875
+          },
+          {
+            "LuaJIT -joff": 2.2975,
+            "Mech thin AOT before": 2.220875,
+            "LuaJIT -jon": 2.365375,
+            "Mech thin AOT": 2.114,
+            "Rust": 2.157125
+          },
+          {
+            "LuaJIT -joff": 2.265542,
+            "Rust": 2.151208,
+            "LuaJIT -jon": 2.433375,
+            "Mech thin AOT before": 2.202792,
+            "Mech thin AOT": 2.125917
+          },
+          {
+            "LuaJIT -joff": 2.8275,
+            "LuaJIT -jon": 2.486917,
+            "Mech thin AOT before": 2.176083,
+            "Rust": 2.170958,
+            "Mech thin AOT": 2.110333
+          },
+          {
+            "Mech thin AOT": 2.156333,
+            "Rust": 2.129333,
+            "LuaJIT -jon": 2.325084,
+            "Mech thin AOT before": 2.17975,
+            "LuaJIT -joff": 2.226792
+          },
+          {
+            "Rust": 2.15875,
+            "LuaJIT -joff": 2.2275,
+            "LuaJIT -jon": 2.364,
+            "Mech thin AOT": 2.127209,
+            "Mech thin AOT before": 2.1325
+          },
+          {
+            "LuaJIT -joff": 2.296209,
+            "Mech thin AOT": 2.155666,
+            "Mech thin AOT before": 2.12825,
+            "LuaJIT -jon": 2.30625,
+            "Rust": 2.15325
+          },
+          {
+            "Mech thin AOT": 2.243083,
+            "Mech thin AOT before": 2.176542,
+            "LuaJIT -jon": 2.336917,
+            "Rust": 2.164709,
+            "LuaJIT -joff": 2.2225
+          },
+          {
+            "LuaJIT -jon": 2.417208,
+            "LuaJIT -joff": 2.282625,
+            "Mech thin AOT before": 2.159917,
+            "Mech thin AOT": 2.174209,
+            "Rust": 2.199709
+          },
+          {
+            "Rust": 2.10775,
+            "LuaJIT -jon": 2.358959,
+            "LuaJIT -joff": 2.218416,
+            "Mech thin AOT": 2.127125,
+            "Mech thin AOT before": 2.101458
+          },
+          {
+            "Rust": 2.159083,
+            "Mech thin AOT before": 2.193,
+            "Mech thin AOT": 2.090417,
+            "LuaJIT -joff": 2.263917,
+            "LuaJIT -jon": 2.294917
+          },
+          {
+            "Mech thin AOT": 2.123958,
+            "Mech thin AOT before": 2.134,
+            "Rust": 2.117125,
+            "LuaJIT -jon": 2.355834,
+            "LuaJIT -joff": 2.304333
+          },
+          {
+            "Mech thin AOT before": 2.153583,
+            "LuaJIT -joff": 2.294666,
+            "LuaJIT -jon": 2.263042,
+            "Mech thin AOT": 2.210958,
+            "Rust": 2.127833
+          },
+          {
+            "LuaJIT -jon": 2.38025,
+            "Mech thin AOT": 2.188875,
+            "Rust": 2.132875,
+            "Mech thin AOT before": 2.166958,
+            "LuaJIT -joff": 2.3145
+          },
+          {
+            "Mech thin AOT": 2.644125,
+            "LuaJIT -joff": 2.403833,
+            "Rust": 2.170083,
+            "Mech thin AOT before": 2.12725,
+            "LuaJIT -jon": 2.398917
+          },
+          {
+            "Mech thin AOT": 2.134667,
+            "LuaJIT -jon": 2.334375,
+            "Rust": 2.110042,
+            "LuaJIT -joff": 2.299,
+            "Mech thin AOT before": 2.109709
+          },
+          {
+            "LuaJIT -joff": 2.265958,
+            "Rust": 2.112291,
+            "Mech thin AOT": 2.1875,
+            "Mech thin AOT before": 2.078792,
+            "LuaJIT -jon": 2.322333
+          },
+          {
+            "Rust": 2.689542,
+            "LuaJIT -joff": 2.339875,
+            "LuaJIT -jon": 2.322125,
+            "Mech thin AOT before": 2.215167,
+            "Mech thin AOT": 2.085333
+          },
+          {
+            "Mech thin AOT before": 2.129417,
+            "LuaJIT -joff": 2.283709,
+            "Mech thin AOT": 2.102375,
+            "Rust": 2.153958,
+            "LuaJIT -jon": 2.355416
+          },
+          {
+            "Rust": 2.130667,
+            "LuaJIT -joff": 2.272208,
+            "Mech thin AOT before": 2.117583,
+            "LuaJIT -jon": 2.289542,
+            "Mech thin AOT": 2.131291
+          },
+          {
+            "Mech thin AOT": 2.206167,
+            "Mech thin AOT before": 2.152,
+            "LuaJIT -joff": 2.309833,
+            "Rust": 2.132084,
+            "LuaJIT -jon": 2.338542
+          },
+          {
+            "LuaJIT -joff": 2.721416,
+            "Rust": 2.303375,
+            "LuaJIT -jon": 2.310667,
+            "Mech thin AOT before": 2.168583,
+            "Mech thin AOT": 2.123042
+          },
+          {
+            "LuaJIT -joff": 2.213542,
+            "LuaJIT -jon": 2.307291,
+            "Mech thin AOT before": 2.122375,
+            "Rust": 2.177958,
+            "Mech thin AOT": 2.101458
+          },
+          {
+            "LuaJIT -joff": 2.942791,
+            "LuaJIT -jon": 2.412208,
+            "Mech thin AOT before": 2.139917,
+            "Rust": 2.184625,
+            "Mech thin AOT": 2.112292
+          },
+          {
+            "Mech thin AOT": 2.148208,
+            "LuaJIT -joff": 2.283208,
+            "Mech thin AOT before": 2.1645,
+            "Rust": 2.114583,
+            "LuaJIT -jon": 2.477959
+          },
+          {
+            "Mech thin AOT": 2.162208,
+            "Rust": 2.333875,
+            "LuaJIT -jon": 2.461166,
+            "LuaJIT -joff": 2.334208,
+            "Mech thin AOT before": 2.151875
+          },
+          {
+            "LuaJIT -jon": 2.4,
+            "Mech thin AOT": 2.200209,
+            "LuaJIT -joff": 2.192083,
+            "Rust": 2.161375,
+            "Mech thin AOT before": 2.143167
+          },
+          {
+            "Rust": 2.215083,
+            "Mech thin AOT before": 2.185334,
+            "Mech thin AOT": 2.168667,
+            "LuaJIT -jon": 2.3585,
+            "LuaJIT -joff": 2.250166
+          },
+          {
+            "Mech thin AOT before": 2.801542,
+            "LuaJIT -jon": 2.482209,
+            "Mech thin AOT": 2.145541,
+            "Rust": 2.189667,
+            "LuaJIT -joff": 2.228167
+          },
+          {
+            "LuaJIT -jon": 2.319209,
+            "Mech thin AOT before": 2.130292,
+            "Rust": 2.155708,
+            "Mech thin AOT": 2.08825,
+            "LuaJIT -joff": 2.2365
+          },
+          {
+            "Mech thin AOT before": 2.158708,
+            "LuaJIT -joff": 2.211833,
+            "LuaJIT -jon": 2.338291,
+            "Rust": 2.102917,
+            "Mech thin AOT": 2.132125
+          }
+        ],
+        "1000": [
+          {
+            "Mech thin AOT": 2.173375,
+            "LuaJIT -joff": 2.278375,
+            "LuaJIT -jon": 2.375667,
+            "Mech thin AOT before": 2.152375,
+            "Rust": 2.188792
+          },
+          {
+            "Mech thin AOT before": 2.183708,
+            "Mech thin AOT": 2.14075,
+            "LuaJIT -jon": 2.407083,
+            "Rust": 2.123,
+            "LuaJIT -joff": 2.34
+          },
+          {
+            "Rust": 2.556917,
+            "Mech thin AOT": 2.294625,
+            "Mech thin AOT before": 2.106583,
+            "LuaJIT -jon": 2.409459,
+            "LuaJIT -joff": 2.337708
+          },
+          {
+            "Rust": 2.242041,
+            "Mech thin AOT": 2.15825,
+            "Mech thin AOT before": 2.204584,
+            "LuaJIT -joff": 2.313375,
+            "LuaJIT -jon": 2.35375
+          },
+          {
+            "Rust": 2.136334,
+            "Mech thin AOT before": 2.113458,
+            "LuaJIT -jon": 2.353541,
+            "Mech thin AOT": 2.135042,
+            "LuaJIT -joff": 2.359292
+          },
+          {
+            "Mech thin AOT": 2.190917,
+            "Rust": 2.091792,
+            "Mech thin AOT before": 2.144166,
+            "LuaJIT -jon": 2.358708,
+            "LuaJIT -joff": 2.336375
+          },
+          {
+            "LuaJIT -joff": 2.847334,
+            "Mech thin AOT before": 2.29325,
+            "LuaJIT -jon": 2.3605,
+            "Mech thin AOT": 2.15925,
+            "Rust": 2.223833
+          },
+          {
+            "Rust": 2.127042,
+            "Mech thin AOT": 2.104041,
+            "Mech thin AOT before": 2.182916,
+            "LuaJIT -jon": 2.298833,
+            "LuaJIT -joff": 2.284834
+          },
+          {
+            "LuaJIT -jon": 2.898625,
+            "Mech thin AOT": 2.223166,
+            "LuaJIT -joff": 2.370333,
+            "Rust": 2.200875,
+            "Mech thin AOT before": 2.155791
+          },
+          {
+            "Mech thin AOT before": 2.203625,
+            "Rust": 2.224542,
+            "Mech thin AOT": 2.192625,
+            "LuaJIT -joff": 2.298958,
+            "LuaJIT -jon": 2.332041
+          },
+          {
+            "Mech thin AOT before": 2.297042,
+            "LuaJIT -joff": 2.331542,
+            "Mech thin AOT": 2.165042,
+            "Rust": 2.086917,
+            "LuaJIT -jon": 2.426166
+          },
+          {
+            "LuaJIT -jon": 2.89425,
+            "Mech thin AOT": 2.245167,
+            "Mech thin AOT before": 2.233875,
+            "Rust": 2.12925,
+            "LuaJIT -joff": 2.34725
+          },
+          {
+            "Mech thin AOT before": 2.134584,
+            "Mech thin AOT": 2.161625,
+            "LuaJIT -jon": 2.373833,
+            "LuaJIT -joff": 2.300709,
+            "Rust": 2.155083
+          },
+          {
+            "LuaJIT -joff": 2.891459,
+            "Mech thin AOT before": 2.244667,
+            "Mech thin AOT": 2.183834,
+            "LuaJIT -jon": 2.372208,
+            "Rust": 2.169084
+          },
+          {
+            "Rust": 2.116625,
+            "Mech thin AOT before": 2.098583,
+            "LuaJIT -jon": 2.375125,
+            "Mech thin AOT": 2.153792,
+            "LuaJIT -joff": 2.297834
+          },
+          {
+            "LuaJIT -jon": 2.389708,
+            "Rust": 2.241459,
+            "Mech thin AOT before": 2.133416,
+            "Mech thin AOT": 2.148917,
+            "LuaJIT -joff": 2.351583
+          },
+          {
+            "LuaJIT -joff": 2.2725,
+            "LuaJIT -jon": 2.367375,
+            "Mech thin AOT": 2.156708,
+            "Rust": 2.179333,
+            "Mech thin AOT before": 2.08975
+          },
+          {
+            "Mech thin AOT": 2.139458,
+            "Mech thin AOT before": 2.1465,
+            "Rust": 2.090166,
+            "LuaJIT -jon": 2.328041,
+            "LuaJIT -joff": 2.258375
+          },
+          {
+            "Rust": 2.093625,
+            "LuaJIT -jon": 2.385,
+            "Mech thin AOT": 2.105667,
+            "Mech thin AOT before": 2.132208,
+            "LuaJIT -joff": 2.274958
+          },
+          {
+            "Mech thin AOT before": 2.137375,
+            "Mech thin AOT": 2.192541,
+            "LuaJIT -joff": 2.345583,
+            "LuaJIT -jon": 2.364625,
+            "Rust": 2.107958
+          },
+          {
+            "Rust": 2.794833,
+            "LuaJIT -jon": 2.466792,
+            "Mech thin AOT": 2.175917,
+            "LuaJIT -joff": 2.355584,
+            "Mech thin AOT before": 2.138417
+          },
+          {
+            "LuaJIT -joff": 2.341417,
+            "LuaJIT -jon": 2.338542,
+            "Rust": 2.180208,
+            "Mech thin AOT": 2.141458,
+            "Mech thin AOT before": 2.191833
+          },
+          {
+            "LuaJIT -joff": 2.444625,
+            "Mech thin AOT before": 2.155333,
+            "Mech thin AOT": 2.159334,
+            "LuaJIT -jon": 2.408625,
+            "Rust": 2.117416
+          },
+          {
+            "Mech thin AOT": 2.197417,
+            "Rust": 2.112375,
+            "Mech thin AOT before": 2.110667,
+            "LuaJIT -jon": 2.358208,
+            "LuaJIT -joff": 2.371167
+          },
+          {
+            "Rust": 2.195125,
+            "LuaJIT -jon": 2.341625,
+            "Mech thin AOT before": 2.150625,
+            "LuaJIT -joff": 2.30525,
+            "Mech thin AOT": 2.194417
+          },
+          {
+            "LuaJIT -jon": 2.387625,
+            "Mech thin AOT before": 2.132917,
+            "LuaJIT -joff": 2.3015,
+            "Rust": 2.101416,
+            "Mech thin AOT": 2.181792
+          },
+          {
+            "Mech thin AOT": 2.257958,
+            "Mech thin AOT before": 2.135458,
+            "LuaJIT -joff": 2.376417,
+            "Rust": 2.128042,
+            "LuaJIT -jon": 2.399292
+          },
+          {
+            "LuaJIT -jon": 2.337792,
+            "Rust": 2.125125,
+            "Mech thin AOT": 2.184208,
+            "LuaJIT -joff": 2.26875,
+            "Mech thin AOT before": 2.133458
+          },
+          {
+            "Rust": 2.10875,
+            "Mech thin AOT before": 2.154166,
+            "LuaJIT -joff": 2.292625,
+            "LuaJIT -jon": 2.355541,
+            "Mech thin AOT": 2.139584
+          },
+          {
+            "Mech thin AOT": 2.140916,
+            "LuaJIT -jon": 2.336583,
+            "Mech thin AOT before": 2.139417,
+            "LuaJIT -joff": 2.360208,
+            "Rust": 2.111167
+          },
+          {
+            "Mech thin AOT before": 2.089291,
+            "LuaJIT -jon": 2.316959,
+            "Mech thin AOT": 2.120625,
+            "Rust": 2.147834,
+            "LuaJIT -joff": 2.334625
+          },
+          {
+            "Rust": 2.121917,
+            "Mech thin AOT before": 2.152292,
+            "Mech thin AOT": 2.101125,
+            "LuaJIT -jon": 2.355084,
+            "LuaJIT -joff": 2.284584
+          },
+          {
+            "Mech thin AOT before": 2.244625,
+            "Rust": 2.193541,
+            "LuaJIT -joff": 2.325542,
+            "LuaJIT -jon": 2.357791,
+            "Mech thin AOT": 2.141042
+          },
+          {
+            "Mech thin AOT before": 2.6175,
+            "LuaJIT -joff": 2.440416,
+            "Rust": 2.1905,
+            "LuaJIT -jon": 2.352584,
+            "Mech thin AOT": 2.133
+          },
+          {
+            "Mech thin AOT before": 2.636,
+            "LuaJIT -joff": 2.348666,
+            "Mech thin AOT": 2.180375,
+            "Rust": 2.1165,
+            "LuaJIT -jon": 2.333917
+          },
+          {
+            "Mech thin AOT": 2.103542,
+            "Rust": 2.07225,
+            "LuaJIT -jon": 2.36025,
+            "LuaJIT -joff": 2.455417,
+            "Mech thin AOT before": 2.114417
+          },
+          {
+            "LuaJIT -joff": 2.389875,
+            "Mech thin AOT before": 2.156292,
+            "LuaJIT -jon": 2.43625,
+            "Mech thin AOT": 2.171167,
+            "Rust": 2.198416
+          },
+          {
+            "LuaJIT -jon": 2.296791,
+            "Rust": 2.168584,
+            "Mech thin AOT": 2.174541,
+            "Mech thin AOT before": 2.0895,
+            "LuaJIT -joff": 2.298833
+          },
+          {
+            "Rust": 2.11275,
+            "LuaJIT -joff": 2.363375,
+            "LuaJIT -jon": 2.304542,
+            "Mech thin AOT": 2.165833,
+            "Mech thin AOT before": 2.1315
+          },
+          {
+            "Mech thin AOT": 2.09975,
+            "Mech thin AOT before": 2.123584,
+            "Rust": 2.11425,
+            "LuaJIT -jon": 2.397667,
+            "LuaJIT -joff": 2.313083
+          },
+          {
+            "Mech thin AOT": 2.204375,
+            "Rust": 2.149833,
+            "Mech thin AOT before": 2.14875,
+            "LuaJIT -jon": 2.35575,
+            "LuaJIT -joff": 2.364125
+          },
+          {
+            "LuaJIT -jon": 2.961958,
+            "Mech thin AOT before": 2.19825,
+            "Rust": 2.244417,
+            "LuaJIT -joff": 2.301541,
+            "Mech thin AOT": 2.191917
+          },
+          {
+            "LuaJIT -joff": 2.3,
+            "Mech thin AOT": 2.154042,
+            "Rust": 2.104083,
+            "Mech thin AOT before": 2.177709,
+            "LuaJIT -jon": 2.349041
+          },
+          {
+            "Rust": 2.134542,
+            "LuaJIT -joff": 2.408333,
+            "Mech thin AOT before": 2.171583,
+            "Mech thin AOT": 2.124041,
+            "LuaJIT -jon": 2.355667
+          },
+          {
+            "LuaJIT -jon": 2.3335,
+            "LuaJIT -joff": 2.343958,
+            "Mech thin AOT before": 2.123917,
+            "Mech thin AOT": 2.181917,
+            "Rust": 2.103916
+          },
+          {
+            "Rust": 2.170542,
+            "LuaJIT -joff": 2.311625,
+            "Mech thin AOT before": 2.154459,
+            "LuaJIT -jon": 2.347917,
+            "Mech thin AOT": 2.240125
+          },
+          {
+            "Mech thin AOT before": 2.098792,
+            "Rust": 2.148167,
+            "LuaJIT -jon": 2.449791,
+            "LuaJIT -joff": 2.447875,
+            "Mech thin AOT": 2.275375
+          },
+          {
+            "LuaJIT -joff": 2.32025,
+            "Rust": 2.190708,
+            "Mech thin AOT": 2.189417,
+            "LuaJIT -jon": 2.340291,
+            "Mech thin AOT before": 2.162333
+          },
+          {
+            "Mech thin AOT": 2.102791,
+            "LuaJIT -jon": 2.407417,
+            "Mech thin AOT before": 2.10375,
+            "Rust": 2.170916,
+            "LuaJIT -joff": 2.291125
+          },
+          {
+            "Rust": 2.177792,
+            "Mech thin AOT before": 2.092333,
+            "Mech thin AOT": 2.179125,
+            "LuaJIT -joff": 2.322333,
+            "LuaJIT -jon": 2.418334
+          },
+          {
+            "LuaJIT -joff": 2.335291,
+            "Mech thin AOT": 2.132333,
+            "Mech thin AOT before": 2.140959,
+            "Rust": 2.10175,
+            "LuaJIT -jon": 2.403375
+          },
+          {
+            "Rust": 2.205959,
+            "LuaJIT -joff": 2.297959,
+            "LuaJIT -jon": 2.323875,
+            "Mech thin AOT": 2.152917,
+            "Mech thin AOT before": 2.211333
+          },
+          {
+            "LuaJIT -joff": 2.373875,
+            "LuaJIT -jon": 2.320042,
+            "Mech thin AOT": 2.151709,
+            "Rust": 2.137625,
+            "Mech thin AOT before": 2.171125
+          },
+          {
+            "Mech thin AOT before": 2.127417,
+            "Rust": 2.173292,
+            "LuaJIT -joff": 2.28575,
+            "Mech thin AOT": 2.166041,
+            "LuaJIT -jon": 2.319083
+          },
+          {
+            "LuaJIT -joff": 2.351334,
+            "Rust": 2.14775,
+            "Mech thin AOT": 2.148,
+            "Mech thin AOT before": 2.12975,
+            "LuaJIT -jon": 2.409083
+          },
+          {
+            "Mech thin AOT before": 2.112042,
+            "Mech thin AOT": 2.116792,
+            "LuaJIT -jon": 2.389083,
+            "Rust": 2.133375,
+            "LuaJIT -joff": 2.325375
+          },
+          {
+            "Mech thin AOT": 2.15775,
+            "Mech thin AOT before": 2.160625,
+            "LuaJIT -jon": 2.410125,
+            "Rust": 2.127625,
+            "LuaJIT -joff": 2.295958
+          },
+          {
+            "Mech thin AOT before": 2.142291,
+            "LuaJIT -joff": 2.29275,
+            "LuaJIT -jon": 2.347375,
+            "Mech thin AOT": 2.143834,
+            "Rust": 2.202542
+          },
+          {
+            "Mech thin AOT before": 2.634333,
+            "Rust": 2.237708,
+            "LuaJIT -joff": 2.306708,
+            "LuaJIT -jon": 2.418375,
+            "Mech thin AOT": 2.173334
+          },
+          {
+            "Mech thin AOT before": 2.152209,
+            "LuaJIT -joff": 2.287667,
+            "LuaJIT -jon": 2.340584,
+            "Rust": 2.164333,
+            "Mech thin AOT": 2.161791
+          },
+          {
+            "LuaJIT -jon": 2.925292,
+            "Mech thin AOT before": 2.274666,
+            "LuaJIT -joff": 2.36875,
+            "Rust": 2.139,
+            "Mech thin AOT": 2.14325
+          },
+          {
+            "Mech thin AOT": 2.173209,
+            "LuaJIT -joff": 2.318792,
+            "Rust": 2.131375,
+            "LuaJIT -jon": 2.320958,
+            "Mech thin AOT before": 2.188708
+          },
+          {
+            "Mech thin AOT before": 2.212333,
+            "LuaJIT -joff": 2.365417,
+            "Mech thin AOT": 2.138708,
+            "Rust": 2.169417,
+            "LuaJIT -jon": 2.380833
+          },
+          {
+            "Mech thin AOT": 2.098208,
+            "LuaJIT -jon": 2.3765,
+            "Rust": 2.139834,
+            "Mech thin AOT before": 2.148042,
+            "LuaJIT -joff": 2.286958
+          }
+        ],
+        "10000": [
+          {
+            "Mech thin AOT before": 2.1675,
+            "Mech thin AOT": 2.252542,
+            "LuaJIT -jon": 2.577958,
+            "LuaJIT -joff": 3.073333,
+            "Rust": 2.223333
+          },
+          {
+            "Rust": 2.257834,
+            "LuaJIT -joff": 3.082167,
+            "LuaJIT -jon": 2.770542,
+            "Mech thin AOT before": 2.313417,
+            "Mech thin AOT": 2.248542
+          },
+          {
+            "LuaJIT -jon": 2.638208,
+            "LuaJIT -joff": 2.969292,
+            "Mech thin AOT": 2.235834,
+            "Mech thin AOT before": 2.23325,
+            "Rust": 2.275916
+          },
+          {
+            "Mech thin AOT before": 2.776167,
+            "Rust": 2.356542,
+            "Mech thin AOT": 2.213166,
+            "LuaJIT -joff": 3.110666,
+            "LuaJIT -jon": 2.629125
+          },
+          {
+            "LuaJIT -jon": 2.695583,
+            "Mech thin AOT": 2.237375,
+            "Rust": 2.256333,
+            "Mech thin AOT before": 2.197167,
+            "LuaJIT -joff": 3.090583
+          },
+          {
+            "LuaJIT -jon": 2.616208,
+            "Mech thin AOT before": 2.201583,
+            "LuaJIT -joff": 2.922042,
+            "Mech thin AOT": 2.245833,
+            "Rust": 2.191167
+          },
+          {
+            "LuaJIT -jon": 2.670333,
+            "Mech thin AOT before": 2.491625,
+            "Rust": 2.360667,
+            "Mech thin AOT": 2.302667,
+            "LuaJIT -joff": 3.020458
+          },
+          {
+            "LuaJIT -joff": 3.473125,
+            "Mech thin AOT": 2.325458,
+            "Rust": 2.291375,
+            "Mech thin AOT before": 2.208,
+            "LuaJIT -jon": 2.817041
+          },
+          {
+            "LuaJIT -jon": 2.625416,
+            "Mech thin AOT": 2.241333,
+            "LuaJIT -joff": 2.932417,
+            "Mech thin AOT before": 2.242583,
+            "Rust": 2.210459
+          },
+          {
+            "Rust": 2.292,
+            "LuaJIT -joff": 2.9865,
+            "LuaJIT -jon": 2.640959,
+            "Mech thin AOT before": 2.217166,
+            "Mech thin AOT": 2.234625
+          },
+          {
+            "Mech thin AOT before": 2.185792,
+            "Mech thin AOT": 2.193,
+            "LuaJIT -jon": 2.622041,
+            "LuaJIT -joff": 2.999125,
+            "Rust": 2.235416
+          },
+          {
+            "Rust": 2.268083,
+            "LuaJIT -joff": 2.931791,
+            "LuaJIT -jon": 2.583875,
+            "Mech thin AOT": 2.230125,
+            "Mech thin AOT before": 2.20975
+          },
+          {
+            "LuaJIT -jon": 3.17275,
+            "Mech thin AOT": 2.359958,
+            "LuaJIT -joff": 3.002125,
+            "Rust": 2.251458,
+            "Mech thin AOT before": 2.283792
+          },
+          {
+            "Mech thin AOT": 2.225666,
+            "Rust": 2.295,
+            "LuaJIT -joff": 3.088792,
+            "LuaJIT -jon": 2.615875,
+            "Mech thin AOT before": 2.23425
+          },
+          {
+            "Mech thin AOT before": 2.203208,
+            "LuaJIT -jon": 2.654708,
+            "Mech thin AOT": 2.268333,
+            "LuaJIT -joff": 3.047,
+            "Rust": 2.201792
+          },
+          {
+            "LuaJIT -jon": 2.668792,
+            "Rust": 2.284875,
+            "Mech thin AOT before": 2.267792,
+            "LuaJIT -joff": 3.019375,
+            "Mech thin AOT": 2.206166
+          },
+          {
+            "LuaJIT -joff": 3.014917,
+            "Mech thin AOT": 2.1985,
+            "Rust": 2.227041,
+            "Mech thin AOT before": 2.218791,
+            "LuaJIT -jon": 2.61875
+          },
+          {
+            "LuaJIT -jon": 2.653042,
+            "Rust": 2.236875,
+            "Mech thin AOT": 2.194417,
+            "LuaJIT -joff": 3.024333,
+            "Mech thin AOT before": 2.239042
+          },
+          {
+            "Mech thin AOT": 2.244167,
+            "LuaJIT -joff": 2.940833,
+            "Mech thin AOT before": 2.174791,
+            "Rust": 2.223416,
+            "LuaJIT -jon": 2.649833
+          },
+          {
+            "LuaJIT -jon": 3.2825,
+            "Mech thin AOT before": 2.279542,
+            "LuaJIT -joff": 3.010416,
+            "Rust": 2.219333,
+            "Mech thin AOT": 2.246917
+          },
+          {
+            "LuaJIT -jon": 2.629583,
+            "Mech thin AOT": 2.188875,
+            "Mech thin AOT before": 2.257792,
+            "LuaJIT -joff": 3.028834,
+            "Rust": 2.251084
+          },
+          {
+            "Rust": 2.797375,
+            "LuaJIT -joff": 3.060917,
+            "Mech thin AOT before": 2.315792,
+            "Mech thin AOT": 2.238834,
+            "LuaJIT -jon": 2.637875
+          },
+          {
+            "Mech thin AOT before": 2.168167,
+            "LuaJIT -joff": 2.968208,
+            "Rust": 2.300459,
+            "Mech thin AOT": 2.157458,
+            "LuaJIT -jon": 2.678458
+          },
+          {
+            "LuaJIT -joff": 3.00925,
+            "LuaJIT -jon": 2.760666,
+            "Rust": 2.224416,
+            "Mech thin AOT": 2.254542,
+            "Mech thin AOT before": 2.195208
+          },
+          {
+            "Rust": 2.200125,
+            "LuaJIT -joff": 2.956958,
+            "LuaJIT -jon": 2.5885,
+            "Mech thin AOT before": 2.3245,
+            "Mech thin AOT": 2.19125
+          },
+          {
+            "Mech thin AOT before": 2.705542,
+            "Mech thin AOT": 2.330666,
+            "Rust": 2.261292,
+            "LuaJIT -joff": 3.046208,
+            "LuaJIT -jon": 2.61775
+          },
+          {
+            "LuaJIT -jon": 3.128167,
+            "LuaJIT -joff": 3.105292,
+            "Rust": 2.38075,
+            "Mech thin AOT": 2.228333,
+            "Mech thin AOT before": 2.204083
+          },
+          {
+            "LuaJIT -joff": 2.989375,
+            "Mech thin AOT before": 2.247709,
+            "Mech thin AOT": 2.163,
+            "LuaJIT -jon": 2.643584,
+            "Rust": 2.244291
+          },
+          {
+            "Mech thin AOT": 2.303375,
+            "Mech thin AOT before": 2.315625,
+            "Rust": 2.20125,
+            "LuaJIT -jon": 2.598833,
+            "LuaJIT -joff": 2.988458
+          },
+          {
+            "LuaJIT -joff": 3.025792,
+            "LuaJIT -jon": 2.646,
+            "Rust": 2.243708,
+            "Mech thin AOT before": 2.222167,
+            "Mech thin AOT": 2.255042
+          },
+          {
+            "Rust": 2.245958,
+            "Mech thin AOT": 2.228958,
+            "LuaJIT -joff": 3.050209,
+            "Mech thin AOT before": 2.207792,
+            "LuaJIT -jon": 2.671166
+          },
+          {
+            "LuaJIT -jon": 2.627333,
+            "LuaJIT -joff": 2.904667,
+            "Rust": 2.288333,
+            "Mech thin AOT": 2.223083,
+            "Mech thin AOT before": 2.222583
+          },
+          {
+            "Mech thin AOT before": 2.165583,
+            "LuaJIT -jon": 2.618875,
+            "Rust": 2.249958,
+            "LuaJIT -joff": 2.955292,
+            "Mech thin AOT": 2.188917
+          },
+          {
+            "Rust": 2.2085,
+            "LuaJIT -joff": 2.958041,
+            "Mech thin AOT": 2.173667,
+            "LuaJIT -jon": 2.570458,
+            "Mech thin AOT before": 2.203375
+          },
+          {
+            "LuaJIT -joff": 3.022209,
+            "Mech thin AOT before": 2.244167,
+            "Mech thin AOT": 2.169291,
+            "LuaJIT -jon": 2.606083,
+            "Rust": 2.187375
+          },
+          {
+            "Mech thin AOT before": 2.194875,
+            "LuaJIT -jon": 2.635084,
+            "Mech thin AOT": 2.211833,
+            "LuaJIT -joff": 3.0215,
+            "Rust": 2.272875
+          },
+          {
+            "Mech thin AOT before": 2.243,
+            "LuaJIT -jon": 2.596875,
+            "Rust": 2.255583,
+            "LuaJIT -joff": 2.940917,
+            "Mech thin AOT": 2.261458
+          },
+          {
+            "Rust": 2.736,
+            "Mech thin AOT": 2.323333,
+            "LuaJIT -jon": 2.651084,
+            "LuaJIT -joff": 3.064208,
+            "Mech thin AOT before": 2.286167
+          },
+          {
+            "Mech thin AOT": 2.61275,
+            "Rust": 2.338208,
+            "LuaJIT -joff": 3.028708,
+            "Mech thin AOT before": 2.269791,
+            "LuaJIT -jon": 2.644583
+          },
+          {
+            "Mech thin AOT before": 2.230209,
+            "LuaJIT -jon": 2.636125,
+            "Rust": 2.354959,
+            "Mech thin AOT": 2.173833,
+            "LuaJIT -joff": 3.060584
+          },
+          {
+            "LuaJIT -jon": 2.590333,
+            "Rust": 2.21975,
+            "Mech thin AOT": 2.227292,
+            "LuaJIT -joff": 2.992375,
+            "Mech thin AOT before": 2.217959
+          },
+          {
+            "Rust": 2.264417,
+            "Mech thin AOT before": 2.145041,
+            "Mech thin AOT": 2.166958,
+            "LuaJIT -joff": 3.022,
+            "LuaJIT -jon": 2.705042
+          },
+          {
+            "Mech thin AOT before": 2.19625,
+            "Mech thin AOT": 2.187792,
+            "LuaJIT -jon": 2.601167,
+            "Rust": 2.224042,
+            "LuaJIT -joff": 2.9285
+          },
+          {
+            "LuaJIT -jon": 3.326792,
+            "LuaJIT -joff": 3.003292,
+            "Mech thin AOT before": 2.288916,
+            "Mech thin AOT": 2.215917,
+            "Rust": 2.23275
+          },
+          {
+            "Rust": 2.314375,
+            "Mech thin AOT before": 2.290375,
+            "LuaJIT -jon": 2.679,
+            "LuaJIT -joff": 3.065625,
+            "Mech thin AOT": 2.301417
+          },
+          {
+            "LuaJIT -jon": 3.153083,
+            "Rust": 2.351709,
+            "Mech thin AOT before": 2.289208,
+            "Mech thin AOT": 2.1985,
+            "LuaJIT -joff": 2.984417
+          },
+          {
+            "Mech thin AOT before": 2.218167,
+            "LuaJIT -joff": 3.070958,
+            "LuaJIT -jon": 2.706209,
+            "Mech thin AOT": 2.242458,
+            "Rust": 2.245667
+          },
+          {
+            "LuaJIT -joff": 2.952917,
+            "LuaJIT -jon": 2.574708,
+            "Mech thin AOT": 2.262458,
+            "Rust": 2.307958,
+            "Mech thin AOT before": 2.190375
+          },
+          {
+            "Mech thin AOT": 2.202583,
+            "LuaJIT -joff": 2.991375,
+            "LuaJIT -jon": 2.732167,
+            "Mech thin AOT before": 2.20375,
+            "Rust": 2.272834
+          },
+          {
+            "Mech thin AOT": 2.200959,
+            "Rust": 2.266,
+            "LuaJIT -jon": 2.608541,
+            "Mech thin AOT before": 2.259417,
+            "LuaJIT -joff": 2.994792
+          },
+          {
+            "Mech thin AOT before": 2.34925,
+            "Rust": 2.275709,
+            "LuaJIT -joff": 2.998417,
+            "Mech thin AOT": 2.196208,
+            "LuaJIT -jon": 2.574666
+          },
+          {
+            "Mech thin AOT before": 2.804458,
+            "Rust": 2.29975,
+            "Mech thin AOT": 2.270792,
+            "LuaJIT -jon": 2.686208,
+            "LuaJIT -joff": 2.997959
+          },
+          {
+            "Mech thin AOT": 2.683625,
+            "Rust": 2.326917,
+            "Mech thin AOT before": 2.232083,
+            "LuaJIT -joff": 3.052625,
+            "LuaJIT -jon": 2.676458
+          },
+          {
+            "LuaJIT -joff": 3.033584,
+            "Mech thin AOT": 2.189458,
+            "Mech thin AOT before": 2.224375,
+            "Rust": 2.206,
+            "LuaJIT -jon": 2.647
+          },
+          {
+            "Rust": 2.1955,
+            "Mech thin AOT": 2.202458,
+            "Mech thin AOT before": 2.154125,
+            "LuaJIT -joff": 3.044625,
+            "LuaJIT -jon": 2.559209
+          },
+          {
+            "LuaJIT -jon": 2.599583,
+            "Rust": 2.284583,
+            "LuaJIT -joff": 2.935834,
+            "Mech thin AOT before": 2.207041,
+            "Mech thin AOT": 2.170708
+          },
+          {
+            "Rust": 2.284583,
+            "Mech thin AOT": 2.235166,
+            "Mech thin AOT before": 2.174,
+            "LuaJIT -jon": 2.733,
+            "LuaJIT -joff": 3.041791
+          },
+          {
+            "Rust": 2.777375,
+            "Mech thin AOT before": 2.287209,
+            "LuaJIT -joff": 3.069,
+            "LuaJIT -jon": 2.606958,
+            "Mech thin AOT": 2.230958
+          },
+          {
+            "Rust": 2.34825,
+            "Mech thin AOT before": 2.297708,
+            "LuaJIT -jon": 2.71275,
+            "LuaJIT -joff": 3.018,
+            "Mech thin AOT": 2.247958
+          },
+          {
+            "Mech thin AOT": 2.255666,
+            "Mech thin AOT before": 2.147875,
+            "LuaJIT -joff": 3.058542,
+            "LuaJIT -jon": 2.623667,
+            "Rust": 2.280959
+          },
+          {
+            "Rust": 2.318208,
+            "LuaJIT -jon": 2.760916,
+            "Mech thin AOT": 2.229416,
+            "LuaJIT -joff": 3.054375,
+            "Mech thin AOT before": 2.229958
+          },
+          {
+            "Mech thin AOT": 2.156834,
+            "Rust": 2.206792,
+            "Mech thin AOT before": 2.153667,
+            "LuaJIT -jon": 2.701792,
+            "LuaJIT -joff": 2.977958
+          },
+          {
+            "Rust": 2.874792,
+            "Mech thin AOT": 2.289583,
+            "LuaJIT -joff": 3.013375,
+            "Mech thin AOT before": 2.27625,
+            "LuaJIT -jon": 2.565042
+          },
+          {
+            "Mech thin AOT before": 2.223791,
+            "Mech thin AOT": 2.1655,
+            "LuaJIT -jon": 2.623958,
+            "Rust": 2.219708,
+            "LuaJIT -joff": 2.991042
+          }
+        ],
+        "100000": [
+          {
+            "LuaJIT -joff": 10.335334,
+            "Rust": 3.505208,
+            "LuaJIT -jon": 6.132041,
+            "Mech thin AOT before": 3.273,
+            "Mech thin AOT": 3.228833
+          },
+          {
+            "Rust": 3.399666,
+            "LuaJIT -jon": 5.15825,
+            "Mech thin AOT before": 3.218666,
+            "Mech thin AOT": 3.170459,
+            "LuaJIT -joff": 9.422875
+          },
+          {
+            "LuaJIT -jon": 6.077458,
+            "Rust": 3.468667,
+            "Mech thin AOT before": 3.173292,
+            "Mech thin AOT": 3.227833,
+            "LuaJIT -joff": 9.206292
+          },
+          {
+            "Mech thin AOT before": 3.125625,
+            "Rust": 3.483708,
+            "LuaJIT -jon": 5.752333,
+            "LuaJIT -joff": 10.083083,
+            "Mech thin AOT": 3.160541
+          },
+          {
+            "Mech thin AOT": 3.150958,
+            "Mech thin AOT before": 3.134333,
+            "LuaJIT -jon": 5.662875,
+            "LuaJIT -joff": 9.477916,
+            "Rust": 3.589958
+          },
+          {
+            "LuaJIT -jon": 6.76075,
+            "Mech thin AOT": 3.200709,
+            "LuaJIT -joff": 9.765583,
+            "Mech thin AOT before": 3.270041,
+            "Rust": 3.476916
+          },
+          {
+            "LuaJIT -jon": 5.310958,
+            "LuaJIT -joff": 9.507958,
+            "Mech thin AOT before": 3.215417,
+            "Mech thin AOT": 3.177709,
+            "Rust": 3.399291
+          },
+          {
+            "LuaJIT -joff": 9.418541,
+            "LuaJIT -jon": 5.614458,
+            "Mech thin AOT before": 3.266917,
+            "Mech thin AOT": 3.186542,
+            "Rust": 3.486834
+          },
+          {
+            "Mech thin AOT before": 3.179458,
+            "Mech thin AOT": 3.166625,
+            "LuaJIT -jon": 5.692541,
+            "LuaJIT -joff": 10.321209,
+            "Rust": 3.504584
+          },
+          {
+            "Mech thin AOT": 3.180167,
+            "LuaJIT -jon": 5.776958,
+            "Mech thin AOT before": 3.467458,
+            "Rust": 3.508375,
+            "LuaJIT -joff": 10.272333
+          },
+          {
+            "Mech thin AOT before": 3.180083,
+            "LuaJIT -joff": 9.513917,
+            "Mech thin AOT": 3.18025,
+            "LuaJIT -jon": 5.837,
+            "Rust": 3.439
+          },
+          {
+            "LuaJIT -jon": 5.554833,
+            "Mech thin AOT": 3.231583,
+            "LuaJIT -joff": 9.182125,
+            "Rust": 3.542167,
+            "Mech thin AOT before": 3.261458
+          },
+          {
+            "LuaJIT -joff": 10.066541,
+            "Mech thin AOT": 3.180125,
+            "Mech thin AOT before": 3.149209,
+            "LuaJIT -jon": 5.979,
+            "Rust": 3.471208
+          },
+          {
+            "Mech thin AOT": 3.118667,
+            "Rust": 3.432458,
+            "LuaJIT -joff": 9.50325,
+            "LuaJIT -jon": 5.794083,
+            "Mech thin AOT before": 3.26275
+          },
+          {
+            "LuaJIT -jon": 6.505959,
+            "Rust": 3.502875,
+            "Mech thin AOT": 3.327208,
+            "LuaJIT -joff": 10.172417,
+            "Mech thin AOT before": 3.325916
+          },
+          {
+            "Mech thin AOT": 3.092375,
+            "LuaJIT -joff": 9.777916,
+            "Rust": 3.491583,
+            "Mech thin AOT before": 3.176791,
+            "LuaJIT -jon": 5.193459
+          },
+          {
+            "Mech thin AOT": 3.625875,
+            "Rust": 3.49225,
+            "LuaJIT -joff": 9.810708,
+            "LuaJIT -jon": 6.099125,
+            "Mech thin AOT before": 3.32825
+          },
+          {
+            "Mech thin AOT": 3.064541,
+            "Rust": 3.485584,
+            "LuaJIT -jon": 5.674084,
+            "Mech thin AOT before": 3.231875,
+            "LuaJIT -joff": 10.30825
+          },
+          {
+            "Rust": 3.44025,
+            "Mech thin AOT before": 3.237666,
+            "LuaJIT -jon": 6.023125,
+            "LuaJIT -joff": 9.547084,
+            "Mech thin AOT": 3.232
+          },
+          {
+            "Rust": 3.43775,
+            "LuaJIT -jon": 6.141,
+            "Mech thin AOT before": 3.210542,
+            "LuaJIT -joff": 9.745792,
+            "Mech thin AOT": 3.259833
+          },
+          {
+            "Mech thin AOT": 3.146875,
+            "LuaJIT -joff": 9.864375,
+            "LuaJIT -jon": 5.985958,
+            "Mech thin AOT before": 3.295,
+            "Rust": 3.505
+          },
+          {
+            "LuaJIT -joff": 9.434667,
+            "LuaJIT -jon": 5.621959,
+            "Mech thin AOT before": 3.293916,
+            "Rust": 3.405834,
+            "Mech thin AOT": 3.116125
+          },
+          {
+            "LuaJIT -jon": 5.345833,
+            "Mech thin AOT": 3.194708,
+            "Rust": 3.529916,
+            "LuaJIT -joff": 9.829209,
+            "Mech thin AOT before": 3.2135
+          },
+          {
+            "Rust": 3.422041,
+            "Mech thin AOT": 3.109292,
+            "LuaJIT -joff": 9.866042,
+            "LuaJIT -jon": 6.079041,
+            "Mech thin AOT before": 3.278584
+          },
+          {
+            "LuaJIT -jon": 5.607292,
+            "Rust": 3.513417,
+            "LuaJIT -joff": 9.83675,
+            "Mech thin AOT before": 3.342458,
+            "Mech thin AOT": 3.191834
+          },
+          {
+            "Mech thin AOT before": 3.186042,
+            "Rust": 3.418542,
+            "Mech thin AOT": 3.240625,
+            "LuaJIT -jon": 5.828583,
+            "LuaJIT -joff": 10.174459
+          },
+          {
+            "LuaJIT -jon": 5.545541,
+            "Mech thin AOT before": 3.246125,
+            "Mech thin AOT": 3.260084,
+            "LuaJIT -joff": 9.782625,
+            "Rust": 3.474625
+          },
+          {
+            "Rust": 3.4765,
+            "LuaJIT -joff": 10.3055,
+            "LuaJIT -jon": 5.748583,
+            "Mech thin AOT before": 3.310417,
+            "Mech thin AOT": 3.190041
+          },
+          {
+            "LuaJIT -jon": 5.942,
+            "Rust": 3.463542,
+            "Mech thin AOT": 3.228208,
+            "Mech thin AOT before": 3.203167,
+            "LuaJIT -joff": 10.301625
+          },
+          {
+            "Mech thin AOT before": 3.839416,
+            "Mech thin AOT": 3.159083,
+            "LuaJIT -joff": 9.973083,
+            "LuaJIT -jon": 5.712916,
+            "Rust": 3.473542
+          },
+          {
+            "Rust": 3.41225,
+            "Mech thin AOT before": 3.147542,
+            "LuaJIT -joff": 9.916042,
+            "LuaJIT -jon": 5.449459,
+            "Mech thin AOT": 3.294
+          },
+          {
+            "Mech thin AOT before": 3.167417,
+            "LuaJIT -jon": 5.629167,
+            "LuaJIT -joff": 10.201417,
+            "Mech thin AOT": 3.210167,
+            "Rust": 3.411542
+          },
+          {
+            "Mech thin AOT": 3.127375,
+            "LuaJIT -jon": 5.590208,
+            "LuaJIT -joff": 9.824917,
+            "Mech thin AOT before": 3.246291,
+            "Rust": 3.414875
+          },
+          {
+            "LuaJIT -joff": 9.448042,
+            "Rust": 3.455583,
+            "Mech thin AOT": 3.187958,
+            "LuaJIT -jon": 5.393167,
+            "Mech thin AOT before": 3.276792
+          },
+          {
+            "Mech thin AOT": 3.1775,
+            "LuaJIT -jon": 5.716708,
+            "Rust": 3.496041,
+            "Mech thin AOT before": 3.236125,
+            "LuaJIT -joff": 10.149041
+          },
+          {
+            "LuaJIT -jon": 5.834833,
+            "Rust": 3.570041,
+            "Mech thin AOT": 3.261375,
+            "LuaJIT -joff": 9.82075,
+            "Mech thin AOT before": 3.291958
+          },
+          {
+            "Mech thin AOT": 3.068542,
+            "Rust": 3.459125,
+            "Mech thin AOT before": 3.17075,
+            "LuaJIT -joff": 9.867959,
+            "LuaJIT -jon": 5.802083
+          },
+          {
+            "LuaJIT -joff": 9.45175,
+            "Mech thin AOT": 3.181708,
+            "LuaJIT -jon": 5.920584,
+            "Mech thin AOT before": 3.243459,
+            "Rust": 3.494208
+          },
+          {
+            "Rust": 3.40025,
+            "Mech thin AOT": 3.130042,
+            "LuaJIT -joff": 9.52125,
+            "LuaJIT -jon": 5.379125,
+            "Mech thin AOT before": 3.265917
+          },
+          {
+            "LuaJIT -joff": 10.425792,
+            "Mech thin AOT before": 3.259542,
+            "Rust": 3.408541,
+            "Mech thin AOT": 3.102,
+            "LuaJIT -jon": 5.600625
+          },
+          {
+            "LuaJIT -jon": 5.315083,
+            "LuaJIT -joff": 9.781833,
+            "Mech thin AOT": 3.231291,
+            "Rust": 3.437208,
+            "Mech thin AOT before": 3.3085
+          },
+          {
+            "LuaJIT -jon": 5.706333,
+            "Mech thin AOT before": 3.184167,
+            "LuaJIT -joff": 9.850583,
+            "Rust": 3.56125,
+            "Mech thin AOT": 3.212333
+          },
+          {
+            "Mech thin AOT": 3.065458,
+            "Rust": 3.414208,
+            "Mech thin AOT before": 3.170084,
+            "LuaJIT -jon": 5.498958,
+            "LuaJIT -joff": 10.287791
+          },
+          {
+            "LuaJIT -jon": 5.585,
+            "Mech thin AOT before": 3.213792,
+            "LuaJIT -joff": 9.846,
+            "Mech thin AOT": 3.259917,
+            "Rust": 3.434791
+          },
+          {
+            "Rust": 3.966041,
+            "Mech thin AOT before": 3.317458,
+            "Mech thin AOT": 3.207,
+            "LuaJIT -jon": 5.425792,
+            "LuaJIT -joff": 10.355834
+          },
+          {
+            "LuaJIT -jon": 5.299042,
+            "Rust": 3.465292,
+            "Mech thin AOT": 3.17475,
+            "LuaJIT -joff": 9.598417,
+            "Mech thin AOT before": 3.283625
+          },
+          {
+            "Rust": 3.402292,
+            "LuaJIT -joff": 9.768083,
+            "LuaJIT -jon": 5.996042,
+            "Mech thin AOT": 3.216042,
+            "Mech thin AOT before": 3.181833
+          },
+          {
+            "Mech thin AOT before": 3.259583,
+            "Mech thin AOT": 3.147208,
+            "LuaJIT -jon": 5.653541,
+            "LuaJIT -joff": 10.680958,
+            "Rust": 3.503417
+          },
+          {
+            "LuaJIT -joff": 9.196166,
+            "Mech thin AOT": 3.186584,
+            "LuaJIT -jon": 5.629083,
+            "Rust": 3.541917,
+            "Mech thin AOT before": 3.137
+          },
+          {
+            "Mech thin AOT before": 4.002875,
+            "Rust": 3.474709,
+            "LuaJIT -jon": 5.905333,
+            "Mech thin AOT": 3.181417,
+            "LuaJIT -joff": 10.31225
+          },
+          {
+            "Mech thin AOT before": 3.255708,
+            "Rust": 3.43075,
+            "Mech thin AOT": 3.099416,
+            "LuaJIT -joff": 10.18025,
+            "LuaJIT -jon": 6.069333
+          },
+          {
+            "Mech thin AOT before": 3.185708,
+            "Mech thin AOT": 3.21525,
+            "LuaJIT -jon": 5.418084,
+            "Rust": 3.437334,
+            "LuaJIT -joff": 10.434333
+          },
+          {
+            "Mech thin AOT before": 3.198625,
+            "Mech thin AOT": 3.183958,
+            "LuaJIT -joff": 9.805542,
+            "Rust": 3.530958,
+            "LuaJIT -jon": 5.749959
+          },
+          {
+            "Rust": 3.435375,
+            "Mech thin AOT": 3.200125,
+            "Mech thin AOT before": 3.171792,
+            "LuaJIT -joff": 9.129958,
+            "LuaJIT -jon": 5.87025
+          },
+          {
+            "Rust": 3.4995,
+            "Mech thin AOT": 3.172208,
+            "LuaJIT -joff": 9.467583,
+            "LuaJIT -jon": 5.993083,
+            "Mech thin AOT before": 3.262167
+          },
+          {
+            "LuaJIT -jon": 5.802083,
+            "Mech thin AOT before": 3.257958,
+            "LuaJIT -joff": 9.935334,
+            "Mech thin AOT": 3.1755,
+            "Rust": 3.510708
+          },
+          {
+            "LuaJIT -jon": 5.771416,
+            "Mech thin AOT": 3.17975,
+            "Mech thin AOT before": 3.313542,
+            "Rust": 3.449792,
+            "LuaJIT -joff": 9.578834
+          },
+          {
+            "Mech thin AOT before": 3.13875,
+            "LuaJIT -joff": 9.893042,
+            "LuaJIT -jon": 5.437042,
+            "Mech thin AOT": 3.223459,
+            "Rust": 3.461792
+          },
+          {
+            "LuaJIT -jon": 5.821125,
+            "LuaJIT -joff": 10.039416,
+            "Mech thin AOT before": 3.267875,
+            "Rust": 3.429709,
+            "Mech thin AOT": 3.138375
+          },
+          {
+            "Mech thin AOT before": 3.1665,
+            "Mech thin AOT": 3.184042,
+            "Rust": 3.483208,
+            "LuaJIT -jon": 5.630042,
+            "LuaJIT -joff": 9.839375
+          },
+          {
+            "LuaJIT -joff": 10.086,
+            "Mech thin AOT before": 3.322542,
+            "Mech thin AOT": 3.147917,
+            "Rust": 3.411583,
+            "LuaJIT -jon": 5.769791
+          },
+          {
+            "LuaJIT -joff": 9.792,
+            "LuaJIT -jon": 6.006416,
+            "Mech thin AOT before": 3.204125,
+            "Rust": 3.551417,
+            "Mech thin AOT": 3.176041
+          },
+          {
+            "Mech thin AOT before": 3.202667,
+            "LuaJIT -joff": 9.809416,
+            "Rust": 3.528916,
+            "Mech thin AOT": 3.195208,
+            "LuaJIT -jon": 5.99525
+          },
+          {
+            "Mech thin AOT": 3.751375,
+            "LuaJIT -jon": 5.167167,
+            "Rust": 3.56525,
+            "LuaJIT -joff": 10.404209,
+            "Mech thin AOT before": 3.264042
+          }
+        ],
+        "1000000": [
+          {
+            "LuaJIT -joff": 72.388958,
+            "Mech thin AOT": 13.2345,
+            "LuaJIT -jon": 33.213,
+            "Rust": 15.994125,
+            "Mech thin AOT before": 13.716
+          },
+          {
+            "LuaJIT -jon": 30.630417,
+            "Mech thin AOT": 12.976459,
+            "Mech thin AOT before": 13.47575,
+            "LuaJIT -joff": 72.904583,
+            "Rust": 16.079
+          },
+          {
+            "Mech thin AOT before": 13.011084,
+            "Mech thin AOT": 13.154708,
+            "LuaJIT -joff": 72.732625,
+            "LuaJIT -jon": 35.571917,
+            "Rust": 16.237541
+          },
+          {
+            "LuaJIT -jon": 36.7575,
+            "Mech thin AOT before": 13.642958,
+            "Mech thin AOT": 13.192,
+            "LuaJIT -joff": 72.856042,
+            "Rust": 16.111292
+          },
+          {
+            "Mech thin AOT": 12.844292,
+            "LuaJIT -jon": 35.2575,
+            "Rust": 16.225792,
+            "Mech thin AOT before": 13.435834,
+            "LuaJIT -joff": 72.804792
+          },
+          {
+            "LuaJIT -jon": 32.510375,
+            "LuaJIT -joff": 73.075417,
+            "Mech thin AOT": 13.415125,
+            "Rust": 15.933333,
+            "Mech thin AOT before": 13.420083
+          },
+          {
+            "Mech thin AOT before": 12.853,
+            "LuaJIT -joff": 72.832542,
+            "Mech thin AOT": 13.276375,
+            "LuaJIT -jon": 31.178,
+            "Rust": 16.047792
+          },
+          {
+            "LuaJIT -joff": 71.896125,
+            "Mech thin AOT before": 13.406042,
+            "Rust": 16.193792,
+            "LuaJIT -jon": 33.06425,
+            "Mech thin AOT": 13.198
+          },
+          {
+            "Rust": 15.472417,
+            "LuaJIT -jon": 33.149542,
+            "Mech thin AOT before": 13.315542,
+            "LuaJIT -joff": 72.984208,
+            "Mech thin AOT": 13.036625
+          },
+          {
+            "LuaJIT -joff": 72.525,
+            "LuaJIT -jon": 37.131041,
+            "Mech thin AOT before": 13.627875,
+            "Rust": 16.032916,
+            "Mech thin AOT": 13.045458
+          },
+          {
+            "Mech thin AOT before": 12.980583,
+            "Mech thin AOT": 13.248125,
+            "Rust": 15.758375,
+            "LuaJIT -jon": 33.353875,
+            "LuaJIT -joff": 72.84
+          },
+          {
+            "LuaJIT -jon": 32.513666,
+            "LuaJIT -joff": 72.853834,
+            "Rust": 15.966,
+            "Mech thin AOT": 13.130208,
+            "Mech thin AOT before": 13.4005
+          },
+          {
+            "Mech thin AOT": 12.517292,
+            "Mech thin AOT before": 13.259625,
+            "LuaJIT -jon": 33.16925,
+            "LuaJIT -joff": 78.959042,
+            "Rust": 15.892792
+          },
+          {
+            "Mech thin AOT": 12.441417,
+            "LuaJIT -joff": 73.420875,
+            "LuaJIT -jon": 30.952209,
+            "Mech thin AOT before": 13.572875,
+            "Rust": 15.858375
+          },
+          {
+            "LuaJIT -joff": 72.232291,
+            "Mech thin AOT": 13.197,
+            "LuaJIT -jon": 33.148791,
+            "Mech thin AOT before": 13.694458,
+            "Rust": 16.033125
+          },
+          {
+            "LuaJIT -jon": 34.909208,
+            "LuaJIT -joff": 72.754625,
+            "Rust": 16.183792,
+            "Mech thin AOT": 12.923875,
+            "Mech thin AOT before": 13.524583
+          },
+          {
+            "Mech thin AOT before": 12.970583,
+            "LuaJIT -jon": 35.391542,
+            "Rust": 16.001583,
+            "Mech thin AOT": 13.231166,
+            "LuaJIT -joff": 72.982333
+          },
+          {
+            "LuaJIT -joff": 72.340625,
+            "Mech thin AOT": 13.263209,
+            "LuaJIT -jon": 35.560583,
+            "Rust": 15.95925,
+            "Mech thin AOT before": 13.676625
+          },
+          {
+            "LuaJIT -jon": 30.521125,
+            "Mech thin AOT": 13.233,
+            "Mech thin AOT before": 13.576625,
+            "LuaJIT -joff": 72.90425,
+            "Rust": 15.929
+          },
+          {
+            "Mech thin AOT before": 12.755958,
+            "Rust": 16.074667,
+            "LuaJIT -jon": 32.905708,
+            "LuaJIT -joff": 72.742333,
+            "Mech thin AOT": 13.17475
+          },
+          {
+            "Mech thin AOT": 12.469,
+            "Rust": 15.818334,
+            "LuaJIT -joff": 72.967208,
+            "LuaJIT -jon": 35.637167,
+            "Mech thin AOT before": 13.388208
+          },
+          {
+            "Rust": 15.501667,
+            "Mech thin AOT before": 13.38225,
+            "LuaJIT -joff": 72.348083,
+            "LuaJIT -jon": 37.197583,
+            "Mech thin AOT": 13.211417
+          },
+          {
+            "LuaJIT -joff": 72.21625,
+            "Rust": 16.122084,
+            "LuaJIT -jon": 33.247042,
+            "Mech thin AOT": 13.073417,
+            "Mech thin AOT before": 13.362208
+          },
+          {
+            "LuaJIT -joff": 72.132584,
+            "Mech thin AOT before": 13.28325,
+            "Rust": 16.069666,
+            "Mech thin AOT": 13.026625,
+            "LuaJIT -jon": 35.547625
+          },
+          {
+            "LuaJIT -jon": 35.483875,
+            "Rust": 16.211542,
+            "LuaJIT -joff": 72.871083,
+            "Mech thin AOT": 13.066,
+            "Mech thin AOT before": 13.414417
+          },
+          {
+            "LuaJIT -joff": 72.598625,
+            "Mech thin AOT before": 13.257791,
+            "LuaJIT -jon": 35.780166,
+            "Mech thin AOT": 12.932458,
+            "Rust": 15.859792
+          },
+          {
+            "LuaJIT -joff": 71.969084,
+            "Mech thin AOT": 13.073333,
+            "LuaJIT -jon": 30.943209,
+            "Mech thin AOT before": 13.67,
+            "Rust": 16.066959
+          },
+          {
+            "Mech thin AOT": 12.785125,
+            "LuaJIT -joff": 73.013459,
+            "Mech thin AOT before": 13.455334,
+            "Rust": 16.108125,
+            "LuaJIT -jon": 33.015417
+          },
+          {
+            "LuaJIT -jon": 32.630916,
+            "LuaJIT -joff": 72.616208,
+            "Mech thin AOT before": 13.511625,
+            "Mech thin AOT": 13.001291,
+            "Rust": 15.878417
+          },
+          {
+            "Mech thin AOT": 12.72475,
+            "Rust": 15.872709,
+            "Mech thin AOT before": 13.583709,
+            "LuaJIT -jon": 33.232792,
+            "LuaJIT -joff": 72.847791
+          },
+          {
+            "Mech thin AOT before": 12.823541,
+            "Mech thin AOT": 13.071,
+            "LuaJIT -jon": 30.938291,
+            "LuaJIT -joff": 72.827958,
+            "Rust": 15.790083
+          },
+          {
+            "Mech thin AOT": 12.483792,
+            "Mech thin AOT before": 13.616458,
+            "Rust": 16.052458,
+            "LuaJIT -joff": 72.656,
+            "LuaJIT -jon": 35.669458
+          },
+          {
+            "LuaJIT -joff": 72.511709,
+            "LuaJIT -jon": 37.484333,
+            "Rust": 16.090542,
+            "Mech thin AOT before": 13.4355,
+            "Mech thin AOT": 13.163333
+          },
+          {
+            "LuaJIT -jon": 30.408167,
+            "Rust": 16.016458,
+            "LuaJIT -joff": 72.778791,
+            "Mech thin AOT before": 13.443333,
+            "Mech thin AOT": 13.100541
+          },
+          {
+            "Mech thin AOT": 12.412958,
+            "LuaJIT -jon": 30.842625,
+            "Rust": 16.102084,
+            "LuaJIT -joff": 72.820166,
+            "Mech thin AOT before": 13.618958
+          },
+          {
+            "LuaJIT -joff": 72.099292,
+            "Mech thin AOT": 13.195042,
+            "LuaJIT -jon": 33.0295,
+            "Mech thin AOT before": 13.470667,
+            "Rust": 16.146666
+          },
+          {
+            "LuaJIT -joff": 72.408208,
+            "Rust": 16.051667,
+            "Mech thin AOT before": 13.395,
+            "LuaJIT -jon": 31.024709,
+            "Mech thin AOT": 13.166125
+          },
+          {
+            "Mech thin AOT before": 13.102375,
+            "LuaJIT -joff": 73.075709,
+            "LuaJIT -jon": 33.201708,
+            "Rust": 16.202834,
+            "Mech thin AOT": 13.212292
+          },
+          {
+            "Rust": 15.478209,
+            "LuaJIT -jon": 30.918416,
+            "Mech thin AOT before": 13.578375,
+            "LuaJIT -joff": 73.12525,
+            "Mech thin AOT": 13.376083
+          },
+          {
+            "Mech thin AOT": 12.586125,
+            "LuaJIT -jon": 35.446042,
+            "Rust": 16.069541,
+            "LuaJIT -joff": 72.7685,
+            "Mech thin AOT before": 13.577083
+          },
+          {
+            "LuaJIT -joff": 72.346375,
+            "Mech thin AOT before": 13.697084,
+            "Mech thin AOT": 12.958209,
+            "LuaJIT -jon": 33.450291,
+            "Rust": 15.722958
+          },
+          {
+            "LuaJIT -joff": 75.761292,
+            "Rust": 16.21075,
+            "Mech thin AOT before": 13.656541,
+            "LuaJIT -jon": 30.742958,
+            "Mech thin AOT": 13.223417
+          },
+          {
+            "Rust": 15.571917,
+            "Mech thin AOT": 12.936791,
+            "Mech thin AOT before": 13.590375,
+            "LuaJIT -jon": 31.020625,
+            "LuaJIT -joff": 72.834833
+          },
+          {
+            "LuaJIT -jon": 30.171541,
+            "Mech thin AOT before": 13.517,
+            "Rust": 16.073125,
+            "Mech thin AOT": 13.004959,
+            "LuaJIT -joff": 72.983875
+          },
+          {
+            "Mech thin AOT before": 13.038792,
+            "LuaJIT -joff": 72.752792,
+            "Mech thin AOT": 13.133292,
+            "LuaJIT -jon": 33.197584,
+            "Rust": 16.196791
+          },
+          {
+            "Mech thin AOT": 12.709583,
+            "LuaJIT -joff": 73.273042,
+            "Mech thin AOT before": 13.369834,
+            "LuaJIT -jon": 33.204959,
+            "Rust": 16.135166
+          },
+          {
+            "LuaJIT -joff": 72.186792,
+            "Rust": 15.915791,
+            "Mech thin AOT": 13.211709,
+            "LuaJIT -jon": 33.090458,
+            "Mech thin AOT before": 13.740125
+          },
+          {
+            "LuaJIT -jon": 35.070958,
+            "Mech thin AOT before": 13.714334,
+            "LuaJIT -joff": 72.733667,
+            "Mech thin AOT": 13.193833,
+            "Rust": 16.135834
+          },
+          {
+            "Mech thin AOT before": 12.977083,
+            "Rust": 15.850542,
+            "Mech thin AOT": 13.084375,
+            "LuaJIT -jon": 31.036459,
+            "LuaJIT -joff": 73.12375
+          },
+          {
+            "Rust": 15.655959,
+            "Mech thin AOT": 13.260375,
+            "Mech thin AOT before": 13.259291,
+            "LuaJIT -jon": 33.069625,
+            "LuaJIT -joff": 72.870375
+          },
+          {
+            "Rust": 15.478209,
+            "LuaJIT -jon": 35.515042,
+            "Mech thin AOT before": 13.622834,
+            "LuaJIT -joff": 72.76325,
+            "Mech thin AOT": 13.4085
+          },
+          {
+            "Mech thin AOT before": 12.856417,
+            "LuaJIT -jon": 33.21725,
+            "Mech thin AOT": 13.158625,
+            "Rust": 16.097291,
+            "LuaJIT -joff": 73.028708
+          },
+          {
+            "Mech thin AOT": 12.628459,
+            "LuaJIT -jon": 30.759709,
+            "Mech thin AOT before": 13.636667,
+            "LuaJIT -joff": 72.748959,
+            "Rust": 16.056917
+          },
+          {
+            "LuaJIT -joff": 72.380959,
+            "Mech thin AOT": 13.091041,
+            "Rust": 15.900042,
+            "Mech thin AOT before": 13.440333,
+            "LuaJIT -jon": 37.382667
+          },
+          {
+            "LuaJIT -joff": 72.283959,
+            "Mech thin AOT": 13.094042,
+            "Mech thin AOT before": 13.541959,
+            "LuaJIT -jon": 33.283292,
+            "Rust": 16.25825
+          },
+          {
+            "Mech thin AOT": 12.691958,
+            "Rust": 15.92575,
+            "Mech thin AOT before": 13.572959,
+            "LuaJIT -joff": 73.022083,
+            "LuaJIT -jon": 30.962541
+          },
+          {
+            "LuaJIT -jon": 38.637042,
+            "Rust": 16.215792,
+            "Mech thin AOT": 12.917209,
+            "Mech thin AOT before": 13.511125,
+            "LuaJIT -joff": 72.720042
+          },
+          {
+            "Mech thin AOT": 12.65425,
+            "LuaJIT -joff": 72.925958,
+            "Rust": 15.907167,
+            "Mech thin AOT before": 13.447708,
+            "LuaJIT -jon": 39.317083
+          },
+          {
+            "LuaJIT -jon": 30.328208,
+            "LuaJIT -joff": 72.795458,
+            "Mech thin AOT before": 13.735834,
+            "Mech thin AOT": 13.001625,
+            "Rust": 16.032125
+          },
+          {
+            "LuaJIT -jon": 30.399333,
+            "Rust": 16.19325,
+            "LuaJIT -joff": 72.887167,
+            "Mech thin AOT": 13.196125,
+            "Mech thin AOT before": 13.523458
+          },
+          {
+            "Mech thin AOT before": 12.978458,
+            "Mech thin AOT": 12.884875,
+            "Rust": 15.82525,
+            "LuaJIT -jon": 30.929667,
+            "LuaJIT -joff": 72.624708
+          },
+          {
+            "Mech thin AOT before": 12.837875,
+            "LuaJIT -jon": 35.632959,
+            "Mech thin AOT": 13.17025,
+            "Rust": 16.047125,
+            "LuaJIT -joff": 75.81225
+          },
+          {
+            "LuaJIT -jon": 36.724583,
+            "Mech thin AOT": 13.18025,
+            "Rust": 16.062875,
+            "Mech thin AOT before": 13.248167,
+            "LuaJIT -joff": 72.600709
+          },
+          {
+            "Mech thin AOT before": 13.028917,
+            "LuaJIT -jon": 35.567291,
+            "Mech thin AOT": 13.267667,
+            "Rust": 16.014041,
+            "LuaJIT -joff": 72.860083
+          }
+        ]
+      },
+      "stdin_to_answer": {
+        "10": [
+          {
+            "LuaJIT -jon": 0.088292,
+            "LuaJIT -joff": 0.089167,
+            "Mech thin AOT": 0.046791,
+            "Rust": 0.049458,
+            "Mech thin AOT before": 0.044959
+          },
+          {
+            "Rust": 0.047667,
+            "Mech thin AOT": 0.048167,
+            "LuaJIT -jon": 0.0925,
+            "LuaJIT -joff": 0.093125,
+            "Mech thin AOT before": 0.045375
+          },
+          {
+            "LuaJIT -jon": 0.107791,
+            "Mech thin AOT": 0.051583,
+            "Rust": 0.058792,
+            "LuaJIT -joff": 0.101917,
+            "Mech thin AOT before": 0.049834
+          },
+          {
+            "LuaJIT -joff": 0.09725,
+            "Mech thin AOT": 0.047833,
+            "Mech thin AOT before": 0.052375,
+            "LuaJIT -jon": 0.087417,
+            "Rust": 0.049417
+          },
+          {
+            "Rust": 0.045375,
+            "LuaJIT -jon": 0.090584,
+            "Mech thin AOT": 0.047875,
+            "LuaJIT -joff": 0.085417,
+            "Mech thin AOT before": 0.047125
+          },
+          {
+            "LuaJIT -jon": 0.120084,
+            "Mech thin AOT before": 0.038375,
+            "Rust": 0.051,
+            "Mech thin AOT": 0.048542,
+            "LuaJIT -joff": 0.096167
+          },
+          {
+            "LuaJIT -joff": 0.100334,
+            "LuaJIT -jon": 0.089208,
+            "Mech thin AOT before": 0.046084,
+            "Rust": 0.055083,
+            "Mech thin AOT": 0.049542
+          },
+          {
+            "Rust": 0.040792,
+            "LuaJIT -joff": 0.096416,
+            "Mech thin AOT": 0.049417,
+            "LuaJIT -jon": 0.088792,
+            "Mech thin AOT before": 0.047208
+          },
+          {
+            "Mech thin AOT": 0.043833,
+            "Mech thin AOT before": 0.045542,
+            "Rust": 0.047416,
+            "LuaJIT -jon": 0.092208,
+            "LuaJIT -joff": 0.085
+          },
+          {
+            "LuaJIT -jon": 0.086791,
+            "Mech thin AOT": 0.046875,
+            "Mech thin AOT before": 0.044042,
+            "LuaJIT -joff": 0.085917,
+            "Rust": 0.044625
+          },
+          {
+            "LuaJIT -jon": 0.085334,
+            "Mech thin AOT": 0.046458,
+            "Mech thin AOT before": 0.049583,
+            "Rust": 0.047292,
+            "LuaJIT -joff": 0.093875
+          },
+          {
+            "LuaJIT -joff": 0.070833,
+            "Mech thin AOT": 0.051291,
+            "Mech thin AOT before": 0.047375,
+            "LuaJIT -jon": 0.09325,
+            "Rust": 0.050166
+          },
+          {
+            "Mech thin AOT before": 0.051708,
+            "LuaJIT -joff": 0.094875,
+            "LuaJIT -jon": 0.08775,
+            "Rust": 0.050917,
+            "Mech thin AOT": 0.049125
+          },
+          {
+            "LuaJIT -joff": 0.096959,
+            "LuaJIT -jon": 0.08825,
+            "Rust": 0.048041,
+            "Mech thin AOT": 0.049042,
+            "Mech thin AOT before": 0.0465
+          },
+          {
+            "LuaJIT -jon": 0.088209,
+            "Mech thin AOT before": 0.049875,
+            "Mech thin AOT": 0.04475,
+            "Rust": 0.047333,
+            "LuaJIT -joff": 0.087375
+          },
+          {
+            "LuaJIT -joff": 0.084583,
+            "LuaJIT -jon": 0.065792,
+            "Mech thin AOT before": 0.049291,
+            "Mech thin AOT": 0.047125,
+            "Rust": 0.048209
+          },
+          {
+            "Rust": 0.049791,
+            "Mech thin AOT": 0.070541,
+            "LuaJIT -joff": 0.087584,
+            "LuaJIT -jon": 0.095291,
+            "Mech thin AOT before": 0.050625
+          },
+          {
+            "Rust": 0.051167,
+            "Mech thin AOT": 0.048167,
+            "Mech thin AOT before": 0.087083,
+            "LuaJIT -joff": 0.086125,
+            "LuaJIT -jon": 0.091667
+          },
+          {
+            "Mech thin AOT before": 0.049083,
+            "Mech thin AOT": 0.04925,
+            "LuaJIT -joff": 0.098334,
+            "LuaJIT -jon": 0.085292,
+            "Rust": 0.046334
+          },
+          {
+            "Mech thin AOT": 0.050459,
+            "LuaJIT -joff": 0.092083,
+            "Rust": 0.045,
+            "LuaJIT -jon": 0.091291,
+            "Mech thin AOT before": 0.049042
+          },
+          {
+            "LuaJIT -jon": 0.094792,
+            "Rust": 0.050791,
+            "Mech thin AOT before": 0.094083,
+            "LuaJIT -joff": 0.095208,
+            "Mech thin AOT": 0.055209
+          },
+          {
+            "LuaJIT -joff": 0.092125,
+            "Mech thin AOT": 0.046542,
+            "Rust": 0.04625,
+            "LuaJIT -jon": 0.088666,
+            "Mech thin AOT before": 0.046083
+          },
+          {
+            "Rust": 0.054542,
+            "Mech thin AOT": 0.049167,
+            "LuaJIT -jon": 0.0875,
+            "Mech thin AOT before": 0.050583,
+            "LuaJIT -joff": 0.089417
+          },
+          {
+            "LuaJIT -jon": 0.09,
+            "Mech thin AOT": 0.045833,
+            "Mech thin AOT before": 0.044333,
+            "Rust": 0.048,
+            "LuaJIT -joff": 0.091584
+          },
+          {
+            "LuaJIT -joff": 0.103791,
+            "Rust": 0.0535,
+            "Mech thin AOT before": 0.091209,
+            "LuaJIT -jon": 0.08925,
+            "Mech thin AOT": 0.048792
+          },
+          {
+            "LuaJIT -joff": 0.093167,
+            "Mech thin AOT before": 0.047458,
+            "Rust": 0.048333,
+            "LuaJIT -jon": 0.088625,
+            "Mech thin AOT": 0.055541
+          },
+          {
+            "LuaJIT -joff": 0.101417,
+            "Mech thin AOT before": 0.088417,
+            "Mech thin AOT": 0.049167,
+            "LuaJIT -jon": 0.086375,
+            "Rust": 0.045791
+          },
+          {
+            "LuaJIT -jon": 0.095958,
+            "Mech thin AOT before": 0.048916,
+            "Mech thin AOT": 0.044667,
+            "LuaJIT -joff": 0.093125,
+            "Rust": 0.050459
+          },
+          {
+            "Mech thin AOT before": 0.046041,
+            "Mech thin AOT": 0.045708,
+            "Rust": 0.050458,
+            "LuaJIT -jon": 0.090833,
+            "LuaJIT -joff": 0.090125
+          },
+          {
+            "Mech thin AOT before": 0.045125,
+            "Rust": 0.04625,
+            "Mech thin AOT": 0.047459,
+            "LuaJIT -joff": 0.090166,
+            "LuaJIT -jon": 0.086417
+          },
+          {
+            "LuaJIT -joff": 0.093791,
+            "LuaJIT -jon": 0.090166,
+            "Mech thin AOT": 0.049458,
+            "Rust": 0.051083,
+            "Mech thin AOT before": 0.048667
+          },
+          {
+            "Mech thin AOT": 0.048833,
+            "Mech thin AOT before": 0.044625,
+            "LuaJIT -joff": 0.097292,
+            "LuaJIT -jon": 0.089833,
+            "Rust": 0.052166
+          },
+          {
+            "LuaJIT -jon": 0.089667,
+            "LuaJIT -joff": 0.074125,
+            "Mech thin AOT": 0.078459,
+            "Mech thin AOT before": 0.048167,
+            "Rust": 0.049708
+          },
+          {
+            "LuaJIT -joff": 0.071917,
+            "Mech thin AOT": 0.037167,
+            "Rust": 0.053875,
+            "Mech thin AOT before": 0.053334,
+            "LuaJIT -jon": 0.09725
+          },
+          {
+            "Mech thin AOT before": 0.039167,
+            "Rust": 0.032666,
+            "Mech thin AOT": 0.033625,
+            "LuaJIT -jon": 0.1115,
+            "LuaJIT -joff": 0.066792
+          },
+          {
+            "Rust": 0.052084,
+            "Mech thin AOT": 0.064917,
+            "Mech thin AOT before": 0.041041,
+            "LuaJIT -jon": 0.061833,
+            "LuaJIT -joff": 0.074916
+          },
+          {
+            "LuaJIT -joff": 0.100958,
+            "Rust": 0.050708,
+            "LuaJIT -jon": 0.088792,
+            "Mech thin AOT": 0.048833,
+            "Mech thin AOT before": 0.044625
+          },
+          {
+            "LuaJIT -joff": 0.092916,
+            "Mech thin AOT": 0.046791,
+            "Mech thin AOT before": 0.051875,
+            "Rust": 0.056125,
+            "LuaJIT -jon": 0.095625
+          },
+          {
+            "LuaJIT -joff": 0.08875,
+            "Rust": 0.047625,
+            "Mech thin AOT before": 0.092791,
+            "LuaJIT -jon": 0.0915,
+            "Mech thin AOT": 0.049375
+          },
+          {
+            "Mech thin AOT before": 0.048708,
+            "Mech thin AOT": 0.055333,
+            "Rust": 0.050833,
+            "LuaJIT -joff": 0.103792,
+            "LuaJIT -jon": 0.093167
+          },
+          {
+            "Mech thin AOT before": 0.048416,
+            "LuaJIT -jon": 0.091458,
+            "Mech thin AOT": 0.047666,
+            "Rust": 0.048042,
+            "LuaJIT -joff": 0.086667
+          },
+          {
+            "Mech thin AOT": 0.048458,
+            "LuaJIT -jon": 0.094208,
+            "Mech thin AOT before": 0.048167,
+            "LuaJIT -joff": 0.090291,
+            "Rust": 0.050125
+          },
+          {
+            "Mech thin AOT before": 0.0625,
+            "Rust": 0.052125,
+            "LuaJIT -joff": 0.095917,
+            "LuaJIT -jon": 0.093375,
+            "Mech thin AOT": 0.09
+          },
+          {
+            "Mech thin AOT": 0.050792,
+            "Mech thin AOT before": 0.049792,
+            "LuaJIT -jon": 0.06375,
+            "Rust": 0.047959,
+            "LuaJIT -joff": 0.0725
+          },
+          {
+            "Mech thin AOT before": 0.077125,
+            "Rust": 0.052958,
+            "LuaJIT -jon": 0.067042,
+            "LuaJIT -joff": 0.08925,
+            "Mech thin AOT": 0.051083
+          },
+          {
+            "LuaJIT -joff": 0.087916,
+            "Mech thin AOT": 0.047041,
+            "Rust": 0.0465,
+            "Mech thin AOT before": 0.047917,
+            "LuaJIT -jon": 0.085958
+          },
+          {
+            "Rust": 0.051042,
+            "LuaJIT -jon": 0.090417,
+            "Mech thin AOT before": 0.051167,
+            "LuaJIT -joff": 0.099542,
+            "Mech thin AOT": 0.044833
+          },
+          {
+            "Mech thin AOT": 0.050959,
+            "LuaJIT -jon": 0.106125,
+            "Mech thin AOT before": 0.048667,
+            "LuaJIT -joff": 0.085875,
+            "Rust": 0.0505
+          },
+          {
+            "Rust": 0.05025,
+            "Mech thin AOT": 0.047375,
+            "LuaJIT -joff": 0.089459,
+            "Mech thin AOT before": 0.049416,
+            "LuaJIT -jon": 0.091125
+          },
+          {
+            "Mech thin AOT before": 0.050292,
+            "LuaJIT -jon": 0.091,
+            "LuaJIT -joff": 0.087667,
+            "Rust": 0.055417,
+            "Mech thin AOT": 0.045667
+          },
+          {
+            "Rust": 0.049875,
+            "Mech thin AOT": 0.0515,
+            "LuaJIT -jon": 0.08675,
+            "Mech thin AOT before": 0.046334,
+            "LuaJIT -joff": 0.088375
+          },
+          {
+            "Rust": 0.047583,
+            "LuaJIT -jon": 0.103584,
+            "Mech thin AOT before": 0.053875,
+            "Mech thin AOT": 0.051625,
+            "LuaJIT -joff": 0.091083
+          },
+          {
+            "Rust": 0.052958,
+            "LuaJIT -joff": 0.093792,
+            "Mech thin AOT before": 0.051625,
+            "LuaJIT -jon": 0.087,
+            "Mech thin AOT": 0.050334
+          },
+          {
+            "Mech thin AOT before": 0.047167,
+            "Rust": 0.052875,
+            "LuaJIT -joff": 0.086958,
+            "LuaJIT -jon": 0.089875,
+            "Mech thin AOT": 0.05025
+          },
+          {
+            "LuaJIT -jon": 0.094167,
+            "Mech thin AOT before": 0.051541,
+            "Mech thin AOT": 0.048458,
+            "LuaJIT -joff": 0.090667,
+            "Rust": 0.04825
+          },
+          {
+            "Rust": 0.0575,
+            "LuaJIT -joff": 0.094167,
+            "Mech thin AOT before": 0.053916,
+            "LuaJIT -jon": 0.091584,
+            "Mech thin AOT": 0.049667
+          },
+          {
+            "Mech thin AOT": 0.048833,
+            "Rust": 0.053167,
+            "Mech thin AOT before": 0.0475,
+            "LuaJIT -joff": 0.093292,
+            "LuaJIT -jon": 0.086834
+          },
+          {
+            "Rust": 0.092584,
+            "Mech thin AOT": 0.05075,
+            "LuaJIT -jon": 0.100375,
+            "LuaJIT -joff": 0.097459,
+            "Mech thin AOT before": 0.052541
+          },
+          {
+            "Rust": 0.054959,
+            "LuaJIT -joff": 0.093417,
+            "Mech thin AOT": 0.053083,
+            "Mech thin AOT before": 0.053625,
+            "LuaJIT -jon": 0.096292
+          },
+          {
+            "Rust": 0.050125,
+            "Mech thin AOT before": 0.051875,
+            "Mech thin AOT": 0.050833,
+            "LuaJIT -joff": 0.091792,
+            "LuaJIT -jon": 0.086375
+          },
+          {
+            "Rust": 0.049791,
+            "LuaJIT -joff": 0.095584,
+            "Mech thin AOT before": 0.054875,
+            "LuaJIT -jon": 0.091833,
+            "Mech thin AOT": 0.046416
+          },
+          {
+            "Mech thin AOT before": 0.049583,
+            "LuaJIT -jon": 0.087041,
+            "Rust": 0.047791,
+            "Mech thin AOT": 0.049458,
+            "LuaJIT -joff": 0.092375
+          },
+          {
+            "Rust": 0.04775,
+            "LuaJIT -joff": 0.096334,
+            "LuaJIT -jon": 0.088542,
+            "Mech thin AOT": 0.050416,
+            "Mech thin AOT before": 0.052167
+          },
+          {
+            "LuaJIT -joff": 0.072375,
+            "Mech thin AOT before": 0.097584,
+            "Rust": 0.070875,
+            "Mech thin AOT": 0.037083,
+            "LuaJIT -jon": 0.054375
+          }
+        ],
+        "100": [
+          {
+            "Rust": 0.092625,
+            "Mech thin AOT before": 0.04975,
+            "Mech thin AOT": 0.049625,
+            "LuaJIT -jon": 0.165,
+            "LuaJIT -joff": 0.089625
+          },
+          {
+            "Rust": 0.073292,
+            "LuaJIT -joff": 0.098458,
+            "LuaJIT -jon": 0.181417,
+            "Mech thin AOT before": 0.096292,
+            "Mech thin AOT": 0.088666
+          },
+          {
+            "LuaJIT -jon": 0.158583,
+            "Mech thin AOT before": 0.086042,
+            "Rust": 0.046708,
+            "Mech thin AOT": 0.05475,
+            "LuaJIT -joff": 0.09525
+          },
+          {
+            "Mech thin AOT": 0.048041,
+            "Rust": 0.052459,
+            "LuaJIT -joff": 0.09475,
+            "Mech thin AOT before": 0.054209,
+            "LuaJIT -jon": 0.157458
+          },
+          {
+            "LuaJIT -jon": 0.197542,
+            "Rust": 0.057083,
+            "LuaJIT -joff": 0.093375,
+            "Mech thin AOT before": 0.090375,
+            "Mech thin AOT": 0.046916
+          },
+          {
+            "Mech thin AOT before": 0.049208,
+            "Mech thin AOT": 0.049083,
+            "LuaJIT -joff": 0.097542,
+            "Rust": 0.046083,
+            "LuaJIT -jon": 0.171333
+          },
+          {
+            "Mech thin AOT": 0.043792,
+            "Mech thin AOT before": 0.090542,
+            "LuaJIT -joff": 0.0965,
+            "LuaJIT -jon": 0.159458,
+            "Rust": 0.049209
+          },
+          {
+            "Mech thin AOT before": 0.0505,
+            "LuaJIT -joff": 0.093875,
+            "Mech thin AOT": 0.046583,
+            "LuaJIT -jon": 0.1645,
+            "Rust": 0.085
+          },
+          {
+            "Mech thin AOT before": 0.0865,
+            "LuaJIT -joff": 0.0915,
+            "Mech thin AOT": 0.090334,
+            "Rust": 0.058084,
+            "LuaJIT -jon": 0.178209
+          },
+          {
+            "LuaJIT -joff": 0.086458,
+            "Mech thin AOT": 0.090834,
+            "LuaJIT -jon": 0.181542,
+            "Mech thin AOT before": 0.091416,
+            "Rust": 0.050208
+          },
+          {
+            "LuaJIT -jon": 0.153583,
+            "Rust": 0.047125,
+            "Mech thin AOT before": 0.089542,
+            "Mech thin AOT": 0.07375,
+            "LuaJIT -joff": 0.090584
+          },
+          {
+            "Rust": 0.048834,
+            "LuaJIT -jon": 0.188,
+            "LuaJIT -joff": 0.087708,
+            "Mech thin AOT": 0.091459,
+            "Mech thin AOT before": 0.047333
+          },
+          {
+            "Mech thin AOT": 0.082666,
+            "Rust": 0.079334,
+            "LuaJIT -jon": 0.166792,
+            "LuaJIT -joff": 0.089542,
+            "Mech thin AOT before": 0.085875
+          },
+          {
+            "Rust": 0.052209,
+            "Mech thin AOT": 0.087583,
+            "LuaJIT -joff": 0.089875,
+            "LuaJIT -jon": 0.164,
+            "Mech thin AOT before": 0.091584
+          },
+          {
+            "LuaJIT -joff": 0.103917,
+            "Rust": 0.044417,
+            "Mech thin AOT": 0.089292,
+            "LuaJIT -jon": 0.181,
+            "Mech thin AOT before": 0.087875
+          },
+          {
+            "Rust": 0.068584,
+            "LuaJIT -joff": 0.10075,
+            "LuaJIT -jon": 0.187834,
+            "Mech thin AOT before": 0.086542,
+            "Mech thin AOT": 0.051625
+          },
+          {
+            "Mech thin AOT before": 0.067541,
+            "LuaJIT -jon": 0.161625,
+            "LuaJIT -joff": 0.093166,
+            "Mech thin AOT": 0.069333,
+            "Rust": 0.049792
+          },
+          {
+            "LuaJIT -jon": 0.158208,
+            "LuaJIT -joff": 0.088042,
+            "Mech thin AOT before": 0.096333,
+            "Rust": 0.04575,
+            "Mech thin AOT": 0.094917
+          },
+          {
+            "LuaJIT -joff": 0.1055,
+            "Mech thin AOT before": 0.09325,
+            "LuaJIT -jon": 0.170375,
+            "Rust": 0.05175,
+            "Mech thin AOT": 0.089375
+          },
+          {
+            "Mech thin AOT": 0.051292,
+            "Mech thin AOT before": 0.0865,
+            "LuaJIT -joff": 0.090167,
+            "Rust": 0.045791,
+            "LuaJIT -jon": 0.155666
+          },
+          {
+            "Rust": 0.076459,
+            "LuaJIT -joff": 0.100458,
+            "LuaJIT -jon": 0.172542,
+            "Mech thin AOT before": 0.091917,
+            "Mech thin AOT": 0.091958
+          },
+          {
+            "Rust": 0.07125,
+            "LuaJIT -jon": 0.178917,
+            "Mech thin AOT": 0.0915,
+            "LuaJIT -joff": 0.090042,
+            "Mech thin AOT before": 0.094416
+          },
+          {
+            "Rust": 0.04925,
+            "Mech thin AOT": 0.092084,
+            "Mech thin AOT before": 0.085,
+            "LuaJIT -joff": 0.088791,
+            "LuaJIT -jon": 0.174334
+          },
+          {
+            "LuaJIT -jon": 0.173375,
+            "LuaJIT -joff": 0.094291,
+            "Mech thin AOT": 0.052875,
+            "Mech thin AOT before": 0.047875,
+            "Rust": 0.050917
+          },
+          {
+            "Mech thin AOT": 0.052875,
+            "LuaJIT -joff": 0.088792,
+            "Mech thin AOT before": 0.076208,
+            "Rust": 0.049875,
+            "LuaJIT -jon": 0.162792
+          },
+          {
+            "Rust": 0.048708,
+            "LuaJIT -joff": 0.09475,
+            "Mech thin AOT before": 0.048166,
+            "Mech thin AOT": 0.088459,
+            "LuaJIT -jon": 0.162458
+          },
+          {
+            "Mech thin AOT before": 0.094916,
+            "LuaJIT -jon": 0.163083,
+            "Rust": 0.050792,
+            "LuaJIT -joff": 0.1135,
+            "Mech thin AOT": 0.048375
+          },
+          {
+            "LuaJIT -joff": 0.091583,
+            "Mech thin AOT before": 0.091333,
+            "Rust": 0.08725,
+            "Mech thin AOT": 0.045917,
+            "LuaJIT -jon": 0.157
+          },
+          {
+            "Mech thin AOT": 0.070959,
+            "LuaJIT -jon": 0.180584,
+            "Mech thin AOT before": 0.09675,
+            "Rust": 0.051708,
+            "LuaJIT -joff": 0.094375
+          },
+          {
+            "Mech thin AOT before": 0.050291,
+            "LuaJIT -joff": 0.114916,
+            "LuaJIT -jon": 0.179416,
+            "Rust": 0.051667,
+            "Mech thin AOT": 0.0525
+          },
+          {
+            "LuaJIT -joff": 0.096291,
+            "Rust": 0.073875,
+            "LuaJIT -jon": 0.168166,
+            "Mech thin AOT": 0.050042,
+            "Mech thin AOT before": 0.047125
+          },
+          {
+            "Rust": 0.092209,
+            "Mech thin AOT": 0.092042,
+            "Mech thin AOT before": 0.092125,
+            "LuaJIT -jon": 0.167792,
+            "LuaJIT -joff": 0.090167
+          },
+          {
+            "LuaJIT -jon": 0.178958,
+            "Mech thin AOT": 0.047375,
+            "LuaJIT -joff": 0.096166,
+            "Rust": 0.048083,
+            "Mech thin AOT before": 0.053458
+          },
+          {
+            "Mech thin AOT before": 0.087709,
+            "LuaJIT -joff": 0.109833,
+            "Mech thin AOT": 0.088875,
+            "LuaJIT -jon": 0.160292,
+            "Rust": 0.048334
+          },
+          {
+            "Mech thin AOT": 0.069917,
+            "Rust": 0.053458,
+            "LuaJIT -jon": 0.182333,
+            "LuaJIT -joff": 0.091417,
+            "Mech thin AOT before": 0.088916
+          },
+          {
+            "LuaJIT -jon": 0.160875,
+            "Rust": 0.089708,
+            "Mech thin AOT before": 0.036125,
+            "LuaJIT -joff": 0.057709,
+            "Mech thin AOT": 0.096
+          },
+          {
+            "LuaJIT -joff": 0.091958,
+            "LuaJIT -jon": 0.147333,
+            "Rust": 0.047917,
+            "Mech thin AOT": 0.052167,
+            "Mech thin AOT before": 0.093792
+          },
+          {
+            "LuaJIT -joff": 0.098625,
+            "LuaJIT -jon": 0.178208,
+            "Mech thin AOT before": 0.089167,
+            "Mech thin AOT": 0.047125,
+            "Rust": 0.05025
+          },
+          {
+            "Mech thin AOT": 0.047167,
+            "Rust": 0.048417,
+            "LuaJIT -jon": 0.164583,
+            "LuaJIT -joff": 0.091625,
+            "Mech thin AOT before": 0.087917
+          },
+          {
+            "Mech thin AOT": 0.058084,
+            "LuaJIT -jon": 0.18225,
+            "LuaJIT -joff": 0.093709,
+            "Mech thin AOT before": 0.089583,
+            "Rust": 0.04825
+          },
+          {
+            "Rust": 0.047083,
+            "Mech thin AOT before": 0.086458,
+            "Mech thin AOT": 0.046,
+            "LuaJIT -jon": 0.16125,
+            "LuaJIT -joff": 0.088917
+          },
+          {
+            "Rust": 0.04725,
+            "Mech thin AOT before": 0.074584,
+            "Mech thin AOT": 0.046458,
+            "LuaJIT -jon": 0.154041,
+            "LuaJIT -joff": 0.086541
+          },
+          {
+            "LuaJIT -jon": 0.14625,
+            "Mech thin AOT before": 0.091833,
+            "Rust": 0.047583,
+            "Mech thin AOT": 0.049417,
+            "LuaJIT -joff": 0.094291
+          },
+          {
+            "LuaJIT -joff": 0.098375,
+            "LuaJIT -jon": 0.175208,
+            "Mech thin AOT before": 0.0515,
+            "Mech thin AOT": 0.098459,
+            "Rust": 0.094458
+          },
+          {
+            "LuaJIT -joff": 0.097833,
+            "Mech thin AOT": 0.090584,
+            "Mech thin AOT before": 0.097833,
+            "LuaJIT -jon": 0.179084,
+            "Rust": 0.045834
+          },
+          {
+            "Mech thin AOT before": 0.088958,
+            "LuaJIT -jon": 0.181833,
+            "Rust": 0.054292,
+            "LuaJIT -joff": 0.089792,
+            "Mech thin AOT": 0.046458
+          },
+          {
+            "LuaJIT -joff": 0.096,
+            "Mech thin AOT before": 0.087792,
+            "Mech thin AOT": 0.048167,
+            "Rust": 0.097291,
+            "LuaJIT -jon": 0.174792
+          },
+          {
+            "Rust": 0.050375,
+            "Mech thin AOT": 0.050666,
+            "LuaJIT -jon": 0.16525,
+            "LuaJIT -joff": 0.090166,
+            "Mech thin AOT before": 0.086375
+          },
+          {
+            "Mech thin AOT": 0.063333,
+            "Mech thin AOT before": 0.055041,
+            "LuaJIT -joff": 0.104541,
+            "Rust": 0.093042,
+            "LuaJIT -jon": 0.179834
+          },
+          {
+            "Rust": 0.07125,
+            "LuaJIT -joff": 0.097875,
+            "Mech thin AOT before": 0.094875,
+            "LuaJIT -jon": 0.17875,
+            "Mech thin AOT": 0.048208
+          },
+          {
+            "LuaJIT -joff": 0.088583,
+            "Mech thin AOT": 0.047833,
+            "Mech thin AOT before": 0.0915,
+            "LuaJIT -jon": 0.1615,
+            "Rust": 0.049291
+          },
+          {
+            "Mech thin AOT before": 0.051958,
+            "LuaJIT -jon": 0.1655,
+            "LuaJIT -joff": 0.089375,
+            "Rust": 0.088,
+            "Mech thin AOT": 0.0795
+          },
+          {
+            "Mech thin AOT before": 0.054958,
+            "Mech thin AOT": 0.091666,
+            "LuaJIT -joff": 0.099584,
+            "Rust": 0.052708,
+            "LuaJIT -jon": 0.166667
+          },
+          {
+            "Rust": 0.045875,
+            "LuaJIT -jon": 0.167708,
+            "LuaJIT -joff": 0.089,
+            "Mech thin AOT before": 0.091375,
+            "Mech thin AOT": 0.05025
+          },
+          {
+            "LuaJIT -jon": 0.162542,
+            "Rust": 0.0465,
+            "Mech thin AOT before": 0.090833,
+            "Mech thin AOT": 0.090875,
+            "LuaJIT -joff": 0.095166
+          },
+          {
+            "Rust": 0.049791,
+            "LuaJIT -joff": 0.090167,
+            "Mech thin AOT": 0.049417,
+            "LuaJIT -jon": 0.168292,
+            "Mech thin AOT before": 0.09325
+          },
+          {
+            "LuaJIT -joff": 0.098708,
+            "Mech thin AOT before": 0.089,
+            "Rust": 0.052375,
+            "LuaJIT -jon": 0.194791,
+            "Mech thin AOT": 0.076375
+          },
+          {
+            "LuaJIT -joff": 0.09775,
+            "LuaJIT -jon": 0.180084,
+            "Rust": 0.093042,
+            "Mech thin AOT": 0.049708,
+            "Mech thin AOT before": 0.053458
+          },
+          {
+            "Mech thin AOT": 0.052833,
+            "Mech thin AOT before": 0.088708,
+            "LuaJIT -jon": 0.156833,
+            "Rust": 0.085667,
+            "LuaJIT -joff": 0.089417
+          },
+          {
+            "Mech thin AOT": 0.056083,
+            "Rust": 0.092833,
+            "LuaJIT -jon": 0.164167,
+            "LuaJIT -joff": 0.097125,
+            "Mech thin AOT before": 0.088166
+          },
+          {
+            "Mech thin AOT": 0.054291,
+            "Mech thin AOT before": 0.069042,
+            "Rust": 0.051083,
+            "LuaJIT -joff": 0.099417,
+            "LuaJIT -jon": 0.164625
+          },
+          {
+            "Mech thin AOT": 0.046166,
+            "Rust": 0.096459,
+            "LuaJIT -joff": 0.09475,
+            "LuaJIT -jon": 0.157625,
+            "Mech thin AOT before": 0.088834
+          },
+          {
+            "Rust": 0.089834,
+            "LuaJIT -jon": 0.155292,
+            "Mech thin AOT": 0.048959,
+            "Mech thin AOT before": 0.08775,
+            "LuaJIT -joff": 0.090833
+          },
+          {
+            "LuaJIT -jon": 0.160583,
+            "Rust": 0.047167,
+            "Mech thin AOT before": 0.04775,
+            "Mech thin AOT": 0.045208,
+            "LuaJIT -joff": 0.09775
+          }
+        ],
+        "1000": [
+          {
+            "LuaJIT -jon": 0.194916,
+            "Mech thin AOT": 0.088834,
+            "Rust": 0.089,
+            "Mech thin AOT before": 0.087667,
+            "LuaJIT -joff": 0.152875
+          },
+          {
+            "Rust": 0.090958,
+            "LuaJIT -joff": 0.154958,
+            "Mech thin AOT before": 0.087791,
+            "LuaJIT -jon": 0.203583,
+            "Mech thin AOT": 0.089042
+          },
+          {
+            "LuaJIT -joff": 0.160459,
+            "Mech thin AOT": 0.095166,
+            "Mech thin AOT before": 0.089209,
+            "LuaJIT -jon": 0.190375,
+            "Rust": 0.092709
+          },
+          {
+            "Mech thin AOT before": 0.089667,
+            "LuaJIT -joff": 0.152292,
+            "Rust": 0.089667,
+            "Mech thin AOT": 0.091916,
+            "LuaJIT -jon": 0.189834
+          },
+          {
+            "LuaJIT -joff": 0.167084,
+            "Mech thin AOT": 0.085542,
+            "LuaJIT -jon": 0.194958,
+            "Rust": 0.093333,
+            "Mech thin AOT before": 0.093542
+          },
+          {
+            "Mech thin AOT": 0.049333,
+            "Rust": 0.091125,
+            "LuaJIT -jon": 0.21575,
+            "Mech thin AOT before": 0.090083,
+            "LuaJIT -joff": 0.160958
+          },
+          {
+            "Mech thin AOT before": 0.063625,
+            "LuaJIT -joff": 0.161375,
+            "Rust": 0.087667,
+            "Mech thin AOT": 0.102125,
+            "LuaJIT -jon": 0.219292
+          },
+          {
+            "LuaJIT -jon": 0.195459,
+            "Mech thin AOT": 0.092708,
+            "LuaJIT -joff": 0.139292,
+            "Rust": 0.091042,
+            "Mech thin AOT before": 0.09575
+          },
+          {
+            "LuaJIT -jon": 0.180667,
+            "LuaJIT -joff": 0.150167,
+            "Rust": 0.095458,
+            "Mech thin AOT before": 0.090167,
+            "Mech thin AOT": 0.061083
+          },
+          {
+            "LuaJIT -joff": 0.1505,
+            "LuaJIT -jon": 0.199292,
+            "Mech thin AOT": 0.091333,
+            "Rust": 0.087916,
+            "Mech thin AOT before": 0.088084
+          },
+          {
+            "LuaJIT -jon": 0.188,
+            "LuaJIT -joff": 0.145583,
+            "Mech thin AOT": 0.089334,
+            "Mech thin AOT before": 0.08525,
+            "Rust": 0.087042
+          },
+          {
+            "Rust": 0.09,
+            "Mech thin AOT before": 0.084375,
+            "Mech thin AOT": 0.0895,
+            "LuaJIT -joff": 0.154,
+            "LuaJIT -jon": 0.191458
+          },
+          {
+            "Mech thin AOT before": 0.100583,
+            "LuaJIT -joff": 0.169166,
+            "Mech thin AOT": 0.091125,
+            "Rust": 0.089833,
+            "LuaJIT -jon": 0.217291
+          },
+          {
+            "Mech thin AOT": 0.0885,
+            "Rust": 0.090709,
+            "Mech thin AOT before": 0.08425,
+            "LuaJIT -joff": 0.151708,
+            "LuaJIT -jon": 0.191125
+          },
+          {
+            "LuaJIT -jon": 0.199334,
+            "LuaJIT -joff": 0.1485,
+            "Mech thin AOT": 0.09275,
+            "Rust": 0.096166,
+            "Mech thin AOT before": 0.095042
+          },
+          {
+            "Rust": 0.075458,
+            "Mech thin AOT": 0.079167,
+            "Mech thin AOT before": 0.108959,
+            "LuaJIT -joff": 0.16475,
+            "LuaJIT -jon": 0.16375
+          },
+          {
+            "Rust": 0.0895,
+            "LuaJIT -jon": 0.184,
+            "LuaJIT -joff": 0.151291,
+            "Mech thin AOT": 0.090458,
+            "Mech thin AOT before": 0.09525
+          },
+          {
+            "LuaJIT -joff": 0.156541,
+            "Mech thin AOT before": 0.090333,
+            "Mech thin AOT": 0.087833,
+            "LuaJIT -jon": 0.190166,
+            "Rust": 0.084834
+          },
+          {
+            "Mech thin AOT before": 0.095291,
+            "Rust": 0.094333,
+            "Mech thin AOT": 0.095375,
+            "LuaJIT -joff": 0.164083,
+            "LuaJIT -jon": 0.190125
+          },
+          {
+            "LuaJIT -joff": 0.154792,
+            "Mech thin AOT": 0.091625,
+            "Mech thin AOT before": 0.091458,
+            "Rust": 0.088584,
+            "LuaJIT -jon": 0.200917
+          },
+          {
+            "LuaJIT -joff": 0.156875,
+            "LuaJIT -jon": 0.195916,
+            "Mech thin AOT before": 0.08775,
+            "Mech thin AOT": 0.087792,
+            "Rust": 0.090416
+          },
+          {
+            "Mech thin AOT before": 0.085458,
+            "Mech thin AOT": 0.095333,
+            "LuaJIT -jon": 0.205334,
+            "Rust": 0.093125,
+            "LuaJIT -joff": 0.153958
+          },
+          {
+            "LuaJIT -jon": 0.189166,
+            "LuaJIT -joff": 0.157667,
+            "Mech thin AOT": 0.088625,
+            "Mech thin AOT before": 0.093708,
+            "Rust": 0.092708
+          },
+          {
+            "Mech thin AOT before": 0.095042,
+            "LuaJIT -jon": 0.209375,
+            "Mech thin AOT": 0.088459,
+            "Rust": 0.092458,
+            "LuaJIT -joff": 0.152958
+          },
+          {
+            "Mech thin AOT": 0.086625,
+            "LuaJIT -jon": 0.188916,
+            "LuaJIT -joff": 0.14875,
+            "Rust": 0.0685,
+            "Mech thin AOT before": 0.093625
+          },
+          {
+            "LuaJIT -jon": 0.201167,
+            "Mech thin AOT": 0.091333,
+            "LuaJIT -joff": 0.151791,
+            "Mech thin AOT before": 0.089417,
+            "Rust": 0.088667
+          },
+          {
+            "Mech thin AOT": 0.089334,
+            "LuaJIT -jon": 0.1895,
+            "Rust": 0.092417,
+            "Mech thin AOT before": 0.0895,
+            "LuaJIT -joff": 0.144584
+          },
+          {
+            "LuaJIT -joff": 0.150583,
+            "Rust": 0.08275,
+            "LuaJIT -jon": 0.221959,
+            "Mech thin AOT before": 0.091625,
+            "Mech thin AOT": 0.088542
+          },
+          {
+            "Rust": 0.091458,
+            "Mech thin AOT before": 0.090125,
+            "Mech thin AOT": 0.089875,
+            "LuaJIT -joff": 0.152083,
+            "LuaJIT -jon": 0.190042
+          },
+          {
+            "LuaJIT -jon": 0.178584,
+            "LuaJIT -joff": 0.143292,
+            "Mech thin AOT": 0.095208,
+            "Mech thin AOT before": 0.088625,
+            "Rust": 0.098083
+          },
+          {
+            "Rust": 0.065375,
+            "LuaJIT -jon": 0.215083,
+            "Mech thin AOT": 0.100125,
+            "LuaJIT -joff": 0.160584,
+            "Mech thin AOT before": 0.088917
+          },
+          {
+            "LuaJIT -joff": 0.152292,
+            "Rust": 0.097125,
+            "Mech thin AOT": 0.093625,
+            "Mech thin AOT before": 0.084791,
+            "LuaJIT -jon": 0.182458
+          },
+          {
+            "LuaJIT -jon": 0.192375,
+            "Mech thin AOT before": 0.091583,
+            "LuaJIT -joff": 0.150708,
+            "Rust": 0.089292,
+            "Mech thin AOT": 0.086625
+          },
+          {
+            "LuaJIT -joff": 0.155209,
+            "Mech thin AOT before": 0.097375,
+            "LuaJIT -jon": 0.182916,
+            "Rust": 0.0955,
+            "Mech thin AOT": 0.089542
+          },
+          {
+            "LuaJIT -jon": 0.182208,
+            "Mech thin AOT": 0.057708,
+            "Mech thin AOT before": 0.096792,
+            "Rust": 0.091875,
+            "LuaJIT -joff": 0.1575
+          },
+          {
+            "Mech thin AOT before": 0.053125,
+            "LuaJIT -joff": 0.13775,
+            "Rust": 0.078959,
+            "LuaJIT -jon": 0.19575,
+            "Mech thin AOT": 0.061958
+          },
+          {
+            "LuaJIT -joff": 0.162125,
+            "Mech thin AOT": 0.054792,
+            "Mech thin AOT before": 0.099209,
+            "Rust": 0.093667,
+            "LuaJIT -jon": 0.18725
+          },
+          {
+            "LuaJIT -joff": 0.159542,
+            "Rust": 0.088666,
+            "Mech thin AOT before": 0.092917,
+            "Mech thin AOT": 0.059917,
+            "LuaJIT -jon": 0.227708
+          },
+          {
+            "LuaJIT -jon": 0.202833,
+            "LuaJIT -joff": 0.160709,
+            "Rust": 0.103833,
+            "Mech thin AOT": 0.094833,
+            "Mech thin AOT before": 0.088833
+          },
+          {
+            "Rust": 0.093208,
+            "LuaJIT -jon": 0.201333,
+            "Mech thin AOT before": 0.093375,
+            "LuaJIT -joff": 0.156917,
+            "Mech thin AOT": 0.089042
+          },
+          {
+            "LuaJIT -joff": 0.1535,
+            "Mech thin AOT before": 0.095584,
+            "LuaJIT -jon": 0.186333,
+            "Mech thin AOT": 0.094584,
+            "Rust": 0.092
+          },
+          {
+            "Mech thin AOT": 0.088417,
+            "Mech thin AOT before": 0.088708,
+            "Rust": 0.086916,
+            "LuaJIT -jon": 0.194292,
+            "LuaJIT -joff": 0.156125
+          },
+          {
+            "LuaJIT -joff": 0.148791,
+            "Rust": 0.093791,
+            "Mech thin AOT before": 0.094458,
+            "Mech thin AOT": 0.09175,
+            "LuaJIT -jon": 0.191083
+          },
+          {
+            "Mech thin AOT": 0.08825,
+            "LuaJIT -jon": 0.18575,
+            "Mech thin AOT before": 0.089375,
+            "LuaJIT -joff": 0.143084,
+            "Rust": 0.082833
+          },
+          {
+            "Mech thin AOT": 0.0895,
+            "LuaJIT -jon": 0.203416,
+            "Rust": 0.102875,
+            "LuaJIT -joff": 0.152125,
+            "Mech thin AOT before": 0.092375
+          },
+          {
+            "Rust": 0.112667,
+            "LuaJIT -jon": 0.219625,
+            "Mech thin AOT before": 0.09325,
+            "LuaJIT -joff": 0.1705,
+            "Mech thin AOT": 0.089417
+          },
+          {
+            "LuaJIT -joff": 0.148459,
+            "Rust": 0.087833,
+            "LuaJIT -jon": 0.192583,
+            "Mech thin AOT": 0.093667,
+            "Mech thin AOT before": 0.095208
+          },
+          {
+            "LuaJIT -joff": 0.14875,
+            "Mech thin AOT": 0.098958,
+            "LuaJIT -jon": 0.189917,
+            "Rust": 0.0955,
+            "Mech thin AOT before": 0.087459
+          },
+          {
+            "Rust": 0.092667,
+            "LuaJIT -joff": 0.168833,
+            "LuaJIT -jon": 0.182959,
+            "Mech thin AOT": 0.087542,
+            "Mech thin AOT before": 0.087833
+          },
+          {
+            "Mech thin AOT before": 0.11425,
+            "LuaJIT -joff": 0.16575,
+            "LuaJIT -jon": 0.193875,
+            "Mech thin AOT": 0.088292,
+            "Rust": 0.090958
+          },
+          {
+            "LuaJIT -joff": 0.15925,
+            "Mech thin AOT before": 0.092625,
+            "Rust": 0.088125,
+            "Mech thin AOT": 0.091833,
+            "LuaJIT -jon": 0.222834
+          },
+          {
+            "LuaJIT -joff": 0.150959,
+            "Mech thin AOT": 0.092209,
+            "Rust": 0.090625,
+            "LuaJIT -jon": 0.182209,
+            "Mech thin AOT before": 0.085875
+          },
+          {
+            "LuaJIT -jon": 0.187916,
+            "Rust": 0.090041,
+            "LuaJIT -joff": 0.155916,
+            "Mech thin AOT before": 0.091792,
+            "Mech thin AOT": 0.0945
+          },
+          {
+            "Mech thin AOT before": 0.097125,
+            "Rust": 0.08825,
+            "LuaJIT -jon": 0.195416,
+            "Mech thin AOT": 0.095084,
+            "LuaJIT -joff": 0.142958
+          },
+          {
+            "Mech thin AOT before": 0.073125,
+            "Rust": 0.067667,
+            "Mech thin AOT": 0.104625,
+            "LuaJIT -jon": 0.229542,
+            "LuaJIT -joff": 0.155125
+          },
+          {
+            "Mech thin AOT before": 0.087542,
+            "LuaJIT -jon": 0.191875,
+            "Rust": 0.091708,
+            "Mech thin AOT": 0.087459,
+            "LuaJIT -joff": 0.14825
+          },
+          {
+            "LuaJIT -jon": 0.191792,
+            "Rust": 0.09425,
+            "Mech thin AOT before": 0.088959,
+            "LuaJIT -joff": 0.1585,
+            "Mech thin AOT": 0.0945
+          },
+          {
+            "LuaJIT -jon": 0.185042,
+            "LuaJIT -joff": 0.166333,
+            "Rust": 0.090708,
+            "Mech thin AOT before": 0.089458,
+            "Mech thin AOT": 0.087042
+          },
+          {
+            "Rust": 0.08875,
+            "Mech thin AOT before": 0.09,
+            "LuaJIT -joff": 0.146791,
+            "Mech thin AOT": 0.088,
+            "LuaJIT -jon": 0.184542
+          },
+          {
+            "Mech thin AOT": 0.0975,
+            "LuaJIT -jon": 0.212125,
+            "LuaJIT -joff": 0.161334,
+            "Mech thin AOT before": 0.093417,
+            "Rust": 0.089666
+          },
+          {
+            "Mech thin AOT before": 0.090583,
+            "Rust": 0.091166,
+            "LuaJIT -jon": 0.187417,
+            "Mech thin AOT": 0.094583,
+            "LuaJIT -joff": 0.165333
+          },
+          {
+            "Mech thin AOT before": 0.086834,
+            "LuaJIT -joff": 0.168375,
+            "Rust": 0.093042,
+            "LuaJIT -jon": 0.193084,
+            "Mech thin AOT": 0.094708
+          },
+          {
+            "Mech thin AOT": 0.079167,
+            "LuaJIT -jon": 0.207917,
+            "Rust": 0.092167,
+            "LuaJIT -joff": 0.161042,
+            "Mech thin AOT before": 0.093167
+          },
+          {
+            "Mech thin AOT before": 0.090375,
+            "Mech thin AOT": 0.090375,
+            "LuaJIT -jon": 0.199709,
+            "Rust": 0.096667,
+            "LuaJIT -joff": 0.150041
+          }
+        ],
+        "10000": [
+          {
+            "LuaJIT -jon": 0.499042,
+            "Rust": 0.170292,
+            "Mech thin AOT": 0.123792,
+            "LuaJIT -joff": 0.862583,
+            "Mech thin AOT before": 0.136667
+          },
+          {
+            "LuaJIT -joff": 0.823791,
+            "Mech thin AOT before": 0.135292,
+            "LuaJIT -jon": 0.485708,
+            "Rust": 0.161792,
+            "Mech thin AOT": 0.133708
+          },
+          {
+            "Mech thin AOT before": 0.140667,
+            "LuaJIT -joff": 0.851584,
+            "LuaJIT -jon": 0.425,
+            "Rust": 0.157959,
+            "Mech thin AOT": 0.12375
+          },
+          {
+            "Mech thin AOT before": 0.158084,
+            "Rust": 0.152666,
+            "LuaJIT -jon": 0.438209,
+            "LuaJIT -joff": 0.815583,
+            "Mech thin AOT": 0.136541
+          },
+          {
+            "LuaJIT -joff": 0.816333,
+            "Mech thin AOT": 0.136833,
+            "Mech thin AOT before": 0.127875,
+            "LuaJIT -jon": 0.471125,
+            "Rust": 0.159958
+          },
+          {
+            "Rust": 0.150875,
+            "Mech thin AOT before": 0.1455,
+            "Mech thin AOT": 0.136459,
+            "LuaJIT -jon": 0.466,
+            "LuaJIT -joff": 0.841917
+          },
+          {
+            "LuaJIT -joff": 0.843333,
+            "Mech thin AOT before": 0.130709,
+            "Mech thin AOT": 0.1385,
+            "LuaJIT -jon": 0.430625,
+            "Rust": 0.161458
+          },
+          {
+            "Rust": 0.162459,
+            "Mech thin AOT": 0.121542,
+            "LuaJIT -joff": 0.873833,
+            "LuaJIT -jon": 0.43025,
+            "Mech thin AOT before": 0.132667
+          },
+          {
+            "Mech thin AOT before": 0.145166,
+            "Rust": 0.161708,
+            "Mech thin AOT": 0.143125,
+            "LuaJIT -joff": 0.834833,
+            "LuaJIT -jon": 0.45025
+          },
+          {
+            "Mech thin AOT": 0.120292,
+            "Mech thin AOT before": 0.128167,
+            "LuaJIT -jon": 0.430375,
+            "LuaJIT -joff": 0.8105,
+            "Rust": 0.153
+          },
+          {
+            "Mech thin AOT": 0.132792,
+            "LuaJIT -jon": 0.481209,
+            "LuaJIT -joff": 0.813333,
+            "Rust": 0.15575,
+            "Mech thin AOT before": 0.140292
+          },
+          {
+            "Mech thin AOT": 0.124125,
+            "Rust": 0.157958,
+            "LuaJIT -jon": 0.431333,
+            "LuaJIT -joff": 0.798666,
+            "Mech thin AOT before": 0.1475
+          },
+          {
+            "Rust": 0.152958,
+            "LuaJIT -joff": 0.791959,
+            "Mech thin AOT": 0.131083,
+            "Mech thin AOT before": 0.137792,
+            "LuaJIT -jon": 0.4955
+          },
+          {
+            "Mech thin AOT before": 0.138792,
+            "Mech thin AOT": 0.142625,
+            "Rust": 0.1565,
+            "LuaJIT -jon": 0.456375,
+            "LuaJIT -joff": 0.825125
+          },
+          {
+            "Mech thin AOT before": 0.133083,
+            "LuaJIT -jon": 0.4645,
+            "Mech thin AOT": 0.1325,
+            "Rust": 0.153875,
+            "LuaJIT -joff": 0.817208
+          },
+          {
+            "Mech thin AOT": 0.098083,
+            "Mech thin AOT before": 0.099208,
+            "LuaJIT -joff": 0.846542,
+            "Rust": 0.161042,
+            "LuaJIT -jon": 0.466042
+          },
+          {
+            "Mech thin AOT before": 0.147167,
+            "LuaJIT -joff": 0.785083,
+            "LuaJIT -jon": 0.474083,
+            "Rust": 0.155417,
+            "Mech thin AOT": 0.131291
+          },
+          {
+            "LuaJIT -jon": 0.496167,
+            "Mech thin AOT before": 0.143041,
+            "Mech thin AOT": 0.122042,
+            "LuaJIT -joff": 0.793959,
+            "Rust": 0.159584
+          },
+          {
+            "LuaJIT -jon": 0.397666,
+            "Mech thin AOT": 0.138542,
+            "LuaJIT -joff": 0.835292,
+            "Rust": 0.158959,
+            "Mech thin AOT before": 0.142625
+          },
+          {
+            "Mech thin AOT before": 0.130833,
+            "LuaJIT -joff": 0.867625,
+            "Mech thin AOT": 0.1435,
+            "Rust": 0.156583,
+            "LuaJIT -jon": 0.450459
+          },
+          {
+            "Mech thin AOT before": 0.145041,
+            "LuaJIT -joff": 0.824833,
+            "Mech thin AOT": 0.121833,
+            "LuaJIT -jon": 0.475292,
+            "Rust": 0.158334
+          },
+          {
+            "Rust": 0.154833,
+            "Mech thin AOT before": 0.131375,
+            "LuaJIT -joff": 0.830791,
+            "Mech thin AOT": 0.133667,
+            "LuaJIT -jon": 0.527542
+          },
+          {
+            "LuaJIT -joff": 0.850208,
+            "Mech thin AOT": 0.138125,
+            "Mech thin AOT before": 0.12975,
+            "LuaJIT -jon": 0.521542,
+            "Rust": 0.156583
+          },
+          {
+            "LuaJIT -jon": 0.467375,
+            "Rust": 0.166625,
+            "LuaJIT -joff": 0.777542,
+            "Mech thin AOT": 0.1265,
+            "Mech thin AOT before": 0.126708
+          },
+          {
+            "Mech thin AOT before": 0.143,
+            "LuaJIT -joff": 0.830792,
+            "LuaJIT -jon": 0.503958,
+            "Rust": 0.162958,
+            "Mech thin AOT": 0.130834
+          },
+          {
+            "Mech thin AOT before": 0.137125,
+            "Mech thin AOT": 0.141417,
+            "Rust": 0.159833,
+            "LuaJIT -joff": 0.834375,
+            "LuaJIT -jon": 0.438542
+          },
+          {
+            "Rust": 0.174958,
+            "Mech thin AOT before": 0.12625,
+            "Mech thin AOT": 0.139167,
+            "LuaJIT -joff": 0.82875,
+            "LuaJIT -jon": 0.43825
+          },
+          {
+            "Mech thin AOT": 0.156958,
+            "LuaJIT -jon": 0.45475,
+            "LuaJIT -joff": 0.812208,
+            "Rust": 0.156417,
+            "Mech thin AOT before": 0.138166
+          },
+          {
+            "Mech thin AOT": 0.137083,
+            "LuaJIT -joff": 0.796,
+            "Mech thin AOT before": 0.136625,
+            "LuaJIT -jon": 0.476666,
+            "Rust": 0.157875
+          },
+          {
+            "Rust": 0.175875,
+            "LuaJIT -jon": 0.479625,
+            "LuaJIT -joff": 0.817834,
+            "Mech thin AOT": 0.143833,
+            "Mech thin AOT before": 0.143
+          },
+          {
+            "LuaJIT -joff": 0.824875,
+            "LuaJIT -jon": 0.472791,
+            "Mech thin AOT before": 0.128042,
+            "Rust": 0.172333,
+            "Mech thin AOT": 0.134791
+          },
+          {
+            "LuaJIT -joff": 0.85425,
+            "Rust": 0.154583,
+            "Mech thin AOT": 0.131792,
+            "LuaJIT -jon": 0.516042,
+            "Mech thin AOT before": 0.13575
+          },
+          {
+            "Rust": 0.1695,
+            "Mech thin AOT before": 0.143834,
+            "LuaJIT -joff": 0.848958,
+            "LuaJIT -jon": 0.477708,
+            "Mech thin AOT": 0.124333
+          },
+          {
+            "LuaJIT -joff": 0.875667,
+            "LuaJIT -jon": 0.46275,
+            "Mech thin AOT before": 0.138583,
+            "Rust": 0.163125,
+            "Mech thin AOT": 0.127166
+          },
+          {
+            "LuaJIT -joff": 0.88675,
+            "Rust": 0.16275,
+            "Mech thin AOT before": 0.136375,
+            "Mech thin AOT": 0.134042,
+            "LuaJIT -jon": 0.444125
+          },
+          {
+            "Rust": 0.159708,
+            "Mech thin AOT before": 0.169667,
+            "LuaJIT -jon": 0.49925,
+            "LuaJIT -joff": 0.859292,
+            "Mech thin AOT": 0.120959
+          },
+          {
+            "Mech thin AOT": 0.131333,
+            "Mech thin AOT before": 0.141958,
+            "Rust": 0.156875,
+            "LuaJIT -jon": 0.47725,
+            "LuaJIT -joff": 0.812292
+          },
+          {
+            "LuaJIT -joff": 0.763,
+            "Mech thin AOT before": 0.130916,
+            "Rust": 0.156208,
+            "LuaJIT -jon": 0.470959,
+            "Mech thin AOT": 0.130208
+          },
+          {
+            "LuaJIT -jon": 0.479875,
+            "LuaJIT -joff": 0.816959,
+            "Mech thin AOT before": 0.130417,
+            "Rust": 0.160583,
+            "Mech thin AOT": 0.123084
+          },
+          {
+            "Rust": 0.15375,
+            "LuaJIT -joff": 0.831625,
+            "Mech thin AOT": 0.137792,
+            "LuaJIT -jon": 0.424708,
+            "Mech thin AOT before": 0.141875
+          },
+          {
+            "Mech thin AOT": 0.145041,
+            "Mech thin AOT before": 0.131083,
+            "Rust": 0.162292,
+            "LuaJIT -joff": 0.782959,
+            "LuaJIT -jon": 0.434041
+          },
+          {
+            "LuaJIT -jon": 0.473792,
+            "Rust": 0.157875,
+            "Mech thin AOT before": 0.12875,
+            "LuaJIT -joff": 0.778333,
+            "Mech thin AOT": 0.13125
+          },
+          {
+            "Mech thin AOT before": 0.131792,
+            "LuaJIT -jon": 0.436916,
+            "Rust": 0.164625,
+            "LuaJIT -joff": 0.792959,
+            "Mech thin AOT": 0.139708
+          },
+          {
+            "LuaJIT -jon": 0.453667,
+            "LuaJIT -joff": 0.831,
+            "Mech thin AOT before": 0.144959,
+            "Mech thin AOT": 0.133417,
+            "Rust": 0.157875
+          },
+          {
+            "Rust": 0.16775,
+            "LuaJIT -joff": 0.795875,
+            "Mech thin AOT before": 0.136083,
+            "LuaJIT -jon": 0.48425,
+            "Mech thin AOT": 0.142875
+          },
+          {
+            "LuaJIT -jon": 0.471042,
+            "Mech thin AOT": 0.116625,
+            "Rust": 0.169625,
+            "Mech thin AOT before": 0.139416,
+            "LuaJIT -joff": 0.822667
+          },
+          {
+            "Mech thin AOT before": 0.146958,
+            "Rust": 0.171167,
+            "Mech thin AOT": 0.137417,
+            "LuaJIT -jon": 0.5055,
+            "LuaJIT -joff": 0.779625
+          },
+          {
+            "Mech thin AOT": 0.144083,
+            "Mech thin AOT before": 0.144667,
+            "LuaJIT -joff": 0.865916,
+            "LuaJIT -jon": 0.406375,
+            "Rust": 0.15975
+          },
+          {
+            "LuaJIT -jon": 0.480208,
+            "LuaJIT -joff": 0.793625,
+            "Rust": 0.157792,
+            "Mech thin AOT before": 0.141333,
+            "Mech thin AOT": 0.133125
+          },
+          {
+            "Mech thin AOT before": 0.128583,
+            "LuaJIT -jon": 0.493042,
+            "LuaJIT -joff": 0.784458,
+            "Rust": 0.168333,
+            "Mech thin AOT": 0.133
+          },
+          {
+            "Mech thin AOT": 0.123125,
+            "LuaJIT -joff": 0.785667,
+            "Mech thin AOT before": 0.129542,
+            "Rust": 0.159667,
+            "LuaJIT -jon": 0.45975
+          },
+          {
+            "Mech thin AOT": 0.147292,
+            "Mech thin AOT before": 0.142458,
+            "LuaJIT -joff": 0.826625,
+            "Rust": 0.170208,
+            "LuaJIT -jon": 0.44875
+          },
+          {
+            "Mech thin AOT": 0.124917,
+            "LuaJIT -jon": 0.483667,
+            "LuaJIT -joff": 0.871792,
+            "Rust": 0.156875,
+            "Mech thin AOT before": 0.139833
+          },
+          {
+            "Mech thin AOT before": 0.142959,
+            "LuaJIT -joff": 0.85,
+            "LuaJIT -jon": 0.431458,
+            "Mech thin AOT": 0.139334,
+            "Rust": 0.159083
+          },
+          {
+            "Mech thin AOT before": 0.13875,
+            "Mech thin AOT": 0.142,
+            "LuaJIT -joff": 0.769,
+            "LuaJIT -jon": 0.494042,
+            "Rust": 0.160917
+          },
+          {
+            "Rust": 0.167917,
+            "Mech thin AOT before": 0.138042,
+            "LuaJIT -joff": 0.845291,
+            "Mech thin AOT": 0.124917,
+            "LuaJIT -jon": 0.46925
+          },
+          {
+            "LuaJIT -jon": 0.457167,
+            "Mech thin AOT before": 0.133833,
+            "LuaJIT -joff": 0.871625,
+            "Rust": 0.1635,
+            "Mech thin AOT": 0.127833
+          },
+          {
+            "Mech thin AOT": 0.134584,
+            "Rust": 0.176625,
+            "LuaJIT -joff": 0.827875,
+            "Mech thin AOT before": 0.135583,
+            "LuaJIT -jon": 0.493709
+          },
+          {
+            "LuaJIT -jon": 0.442042,
+            "LuaJIT -joff": 0.820166,
+            "Rust": 0.169708,
+            "Mech thin AOT": 0.141709,
+            "Mech thin AOT before": 0.136
+          },
+          {
+            "LuaJIT -jon": 0.43525,
+            "Mech thin AOT before": 0.138125,
+            "Rust": 0.174084,
+            "Mech thin AOT": 0.138875,
+            "LuaJIT -joff": 0.7875
+          },
+          {
+            "LuaJIT -joff": 0.843834,
+            "Mech thin AOT before": 0.1295,
+            "Mech thin AOT": 0.134917,
+            "LuaJIT -jon": 0.428875,
+            "Rust": 0.1565
+          },
+          {
+            "Rust": 0.15625,
+            "LuaJIT -jon": 0.506084,
+            "LuaJIT -joff": 0.8105,
+            "Mech thin AOT before": 0.145167,
+            "Mech thin AOT": 0.139334
+          },
+          {
+            "Rust": 0.16075,
+            "LuaJIT -jon": 0.525042,
+            "Mech thin AOT": 0.142459,
+            "LuaJIT -joff": 0.812625,
+            "Mech thin AOT before": 0.1485
+          },
+          {
+            "LuaJIT -jon": 0.446833,
+            "Rust": 0.123417,
+            "LuaJIT -joff": 0.836958,
+            "Mech thin AOT before": 0.131584,
+            "Mech thin AOT": 0.124791
+          }
+        ],
+        "100000": [
+          {
+            "Mech thin AOT": 0.638,
+            "Rust": 0.892667,
+            "Mech thin AOT before": 0.635625,
+            "LuaJIT -jon": 2.996542,
+            "LuaJIT -joff": 6.897709
+          },
+          {
+            "Mech thin AOT": 0.633125,
+            "Mech thin AOT before": 0.657917,
+            "Rust": 0.908583,
+            "LuaJIT -jon": 2.764125,
+            "LuaJIT -joff": 7.154042
+          },
+          {
+            "Rust": 0.937542,
+            "Mech thin AOT before": 0.647875,
+            "Mech thin AOT": 0.602334,
+            "LuaJIT -jon": 3.17175,
+            "LuaJIT -joff": 7.26675
+          },
+          {
+            "Rust": 0.918792,
+            "Mech thin AOT": 0.609292,
+            "LuaJIT -jon": 3.221959,
+            "LuaJIT -joff": 7.17675,
+            "Mech thin AOT before": 0.647875
+          },
+          {
+            "Mech thin AOT": 0.619834,
+            "LuaJIT -joff": 7.166833,
+            "Mech thin AOT before": 0.666708,
+            "LuaJIT -jon": 2.988833,
+            "Rust": 0.916209
+          },
+          {
+            "Mech thin AOT before": 0.687709,
+            "Rust": 0.91325,
+            "LuaJIT -jon": 3.210291,
+            "LuaJIT -joff": 7.448708,
+            "Mech thin AOT": 0.63925
+          },
+          {
+            "Mech thin AOT": 0.64,
+            "Mech thin AOT before": 0.661167,
+            "Rust": 0.896042,
+            "LuaJIT -joff": 7.267333,
+            "LuaJIT -jon": 3.177125
+          },
+          {
+            "Mech thin AOT": 0.588375,
+            "LuaJIT -jon": 2.513583,
+            "LuaJIT -joff": 7.1465,
+            "Rust": 0.901834,
+            "Mech thin AOT before": 0.652042
+          },
+          {
+            "Rust": 0.899916,
+            "Mech thin AOT": 0.633666,
+            "LuaJIT -joff": 7.145958,
+            "Mech thin AOT before": 0.638292,
+            "LuaJIT -jon": 3.189958
+          },
+          {
+            "LuaJIT -jon": 3.190083,
+            "Mech thin AOT": 0.595667,
+            "LuaJIT -joff": 7.417,
+            "Mech thin AOT before": 0.657542,
+            "Rust": 0.894583
+          },
+          {
+            "Mech thin AOT": 0.622584,
+            "Rust": 0.900708,
+            "Mech thin AOT before": 0.670208,
+            "LuaJIT -joff": 6.836417,
+            "LuaJIT -jon": 3.360042
+          },
+          {
+            "Mech thin AOT before": 0.685208,
+            "LuaJIT -jon": 3.163709,
+            "Mech thin AOT": 0.600417,
+            "LuaJIT -joff": 6.835125,
+            "Rust": 0.889416
+          },
+          {
+            "Rust": 0.929958,
+            "Mech thin AOT before": 0.6545,
+            "Mech thin AOT": 0.579541,
+            "LuaJIT -jon": 2.773708,
+            "LuaJIT -joff": 7.20325
+          },
+          {
+            "Mech thin AOT before": 0.646541,
+            "LuaJIT -jon": 3.182542,
+            "Mech thin AOT": 0.641584,
+            "Rust": 0.896375,
+            "LuaJIT -joff": 6.592459
+          },
+          {
+            "LuaJIT -jon": 2.971958,
+            "Mech thin AOT before": 0.67725,
+            "LuaJIT -joff": 6.863,
+            "Rust": 0.895833,
+            "Mech thin AOT": 0.609125
+          },
+          {
+            "Rust": 0.895792,
+            "Mech thin AOT before": 0.631875,
+            "LuaJIT -joff": 7.460666,
+            "LuaJIT -jon": 3.008584,
+            "Mech thin AOT": 0.625333
+          },
+          {
+            "Mech thin AOT": 0.651917,
+            "Mech thin AOT before": 0.6435,
+            "LuaJIT -joff": 7.685333,
+            "LuaJIT -jon": 3.180375,
+            "Rust": 0.89725
+          },
+          {
+            "LuaJIT -jon": 2.989042,
+            "Rust": 0.911083,
+            "Mech thin AOT": 0.669,
+            "Mech thin AOT before": 0.664,
+            "LuaJIT -joff": 6.870292
+          },
+          {
+            "Rust": 0.923625,
+            "Mech thin AOT before": 0.640708,
+            "LuaJIT -jon": 2.52975,
+            "Mech thin AOT": 0.570125,
+            "LuaJIT -joff": 6.830542
+          },
+          {
+            "LuaJIT -jon": 3.105583,
+            "LuaJIT -joff": 7.399167,
+            "Mech thin AOT": 0.627958,
+            "Rust": 0.902875,
+            "Mech thin AOT before": 0.681084
+          },
+          {
+            "Mech thin AOT": 0.631167,
+            "LuaJIT -jon": 2.9915,
+            "LuaJIT -joff": 6.877083,
+            "Rust": 0.911958,
+            "Mech thin AOT before": 0.677334
+          },
+          {
+            "LuaJIT -jon": 2.99,
+            "Mech thin AOT": 0.645375,
+            "Rust": 0.893917,
+            "LuaJIT -joff": 7.199208,
+            "Mech thin AOT before": 0.664166
+          },
+          {
+            "Mech thin AOT before": 0.658375,
+            "Rust": 0.895125,
+            "Mech thin AOT": 0.605959,
+            "LuaJIT -jon": 2.997667,
+            "LuaJIT -joff": 7.3115
+          },
+          {
+            "Rust": 0.9575,
+            "Mech thin AOT before": 0.677875,
+            "LuaJIT -jon": 3.256125,
+            "LuaJIT -joff": 6.856,
+            "Mech thin AOT": 0.654834
+          },
+          {
+            "Mech thin AOT": 0.632666,
+            "LuaJIT -joff": 6.851417,
+            "Rust": 0.905958,
+            "LuaJIT -jon": 2.740459,
+            "Mech thin AOT before": 0.659625
+          },
+          {
+            "Mech thin AOT": 0.618958,
+            "Rust": 0.897875,
+            "LuaJIT -joff": 6.832791,
+            "LuaJIT -jon": 2.761833,
+            "Mech thin AOT before": 0.666
+          },
+          {
+            "Mech thin AOT": 0.656291,
+            "Mech thin AOT before": 0.703209,
+            "LuaJIT -jon": 2.751083,
+            "Rust": 0.892292,
+            "LuaJIT -joff": 7.165125
+          },
+          {
+            "LuaJIT -joff": 6.848958,
+            "Mech thin AOT before": 0.615,
+            "LuaJIT -jon": 2.974625,
+            "Mech thin AOT": 0.594166,
+            "Rust": 0.891708
+          },
+          {
+            "Rust": 0.895375,
+            "Mech thin AOT": 0.634375,
+            "LuaJIT -jon": 2.763125,
+            "Mech thin AOT before": 0.653583,
+            "LuaJIT -joff": 7.676041
+          },
+          {
+            "LuaJIT -jon": 3.006667,
+            "Rust": 0.896583,
+            "LuaJIT -joff": 6.853708,
+            "Mech thin AOT": 0.636709,
+            "Mech thin AOT before": 0.669417
+          },
+          {
+            "Mech thin AOT": 0.635,
+            "Rust": 0.887625,
+            "LuaJIT -joff": 7.446333,
+            "Mech thin AOT before": 0.657166,
+            "LuaJIT -jon": 3.358042
+          },
+          {
+            "LuaJIT -joff": 7.218208,
+            "Mech thin AOT before": 0.640708,
+            "Mech thin AOT": 0.594,
+            "Rust": 0.898167,
+            "LuaJIT -jon": 3.1725
+          },
+          {
+            "Mech thin AOT before": 0.695875,
+            "Rust": 0.895084,
+            "LuaJIT -joff": 7.438125,
+            "LuaJIT -jon": 3.271208,
+            "Mech thin AOT": 0.616084
+          },
+          {
+            "Mech thin AOT before": 0.673791,
+            "Rust": 0.894917,
+            "Mech thin AOT": 0.610166,
+            "LuaJIT -joff": 7.348292,
+            "LuaJIT -jon": 2.758709
+          },
+          {
+            "Mech thin AOT": 0.647667,
+            "LuaJIT -jon": 3.145167,
+            "LuaJIT -joff": 7.647166,
+            "Rust": 0.897833,
+            "Mech thin AOT before": 0.649917
+          },
+          {
+            "LuaJIT -jon": 3.042709,
+            "Mech thin AOT before": 0.659917,
+            "Rust": 0.904083,
+            "LuaJIT -joff": 6.884083,
+            "Mech thin AOT": 0.609375
+          },
+          {
+            "Mech thin AOT before": 0.673541,
+            "LuaJIT -jon": 2.763083,
+            "Rust": 0.911875,
+            "Mech thin AOT": 0.619083,
+            "LuaJIT -joff": 7.285334
+          },
+          {
+            "Mech thin AOT before": 0.682625,
+            "LuaJIT -jon": 3.173708,
+            "Mech thin AOT": 0.66425,
+            "Rust": 0.904875,
+            "LuaJIT -joff": 7.596292
+          },
+          {
+            "Rust": 0.926291,
+            "LuaJIT -jon": 2.532583,
+            "Mech thin AOT": 0.581917,
+            "Mech thin AOT before": 0.651083,
+            "LuaJIT -joff": 6.859458
+          },
+          {
+            "LuaJIT -joff": 6.8395,
+            "Rust": 0.909916,
+            "LuaJIT -jon": 3.157583,
+            "Mech thin AOT": 0.593083,
+            "Mech thin AOT before": 0.666459
+          },
+          {
+            "Mech thin AOT before": 0.663708,
+            "Mech thin AOT": 0.636292,
+            "LuaJIT -joff": 7.159042,
+            "LuaJIT -jon": 3.120375,
+            "Rust": 0.908916
+          },
+          {
+            "Rust": 0.908208,
+            "Mech thin AOT before": 0.653708,
+            "Mech thin AOT": 0.603875,
+            "LuaJIT -joff": 7.14175,
+            "LuaJIT -jon": 3.120541
+          },
+          {
+            "LuaJIT -jon": 3.212791,
+            "Rust": 0.903458,
+            "Mech thin AOT before": 0.621541,
+            "Mech thin AOT": 0.590625,
+            "LuaJIT -joff": 7.950583
+          },
+          {
+            "Mech thin AOT": 0.648917,
+            "Mech thin AOT before": 0.641292,
+            "Rust": 0.896333,
+            "LuaJIT -jon": 3.361375,
+            "LuaJIT -joff": 7.317542
+          },
+          {
+            "Rust": 0.902666,
+            "LuaJIT -joff": 6.53025,
+            "Mech thin AOT before": 0.624375,
+            "Mech thin AOT": 0.611709,
+            "LuaJIT -jon": 3.20375
+          },
+          {
+            "Rust": 0.924875,
+            "LuaJIT -jon": 3.125083,
+            "LuaJIT -joff": 6.915542,
+            "Mech thin AOT before": 0.655625,
+            "Mech thin AOT": 0.649042
+          },
+          {
+            "LuaJIT -joff": 7.674209,
+            "Mech thin AOT before": 0.684667,
+            "Rust": 0.896958,
+            "LuaJIT -jon": 3.363959,
+            "Mech thin AOT": 0.67575
+          },
+          {
+            "Mech thin AOT": 0.666333,
+            "LuaJIT -joff": 7.309708,
+            "Rust": 0.911375,
+            "LuaJIT -jon": 2.976542,
+            "Mech thin AOT before": 0.654291
+          },
+          {
+            "LuaJIT -jon": 3.344333,
+            "Rust": 0.9055,
+            "LuaJIT -joff": 7.668292,
+            "Mech thin AOT before": 0.636459,
+            "Mech thin AOT": 0.600708
+          },
+          {
+            "LuaJIT -joff": 7.772459,
+            "Rust": 0.883417,
+            "Mech thin AOT": 0.60625,
+            "LuaJIT -jon": 3.595417,
+            "Mech thin AOT before": 0.645167
+          },
+          {
+            "Rust": 0.91475,
+            "Mech thin AOT": 0.604958,
+            "LuaJIT -joff": 6.8955,
+            "Mech thin AOT before": 0.669042,
+            "LuaJIT -jon": 3.10775
+          },
+          {
+            "Rust": 0.918666,
+            "Mech thin AOT": 0.608333,
+            "LuaJIT -jon": 3.175875,
+            "LuaJIT -joff": 6.871833,
+            "Mech thin AOT before": 0.710667
+          },
+          {
+            "LuaJIT -jon": 2.778333,
+            "Rust": 0.900875,
+            "Mech thin AOT": 0.611125,
+            "LuaJIT -joff": 6.856291,
+            "Mech thin AOT before": 0.639334
+          },
+          {
+            "LuaJIT -jon": 3.342542,
+            "Mech thin AOT": 0.633125,
+            "Mech thin AOT before": 0.648125,
+            "LuaJIT -joff": 7.549167,
+            "Rust": 0.896167
+          },
+          {
+            "LuaJIT -jon": 3.351709,
+            "Mech thin AOT before": 0.665083,
+            "LuaJIT -joff": 7.943541,
+            "Rust": 0.895833,
+            "Mech thin AOT": 0.597458
+          },
+          {
+            "Mech thin AOT before": 0.651833,
+            "LuaJIT -joff": 7.3025,
+            "LuaJIT -jon": 2.993542,
+            "Rust": 0.919084,
+            "Mech thin AOT": 0.608667
+          },
+          {
+            "LuaJIT -joff": 7.20125,
+            "LuaJIT -jon": 3.349375,
+            "Rust": 0.935541,
+            "Mech thin AOT before": 0.619458,
+            "Mech thin AOT": 0.611
+          },
+          {
+            "Rust": 0.911709,
+            "Mech thin AOT before": 0.647542,
+            "LuaJIT -jon": 3.112667,
+            "Mech thin AOT": 0.62,
+            "LuaJIT -joff": 7.168167
+          },
+          {
+            "Rust": 0.998917,
+            "Mech thin AOT": 0.687042,
+            "LuaJIT -jon": 3.484708,
+            "Mech thin AOT before": 0.708458,
+            "LuaJIT -joff": 7.16975
+          },
+          {
+            "Mech thin AOT before": 0.647625,
+            "Rust": 0.919625,
+            "LuaJIT -jon": 2.989459,
+            "LuaJIT -joff": 6.859583,
+            "Mech thin AOT": 0.608292
+          },
+          {
+            "Mech thin AOT before": 0.671625,
+            "LuaJIT -jon": 3.197125,
+            "LuaJIT -joff": 6.641125,
+            "Mech thin AOT": 0.624667,
+            "Rust": 0.907667
+          },
+          {
+            "LuaJIT -joff": 7.685833,
+            "Mech thin AOT": 0.643375,
+            "Rust": 0.907208,
+            "Mech thin AOT before": 0.668416,
+            "LuaJIT -jon": 2.977167
+          },
+          {
+            "Mech thin AOT before": 0.672166,
+            "Mech thin AOT": 0.614583,
+            "LuaJIT -joff": 7.508666,
+            "Rust": 0.915708,
+            "LuaJIT -jon": 3.215375
+          },
+          {
+            "Rust": 0.918833,
+            "Mech thin AOT before": 0.6775,
+            "LuaJIT -joff": 7.494167,
+            "Mech thin AOT": 0.615708,
+            "LuaJIT -jon": 3.034416
+          }
+        ],
+        "1000000": [
+          {
+            "Mech thin AOT": 5.417708,
+            "Mech thin AOT before": 5.756125,
+            "Rust": 8.2875,
+            "LuaJIT -jon": 27.7525,
+            "LuaJIT -joff": 65.269083
+          },
+          {
+            "LuaJIT -jon": 23.453958,
+            "Rust": 8.312042,
+            "LuaJIT -joff": 65.138209,
+            "Mech thin AOT": 5.432875,
+            "Mech thin AOT before": 5.72225
+          },
+          {
+            "LuaJIT -joff": 65.206791,
+            "LuaJIT -jon": 25.427584,
+            "Mech thin AOT": 5.461334,
+            "Mech thin AOT before": 5.638083,
+            "Rust": 8.208875
+          },
+          {
+            "LuaJIT -joff": 65.080291,
+            "Rust": 8.26425,
+            "Mech thin AOT": 5.438042,
+            "Mech thin AOT before": 5.681958,
+            "LuaJIT -jon": 29.044958
+          },
+          {
+            "LuaJIT -jon": 27.938709,
+            "Mech thin AOT before": 5.780667,
+            "Mech thin AOT": 5.307209,
+            "LuaJIT -joff": 65.109042,
+            "Rust": 8.413875
+          },
+          {
+            "Rust": 8.225709,
+            "LuaJIT -joff": 64.923417,
+            "LuaJIT -jon": 31.755,
+            "Mech thin AOT": 5.166542,
+            "Mech thin AOT before": 5.75825
+          },
+          {
+            "LuaJIT -joff": 65.301292,
+            "Mech thin AOT before": 5.774084,
+            "LuaJIT -jon": 29.70325,
+            "Rust": 8.303541,
+            "Mech thin AOT": 5.425166
+          },
+          {
+            "Mech thin AOT": 5.3185,
+            "Mech thin AOT before": 5.734208,
+            "LuaJIT -joff": 65.209709,
+            "LuaJIT -jon": 25.390791,
+            "Rust": 8.528875
+          },
+          {
+            "Rust": 8.196417,
+            "Mech thin AOT before": 5.773833,
+            "LuaJIT -jon": 26.34825,
+            "Mech thin AOT": 5.653709,
+            "LuaJIT -joff": 67.368625
+          },
+          {
+            "Mech thin AOT before": 5.722375,
+            "LuaJIT -jon": 31.54525,
+            "Rust": 8.198,
+            "LuaJIT -joff": 65.103375,
+            "Mech thin AOT": 5.291666
+          },
+          {
+            "Mech thin AOT": 5.367208,
+            "LuaJIT -jon": 25.416291,
+            "LuaJIT -joff": 65.111625,
+            "Mech thin AOT before": 5.7405,
+            "Rust": 8.247584
+          },
+          {
+            "LuaJIT -joff": 65.110416,
+            "Mech thin AOT": 5.458208,
+            "LuaJIT -jon": 27.9115,
+            "Rust": 8.255625,
+            "Mech thin AOT before": 5.742041
+          },
+          {
+            "Rust": 8.219208,
+            "LuaJIT -jon": 23.329708,
+            "Mech thin AOT before": 5.760792,
+            "LuaJIT -joff": 65.158125,
+            "Mech thin AOT": 5.397459
+          },
+          {
+            "Rust": 8.281792,
+            "LuaJIT -joff": 65.122125,
+            "Mech thin AOT before": 5.754459,
+            "Mech thin AOT": 5.642334,
+            "LuaJIT -jon": 28.883458
+          },
+          {
+            "Rust": 8.267667,
+            "LuaJIT -jon": 23.23,
+            "Mech thin AOT before": 5.779209,
+            "LuaJIT -joff": 65.177625,
+            "Mech thin AOT": 5.374625
+          },
+          {
+            "Mech thin AOT before": 5.70025,
+            "LuaJIT -joff": 65.1985,
+            "Mech thin AOT": 5.423667,
+            "Rust": 8.232208,
+            "LuaJIT -jon": 27.685167
+          },
+          {
+            "LuaJIT -jon": 25.550542,
+            "Mech thin AOT": 5.380958,
+            "LuaJIT -joff": 64.923292,
+            "Rust": 8.301042,
+            "Mech thin AOT before": 5.784125
+          },
+          {
+            "LuaJIT -joff": 65.11125,
+            "Mech thin AOT": 5.410333,
+            "Mech thin AOT before": 5.695875,
+            "LuaJIT -jon": 27.820541,
+            "Rust": 8.296375
+          },
+          {
+            "LuaJIT -joff": 65.369,
+            "LuaJIT -jon": 28.830584,
+            "Rust": 8.255542,
+            "Mech thin AOT before": 5.863208,
+            "Mech thin AOT": 5.385375
+          },
+          {
+            "LuaJIT -jon": 25.440583,
+            "Rust": 8.25525,
+            "LuaJIT -joff": 65.209042,
+            "Mech thin AOT before": 5.758583,
+            "Mech thin AOT": 5.427958
+          },
+          {
+            "Rust": 8.443,
+            "LuaJIT -jon": 26.738416,
+            "LuaJIT -joff": 67.606875,
+            "Mech thin AOT": 5.5615,
+            "Mech thin AOT before": 5.879042
+          },
+          {
+            "Mech thin AOT": 5.440125,
+            "LuaJIT -joff": 65.116292,
+            "LuaJIT -jon": 27.784208,
+            "Mech thin AOT before": 5.755458,
+            "Rust": 8.263917
+          },
+          {
+            "LuaJIT -jon": 25.463833,
+            "Rust": 8.351667,
+            "Mech thin AOT before": 5.828292,
+            "LuaJIT -joff": 65.172208,
+            "Mech thin AOT": 5.450084
+          },
+          {
+            "Mech thin AOT before": 5.669459,
+            "LuaJIT -jon": 25.32675,
+            "Mech thin AOT": 5.404541,
+            "Rust": 8.297916,
+            "LuaJIT -joff": 65.212291
+          },
+          {
+            "LuaJIT -jon": 25.423041,
+            "Rust": 8.227541,
+            "Mech thin AOT": 5.414167,
+            "LuaJIT -joff": 65.293875,
+            "Mech thin AOT before": 5.7325
+          },
+          {
+            "LuaJIT -jon": 29.481167,
+            "Mech thin AOT before": 5.686708,
+            "Rust": 8.311584,
+            "LuaJIT -joff": 65.074667,
+            "Mech thin AOT": 5.310584
+          },
+          {
+            "Rust": 8.273,
+            "Mech thin AOT": 5.477333,
+            "LuaJIT -jon": 31.368916,
+            "LuaJIT -joff": 67.915125,
+            "Mech thin AOT before": 5.782708
+          },
+          {
+            "LuaJIT -joff": 65.028083,
+            "Mech thin AOT before": 5.7625,
+            "Mech thin AOT": 5.426125,
+            "Rust": 8.456292,
+            "LuaJIT -jon": 23.246792
+          },
+          {
+            "LuaJIT -joff": 65.329667,
+            "Mech thin AOT": 5.497125,
+            "LuaJIT -jon": 25.497417,
+            "Mech thin AOT before": 5.677709,
+            "Rust": 8.217708
+          },
+          {
+            "Mech thin AOT": 5.486875,
+            "LuaJIT -jon": 25.407417,
+            "LuaJIT -joff": 64.920125,
+            "Mech thin AOT before": 5.840209,
+            "Rust": 8.27475
+          },
+          {
+            "Mech thin AOT": 5.596625,
+            "Rust": 8.242833,
+            "Mech thin AOT before": 5.743334,
+            "LuaJIT -joff": 65.074542,
+            "LuaJIT -jon": 23.218667
+          },
+          {
+            "LuaJIT -joff": 65.320167,
+            "Mech thin AOT": 5.34625,
+            "Rust": 8.28525,
+            "Mech thin AOT before": 5.706791,
+            "LuaJIT -jon": 25.496041
+          },
+          {
+            "Mech thin AOT": 5.370041,
+            "Mech thin AOT before": 5.749125,
+            "LuaJIT -joff": 65.450709,
+            "LuaJIT -jon": 23.234125,
+            "Rust": 8.24475
+          },
+          {
+            "LuaJIT -joff": 65.212375,
+            "Mech thin AOT before": 5.7515,
+            "LuaJIT -jon": 23.147834,
+            "Mech thin AOT": 5.408125,
+            "Rust": 8.317917
+          },
+          {
+            "Mech thin AOT": 5.543625,
+            "Mech thin AOT before": 5.702792,
+            "LuaJIT -joff": 67.770875,
+            "Rust": 8.304834,
+            "LuaJIT -jon": 29.644791
+          },
+          {
+            "Rust": 8.73775,
+            "Mech thin AOT before": 6.046667,
+            "Mech thin AOT": 5.813708,
+            "LuaJIT -jon": 27.748208,
+            "LuaJIT -joff": 68.708167
+          },
+          {
+            "LuaJIT -jon": 23.342,
+            "Mech thin AOT before": 5.738875,
+            "Mech thin AOT": 5.411875,
+            "LuaJIT -joff": 65.1775,
+            "Rust": 8.267208
+          },
+          {
+            "Rust": 8.254292,
+            "Mech thin AOT": 5.23075,
+            "LuaJIT -joff": 65.04725,
+            "LuaJIT -jon": 23.207417,
+            "Mech thin AOT before": 5.749
+          },
+          {
+            "Rust": 8.175334,
+            "LuaJIT -jon": 31.238917,
+            "LuaJIT -joff": 74.046042,
+            "Mech thin AOT before": 5.769125,
+            "Mech thin AOT": 5.459459
+          },
+          {
+            "LuaJIT -jon": 23.21725,
+            "Rust": 8.233458,
+            "LuaJIT -joff": 64.99625,
+            "Mech thin AOT before": 5.73375,
+            "Mech thin AOT": 5.35625
+          },
+          {
+            "LuaJIT -joff": 65.200833,
+            "Mech thin AOT before": 5.731833,
+            "Rust": 8.311625,
+            "Mech thin AOT": 5.508458,
+            "LuaJIT -jon": 25.644333
+          },
+          {
+            "Rust": 8.216,
+            "LuaJIT -joff": 65.205583,
+            "LuaJIT -jon": 23.223125,
+            "Mech thin AOT": 5.365667,
+            "Mech thin AOT before": 5.816958
+          },
+          {
+            "Rust": 8.18375,
+            "LuaJIT -joff": 65.636,
+            "Mech thin AOT": 5.318958,
+            "LuaJIT -jon": 23.153083,
+            "Mech thin AOT before": 5.633583
+          },
+          {
+            "LuaJIT -jon": 23.170792,
+            "Mech thin AOT before": 5.749291,
+            "LuaJIT -joff": 65.089416,
+            "Rust": 8.33025,
+            "Mech thin AOT": 5.336708
+          },
+          {
+            "Mech thin AOT before": 5.730583,
+            "LuaJIT -jon": 27.794959,
+            "Mech thin AOT": 5.463958,
+            "Rust": 8.20875,
+            "LuaJIT -joff": 65.007834
+          },
+          {
+            "Rust": 8.212958,
+            "Mech thin AOT before": 5.767833,
+            "Mech thin AOT": 5.401209,
+            "LuaJIT -joff": 65.202125,
+            "LuaJIT -jon": 25.406583
+          },
+          {
+            "Mech thin AOT": 5.309667,
+            "LuaJIT -joff": 65.138125,
+            "Mech thin AOT before": 5.758083,
+            "LuaJIT -jon": 27.884584,
+            "Rust": 8.203417
+          },
+          {
+            "LuaJIT -joff": 65.114625,
+            "Mech thin AOT": 5.388167,
+            "Rust": 8.238583,
+            "Mech thin AOT before": 5.743875,
+            "LuaJIT -jon": 23.307208
+          },
+          {
+            "LuaJIT -joff": 64.763,
+            "Mech thin AOT before": 5.811,
+            "Rust": 8.27375,
+            "LuaJIT -jon": 27.850542,
+            "Mech thin AOT": 5.391875
+          },
+          {
+            "LuaJIT -joff": 65.312166,
+            "LuaJIT -jon": 29.555667,
+            "Mech thin AOT before": 5.828208,
+            "Mech thin AOT": 5.24625,
+            "Rust": 8.224375
+          },
+          {
+            "Mech thin AOT": 5.250333,
+            "LuaJIT -jon": 27.661541,
+            "LuaJIT -joff": 65.014708,
+            "Mech thin AOT before": 5.779625,
+            "Rust": 8.250416
+          },
+          {
+            "Mech thin AOT before": 5.69,
+            "Rust": 8.32725,
+            "Mech thin AOT": 5.307208,
+            "LuaJIT -jon": 29.671542,
+            "LuaJIT -joff": 65.536042
+          },
+          {
+            "Rust": 8.2605,
+            "Mech thin AOT": 5.307167,
+            "LuaJIT -joff": 65.153458,
+            "Mech thin AOT before": 5.76675,
+            "LuaJIT -jon": 27.609333
+          },
+          {
+            "LuaJIT -joff": 65.242166,
+            "Rust": 8.337625,
+            "Mech thin AOT": 5.343542,
+            "LuaJIT -jon": 27.687167,
+            "Mech thin AOT before": 5.599625
+          },
+          {
+            "LuaJIT -joff": 65.048167,
+            "Mech thin AOT": 5.248583,
+            "Mech thin AOT before": 5.739542,
+            "LuaJIT -jon": 25.421875,
+            "Rust": 8.165125
+          },
+          {
+            "Mech thin AOT": 5.236625,
+            "Rust": 8.419625,
+            "LuaJIT -jon": 25.456208,
+            "Mech thin AOT before": 5.758875,
+            "LuaJIT -joff": 65.172458
+          },
+          {
+            "LuaJIT -joff": 65.256334,
+            "LuaJIT -jon": 23.22025,
+            "Rust": 8.27375,
+            "Mech thin AOT": 5.333333,
+            "Mech thin AOT before": 5.76375
+          },
+          {
+            "LuaJIT -jon": 27.83825,
+            "Mech thin AOT before": 5.787833,
+            "Rust": 8.208125,
+            "Mech thin AOT": 5.322083,
+            "LuaJIT -joff": 65.236125
+          },
+          {
+            "LuaJIT -jon": 23.223333,
+            "Mech thin AOT before": 5.818834,
+            "Rust": 8.242292,
+            "LuaJIT -joff": 65.376625,
+            "Mech thin AOT": 5.454583
+          },
+          {
+            "Rust": 8.268459,
+            "Mech thin AOT before": 5.72625,
+            "Mech thin AOT": 5.414708,
+            "LuaJIT -jon": 27.781125,
+            "LuaJIT -joff": 65.197709
+          },
+          {
+            "Mech thin AOT": 5.434459,
+            "LuaJIT -joff": 65.184833,
+            "LuaJIT -jon": 29.857459,
+            "Rust": 8.243125,
+            "Mech thin AOT before": 5.765625
+          },
+          {
+            "Rust": 8.2085,
+            "Mech thin AOT": 5.395917,
+            "LuaJIT -jon": 29.527792,
+            "LuaJIT -joff": 65.13175,
+            "Mech thin AOT before": 5.89075
+          },
+          {
+            "Mech thin AOT": 5.363458,
+            "Rust": 8.215666,
+            "LuaJIT -joff": 65.047167,
+            "LuaJIT -jon": 27.730125,
+            "Mech thin AOT before": 5.708542
+          },
+          {
+            "Mech thin AOT before": 5.715708,
+            "LuaJIT -joff": 65.09625,
+            "Rust": 8.284292,
+            "Mech thin AOT": 5.437,
+            "LuaJIT -jon": 25.314584
+          }
+        ]
+      }
+    }
+  },
+  "hosted_modes_launch_to_exit": {
+    "window": "launch_to_exit",
+    "ordering": "Random arm order within each length, same input and launch-to-exit protocol as the fast modes.",
+    "watchdog_seconds": 300,
+    "rounds": {
+      "100000": 3,
+      "1000000": 1
+    },
+    "seed": 202612033,
+    "commands": {
+      "Mech managed AOT": [
+        "/private/tmp/aoc2026-day2-1kmha7f5/managed-final",
+        "/Users/coreymontella/mech-lang/advent-of-code/day-02/launch.json",
+        "-",
+        "--"
+      ],
+      "Mech JIT": [
+        "/private/tmp/mech-thin-day2.FKofNv/scale-1m/current-release/hosted_jit",
+        "/Users/coreymontella/mech-lang/advent-of-code/day-02/part1.mec",
+        "/Users/coreymontella/mech-lang/advent-of-code/day-02/run.mcfg"
+      ],
+      "Mech interpreter": [
+        "/private/tmp/mech-thin-day2.FKofNv/scale-1m/current-release/mech",
+        "run",
+        "--quiet",
+        "--config",
+        "/Users/coreymontella/mech-lang/advent-of-code/day-02/run.mcfg",
+        "--deny-default-capabilities",
+        "--no-default-capabilities",
+        "--allow-read",
+        "/Users/coreymontella/mech-lang/advent-of-code/day-02/part1.mec",
+        "/Users/coreymontella/mech-lang/advent-of-code/day-02/part1.mec"
+      ]
+    },
+    "sha256": {
+      "Mech managed AOT": "331cb84a4cbb319c6c52a77e7c75e244f394742aba4a418abcb4de24df49f364",
+      "Mech JIT": "5b2f7b830f9d636e8c33d2e6c9805c003f88ad84efb8f41c5f1f4c1b092d2d6a",
+      "Mech interpreter": "59dcd46b80c3a92d66330c68c01bc3b5f04a0952842e259f32b2cede9a26a056"
+    },
+    "inputs_sha256": {
+      "100000": "4c7615a4670a4d949803909de48a6a9b4f788bcf89585c8403a9a9443d606f45",
+      "1000000": "00851dc4a9e30ca72acabbe311d9acc49ed0e0ebd2bf32f28e97b4352418b50a"
+    },
+    "samples_ms": {
+      "100000": {
+        "Mech managed AOT": [
+          1894.485291,
+          1862.512708,
+          1880.28175
+        ],
+        "Mech JIT": [
+          2303.22625,
+          1700.105542,
+          2163.916958
+        ],
+        "Mech interpreter": [
+          8548.293416,
+          9583.060833,
+          8675.807042
+        ]
+      },
+      "1000000": {
+        "Mech managed AOT": [
+          18372.83425
+        ],
+        "Mech JIT": [
+          16790.335667
+        ],
+        "Mech interpreter": [
+          85999.955917
+        ]
+      }
+    }
+  },
+  "fit": {
+    "protocol": "Separate stdin file runs; peak resident bytes from macOS time -l or wait4.",
+    "hosted_executable_sha256": {
+      "Mech managed AOT": "331cb84a4cbb319c6c52a77e7c75e244f394742aba4a418abcb4de24df49f364",
+      "Mech JIT": "2dad8cb767a2dd51d1046634d773ee9d45a36d2fee2ab86a8d179271b5b7eee7",
+      "Mech interpreter": "25cd21dcdd7cd7d6ded83305f95412e7eded157d367f030d0d0ead3d783669dc"
+    },
+    "cases": {
+      "100000": {
+        "output": "350158\n",
+        "peak_rss_bytes": {
+          "Mech thin AOT": 2441216,
+          "Rust": 2359296,
+          "Mech thin AOT before": 2555904,
+          "LuaJIT -jon": 3407872,
+          "LuaJIT -joff": 3194880,
+          "Mech managed AOT": 10108928,
+          "Mech JIT": 28295168,
+          "Mech interpreter": 46972928
+        }
+      },
+      "1000000": {
+        "output": "3501176\n",
+        "peak_rss_bytes": {
+          "Mech thin AOT": 10502144,
+          "Rust": 10518528,
+          "Mech thin AOT before": 12468224,
+          "LuaJIT -jon": 15810560,
+          "LuaJIT -joff": 12730368,
+          "Mech managed AOT": 25706496,
+          "Mech JIT": 51101696,
+          "Mech interpreter": 281378816
+        }
+      }
+    }
+  }
+}

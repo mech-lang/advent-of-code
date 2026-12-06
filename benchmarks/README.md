@@ -2,6 +2,8 @@
 
 The reports cover the puzzle inputs and the synthetic sizes and distributions measured during development. The latest comparisons are linked here. Earlier results remain available with their original commands, revision information, work sizes, and samples wherever those were recorded.
 
+The public compiler snapshot preserves the source used for the latest measurements. [Reviewed v0.4 compiler snapshot](https://github.com/mech-lang/mech/commit/e4286ac7591398e1396223528547bddecbc60a70)
+
 | Day | Results and raw samples |
 | --- | --- |
 | 1 | [Final literate entry](../day-01/benchmarks/final-entry-timings.json) · [Scaling through one million IDs](../day-01/benchmarks/large-two-part.md) · [All reports](../day-01/benchmarks) |

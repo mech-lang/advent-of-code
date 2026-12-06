@@ -45,14 +45,19 @@ Filtered `u64` set comprehensions return a set directly. For example, `{id | id 
 
 ### Build
 
-The optimized compiler builds used the local `codex/v04-sequence-comprehensions`
-branch, based on the v0.4 integration work. The timing reports record compiler
-revisions and binary hashes where available. On Apple Silicon the following
-flags allow an unused import in vendored Cranelift. [v0.4 integration](https://github.com/mech-lang/mech/tree/integration/v0.4) · [Mech #1001](https://github.com/mech-lang/mech/pull/1001)
+The optimized compiler source for the latest benchmark runs is pinned in the
+public review branch. Earlier reports retain the compiler revisions and
+binary hashes recorded when those runs were taken. [Compiler snapshot](https://github.com/mech-lang/mech/commit/e4286ac7591398e1396223528547bddecbc60a70) · [v0.4 integration](https://github.com/mech-lang/mech/tree/integration/v0.4) · [Mech #1001](https://github.com/mech-lang/mech/pull/1001)
+
+Build Mech from the reviewed checkout with the profile used for the recent standalone comparisons.
 
 ```sh
 RUSTFLAGS='-D warnings -A unused-imports' \
-  cargo +1.98.0 build --release --locked --features cranelift_build --bin mech --example hosted_jit
+  cargo +1.98.0 build --release --locked --no-default-features \
+    --features standard-standalone,cranelift_build \
+    --config 'profile.release.package.mech-engine.opt-level=1' \
+    --config 'profile.release.package.mech-gpu.opt-level=1' \
+    --bin mech --example hosted_jit
 ```
 
 From this Advent of Code repository, set `MECH_SOURCE` to that checkout and

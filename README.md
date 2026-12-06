@@ -9,7 +9,7 @@ The `2026` branch contains this year's solutions. Start future years from `main`
 | 3 | [Part 1](day-03/part1.mec) · [Part 2](day-03/part2.mec) | [Day 3](day-03/benchmarks) |
 | 4 | [Both parts](day-04/compact.mec) · [Part 1](day-04/part1.mec) · [Part 2](day-04/part2.mec) | [Day 4](day-04/benchmarks) |
 | 5 | [Both parts](day-05/both.mec) · [Thin AOT entry](day-05/fast.mec) | [Day 5](day-05/benchmarks) |
-| 6 | [Part 1](day-06/part1.mec) · [Thin AOT entry](day-06/fast.mec) | [Day 6](day-06/benchmarks) |
+| 6 | [Part 1](day-06/part1.mec) · [Part 2](day-06/part2.mec) · [Thin AOT entry](day-06/fast.mec) | [Day 6](day-06/benchmarks) |
 
 [All timing reports and raw samples](benchmarks/README.md) · [Posted solution comparisons for Days 1–4](benchmarks/reddit-frontier.md)
 
@@ -1172,3 +1172,8 @@ cc -std=c17 -O3 -march=native day-06/reference.c -o target/day-06/c
 python3 day-06/benchmark.py --mech target/day-06/mech --c target/day-06/c \
   --out target/day-06/timings.json
 ```
+
+Part 2 measures each anchor and the target from two adjacent corners. The
+sum and difference of those distances give the two grid axes. The solver
+uses the three supplied anchors to transform the target into the requested
+coordinates. [Part 2 in Mech](day-06/part2.mec)

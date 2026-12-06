@@ -1,0 +1,105 @@
+Advent of Code 2026: Day 6, Part 2
+==========================
++> text/*
++> number/parse-u64
++> @input := cli/stdin
++> @output := cli/stdout
+==========================
+
+  rows := lines(replace(replace(@input/text, "-", " "), ",", " "))
+  links := [(a, b) | row <- rows, words := split(row), words_length > 0, a := parse-u64(words[1]), i <- 1..=words_length, i > 1, b := parse-u64(words[i])]
+
+  sources := [((direction == 1)? | true => edge.1 | false => edge.2) | edge <- links, direction <- 1u64..=2u64]
+  targets := [((direction == 1)? | true => edge.2 | false => edge.1) | edge <- links, direction <- 1u64..=2u64]
+  order := sources_sort-indices(:asc)
+  froms := sources[order]
+  tos := targets[order]
+
+  edge-bound(light<u64>, low<u64>, high<u64>, after-equals<bool>) => position<u64> :=
+    pivot := low + (high - low) / 2
+    position := (low == high)?
+      | true => low
+      | false => ((froms[pivot] < light ∨ (after-equals ∧ froms[pivot] == light))?
+        | true => edge-bound(light, pivot + 1, high, after-equals)
+        | false => edge-bound(light, low, pivot, after-equals)).
+
+  neighbors(light<u64>) => adjacent<{u64}> :=
+    end := froms_length + 1
+    first := edge-bound(light, 1, end, false)
+    last := edge-bound(light, first, end, true)
+    adjacent := {tos[i] | i <- first..=last, i < last}.
+
+  lights := {parse-u64(words[1]) | row <- rows, words := split(row), words_length > 0} ∪ {edge.2 | edge <- links}
+  corners := {light | light <- lights, adjacent := neighbors(light), adjacent_size == 2}
+  corner-ids<[u64]> := corners
+  target := 2026u64
+
+A wave from a corner measures Manhattan distance in the unfolded grid. The
+first other corner reached is adjacent. A second wave from that corner gives
+a second distance for each anchor and for the target.
+
+  <depths> := <(u64,u64,u64,u64)>
+  <corner> := <(bool,u64)>
+
+  record-depth(frontier<{u64}>, light<u64>, depth<u64>, prior<u64>) => value<u64> :=
+    value := (light ∈ frontier)? | true => depth | * => prior.
+
+  first-corner(frontier<{u64}>, origin<u64>, prior<corner>) => value<corner> :=
+    value := prior.1? | true => prior | * => nearest-corner(frontier, origin).
+
+  nearest-corner(frontier<{u64}>, origin<u64>) => value<corner> :=
+    candidates := {light | light <- frontier, light != origin, light ∈ corners}
+    ids<[u64]> := candidates
+    value := (ids_length == 0)? | true => (false, 0u64) | * => (true, ids[1]).
+
+  survey(origin<u64>, frontier<{u64}>, previous<{u64}>, depth<u64>, found<depths>, other<corner>) => summary<(depths,corner)> :=
+    measured := (record-depth(frontier, 1, depth, found.1), record-depth(frontier, 2, depth, found.2),
+                 record-depth(frontier, 3, depth, found.3), record-depth(frontier, target, depth, found.4))
+    adjacent-corner := first-corner(frontier, origin, other)
+    adjacent := {light | node <- frontier, around := neighbors(node), light <- around}
+    next := adjacent ∖ (frontier ∪ previous)
+    summary := (next_size == 0)?
+      | true => (measured, adjacent-corner)
+      | * => survey(origin, next, frontier, depth + 1, measured, adjacent-corner).
+
+  empty<depths> := (0, 0, 0, 0)
+  start := corner-ids[1]
+  start-set := {light | light <- corners, light == start}
+  (from-start, other) := survey(start, start-set, start-set, 0, empty, (false, 0u64))
+  next-corner := other.2
+  next-set := {light | light <- corners, light == next-corner}
+  (from-next, unused) := survey(next-corner, next-set, next-set, 0, empty, (true, start))
+
+For adjacent corners, the difference of their distances changes with one
+axis and the sum changes with the other. Subtracting the distances to light
+1 puts the local origin at light 1. The two anchor vectors then determine
+where the target goes in the actual coordinates.
+
+  <point> := <(i64,i64)>
+
+  offset(a<u64>, b<u64>) => value<point> :=
+    origin-a := from-start.1
+    origin-b := from-next.1
+    da := a<i64> - origin-a<i64>
+    db := b<i64> - origin-b<i64>
+    value := ((da - db) / 2i64, (da + db) / 2i64).
+
+  cross(a<point>, b<point>) => area<i64> :=
+    area := a.1 * b.2 - a.2 * b.1.
+
+  anchor-two := offset(from-start.2, from-next.2)
+  anchor-three := offset(from-start.3, from-next.3)
+  relative-target := offset(from-start.4, from-next.4)
+  determinant := cross(anchor-two, anchor-three)
+  two := cross(relative-target, anchor-three)
+  three := cross(anchor-two, relative-target)
+
+  actual-one := (47i64, 30i64)
+  actual-two := (29i64, 59i64)
+  actual-three := (56i64, 35i64)
+
+  x := actual-one.1 + ((actual-two.1 - actual-one.1) * two + (actual-three.1 - actual-one.1) * three) / determinant
+  y := actual-one.2 + ((actual-two.2 - actual-one.2) * two + (actual-three.2 - actual-one.2) * three) / determinant
+  x-text := x<string>
+  y-text := y<string>
+  @output/line <- x-text + "," + y-text

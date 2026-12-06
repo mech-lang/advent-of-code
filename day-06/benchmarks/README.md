@@ -13,19 +13,19 @@ Mech / C divides the medians from the same measurement window.
 
 | Input | C launch | Mech launch | Mech / C | C stdin | Mech stdin | Mech / C |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Example | 1.909 | 1.923 | 1.007× | 0.051 | 0.078 | 1.525× |
-| 11×11 | 1.923 | 1.951 | 1.015× | 0.086 | 0.095 | 1.103× |
-| 31×31 | 1.986 | 2.060 | 1.038× | 0.123 | 0.196 | 1.589× |
-| 51×51 | 2.151 | 2.326 | 1.081× | 0.265 | 0.439 | 1.658× |
-| 101×101 | 2.838 | 3.360 | 1.184× | 0.861 | 1.393 | 1.618× |
-| 301×301 | 10.683 | 15.285 | 1.431× | 8.214 | 12.720 | 1.549× |
-| 11×11 (sparse 64-bit IDs) | 1.965 | 2.027 | 1.032× | 0.091 | 0.156 | 1.712× |
-| 41×41 (puzzle) | 1.967 | 2.080 | 1.057× | 0.202 | 0.319 | 1.574× |
+| Example | 1.908 | 1.916 | 1.004× | 0.050 | 0.057 | 1.152× |
+| 11×11 | 1.911 | 1.927 | 1.008× | 0.086 | 0.087 | 1.012× |
+| 31×31 | 1.970 | 2.026 | 1.029× | 0.122 | 0.165 | 1.349× |
+| 51×51 | 2.139 | 2.233 | 1.044× | 0.266 | 0.353 | 1.327× |
+| 101×101 | 2.812 | 3.059 | 1.088× | 0.858 | 1.107 | 1.290× |
+| 301×301 | 10.686 | 12.381 | 1.159× | 8.216 | 9.913 | 1.207× |
+| 11×11 (sparse 64-bit IDs) | 1.963 | 2.034 | 1.036× | 0.098 | 0.149 | 1.512× |
+| 41×41 (puzzle) | 1.955 | 2.012 | 1.029× | 0.203 | 0.261 | 1.287× |
 
 Thin AOT lowers optional tuple arrays and tuple destructuring in comprehensions.
 It indexes repeated equality projections over immutable pair rows, reuses a
 private membership set in the tail loop, and batches the text and numeric
-projections. [Compiler snapshot](https://github.com/mech-lang/mech/commit/7620aa89bd0de98239310732d3eaf315850c411e)
+projections. [Compiler snapshot](https://github.com/mech-lang/mech/commit/022e3725dfea1ae55f3b9eafa9867dd35f0602c5)
 
 [Raw timings for the short source](short-source.json) ·
 [Benchmark harness](../benchmark.py) · [Capability grants and runtime limits](../run.mcfg)

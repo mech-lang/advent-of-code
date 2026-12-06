@@ -1,0 +1,45 @@
+Advent of Code 2026: Day 6
+==========================
++> text/*
++> number/parse-u64
++> stats/sum
++> @input := cli/stdin
++> @output := cli/stdout
+==========================
+
+  rows := lines(replace(replace(@input/text, "-", " "), ",", " "))
+  links := [(a, b) | row <- rows, words := split(row), words_length > 0, a := parse-u64(words[1]), i <- 1..=words_length, i > 1, b := parse-u64(words[i])]
+
+  sources := [((direction == 1)? | true => edge.1 | false => edge.2) | edge <- links, direction <- 1u64..=2u64]
+  targets := [((direction == 1)? | true => edge.2 | false => edge.1) | edge <- links, direction <- 1u64..=2u64]
+  order := sources_sort-indices(:asc)
+  froms := sources[order]
+  tos := targets[order]
+
+  edge-bound(light<u64>, low<u64>, high<u64>, after-equals<bool>) => position<u64> :=
+    pivot := low + (high - low) / 2
+    position := (low == high)?
+      | true => low
+      | false => ((froms[pivot] < light ∨ (after-equals ∧ froms[pivot] == light))?
+        | true => edge-bound(light, pivot + 1, high, after-equals)
+        | false => edge-bound(light, low, pivot, after-equals)).
+
+  neighbors(light<u64>) => adjacent<{u64}> :=
+    end := froms_length + 1
+    first := edge-bound(light, 1, end, false)
+    last := edge-bound(light, first, end, true)
+    adjacent := {tos[i] | i <- first..=last, i < last}.
+
+  lights := {parse-u64(words[1]) | row <- rows, words := split(row), words_length > 0} ∪ {edge.2 | edge <- links}
+  boundary := {light | light <- lights, adjacent := neighbors(light), adjacent_size < 4}
+
+  innermost(frontier<{u64}>, previous<{u64}>) => middle<u64> :=
+    adjacent := {other | light <- frontier, others := neighbors(light), other <- others}
+    excluded := frontier ∪ previous
+    next := adjacent ∖ excluded
+    middle := (next_size == 0)?
+      | true => sum(frontier<[u64]>)
+      | false => innermost(next, frontier).
+
+  id := innermost(boundary, boundary)
+  @output/line <- id<string>

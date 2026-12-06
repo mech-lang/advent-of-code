@@ -2,7 +2,7 @@
 
 The reports cover the puzzle inputs and the synthetic sizes and distributions measured during development. The latest comparisons are linked here. Earlier results remain available with their original commands, revision information, work sizes, and samples wherever those were recorded.
 
-The public compiler snapshot preserves the source used for the latest measurements. [Reviewed v0.4 compiler snapshot](https://github.com/mech-lang/mech/commit/e4286ac7591398e1396223528547bddecbc60a70)
+The public snapshots preserve the compiler source used for these measurements. [Days 1–5 compiler](https://github.com/mech-lang/mech/commit/e4286ac7591398e1396223528547bddecbc60a70) · [Day 6 compiler](https://github.com/mech-lang/mech/commit/f77bcf84049985f74880217a0948fb847edcd94c)
 
 | Day | Results and raw samples |
 | --- | --- |
@@ -11,6 +11,7 @@ The public compiler snapshot preserves the source used for the latest measuremen
 | 3 | [Part 1 thin AOT](../day-03/benchmarks/thin-aot.json) · [Part 2 thin AOT](../day-03/benchmarks/part2-thin-aot.json) · [All reports](../day-03/benchmarks) |
 | 4 | [Thin AOT](../day-04/benchmarks/thin-aot-day4-and-day3.json) · [Interpreter and JIT](../day-04/benchmarks/interpreter-and-jit-small-inputs.json) · [All reports](../day-04/benchmarks) |
 | 5 | [Latest comparison with the posted C solver](../day-05/benchmarks) · [Earlier experiments](archive/day-05) |
+| 6 | [Part 1 thin AOT versus C](../day-06/benchmarks) |
 
 [Posted solutions compared across Days 1–4](reddit-frontier.md) · [Full comparison data](reddit-frontier.json.gz) · [Timing archive](archive)
 

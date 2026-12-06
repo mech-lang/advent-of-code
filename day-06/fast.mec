@@ -1,0 +1,210 @@
+Advent of Code 2026: Day 6
+==========================
++> text/*
++> bits/*
++> number/parse-u64
++> stats/sum
++> @input := cli/stdin
++> @output := cli/stdout
+==========================
+
+
+A zero slot marks an absent neighbor. The fast path stores three 20-bit
+neighbor IDs beside the degree, plus a separate slot for the fourth, adding one to each actual ID so that zero is reserved.
+
+  <work> := <[u64]:1,262144>
+
+  alphabet := {"0": 0u64, "1": 1u64, "2": 2u64, "3": 3u64, "4": 4u64, "5": 5u64, "6": 6u64, "7": 7u64, "8": 8u64, "9": 9u64, "-": 10u64, ",": 11u64, "\n": 12u64, "\r": 12u64, " ": 13u64, "\t": 13u64}
+
+  contains(graph<work>, light<u64>, word<u64>, neighbor<u64>) => present<bool> :=
+    a := and(word, 1048575u64)
+    b := and(shift-right-wrap(word, 20u64), 1048575u64)
+    c := and(shift-right-wrap(word, 40u64), 1048575u64)
+    count := shift-right-wrap(word, 60u64)
+    present := (a == neighbor ∨ b == neighbor ∨ c == neighbor)?
+      | true => true
+      | * => ((count == 4u64)?
+        | true => graph[wrapping-add(light, 131073u64)] == neighbor
+        | * => false).
+
+  connect(graph<work>, light<u64>, word<u64>, neighbor<u64>) => updated<work> :=
+    count := shift-right-wrap(word, 60u64)
+    fourth := count == 3u64
+    shift := wrapping-mul(count, 20u64)
+    incremented := wrapping-add(word, 1152921504606846976u64)
+    below := fourth? | true => incremented | * => or(incremented, shift-left-wrap(neighbor, shift)).
+    ~next := graph
+    next[wrapping-add(light, 1u64)] = below
+    updated := fourth? | true => store-fourth(next, light, neighbor) | * => next.
+
+  store-fourth(graph<work>, light<u64>, neighbor<u64>) => updated<work> :=
+    ~next := graph
+    next[wrapping-add(light, 131073u64)] = neighbor
+    updated := next.
+
+  new-edge(graph<work>, a<u64>, b<u64>, left<u64>) => updated<work> :=
+    right := graph[wrapping-add(b, 1u64)]
+    forward := connect(graph, a, left, b)
+    updated := connect(forward, b, right, a).
+
+  both-links(graph<work>, a<u64>, b<u64>) => updated<work> :=
+    left := graph[wrapping-add(a, 1u64)]
+    updated := contains(graph, a, left, b)?
+      | true => graph
+      | * => new-edge(graph, a, b, left).
+
+  end-token(graph<work>, symbol<u64>, origin<u64>, number<u64>, present<bool>, known<u64>) => state<(work,u64,u64,bool,u64,bool)> :=
+    rel := wrapping-add(number, 1u64)
+    valid := number < 131071u64
+    space := symbol == 13u64
+    is-origin := symbol == 10u64
+    has-edge := valid ∧ present ∧ ¬space ∧ ¬is-origin ∧ origin > 0u64
+    output := has-edge? | true => both-links(graph, origin, rel) | * => graph.
+    last := (present ∧ ¬space)? | true => rel | * => known.
+    next-origin := symbol? | 10u64 => rel | 12u64 => 0u64 | * => origin.
+    next-number := space? | true => number | * => 0u64.
+    state := (output, next-origin, last, valid, next-number, space ∧ present).
+
+  parse(graph<work>, i<u64>, origin<u64>, number<u64>, present<bool>, known<u64>) => decoded<(work,u64,bool)> :=
+    ended := i > codes_length
+    symbol := ended? | true => 12u64 | * => codes[i].
+    (output, next-origin, last, valid, accumulated, next-present) := (symbol < 10u64)?
+      | true => (graph, origin, known, number < 131071u64, wrapping-add(wrapping-mul(10u64, number), symbol), true)
+      | * => end-token(graph, symbol, origin, number, present, known).
+    decoded := (ended ∨ ¬valid)?
+      | true => (output, last, valid)
+      | * => parse(output, wrapping-add(i, 1u64), next-origin, accumulated, next-present, last).
+
+  degree(graph<work>, light<u64>) => result<u64> :=
+    result := shift-right-wrap(graph[wrapping-add(light, 1u64)], 60u64).
+
+  wire(graph<work>, light<u64>, i<u64>) => adjacent<u64> :=
+    entry := graph[wrapping-add(light, 1u64)]
+    shift := wrapping-mul(wrapping-sub(i, 2u64), 20u64)
+    adjacent := (i == 5u64)?
+      | true => graph[wrapping-add(light, 131073u64)]
+      | * => and(shift-right-wrap(entry, shift), 1048575u64).
+
+  find-corner(graph<work>, light<u64>) => id<u64> :=
+    id := (degree(graph, light) == 2u64)?
+      | true => light
+      | false => find-corner(graph, wrapping-add(light, 1u64)).
+
+  next-edge(graph<work>, last<u64>, current<u64>, i<u64>) => next<u64> :=
+    candidate := wire(graph, current, i)
+    next := (candidate > 0u64 ∧ candidate != last ∧ degree(graph, candidate) < 4u64)?
+      | true => candidate
+      | false => next-edge(graph, last, current, wrapping-add(i, 1u64)).
+
+  side-length(graph<work>, last<u64>, current<u64>, distance<u64>) => length<u64> :=
+    length := (degree(graph, current) == 2u64)?
+      | true => distance
+      | false => side-length(graph, current, next-edge(graph, last, current, 2u64), wrapping-add(distance, 1u64)).
+
+  edge-walk(graph<work>, last<u64>, current<u64>, remaining<u64>) => light<u64> :=
+    light := (remaining == 0u64)?
+      | true => current
+      | false => edge-walk(graph, current, next-edge(graph, last, current, 2u64), wrapping-sub(remaining, 1u64)).
+
+  inside-wire(graph<work>, current<u64>, i<u64>) => next<u64> :=
+    candidate := wire(graph, current, i)
+    next := (degree(graph, candidate) == 4u64)?
+      | true => candidate
+      | false => inside-wire(graph, current, wrapping-add(i, 1u64)).
+
+  has-wire(graph<work>, light<u64>, target<u64>) => found<bool> :=
+    found := target > 0u64 ∧ (wire(graph, light, 2u64) == target ∨ wire(graph, light, 3u64) == target ∨ wire(graph, light, 4u64) == target ∨ wire(graph, light, 5u64) == target).
+
+  crosses(graph<work>, last<u64>, current<u64>, candidate<u64>, i<u64>) => corner<bool> :=
+    neighbor := wire(graph, candidate, i)
+    corner := (neighbor != current ∧ has-wire(graph, last, neighbor), i == 5u64)?
+      | (true, *) => true
+      | (false, true) => false
+      | * => crosses(graph, last, current, candidate, wrapping-add(i, 1u64)).
+
+  forward-wire(graph<work>, last<u64>, current<u64>, i<u64>) => next<u64> :=
+    candidate := wire(graph, current, i)
+    forward := (candidate == 0u64 ∨ candidate == last)?
+      | true => false
+      | false => ¬crosses(graph, last, current, candidate, 2u64).
+    next := forward?
+      | true => candidate
+      | false => forward-wire(graph, last, current, wrapping-add(i, 1u64)).
+
+  inward-walk(graph<work>, last<u64>, current<u64>, remaining<u64>) => light<u64> :=
+    light := (remaining == 0u64)?
+      | true => current
+      | false => inward-walk(graph, current, forward-wire(graph, last, current, 2u64), wrapping-sub(remaining, 1u64)).
+
+At a corner, follow the boundary to the next corner to measure a side.
+From the midpoint of that side, walk straight inward by half the side length.
+A turning wire shares a second neighbor with the previous light, so we can
+recognize the straight wire from the graph.
+
+  center-from-corner(graph<work>, corner<u64>) => light<u64> :=
+    next := wire(graph, corner, 2u64)
+    half := side-length(graph, corner, next, 1u64) / 2u64
+    remaining := wrapping-sub(half, 1u64)
+    middle := edge-walk(graph, corner, next, remaining)
+    first-in := inside-wire(graph, middle, 2u64)
+    light := inward-walk(graph, middle, first-in, remaining).
+
+  locate(graph<work>, limit<u64>) => rel<u64> :=
+    rel := (degree(graph, limit) == 0u64)?
+      | true => limit
+      | false => center-from-corner(graph, find-corner(graph, 1u64)).
+
+  small-labels() => result<(bool,u64)> :=
+    empty<work> := [0u64 | i <- 1u64..=262144u64]
+    (graph, last, valid) := parse(empty, 1u64, 0u64, 0u64, false, 0u64)
+    result := (valid ∧ last > 0u64)?
+      | true => (true, wrapping-sub(locate(graph, last), 1u64))
+      | * => (false, 0u64).
+
+For wider IDs, sort the wire endpoints and expand inward from the outside.
+The previous frontier is enough to exclude already visited neighbors.
+
+  manual := @input/text
+  normalized := split-once(manual, "\r\n")?
+    | _ => manual
+    | * => replace(manual, "\r\n", "\n").
+  codes := [alphabet{symbol} | symbol <- normalized]
+  result := small-labels()
+  wide-manual := result.1? | true => "" | * => normalized.
+
+  rows := lines(replace(replace(wide-manual, "-", " "), ",", " "))
+  links := [(a, b) | row <- rows, words := split(row), words_length > 0, a := parse-u64(words[1]), i <- 1..=words_length, i > 1, b := parse-u64(words[i])]
+
+  sources := [((direction == 1)? | true => edge.1 | false => edge.2) | edge <- links, direction <- 1u64..=2u64]
+  targets := [((direction == 1)? | true => edge.2 | false => edge.1) | edge <- links, direction <- 1u64..=2u64]
+  order := sources_sort-indices(:asc)
+  froms := sources[order]
+  tos := targets[order]
+
+  edge-bound(light<u64>, low<u64>, high<u64>, after-equals<bool>) => position<u64> :=
+    pivot := low + (high - low) / 2
+    position := (low == high)?
+      | true => low
+      | false => ((froms[pivot] < light ∨ (after-equals ∧ froms[pivot] == light))?
+        | true => edge-bound(light, pivot + 1, high, after-equals)
+        | false => edge-bound(light, low, pivot, after-equals)).
+
+  neighbors(light<u64>) => adjacent<{u64}> :=
+    end := froms_length + 1
+    first := edge-bound(light, 1, end, false)
+    last := edge-bound(light, first, end, true)
+    adjacent := {tos[i] | i <- first..=last, i < last}.
+
+  lights := {parse-u64(words[1]) | row <- rows, words := split(row), words_length > 0} ∪ {edge.2 | edge <- links}
+  boundary := {light | light <- lights, adjacent := neighbors(light), adjacent_size < 4}
+
+  innermost(frontier<{u64}>, previous<{u64}>) => middle<u64> :=
+    adjacent := {other | light <- frontier, others := neighbors(light), other <- others}
+    excluded := frontier ∪ previous
+    next := adjacent ∖ excluded
+    middle := (next_size == 0)?
+      | true => sum(frontier<[u64]>)
+      | false => innermost(next, frontier).
+
+  id := result.1? | true => result.2 | * => innermost(boundary, boundary).
+  @output/line <- id<string>

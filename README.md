@@ -9,6 +9,7 @@ The `2026` branch contains this year's solutions. Start future years from `main`
 | 3 | [Part 1](day-03/part1.mec) · [Part 2](day-03/part2.mec) | [Day 3](day-03/benchmarks) |
 | 4 | [Both parts](day-04/compact.mec) · [Part 1](day-04/part1.mec) · [Part 2](day-04/part2.mec) | [Day 4](day-04/benchmarks) |
 | 5 | [Both parts](day-05/both.mec) · [Thin AOT entry](day-05/fast.mec) | [Day 5](day-05/benchmarks) |
+| 6 | [Part 1](day-06/part1.mec) · [Thin AOT entry](day-06/fast.mec) | [Day 6](day-06/benchmarks) |
 
 [All timing reports and raw samples](benchmarks/README.md) · [Posted solution comparisons for Days 1–4](benchmarks/reddit-frontier.md)
 
@@ -1145,4 +1146,29 @@ launch-to-exit median is **0.9969×** the posted C executable. [Timing results a
   --offline --workspace-root "$MECH_SOURCE" --config day-05/run.mcfg \
   --out ./mech-day-05-fast day-05/fast.mec
 ./mech-day-05-fast < day-05/example.txt
+```
+
+## Day 6
+
+The lights with fewer than four neighbors form the boundary. The solver expands
+inward one layer at a time. An edge can only connect lights in the same layer
+or adjacent layers, so only the current and previous layers are needed.
+The last layer contains the center of the odd-sized grid. The example returns
+**6**. [Part 1 in Mech](day-06/part1.mec) · [C reference](day-06/reference.c)
+
+The optimized entry starts at a corner, follows the boundary to find the
+midpoint of a side, and walks straight inward. It packs neighbor IDs for
+labels up to 131,070 and uses the boundary-layer algorithm for wider labels.
+Both entries read stdin to EOF and print one light ID.
+[Optimized Mech](day-06/fast.mec) · [Timing results and raw samples](day-06/benchmarks)
+
+```sh
+mkdir -p target/day-06
+"$MECH_SOURCE/target/release/mech" build --backend cranelift --host thin \
+  --offline --workspace-root "$MECH_SOURCE" --config day-06/run.mcfg \
+  --out target/day-06/mech day-06/fast.mec
+cc -std=c17 -O3 -march=native day-06/reference.c -o target/day-06/c
+./target/day-06/mech < day-06/example.txt
+python3 day-06/benchmark.py --mech target/day-06/mech --c target/day-06/c \
+  --out target/day-06/timings.json
 ```

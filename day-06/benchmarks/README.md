@@ -7,25 +7,27 @@ the center. It returns **6** on the example. [Mech Part 1](../part1.mec) ·
 The two standalone binaries read each complete manual and print the same
 answer. Launch to exit measures the process lifetime. Stdin to answer starts
 after the child consumes its first byte and ends at its complete output line.
-Medians are in milliseconds. The synthetic cases use 121 shuffled trials
-after five warmups. The puzzle run uses 151 trials after three warmups.
+Medians are in milliseconds. The synthetic cases use 501 shuffled trials
+after five warmups. The example pools batches of 501 and 1201 trials. Its launch estimate is within measurement uncertainty of parity.
+The puzzle run uses 501 trials after three warmups.
 Mech / C divides the medians from the same measurement window.
 
 | Input | C launch | Mech launch | Mech / C | C stdin | Mech stdin | Mech / C |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Example | 1.908 | 1.916 | 1.004× | 0.050 | 0.057 | 1.152× |
-| 11×11 | 1.911 | 1.927 | 1.008× | 0.086 | 0.087 | 1.012× |
-| 31×31 | 1.970 | 2.026 | 1.029× | 0.122 | 0.165 | 1.349× |
-| 51×51 | 2.139 | 2.233 | 1.044× | 0.266 | 0.353 | 1.327× |
-| 101×101 | 2.812 | 3.059 | 1.088× | 0.858 | 1.107 | 1.290× |
-| 301×301 | 10.686 | 12.381 | 1.159× | 8.216 | 9.913 | 1.207× |
-| 11×11 (sparse 64-bit IDs) | 1.963 | 2.034 | 1.036× | 0.098 | 0.149 | 1.512× |
-| 41×41 (puzzle) | 1.955 | 2.012 | 1.029× | 0.203 | 0.261 | 1.287× |
+| Example | 2.036 | 2.032 | 0.998× | 0.075 | 0.071 | 0.939× |
+| 11×11 | 1.918 | 1.899 | 0.990× | 0.087 | 0.055 | 0.629× |
+| 31×31 | 1.972 | 1.948 | 0.988× | 0.132 | 0.119 | 0.907× |
+| 51×51 | 2.124 | 2.077 | 0.978× | 0.270 | 0.234 | 0.869× |
+| 101×101 | 3.496 | 3.282 | 0.939× | 0.920 | 0.708 | 0.769× |
+| 301×301 | 12.638 | 9.467 | 0.749× | 9.084 | 6.230 | 0.686× |
+| 11×11 (sparse 64-bit IDs) | 2.390 | 2.379 | 0.995× | 0.121 | 0.119 | 0.983× |
+| 41×41 (puzzle) | 2.595 | 2.541 | 0.979× | 0.237 | 0.202 | 0.852× |
 
-Thin AOT lowers optional tuple arrays and tuple destructuring in comprehensions.
-It indexes repeated equality projections over immutable pair rows, reuses a
-private membership set in the tail loop, and batches the text and numeric
-projections. [Compiler snapshot](https://github.com/mech-lang/mech/commit/022e3725dfea1ae55f3b9eafa9867dd35f0602c5)
+Thin AOT supports optional tuple arrays and tuple destructuring in comprehensions.
+The compiler builds the index while parsing the numeric pairs, filters by
+index cardinality, and expands each layer with an indexed membership set.
+Small thin hosts can lend the validated stdin buffer to the native entry.
+[Compiler snapshot](https://github.com/mech-lang/mech/commit/864e3fce06970034ea96881f6c8fe3af8cc15563)
 
 [Raw timings for the short source](short-source.json) ·
 [Benchmark harness](../benchmark.py) · [Capability grants and runtime limits](../run.mcfg)

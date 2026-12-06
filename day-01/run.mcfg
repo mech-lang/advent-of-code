@@ -1,7 +1,10 @@
 config := {
   runtime: {
     limits: {
+      max-steps-per-turn: "unlimited"
       max-output-elements: "unlimited"
+      max-output-bytes: "unlimited"
+      max-cloned-bytes: "unlimited"
       max-retained-nodes: "unlimited"
       max-temporary-bytes: "unlimited"
       max-compute-work: "unlimited"

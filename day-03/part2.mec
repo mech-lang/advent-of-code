@@ -1,0 +1,32 @@
+Advent of Code 2026: Day 3, Part 2
+==================================
++> text/*
++> @input := cli/stdin
++> @output := cli/stdout
+==================================
+
+Store each tree's row and column in the upper and lower halves of a U64.
+
+  rows := lines(@input/text)
+  height := rows_length
+  radix := 4294967296u64
+  trees := [
+    row * radix + col | row <- 1..=(height + 1), row <= height,
+                        line := rows[row], width := line_length,
+                        col <- 1..=(width + 1), col <= width, line[col] == "#"
+  ]
+
+Each square has one clockwise edge that moves right with a nonnegative row displacement. Rotate it by 90 degrees to find the two remaining corners.
+
+  squares := [
+    a | a <- trees, a-row := a / radix, a-col := a % radix,
+        b <- trees, b-row := b / radix, b-col := b % radix,
+        b-col > a-col, b-row >= a-row,
+        dx := b-col - a-col, dy := b-row - a-row,
+        dy < a-col, d-row := b-row + dx, d-row <= height,
+        c-row := a-row + dx, c := rows[c-row], d := rows[d-row],
+        c-col := a-col - dy, d-col := b-col - dy,
+        c-col <= c_length, d-col <= d_length,
+        c[c-col] == "#", d[d-col] == "#"
+  ]_length
+  @output/line <- squares<string>

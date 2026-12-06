@@ -1,0 +1,626 @@
+{
+  "platform": "macOS-15.6.1-arm64-arm-64bit-Mach-O",
+  "window": "confirmed first stdin read to correct answer",
+  "windows_note": "Same raw stdin bytes, capability config, answer verification and current Mech executables for paired scalar and column-computation variants. The microbenchmark includes input and range formation. The Day 4 puzzle arm changes only how the final counts are summed.",
+  "sources": {
+    "scalar": "+> stats/sum\n+> @input := cli/stdin\n+> @output := cli/stdout\n\ntext := @input/text\nlength := text_length\nvalues := 1..=length\nanswer := sum(values)\n@output/line <- answer<string>\n",
+    "column": "+> sum := stats/sum/column\n+> @input := cli/stdin\n+> @output := cli/stdout\n\ntext := @input/text\nlength := text_length\nvalues := 1..=length\nanswer := sum(values)[1]\n@output/line <- answer<string>\n",
+    "puzzle-column": "Advent of Code 2026: Day 4, Part 1\n==================================\n+> text/lines\n+> sum := stats/sum/column\n+> @input := cli/stdin\n+> @output := cli/stdout\n==================================\n\nMap each color to an integer once. A candidate period is invalid if it divides the distance between two different known colors.\n\n  instructions(barcode<string>, palette<{string:u64}>) => cost<u64> :=\n    codes<[u64]> := [palette{color} | color <- barcode]\n    width := codes_length\n    known := [i | i <- 1..=width, codes[i] != 0]\n    gaps := [j - i | i <- known, j <- known, j > i, codes[i] != codes[j]]\n    periods := [p | p <- 1..=width, [gap | gap <- gaps, gap % p == 0]_length == 0]\n    cost := periods[1].\n\n  palette<{string:u64}> := {\"?\": 0, \"r\": 1, \"o\": 2, \"y\": 3, \"g\": 4, \"b\": 5, \"v\": 6}\n  costs := [instructions(barcode, palette) | barcode <- lines(@input/text), barcode_length > 0]\n  answer := sum(costs)[1]\n  @output/line <- answer<string>\n",
+    "puzzle-scalar": "Advent of Code 2026: Day 4, Part 1\n==================================\n+> text/lines\n+> stats/sum\n+> @input := cli/stdin\n+> @output := cli/stdout\n==================================\n\nMap each color to an integer once. A candidate period is invalid if it divides the distance between two different known colors.\n\n  instructions(barcode<string>, palette<{string:u64}>) => cost<u64> :=\n    codes<[u64]> := [palette{color} | color <- barcode]\n    width := codes_length\n    known := [i | i <- 1..=width, codes[i] != 0]\n    gaps := [j - i | i <- known, j <- known, j > i, codes[i] != codes[j]]\n    periods := [p | p <- 1..=width, [gap | gap <- gaps, gap % p == 0]_length == 0]\n    cost := periods[1].\n\n  palette<{string:u64}> := {\"?\": 0, \"r\": 1, \"o\": 2, \"y\": 3, \"g\": 4, \"b\": 5, \"v\": 6}\n  costs := [instructions(barcode, palette) | barcode <- lines(@input/text), barcode_length > 0]\n  answer := sum(costs)\n  @output/line <- answer<string>\n"
+  },
+  "sha256": {
+    "/Users/coreymontella/mech-lang/advent-of-code/day-04/run.mcfg": "7e4cfa663a1ec0811e6872ad56d1ad2cc80c7e30d3e4bae906fa406d2df095c4",
+    "/Users/coreymontella/mech-lang/advent-of-code/day-04/benchmark.py": "e936b8fe3a6548f8c302c458a82be937e7944f06966accbf1c3387b55e88668e",
+    "/Users/coreymontella/mech-lang/advent-of-code/day-01/benchmark.py": "067961cb4df51a8e0338855ed8dc4475ca40edca2d4e3e3d380d74804f27c122",
+    "/private/tmp/mech-collection-kernels.c0oF3a/benchmark-final-scalar-sum.py": "0a39bbf430040a02b1ff8babeb6ce918085d46eec939ce6b84ec2b4d5e21a05f",
+    "/Users/coreymontella/.codex/worktrees/mech-day-01-v04/mech/target/advent-parity-2026-12-04/mech-scalar-final": "ad45eee1cd519da59fe713e50fb715631823e15d53630dd81fcf135ec645cccb",
+    "/Users/coreymontella/.codex/worktrees/mech-day-01-v04/mech/target/advent-parity-2026-12-04/jit-scalar-final": "ec9e890eb815e921d647ea7e84e08c06aca27b3323b2518abd5eecf3e26c8afe",
+    "/opt/homebrew/Cellar/luajit/2.1.1785763465/bin/luajit-2.1.1785763465": "7b03967ffffe28a0d582124bc17d514d42d2e9b45027fc9b55f18abfdb8c3c43",
+    "/Users/coreymontella/mech-lang/advent-of-code/day-04/raw.lua": "074f7d271757ffda28e557c156b4df268c160452fb9125d4460d8c996d7c13af",
+    "part1-column-baseline.mec": "8f83b51d52cdb84aa75a184947e804c843a2126ecad2d72e67ab9e3a66740074",
+    "/Users/coreymontella/mech-lang/advent-of-code/day-04/part1.mec": "4cdd8a55e762f68bf1c5b8c3d4ce0525d110dd276060b1957bff9f64cf775a99"
+  },
+  "results": {
+    "10:Interpreter": {
+      "answer": 55,
+      "input_bytes": 10,
+      "input_sha256": "bf2cb58a68f684d95a3b78ef8f661c9a4e5b09e82cc8f9cc88cce90528caeb27",
+      "commands": {
+        "scalar": [
+          "/Users/coreymontella/.codex/worktrees/mech-day-01-v04/mech/target/advent-parity-2026-12-04/mech-scalar-final",
+          "run",
+          "--quiet",
+          "--deny-default-capabilities",
+          "--no-default-capabilities",
+          "--allow-read",
+          "/private/tmp/mech-collection-kernels.c0oF3a",
+          "--config",
+          "/Users/coreymontella/mech-lang/advent-of-code/day-04/run.mcfg",
+          "/private/tmp/mech-collection-kernels.c0oF3a/bench-sum-scalar.mec"
+        ],
+        "column": [
+          "/Users/coreymontella/.codex/worktrees/mech-day-01-v04/mech/target/advent-parity-2026-12-04/mech-scalar-final",
+          "run",
+          "--quiet",
+          "--deny-default-capabilities",
+          "--no-default-capabilities",
+          "--allow-read",
+          "/private/tmp/mech-collection-kernels.c0oF3a",
+          "--config",
+          "/Users/coreymontella/mech-lang/advent-of-code/day-04/run.mcfg",
+          "/private/tmp/mech-collection-kernels.c0oF3a/bench-sum-column.mec"
+        ]
+      },
+      "samples_ms": {
+        "column": [
+          0.252875,
+          0.249083,
+          0.260375,
+          0.312125,
+          0.237208,
+          0.273959,
+          0.236709,
+          0.274833,
+          0.26925,
+          0.345083,
+          0.243833
+        ],
+        "scalar": [
+          0.222459,
+          0.2715,
+          0.202708,
+          0.24075,
+          0.242875,
+          0.214125,
+          0.226834,
+          0.183833,
+          0.225125,
+          0.210542,
+          0.271
+        ]
+      },
+      "median_ms": {
+        "column": 0.260375,
+        "scalar": 0.225125
+      },
+      "scalar_over_column": 0.8361188486536676
+    },
+    "10:JIT": {
+      "answer": 55,
+      "input_bytes": 10,
+      "input_sha256": "bf2cb58a68f684d95a3b78ef8f661c9a4e5b09e82cc8f9cc88cce90528caeb27",
+      "commands": {
+        "scalar": [
+          "/Users/coreymontella/.codex/worktrees/mech-day-01-v04/mech/target/advent-parity-2026-12-04/jit-scalar-final",
+          "/private/tmp/mech-collection-kernels.c0oF3a/bench-sum-scalar.mec",
+          "/Users/coreymontella/mech-lang/advent-of-code/day-04/run.mcfg"
+        ],
+        "column": [
+          "/Users/coreymontella/.codex/worktrees/mech-day-01-v04/mech/target/advent-parity-2026-12-04/jit-scalar-final",
+          "/private/tmp/mech-collection-kernels.c0oF3a/bench-sum-column.mec",
+          "/Users/coreymontella/mech-lang/advent-of-code/day-04/run.mcfg"
+        ]
+      },
+      "samples_ms": {
+        "column": [
+          0.414125,
+          0.327125,
+          0.307333,
+          0.311208,
+          0.341166,
+          0.352291,
+          0.353916,
+          0.331083,
+          0.319,
+          0.332,
+          0.322542
+        ],
+        "scalar": [
+          0.287292,
+          0.300625,
+          0.246,
+          0.294875,
+          0.287042,
+          0.316959,
+          0.314834,
+          0.3245,
+          0.286875,
+          0.299625,
+          0.275958
+        ]
+      },
+      "median_ms": {
+        "column": 0.331083,
+        "scalar": 0.294875
+      },
+      "scalar_over_column": 0.8992946708463949
+    },
+    "1000:Interpreter": {
+      "answer": 500500,
+      "input_bytes": 1000,
+      "input_sha256": "41edece42d63e8d9bf515a9ba6932e1c20cbc9f5a5d134645adb5db1b9737ea3",
+      "commands": {
+        "scalar": [
+          "/Users/coreymontella/.codex/worktrees/mech-day-01-v04/mech/target/advent-parity-2026-12-04/mech-scalar-final",
+          "run",
+          "--quiet",
+          "--deny-default-capabilities",
+          "--no-default-capabilities",
+          "--allow-read",
+          "/private/tmp/mech-collection-kernels.c0oF3a",
+          "--config",
+          "/Users/coreymontella/mech-lang/advent-of-code/day-04/run.mcfg",
+          "/private/tmp/mech-collection-kernels.c0oF3a/bench-sum-scalar.mec"
+        ],
+        "column": [
+          "/Users/coreymontella/.codex/worktrees/mech-day-01-v04/mech/target/advent-parity-2026-12-04/mech-scalar-final",
+          "run",
+          "--quiet",
+          "--deny-default-capabilities",
+          "--no-default-capabilities",
+          "--allow-read",
+          "/private/tmp/mech-collection-kernels.c0oF3a",
+          "--config",
+          "/Users/coreymontella/mech-lang/advent-of-code/day-04/run.mcfg",
+          "/private/tmp/mech-collection-kernels.c0oF3a/bench-sum-column.mec"
+        ]
+      },
+      "samples_ms": {
+        "column": [
+          0.261375,
+          0.344167,
+          0.252709,
+          0.258125,
+          0.255375,
+          0.258625,
+          0.260708,
+          0.286,
+          0.271125,
+          0.2635,
+          0.286
+        ],
+        "scalar": [
+          0.231333,
+          0.290542,
+          0.256917,
+          0.180166,
+          0.217292,
+          0.231333,
+          0.208292,
+          0.219917,
+          0.225209,
+          0.234958,
+          0.236041
+        ]
+      },
+      "median_ms": {
+        "column": 0.261375,
+        "scalar": 0.231333
+      },
+      "scalar_over_column": 0.8441890128919972
+    },
+    "1000:JIT": {
+      "answer": 500500,
+      "input_bytes": 1000,
+      "input_sha256": "41edece42d63e8d9bf515a9ba6932e1c20cbc9f5a5d134645adb5db1b9737ea3",
+      "commands": {
+        "scalar": [
+          "/Users/coreymontella/.codex/worktrees/mech-day-01-v04/mech/target/advent-parity-2026-12-04/jit-scalar-final",
+          "/private/tmp/mech-collection-kernels.c0oF3a/bench-sum-scalar.mec",
+          "/Users/coreymontella/mech-lang/advent-of-code/day-04/run.mcfg"
+        ],
+        "column": [
+          "/Users/coreymontella/.codex/worktrees/mech-day-01-v04/mech/target/advent-parity-2026-12-04/jit-scalar-final",
+          "/private/tmp/mech-collection-kernels.c0oF3a/bench-sum-column.mec",
+          "/Users/coreymontella/mech-lang/advent-of-code/day-04/run.mcfg"
+        ]
+      },
+      "samples_ms": {
+        "column": [
+          0.402083,
+          0.305166,
+          0.317875,
+          0.413042,
+          0.454208,
+          0.339708,
+          0.333583,
+          0.331375,
+          0.332083,
+          0.323583,
+          0.348833
+        ],
+        "scalar": [
+          0.300584,
+          0.326916,
+          0.356958,
+          0.4795,
+          0.409625,
+          0.262083,
+          0.333334,
+          0.322416,
+          0.283084,
+          0.303375,
+          0.313959
+        ]
+      },
+      "median_ms": {
+        "column": 0.333583,
+        "scalar": 0.322416
+      },
+      "scalar_over_column": 0.9375492532055145
+    },
+    "100000:Interpreter": {
+      "answer": 5000050000,
+      "input_bytes": 100000,
+      "input_sha256": "6d1cf22d7cc09b085dfc25ee1a1f3ae0265804c607bc2074ad253bcc82fd81ee",
+      "commands": {
+        "scalar": [
+          "/Users/coreymontella/.codex/worktrees/mech-day-01-v04/mech/target/advent-parity-2026-12-04/mech-scalar-final",
+          "run",
+          "--quiet",
+          "--deny-default-capabilities",
+          "--no-default-capabilities",
+          "--allow-read",
+          "/private/tmp/mech-collection-kernels.c0oF3a",
+          "--config",
+          "/Users/coreymontella/mech-lang/advent-of-code/day-04/run.mcfg",
+          "/private/tmp/mech-collection-kernels.c0oF3a/bench-sum-scalar.mec"
+        ],
+        "column": [
+          "/Users/coreymontella/.codex/worktrees/mech-day-01-v04/mech/target/advent-parity-2026-12-04/mech-scalar-final",
+          "run",
+          "--quiet",
+          "--deny-default-capabilities",
+          "--no-default-capabilities",
+          "--allow-read",
+          "/private/tmp/mech-collection-kernels.c0oF3a",
+          "--config",
+          "/Users/coreymontella/mech-lang/advent-of-code/day-04/run.mcfg",
+          "/private/tmp/mech-collection-kernels.c0oF3a/bench-sum-column.mec"
+        ]
+      },
+      "samples_ms": {
+        "column": [
+          1.971083,
+          1.907375,
+          1.945958,
+          1.804334,
+          1.827167,
+          1.876167,
+          1.966041,
+          1.899917,
+          1.893167,
+          1.984541,
+          1.969208
+        ],
+        "scalar": [
+          0.486042,
+          0.615583,
+          0.540167,
+          0.507917,
+          0.499542,
+          0.531125,
+          0.563625,
+          0.532209,
+          0.483375,
+          0.495,
+          0.46
+        ]
+      },
+      "median_ms": {
+        "column": 1.907375,
+        "scalar": 0.507917
+      },
+      "scalar_over_column": 0.27758409996515854
+    },
+    "100000:JIT": {
+      "answer": 5000050000,
+      "input_bytes": 100000,
+      "input_sha256": "6d1cf22d7cc09b085dfc25ee1a1f3ae0265804c607bc2074ad253bcc82fd81ee",
+      "commands": {
+        "scalar": [
+          "/Users/coreymontella/.codex/worktrees/mech-day-01-v04/mech/target/advent-parity-2026-12-04/jit-scalar-final",
+          "/private/tmp/mech-collection-kernels.c0oF3a/bench-sum-scalar.mec",
+          "/Users/coreymontella/mech-lang/advent-of-code/day-04/run.mcfg"
+        ],
+        "column": [
+          "/Users/coreymontella/.codex/worktrees/mech-day-01-v04/mech/target/advent-parity-2026-12-04/jit-scalar-final",
+          "/private/tmp/mech-collection-kernels.c0oF3a/bench-sum-column.mec",
+          "/Users/coreymontella/mech-lang/advent-of-code/day-04/run.mcfg"
+        ]
+      },
+      "samples_ms": {
+        "column": [
+          1.9985,
+          1.894333,
+          1.848166,
+          1.9935,
+          1.88525,
+          2.064833,
+          1.887083,
+          1.961041,
+          1.81125,
+          1.94975,
+          1.920333
+        ],
+        "scalar": [
+          0.591541,
+          0.752541,
+          0.646666,
+          0.634541,
+          0.547042,
+          0.629625,
+          0.602125,
+          0.56525,
+          0.600625,
+          0.594917,
+          0.587167
+        ]
+      },
+      "median_ms": {
+        "column": 1.920333,
+        "scalar": 0.600625
+      },
+      "scalar_over_column": 0.305763115043068
+    },
+    "1000000:Interpreter": {
+      "answer": 500000500000,
+      "input_bytes": 1000000,
+      "input_sha256": "cdc76e5c9914fb9281a1c7e284d73e67f1809a48a497200e046d39ccc7112cd0",
+      "commands": {
+        "scalar": [
+          "/Users/coreymontella/.codex/worktrees/mech-day-01-v04/mech/target/advent-parity-2026-12-04/mech-scalar-final",
+          "run",
+          "--quiet",
+          "--deny-default-capabilities",
+          "--no-default-capabilities",
+          "--allow-read",
+          "/private/tmp/mech-collection-kernels.c0oF3a",
+          "--config",
+          "/Users/coreymontella/mech-lang/advent-of-code/day-04/run.mcfg",
+          "/private/tmp/mech-collection-kernels.c0oF3a/bench-sum-scalar.mec"
+        ],
+        "column": [
+          "/Users/coreymontella/.codex/worktrees/mech-day-01-v04/mech/target/advent-parity-2026-12-04/mech-scalar-final",
+          "run",
+          "--quiet",
+          "--deny-default-capabilities",
+          "--no-default-capabilities",
+          "--allow-read",
+          "/private/tmp/mech-collection-kernels.c0oF3a",
+          "--config",
+          "/Users/coreymontella/mech-lang/advent-of-code/day-04/run.mcfg",
+          "/private/tmp/mech-collection-kernels.c0oF3a/bench-sum-column.mec"
+        ]
+      },
+      "samples_ms": {
+        "column": [
+          16.767583,
+          16.66375,
+          17.028125,
+          16.679583,
+          16.554958,
+          16.539375,
+          16.83175,
+          16.263416,
+          16.768792,
+          16.107542,
+          16.126625
+        ],
+        "scalar": [
+          3.551666,
+          3.253125,
+          3.422875,
+          3.103167,
+          3.400833,
+          3.172959,
+          3.359292,
+          3.394791,
+          3.656042,
+          3.031375,
+          3.363791
+        ]
+      },
+      "median_ms": {
+        "column": 16.66375,
+        "scalar": 3.363791
+      },
+      "scalar_over_column": 0.20101302991374564
+    },
+    "1000000:JIT": {
+      "answer": 500000500000,
+      "input_bytes": 1000000,
+      "input_sha256": "cdc76e5c9914fb9281a1c7e284d73e67f1809a48a497200e046d39ccc7112cd0",
+      "commands": {
+        "scalar": [
+          "/Users/coreymontella/.codex/worktrees/mech-day-01-v04/mech/target/advent-parity-2026-12-04/jit-scalar-final",
+          "/private/tmp/mech-collection-kernels.c0oF3a/bench-sum-scalar.mec",
+          "/Users/coreymontella/mech-lang/advent-of-code/day-04/run.mcfg"
+        ],
+        "column": [
+          "/Users/coreymontella/.codex/worktrees/mech-day-01-v04/mech/target/advent-parity-2026-12-04/jit-scalar-final",
+          "/private/tmp/mech-collection-kernels.c0oF3a/bench-sum-column.mec",
+          "/Users/coreymontella/mech-lang/advent-of-code/day-04/run.mcfg"
+        ]
+      },
+      "samples_ms": {
+        "column": [
+          16.888833,
+          16.540708,
+          17.151041,
+          17.913,
+          18.22775,
+          16.688833,
+          17.266583,
+          16.954208,
+          16.964375,
+          17.592,
+          16.857
+        ],
+        "scalar": [
+          3.235833,
+          3.295417,
+          3.214958,
+          3.053209,
+          3.287667,
+          3.695333,
+          3.316375,
+          4.011125,
+          3.539625,
+          3.2075,
+          3.709041
+        ]
+      },
+      "median_ms": {
+        "column": 16.964375,
+        "scalar": 3.295417
+      },
+      "scalar_over_column": 0.1920689808747915
+    },
+    "puzzle:Interpreter": {
+      "answer": 7984,
+      "input_bytes": 27934,
+      "input_sha256": "00c1b3693a2a8490d667d7c983dd51037802306466b2bc4bde54582b7b0307b4",
+      "commands": {
+        "column": [
+          "/Users/coreymontella/.codex/worktrees/mech-day-01-v04/mech/target/advent-parity-2026-12-04/mech-scalar-final",
+          "run",
+          "--quiet",
+          "--deny-default-capabilities",
+          "--no-default-capabilities",
+          "--allow-read",
+          "/private/tmp/mech-collection-kernels.c0oF3a",
+          "--config",
+          "/Users/coreymontella/mech-lang/advent-of-code/day-04/run.mcfg",
+          "/private/tmp/mech-collection-kernels.c0oF3a/part1-column-baseline.mec"
+        ],
+        "scalar": [
+          "/Users/coreymontella/.codex/worktrees/mech-day-01-v04/mech/target/advent-parity-2026-12-04/mech-scalar-final",
+          "run",
+          "--quiet",
+          "--deny-default-capabilities",
+          "--no-default-capabilities",
+          "--allow-read",
+          "/Users/coreymontella/mech-lang/advent-of-code/day-04",
+          "--config",
+          "/Users/coreymontella/mech-lang/advent-of-code/day-04/run.mcfg",
+          "/Users/coreymontella/mech-lang/advent-of-code/day-04/part1.mec"
+        ],
+        "LuaJIT": [
+          "/opt/homebrew/bin/luajit",
+          "-joff",
+          "/Users/coreymontella/mech-lang/advent-of-code/day-04/raw.lua",
+          "1"
+        ]
+      },
+      "samples_ms": {
+        "column": [
+          2730.226375,
+          2589.617167,
+          2513.920292
+        ],
+        "scalar": [
+          2587.716625,
+          2553.897458,
+          2453.838667
+        ],
+        "LuaJIT": [
+          5.924917,
+          5.541375,
+          5.630042
+        ]
+      },
+      "median_ms": {
+        "column": 2589.617167,
+        "scalar": 2553.897458,
+        "LuaJIT": 5.630042
+      },
+      "scalar_over_column": 0.9761004256216093,
+      "scalar_over_luajit": 453.61961029775614
+    },
+    "puzzle:JIT": {
+      "answer": 7984,
+      "input_bytes": 27934,
+      "input_sha256": "00c1b3693a2a8490d667d7c983dd51037802306466b2bc4bde54582b7b0307b4",
+      "commands": {
+        "column": [
+          "/Users/coreymontella/.codex/worktrees/mech-day-01-v04/mech/target/advent-parity-2026-12-04/jit-scalar-final",
+          "/private/tmp/mech-collection-kernels.c0oF3a/part1-column-baseline.mec",
+          "/Users/coreymontella/mech-lang/advent-of-code/day-04/run.mcfg"
+        ],
+        "scalar": [
+          "/Users/coreymontella/.codex/worktrees/mech-day-01-v04/mech/target/advent-parity-2026-12-04/jit-scalar-final",
+          "/Users/coreymontella/mech-lang/advent-of-code/day-04/part1.mec",
+          "/Users/coreymontella/mech-lang/advent-of-code/day-04/run.mcfg"
+        ],
+        "LuaJIT": [
+          "/opt/homebrew/bin/luajit",
+          "-jon",
+          "/Users/coreymontella/mech-lang/advent-of-code/day-04/raw.lua",
+          "1"
+        ]
+      },
+      "samples_ms": {
+        "column": [
+          121.972208,
+          122.1085,
+          122.587583,
+          122.348,
+          122.908292,
+          123.411125,
+          122.520917,
+          122.43175,
+          122.6495,
+          122.042333,
+          122.496
+        ],
+        "scalar": [
+          123.137917,
+          123.481125,
+          122.7625,
+          122.923667,
+          123.788083,
+          122.748333,
+          123.135542,
+          122.954166,
+          123.332042,
+          123.24825,
+          123.506916
+        ],
+        "LuaJIT": [
+          5.450333,
+          5.140042,
+          5.067708,
+          5.575,
+          5.606917,
+          4.782833,
+          5.17375,
+          4.798959,
+          5.878,
+          5.619916,
+          4.999209
+        ]
+      },
+      "median_ms": {
+        "column": 122.496,
+        "scalar": 123.137917,
+        "LuaJIT": 5.17375
+      },
+      "scalar_over_column": 1.0055649798816955,
+      "scalar_over_luajit": 23.80051548683257
+    }
+  },
+  "compiler_checkout": {
+    "branch": "codex/v04-sequence-comprehensions",
+    "commit": "7a02cf85791118e68dcc47a3099c670ac906c2ae",
+    "dirty_worktree": true
+  },
+  "validation": {
+    "day4_puzzle_correct_result": {
+      "Part 1": 7984,
+      "Part 2": 1999
+    },
+    "both_modes": "80 sample and expected rejection checks across the two Day 4 sources, plus 18 numeric or type and four finite-limit checks",
+    "scope": "The performance comparison times standalone Part 1 and independent scalar sums. It does not time the combined program or Part 2."
+  }
+}

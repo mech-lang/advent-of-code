@@ -65,6 +65,14 @@ def check_result(command, returncode, stdout, stderr, expected):
 
 
 def timed_run(command, payload, expected):
+    """Time launch through actual exit, including full input delivery."""
+    if os.name != "posix":
+        start = perf_counter_ns()
+        result = run(command, cwd=ROOT, input=payload, capture_output=True, timeout=30)
+        elapsed_ms = (perf_counter_ns() - start) / 1_000_000
+        check_result(command, result.returncode, result.stdout, result.stderr, expected)
+        return elapsed_ms
+
     # A timeout passed to Popen.wait enables millisecond polling on POSIX.
     # Keep the watchdog outside the measurement and block on actual exit.
     def expired(signum, frame):
@@ -75,19 +83,23 @@ def timed_run(command, payload, expected):
         previous = signal.signal(signal.SIGALRM, expired)
         signal.setitimer(signal.ITIMER_REAL, 30)
     try:
-        start = perf_counter_ns()
-        result = run(command, cwd=ROOT, input=payload, capture_output=True, timeout=None if use_alarm else 30)
-        elapsed_ms = (perf_counter_ns() - start) / 1_000_000
+        return _time_pipe(
+            command, payload, expected,
+            from_launch=True, exit_timeout=None if use_alarm else 30,
+        )
     finally:
         if use_alarm:
             signal.setitimer(signal.ITIMER_REAL, 0)
             signal.signal(signal.SIGALRM, previous)
-    check_result(command, result.returncode, result.stdout, result.stderr, expected)
-    return elapsed_ms
 
 
 def stdin_to_answer(command, payload, expected):
     """Time the unmodified program after proving it has started reading stdin."""
+    return _time_pipe(command, payload, expected, from_launch=False, exit_timeout=30)
+
+
+def _time_pipe(command, payload, expected, *, from_launch, exit_timeout):
+    """Deliver the same bulk input through a pipe for both timing windows."""
     from array import array
     from fcntl import ioctl
     from select import select
@@ -98,28 +110,31 @@ def stdin_to_answer(command, payload, expected):
     with (os.fdopen(read_fd, "rb", buffering=0) as witness,
           os.fdopen(write_fd, "wb", buffering=0) as writer,
           TemporaryFile() as diagnostics):
+        start = perf_counter_ns()
         with Popen(command, cwd=ROOT, stdin=witness, stdout=PIPE, stderr=diagnostics) as child:
             try:
-                # Every solver reads through EOF. Removing one real input byte
-                # proves the child reached stdin, while the open pipe holds EOF.
-                writer.write(payload[:1])
-                queued = array("i", [1])
+                remaining = memoryview(payload)
+                queued = array("i", [0])
                 deadline = monotonic() + 30
-                while True:
-                    ioctl(witness, FIONREAD, queued)
-                    if queued[0] == 0 or child.poll() is not None:
-                        break
-                    if monotonic() >= deadline:
-                        raise TimeoutExpired(command, 30)
-                    sleep(0.0002)
+                if not from_launch and remaining:
+                    # Consuming one real byte proves the child reached stdin.
+                    writer.write(remaining[:1])
+                    remaining = remaining[1:]
+                    while True:
+                        ioctl(witness, FIONREAD, queued)
+                        if queued[0] == 0 or child.poll() is not None:
+                            break
+                        if monotonic() >= deadline:
+                            raise TimeoutExpired(command, 30)
+                        sleep(0.0002)
                 os.set_blocking(writer.fileno(), False)
-                remaining = memoryview(payload)[1:]
                 received = bytearray()
                 answer = expected + b"\n"
-                elapsed_ms = None
-                start = perf_counter_ns()
-                deadline = monotonic() + 30
-                while elapsed_ms is None:
+                elapsed = None
+                if not from_launch:
+                    start = perf_counter_ns()
+                    deadline = monotonic() + 30
+                while elapsed is None:
                     timeout = deadline - monotonic()
                     if timeout <= 0:
                         raise TimeoutExpired(command, 30)
@@ -138,24 +153,26 @@ def stdin_to_answer(command, payload, expected):
                             break
                         received.extend(chunk)
                         if received.startswith(answer):
-                            elapsed_ms = (perf_counter_ns() - start) / 1_000_000
+                            elapsed = perf_counter_ns() - start
                             ioctl(witness, FIONREAD, queued)
                             if remaining or queued[0] or not writer.closed:
                                 raise RuntimeError(f"{command} printed its answer before consuming the full input")
                 writer.close()
-                stdout, _ = child.communicate(timeout=30)
+                stdout, _ = child.communicate(timeout=exit_timeout)
+                if from_launch:
+                    elapsed = perf_counter_ns() - start
                 diagnostics.seek(0)
                 check_result(command, child.returncode, bytes(received) + stdout, diagnostics.read(), expected)
-                if elapsed_ms is None:
+                if elapsed is None:
                     raise RuntimeError(f"{command} did not publish a complete answer")
-                return elapsed_ms
+                return elapsed / 1_000_000
             finally:
                 if child.poll() is None:
                     child.kill()
 
 
-def interpreted_command(mech, source):
-    return [mech.resolve(), "run", "--quiet", "--config", DAY / "run.mcfg", "--deny-default-capabilities",
+def interpreted_command(mech, source, config=DAY / "run.mcfg"):
+    return [mech.resolve(), "run", "--quiet", "--config", config, "--deny-default-capabilities",
             "--no-default-capabilities", "--allow-read", source, source]
 
 

@@ -1,0 +1,169 @@
+{
+  "schema": "mech.native-build-plan.v1",
+  "bytecode_version": 1,
+  "mech_version": "0.3.5",
+  "application_kind": "hosted",
+  "runtime_config": {
+    "name": "button-states-octal-loop-plan",
+    "resident_durability": "volatile",
+    "limits": {
+      "max_steps_per_turn": 18446744073709551615,
+      "max_output_elements": 18446744073709551615,
+      "max_retained_nodes": 18446744073709551615,
+      "max_output_bytes": 18446744073709551615,
+      "max_cloned_bytes": 18446744073709551615,
+      "max_temporary_bytes": 18446744073709551615,
+      "max_compute_work": 18446744073709551615,
+      "max_comparison_work": 18446744073709551615,
+      "max_turn_duration_ms": 18446744073709551615,
+      "max_memory_bytes": null,
+      "max_tasks": 10000,
+      "max_actors": 10000,
+      "max_actor_mailbox_len": 10000,
+      "max_source_bytes": 10485760,
+      "max_in_memory_events": 100000
+    },
+    "diagnostics": {
+      "trace_enabled": false,
+      "profile_enabled": false,
+      "debug_enabled": false,
+      "log_level": "Info"
+    }
+  },
+  "actor_bootstrap": null,
+  "bytecode_sha256": "12700bfe9e160f75e38107e82e4b1d937ffac1de876f781e49f5d471ffa7db78",
+  "plan_sha256": "4db6c723c979c07653d8cbe0863a566eab2cf3de80de0eaca999c64e16e78849",
+  "target": null,
+  "profile": "release",
+  "binary_name": "button-states-octal-loop-plan",
+  "runtime_functions": [],
+  "runtime_types": [],
+  "application_requirements": [],
+  "packages": [
+    {
+      "package": "mech-core",
+      "crate_name": "mech_core",
+      "source": {
+        "source": "registry",
+        "version": "0.3.5"
+      },
+      "cargo_features": [
+        "bool",
+        "enum",
+        "f64",
+        "matrix1",
+        "matrixd",
+        "program",
+        "row_vectord",
+        "set",
+        "string",
+        "tuple",
+        "u128",
+        "u64"
+      ]
+    },
+    {
+      "package": "mech-engine",
+      "crate_name": "mech_engine",
+      "source": {
+        "source": "registry",
+        "version": "0.3.5"
+      },
+      "cargo_features": [
+        "bool",
+        "convert",
+        "enum",
+        "f64",
+        "matrix1",
+        "matrixd",
+        "pure_text",
+        "row_vectord",
+        "runtime",
+        "set",
+        "string",
+        "tuple",
+        "u128",
+        "u64",
+        "vectord"
+      ]
+    },
+    {
+      "package": "mech-runtime",
+      "crate_name": "mech_runtime",
+      "source": {
+        "source": "registry",
+        "version": "0.3.5"
+      },
+      "cargo_features": [
+        "bool",
+        "enum",
+        "f64",
+        "matrix1",
+        "matrixd",
+        "resident-routing",
+        "row_vectord",
+        "runtime",
+        "set",
+        "string",
+        "tuple",
+        "u128",
+        "u64"
+      ]
+    }
+  ],
+  "core_features": [
+    "bool",
+    "enum",
+    "f64",
+    "matrix1",
+    "matrixd",
+    "program",
+    "row_vectord",
+    "set",
+    "string",
+    "tuple",
+    "u128",
+    "u64"
+  ],
+  "engine_features": [
+    "bool",
+    "convert",
+    "enum",
+    "f64",
+    "matrix1",
+    "matrixd",
+    "pure_text",
+    "row_vectord",
+    "runtime",
+    "set",
+    "string",
+    "tuple",
+    "u128",
+    "u64",
+    "vectord"
+  ],
+  "runtime_features": [
+    "bool",
+    "enum",
+    "f64",
+    "matrix1",
+    "matrixd",
+    "resident-routing",
+    "row_vectord",
+    "runtime",
+    "set",
+    "string",
+    "tuple",
+    "u128",
+    "u64"
+  ],
+  "hosts": [],
+  "run_grants": [],
+  "live": false,
+  "dependency_source": {
+    "source": "registry",
+    "version": "0.3.5"
+  },
+  "dependency_resolution_seed_sha256": "78a303a953e3a893ff8b7f05b81e69eb721cc58dfd0e6a4cdc14cb7971a70b41",
+  "workspace_fingerprint": null
+}

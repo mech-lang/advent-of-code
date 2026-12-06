@@ -1,0 +1,544 @@
+{
+  "platform": "macOS-15.6.1-arm64-arm-64bit-Mach-O",
+  "puzzle": {
+    "bytes": 27934,
+    "sha256": "00c1b3693a2a8490d667d7c983dd51037802306466b2bc4bde54582b7b0307b4"
+  },
+  "source": "/Users/coreymontella/mech-lang/advent-of-code/day-04/compact.mec",
+  "measurement": "Each process runs one part on identical puzzle input and verifies its answer. The compact arms isolate each driver from the published two-part solution. LuaJIT runs the existing equivalent algorithm of the standalone Mech sources.",
+  "results": {
+    "1:interpreter:stdin_to_answer": {
+      "commands": {
+        "previous": [
+          "/Users/coreymontella/.codex/worktrees/mech-day-01-v04/mech/target/advent-parity-2026-12-04/mech-typed-baseline",
+          "run",
+          "--quiet",
+          "--deny-default-capabilities",
+          "--no-default-capabilities",
+          "--allow-read",
+          "/Users/coreymontella/mech-lang/advent-of-code/day-04",
+          "--config",
+          "/Users/coreymontella/mech-lang/advent-of-code/day-04/run.mcfg",
+          "/Users/coreymontella/mech-lang/advent-of-code/day-04/part1.mec"
+        ],
+        "standalone": [
+          "/Users/coreymontella/.codex/worktrees/mech-day-01-v04/mech/target/advent-parity-2026-12-04/mech-direct-range",
+          "run",
+          "--quiet",
+          "--deny-default-capabilities",
+          "--no-default-capabilities",
+          "--allow-read",
+          "/Users/coreymontella/mech-lang/advent-of-code/day-04",
+          "--config",
+          "/Users/coreymontella/mech-lang/advent-of-code/day-04/run.mcfg",
+          "/Users/coreymontella/mech-lang/advent-of-code/day-04/part1.mec"
+        ],
+        "compact": [
+          "/Users/coreymontella/.codex/worktrees/mech-day-01-v04/mech/target/advent-parity-2026-12-04/mech-direct-range",
+          "run",
+          "--quiet",
+          "--deny-default-capabilities",
+          "--no-default-capabilities",
+          "--allow-read",
+          "/private/tmp/mech-parity-stage.TY47aQ",
+          "--config",
+          "/Users/coreymontella/mech-lang/advent-of-code/day-04/run.mcfg",
+          "/private/tmp/mech-parity-stage.TY47aQ/compact-timed-1.mec"
+        ],
+        "lua": [
+          "/opt/homebrew/Cellar/luajit/2.1.1785763465/bin/luajit-2.1.1785763465",
+          "-joff",
+          "/Users/coreymontella/mech-lang/advent-of-code/day-04/raw.lua",
+          "1"
+        ]
+      },
+      "answer": 7984,
+      "trials": 3,
+      "samples_ms": {
+        "previous": [
+          2356.415,
+          2366.541542,
+          2358.536834
+        ],
+        "standalone": [
+          2391.01075,
+          2367.048833,
+          2363.176333
+        ],
+        "compact": [
+          2414.112334,
+          2430.721792,
+          2417.094167
+        ],
+        "lua": [
+          5.354875,
+          5.379792,
+          5.346875
+        ]
+      },
+      "median_ms": {
+        "previous": 2358.536834,
+        "standalone": 2367.048833,
+        "compact": 2417.094167,
+        "lua": 5.354875
+      },
+      "ratios": {
+        "compact/standalone": 1.0228158319153242,
+        "standalone/previous": 1.0019671089860112,
+        "standalone/lua": 442.036244170032
+      }
+    },
+    "1:jit:stdin_to_answer": {
+      "commands": {
+        "previous": [
+          "/Users/coreymontella/.codex/worktrees/mech-day-01-v04/mech/target/advent-parity-2026-12-04/jit-typed-baseline",
+          "/Users/coreymontella/mech-lang/advent-of-code/day-04/part1.mec",
+          "/Users/coreymontella/mech-lang/advent-of-code/day-04/run.mcfg"
+        ],
+        "standalone": [
+          "/Users/coreymontella/.codex/worktrees/mech-day-01-v04/mech/target/advent-parity-2026-12-04/jit-direct-range",
+          "/Users/coreymontella/mech-lang/advent-of-code/day-04/part1.mec",
+          "/Users/coreymontella/mech-lang/advent-of-code/day-04/run.mcfg"
+        ],
+        "compact": [
+          "/Users/coreymontella/.codex/worktrees/mech-day-01-v04/mech/target/advent-parity-2026-12-04/jit-direct-range",
+          "/private/tmp/mech-parity-stage.TY47aQ/compact-timed-1.mec",
+          "/Users/coreymontella/mech-lang/advent-of-code/day-04/run.mcfg"
+        ],
+        "lua": [
+          "/opt/homebrew/Cellar/luajit/2.1.1785763465/bin/luajit-2.1.1785763465",
+          "-jon",
+          "/Users/coreymontella/mech-lang/advent-of-code/day-04/raw.lua",
+          "1"
+        ]
+      },
+      "answer": 7984,
+      "trials": 9,
+      "samples_ms": {
+        "previous": [
+          122.44675,
+          126.761625,
+          121.948458,
+          121.619542,
+          124.903875,
+          128.161208,
+          122.184375,
+          121.938625,
+          121.98175
+        ],
+        "standalone": [
+          117.979584,
+          117.360375,
+          126.978,
+          120.439041,
+          117.629875,
+          118.625625,
+          117.41575,
+          117.949542,
+          117.590709
+        ],
+        "compact": [
+          293.171583,
+          294.177459,
+          293.139625,
+          292.011208,
+          292.523583,
+          293.407709,
+          293.845958,
+          293.284417,
+          293.823792
+        ],
+        "lua": [
+          5.24225,
+          4.587042,
+          5.237875,
+          5.101209,
+          5.281041,
+          4.563041,
+          5.273042,
+          5.364458,
+          5.135666
+        ]
+      },
+      "median_ms": {
+        "previous": 122.184375,
+        "standalone": 117.949542,
+        "compact": 293.284417,
+        "lua": 5.237875
+      },
+      "ratios": {
+        "compact/standalone": 2.486524424147404,
+        "standalone/previous": 0.9635174800474493,
+        "standalone/lua": 22.51858664057466
+      }
+    },
+    "1:jit:launch_to_exit": {
+      "commands": {
+        "previous": [
+          "/Users/coreymontella/.codex/worktrees/mech-day-01-v04/mech/target/advent-parity-2026-12-04/jit-typed-baseline",
+          "/Users/coreymontella/mech-lang/advent-of-code/day-04/part1.mec",
+          "/Users/coreymontella/mech-lang/advent-of-code/day-04/run.mcfg"
+        ],
+        "standalone": [
+          "/Users/coreymontella/.codex/worktrees/mech-day-01-v04/mech/target/advent-parity-2026-12-04/jit-direct-range",
+          "/Users/coreymontella/mech-lang/advent-of-code/day-04/part1.mec",
+          "/Users/coreymontella/mech-lang/advent-of-code/day-04/run.mcfg"
+        ],
+        "compact": [
+          "/Users/coreymontella/.codex/worktrees/mech-day-01-v04/mech/target/advent-parity-2026-12-04/jit-direct-range",
+          "/private/tmp/mech-parity-stage.TY47aQ/compact-timed-1.mec",
+          "/Users/coreymontella/mech-lang/advent-of-code/day-04/run.mcfg"
+        ],
+        "lua": [
+          "/opt/homebrew/Cellar/luajit/2.1.1785763465/bin/luajit-2.1.1785763465",
+          "-jon",
+          "/Users/coreymontella/mech-lang/advent-of-code/day-04/raw.lua",
+          "1"
+        ]
+      },
+      "answer": 7984,
+      "trials": 9,
+      "samples_ms": {
+        "previous": [
+          134.028584,
+          134.794667,
+          134.356083,
+          139.056292,
+          134.730458,
+          134.626292,
+          134.414708,
+          135.095,
+          134.732666
+        ],
+        "standalone": [
+          131.004375,
+          129.980542,
+          130.569167,
+          129.762166,
+          129.962917,
+          129.90275,
+          130.509333,
+          129.94175,
+          129.976333
+        ],
+        "compact": [
+          305.264166,
+          305.643375,
+          305.813834,
+          305.413208,
+          304.968083,
+          305.487375,
+          305.85,
+          304.723917,
+          304.860708
+        ],
+        "lua": [
+          8.039834,
+          7.962208,
+          7.36125,
+          7.233625,
+          7.286625,
+          7.720875,
+          7.2305,
+          7.318417,
+          7.945
+        ]
+      },
+      "median_ms": {
+        "previous": 134.730458,
+        "standalone": 129.976333,
+        "compact": 305.413208,
+        "lua": 7.36125
+      },
+      "ratios": {
+        "compact/standalone": 2.3455093782342664,
+        "standalone/previous": 0.9646979968465852,
+        "standalone/lua": 17.656829071149602
+      }
+    },
+    "2:interpreter:stdin_to_answer": {
+      "commands": {
+        "previous": [
+          "/Users/coreymontella/.codex/worktrees/mech-day-01-v04/mech/target/advent-parity-2026-12-04/mech-typed-baseline",
+          "run",
+          "--quiet",
+          "--deny-default-capabilities",
+          "--no-default-capabilities",
+          "--allow-read",
+          "/private/tmp/mech-parity-stage.TY47aQ",
+          "--config",
+          "/Users/coreymontella/mech-lang/advent-of-code/day-04/run.mcfg",
+          "/private/tmp/mech-parity-stage.TY47aQ/part2-typed.mec"
+        ],
+        "standalone": [
+          "/Users/coreymontella/.codex/worktrees/mech-day-01-v04/mech/target/advent-parity-2026-12-04/mech-direct-range",
+          "run",
+          "--quiet",
+          "--deny-default-capabilities",
+          "--no-default-capabilities",
+          "--allow-read",
+          "/Users/coreymontella/mech-lang/advent-of-code/day-04",
+          "--config",
+          "/Users/coreymontella/mech-lang/advent-of-code/day-04/run.mcfg",
+          "/Users/coreymontella/mech-lang/advent-of-code/day-04/part2.mec"
+        ],
+        "compact": [
+          "/Users/coreymontella/.codex/worktrees/mech-day-01-v04/mech/target/advent-parity-2026-12-04/mech-direct-range",
+          "run",
+          "--quiet",
+          "--deny-default-capabilities",
+          "--no-default-capabilities",
+          "--allow-read",
+          "/private/tmp/mech-parity-stage.TY47aQ",
+          "--config",
+          "/Users/coreymontella/mech-lang/advent-of-code/day-04/run.mcfg",
+          "/private/tmp/mech-parity-stage.TY47aQ/compact-timed-2.mec"
+        ],
+        "lua": [
+          "/opt/homebrew/Cellar/luajit/2.1.1785763465/bin/luajit-2.1.1785763465",
+          "-joff",
+          "/Users/coreymontella/mech-lang/advent-of-code/day-04/raw.lua",
+          "2"
+        ]
+      },
+      "answer": 1999,
+      "trials": 3,
+      "samples_ms": {
+        "previous": [
+          2455.947,
+          2447.3925,
+          2451.836959
+        ],
+        "standalone": [
+          1918.542,
+          1917.9575,
+          1920.433709
+        ],
+        "compact": [
+          5392.782959,
+          5384.014,
+          5389.911167
+        ],
+        "lua": [
+          3.531792,
+          3.553042,
+          3.545042
+        ]
+      },
+      "median_ms": {
+        "previous": 2451.836959,
+        "standalone": 1918.542,
+        "compact": 5389.911167,
+        "lua": 3.545042
+      },
+      "ratios": {
+        "compact/standalone": 2.807160221224923,
+        "standalone/previous": 0.783263219012435,
+        "standalone/lua": 541.1902031061973
+      }
+    },
+    "2:jit:stdin_to_answer": {
+      "commands": {
+        "previous": [
+          "/Users/coreymontella/.codex/worktrees/mech-day-01-v04/mech/target/advent-parity-2026-12-04/jit-typed-baseline",
+          "/private/tmp/mech-parity-stage.TY47aQ/part2-typed.mec",
+          "/Users/coreymontella/mech-lang/advent-of-code/day-04/run.mcfg"
+        ],
+        "standalone": [
+          "/Users/coreymontella/.codex/worktrees/mech-day-01-v04/mech/target/advent-parity-2026-12-04/jit-direct-range",
+          "/Users/coreymontella/mech-lang/advent-of-code/day-04/part2.mec",
+          "/Users/coreymontella/mech-lang/advent-of-code/day-04/run.mcfg"
+        ],
+        "compact": [
+          "/Users/coreymontella/.codex/worktrees/mech-day-01-v04/mech/target/advent-parity-2026-12-04/jit-direct-range",
+          "/private/tmp/mech-parity-stage.TY47aQ/compact-timed-2.mec",
+          "/Users/coreymontella/mech-lang/advent-of-code/day-04/run.mcfg"
+        ],
+        "lua": [
+          "/opt/homebrew/Cellar/luajit/2.1.1785763465/bin/luajit-2.1.1785763465",
+          "-jon",
+          "/Users/coreymontella/mech-lang/advent-of-code/day-04/raw.lua",
+          "2"
+        ]
+      },
+      "answer": 1999,
+      "trials": 9,
+      "samples_ms": {
+        "previous": [
+          23.308125,
+          23.737458,
+          23.3515,
+          23.526792,
+          23.42325,
+          23.437708,
+          23.342,
+          23.446417,
+          24.357125
+        ],
+        "standalone": [
+          22.048334,
+          22.001833,
+          21.938083,
+          22.004875,
+          22.000666,
+          22.017458,
+          22.029833,
+          22.109125,
+          22.084916
+        ],
+        "compact": [
+          464.71675,
+          464.773709,
+          465.974417,
+          464.190209,
+          464.546209,
+          462.083209,
+          463.061208,
+          463.953875,
+          464.02275
+        ],
+        "lua": [
+          2.519834,
+          2.51725,
+          2.511792,
+          2.512041,
+          2.525166,
+          2.52425,
+          2.469291,
+          2.529791,
+          2.711084
+        ]
+      },
+      "median_ms": {
+        "previous": 23.437708,
+        "standalone": 22.017458,
+        "compact": 464.190209,
+        "lua": 2.519834
+      },
+      "ratios": {
+        "compact/standalone": 21.07718206736164,
+        "standalone/previous": 0.9394032044430284,
+        "standalone/lua": 8.737662084089667
+      }
+    },
+    "2:jit:launch_to_exit": {
+      "commands": {
+        "previous": [
+          "/Users/coreymontella/.codex/worktrees/mech-day-01-v04/mech/target/advent-parity-2026-12-04/jit-typed-baseline",
+          "/private/tmp/mech-parity-stage.TY47aQ/part2-typed.mec",
+          "/Users/coreymontella/mech-lang/advent-of-code/day-04/run.mcfg"
+        ],
+        "standalone": [
+          "/Users/coreymontella/.codex/worktrees/mech-day-01-v04/mech/target/advent-parity-2026-12-04/jit-direct-range",
+          "/Users/coreymontella/mech-lang/advent-of-code/day-04/part2.mec",
+          "/Users/coreymontella/mech-lang/advent-of-code/day-04/run.mcfg"
+        ],
+        "compact": [
+          "/Users/coreymontella/.codex/worktrees/mech-day-01-v04/mech/target/advent-parity-2026-12-04/jit-direct-range",
+          "/private/tmp/mech-parity-stage.TY47aQ/compact-timed-2.mec",
+          "/Users/coreymontella/mech-lang/advent-of-code/day-04/run.mcfg"
+        ],
+        "lua": [
+          "/opt/homebrew/Cellar/luajit/2.1.1785763465/bin/luajit-2.1.1785763465",
+          "-jon",
+          "/Users/coreymontella/mech-lang/advent-of-code/day-04/raw.lua",
+          "2"
+        ]
+      },
+      "answer": 1999,
+      "trials": 9,
+      "samples_ms": {
+        "previous": [
+          43.764625,
+          43.813708,
+          43.852833,
+          43.3955,
+          43.873625,
+          43.350333,
+          45.2305,
+          43.940958,
+          43.941542
+        ],
+        "standalone": [
+          42.189,
+          42.2865,
+          41.995667,
+          42.473209,
+          42.428375,
+          42.533834,
+          42.251375,
+          42.114542,
+          42.296375
+        ],
+        "compact": [
+          477.297625,
+          476.72325,
+          475.498041,
+          476.7035,
+          475.428541,
+          481.073292,
+          476.569917,
+          476.889417,
+          476.35925
+        ],
+        "lua": [
+          5.327208,
+          5.270625,
+          5.264709,
+          5.176167,
+          5.247625,
+          4.769667,
+          5.426625,
+          5.212458,
+          5.242916
+        ]
+      },
+      "median_ms": {
+        "previous": 43.852833,
+        "standalone": 42.2865,
+        "compact": 476.7035,
+        "lua": 5.247625
+      },
+      "ratios": {
+        "compact/standalone": 11.279394268233872,
+        "standalone/previous": 0.9639977493237974,
+        "standalone/lua": 8.0582168123675
+      }
+    }
+  },
+  "sha256": {
+    "/Users/coreymontella/mech-lang/advent-of-code/day-04/raw.lua": "074f7d271757ffda28e557c156b4df268c160452fb9125d4460d8c996d7c13af",
+    "/opt/homebrew/Cellar/luajit/2.1.1785763465/bin/luajit-2.1.1785763465": "7b03967ffffe28a0d582124bc17d514d42d2e9b45027fc9b55f18abfdb8c3c43",
+    "/Users/coreymontella/mech-lang/advent-of-code/day-04/run.mcfg": "7e4cfa663a1ec0811e6872ad56d1ad2cc80c7e30d3e4bae906fa406d2df095c4",
+    "/Users/coreymontella/mech-lang/advent-of-code/day-04/compact.mec": "8f8ddc57436e5662be6a2d51cd5dcb21cc27c518c302e06b80781b8673295e36",
+    "/Users/coreymontella/mech-lang/advent-of-code/day-04/benchmark.py": "e936b8fe3a6548f8c302c458a82be937e7944f06966accbf1c3387b55e88668e",
+    "/Users/coreymontella/mech-lang/advent-of-code/day-01/benchmark.py": "067961cb4df51a8e0338855ed8dc4475ca40edca2d4e3e3d380d74804f27c122",
+    "/private/tmp/mech-parity-stage.TY47aQ/compare-compact.py": "8b9761f8e90d5322309643639cd061d576de3bcc79d62f39d31ccb1ffb176579",
+    "/Users/coreymontella/.codex/worktrees/mech-day-01-v04/mech/target/advent-parity-2026-12-04/mech-typed-baseline": "883b05ee6840e18c711c8cd05f27650445d659e529c2c7050c4106df7bdfc526",
+    "/Users/coreymontella/mech-lang/advent-of-code/day-04/part1.mec": "8f83b51d52cdb84aa75a184947e804c843a2126ecad2d72e67ab9e3a66740074",
+    "/Users/coreymontella/.codex/worktrees/mech-day-01-v04/mech/target/advent-parity-2026-12-04/mech-direct-range": "8f0e775f3880ab97f359382358e6387e047a16e7c7b7a9b166e2f01e2378b26f",
+    "/private/tmp/mech-parity-stage.TY47aQ/compact-timed-1.mec": "17c860e0ecfcc40325db3f2533b3e501535bd13e8a02a1955dbf18c4fc217159",
+    "/Users/coreymontella/.codex/worktrees/mech-day-01-v04/mech/target/advent-parity-2026-12-04/jit-typed-baseline": "59e95447848a0e64f78d1eb82911d4f5d08dd31585a39d09e7f777470f9ee593",
+    "/Users/coreymontella/.codex/worktrees/mech-day-01-v04/mech/target/advent-parity-2026-12-04/jit-direct-range": "1022c2e6be9e7f66c603344c3faa211f83852b5376369e2a26c4b0217d019b07",
+    "/private/tmp/mech-parity-stage.TY47aQ/part2-typed.mec": "de3970ab1357e879664a08218d8275ca58018da72108acd23fd6c6a367aff549",
+    "/Users/coreymontella/mech-lang/advent-of-code/day-04/part2.mec": "eb1a9c33e4a69d88f2eae831384e2d5e2183d60343718337e9d8fcb25c44ca0e",
+    "/private/tmp/mech-parity-stage.TY47aQ/compact-timed-2.mec": "b3d287411bca0907f91d36b3de55bebdc85e297c51dfce7f46c2a0180627ee40"
+  },
+  "compiler_checkout": {
+    "branch": "codex/v04-sequence-comprehensions",
+    "head_before_local_changes": "7a02cf85791118e68dcc47a3099c670ac906c2ae"
+  },
+  "measured_source_text": {
+    "previous_part2": "Advent of Code 2026: Day 4, Part 2\n==================================\n+> text/*\n+> @input := cli/stdin\n+> @output := cli/stdout\n==================================\n\nSort packed slot and color pairs. A period fails when two different colors share a slot.\n\n  compatible(codes<[u64]>, known<[u64]>, period<u64>) => fits<bool> :=\n    keys := [6 * (i % period) + codes[i] - 1 | i <- known]\n    sorted := keys[keys_sort-indices(:asc)]\n    n := sorted_length\n    conflicts := [i |\n      i <- 1..=(n + 1)\n      i > 1\n      i <= n\n      previous := sorted[i - 1]\n      current := sorted[i]\n      previous != current\n      previous / 6 == current / 6\n    ]_length\n    fits := conflicts == 0.\n\nTry periods in order. Check the first known positions for a conflict and stop at the first contradiction.\n\n  prefix-conflict(codes<[u64]>, probes<[u64]>, period<u64>, index<u64>) => found<bool> :=\n    i := ((index <= probes_length)? | true => probes[index] | false => 0u64)\n    j := i + period\n    found := ((i == 0) \u2228 (j > codes_length))?\n      | true => false\n      | false => (((codes[j] != 0) \u2227 (codes[j] != codes[i]))?\n        | true => true\n        | false => prefix-conflict(codes, probes, period, index + 1)).\n\n  find-period(codes<[u64]>, known<[u64]>, probes<[u64]>, period<u64>) => cost<u64> :=\n    rejected := prefix-conflict(codes, probes, period, 1u64)\n    fits := (rejected?\n      | true => false\n      | false => compatible(codes, known, period))\n    cost := fits?\n      | true => period\n      | false => find-period(codes, known, probes, period + 1).\n\n  shortest(codes<[u64]>) => cost<u64> :=\n    known := [i | i <- 1..=codes_length, codes[i] != 0]\n    probes := [known[k] | k <- 1..=32u64, k <= known_length]\n    cost := find-period(codes, known, probes, 1u64).\n\n  palette := {\"?\": 0, \"r\": 1, \"o\": 2, \"y\": 3, \"g\": 4, \"b\": 5, \"v\": 6}\n  barcode := join(lines(@input/text), \"\")\n  codes<[u64]> := [palette{color} | color <- barcode]\n  answer := (codes_length == 0)?\n    | true => 0u64\n    | false => shortest(codes).\n  @output/line <- answer<string>\n",
+    "compact_part1": "Advent of Code 2026: Day 4, Both Parts\n=====================================\n+> text/*\n+> sum := stats/sum/column\n+> @input := cli/stdin\n+> @output := cli/stdout\n=====================================\n\nFor each candidate period, read down each printer slot. Two known colors in one slot rule out the period.\n\n  shortest(codes<[u64]>, period<u64>, slot<u64>) => cost<u64> :=\n    colors := [color | i <- slot..period..=codes_length, color := codes[i], color != 0]\n    conflict := [1 | color <- colors, color != colors[1]]_length > 0\n    cost := (conflict, slot == period)?\n      | (true, *) => shortest(codes, period + 1, 1)\n      | (false, true) => period\n      | (false, false) => shortest(codes, period, slot + 1).\n\n  palette := {\"?\": 0, \"r\": 1, \"o\": 2, \"y\": 3, \"g\": 4, \"b\": 5, \"v\": 6}\n  rows := lines(@input/text)\n  costs := [shortest([palette{color} | color <- row], 1, 1) | row <- rows, row_length > 0]\n  part-one := sum(costs)[1]\n  @output/line <- part-one<string>\n",
+    "compact_part2": "Advent of Code 2026: Day 4, Both Parts\n=====================================\n+> text/*\n+> sum := stats/sum/column\n+> @input := cli/stdin\n+> @output := cli/stdout\n=====================================\n\nFor each candidate period, read down each printer slot. Two known colors in one slot rule out the period.\n\n  shortest(codes<[u64]>, period<u64>, slot<u64>) => cost<u64> :=\n    colors := [color | i <- slot..period..=codes_length, color := codes[i], color != 0]\n    conflict := [1 | color <- colors, color != colors[1]]_length > 0\n    cost := (conflict, slot == period)?\n      | (true, *) => shortest(codes, period + 1, 1)\n      | (false, true) => period\n      | (false, false) => shortest(codes, period, slot + 1).\n\n  palette := {\"?\": 0, \"r\": 1, \"o\": 2, \"y\": 3, \"g\": 4, \"b\": 5, \"v\": 6}\n  rows := lines(@input/text)\n  joined := [palette{color} | color <- join(rows, \"\")]\n  part-two := (joined_length == 0)?\n    | true => 0\n    | false => shortest(joined, 1, 1).\n  @output/line <- part-two<string>\n"
+  },
+  "validation": {
+    "oracle_documents": 30,
+    "oracle_successful_runs": 180,
+    "identical_finite_policy_outcomes": 10,
+    "source_semantics_tests": 161,
+    "receiver_member_tests": 14,
+    "selected_native_program_tests": 32
+  }
+}

@@ -1,0 +1,84 @@
+Advent of Code 2026: Day 5
+==========================
++> stats/sum
++> @input := cli/stdin
++> @output := cli/stdout
+==========================
+
+  decimal(digits<string>) => value<u64> :=
+    parsed<u64?> := digits
+    is-number := parsed? | n<u64> => true | _ => false.
+    valid! := is-number
+    value := parsed? | n<u64> => n | _ => 0.
+
+  octal-digits(value<u64>) => digits<u64> :=
+    digits := (value < 8)?
+      | true => value
+      | false => octal-digits(value / 8) * 10 + value % 8.
+
+  replace-all(digits<string>, from<string>, to<string>, pos<u64>, output<string>) => replaced<string> :=
+    last := pos + from_length - 1
+    matches := (last <= digits_length)?
+      | true => digits[pos..=last] == from
+      | false => false.
+    replaced := (pos <= digits_length, matches)?
+      | (false, *) => output
+      | (true, true) => replace-all(digits, from, to, last + 1, output + to)
+      | (true, false) => replace-all(digits, from, to, pos + 1, output + digits[pos]).
+
+  parse-button(label<string>) => button<(string,string,string)> :=
+    arrows := [i | i <- 1..=label_length, label[i] == ">"]
+    prefix := label[1]
+    button := label?
+      | "oct" => ("oct", "", "")
+      | "bksp" => ("bksp", "", "")
+      | *, prefix == "*" => ("*", label[2..=label_length], "")
+      | *, prefix == "/" => ("/", label[2..=label_length], "")
+      | *, arrows_length > 0 => (">", label[1..=(arrows[1] - 2)], label[(arrows[1] + 1)..=label_length])
+      | * => ("append", label, "").
+
+  press(value<u64>, button<(string,string,string)>) => next<u64> :=
+    next := button?
+      | ("oct", *, *) => octal-digits(value)
+      | ("bksp", *, *) => value / 10
+      | ("*", digits, *) => value * decimal(digits)
+      | ("/", digits, *) => value / decimal(digits)
+      | (">", from, to) => decimal(replace-all(value<string>, from, to, 1, ""))
+      | (*, digits, *) => decimal(value<string> + digits).
+
+Part 1
+--------------------------
+
+The frontier is the set of displays reached for the first time in the
+last round. Try each button on those displays and discard values already seen.
+
+  expand(round<([u64],[u64])>, buttons<[(string,string,string)]>) => next<([u64],[u64])> :=
+    (reached, frontier) := round
+    seen<{u64}> := reached
+    pressed<{u64}> := [press(value, button) | value <- frontier, button <- buttons]
+    fresh := pressed ∖ seen
+    all<[u64]> := seen ∪ fresh
+    pending<[u64]> := fresh
+    next := (all, pending).
+
+  total(displays<[u64]>) => answer<u128> :=
+    wide<[u128]> := displays
+    answer := sum(wide).
+
+  #Reachable(buttons<[(string,string,string)]>, presses<u64>) => <u128>
+    | :Round(displays<([u64],[u64])>, remaining<u64>).
+
+  #Reachable(buttons, presses) -> :Round(([0], [0]), presses)
+    :Round(displays, remaining)
+      | remaining == 0 => total(displays.1)
+      | sequence/length(displays.2) == 0 => total(displays.1)
+      | * -> :Round(expand(displays, buttons), remaining - 1).
+
+  input := @input/text
+  positions := 1..=(input_length + 1)
+  starts := [i | i <- positions, i <= input_length, input[i] == "["]
+  stops := [i | i <- positions, i <= input_length, input[i] == "]"]
+  buttons := [parse-button(input[(starts[k] + 1)..=(stops[k] - 1)]) | k <- 1..=(starts_length + 1), k <= starts_length]
+
+  answer := #Reachable(buttons, 3)
+  @output/line <- answer<string>

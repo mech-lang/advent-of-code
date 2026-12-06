@@ -1,0 +1,21 @@
+Advent of Code 2026: Day 3
+==========================
++> text/*
++> @input := cli/stdin
++> @output := cli/stdout
+==========================
+
+  tree-at(row<string>, x<u64>) => found<bool> :=
+    found := row[x] == "#".
+
+  rows := lines(@input/text)
+  height := rows_length
+
+  squares := [
+    x | y <- 1..=(height + 1), y <= height,
+           top := rows[y], width := top_length, x <- 1..=(width + 1), x < width,
+           right-x <- (x + 1)..=width, bottom-y := y + (right-x - x), bottom-y <= height,
+           bottom := rows[bottom-y], right-x <= bottom_length,
+           tree-at(top, x), tree-at(top, right-x), tree-at(bottom, x), tree-at(bottom, right-x)
+  ]_length
+  @output/line <- squares<string>

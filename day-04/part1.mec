@@ -1,0 +1,22 @@
+Advent of Code 2026: Day 4, Part 1
+==================================
++> text/lines
++> stats/sum
++> @input := cli/stdin
++> @output := cli/stdout
+==================================
+
+Map each color to an integer once. A candidate period is invalid if it divides the distance between two different known colors.
+
+  instructions(barcode<string>, palette<{string:u64}>) => cost<u64> :=
+    codes<[u64]> := [palette{color} | color <- barcode]
+    width := codes_length
+    known := [i | i <- 1..=width, codes[i] != 0]
+    gaps := [j - i | i <- known, j <- known, j > i, codes[i] != codes[j]]
+    periods := [p | p <- 1..=width, [gap | gap <- gaps, gap % p == 0]_length == 0]
+    cost := periods[1].
+
+  palette<{string:u64}> := {"?": 0, "r": 1, "o": 2, "y": 3, "g": 4, "b": 5, "v": 6}
+  costs := [instructions(barcode, palette) | barcode <- lines(@input/text), barcode_length > 0]
+  answer := sum(costs)
+  @output/line <- answer<string>

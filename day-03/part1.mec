@@ -1,0 +1,20 @@
+Advent of Code 2026: Day 3
+==========================
++> text/*
++> @input := cli/stdin
++> @output := cli/stdout
+==========================
+
+The two columns of the top edge determine the side length and the row of the bottom edge.
+
+  rows := lines(@input/text)
+  height := rows_length
+
+  squares := [
+    left | row <- 1..=(height + 1), row <= height,
+           top := rows[row], width := top_length, left <- 1..=(width + 1), left < width,
+           right <- (left + 1)..=width, down := row + (right - left), down <= height,
+           bottom := rows[down], right <= bottom_length,
+           top[left] == "#", top[right] == "#", bottom[left] == "#", bottom[right] == "#"
+  ]_length
+  @output/line <- squares<string>

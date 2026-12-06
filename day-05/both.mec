@@ -1,0 +1,72 @@
++> text/*
++> number/*
++> stats/sum
++> @input := cli/stdin
++> @output := cli/stdout
+
+<display> := <u64:0..=9999>
+
+<button> := :digit<u64> | :append<string> | :multiply<u64> | :divide<u64> | :replace-digit<(u64,u64)> | :replace<(string,string)> | :octal | :backspace
+
+decimal(digits<string>, fallback<u64>, capped<bool>) => value<u64> :=
+  parsed<u64?> := digits
+  valid! := parsed? | _ => capped | * => true.
+  value := parsed? | n<u64> => n | * => fallback.
+
+replacement(pair<(string,string)>) => key<button> :=
+  (from, to) := pair
+  left<u64?> := from
+  right<u64?> := to
+  key := left?
+    | a<u64>, from_length == 1 => (right? | b<u64>, to_length == 1 => :replace-digit((a, b)) | * => :replace(pair))
+    | * => :replace(pair).
+
+replace-digit(n<u64>, from<u64>, to<u64>) => next<u64> :=
+  ones := ((n % 10 == from)? | true => 1 | false => 0)
+  tens := ((n >= 10 ∧ (n / 10) % 10 == from)? | true => 10 | false => 0)
+  hundreds := ((n >= 100 ∧ (n / 100) % 10 == from)? | true => 100 | false => 0)
+  thousands := ((n >= 1000 ∧ n / 1000 == from)? | true => 1000 | false => 0)
+  places<u64> := ones + tens + hundreds + thousands
+  next := n - places * from + places * to.
+
+parse-button(b<string>) => key<button> :=
+  key := b[1]?
+    | "*" => :multiply(parse-u64(b[2..=b_length]))
+    | "/" => :divide(parse-u64(b[2..=b_length]))
+    | "o", b == "oct" => :octal
+    | "b", b == "bksp" => :backspace
+    | *, b_length == 1 => :digit(parse-u64(b))
+    | * => (split-once(b, "->")? | pair<(string,string)> => replacement(pair) | _ => :append(b)).
+
+octal-display(n<u64>) => digits<u64> :=
+  digits := n % 8 + 10 * ((n / 8) % 8) + 100 * ((n / 64) % 8) + 1000 * ((n / 512) % 8) + 10000 * (n / 4096).
+
+press(n<u64>, key<button>, capped<bool>) => next<u64> :=
+  next := key?
+    | :digit(d), n <= 1844674407370955160 => 10 * n + d
+    | :digit(d) => decimal(n<string> + d<string>, n, capped)
+    | :append(suffix) => decimal(n<string> + suffix, n, capped)
+    | :replace-digit((from, to)), n ∈ <display> => replace-digit(n, from, to)
+    | :replace-digit((from, to)) => decimal(replace(n<string>, from<string>, to<string>), n, capped)
+    | :replace((from, to)) => decimal(replace(n<string>, from, to), n, capped)
+    | :octal, n ∈ <display> => octal-display(n)
+    | :octal => decimal(format-radix(n, 8), n, capped)
+    | :multiply(factor), ¬capped ∨ (factor ∈ <display>) => n * factor
+    | :multiply(*) => n
+    | :divide(divisor) => n / divisor
+    | :backspace => n / 10.
+
+buttons := [parse-button(b[2..=(b_length - 1)]) | b <- split(replace(@input/text, "][", "] ["))]
+
+reach(seen<{u64}>, frontier<{u64}>, capped<bool>, presses<u64>) => total<u128> :=
+  fresh := {m | b <- buttons, n <- frontier, m := press(n, b, capped), m != n, ¬capped ∨ (m ∈ <display>)} ∖ seen
+  all := seen ∪ fresh
+  total := (fresh_size == 0 ∨ (capped ∧ all_size == 10000) ∨ (¬capped ∧ presses == 2))?
+    | true => sum(all<[u128]>)
+    | false => reach(all, fresh, capped, presses + 1).
+
+start<{u64}> := [0u64]
+first := reach(start, start, false, 0)
+second := reach(start, start, true, 0)
+@output/line <- first<string>
+@output/line <- second<string>

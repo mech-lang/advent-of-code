@@ -1,0 +1,40 @@
+Advent of Code 2026: Day 4
+==========================
++> text/*
++> stats/sum
++> @input := cli/stdin
++> @output := cli/stdout
+==========================
+
+  shortest(codes<[u64]>, period<u64>, slot<u64>) => cost<u64> :=
+    colors := [color | i <- slot..period..=codes_length, color := codes[i], color != 0]
+    conflict := [1 | color <- colors, color != colors[1]]_length > 0
+    cost := (conflict, slot == period)?
+      | (true, *) => shortest(codes, period + 1, 1)
+      | (false, true) => period
+      | (false, false) => shortest(codes, period, slot + 1).
+
+  palette := {"?": 0, "r": 1, "o": 2, "y": 3, "g": 4, "b": 5, "v": 6}
+  rows := lines(@input/text)
+
+Part 1
+--------------------------
+
+For each candidate period, read down each printer slot.
+
+  costs := [shortest([palette{color} | color <- row], 1, 1) | row <- rows, row_length > 0]
+  part-one := sum(costs)
+  @output/line <- part-one<string>
+
+Part 2
+--------------------------
+
+Join the lines and find the shortest period of the resulting barcode.
+
+  whole-barcode(codes<[u64]>) => cost<u64> :=
+    non-empty! := codes_length > 0
+    cost := shortest(codes, 1, 1).
+
+  joined := [palette{color} | color <- join(rows, "")]
+  part-two := whole-barcode(joined)
+  @output/line <- part-two<string>

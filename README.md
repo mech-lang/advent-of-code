@@ -2,6 +2,16 @@
 
 The `2026` branch contains this year's solutions. Start future years from `main`.
 
+| Day | Solutions | Timing records |
+| --- | --- | --- |
+| 1 | [Raw Mech](day-01/both.mec) · [Library Mech](day-01/library-both.mec) | [Day 1](day-01/benchmarks) |
+| 2 | [Part 1](day-02/part1.mec) · [Part 2](day-02/part2.mec) | [Day 2](day-02/benchmarks) |
+| 3 | [Part 1](day-03/part1.mec) · [Part 2](day-03/part2.mec) | [Day 3](day-03/benchmarks) |
+| 4 | [Both parts](day-04/compact.mec) · [Part 1](day-04/part1.mec) · [Part 2](day-04/part2.mec) | [Day 4](day-04/benchmarks) |
+| 5 | [Both parts](day-05/both.mec) · [Thin AOT entry](day-05/fast.mec) | [Day 5](day-05/benchmarks) |
+
+[All timing reports and raw samples](benchmarks/README.md) · [Posted solution comparisons for Days 1–4](benchmarks/reddit-frontier.md)
+
 ## Day 1
 
 Part 1 multiplies the three most frequent container IDs. Part 2 multiplies the
@@ -31,14 +41,14 @@ string keys. It converts the distinct labels back to numbers before ranking them
 All four programs rank the inventory with `inventory_sort-indices([(.count, :desc), (.id, :asc)])`.
 Each pair names a column and its direction.
 
-One separate resident compiler gap remains. Constructing a U64 set with a filtered comprehension such as `{id | id <- [1u64 3u64], id == 2u64}` fails with `UnsupportedControlLayout`. Day 1 creates its set with `unique<{u64}> := ids`.
+Filtered `u64` set comprehensions return a set directly. For example, `{id | id <- [1u64 3u64], id == 2u64}` returns an empty set.
 
 ### Build
 
-The optimized compiler is on `codex/v04-sequence-comprehensions`, which merges
-the v0.4 integration work at `e58c726478`. The timing receipts identify the compiler
-used for each comparison. On Apple Silicon the following flags allow an unused
-import in vendored Cranelift. [Mech #1001](https://github.com/mech-lang/mech/pull/1001)
+The optimized compiler builds used the local `codex/v04-sequence-comprehensions`
+branch, based on the v0.4 integration work. The timing reports record compiler
+revisions and binary hashes where available. On Apple Silicon the following
+flags allow an unused import in vendored Cranelift. [v0.4 integration](https://github.com/mech-lang/mech/tree/integration/v0.4) · [Mech #1001](https://github.com/mech-lang/mech/pull/1001)
 
 ```sh
 RUSTFLAGS='-D warnings -A unused-imports' \
@@ -1001,3 +1011,133 @@ python3 day-01/benchmark.py --scale --rounds 15 --aot-dir target/day-01/bench/pr
 
 Inline `_length` after a matrix comprehension is tracked in the Mech compiler.
 [mech-lang/mech#1012](https://github.com/mech-lang/mech/issues/1012)
+
+## Day 2
+
+[Part 1](day-02/part1.mec) counts the times the robot wraps around the six-color cycle. [Part 2](day-02/part2.mec) uses the colors present to find the final offset in the longest greedy walk. The measured puzzle answers are **3,958** and **6,511**. [Thin AOT scaling](day-02/benchmarks/scale-million.json) · [Hosted timing reports](day-02/benchmarks/hosted-collections.json)
+
+## Day 3
+
+[Part 1](day-03/examples/part1.mec) counts grid-aligned squares.
+[Part 2](day-03/examples/part2.mec) also counts rotated squares.
+Both declare the function's result directly after `=>`.
+The measured puzzle answers are **349** and **1,862**. [Timing records](day-03/benchmarks)
+
+```mech
+tree-at(row<string>, x<u64>) => found<bool> :=
+  found := row[x] == "#".
+```
+
+## Day 4
+
+[Part 1](day-04/part1.mec) checks the periods for each barcode and sums the
+smallest valid period on each line. [Part 2](day-04/part2.mec) joins the lines,
+uses the first few known colors to rule out incompatible periods, and checks
+the remaining periods by sorting their printer slots and colors. Two different
+known colors must occupy different positions within a period. The puzzle answers are **7,984** and
+**1,999**.
+
+The [compact program](day-04/compact.mec) prints both answers. Its shared search
+checks each printer slot in strides of the candidate period. A slot with two
+known colors rules out that period. Part 1 runs the search on each line and
+sums the results with `stats/sum`. Part 2 joins the lines before running the search once.
+[Earlier timing samples on the puzzle input](day-04/benchmarks/compact-puzzle.json)
+
+Both programs express the period search in Mech. From the Advent of Code
+repository, set `MECH_SOURCE` to the v0.4 checkout with the release Mech CLI
+and `DAY4_INPUT` to your local puzzle input.
+
+```sh
+for part in 1 2; do
+  "$MECH_SOURCE/target/release/mech" run --quiet --deny-default-capabilities \
+    --no-default-capabilities --allow-read day-04 --config day-04/run.mcfg \
+    "day-04/part$part.mec" < "$DAY4_INPUT"
+done
+```
+
+The same sources run with the hosted Cranelift JIT. The
+[LuaJIT reference](day-04/raw.lua) uses the same candidate checks for each part.
+
+The [hosted benchmark](day-04/benchmark_hosts.py) verifies the answer and
+measures both launch through exit and stdin through the answer.
+
+```sh
+mkdir -p target/day-04
+python3 day-04/benchmark_hosts.py \
+  --mech "$MECH_SOURCE/target/release/mech" \
+  --jit "$MECH_SOURCE/target/release/examples/hosted_jit" \
+  --puzzle "$DAY4_INPUT" --samples target/day-04/hosted.json
+```
+
+The [hosted timing samples](day-04/benchmarks/hosted-standard.json) cover
+10 through 10,000 barcode characters and the puzzle input.
+
+The early Day 4 thin-host ratios of 1.009× and 1.020× used the retired
+`text/byte-period` helper. The current thin compiler builds the maintained
+Part 1 and Part 2 sources and the combined program. Each standalone executable
+uses the stdin/stdout grants declared in `run.mcfg`. The current measurements
+include both the optimized Rust reference and a Rust control that follows the
+Mech algorithms. [Thin AOT timing and verification samples](day-04/benchmarks/thin-aot-day4-and-day3.json)
+
+The [thin benchmark](day-04/benchmark.py) builds the two Mech sources and the
+Rust reference itself. Its report records the actual build commands and
+diagnostics, and timings are produced for parts that compile and pass answer
+checks.
+
+```sh
+RUSTUP_TOOLCHAIN=1.98.0 python3 -B day-04/benchmark.py \
+  --mech "$MECH_SOURCE/target/release/mech" --workspace-root "$MECH_SOURCE" \
+  --puzzle "$DAY4_INPUT" --samples target/day-04/thin.json
+```
+
+## Day 5
+
+[The Day 5 solution](day-05/both.mec) parses each button once. It uses integer
+arithmetic for single-digit appends, single-digit replacements on four-digit
+displays, and octal conversion on four-digit displays. The text paths handle
+larger values and multi-digit replacements.
+
+The search applies one button at a time to the previous frontier and keeps a
+set of all displays reached. Part 1 stops after three presses. Part 2 admits
+only members of the refined kind `<u64:0..=9999>` and stops when there are no new
+displays or all 10,000 values have been reached.
+The [example](day-05/example.txt) prints `4268` followed by `35332647`.
+
+[Part 1 alone](day-05/part1.mec) uses the state machine.
+
+```sh
+"$MECH_SOURCE/target/release/mech" run --quiet --deny-default-capabilities \
+  --no-default-capabilities --allow-read day-05 --config day-05/run.mcfg \
+  day-05/both.mec < day-05/example.txt
+```
+
+[The Day 5 benchmark](day-05/benchmark.py) times prebuilt executables with
+the same stdin and checks both answers in every run. It compares launch to
+exit and stdin to both answers. The [posted Rust
+entry](https://github.com/maneatingape/advent-of-code-rust/blob/main/src/year2026/day05.rs)
+needs a small stdin and stdout wrapper. The [posted C
+entry](https://github.com/ednl/adventofcode/blob/main/2026/05.c) reads stdin
+directly and expects nine buttons.
+
+```sh
+python3 day-05/benchmark.py --input input.txt --answers PART1 PART2 \
+  --program Mech ./mech-day-05 --program Rust ./posted-rust --program C ./posted-c
+```
+
+### Day 5 thin AOT
+
+[The faster entry](day-05/fast.mec) records both answers in one search when
+the buttons have single-digit operands. A fixed row holds the visited flags
+and queue. Append buttons and large multipliers scan only frontier values
+that could produce a four-digit result. The compiler determines the row
+storage from the source. Multi-digit buttons take the general set path.
+Digit replacements reuse two 100-entry tables during each pass through the frontier.
+The measured puzzle answers are **23,141** and **40,354,128**. The latest
+launch-to-exit median is **0.9969×** the posted C executable. [Timing results and raw samples](day-05/benchmarks)
+
+```sh
+"$MECH_SOURCE/target/release/mech" build --backend cranelift --host thin \
+  --offline --workspace-root "$MECH_SOURCE" --config day-05/run.mcfg \
+  --out ./mech-day-05-fast day-05/fast.mec
+./mech-day-05-fast < day-05/example.txt
+```

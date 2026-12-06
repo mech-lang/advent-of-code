@@ -1,0 +1,254 @@
++> text/*
++> number/*
++> stats/sum
++> bits/*
++> @input := cli/stdin
++> @output := cli/stdout
+
+<display> := <u64:0..=9999>
+
+<button> := :digit<u64> | :append<string> | :multiply<u64> | :divide<u64> | :replace-digit<(u64,u64)> | :replace<(string,string)> | :octal | :backspace
+
+decimal(digits<string>, fallback<u64>, capped<bool>) => value<u64> :=
+  parsed<u64?> := digits
+  valid! := parsed? | _ => capped | * => true.
+  value := parsed? | n<u64> => n | * => fallback.
+
+replacement(pair<(string,string)>) => key<button> :=
+  (from, to) := pair
+  left<u64?> := from
+  right<u64?> := to
+  key := left?
+    | a<u64>, from_length == 1 => (right? | b<u64>, to_length == 1 => :replace-digit((a, b)) | * => :replace(pair))
+    | * => :replace(pair).
+
+zero-bit(n<u64>) => bit<u64> :=
+  bit := shift-right-wrap(wrapping-sub(n, 1u64), 63u64).
+
+replace-digit(n<u64>, from<u64>, to<u64>) => next<u64> :=
+  t := shift-right-wrap(wrapping-mul(n, 1677722u64), 24u64)
+  h := shift-right-wrap(wrapping-mul(n, 167773u64), 24u64)
+  k := shift-right-wrap(wrapping-mul(n, 16778u64), 24u64)
+  d0 := wrapping-sub(n, wrapping-mul(10u64, t))
+  d1 := wrapping-sub(t, wrapping-mul(10u64, h))
+  d2 := wrapping-sub(h, wrapping-mul(10u64, k))
+  ones := zero-bit(xor(d0, from))
+  tens := and(zero-bit(xor(d1, from)), xor(1u64, zero-bit(t)))
+  hundreds := and(zero-bit(xor(d2, from)), xor(1u64, zero-bit(h)))
+  thousands := and(zero-bit(xor(k, from)), xor(1u64, zero-bit(k)))
+  low := wrapping-add(ones, wrapping-mul(tens, 10u64))
+  high := wrapping-add(wrapping-mul(hundreds, 100u64), wrapping-mul(thousands, 1000u64))
+  places := wrapping-add(low, high)
+  next := wrapping-add(n, wrapping-mul(places, wrapping-sub(to, from))).
+
+parse-button(b<string>) => key<button> :=
+  key := b[1]?
+    | "*" => :multiply(parse-u64(b[2..=b_length]))
+    | "/" => :divide(parse-u64(b[2..=b_length]))
+    | "o", b == "oct" => :octal
+    | "b", b == "bksp" => :backspace
+    | *, b_length == 1 => :digit(parse-u64(b))
+    | * => (split-once(b, "->")? | pair<(string,string)> => replacement(pair) | _ => :append(b)).
+
+octal-display(n<u64>) => digits<u64> :=
+  a := and(n, 7u64)
+  b := and(shift-right-wrap(n, 3u64), 7u64)
+  c := and(shift-right-wrap(n, 6u64), 7u64)
+  d := and(shift-right-wrap(n, 9u64), 7u64)
+  e := shift-right-wrap(n, 12u64)
+  low := wrapping-add(a, wrapping-mul(b, 10u64))
+  middle := wrapping-add(wrapping-mul(c, 100u64), wrapping-mul(d, 1000u64))
+  digits := wrapping-add(wrapping-add(low, middle), wrapping-mul(e, 10000u64)).
+
+press(n<u64>, key<button>, capped<bool>) => next<u64> :=
+  next := key?
+    | :digit(d), n <= 1844674407370955160 => 10 * n + d
+    | :digit(d) => decimal(n<string> + d<string>, n, capped)
+    | :append(suffix) => decimal(n<string> + suffix, n, capped)
+    | :replace-digit((from, to)), n ∈ <display> => replace-digit(n, from, to)
+    | :replace-digit((from, to)) => decimal(replace(n<string>, from<string>, to<string>), n, capped)
+    | :replace((from, to)) => decimal(replace(n<string>, from, to), n, capped)
+    | :octal, n ∈ <display> => octal-display(n)
+    | :octal => decimal(format-radix(n, 8), n, capped)
+    | :multiply(factor), ¬capped ∨ (factor ∈ <display>) => n * factor
+    | :multiply(*) => n
+    | :divide(divisor) => n / divisor
+    | :backspace => n / 10.
+
+input := @input/text
+spaced := split-once(input, "][")?
+  | _ => input
+  | * => replace(input, "][", "] [").
+buttons := [parse-button(b[2..=(b_length - 1)]) | b <- split(spaced)]
+
+reach(seen<{u64}>, frontier<{u64}>, capped<bool>, presses<u64>) => total<u128> :=
+  fresh := {m | b <- buttons, n <- frontier, m := press(n, b, capped), m != n, ¬capped ∨ (m ∈ <display>)} ∖ seen
+  all := seen ∪ fresh
+  total := (fresh_size == 0 ∨ (capped ∧ all_size == 10000) ∨ (¬capped ∧ presses == 2))?
+    | true => sum(all<[u128]>)
+    | false => reach(all, fresh, capped, presses + 1).
+
+
+<workspace> := <[u64]:1,21631>
+
+compact(key<button>) => decoded<(u64,u64,u64)> :=
+  decoded := key?
+    | :digit(d) => (1u64,d,0u64)
+    | :multiply(a), a <= 9 => (2u64,a,0u64)
+    | :divide(a), a >= 1 ∧ a <= 9 => (3u64, (1048575u64 / a) + 1u64, 0u64)
+    | :replace-digit(pair) => (4u64,pair.1,pair.2)
+    | :octal => (5u64,0u64,0u64)
+    | :backspace => (6u64,0u64,0u64)
+    | * => (0u64,0u64,0u64).
+
+clip(value<u64>) => clipped<u64> :=
+  too-high := shift-right-wrap(wrapping-sub(9999u64, value), 63u64)
+  clipped := and(value, wrapping-sub(too-high, 1u64)).
+
+modes := [compact(button) | button <- buttons]
+mode-count := modes_length
+
+push-valid(work<workspace>, tail<u64>, total<u64>, value<u64>) => result<(workspace,u64,u64)> :=
+  at := wrapping-add(value, 1u64)
+  fresh := xor(1u64, work[at])
+  ~next := work
+  next[at] = 1u64
+  next[tail] = value
+  result := (next, wrapping-add(tail, fresh), wrapping-add(total, wrapping-mul(fresh, value))).
+
+scan-append(work<workspace>, cursor<u64>, end<u64>, tail<u64>, total<u64>, digit<u64>) => scanned<(workspace,u64,u64)> :=
+  n := work[cursor]
+  value := clip(wrapping-add(wrapping-mul(10u64, n), digit))
+  (next, new-tail, new-total) := push-valid(work, tail, total, value)
+  scanned := (cursor == end)?
+    | true => (next, new-tail, new-total)
+    | false => scan-append(next, wrapping-add(cursor, 1u64), end, new-tail, new-total, digit).
+
+scan-multiply(work<workspace>, cursor<u64>, end<u64>, tail<u64>, total<u64>, factor<u64>) => scanned<(workspace,u64,u64)> :=
+  n := work[cursor]
+  value := clip(wrapping-mul(n, factor))
+  (next, new-tail, new-total) := push-valid(work, tail, total, value)
+  scanned := (cursor == end)?
+    | true => (next, new-tail, new-total)
+    | false => scan-multiply(next, wrapping-add(cursor, 1u64), end, new-tail, new-total, factor).
+
+scan-divide(work<workspace>, cursor<u64>, end<u64>, tail<u64>, total<u64>, reciprocal<u64>) => scanned<(workspace,u64,u64)> :=
+  n := work[cursor]
+  value := shift-right-wrap(wrapping-mul(n, reciprocal), 20u64)
+  (next, new-tail, new-total) := push-valid(work, tail, total, value)
+  scanned := (cursor == end)?
+    | true => (next, new-tail, new-total)
+    | false => scan-divide(next, wrapping-add(cursor, 1u64), end, new-tail, new-total, reciprocal).
+
+-- The final 200 cells store replacements for plain and zero-padded digit pairs.
+cache-replacements(work<workspace>, pair<u64>, from<u64>, to<u64>) => ready<workspace> :=
+  tens := pair / 10u64
+  ones := wrapping-sub(pair, wrapping-mul(10u64, tens))
+  new-ones := (ones == from)? | true => to | false => ones.
+  new-tens := (tens == from)? | true => to | false => tens.
+  padded := wrapping-add(wrapping-mul(10u64, new-tens), new-ones)
+  plain := (pair < 10u64)? | true => new-ones | false => padded.
+  ~next := work
+  next[wrapping-add(21432u64, pair)] = plain
+  next[wrapping-add(21532u64, pair)] = padded
+  ready := (pair == 99u64)?
+    | true => next
+    | false => cache-replacements(next, wrapping-add(pair, 1u64), from, to).
+
+scan-replace(work<workspace>, cursor<u64>, end<u64>, tail<u64>, total<u64>) => scanned<(workspace,u64,u64)> :=
+  n := work[cursor]
+  high := shift-right-wrap(wrapping-mul(n, 167773u64), 24u64)
+  low := wrapping-sub(n, wrapping-mul(100u64, high))
+  value := (high == 0u64)?
+    | true => work[wrapping-add(21432u64, low)]
+    | false => wrapping-add(wrapping-mul(100u64, work[wrapping-add(21432u64, high)]), work[wrapping-add(21532u64, low)]).
+  (next, new-tail, new-total) := push-valid(work, tail, total, value)
+  scanned := (cursor == end)?
+    | true => (next, new-tail, new-total)
+    | false => scan-replace(next, wrapping-add(cursor, 1u64), end, new-tail, new-total).
+
+replace-with-cache(work<workspace>, first-head<u64>, end<u64>, tail<u64>, total<u64>, from<u64>, to<u64>) => scanned<(workspace,u64,u64)> :=
+  ready := cache-replacements(work, 0u64, from, to)
+  scanned := scan-replace(ready, first-head, end, tail, total).
+
+scan-octal(work<workspace>, cursor<u64>, end<u64>, tail<u64>, total<u64>) => scanned<(workspace,u64,u64)> :=
+  n := work[cursor]
+  value := clip(octal-display(n))
+  (next, new-tail, new-total) := push-valid(work, tail, total, value)
+  scanned := (cursor == end)?
+    | true => (next, new-tail, new-total)
+    | false => scan-octal(next, wrapping-add(cursor, 1u64), end, new-tail, new-total).
+
+scan-backspace(work<workspace>, cursor<u64>, end<u64>, tail<u64>, total<u64>) => scanned<(workspace,u64,u64)> :=
+  n := work[cursor]
+  value := n / 10u64
+  (next, new-tail, new-total) := push-valid(work, tail, total, value)
+  scanned := (cursor == end)?
+    | true => (next, new-tail, new-total)
+    | false => scan-backspace(next, wrapping-add(cursor, 1u64), end, new-tail, new-total).
+
+lower-band(work<workspace>, cursor<u64>, end<u64>, free<u64>) => result<(workspace,u64)> :=
+  value := work[cursor]
+  too-high := shift-right-wrap(wrapping-sub(1428u64, value), 63u64)
+  take := xor(1u64, too-high)
+  ~next := work
+  next[free] = value
+  next-free := wrapping-add(free, take)
+  result := (cursor == end)?
+    | true => (next, next-free)
+    | false => lower-band(next, wrapping-add(cursor, 1u64), end, next-free).
+
+dispatch(work<workspace>, first-head<u64>, end<u64>, tail<u64>, total<u64>,
+         kind<u64>, a<u64>, b<u64>) => result<(workspace,u64,u64)> :=
+  result := kind?
+    | 1 => scan-append(work, first-head, end, tail, total, a)
+    | 2 => scan-multiply(work, first-head, end, tail, total, a)
+    | 3 => scan-divide(work, first-head, end, tail, total, a)
+    | 4 => replace-with-cache(work, first-head, end, tail, total, a, b)
+    | 5 => scan-octal(work, first-head, end, tail, total)
+    | * => scan-backspace(work, first-head, end, tail, total).
+
+walk(work<workspace>, first-head<u64>, end<u64>, tail<u64>, key-index<u64>,
+     round<u64>, first<u64>, total<u64>, band-end<u64>) => answer<(u64,u64)> :=
+  key := modes[key-index]
+  (kind, a, b) := key
+  (ready, band) := (key-index == 1u64)?
+    | true => lower-band(work, first-head, end, 20002u64)
+    | false => (work, band-end).
+  use-band := kind == 1u64 ∨ (kind == 2u64 ∧ a >= 7u64)
+  begin := use-band? | true => 20002u64 | false => first-head.
+  limit := use-band? | true => wrapping-sub(band, 1u64) | false => end.
+  (next, new-tail, new-total) := (begin <= limit)?
+    | false => (ready, tail, total)
+    | true => dispatch(ready, begin, limit, tail, total, kind, a, b).
+  end-round := key-index == mode-count
+  finished := (end-round ∧ new-tail == end + 1u64) ∨ new-tail == 20001u64
+  new-first := (end-round ∧ round < 3)? | true => new-total | false => first.
+  new-round := end-round? | true => round + 1u64 | false => round.
+  new-start := end-round? | true => end + 1u64 | false => first-head.
+  new-end := end-round? | true => new-tail - 1u64 | false => end.
+  active := end-round? | true => 1u64 | false => key-index + 1u64.
+  answer := finished?
+    | true => (new-first, new-total)
+    | false => walk(next, new-start, new-end, new-tail, active, new-round, new-first, new-total, band).
+
+queue-solve() => totals<(string,string)> :=
+  zero<workspace> := [0u64 | i <- 1u64..=21631u64]
+  ~initial := zero
+  initial[1u64] = 1u64
+  (a, b) := walk(initial, 10001u64, 10001u64, 10002u64, 1u64, 0u64, 0u64, 0u64, 20002u64)
+  totals := (a<string>, b<string>).
+
+start<{u64}> := [0u64]
+slow-solve() => totals<(string,string)> :=
+  one := reach(start, start, false, 0)
+  two := reach(start, start, true, 0)
+  totals := (one<string>, two<string>).
+
+result := (mode-count == 0, [1 | key <- modes, key.1 == 0]_length == 0)?
+  | (true, *) => ("0","0")
+  | (false, true) => queue-solve()
+  | * => slow-solve().
+(first, second) := result
+@output/line <- first
+@output/line <- second

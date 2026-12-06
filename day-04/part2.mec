@@ -1,0 +1,56 @@
+Advent of Code 2026: Day 4, Part 2
+==================================
++> text/*
++> @input := cli/stdin
++> @output := cli/stdout
+==================================
+
+Sort packed slot and color pairs. A period fails when two different colors share a slot.
+
+  compatible(codes<[u64]>, known<[u64]>, period<u64>) => fits<bool> :=
+    keys := [6 * (i % period) + codes[i] - 1 | i <- known]
+    sorted := keys[keys_sort-indices(:asc)]
+    n := sorted_length
+    conflicts := [i |
+      i <- 1..=(n + 1)
+      i > 1
+      i <= n
+      previous := sorted[i - 1]
+      current := sorted[i]
+      previous != current
+      previous / 6 == current / 6
+    ]_length
+    fits := conflicts == 0.
+
+Try periods in order. Check the first known positions for a conflict and stop at the first contradiction.
+
+  prefix-conflict(codes<[u64]>, probes<[u64]>, period<u64>, index<u64>) => found<bool> :=
+    i := ((index <= probes_length)? | true => probes[index] | false => 0)
+    j := i + period
+    found := ((i == 0) ∨ (j > codes_length))?
+      | true => false
+      | false => (((codes[j] != 0) ∧ (codes[j] != codes[i]))?
+        | true => true
+        | false => prefix-conflict(codes, probes, period, index + 1)).
+
+  find-period(codes<[u64]>, known<[u64]>, probes<[u64]>, period<u64>) => cost<u64> :=
+    rejected := prefix-conflict(codes, probes, period, 1)
+    fits := (rejected?
+      | true => false
+      | false => compatible(codes, known, period))
+    cost := fits?
+      | true => period
+      | false => find-period(codes, known, probes, period + 1).
+
+  shortest(codes<[u64]>) => cost<u64> :=
+    known := [i | i <- 1..=codes_length, codes[i] != 0]
+    probes := [known[k] | k <- 1..=32, k <= known_length]
+    cost := find-period(codes, known, probes, 1).
+
+  palette := {"?": 0, "r": 1, "o": 2, "y": 3, "g": 4, "b": 5, "v": 6}
+  barcode := join(lines(@input/text), "")
+  codes<[u64]> := [palette{color} | color <- barcode]
+  answer := (codes_length == 0)?
+    | true => 0
+    | false => shortest(codes).
+  @output/line <- answer<string>

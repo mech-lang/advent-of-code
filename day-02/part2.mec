@@ -1,0 +1,20 @@
+Advent of Code 2026: Day 2, Part Two
+===================================
++> text/*
++> @input := cli/stdin
++> @output := cli/stdout
+===================================
+
+The robot uses up each color before moving to the next available color backwards around the wheel. Its final color is the first one present in `oygbv`, with red as the fallback.
+
+  order := "oygbvr"
+  cycle := order_length
+  program := join(lines(@input/text), "")
+  used<{string}> := [color | color <- program]
+  present := [i | i <- 1..=cycle, (i == cycle) ∨ (order[i] ∈ used)]
+  last-offset := present[1]
+
+The first move to a non-red color stays within its cycle. Every other move crosses into the next one. Treat red as offset 6 so a red-only or empty program loses zero steps.
+
+  distance := cycle * program_length - (cycle - last-offset)
+  @output/line <- distance<string>

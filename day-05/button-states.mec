@@ -1,0 +1,127 @@
+Advent of Code 2026: Day 5
+==========================
++> stats/sum
++> @input := cli/stdin
++> @output := cli/stdout
+==========================
+
+  display-limit<u64> := 9999
+
+  decimal(digits<string>, four-digits<bool>) => value<u64> :=
+    parsed<u64?> := digits
+    is-number := parsed? | n<u64> => true | _ => false.
+    valid! := four-digits ∨ is-number
+    value := parsed?
+      | n<u64>, (¬four-digits) ∨ (n <= display-limit) => n
+      | * => display-limit + 1.
+
+  octal-digits(value<u64>) => digits<u64> :=
+    digits := (value < 8)?
+      | true => value
+      | false => octal-digits(value / 8) * 10 + value % 8.
+
+  replace-all(digits<string>, from<string>, to<string>, pos<u64>, output<string>) => replaced<string> :=
+    last := pos + from_length - 1
+    matches := (last <= digits_length)?
+      | true => digits[pos..=last] == from
+      | false => false.
+    replaced := (pos <= digits_length, matches)?
+      | (false, *) => output
+      | (true, true) => replace-all(digits, from, to, last + 1, output + to)
+      | (true, false) => replace-all(digits, from, to, pos + 1, output + digits[pos]).
+
+  parse-button(label<string>) => button<(string,string,string)> :=
+    arrows := [i | i <- 1..=label_length, label[i] == ">"]
+    prefix := label[1]
+    button := label?
+      | "oct" => ("oct", "", "")
+      | "bksp" => ("bksp", "", "")
+      | *, prefix == "*" => ("*", label[2..=label_length], "")
+      | *, prefix == "/" => ("/", label[2..=label_length], "")
+      | *, arrows_length > 0 => (">", label[1..=(arrows[1] - 2)], label[(arrows[1] + 1)..=label_length])
+      | * => ("append", label, "").
+
+Button states
+--------------------------
+
+A press selects the state for its button. The state carries any operands
+from the input label and returns the new display.
+
+  #Press(value<u64>, button<(string,string,string)>, four-digits<bool>) => <u64>
+    | :Select(button<(string,string,string)>)
+    | :Append(digits<string>)
+    | :Multiply(digits<string>)
+    | :Divide(digits<string>)
+    | :Replace(from<string>, to<string>)
+    | :Octal
+    | :Backspace.
+
+  #Press(value, button, four-digits) -> :Select(button)
+    :Select(("oct", *, *)) -> :Octal
+    :Select(("bksp", *, *)) -> :Backspace
+    :Select(("*", digits, *)) -> :Multiply(digits)
+    :Select(("/", digits, *)) -> :Divide(digits)
+    :Select((">", from, to)) -> :Replace(from, to)
+    :Select((*, digits, *)) -> :Append(digits)
+    :Append(digits) => decimal(value<string> + digits, four-digits)
+    :Multiply(digits) => value * decimal(digits, four-digits)
+    :Divide(digits) => value / decimal(digits, four-digits)
+    :Replace(from, to) => decimal(replace-all(value<string>, from, to, 1, ""), four-digits)
+    :Octal => octal-digits(value)
+    :Backspace => value / 10.
+
+Reachable displays
+--------------------------
+
+The frontier is the set of displays reached for the first time in the
+last round. Try each button on those displays and discard values already seen.
+
+  expand(round<([u64],[u64])>, buttons<[(string,string,string)]>, four-digits<bool>) => next<([u64],[u64])> :=
+    (reached, frontier) := round
+    seen<{u64}> := reached
+    pressed<{u64}> := [candidate |
+      value <- frontier
+      button <- buttons
+      candidate := #Press(value, button, four-digits)
+      (¬four-digits) ∨ (candidate <= display-limit)
+    ]
+    fresh := pressed ∖ seen
+    all<[u64]> := seen ∪ fresh
+    pending<[u64]> := fresh
+    next := (all, pending).
+
+  total(displays<[u64]>) => answer<u128> :=
+    wide<[u128]> := displays
+    answer := sum(wide).
+
+  #Reachable(buttons<[(string,string,string)]>, four-digits<bool>) => <u128>
+    | :Round(displays<([u64],[u64])>, presses<u64>).
+
+  #Reachable(buttons, four-digits) -> :Round(([0], [0]), 0)
+    :Round(displays, presses)
+      | four-digits == false ∧ presses == 3 => total(displays.1)
+      | sequence/length(displays.2) == 0 => total(displays.1)
+      | * -> :Round(expand(displays, buttons, four-digits), presses + 1).
+
+  input := @input/text
+  positions := 1..=(input_length + 1)
+  starts := [i | i <- positions, i <= input_length, input[i] == "["]
+  stops := [i | i <- positions, i <= input_length, input[i] == "]"]
+  buttons := [parse-button(input[(starts[k] + 1)..=(stops[k] - 1)]) | k <- 1..=(starts_length + 1), k <= starts_length]
+
+Part 1
+--------------------------
+
+Stop after three presses.
+
+  part-one := #Reachable(buttons, false)
+  @output/line <- part-one<string>
+
+Part 2
+--------------------------
+
+Any press that would exceed four digits leaves the display unchanged.
+Keep exploring until there are no new displays.
+
+  part-two := #Reachable(buttons, true)
+  @output/line <- part-two<string>

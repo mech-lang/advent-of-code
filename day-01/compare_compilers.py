@@ -10,14 +10,20 @@ from statistics import median
 from benchmark import DAY, ROOT, interpreted_command, stdin_to_answer, timed_run, verify_fixtures, workload
 
 
-def commands(paths):
+def commands(paths, config):
     mech, jit, aot = (path.resolve() for path in paths)
     source = DAY / "raw.mec"
     return {
         "AOT": [aot, DAY / "launch.json", "-", "--"],
-        "JIT": [jit, source, DAY / "run.mcfg"],
-        "interpreter": interpreted_command(mech, source),
+        "JIT": [jit, source, config],
+        "interpreter": interpreted_command(mech, source, config),
     }
+
+
+def argument_label(argument):
+    if isinstance(argument, Path):
+        return str(argument.relative_to(ROOT)) if argument.is_relative_to(ROOT) else str(argument)
+    return argument
 
 
 def file_digest(path):
@@ -31,6 +37,7 @@ def main():
         parser.add_argument(option, type=Path, nargs=3, required=True, metavar=("MECH", "HOSTED_JIT", "AOT"))
     parser.add_argument("--revisions", nargs=2, metavar=("PREVIOUS", "CURRENT"))
     parser.add_argument("--case", action="append", nargs=2, type=int, metavar=("LINES", "DISTINCT"))
+    parser.add_argument("--config", type=Path, default=DAY / "run.mcfg", help="one run policy shared by both builds")
     parser.add_argument("--rounds", type=int, default=64)
     parser.add_argument("--whole-process", action="store_true",
                         help="measure launch through exit instead of stdin to answer")
@@ -40,7 +47,8 @@ def main():
     if args.rounds < 4 or len(set(cases)) != len(cases) or any(n < k or k < 3 for n, k in cases):
         parser.error("use at least four rounds and unique cases with at least three distinct keys")
 
-    builds = {"previous": commands(args.previous), "current": commands(args.current)}
+    config = args.config.resolve()
+    builds = {"previous": commands(args.previous, config), "current": commands(args.current, config)}
     for runners in builds.values():
         verify_fixtures(runners)
     inputs = {case: workload(*case) for case in cases}
@@ -62,16 +70,16 @@ def main():
             pairs[case, mode].append({"first": versions[0], **times})
 
     files = {"day-01/" + name: file_digest(DAY / name) for name in (
-        "run.mcfg", "launch.json", "raw.mec", "benchmark.py", "compare_compilers.py",
+        "launch.json", "raw.mec", "benchmark.py", "compare_compilers.py",
     )}
+    files[argument_label(config)] = file_digest(config)
     invocations = {}
     for version, runners in builds.items():
         invocations[version] = {}
         for mode, (exe, *arguments) in runners.items():
             label = version + "/" + mode
             files[label] = file_digest(exe)
-            invocations[version][mode] = [label, *(str(arg.relative_to(ROOT)) if isinstance(arg, Path) else arg
-                                                    for arg in arguments)]
+            invocations[version][mode] = [label, *map(argument_label, arguments)]
 
     rows = []
     for case in cases:

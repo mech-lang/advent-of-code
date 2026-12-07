@@ -1,0 +1,38 @@
+Advent of Code 2026: Day 7
+==========================
++> text/*
++> number/format
++> map/*
++> @input := cli/stdin
++> @output := cli/stdout
+==========================
+
+  pair(word<string>) => xy<(f64,f64)> :=
+    fields<[f64?]> := word_replace(",", " ")_split
+    values := [n | n<f64> <- fields]
+    valid! := (fields_length == 2) ∧ (values_length == 2)
+    xy := (values[1], values[2]).
+
+  equation(w<[string]>) => rule<(string,string,string,f64,(f64,f64))> :=
+    rule := w[3]?
+      | "at" => (w[1], "", "", 1, pair(w[4]))
+      | "between" => (w[1], w[4], w[6], 2, (0,0))
+      | d => (w[1], w[5], "", 1, pair(d)).
+
+  weight(test<bool>) => n<f64> := n := test? | true => 1 | false => 0.
+
+  rules := [equation(row_split) | row <- lines(@input/text)]
+  names := keys(histogram([name | r <- rules, name <- [r.1 r.2 r.3], name != ""]))
+  positions := 1..=names_length
+  columns := {names[i]: i | i <- positions}
+  targets := [columns{"SHOVEL"} columns{"X"}]
+
+  subjects := [[weight(r.1 == name) | r <- rules]' | name <- names] * [r.4 | r <- rules]'
+  a := subjects - [[weight(r.2 == name) + weight(r.3 == name) | r <- rules]' | name <- names]
+  unit := [[weight(i == target) | i <- positions]' | target <- targets]
+  weights := (a ** a') \ a[:, targets]
+  residual := a' ** weights - unit
+  located! := residual · residual < 0.000000000001
+  points := [[r.5.1 r.5.2]' | r <- rules] ** weights
+  @output/line <- replace(format(points[1,1], 0) + "," + format(points[2,1], 0), "-0", "0")
+  @output/line <- replace(format(points[1,2], 0) + "," + format(points[2,2], 0), "-0", "0")

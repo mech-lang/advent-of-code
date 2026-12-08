@@ -25,5 +25,5 @@ edebcaac
 
 The latest Part 1 timings measure launch to exit and preloaded raw text to a
 formatted answer. They include an independent repeat against adaptive C.
-[Benchmark report](benchmarks/thin-aot-numeric-branches.md) ·
+[Benchmark report](benchmarks/thin-aot-short-decimal.md) ·
 [Earlier results and C reference](benchmarks)

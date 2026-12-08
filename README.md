@@ -10,6 +10,7 @@ The `2026` branch contains this year's solutions. Start future years from `main`
 | 4 | [Both parts](day-04/compact.mec) · [Part 1](day-04/part1.mec) · [Part 2](day-04/part2.mec) | [Day 4](day-04/benchmarks) |
 | 5 | [Both parts](day-05/both.mec) · [Thin AOT entry](day-05/fast.mec) | [Day 5](day-05/benchmarks) |
 | 6 | [Part 1](day-06/part1.mec) · [Part 2](day-06/part2.mec) · [Thin AOT entry](day-06/fast.mec) | [Day 6](day-06/benchmarks) |
+| 8 | [Both parts](day-08/both.mec) · [Part 1](day-08/part1.mec) · [Part 2](day-08/part2.mec) | [Day 8](day-08/benchmarks) |
 
 [All timing reports and raw samples](benchmarks/README.md) · [Posted solution comparisons for Days 1–4](benchmarks/reddit-frontier.md)
 

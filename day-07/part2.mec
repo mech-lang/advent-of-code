@@ -7,32 +7,45 @@ Advent of Code 2026: Day 7
 +> @output := cli/stdout
 ==========================
 
+  <rule-table> := <|subject<string> left<string> right<string> coefficient<f64> x<f64> y<f64>|>
+
+Each instruction names a location, up to two references, and an offset. An empty reference slot contributes zero.
+
   pair(word<string>) => xy<(f64,f64)> :=
     fields<[f64?]> := word_replace(",", " ")_split
     values := [n | n<f64> <- fields]
     valid! := (fields_length == 2) ∧ (values_length == 2)
     xy := (values[1], values[2]).
 
-  equation(w<[string]>) => rule<(string,string,string,f64,(f64,f64))> :=
-    rule := w[3]?
+  equation(row<string>) => rule<(string,string,string,f64,f64,f64)> :=
+    w := row_split
+    parsed := w[3]?
       | "at" => (w[1], "", "", 1, pair(w[4]))
       | "between" => (w[1], w[4], w[6], 2, (0,0))
       | d => (w[1], w[5], "", 1, pair(d)).
+    rule := (parsed.1, parsed.2, parsed.3, parsed.4, parsed.5.1, parsed.5.2).
 
-  weight(test<bool>) => n<f64> := n := test? | true => 1 | false => 0.
+The table names the tuple fields in order. Collect every location name, including references, to assign the columns of the coefficient matrix.
 
-  rules := [equation(row_split) | row <- lines(@input/text)]
-  names := keys(histogram([name | r <- rules, name <- [r.1 r.2 r.3], name != ""]))
-  positions := 1..=names_length
-  columns := {names[i]: i | i <- positions}
+  rules<rule-table> := equation(lines(@input/text))
+  names := [name | name <- keys(histogram((rules.subject,left,right)<[string]>)), name != ""]
+  columns := {names[i]: i | i <- 1..=names_length}
   targets := [columns{"SHOVEL"} columns{"X"}]
 
-  subjects := [[weight(r.1 == name) | r <- rules]' | name <- names] * [r.4 | r <- rules]'
-  a := subjects - [[weight(r.2 == name) + weight(r.3 == name) | r <- rules]' | name <- names]
-  unit := [[weight(i == target) | i <- positions]' | target <- targets]
+Build one coefficient row per instruction. A midpoint weights the subject by 2 and each reference by −1.
+
+  present<[f64]> := rules.subject == names
+  subjects := present * rules.coefficient
+  left<[f64]> := rules.left == names
+  right<[f64]> := rules.right == names
+  a := subjects - (left + right)
+
+Solve for the two target locations and check the residual. The resulting weights combine the input offsets into the coordinates to print.
+
+  unit<[f64]> := (1..=names_length)' == targets
   weights := (a ** a') \ a[:, targets]
   residual := a' ** weights - unit
   located! := residual · residual < 0.000000000001
-  points := [[r.5.1 r.5.2]' | r <- rules] ** weights
-  @output/line <- replace(format(points[1,1], 0) + "," + format(points[2,1], 0), "-0", "0")
-  @output/line <- replace(format(points[1,2], 0) + "," + format(points[2,2], 0), "-0", "0")
+  points := [rules.x'; rules.y'] ** weights
+  @output/line <- replace(format(points[1, 1], 0) + "," + format(points[2, 1], 0), "-0", "0")
+  @output/line <- replace(format(points[1, 2], 0) + "," + format(points[2, 2], 0), "-0", "0")

@@ -23,7 +23,7 @@ dceacbed
 edebcaac
 ```
 
-The [benchmark report](benchmarks/thin-aot-prefix.md) measures Part 1
-from launch to exit and from preloaded raw text to a formatted answer.
-The [benchmark directory](benchmarks) includes the raw timing samples
-and the C reference.
+The latest Part 1 timings measure launch to exit and preloaded raw text to a
+formatted answer. They include an independent repeat against adaptive C.
+[Benchmark report](benchmarks/thin-aot-numeric-branches.md) ·
+[Earlier results and C reference](benchmarks)

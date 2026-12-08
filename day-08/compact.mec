@@ -24,4 +24,4 @@ Advent of Code 2026: Day 8
   password(first<u64>) => word<string> :=
     word := (length == 0)? | true => "" | * => join([seed[seed-index(first + i, seed_length)] | i <- 0..length], "").
 
-  @output/line <- password(start) + "\n" + password(start + 100000000000000)
+  @output/line <- password(start) + "\n" + password(start + 100_000_000_000_000)

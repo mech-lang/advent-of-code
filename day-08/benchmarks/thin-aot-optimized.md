@@ -39,4 +39,4 @@ standalone build's Cranelift object.
 Fadi88's Rust prefix expansion is still fastest for the long window with input
 in memory. Its work is shared across the contiguous output. Mech's source
 computes each output position independently. [Original profile](README.md) ·
-[Unchanged shared solver](../password.mec) · [Paired samples](thin-aot-optimized.json)
+[Unchanged shared solver](https://github.com/mech-lang/advent-of-code/blob/c3da63d/day-08/password.mec) · [Paired samples](thin-aot-optimized.json)

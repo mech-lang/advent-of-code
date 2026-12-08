@@ -1,12 +1,17 @@
 # Day 8 · Word Pass
 
-[both.mec](both.mec) reads the seed, start, and length from stdin once. It
-prints the Part 1 password, then the Part 2 password with the start shifted
-by 100,000,000,000,000. The separate [Part 1](part1.mec) and [Part 2](part2.mec)
-entries share [the same solver](password.mec).
+The compact and adaptive solvers each read the seed, start, and length from
+stdin and print both passwords. Part 2 adds 100,000,000,000,000 to the start.
+[Compact solver](compact.mec) · [Adaptive solver](both.mec)
 
-From this directory, build with the Mech v0.4 integration compiler and
-the Day 8 stdin and stdout grants.
+The compact solver parses the two numeric fields with a typed generator and
+checks that both were present. The adaptive solver matches each optional
+result from `number/parse-u64`. The separate Part 1 and Part 2 entries use the
+adaptive algorithm. [Part 1](part1.mec) · [Part 2](part2.mec) · [Shared solver](password.mec)
+
+Build from this directory with a Mech v0.4 integration compiler that supports
+typed String generators and optional `number/parse-u64`. Use the supplied
+stdin and stdout grants.
 
 ```sh
 mech build both.mec --backend cranelift --host thin --offline --config run.mcfg -o day8

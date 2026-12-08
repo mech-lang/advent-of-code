@@ -2,7 +2,6 @@ Advent of Code 2026: Day 8
 ==========================
 +> text/*
 +> math/sqrt
-+> number/parse-u64
 +> @input := cli/stdin
 +> @output := cli/stdout
 ==========================
@@ -15,8 +14,12 @@ Advent of Code 2026: Day 8
     at := ((d == 0) ∨ (j >= i))? | true => i | * => seed-index(j, size).
 
   fields := [row_split[-1] | row <- lines(@input/text), row_length > 0]
-  (seed, start, length) := (fields[1], parse-u64(fields[2]), parse-u64(fields[3]))
-  valid! := (fields_length == 3) ∧ (start > 0) ∧ ((seed_length >= 2) ∨ (length == 0))
+  parsed := [x | x<u64> <- [fields[2] fields[3]]]
+  fields-valid! := (fields_length == 3) ∧ (parsed_length == 2)
+  seed := fields[1]
+  start := parsed[1]
+  length := parsed[2]
+  valid! := (start > 0) ∧ ((seed_length >= 2) ∨ (length == 0))
 
   password(first<u64>) => word<string> :=
     word := (length == 0)? | true => "" | * => join([seed[seed-index(first + i, seed_length)] | i <- 0..length], "").

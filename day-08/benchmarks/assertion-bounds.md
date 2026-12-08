@@ -3,7 +3,7 @@
 Thin AOT uses the successful `supplied!` check to prove the positions in the
 fallback parser. It reads the packed row's offsets directly after the check.
 A wrong field count still exits with status 1 and an integrity error before
-publishing a password. [Mech source](../password.mec)
+publishing a password. [Mech source](https://github.com/mech-lang/advent-of-code/blob/c3da63d/day-08/password.mec)
 
 | Input | Launch before (ms) | Launch after (ms) | Preloaded before (µs) | Preloaded after (µs) |
 |---|---:|---:|---:|---:|

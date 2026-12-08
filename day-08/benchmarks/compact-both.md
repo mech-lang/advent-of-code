@@ -4,7 +4,7 @@ The compact Mech solution uses one recursive index lookup for each output
 letter. The optimized Mech solution follows contiguous windows backward and
 expands a shared prefix when useful. Each program in this comparison reads
 the same raw input and emits both passwords on separate lines.
-[Compact source](../compact.mec) · [Optimized source](../both.mec)
+[Compact source](https://github.com/mech-lang/advent-of-code/blob/2f364e7b9e0ef59ab212c4f0b1cb99e0fed74e0f/day-08/compact.mec) · [Optimized source](https://github.com/mech-lang/advent-of-code/blob/2f364e7b9e0ef59ab212c4f0b1cb99e0fed74e0f/day-08/both.mec)
 
 ## Launch to exit (ms)
 

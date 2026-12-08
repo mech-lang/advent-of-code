@@ -60,16 +60,25 @@ Advent of Code 2026: Day 8
       | true => read-window(seed, size, first, last, length)
       | * => "".
 
+  invalid-number() => value<u64> :=
+    numeric! := false
+    value := 0.
+
+  parsed-record(seed<string>, start<u64?>, length<u64?>) => record<(string,u64,u64)> :=
+    first := start? | _ => invalid-number() | x => x.
+    count := length? | _ => invalid-number() | x => x.
+    record := (seed, first, count).
+
   parse-lines(seed-line<string>, start-line<string>, length-line<string>) => record<(string,u64,u64)> :=
     seed := seed-line_split[-1]
     start := parse-u64(start-line_split[-1])
     length := parse-u64(length-line_split[-1])
-    record := (seed, start, length).
+    record := parsed-record(seed, start, length).
 
   parse-filtered(input<string>) => record<(string,u64,u64)> :=
     fields := [row_split[-1] | row <- lines(input), row_length > 0]
     supplied! := fields_length == 3
-    record := (fields[1], parse-u64(fields[2]), parse-u64(fields[3])).
+    record := parsed-record(fields[1], parse-u64(fields[2]), parse-u64(fields[3])).
 
   input := @input/text
   rows := lines(input)

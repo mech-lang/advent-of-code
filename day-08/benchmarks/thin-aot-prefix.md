@@ -79,4 +79,4 @@ arithmetic guard. Document constraints retain their publication checks.
 
 Thin AOT also omits six unused line-bound loads when every read of those lines uses the cached suffix. Whole-line and other word readers still receive the full span.
 
-[Shared Mech source](../password.mec)
+[Shared Mech source](https://github.com/mech-lang/advent-of-code/blob/0a504f7e4f2915c92ec23c56ae74f6777d67fbf8/day-08/password.mec)

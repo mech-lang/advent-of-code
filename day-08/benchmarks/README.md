@@ -20,7 +20,7 @@ stdin/stdout wrapper for one part.
 [Reddit megathread](https://www.reddit.com/r/adventofcode/comments/1yfoqla/2026_day_8_solutions/) ·
 [Fadi88 source](https://github.com/Fadi88/AoC/blob/master/2026/days/day08/src/lib.rs) ·
 [p88h source](https://github.com/p88h/aoc2026/blob/main/src/day08.nim) ·
-[Mech source](../password.mec) · [Raw samples](part1.json)
+[Mech source](https://github.com/mech-lang/advent-of-code/blob/c3da63d/day-08/password.mec) · [Raw samples](part1.json)
 
 ## Launch-to-exit (ms)
 

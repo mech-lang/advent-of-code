@@ -1,5 +1,7 @@
 # Day 8 Part 1 interpreter and hosted JIT
 
+[Paired runtime optimization](hosted-runtime-optimization.md)
+
 On the puzzle, the interpreter took 11.72× LuaJIT
 `-joff` from launch to exit. The hosted Cranelift JIT took
 12.28× LuaJIT `-jon`. With raw text preloaded and setup

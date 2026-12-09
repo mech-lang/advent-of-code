@@ -2,6 +2,7 @@
 
 The latest run compares the shared-prefix solver with C, C++, Rust, and Nim.
 [Latest thin AOT timings](thin-aot-prefix.md) · [Integrity assertion timings](assertion-bounds.md) ·
+[Managed transaction timings](managed-commit.md) ·
 [Prebuilt program timings](prebuilt-artifact.md) ·
 [Overload resolution timings](overload-resolution.md) ·
 [Source indexing timings](resolver-admission.md) · [Shared AOT and JIT lowering](aot-jit-lowering.md) ·

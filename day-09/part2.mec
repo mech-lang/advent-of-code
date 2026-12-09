@@ -1,0 +1,100 @@
+Advent of Code 2026: Day 9, Part 2
+=================================
++> text/*
++> stats/sum
++> @input := cli/stdin
++> @output := cli/stdout
+=================================
+
+A tile holds four base-three digits for north, east, south, and west. Each digit is 0 for blocked, 1 for possible, or 2 for required.
+
+  weights<[u64]> := [1 3 9 27]
+  palette := {"#": 0, ".": 40, "|": 20, "-": 60, "F": 24, "7": 72, "L": 8, "J": 56}
+
+  edge(tile<u64>, d<u64>) => state<u64> :=
+    state := (tile / weights[d]) % 3.
+
+  opposite(d<u64>) => reverse<u64> :=
+    reverse := (d + 1) % 4 + 1.
+
+  neighbor(i<u64>, d<u64>, stride<u64>) => j<u64> :=
+    j := d? | 1 => i - stride | 2 => i + 1 | 3 => i + stride | * => i - 1.
+
+  degree(tile<u64>) => count<u64> :=
+    count := [d | d <- 1..=weights_length, edge(tile, d) == 2]_length.
+
+  local(tile<u64>) => fixed<u64> :=
+    must := [weights[d] | d <- 1..=weights_length, edge(tile, d) == 2]
+    may := [weights[d] | d <- 1..=weights_length, edge(tile, d) > 0]
+    fixed := (must_length == 2, may_length == 2)?
+      | (true, *) => 2 * sum(must)
+      | (*, true) => 2 * sum(may)
+      | * => tile.
+
+  local-table := [local(tile) | tile <- 0..=80u64]
+  degree-table := [degree(tile) | tile <- 0..=80u64]
+
+  exit(tile<u64>, from<u64>) => d<u64> :=
+    choices := [next | next <- 1..=weights_length, next != from, edge(tile, next) == 2]
+    d := (choices_length == 0)? | true => 0 | * => choices[1].
+
+  exits := [exit(tile, from) | tile <- 0..=80u64, from <- 0..=4u64]
+
+An edge has the same state at both endpoints. Each pass combines the two local decisions. A tile with two required edges is already fixed.
+
+  agree(a<u64>, b<u64>) => state<u64> :=
+    state := (a * b == 0)? | true => 0 | * => (a + b + 1) / 2.
+
+  align(board<[u64]>, i<u64>, stride<u64>) => tile<u64> :=
+    choices := [weights[d] * agree(edge(board[i], d), edge(board[neighbor(i, d, stride)], opposite(d))) | d <- 1..=weights_length]
+    tile := sum(choices).
+
+Follow required edges until the path ends or returns to its start. Joining the two endpoints of a shorter path would trap it in a separate loop.
+
+  follow(board<[u64]>, stride<u64>, start<u64>, at<u64>, from<u64>, steps<u64>) => result<(u64,u64)> :=
+    d := exits[5 * board[at] + from + 1]
+    stop := (d == 0) ∨ ((at == start) ∧ (steps > 0)) ∨ (steps >= board_length)
+    result := stop?
+      | true => (at, steps)
+      | * => follow(board, stride, start, neighbor(at, d, stride), opposite(d), steps + 1).
+
+  exclude(board<[u64]>, i<u64>, stride<u64>, count<u64>) => tile<u64> :=
+    end := follow(board, stride, i, i, 0, 0)
+    blocked := [weights[d] | d <- 1..=weights_length, edge(board[i], d) == 1, neighbor(i, d, stride) == end.1, end.2 + 1 < count]
+    tile := board[i] - sum(blocked).
+
+  repair(board<[u64]>, stride<u64>, count<u64>) => repaired<[u64]> :=
+    local-board := [local-table[tile + 1] | tile <- board]
+    next := [((tile == 0) ∨ (degree-table[tile + 1] == 2))?
+      | true => tile
+      | * => align(local-board, i, stride).
+      | i <- 1..=board_length, tile := local-board[i]]
+    changed := [1 | i <- 1..=board_length, next[i] != board[i]]_length > 0
+    pruned := changed?
+      | true => next
+      | * => [(degree-table[next[i] + 1] == 1)? | true => exclude(next, i, stride, count) | * => next[i].
+              | i <- 1..=board_length].
+    done := [1 | tile <- pruned, tile != 0, (degree-table[tile + 1] != 2) ∨ (local-table[tile + 1] != tile)]_length == 0
+    advanced := [1 | i <- 1..=board_length, pruned[i] != board[i]]_length > 0
+    progress! := done ∨ advanced
+    repaired := (done ∨ ¬advanced)? | true => pruned | * => repair(pruned, stride, count).
+
+  price(tile<u64>) => cost<u64> :=
+    cost := tile? | 20 => 2 | 60 => 3 | 24 => 5 | 72 => 7 | 8 => 11 | 56 => 13 | * => 0.
+
+  rows := lines(@input/text)
+  width := rows[1]_length
+  rectangular! := [1 | row <- rows, row_length != width]_length == 0
+  stride := width + 2
+  border := join(["#" | x <- 1..=stride], "")
+  padded := border + "#" + join(rows, "##") + "#" + border
+  board<[u64]> := [palette{tile} | tile <- padded]
+  sites := [i | i <- 1..=board_length, board[i] != 0]
+  finished := repair(board, stride, sites_length)
+  valid! := [1 | i <- sites, tile := finished[i], (price(tile) == 0) ∨ (align(finished, i, stride) != tile)]_length == 0
+  start := sites[1]
+  circuit := follow(finished, stride, start, start, 0, 0)
+  connected! := (circuit.1 == start) ∧ (circuit.2 == sites_length)
+  preserved! := [1 | i <- sites, board[i] != 40, board[i] != finished[i]]_length == 0
+  answer := sum([price(finished[i]) * ((i - 1) / stride + 1000 * ((i - 1) % stride - 1)) | i <- sites])
+  @output/line <- answer<string>

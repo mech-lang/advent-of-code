@@ -2,6 +2,7 @@
 
 The latest run compares the shared-prefix solver with C, C++, Rust, and Nim.
 [Latest thin AOT timings](thin-aot-prefix.md) · [Integrity assertion timings](assertion-bounds.md) ·
+[Compact solver bytecode dispatch](compact-dispatch.md) ·
 [Compact solver shared AOT optimization](compact-execution.md) ·
 [Compact solver interpreter and JIT timings](compact-hosted.md) ·
 [Managed transaction timings](managed-commit.md) ·

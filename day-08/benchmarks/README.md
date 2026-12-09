@@ -2,7 +2,7 @@
 
 The latest run compares the shared-prefix solver with C, C++, Rust, and Nim.
 [Latest thin AOT timings](thin-aot-prefix.md) · [Integrity assertion timings](assertion-bounds.md) ·
-[Interpreter and hosted JIT](shared-control-analysis.md)
+[Interpreter and hosted JIT](immutable-resource-snapshots.md)
 
 The tables below cover the earlier indexed solver.
 

@@ -1,5 +1,7 @@
 # Day 6 hosted timings
 
+[Follow-up benchmark for 32-bit packed graphs](wide-graph.md)
+
 The compiler recognizes decimal edge parsing in the typed comprehensions.
 For private graphs it can construct the packed adjacency index directly
 from stdin. The short set-based Part 1 also benefits from fusing edge

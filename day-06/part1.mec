@@ -1,19 +1,18 @@
 Advent of Code 2026: Day 6
 ==========================
 +> text/*
-+> number/parse-u64
 +> stats/sum
 +> @input := cli/stdin
 +> @output := cli/stdout
 ==========================
 
   rows := [pair | line <- lines(@input/text), pair<(string,string)> <- [split-once(line, "-")]]
-  links := [(a, b) | (left, tail) <- rows, a := parse-u64(left), right <- split(replace(tail, ",", " ")), b := parse-u64(right)]
+  links := [(a, b) | (left, tail) <- rows, a<u64> <- [left], right <- split(replace(tail, ",", " ")), b<u64> <- [right]]
 
   neighbors(light<u64>) => adjacent<{u64}> :=
     adjacent := {b | (a, b) <- links, a == light} ∪ {a | (a, b) <- links, b == light}.
 
-  lights := {parse-u64(a) | (a, tail) <- rows} ∪ {b | (a, b) <- links}
+  lights := {id | (a, tail) <- rows, id<u64> <- [a]} ∪ {b | (a, b) <- links}
   boundary := {light | light <- lights, adjacent := neighbors(light), adjacent_size < 4}
 
   innermost(frontier<{u64}>, seen<{u64}>) => middle<u64> :=

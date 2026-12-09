@@ -1,5 +1,8 @@
 # Day 6 timing results
 
+Hosted JIT and interpreter timings cover both parts through 301×301.
+[Hosted timings](hosted-timings.md) · [Two-answer source](../graph.mec)
+
 The short Mech Part 1 source uses sets to peel layers from the boundary toward
 the center. It returns **6** on the example. [Mech Part 1](../part1.mec) ·
 [Mech Part 2](../part2.mec) · [C reference](../reference.c)

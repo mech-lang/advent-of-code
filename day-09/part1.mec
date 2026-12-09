@@ -1,0 +1,50 @@
+Advent of Code 2026: Day 9, Part 1
+=================================
++> text/*
++> stats/sum
++> @input := cli/stdin
++> @output := cli/stdout
+=================================
+
+Use bits 1, 2, 4, and 8 for north, east, south, and west. An obstruction has no connections. A damaged tile initially allows all four. Taking its mask modulo 15 removes those directions when counting required connections.
+
+  palette := {"#": 0, ".": 15, "|": 5, "-": 10, "F": 6, "7": 12, "L": 3, "J": 9}
+  shapes<{u64}> := {3, 5, 6, 9, 10, 12}
+  prices<[u64]> := [0 0 0 11 0 2 5 0 0 13 3 0 7 0 0 0]
+
+  directions(north<u64>, east<u64>, south<u64>, west<u64>) => mask<u64> :=
+    mask := (north / 4) % 2 + 2 * ((east / 8) % 2) + 4 * (south % 2) + 8 * ((west / 2) % 2).
+
+  infer(north<u64>, east<u64>, south<u64>, west<u64>) => tile<u64> :=
+    possible := directions(north, east, south, west)
+    required := directions(north % 15, east % 15, south % 15, west % 15)
+    tile := (required ∈ shapes, possible ∈ shapes)?
+      | (true, *) => required
+      | (*, true) => possible
+      | * => 15.
+
+A trace is determined when two directions are required or only two are possible. Repeat until a pass resolves no new tiles.
+
+  repair(board<[u64]>, stride<u64>, damaged<u64>) => time<u64> :=
+    next := [(tile == 15)?
+      | true => infer(board[i - stride], board[i + 1], board[i + stride], board[i - 1])
+      | * => tile.
+      | i <- 1..=board_length, tile := board[i]]
+    remaining := [1 | tile <- next, tile == 15]_length
+    time := (remaining == damaged)?
+      | true => sum([prices[tile + 1] * (i / stride + 1000 * (i % stride - 1)) |
+                       i <- 0..board_length, tile := next[i + 1], tile != 0, tile != 15])
+      | * => repair(next, stride, remaining).
+
+Add an obstruction border so every damaged tile has four neighbors in the padded board.
+
+  rows := lines(@input/text)
+  width := rows[1]_length
+  rectangular! := [1 | row <- rows, row_length != width]_length == 0
+  stride := width + 2
+  border := join(["#" | x <- 1..=stride], "")
+  padded := border + "#" + join(rows, "##") + "#" + border
+  board<[u64]> := [palette{tile} | tile <- padded]
+  damaged := [1 | tile <- board, tile == 15]_length
+  answer := repair(board, stride, damaged)
+  @output/line <- answer<string>

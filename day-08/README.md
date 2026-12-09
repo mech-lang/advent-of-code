@@ -27,4 +27,4 @@ The latest Part 1 timings measure launch to exit and preloaded raw text to a
 formatted answer. They include independent confirmation runs against adaptive C.
 [Benchmark report](benchmarks/thin-aot-line-publication.md) ·
 [Earlier results and C reference](benchmarks) ·
-[Interpreter and hosted JIT](benchmarks/hosted-runtime-optimization.md)
+[Interpreter and hosted JIT](benchmarks/shared-text-jit.md)

@@ -1,5 +1,7 @@
 # Day 8 Part 1 runtime optimization
 
+[Shared AOT and JIT text lowering](shared-text-jit.md)
+
 The preloaded puzzle JIT fell from 785.05 to 679.70 µs
 (162.08× to 140.33× LuaJIT `-jon`) in a paired rerun.
 The same Mech source and comparison programs ran on the M1 Mac mini.

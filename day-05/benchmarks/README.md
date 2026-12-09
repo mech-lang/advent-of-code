@@ -15,3 +15,5 @@ The one-shot measurements used 1,001 shuffled rounds per executable in each run.
 The compute measurement used 31 interleaved batches of 1,000 solves. The posted C timer and a measurement copy of the generated Mech host read the input before starting their timers. Each Mech solve started with a fresh invocation context, and the host published stdout after the timed batch.
 
 The [Mech source](../fast.mec) reuses plain and zero-padded two-digit replacement tables across each replacement pass. The compiler build used direct zeroed allocation for fresh work rows and a smaller Apple Silicon host. The posted C reference reads stdin and expects nine buttons. [Posted C source](https://github.com/ednl/adventofcode/blob/main/2026/05.c)
+
+[Hosted JIT and interpreter comparison](aot-to-jit.md)

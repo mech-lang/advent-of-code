@@ -31,11 +31,11 @@ replace-digit(n<u64>, from<u64>, to<u64>) => next<u64> :=
 
 parse-button(b<string>) => key<button> :=
   key := b[1]?
-    | "*" => :multiply(parse-u64(b[2..=b_length]))
-    | "/" => :divide(parse-u64(b[2..=b_length]))
+    | "*" => :multiply(decimal(b[2..=b_length], 0, false))
+    | "/" => :divide(decimal(b[2..=b_length], 0, false))
     | "o", b == "oct" => :octal
     | "b", b == "bksp" => :backspace
-    | *, b_length == 1 => :digit(parse-u64(b))
+    | *, b_length == 1 => :digit(decimal(b, 0, false))
     | * => (split-once(b, "->")? | pair<(string,string)> => replacement(pair) | _ => :append(b)).
 
 octal-display(n<u64>) => digits<u64> :=

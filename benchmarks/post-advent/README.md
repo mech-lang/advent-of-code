@@ -1,18 +1,44 @@
 # Advent of Code 2026 community solution study
 
-This study catalogs tagged solutions from the daily r/adventofcode megathreads. The first two days contain **702 single-language posts across 89 languages**.
+The collected days contain **997 single-language posts across 93 languages**.
 
-![Cumulative language frequency for Days 1 and 2](days-01-02/language-frequency.png)
+![Cumulative language frequency on a log scale](cumulative/language-frequency.png)
 
-[Per-day and cumulative counts for all 89 languages](days-01-02/language-counts.csv)
+[Per-day and cumulative counts for every language](cumulative/language-counts.csv)
 
 | Day | Tagged posts | Languages | Posts with source candidates | Timed programs |
 | --- | ---: | ---: | ---: | ---: |
 | [1](day-01/README.md) | 330 | 82 | 314 | 69 |
 | [2](day-02/README.md) | 372 | 83 | 367 | — |
+| [3](day-03/README.md) | 295 | 77 | 290 | — |
 
 ## Collection and measurement
 
-The language counts use explicit tags on top-level comments. Case, version, and tooling variants share a language label. Excel includes Google Sheets and LibreOffice Calc. Each day's comment ledger records posts tagged with multiple languages, partial solutions, and source links the collector could not retrieve.
+The counts use explicit language tags on top-level comments. Case, version, and tooling variants share a language label. Excel includes Google Sheets and LibreOffice Calc. Each day's ledger records multi-language posts, part indications, and source availability. Timings cover programs that passed both answer checks.
 
-Day 1 timings measure launch to exit for verified programs on the same arm64 host. The Day 2 report covers source collection and part indications. The day reports document archive coverage, original source line counts, and the available raw data.
+## Collect another day
+
+Run with Python 3.9 or later and Swift on macOS.
+
+```sh
+python3 benchmarks/post-advent/collect-day.py DAY --thread MEGATHREAD_URL_OR_ID
+```
+
+The command saves archive and source snapshots in `benchmarks/post-advent/.cache/day-NN/`, writes the day's reports, and rebuilds the cumulative static chart. It reuses the saved thread on later runs. `--refresh` downloads a newer archive snapshot and retries unresolved links. `--offline` rebuilds from the cache.
+
+## Review sources
+
+Open the day's `source-review.csv` for links that need attention. Place a recovered file inside the day cache and record its provenance in `manual-sources.json`.
+
+```json
+[
+  {
+    "url": "https://example.com/post-original-link",
+    "source_url": "https://example.com/path/to/recovered-source",
+    "file": "manual/solution.rs",
+    "note": "Recovered from the author's linked repository"
+  }
+]
+```
+
+Rerun with `--offline` to incorporate the recovered files and update the reports. Source files and original archive bodies live in the local cache. The public reports carry links, file digests, and collection status.

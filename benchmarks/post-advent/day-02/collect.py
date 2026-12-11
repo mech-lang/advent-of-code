@@ -45,7 +45,7 @@ def norm(s):
     for starts,l in [
         (('python','cpython','pypy'),'Python'),(('javascript','node js'),'JavaScript'),
         (('typescript','ts'),'TypeScript'),(('dyalog','apl'),'APL'),
-        (('c++','cpp'),'C++'),(('kotlin',),'Kotlin'),(('ocaml',),'OCaml'),
+        (('c++','cpp'),'C++'),(('csharp','c sharp'),'C#'),(('kotlin',),'Kotlin'),(('ocaml',),'OCaml'),
         (('scheme',),'Scheme'),(('swift',),'Swift'),(('scala',),'Scala'),
         (('emacs lisp','elisp'),'Emacs Lisp'),(('common lisp',),'Common Lisp'),
         (('bash',),'Bash'),(('unix/linux','shell','posix shell'),'Shell'),
@@ -63,6 +63,7 @@ def norm(s):
     return next((l for l in LANGS if n==l.casefold()),raw)
 
 def posted_tags(body):
+    body=re.sub(r'(\[\s*language(?:s)?\s*:\s*)\[([^\]\n]+)\]\([^()\n]*\)', r'\1\2', body, flags=re.I)
     return [tag.strip(' \\') for tag in TAG.findall(body)]
 
 
@@ -160,6 +161,8 @@ def kind(url):
     u=urlsplit(url)
     host=u.hostname
     parts=u.path.strip('/').split('/')
+    if host in {'uiua.org','www.uiua.org'} and u.path=='/pad' and 'src=' in u.query:
+        return 'uiua_paste'
     if host=='morpholon.github.io' and 'c=' in u.fragment:
         return 'color_paste'
     if host=='topaz.github.io' and u.path.startswith('/paste') and u.fragment:
@@ -181,7 +184,7 @@ def kind(url):
         return 'input_skip' if is_input(parts[-1]) else 'github_raw'
     if host=='gist.github.com':
         return 'gist'
-    if host in {'codeberg.org','gitlab.com','gitlab.fi.muni.cz','git.sr.ht','repo.or.cz','git.creativesolutionsoffice.de','code.hopium.club'}:
+    if host in {'codeberg.org','gitlab.com','gitlab.fi.muni.cz','git.sr.ht','repo.or.cz','git.creativesolutionsoffice.de','code.hopium.club','forge.axfive.net'}:
         return 'other_forge'
     if host=='pastebin.com':
         return 'pastebin'
@@ -189,7 +192,8 @@ def kind(url):
                 'aoc.csokavar.hu','brianobot.tech','wooledge.org','easylang.online','easylang.com',
                 'adamcrussell.livejournal.com','blog.rroessler.io','pietroppeter.github.io',
                 'work.njae.me.uk','kbielefe.github.io','aoc2026.knollfear.com','josiah.win',
-                'advent-of-code.xavd.id','pastey.gg','scratch.mit.edu'}:
+                'advent-of-code.xavd.id','pastey.gg','scratch.mit.edu',
+                'p.0w.is','pastes.io','spongebin.dev','timfennis.github.io'}:
         return 'source_page'
     if host and host.endswith('reddit.com') and '/comments/' in u.path:
         return 'related_comment'
@@ -215,23 +219,37 @@ def load_json(file,default):
 
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('--tree',type=Path,default=ROOT/'archive-tree.json')
-    ap.add_argument('--post',type=Path,default=ROOT/'archive-post.json')
+    ap.add_argument('--workspace',type=Path,default=ROOT)
+    ap.add_argument('--tree',type=Path)
+    ap.add_argument('--post',type=Path)
     ap.add_argument('--live-count',type=int)
     a=ap.parse_args()
-    tree=json.loads(a.tree.read_text())['data']
-    post=json.loads(a.post.read_text())['data'][0]
+    workspace=a.workspace.resolve()
+    tree=json.loads((a.tree or workspace/'archive-tree.json').read_text())['data']
+    post=json.loads((a.post or workspace/'archive-post.json').read_text())['data'][0]
     parent='t3_'+post['id']
     thread='https://www.reddit.com'+post['permalink'].rstrip('/')+'/'
     archive=f'https://arctic-shift.photon-reddit.com/api/comments/tree?link_id={parent}&limit=2000'
     aliases=language_aliases(tree)
-    downloadable=load_json(ROOT/'source-fetch.json',[])
+    downloadable=load_json(workspace/'source-fetch.json',[])
+    for entry in load_json(workspace/'manual-sources.json',[]):
+        path=(workspace/entry['file']).resolve()
+        if not path.is_relative_to(workspace):
+            raise ValueError('A manual source file must be inside the day cache')
+        item=dict(url=entry['url'],origin='manual',name=path.name,
+                  file_url=entry.get('source_url',entry['url']),review=entry.get('note','Manually recovered source'),
+                  structured=entry.get('structured',False))
+        if entry.get('binary'):
+            item['content_b64']=base64.b64encode(path.read_bytes()).decode()
+        else:
+            item['content']=path.read_text(encoding='utf-8')
+        downloadable.append(item)
     by_url=defaultdict(list)
     for f in downloadable:
         by_url[f['url']].append(f)
     rows=[]
     ids=set()
-    sources=ROOT/'sources'
+    sources=workspace/'sources'
     sources.mkdir(exist_ok=True)
 
     def save(row,origin,name,source,url,sha=None,review=None,format='text'):
@@ -283,6 +301,9 @@ def main():
                     clean=line.replace(r'\*','*').strip()
                     if clean.startswith(('awk ', 'gawk ', 'mawk ')):
                         pieces.append(('awk',clean+'\n'))
+            if not pieces and lang==['Excel']:
+                pieces.extend(('', line.strip()+'\n') for line in body.splitlines()
+                              if re.match(r'^\s*=[^=\s]', line))
             for index,(hint,data) in enumerate(pieces,1):
                 ext=LANGS.get(norm(hint),LANGS.get(lang[0],'txt') if lang else 'txt')
                 save(row,'inline',f'{index}.{ext}',data,row['permalink'],review='snippet')
@@ -290,7 +311,7 @@ def main():
             k=kind(url)
             outcome={'url':url,'kind':k}
             row['links'].append(outcome)
-            if k=='color_paste':
+            if k=='color_paste' and url not in by_url:
                 try:
                     token=parse_qs(urlsplit(url).fragment)['c'][0]
                     packed=base64.urlsafe_b64decode(token+'='*(-len(token)%4))
@@ -303,7 +324,7 @@ def main():
                     outcome['status']='available'
                 except (ValueError,KeyError,zlib.error) as error:
                     outcome.update(status='decode_failure',detail=str(error))
-            elif k=='topaz':
+            elif k=='topaz' and url not in by_url:
                 try:
                     fragment=urlsplit(url).fragment
                     token=base64.b64decode(fragment+'='*(-len(fragment)%4),validate=True)
@@ -316,6 +337,26 @@ def main():
                     outcome['status']='available'
                 except (ValueError,lzma.LZMAError) as error:
                     outcome.update(status='decode_failure',detail=str(error))
+            elif k=='uiua_paste' and url not in by_url:
+                try:
+                    version, token=parse_qs(urlsplit(url).query)['src'][0].split('__',1)
+                    if not version:
+                        raise ValueError('Uiua pad language version missing')
+                    data=base64.urlsafe_b64decode(token+'='*(-len(token)%4))
+                    try:
+                        data.decode('utf-8')
+                    except UnicodeDecodeError:
+                        decoder=zlib.decompressobj()
+                        data=decoder.decompress(data,1024*1024+1)
+                        if not decoder.eof:
+                            raise ValueError('Incomplete or oversized Uiua pad source')
+                        data.decode('utf-8')
+                    if len(data)>1024*1024:
+                        raise ValueError('Oversized Uiua pad source')
+                    save(row,'paste',f'{ix}.ua',data,url)
+                    outcome['status']='available'
+                except (ValueError,KeyError,zlib.error) as error:
+                    outcome.update(status='decode_failure',detail=str(error))
             elif url in by_url:
                 for item in by_url[url]:
                     content=item.get('content')
@@ -323,7 +364,7 @@ def main():
                     if item.get('content_b64'):
                         content=base64.b64decode(item['content_b64'],validate=True)
                         source_format='binary project'
-                    elif item.get('origin') in {'scratch_project','spreadsheet_formulas'}:
+                    elif item.get('origin') in {'scratch_project','spreadsheet_formulas'} or item.get('structured'):
                         source_format='structured source'
                     if content:
                         save(row,item['origin'],item['name'],content,item.get('file_url',url),
@@ -352,13 +393,13 @@ def main():
                   latest_archived_created_utc=max((r['created_utc'] or 0) for r in rows),
                   source_files=sum(len(r['files']) for r in rows),collapsed_archive_nodes=missing)
     out=dict(thread=thread, archive=archive, post_title=post['title'], coverage=coverage, language_aliases=aliases, comments=rows)
-    (ROOT/'archive-inventory.json').write_text(json.dumps(out,indent=2,ensure_ascii=False)+'\n')
+    (workspace/'archive-inventory.json').write_text(json.dumps(out,indent=2,ensure_ascii=False)+'\n')
     queue=defaultdict(list)
     for row in rows:
         for l in row['links']:
             if l.get('status')=='pending':
                 queue[(l['kind'],l['url'])].append(row['id'])
-    (ROOT/'source-queue.json').write_text(json.dumps([dict(kind=k,url=u,comments=ids)
+    (workspace/'source-queue.json').write_text(json.dumps([dict(kind=k,url=u,comments=ids)
                      for (k,u),ids in queue.items()],indent=2)+'\n')
     print(json.dumps(coverage))
     print('Links pending',Counter(k for k,u in queue))

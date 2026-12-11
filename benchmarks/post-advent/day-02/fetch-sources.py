@@ -7,6 +7,7 @@ import json
 from pathlib import Path, PurePosixPath
 import re
 from urllib.parse import quote, unquote, urlencode, urljoin, urlsplit, urlunsplit
+from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 from collect import SOURCE_EXT, blocks, is_input
@@ -69,8 +70,8 @@ def text_source(data):
 
 def record(link, url, name, data, review=None, blob=False):
     text = text_source(data)
-    if re.fullmatch(r'[roygbv\s]{20,}', text):
-        raise ValueError('Payload consists of Day 2 puzzle instructions')
+    if re.fullmatch(r'[roygbv\s]{20,}|[.#\s]{20,}', text):
+        raise ValueError('Payload consists of puzzle instructions or grid input')
     blob_sha = sha1(f'blob {len(data)}\0'.encode() + data).hexdigest() if blob else None
     return dict(url=link['url'], origin=link['kind'], name=name, content=text,
                 file_url=url, review=review, blob_sha=blob_sha)
@@ -136,6 +137,26 @@ def source_paths(paths, prefix, year, day):
     return sorted(code or found)
 
 
+def github_tree(link, repo, ref, prefix, year, day, suffix=None):
+    url = f'https://api.github.com/repos/{repo}/git/trees/{quote(ref, safe="")}?recursive=1'
+    tree = get_json(url, TREE_LIMIT)
+    paths = [node['path'] for node in tree['tree'] if node['type'] == 'blob']
+    candidates = source_paths(paths, prefix, year, day)
+    if suffix:
+        candidates = [path for path in candidates if PurePosixPath(path).suffix.lower() == suffix]
+    if not candidates:
+        raise ValueError(f'No matching Day {day} source file identified in repository tree')
+    results = []
+    for path in candidates:
+        try:
+            results.extend(gh_file(link, repo, ref + '/' + path))
+        except (OSError, ValueError) as error:
+            results.append(dict(url=link['url'], error=f'{path}: {error}'))
+    if tree.get('truncated'):
+        results.append(dict(url=link['url'], error='GitHub returned a truncated repository tree'))
+    return results
+
+
 def get_github(link, year, day):
     u = urlsplit(link['url'])
     parts = unquote(u.path.strip('/')).split('/')
@@ -143,24 +164,20 @@ def get_github(link, year, day):
     if len(parts) >= 5 and parts[2] == 'blob':
         if is_input(parts[-1]):
             raise ValueError('Path names a puzzle input')
-        return gh_file(link, repo, '/'.join(parts[3:]))
+        try:
+            return gh_file(link, repo, '/'.join(parts[3:]))
+        except HTTPError as error:
+            if error.code != 404:
+                raise
+            suffix = PurePosixPath(parts[-1]).suffix.lower()
+            candidates = github_tree(link, repo, 'HEAD', '', year, day, suffix)
+            for source in candidates:
+                if source.get('content'):
+                    source['review'] = 'Day source located in the linked repository after the posted path returned 404'
+            return candidates
     if len(parts) == 2 or (len(parts) >= 4 and parts[2] == 'tree'):
         ref, prefix = (parts[3], '/'.join(parts[4:])) if len(parts) >= 4 else ('HEAD', '')
-        url = f'https://api.github.com/repos/{repo}/git/trees/{quote(ref, safe="")}?recursive=1'
-        tree = get_json(url, TREE_LIMIT)
-        paths = [node['path'] for node in tree['tree'] if node['type'] == 'blob']
-        found = source_paths(paths, prefix, year, day)
-        if not found:
-            raise ValueError(f'No Day {day} source file identified in repository tree')
-        results = []
-        for path in found:
-            try:
-                results.extend(gh_file(link, repo, ref + '/' + path))
-            except (OSError, ValueError) as error:
-                results.append(dict(url=link['url'], error=f'{path}: {error}'))
-        if tree.get('truncated'):
-            results.append(dict(url=link['url'], error='GitHub returned a truncated repository tree'))
-        return results
+        return github_tree(link, repo, ref, prefix, year, day)
     if len(parts) >= 4 and parts[2] == 'commit':
         commit = get_json(f'https://api.github.com/repos/{repo}/commits/{quote(parts[3], safe="")}')
         paths = source_paths([f['filename'] for f in commit.get('files', []) if f['status'] != 'removed'], '', year, day)
@@ -255,15 +272,24 @@ def fetch(link, year, day):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--workspace', type=Path, default=ROOT)
     parser.add_argument('--year', type=int, default=2026)
     parser.add_argument('--day', type=int, required=True)
     parser.add_argument('--jobs', type=int, default=8)
     parser.add_argument('--retry', action='store_true', help='Retry URLs with no usable source')
     args = parser.parse_args()
-    queue = json.loads((ROOT / 'source-queue.json').read_text())
-    destination = ROOT / 'source-fetch.json'
+    queue = json.loads((args.workspace / 'source-queue.json').read_text())
+    if args.retry:
+        inventory = json.loads((args.workspace / 'archive-inventory.json').read_text())
+        queued_urls = {link['url'] for link in queue}
+        for post in inventory['comments']:
+            for link in post['links']:
+                if link.get('status') == 'unresolved' and link['url'] not in queued_urls:
+                    queue.append(link)
+                    queued_urls.add(link['url'])
+    destination = args.workspace / 'source-fetch.json'
     rows = json.loads(destination.read_text()) if destination.exists() else []
-    available = {row['url'] for row in rows if row.get('content')}
+    available = {row['url'] for row in rows if row.get('content') or row.get('content_b64')}
     done = available if args.retry else {row['url'] for row in rows}
     pending = [link for link in queue if link['url'] not in done]
     retried_urls = {link['url'] for link in pending}
@@ -273,7 +299,7 @@ def main():
         for batch in pool.map(lambda link: fetch(link, args.year, args.day), pending):
             rows.extend(batch)
     destination.write_text(json.dumps(rows, ensure_ascii=False) + '\n')
-    successful = {row['url'] for row in rows if row.get('content')}
+    successful = {row['url'] for row in rows if row.get('content') or row.get('content_b64')}
     print(f'Links with source: {len(successful)}. Captured files: {sum(bool(row.get("content")) for row in rows)}.')
     print(f'Links without source: {len({row["url"] for row in rows} - successful)}.')
 

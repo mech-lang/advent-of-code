@@ -1,4 +1,5 @@
 """Summarize collected source candidates by their explicit language tags."""
+import argparse
 import csv
 from collections import Counter, defaultdict
 from datetime import datetime
@@ -53,12 +54,24 @@ def eligibility(post):
 
 
 def main():
-    inventory = json.loads((ROOT / 'archive-inventory.json').read_text())
-    archive = json.loads((ROOT / 'archive-tree.json').read_text())
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--workspace', type=Path, default=ROOT)
+    parser.add_argument('--output', type=Path)
+    parser.add_argument('--day', type=int, default=2)
+    args = parser.parse_args()
+    workspace = args.workspace
+    inventory = json.loads((workspace / 'archive-inventory.json').read_text())
+    archive = json.loads((workspace / 'archive-tree.json').read_text())
+    metadata_path = workspace / 'archive-post.json'
+    post_metadata = json.loads(metadata_path.read_text())['data'][0] if metadata_path.is_file() else {}
+    title = re.search(rf'\bDay {args.day}:\s*([^\n]+)', post_metadata.get('selftext', ''))
+    heading = f'Day {args.day} collection'
+    if title:
+        heading += ' · ' + title[1].strip().removesuffix('---').strip()
     body = {row['id']: row.get('body', '') for kind, row in flatten(archive['data']) if kind == 't1'}
-    out = ROOT / 'reports'
-    out.mkdir(exist_ok=True)
-    comments, files = [], []
+    out = args.output or workspace / 'reports'
+    out.mkdir(parents=True, exist_ok=True)
+    comments, files, review = [], [], []
     by_language = defaultdict(list)
     asset_text = {}
     total_formats = Counter()
@@ -66,7 +79,7 @@ def main():
         scope = eligibility(post)
         tag = post['languages'][0] if scope == 'single language' else ''
         for f in post['files']:
-            path = ROOT / 'sources' / f['file']
+            path = workspace / 'sources' / f['file']
             data = path.read_bytes()
             assert len(data) == f['bytes'] and sha256(data).hexdigest() == f['sha256'], path
             if f['format'] == 'text':
@@ -84,7 +97,18 @@ def main():
         comments.append(row)
         if scope == 'single language':
             by_language[tag].append(row)
+            needs_review = [link for link in post['links']
+                            if link.get('status') in {'pending', 'unresolved', 'decode_failure'}]
+            context = dict(comment_id=post['id'], post_url=post['permalink'], language=tag,
+                           author=post['author'], recovered_files=len(post['files']))
+            for link in needs_review:
+                issues = link.get('details') or [link.get('detail') or link['status']]
+                review.append(dict(context, url=link['url'], issue='; '.join(issues)))
+            if not post['files'] and not needs_review:
+                review.append(dict(context, url='', issue='No source extracted from the archived post'))
 
+    write_csv(out / 'source-review.csv',
+              ['comment_id', 'post_url', 'author', 'language', 'recovered_files', 'url', 'issue'], review)
     write_csv(out / 'archived-comments.csv',
               ['id', 'parent', 'author', 'top_level', 'permalink', 'tags', 'language', 'grouped_languages',
                'inclusion', 'source_state', 'files', 'part_indication'], comments)
@@ -119,12 +143,18 @@ def main():
     one = sum(row['posts_labeling_one_part'] for row in table)
     unanswered = sum(row['unresolved_or_inaccessible'] for row in table)
     single = sum(row['tagged_posts'] for row in table)
-    gap = coverage['archived_parent_count'] - coverage['archived_comments']
+    parent_count = coverage.get('archived_parent_count')
+    archive_count = coverage['archived_comments']
+    latest_metadata = ''
+    if parent_count is not None:
+        latest_metadata = f' The archived thread metadata lists **{parent_count} comments**.'
+        if parent_count != archive_count:
+            latest_metadata += f' The two archive totals differ by **{abs(parent_count - archive_count)}**.'
     latest = datetime.fromtimestamp(coverage['latest_archived_created_utc'], ZoneInfo('America/New_York'))
     latest_label = latest.strftime('%B %-d, %Y')
-    text = f"""# Day 2 collection · Fulminating Farmland
+    text = f"""# {heading}
 
-The archive contains **{coverage['archived_comments']} comments**, including **{coverage['top_level']} top-level posts** and **{coverage['replies']} replies**. The newest archived comment was posted on {latest_label} Eastern time. The archived thread metadata lists **{coverage['archived_parent_count']} comments**, leaving a gap of **{gap}** in this snapshot. [Day 2 megathread]({inventory['thread']}) · [Arctic Shift archive]({inventory['archive']})
+The archive contains **{archive_count} comments**, including **{coverage['top_level']} top-level posts** and **{coverage['replies']} replies**. The newest archived comment was posted on {latest_label} Eastern time.{latest_metadata} [Day {args.day} megathread]({inventory['thread']}) · [Arctic Shift archive]({inventory['archive']})
 
 ## Language counts
 
@@ -140,14 +170,14 @@ The archive contains **{coverage['archived_comments']} comments**, including **{
     text += f"""
 ## Source coverage
 
-Source candidates were recovered for **{source_posts}/{single}** eligible posts, yielding **{candidates} files and snippets** in that group. **{unanswered}** eligible posts have no recovered source yet. Across the full archive, the cache contains **{len(files)} files and snippets**, including reply fragments, spreadsheet formula cells, Scratch block source, and a Blender project.
+Source candidates were recovered for **{source_posts}/{single}** eligible posts, yielding **{candidates} files and snippets** in that group. **{unanswered}** eligible posts have no recovered source yet. Across the full archive, the cache contains **{len(files)} files and snippets**, including source recovered from replies.
 
 **{both}** eligible posts have labels or declarations for both parts. **{one}** have one part indicated. Each post's part indications and source status appear in the comment ledger. A later validation pass can determine which candidates produce both answers. Each text file has its own nonblank line count. Structured source and binary projects have no line count.
 
-[Comment and exclusion ledger](archived-comments.csv) · [Source file manifest](source-files.csv) · [Archive inventory](archive-inventory.json)
+[Comment and exclusion ledger](archived-comments.csv) · [Source file manifest](source-files.csv) · [Sources needing review](source-review.csv) · [Archive inventory](archive-inventory.json)
 """
     (out / 'README.md').write_text(text)
-    (out / 'archive-inventory.json').write_bytes((ROOT / 'archive-inventory.json').read_bytes())
+    (out / 'archive-inventory.json').write_bytes((workspace / 'archive-inventory.json').read_bytes())
 
     assert single == coverage['single_language_top_level']
     assert len(comments) == coverage['archived_comments']

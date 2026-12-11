@@ -1,6 +1,6 @@
 # Day 11 • Sprawling Warehouse
 
-[Fold](../both.mec) · [Fast version](../fast.mec) · [Independent checks](../verify-both.py) · [Current samples](optimization.json) · [Earlier comparison](comparison.json)
+[Fold](../both.mec) · [Fast version](../fast.mec) · [Independent checks](../verify-both.py) · [Current samples](parity.json) · [Previous run](optimization.json) · [Earlier comparison](comparison.json)
 
 The [fold](../both.mec) has 30 code lines and 75 physical lines. Its seed
 is `[]`. The first parameter of `spread` gives the empty row its element
@@ -14,9 +14,9 @@ The [fast version](../fast.mec) has 46 code lines and 94 physical lines.
 It represents the current coordinate as `a * z + b`. All 98 unconditional
 instructions update just these two numbers. The 96 conditional instructions
 still have to split the number line and transform the jumps. The translation
-loop selects an integer offset for each position. On ARM64 the compiler
-lowers that choice to `csel`. The compiler also streams a checked sum from
-the comprehension and reuses split word spans and invariant row addresses.
+loop selects an integer offset for each position. On ARM64, the latest
+compiler can select two offsets at a time. It also streams a checked sum
+from the comprehension and reuses invariant row addresses.
 
 The fast version uses a tail call and keeps a typed empty row. The same
 unannotated `[]` passed directly to `locate` currently fails during type
@@ -25,7 +25,68 @@ intermediate values. Both passed 129 checks, including the empty program,
 negative locations, equality at a cut, and a case with 2⁵⁶ solutions.
 Line counts include indented code and omit prose, headings and imports.
 
-## Thin AOT after optimization
+## Thin AOT with the same Mech sources
+
+Both Mech programs ran below **1× Rust** on both inputs in all three
+timing windows. The biggest change was in the compact fold. With the
+puzzle text already in memory, its time fell from **75.117 µs to
+29.698 µs**. The fast version fell from **30.562 µs to 19.585 µs**.
+
+The before and after builds use the same Day 11 files. Both include input
+parsing, signed arithmetic checks and formatting both answers. Each table
+shows medians from [101 shuffled rounds](parity.json) after two warm-ups.
+Preloaded batches used 100 calls on the puzzle and 1,000 on the example
+for every program. Multiples divide each time by the Rust median in the
+same column. Lower is faster.
+
+### Puzzle with 194 instructions
+
+| Program | Preloaded (µs) | × Rust | Stdin (µs) | × Rust | Launch (ms) | × Rust |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Rust · maneatingape | 33.858 | 1.000× | 150.416 | 1.000× | 2.907 | 1.000× |
+| Mech fast · before | 30.562 | 0.903× | 114.250 | 0.760× | 2.549 | 0.877× |
+| [Mech fast](../fast.mec) | 19.585 | 0.578× | 100.292 | 0.667× | 2.571 | 0.884× |
+| Mech fold · before | 75.117 | 2.219× | 157.833 | 1.049× | 2.604 | 0.896× |
+| [Mech fold](../both.mec) | 29.698 | 0.877× | 113.000 | 0.751× | 2.557 | 0.879× |
+| [Local C17](reference.c) | 26.180 | 0.773× | 122.458 | 0.814× | 2.582 | 0.888× |
+
+### Example with 12 instructions
+
+| Program | Preloaded (µs) | × Rust | Stdin (µs) | × Rust | Launch (ms) | × Rust |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Rust · maneatingape | 1.349 | 1.000× | 77.542 | 1.000× | 2.768 | 1.000× |
+| Mech fast · before | 2.034 | 1.508× | 60.459 | 0.780× | 2.479 | 0.896× |
+| [Mech fast](../fast.mec) | 0.896 | 0.665× | 60.083 | 0.775× | 2.485 | 0.898× |
+| Mech fold · before | 3.457 | 2.563× | 62.083 | 0.801× | 2.479 | 0.896× |
+| [Mech fold](../both.mec) | 0.895 | 0.664× | 59.375 | 0.766× | 2.486 | 0.898× |
+| [Local C17](reference.c) | 0.420 | 0.311× | 62.666 | 0.808× | 2.531 | 0.914× |
+
+### How the compiler reduced the work
+
+- When a split is read only through counts, short comparisons and selected
+  numbers, the native code scans the line and records just those fields.
+  It still counts values beyond the requested prefix. Tuple rows written
+  from lines go to their destination in batches.
+- A fold can use two private buffers when the compiler proves that every
+  update maps a whole row and appends a short suffix. It keeps a pointer
+  and a count between iterations. The buffers grow as needed. A rejected
+  suffix still evaluates its checked expressions.
+- ARM64 code processes pairs of records together. A vector sum commits
+  only when a bound on absolute values proves that every partial sum fits
+  in a signed 64-bit integer. Otherwise the scalar loop retries in order.
+- Signed values used only as output can wait until publication for decimal
+  formatting. Failed executions still publish no lines.
+
+The compact entry went from 1,261 to 836 ARM64 instructions. The fast
+entry went from 1,213 to 1,040. These are static instruction counts in
+the text section of each Cranelift object, excluding the linked host.
+The launch medians changed by less than 2% for both Mech programs. Most
+of the time saved shows up after the input is available.
+
+## Previous thin AOT comparison
+
+The following measurements used two earlier compiler revisions. The
+source for the fold also changed in that comparison.
 
 The faster Mech program ran in **29.561 µs** on the puzzle, down from
 **52.750 µs** with the same source. That saved 44% of preloaded time.
@@ -142,9 +203,9 @@ The 305-byte [example](../example.txt) has 12 instructions and returns
 
 ## Measurement
 
-Both comparisons ran on an Apple M1 Mac mini with 8 GB RAM and macOS 27.2.1. Each reported multiple is
+The comparisons ran on an Apple M1 Mac mini with 8 GB RAM and macOS 27.2.1. Each reported multiple is
 the row median divided by the **maneatingape Rust** median for that window.
-The [harness](compare.py) checks the two answers and exit status. Both
+The [harness](compare.py) checks the two answers and exit status. The
 sample files record batch sizes and input hashes.
 The personal input stays local.
 
@@ -176,7 +237,12 @@ This separate run is excluded from the tables.
 
 ## Reproduction
 
-The optimized compiler revision is `285de87e6d4fa9306294882687f01629c98eed29`.
+For the latest run, use Advent revision `6822a3a141379e5bea1a2ea1846cf094bbdb9088`
+for both builds. The before compiler is `285de87e6d4fa9306294882687f01629c98eed29`.
+The after compiler is `8b794d82bd2c5835b9cb9929c7f879359ccddf1f`.
+The Rust baseline and local C implementation are the same in both runs.
+
+For the previous comparison, the optimized compiler revision is `285de87e6d4fa9306294882687f01629c98eed29`.
 The earlier compiler revision is `79230467fa7ab62edd8e5023d89641ca6097814e`.
 The earlier Advent sources are at `e82c5df05cd2ae2c8b1e25f98d41372487d1960b`.
 The fast source is identical in both versions. The compiler-only fold
@@ -239,6 +305,29 @@ python3 compare.py "$INPUT" 19499804 133737155209166 --root "$AOC" \
   --program fold-before ./both11 ./both11-time 100 \
   --program fold-compiler ./compact11 ./compact11-time 100 \
   --program fold ./fold11 ./fold11-time 100
+```
+
+To repeat the latest run, keep `fast11`, `fold11` and their probes from
+the before compiler. Set `MECH` to the after checkout and rebuild the two
+unchanged sources in the same scratch directory.
+
+```sh
+for pair in fast:fast-current both:fold-current; do
+  name=${pair#*:}
+  "$MECH/target/release/mech" build --offline --backend cranelift --host thin \
+    --workspace-root "$MECH" --config "$AOC/day-11/run.mcfg" \
+    --out "$PWD/$name" --keep-project "$AOC/day-11/${pair%:*}.mec"
+  python3 "$AOC/day-11/verify-both.py" "./$name"
+  python3 mech-probe.py "$name"
+done
+python3 compare.py "$INPUT" 19499804 133737155209166 --root "$AOC" \
+  --rounds 101 --output parity-rerun.json \
+  --program rust ./ape ./ape 100 \
+  --program fast-before ./fast11 ./fast11-time 100 \
+  --program fast ./fast-current ./fast-current-time 100 \
+  --program fold-before ./fold11 ./fold11-time 100 \
+  --program fold ./fold-current ./fold-current-time 100 \
+  --program c-local ./cref ./cref 100
 ```
 
 To repeat the earlier comparison with the other languages, use the

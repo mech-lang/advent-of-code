@@ -1,0 +1,94 @@
+Advent of Code 2026: Day 11
+===========================
++> text/*
++> stats/sum
++> @input := cli/stdin
++> @output := cli/stdout
+===========================
+
+A rule applies `sign * acc + amount` on one or both sides of a cut.
+The side is 1 for the left, -1 for the right and 0 for both.
+For `acc > y` the right side starts at `y + 1`, so equality always skips
+the conditional instruction.
+
+  <rule> := <(i64, i64, i64, i64)>
+  <jumps> := <[(i64, i64)]:1,_>
+
+  present(v<i64?>) => <bool> := v? | n<i64> => true | * => false.
+
+  parse(line<string>) => rule<rule> :=
+    words := line_split
+    add := words[4] == "+"
+    value := add? | true => (words[5])<i64?> | * => (words[3])<i64?>.
+    bound := (words_length == 9)? | true => (words[9])<i64?> | * => value.
+    operands! := present(value) ∧ present(bound) ∧ ((words_length == 5) ∨ (words_length == 9))
+    x := value? | n<i64> => n | * => 0i64.
+    y := bound? | n<i64> => n | * => 0i64.
+    sign := add? | true => 1i64 | * => -1i64.
+    (cut, side) := words_length?
+      | 5 => (0i64, 0i64)
+      | *, words[8] == "<" => (y, 1i64)
+      | * => (y + 1i64, -1i64).
+    rule := (sign, x, cut, side).
+
+  active(r<rule>, x<i64>) => <bool> := (x < r.3)? | true => r.4 >= 0i64 | * => r.4 <= 0i64.
+
+Part 1
+------
+
+Run the instructions in order starting at the given item number.
+
+  step(acc<i64>, r<rule>) => <i64> := active(r, acc)? | true => r.1 * acc + r.2 | * => acc.
+
+  program := [parse(line) | line <- lines(@input/text), line != ""]
+  item := 2026i64
+
+  @output/line <- (program_fold(item, step))<string>
+
+Part 2
+------
+
+Start with one location at every integer. A pair `(p, w)` records a change
+of `w` in the number of ways to reach a value, starting at `p`.
+
+The value far to the left starts at one. Add the jumps strictly before
+a cut to get the number of ways to arrive immediately to its left.
+
+  before(edges<jumps>, cut<i64>, base<i64>) => <i64> :=
+    base + sum([((p < cut)? | true => w | * => 0i64) | (p, w) <- edges]).
+
+Split the count at the cut so the two sides can move independently.
+Reflection sends a jump at `p` to `t + 1 - p` and reverses its sign,
+since the jump separates the integers `p - 1` and `p`.
+Only conditional instructions introduce a split. Each adds at most two jumps.
+
+  spread(edges<jumps>, r<rule>, base<i64>) => next<jumps> :=
+    (s, t, cut, side) := r
+    offset := (s == 1i64)? | true => t | * => t + 1i64.
+    mass := side * before(edges, cut, base)
+    left := side == 1i64
+    moved := (s == 1i64)?
+      | true => [(p + (((p < cut) == left)? | true => t | * => 0i64), w) | (p, w) <- edges]
+      | * => [(((p < cut) == left)? | true => (offset - p, -w) | * => (p, w)) | (p, w) <- edges].
+    next := [moved (cut, mass) (s * cut + offset, -s * mass)].
+
+Keep the current accumulator in the form `a * z + b`. An unconditional
+instruction changes only the frame. For a conditional instruction, express
+its cut and its operation in the coordinates of the stored jumps.
+
+  relative(r<rule>, a<i64>, b<i64>) => local<rule> :=
+    (s, t, cut, side) := r
+    pivot := (a == 1i64)? | true => cut - b | * => b + 1i64 - cut.
+    shift := (s == 1i64)? | true => a * t | * => a * (t - 2i64 * b).
+    local := (s, shift, pivot, side * a).
+
+  left-end(r<rule>, a<i64>, base<i64>) => <i64> := (r.1 == 1i64)? | true => base | * => 1i64 - r.4 * a.
+
+  locate(rs<[rule]:1,_>, i<u64>, a<i64>, b<i64>, base<i64>, edges<jumps>) => count<i64> :=
+    count := (i > rs_length)?
+      | true => before(edges, a * (item - b) + 1i64, base)
+      | *, rs[i].4 == 0i64 => locate(rs, i + 1, rs[i].1 * a, rs[i].1 * b + rs[i].2, base, edges)
+      | * => locate(rs, i + 1, a, b, left-end(rs[i], a, base), spread(edges, relative(rs[i], a, b), base)).
+
+  flat<jumps> := []
+  @output/line <- (locate(program, 1, 1i64, 0i64, 1i64, flat))<string>

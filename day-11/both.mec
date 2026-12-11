@@ -7,10 +7,11 @@ Advent of Code 2026: Day 11
 ===========================
 
 A rule applies `sign * acc + amount` on one or both sides of a cut.
+The side is 1 for the left, -1 for the right and 0 for both.
 For `acc > y` the right side starts at `y + 1`, so equality always skips
 the conditional instruction.
 
-  <rule> := <(i64, i64, i64, bool, bool)>
+  <rule> := <(i64, i64, i64, i64)>
   <jumps> := <[(i64, i64)]:1,_>
 
   parse(line<string>) => rule<rule> :=
@@ -18,13 +19,13 @@ the conditional instruction.
     args := [n | n<i64> <- words]
     operands! := words_length? | 5 => args_length == 1 | 9 => args_length == 2 | * => false.
     sign := (words[4] == "+")? | true => 1i64 | * => -1i64.
-    (cut, left, right) := args?
-      | [*, y], words[8] == "<" => (y, true, false)
-      | [*, y] => (y + 1i64, false, true)
-      | * => (0i64, true, true).
-    rule := (sign, args[1], cut, left, right).
+    (cut, side) := args?
+      | [*, y], words[8] == "<" => (y, 1i64)
+      | [*, y] => (y + 1i64, -1i64)
+      | * => (0i64, 0i64).
+    rule := (sign, args[1], cut, side).
 
-  active(r<rule>, x<i64>) => <bool> := (x < r.3)? | true => r.4 | * => r.5.
+  active(r<rule>, x<i64>) => <bool> := (x < r.3)? | true => r.4 >= 0i64 | * => r.4 <= 0i64.
 
 Part 1
 ------
@@ -33,12 +34,10 @@ Run the instructions in order starting at the given item number.
 
   step(acc<i64>, r<rule>) => <i64> := active(r, acc)? | true => r.1 * acc + r.2 | * => acc.
 
-  rows := [line | line <- lines(@input/text), line_length > 0]
-  program := parse(rows)
+  program := parse([line | line <- lines(@input/text), line_length > 0])
   item := 2026i64
 
-  part-one := program_fold(item, step)
-  @output/line <- part-one<string>
+  @output/line <- (program_fold(item, step))<string>
 
 Part 2
 ------
@@ -58,18 +57,15 @@ the total weight on its left and subtract half the weight on its right.
 Split the count at the cut so the two sides can move independently.
 Reflection sends a jump at `p` to `t + 1 - p` and reverses its sign,
 since the jump separates the integers `p - 1` and `p`.
+Only add the two jumps at the split when they carry nonzero weight.
 
   spread(edges<jumps>, r<rule>) => next<jumps> :=
-    (s, t, cut, left, right) := r
+    (s, t, cut, side) := r
     offset := (s == 1i64)? | true => t | * => t + 1i64.
-    mass := (left, right)?
-      | (true, true) => 0i64
-      | (true, *) => before(edges, cut)
-      | * => -before(edges, cut).
-    moved := [(active(r, p)? | true => (s * p + offset, s * w) | * => (p, w)) | (p, w) <- edges, w != 0i64]
-    next := [moved (cut, mass) (s * cut + offset, -s * mass)].
+    mass := (side == 0i64)? | true => 0i64 | * => side * before(edges, cut).
+    moved := [(active(r, p)? | true => (s * p + offset, s * w) | * => (p, w)) | (p, w) <- edges]
+    split := [edge | edge <- [(cut, mass) (s * cut + offset, -s * mass)], mass != 0i64]
+    next := [moved split].
 
-  flat<jumps> := []
-  final := program_fold(flat, spread)
-  part-two := before(final, item + 1i64)
-  @output/line <- part-two<string>
+  final := program_fold([], spread)
+  @output/line <- (before(final, item + 1i64))<string>

@@ -1,6 +1,6 @@
 # Advent of Code 2026 community solution study
 
-The collected days contain **1,782 single-language posts across 98 languages**.
+The collected days contain **1,896 single-language posts across 99 languages**.
 
 ![Cumulative language frequency on a log scale](cumulative/language-frequency.png)
 
@@ -14,6 +14,7 @@ The collected days contain **1,782 single-language posts across 98 languages**.
 | [4](day-04/README.md) | 289 | 71 | 288 | — |
 | [5](day-05/README.md) | 269 | 68 | 267 | — |
 | [6](day-06/README.md) | 227 | 54 | 221 | — |
+| [7](day-07/README.md) | 114 | 41 | 114 | — |
 
 ## Collection and measurement
 

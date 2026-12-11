@@ -99,8 +99,11 @@ def language_aliases(tree):
 
 def links(body):
     urls=[]
-    for m in URL.findall(body):
-        s=unescape(m).replace(r'\_', '_').rstrip('.,;!:')
+    for match in URL.finditer(body):
+        label_start=body[max(0,match.start()-4):match.start()]
+        if label_start.endswith(('[','[*','[**','[***')) and body.startswith(('](https://','](http://'),match.end()):
+            continue
+        s=unescape(match[0]).replace(r'\_', '_').rstrip('.,;!:')
         depth=0
         for i,ch in enumerate(s):
             if ch=='(':
@@ -175,7 +178,10 @@ def kind(url):
         if len(parts)>=5 and parts[2]=='blob':
             if is_input(parts[-1]):
                 return 'input_skip'
-            if Path(parts[-1]).suffix.lower() in {'.png','.jpg','.gif','.webp','.md','.svg','.pdf'}:
+            suffix=Path(parts[-1]).suffix.lower()
+            if suffix in {'.png','.jpg','.jpeg','.gif','.webp'}:
+                return 'other_link'
+            if suffix in {'.md','.svg','.pdf'}:
                 return 'github_document'
             return 'github_file'
         if len(parts)>=4 and parts[2]=='tree':
@@ -188,6 +194,8 @@ def kind(url):
         return 'input_skip' if is_input(parts[-1]) else 'github_raw'
     if host=='gist.github.com':
         return 'gist'
+    if host=='git.bjornp.com' and ('/src/branch/' in u.path or '/src/commit/' in u.path):
+        return 'input_skip' if is_input(parts[-1].rstrip('~*')) else 'other_forge'
     if host in {'codeberg.org','gitlab.com','gitlab.fi.muni.cz','git.sr.ht','repo.or.cz','git.creativesolutionsoffice.de','code.hopium.club','forge.axfive.net'}:
         return 'other_forge'
     if host=='pastebin.com':

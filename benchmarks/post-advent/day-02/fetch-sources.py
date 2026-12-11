@@ -4,8 +4,11 @@ from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha1
 from html.parser import HTMLParser
 import json
+import os
 from pathlib import Path, PurePosixPath
 import re
+import subprocess
+from tempfile import TemporaryDirectory
 from urllib.parse import parse_qs, quote, unquote, urlencode, urljoin, urlsplit, urlunsplit
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
@@ -137,13 +140,66 @@ def source_paths(paths, prefix, year, day):
     return sorted(code or found)
 
 
+def git_sources(link, repository, ref, select_paths, source_url, *, documents=False):
+    # A partial bare fetch reads the linked revision without checking out any files.
+    env = {**os.environ, 'GIT_TERMINAL_PROMPT': '0'}
+    results = []
+    with TemporaryDirectory(prefix='aoc-source-') as directory:
+        git = ['git', '-C', directory, '-c', 'core.hooksPath=/dev/null', '-c', 'credential.helper=']
+
+        def run(*args, timeout=12):
+            return subprocess.run([*git, *args], env=env, check=True, capture_output=True,
+                                  timeout=timeout).stdout
+
+        run('init', '--bare', '--quiet')
+        run('remote', 'add', 'origin', repository)
+        run('config', 'remote.origin.promisor', 'true')
+        run('config', 'remote.origin.partialclonefilter', 'blob:none')
+        run('fetch', '--quiet', '--depth=1', '--no-tags', '--filter=blob:none', '--', 'origin', ref, timeout=25)
+        revision = run('rev-parse', 'FETCH_HEAD').decode().strip()
+        names = run('ls-tree', '-rz', '--name-only', revision)
+        if len(names) > TREE_LIMIT:
+            raise ValueError('Git tree exceeds the source listing size limit')
+        paths = select_paths(names.decode().rstrip('\0').split('\0'))
+        if not paths:
+            raise ValueError('No matching source file in the linked Git revision')
+        for path in paths:
+            name = PurePosixPath(path).name
+            url = source_url(revision, path)
+            spec = revision + ':' + path
+            try:
+                if int(run('cat-file', '-s', spec)) > SOURCE_LIMIT:
+                    raise ValueError('Source exceeds the file size limit')
+                data = run('show', spec)
+                if documents and name.lower().endswith(('.md', '.rst')):
+                    excerpts = snippets(link, text_source(data), url)
+                    if not excerpts:
+                        raise ValueError('Document contains no extractable code')
+                    results.extend(excerpts)
+                else:
+                    results.append(record(link, url, name, data, blob=True))
+            except (OSError, ValueError, subprocess.SubprocessError) as error:
+                results.append(dict(url=link['url'], error=f'{path}: {error}'))
+    return results
+
+
 def github_tree(link, repo, ref, prefix, year, day, suffix=None):
     url = f'https://api.github.com/repos/{repo}/git/trees/{quote(ref, safe="")}?recursive=1'
-    tree = get_json(url, TREE_LIMIT)
-    paths = [node['path'] for node in tree['tree'] if node['type'] == 'blob']
-    candidates = source_paths(paths, prefix, year, day)
-    if suffix:
-        candidates = [path for path in candidates if PurePosixPath(path).suffix.lower() == suffix]
+    def choose(paths):
+        candidates = source_paths(paths, prefix, year, day)
+        if suffix:
+            return [path for path in candidates if PurePosixPath(path).suffix.lower() == suffix]
+        return candidates
+
+    try:
+        tree = get_json(url, TREE_LIMIT)
+    except HTTPError as error:
+        if error.code not in {403, 429}:
+            raise
+        error.close()
+        return git_sources(link, f'https://github.com/{repo}.git', ref, choose,
+                           lambda revision, path: gh_raw(repo, revision + '/' + path), documents=True)
+    candidates = choose([node['path'] for node in tree['tree'] if node['type'] == 'blob'])
     if not candidates:
         raise ValueError(f'No matching Day {day} source file identified in repository tree')
     results = []
@@ -196,7 +252,15 @@ def get_github(link, year, day):
 
 def get_gist(link):
     gist_id = unquote(urlsplit(link['url']).path.strip('/')).split('/')[-1]
-    gist = get_json('https://api.github.com/gists/' + quote(gist_id, safe=''))
+    try:
+        gist = get_json('https://api.github.com/gists/' + quote(gist_id, safe=''))
+    except HTTPError as error:
+        if error.code not in {403, 429}:
+            raise
+        error.close()
+        return git_sources(link, f'https://gist.github.com/{gist_id}.git', 'HEAD',
+                           lambda paths: [path for path in paths if path and not is_input(PurePosixPath(path).name)],
+                           lambda revision, path: f'https://gist.github.com/{gist_id}/raw/{revision}/{quote(path, safe="")}')
     result = []
     for name, file in gist['files'].items():
         if is_input(name):
@@ -283,7 +347,7 @@ def fetch(link, year, day):
         if category == 'other_forge' and '/-/tree/' in link['url']:
             return gitlab_tree(link, year, day)
         return get_page(link)
-    except (OSError, ValueError, KeyError, TypeError) as error:
+    except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:
         return [dict(url=link['url'], error=str(error))]
 
 

@@ -52,10 +52,28 @@ def cases():
     powers = [2**i for i in reversed(range(56))]
     yield '\n'.join(f'acc = acc + {p} if acc < {ITEM + 1 - p}' for p in powers), (ITEM, 2**56)
 
+    # Exercise the signed parser at both ends of the two-block decimal path,
+    # including the long and non-ASCII whitespace fallbacks.
+    for width in range(7, 18):
+        value = '12345678901234567'[:width]
+        for sign, separator in [('+', ' '), ('-', '\u2003')]:
+            line = f'acc = acc + {sign}{value} if acc < +2027'.replace(' ', separator)
+            data = '\r\n' + line + '\r\n\r\n' + '    ' * 17 + 'acc = 4052 - acc'
+            yield data, reference(data)
+
+    # Consecutive unconditional operations keep the current row alive in
+    # the relative-coordinate solution. Vary the number between updates.
+    for gap in range(8):
+        steps = ['acc = acc + 1 if acc < 2027', *(['acc = 4052 - acc'] * gap),
+                 'acc = acc + -1 if acc > 2025', 'acc = 4050 - acc if acc < 2026']
+        data = '\n'.join(steps * 7)
+        yield data, reference(data)
+
     rng = Random(20261102)
-    for _ in range(60):
+    for i in range(90):
         rows = []
-        for _ in range(rng.randint(1, 15)):
+        size = rng.randint(1, 15) if i < 60 else rng.randint(32, 128)
+        for _ in range(size):
             x = rng.randint(-5000, 5000)
             expr = rng.choice([f'acc + {x}', f'{x} - acc'])
             y = rng.choice([rng.randint(-5000, 5000), ITEM - 1, ITEM, ITEM + 1])

@@ -34,7 +34,7 @@ Run the instructions in order starting at the given item number.
 
   step(acc<i64>, r<rule>) => <i64> := active(r, acc)? | true => r.1 * acc + r.2 | * => acc.
 
-  program := parse([line | line <- lines(@input/text), line_length > 0])
+  program := [parse(line) | line <- lines(@input/text), line != ""]
   item := 2026i64
 
   @output/line <- (program_fold(item, step))<string>
@@ -57,13 +57,17 @@ the total weight on its left and subtract half the weight on its right.
 Split the count at the cut so the two sides can move independently.
 Reflection sends a jump at `p` to `t + 1 - p` and reverses its sign,
 since the jump separates the integers `p - 1` and `p`.
-Only add the two jumps at the split when they carry nonzero weight.
+Choose translation or reflection once per instruction. A translation
+can keep each weight. Only add the two jumps at the split when they
+carry nonzero weight.
 
   spread(edges<jumps>, r<rule>) => next<jumps> :=
     (s, t, cut, side) := r
     offset := (s == 1i64)? | true => t | * => t + 1i64.
     mass := (side == 0i64)? | true => 0i64 | * => side * before(edges, cut).
-    moved := [(active(r, p)? | true => (s * p + offset, s * w) | * => (p, w)) | (p, w) <- edges]
+    moved := (s == 1i64)?
+      | true => [(p + (active(r, p)? | true => t | * => 0i64), w) | (p, w) <- edges]
+      | * => [(active(r, p)? | true => (offset - p, -w) | * => (p, w)) | (p, w) <- edges].
     split := [edge | edge <- [(cut, mass) (s * cut + offset, -s * mass)], mass != 0i64]
     next := [moved split].
 

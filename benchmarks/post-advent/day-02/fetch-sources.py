@@ -6,7 +6,7 @@ from html.parser import HTMLParser
 import json
 from pathlib import Path, PurePosixPath
 import re
-from urllib.parse import quote, unquote, urlencode, urljoin, urlsplit, urlunsplit
+from urllib.parse import parse_qs, quote, unquote, urlencode, urljoin, urlsplit, urlunsplit
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
@@ -112,7 +112,7 @@ def gh_file(link, repo, path):
 
 
 def source_paths(paths, prefix, year, day):
-    corner = re.compile(rf'(?<![a-z0-9])(?:day[-_ ]*|d[-_ ]*|aoc[-_ ]*|puzzle[-_ ]*)?0*{day}(?!\d)', re.I)
+    corner = re.compile(rf'(?<![a-z0-9])(?:day[-_ ]*|[dq][-_ ]*|aoc[-_ ]*|puzzle[-_ ]*)?0*{day}(?!\d)', re.I)
     year_pattern = re.compile(r'(?<!\d)(20\d{2})(?!\d)')
     scoped = []
     for path in paths:
@@ -178,6 +178,14 @@ def get_github(link, year, day):
     if len(parts) == 2 or (len(parts) >= 4 and parts[2] == 'tree'):
         ref, prefix = (parts[3], '/'.join(parts[4:])) if len(parts) >= 4 else ('HEAD', '')
         return github_tree(link, repo, ref, prefix, year, day)
+    if len(parts) >= 4 and parts[2] == 'pull' and parts[3].isdigit():
+        endpoint = f'https://api.github.com/repos/{repo}/pulls/{parts[3]}'
+        files = get_json(endpoint + '/files?per_page=100')
+        paths = source_paths([file['filename'] for file in files if file['status'] != 'removed'], '', year, day)
+        if paths:
+            head = get_json(endpoint)['head']
+            return [entry for path in paths
+                    for entry in gh_file(link, head['repo']['full_name'], head['sha'] + '/' + path)]
     if len(parts) >= 4 and parts[2] == 'commit':
         commit = get_json(f'https://api.github.com/repos/{repo}/commits/{quote(parts[3], safe="")}')
         paths = source_paths([f['filename'] for f in commit.get('files', []) if f['status'] != 'removed'], '', year, day)
@@ -240,6 +248,15 @@ def get_page(link):
         raise ValueError('Public spreadsheet formula source needs a separate capture')
     if u.hostname == 'pastebin.com':
         url = 'https://pastebin.com/raw/' + u.path.strip('/').removeprefix('raw/')
+    elif u.hostname == 'ideone.com':
+        url = 'https://ideone.com/plain/' + u.path.strip('/').removeprefix('plain/')
+    elif u.hostname == 'zigbin.io':
+        url = 'https://zigbin.io/raw/' + u.path.strip('/').removeprefix('raw/')
+    elif u.hostname in {'easylang.online', 'easylang.com'} and re.fullmatch(r'/aoc/\d{2}/?', u.path):
+        day = parse_qs(u.query).get('day', [''])[0]
+        url = forge_url(u)
+        if re.fullmatch(r'0?[1-9]|1\d|2[0-5]', day):
+            url = urlunsplit((u.scheme, u.netloc, u.path.rstrip('/') + f'/{int(day)}.el', '', ''))
     elif u.hostname == 'pastey.gg':
         url = f'{u.scheme}://{u.netloc}/raw/{u.path.strip("/")}'
     else:

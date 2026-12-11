@@ -39,10 +39,11 @@ def norm(s):
         return 'Lean 4'
     if re.fullmatch(r'(?:x86_64|aarch64|arm64|risc[- ]?v)\s+(?:asm|assembly)', n):
         return 'Assembly'
-    if n in {'js', 'csharp/c#', 'f#/fsharp', 'shell, bash', 'golfed m4', 'mfour'}:
+    if n in {'js', 'csharp/c#', 'f#/fsharp', 'shell, bash', 'golfed m4', 'mfour', '(cursed) haskell'}:
         return {
             'js': 'JavaScript', 'csharp/c#': 'C#', 'f#/fsharp': 'F#',
             'shell, bash': 'Bash', 'golfed m4': 'm4', 'mfour': 'm4',
+            '(cursed) haskell': 'Haskell',
         }[n]
     for starts,l in [
         (('python','cpython','pypy'),'Python'),(('javascript','node js'),'JavaScript'),
@@ -52,7 +53,7 @@ def norm(s):
         (('emacs lisp','elisp'),'Emacs Lisp'),(('common lisp',),'Common Lisp'),
         (('bash',),'Bash'),(('unix/linux','shell','posix shell'),'Shell'),
         (('smalltalk',),'Smalltalk'),(('ngn/k',),'K'),
-        (('wolfram','mathematica'),'Wolfram Language'),(('powershell','pwsh'),'PowerShell'),
+        (('wolfram','the wolfram','mathematica'),'Wolfram Language'),(('powershell','pwsh'),'PowerShell'),
         (('rust',),'Rust'),(('nim',),'Nim'),(('pascal','free pascal'),'Pascal'),
         (('perl',),'Perl'),(('go/','golang'),'Go'),(('vim',),'Vim'),(('lua',),'Lua'),
         (('swiprolog','swi-prolog','swi prolog','prolog'),'Prolog'),
@@ -70,6 +71,7 @@ def posted_tags(body):
 
 
 def tag_languages(tag):
+    tag=re.sub(r'\s*\+\s*manual effort$', '', tag, flags=re.I)
     lower=tag.casefold()
     if lower == 'go/arm64 asm':
         return ['Go', 'Assembly']
@@ -180,7 +182,7 @@ def kind(url):
             return 'github_directory'
         if len(parts)==2:
             return 'github_repo'
-        if parts[2] in {'wiki','commit'}:
+        if parts[2] in {'wiki','commit','pull'}:
             return 'github_document'
     if host in {'raw.githubusercontent.com','gist.githubusercontent.com'}:
         return 'input_skip' if is_input(parts[-1]) else 'github_raw'
@@ -195,7 +197,7 @@ def kind(url):
                 'adamcrussell.livejournal.com','blog.rroessler.io','pietroppeter.github.io',
                 'work.njae.me.uk','kbielefe.github.io','aoc2026.knollfear.com','josiah.win',
                 'advent-of-code.xavd.id','pastey.gg','scratch.mit.edu',
-                'p.0w.is','pastes.io','spongebin.dev','timfennis.github.io'}:
+                'p.0w.is','pastes.io','spongebin.dev','timfennis.github.io','ideone.com','zigbin.io'}:
         return 'source_page'
     if host and host.endswith('reddit.com') and '/comments/' in u.path:
         return 'related_comment'

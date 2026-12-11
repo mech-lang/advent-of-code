@@ -2,15 +2,20 @@
 
 The `2026` branch contains this year's solutions. Start future years from `main`.
 
-| Day | Solutions | Timing records |
+Use the [pinned v0.4 compiler and standard library](https://github.com/mech-lang/mech/tree/8ed06da48bd24fc48f59160cb71000b6f9d68f2d) for these sources. Historical benchmark reports identify the revisions they measured.
+
+| Day | Solutions | Timings and checks |
 | --- | --- | --- |
-| 1 | [Raw Mech](day-01/both.mec) · [Library Mech](day-01/library-both.mec) | [Day 1](day-01/benchmarks) |
+| 1 | [Raw Mech](day-01/both.mec) · [Library Mech](day-01/library-both.mec) · [Thin histogram](day-01/library-thin.mec) | [Day 1](day-01/benchmarks) |
 | 2 | [Part 1](day-02/part1.mec) · [Part 2](day-02/part2.mec) | [Day 2](day-02/benchmarks) |
 | 3 | [Part 1](day-03/part1.mec) · [Part 2](day-03/part2.mec) | [Day 3](day-03/benchmarks) |
 | 4 | [Both parts](day-04/compact.mec) · [Part 1](day-04/part1.mec) · [Part 2](day-04/part2.mec) | [Day 4](day-04/benchmarks) |
 | 5 | [Both parts](day-05/both.mec) · [Thin AOT entry](day-05/fast.mec) | [Day 5](day-05/benchmarks) |
-| 6 | [Part 1](day-06/part1.mec) · [Part 2](day-06/part2.mec) · [Thin AOT entry](day-06/fast.mec) | [Day 6](day-06/benchmarks) |
+| 6 | [Part 1](day-06/part1.mec) · [Part 2](day-06/part2.mec) · [Thin AOT entry](day-06/fast.mec) · [Both parts](day-06/wiring.mec) | [Day 6](day-06/benchmarks) |
+| 7 | [Part 1](day-07/part1.mec) · [Compact Part 1](day-07/compact.mec) · [Both parts](day-07/part2.mec) | [Day 7](day-07/benchmarks) |
 | 8 | [Both parts](day-08/both.mec) · [Part 1](day-08/part1.mec) · [Part 2](day-08/part2.mec) | [Day 8](day-08/benchmarks) |
+| 9 | [Both parts](day-09/compact.mec) · [Grid](day-09/grid.mec) · [Map](day-09/map.mec) · [Circuit search](day-09/circuit.mec) | [Verification](day-09/README.md) |
+| 10 | [Both parts](day-10/compact.mec) · [Generic A*](day-10/generic.mec) · [Library guide](day-10/library) | [Execution and compile times](day-10/benchmarks) |
 
 [All timing reports and raw samples](benchmarks/README.md) · [Posted solution comparisons for Days 1–4](benchmarks/reddit-frontier.md)
 
@@ -30,18 +35,30 @@ three least frequent IDs. The input must contain at least three distinct IDs.
 
 On the supplied input, the reverse slice returns `[384, 250, 382]`. Both programs printed the two answers above in the interpreter, JIT and managed AOT. The raw standalone executable also produced both lines with only stdin. [Two-part verification](day-01/two-part-checks.json)
 
-All four programs read stdin through EOF. The declaration
+All Day 1 programs read stdin through EOF. The declaration
 `keys<[u64?]> := text/lines(@input/text)` parses one unsigned decimal ID per
 line. A malformed or out-of-range line becomes `_` and is skipped when counting.
 `007` and `7` count as the same ID, and zero is a valid ID. The multiplications use checked `u64` arithmetic. Equal counts are ordered by increasing numeric ID.
-The two-part programs select the first three IDs with `ranked[1..=3]` and the last three with `ranked[-1..=-3]`. The latter reads from the end of the ranking toward the front, including both endpoints. Neither cutoff splits a tie in the published example or supplied puzzle input.
+The raw and table-based two-part programs select the first three IDs with `ranked[1..=3]` and the last three with `ranked[-1..=-3]`. The latter reads from the end of the ranking toward the front, including both endpoints. Neither cutoff splits a tie in the published example or supplied puzzle input.
 
 Raw Mech converts the valid IDs to a set. The declaration `bins<[u64]> := unique`
 materializes its members as a row in ascending numeric order, including an empty row for an empty set. The library version
 converts valid IDs to decimal strings because `map/histogram` currently takes
 string keys. It converts the distinct labels back to numbers before ranking them.
-All four programs rank the inventory with `inventory_sort-indices([(.count, :desc), (.id, :asc)])`.
+The raw and table-based library programs rank the inventory with `inventory_sort-indices([(.count, :desc), (.id, :asc)])`.
 Each pair names a column and its direction.
+
+The [standalone histogram entry](day-01/library-thin.mec) uses the same
+`map/histogram` operation. It sorts the IDs numerically first, then uses
+a stable descending sort of their counts to preserve the tie break. This
+version targets thin AOT. The interpreter and managed host use the
+table-based [library entry](day-01/library-both.mec).
+
+Run [the histogram checks](day-01/verify-library.py) with
+`python3 day-01/verify-library.py --mech "$MECH_SOURCE/target/release/mech"`.
+Use `--thin PATH` to check the standalone histogram executable and
+`--input PATH` to include your own puzzle file. The cases cover numeric
+ties, leading zeroes, invalid IDs and unsigned overflow during parsing.
 
 Filtered `u64` set comprehensions return a set directly. For example, `{id | id <- [1u64 3u64], id == 2u64}` returns an empty set.
 
@@ -103,7 +120,7 @@ solution="$PWD/day-01/both.mec"
 
 This runs both parts. Set `solution="$PWD/day-01/library-both.mec"` for the histogram version or `solution="$PWD/day-01/raw.mec"` for Part 1 alone. Redirect `day-01/input.txt` to solve your own input.
 
-To run both parts as a standalone binary, build the raw solver once and pass the puzzle input on stdin.
+To run both parts as a standalone binary, build the raw solver once and pass the puzzle input on stdin. Substitute `day-01/library-thin.mec` for the histogram implementation.
 
 ```sh
 "$MECH_SOURCE/target/release/mech" build --offline --backend cranelift --host thin \
@@ -1178,3 +1195,50 @@ Part 2 measures each anchor and the target from two adjacent corners. The
 sum and difference of those distances give the two grid axes. The solver
 uses the three supplied anchors to transform the target into the requested
 coordinates. [Part 2 in Mech](day-06/part2.mec)
+
+
+## Day 7
+
+Both solvers scan manuals of up to 16 rules in input order. On larger
+inputs, Part 1 indexes instructions by name and Compact Part 1 finds rules
+directly in the text. Both print `10185,13797` for the example.
+[Indexed Mech](day-07/part1.mec) · [Compact Mech](day-07/compact.mec) · [Thin AOT timings](day-07/benchmarks/thin-aot-optimized.md)
+
+Build with the v0.4 compiler that supports dynamic string-keyed maps and
+floating-point output in thin AOT.
+
+```sh
+mkdir -p target/day-07
+for solver in part1 compact; do
+  RUSTUP_TOOLCHAIN=1.98.0 "$MECH_SOURCE/target/release/mech" build \
+    --backend cranelift --host thin --offline --workspace-root "$MECH_SOURCE" \
+    --config day-07/run.mcfg --out "target/day-07/$solver" "day-07/$solver.mec"
+done
+./target/day-07/compact < day-07/example.txt
+```
+
+The [build configuration](day-07/run.mcfg) binds the stdin and stdout grants
+and sets the work limits to unlimited. Each executable reads the instructions
+from stdin at runtime.
+
+### Both parts
+
+Each instruction contributes one row to the coefficient matrix `A`. The
+solver builds those rows from the subject and reference indicators, with the
+subject coefficients applied by broadcasting. It selects the `SHOVEL` and
+`X` columns and solves `(A Aᵀ) W = A[:, targets]` with both columns at once.
+It checks the residual against the two unit columns and prints the
+coordinates of `SHOVEL` followed by the coordinates of `X`.
+[Combined source](day-07/part2.mec)
+
+The combined solver expects instructions for both targets. The published example only defines `SHOVEL`. For a small two-target check, append `X is +1,-1 from SHOVEL` to the example. The two answers are `10185,13797` and `10186,13796`.
+
+Build it with the v0.4 thin AOT compiler and the Day 7 stdin and stdout grants.
+
+```sh
+mkdir -p target/day-07
+RUSTUP_TOOLCHAIN=1.98.0 "$MECH_SOURCE/target/release/mech" build \
+  --backend cranelift --host thin --offline --workspace-root "$MECH_SOURCE" \
+  --config day-07/run.mcfg --out target/day-07/part2 day-07/part2.mec
+./target/day-07/part2 < day-07/input.txt
+```

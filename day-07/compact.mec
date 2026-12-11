@@ -1,0 +1,104 @@
+Advent of Code 2026: Day 7
+=========================
++> text/*
++> number/parse-u64
++> map/*
++> @input := cli/stdin
++> @output := cli/stdout
+=========================
+
+  <point> := <(f64,f64)>
+  <positions> := <{string:point}>
+  <instructions> := <{string:string}>
+
+  signed(word<string>) => n<f64> :=
+    first := word[1]
+    start<u64> := (first == "-" ∨ first == "+")? | true => 2 | false => 1.
+    magnitude := parse-u64(word[start..=word_length])
+    n := (first == "-" ∧ magnitude != 0)? | true => -(magnitude<f64>) | false => magnitude<f64>.
+
+  coordinates(word<string>) => p<point> :=
+    xy := split(replace(word, ",", " "))
+    p := (signed(xy[1]), signed(xy[2])).
+
+  combine(a<point>, b<point>, divisor<f64>) => p<point> :=
+    p := ((a.1 + b.1) / divisor, (a.2 + b.2) / divisor).
+
+  raw-rows := lines(@input/text)
+  small := raw-rows_length <= 16
+  scan-rows := small? | true => raw-rows | false => lines("").
+  rows := [pair | line <- scan-rows, pair<(string,string)> <- [split-once(line, " is ")]]
+  input := small? | true => "" | false => ("\n" + @input/text).
+
+  <step> := <(bool,string,point)>
+
+  finish(p<point>) => result<step> :=
+    result := (true, "", p).
+
+  visit(name<string>) => result<step> :=
+    result := (false, name, (0,0)).
+
+  wait-between(left<string>, right<string>, known<positions>) => result<step> :=
+    result := contains-key(known, left)?
+      | false => visit(left)
+      | true => after-left(known{left}, right, known).
+
+  after-left(left<point>, right<string>, known<positions>) => result<step> :=
+    result := contains-key(known, right)?
+      | false => visit(right)
+      | true => finish(combine(left, known{right}, 2)).
+
+  initialize(fields<[string]>, known<positions>) => result<step> :=
+    result := fields[1]?
+      | "at" => finish(coordinates(fields[2]))
+      | "between" => wait-between(fields[2], fields[4], known)
+      | * => (contains-key(known, fields[3])?
+          | true => finish(combine(known{fields[3]}, coordinates(fields[1]), 1))
+          | false => visit(fields[3]).).
+
+  resume(fields<[string]>, value<point>, known<positions>) => result<step> :=
+    result := fields[1]?
+      | "between" => after-left(known{fields[2]}, fields[4], known)
+      | * => finish(combine(value, coordinates(fields[1]), 1)).
+
+  resolve(name<string>, returning<bool>, value<point>, parents<instructions>, known<positions>) => p<point> :=
+    rule := (split-once(input, "\n" + name + " is "))?
+      | pair<(string,string)> => lines(pair.2)[1]
+      | * => "".
+    fields := split(rule)
+    (ready, next, result) := returning?
+      | true => resume(fields, value, known)
+      | false => initialize(fields, known).
+    acyclic! := ready? | true => true | false => next != "SHOVEL" ∧ ¬contains-key(parents, next).
+    p := (ready, name == "SHOVEL")?
+      | (true, true) => result
+      | (true, false) => resolve(parents{name}, true, result, parents, insert(known, name, result))
+      | (false, *) => resolve(next, false, (0,0), insert(parents, next, name), known).
+
+  candidate(row<(string,string)>, known<positions>) => result<(bool,point)> :=
+    result := contains-key(known, row.1)?
+      | true => (false, (0,0))
+      | false => inspect(row.2, known).
+
+  inspect(rule<string>, known<positions>) => result<(bool,point)> :=
+    fields := split(rule)
+    (ready, next, value) := initialize(fields, known)
+    result := (ready, value).
+
+  scan(i<u64>, skipped<u64>, known<positions>) => p<point> :=
+    row := rows[i]
+    next := (i == rows_length)? | true => 1 | false => i + 1.
+    (ready, value) := candidate(row, known)
+    p := (ready, row.1 == "SHOVEL", skipped < rows_length)?
+      | (true, true, *) => value
+      | (true, false, *) => scan(next, 0, insert(known, row.1, value))
+      | (false, *, true) => scan(next, skipped + 1, known)
+      | * => known{"SHOVEL"}.
+
+  known<positions> := new()
+  parents<instructions> := new()
+  result := small?
+    | true => scan(1, 0, known)
+    | false => resolve("SHOVEL", false, (0,0), parents, known).
+  (x, y) := result
+  @output/line <- x<string> + "," + y<string>

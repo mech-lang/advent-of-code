@@ -1,0 +1,51 @@
+Advent of Code 2026: Day 6
+=========================
++> graph
++> text/*
++> number/*
++> math/sqrt
++> @input := cli/stdin
++> @output := cli/stdout
+=========================
+
+  rows := [pair | line <- lines(@input/text), pair<(string,string)> <- [split-once(line, "-")]]
+  wires := [(a, b) | (left, tail) <- rows, a := parse-u64(left), field <- split(replace(tail, ",", " ")), b := parse-u64(field)]
+  wiring := graph/edge-index/undirected(wires)
+  degrees := wiring_degrees
+
+Part 1
+------
+
+  centers<[u64]> := wiring_farthest({id | (id, degree) <- degrees, degree < 4})
+  center := centers[1]
+  @output/line <- center<string>
+
+Part 2
+------
+
+  corners := [id | (id, degree) <- degrees, degree == 2]
+  n := degrees_length
+  span<u64> := sqrt(n<f64>) - 1
+
+  anchors<[u64]> := [1 2 3 2026]
+  probes := {id | id <- anchors} ∪ {id | id <- corners}
+  left := wiring_distances(corners[1], probes)
+  adjacent := [id | (id, d) <- left, d == span, corner <- corners, id == corner]
+  right := wiring_distances(adjacent[1], probes)
+  positions := [(x<i64>, y<i64>) | id <- anchors, (a, x) <- left, a == id, (b, y) <- right, b == id]
+  origin := positions[1]
+  offsets := [(p.1 - origin.1, p.2 - origin.2) | p <- positions]
+
+  area(a<(i64,i64)>, b<(i64,i64)>) => cross<i64> :=
+    cross := a.1 * b.2 - a.2 * b.1.
+
+  determinant := area(offsets[2], offsets[3])
+  toward-two := area(offsets[4], offsets[3])
+  toward-three := area(offsets[2], offsets[4])
+
+  orient(first<i64>, second<i64>, third<i64>) => value<i64> :=
+    value := first + ((second - first) * toward-two + (third - first) * toward-three) / determinant.
+
+  x := orient(47, 29, 56)
+  y := orient(30, 59, 35)
+  @output/line <- x<string> + "," + y<string>

@@ -1,0 +1,120 @@
+Advent of Code 2026: Day 6
+=========================
++> graph/neighbors-of
++> text/*
++> number/parse-u64
++> math/sqrt
++> @input := cli/stdin
++> @output := cli/stdout
+=========================
+
+  rows := [pair | line <- lines(@input/text), pair<(string,string)> <- [split-once(line, "-")]]
+  wires := [(a, b) | (left, tail) <- rows, a := parse-u64(left), field <- split(replace(tail, ",", " ")), b := parse-u64(field)]
+
+  links := {parse-u64(a) | (a, tail) <- rows} ∪ {b | (a, b) <- wires}
+  count := links_size
+  side<u64> := sqrt(count<f64>) - 1
+
+  around(light<u64>) => adjacent<{u64}> :=
+    adjacent := neighbors-of(wires, light).
+
+  corner-set := {light | light <- links, adjacent := around(light), adjacent_size < 3}
+  corners<[u64]> := corner-set
+
+Follow the boundary from a corner. Each step picks the next light with
+fewer than four neighbors.
+
+  degree-at(light<u64>) => degree<u64> :=
+    adjacent := around(light)
+    degree := adjacent_size.
+
+  boundary-step(previous<u64>, here<u64>) => light<u64> :=
+    adjacent := around(here)
+    next := [id | id <- adjacent, id != previous, degree-at(id) < 4]
+    light := next[1].
+
+  perimeter := 4 * side
+
+  boundary-walk(previous<u64>, here<u64>, at<u64>, path<[u64]>) => result<[u64]> :=
+    ~written := path
+    written[at] = here
+    result := (at == perimeter)?
+      | true => written
+      | false => boundary-walk(here, boundary-step(previous, here), at + 1, written).
+
+  corner := corners[1]
+  blank := [0u64 | at <- 1..=perimeter]
+  boundary := boundary-walk(corner, corner, 1, blank)
+
+Walk straight until reaching the boundary. A turn shares another neighbor
+with the preceding light, while a straight step shares only the current light.
+
+  keeps-heading(back<{u64}>, here<u64>, candidate<u64>) => good<bool> :=
+    other := around(candidate)
+    turns := [1 | a <- back, a != here, b <- other, a == b]_length
+    good := turns == 0.
+
+  straight(previous<u64>, here<u64>) => next<u64> :=
+    adjacent := around(here)
+    back := around(previous)
+    choices := [id | id <- adjacent, id != previous, keeps-heading(back, here, id)]
+    next := choices[1].
+
+  shore(previous<u64>, here<u64>, distance<u64>) => hit<(u64,u64)> :=
+    hit := (degree-at(here) < 4)?
+      | true => (here, distance)
+      | false => shore(here, straight(previous, here), distance + 1).
+
+  landing(light<u64>) => hit<(u64,u64)> :=
+    adjacent := around(light)
+    options := [id | id <- adjacent]
+    hit := (adjacent_size < 4)?
+      | true => (light, 0u64)
+      | false => shore(light, options[1], 1).
+
+  interior(previous<u64>, here<u64>, remaining<u64>) => light<u64> :=
+    light := (remaining == 0)?
+      | true => here
+      | false => interior(here, straight(previous, here), remaining - 1).
+
+Use the boundary position and the distance walked from it to recover local
+coordinates.
+
+  coordinates(position<u64>, depth<u64>) => point<(i64,i64)> :=
+    p := position - 1
+    local := (p < side, p < 2 * side, p < 3 * side)?
+      | (true, *, *) => (p, depth)
+      | (false, true, *) => (side - depth, p - side)
+      | (false, false, true) => (3 * side - p, side - depth)
+      | * => (depth, 4 * side - p).
+    (x, y) := local
+    point := (x<i64>, y<i64>).
+
+  anchors := [1u64 2u64 3u64 2026u64]
+  landings := [landing(id) | id <- anchors]
+  positions := [coordinates(i, hit.2) | hit <- landings, i <- 1..=perimeter, boundary[i] == hit.1]
+
+  halfway := side / 2
+  top := boundary[halfway + 1]
+  top-neighbors := around(top)
+  first-interior := [id | id <- top-neighbors, degree-at(id) == 4]
+  center := interior(top, first-interior[1], halfway - 1)
+Use the three anchor coordinates to orient the grid.
+
+  origin := positions[1]
+  offsets := [(p.1 - origin.1, p.2 - origin.2) | p <- positions]
+
+  area(a<(i64,i64)>, b<(i64,i64)>) => cross<i64> :=
+    cross := a.1 * b.2 - a.2 * b.1.
+
+  determinant := area(offsets[2], offsets[3])
+  toward-two := area(offsets[4], offsets[3])
+  toward-three := area(offsets[2], offsets[4])
+
+  orient(first<i64>, second<i64>, third<i64>) => value<i64> :=
+    value := first + ((second - first) * toward-two + (third - first) * toward-three) / determinant.
+
+  x := orient(47, 29, 56)
+  y := orient(30, 59, 35)
+  @output/line <- center<string>
+  @output/line <- x<string> + "," + y<string>

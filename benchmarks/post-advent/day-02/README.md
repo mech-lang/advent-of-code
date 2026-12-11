@@ -46,7 +46,7 @@ The archive contains **644 comments**, including **388 top-level posts** and **2
 | Crystal | 2 | 2 | 3 |
 | Factor | 2 | 2 | 2 |
 | J | 2 | 2 | 2 |
-| Lean | 2 | 2 | 6 |
+| Lean 4 | 2 | 2 | 6 |
 | Lua | 2 | 2 | 2 |
 | m4 | 2 | 2 | 3 |
 | PHP | 2 | 2 | 3 |

@@ -17,7 +17,7 @@ LANGS={
  'Ada':'ada','APL':'apl','Assembly':'s','Bash':'sh','Batchfile':'bat','Dart':'dart','C':'c','C#':'cs','C++':'cpp','Clojure':'clj',
  'COBOL':'cob','Common Lisp':'lisp','Crystal':'cr','D':'d','Elixir':'exs','Emacs Lisp':'el',
  'F#':'fs','Factor':'factor','Forth':'fs','Fortran':'f90','Gleam':'gleam','Go':'go','Haskell':'hs',
- 'J':'ijs','Java':'java','JavaScript':'js','Julia':'jl','K':'k','Kotlin':'kt','Lean':'lean','Lisp':'lisp',
+ 'J':'ijs','Java':'java','JavaScript':'js','Julia':'jl','K':'k','Kotlin':'kt','Lean 4':'lean','Lisp':'lisp',
  'Lua':'lua','Nim':'nim','OCaml':'ml','Odin':'odin','Pascal':'pas','Perl':'pl','PHP':'php',
  'PowerShell':'ps1','Prolog':'pl','Python':'py','R':'r','Racket':'rkt','Raku':'raku','Roc':'roc',
  'Ruby':'rb','Rust':'rs','Scala':'scala','Scheme':'scm','Shell':'sh','SQL':'sql','Swift':'swift',
@@ -35,6 +35,8 @@ URL=re.compile(r'https?://[^\s<>\]"'+chr(96)+r']+')
 def norm(s):
     raw=s.replace(r'\_', '_').strip(' \\*_')
     n=raw.casefold()
+    if re.fullmatch(r'lean(?:[ -]*v?4(?:\.\d+)*)?', n):
+        return 'Lean 4'
     if re.fullmatch(r'(?:x86_64|aarch64|arm64|risc[- ]?v)\s+(?:asm|assembly)', n):
         return 'Assembly'
     if n in {'js', 'csharp/c#', 'f#/fsharp', 'shell, bash', 'golfed m4', 'mfour'}:
@@ -44,7 +46,7 @@ def norm(s):
         }[n]
     for starts,l in [
         (('python','cpython','pypy'),'Python'),(('javascript','node js'),'JavaScript'),
-        (('typescript','ts'),'TypeScript'),(('dyalog','apl'),'APL'),
+        (('typescript','typescriot','ts'),'TypeScript'),(('dyalog','apl'),'APL'),
         (('c++','cpp'),'C++'),(('csharp','c sharp'),'C#'),(('kotlin',),'Kotlin'),(('ocaml',),'OCaml'),
         (('scheme','guile scheme'),'Scheme'),(('swift',),'Swift'),(('scala',),'Scala'),
         (('emacs lisp','elisp'),'Emacs Lisp'),(('common lisp',),'Common Lisp'),
@@ -53,7 +55,7 @@ def norm(s):
         (('wolfram','mathematica'),'Wolfram Language'),(('powershell','pwsh'),'PowerShell'),
         (('rust',),'Rust'),(('nim',),'Nim'),(('pascal','free pascal'),'Pascal'),
         (('perl',),'Perl'),(('go/','golang'),'Go'),(('vim',),'Vim'),(('lua',),'Lua'),
-        (('swiprolog','swi-prolog','prolog'),'Prolog'),
+        (('swiprolog','swi-prolog','swi prolog','prolog'),'Prolog'),
         (('postgresql','oracle sql','mysql','databricks sql','duckdb sql','sqlite','sql','single-statement sql'),'SQL'),
         (('libre office calc','libreoffice calc'),'Excel'),
         (('google sheets',),'Excel'),(('excel','microsoft excel','ms excel'),'Excel'),

@@ -4,7 +4,7 @@ The archive contains **491 comments**, including **301 top-level posts** and **1
 
 ## Language counts
 
-**289** top-level posts identify one grouped language. They cover **72** languages. The count excludes **2** posts with tags naming multiple languages and **10** posts without a usable language tag. Case, version, and tooling variants share a language label. Excel includes Google Sheets and LibreOffice Calc. [Static chart](language-frequency.png) · [Grouped counts](language-counts.csv) · [Original tags](literal-tag-counts.csv)
+**289** top-level posts identify one grouped language. They cover **71** languages. The count excludes **2** posts with tags naming multiple languages and **10** posts without a usable language tag. Case, version, and tooling variants share a language label. Excel includes Google Sheets and LibreOffice Calc. [Static chart](language-frequency.png) · [Grouped counts](language-counts.csv) · [Original tags](literal-tag-counts.csv)
 
 | Language | Tagged posts | Posts with source | Files and snippets |
 | --- | ---: | ---: | ---: |
@@ -39,6 +39,7 @@ The archive contains **491 comments**, including **301 top-level posts** and **1
 | Factor | 2 | 2 | 4 |
 | Gleam | 2 | 2 | 2 |
 | Goal | 2 | 2 | 2 |
+| Lean 4 | 2 | 2 | 5 |
 | Lua | 2 | 2 | 2 |
 | Nim | 2 | 2 | 3 |
 | OCaml | 2 | 2 | 2 |
@@ -65,8 +66,6 @@ The archive contains **491 comments**, including **301 top-level posts** and **1
 | Intcode | 1 | 1 | 3 |
 | Jou | 1 | 1 | 1 |
 | jq | 1 | 1 | 1 |
-| Lean | 1 | 1 | 4 |
-| Lean4 | 1 | 1 | 1 |
 | Lisp | 1 | 1 | 1 |
 | Lobster | 1 | 1 | 1 |
 | m4 | 1 | 1 | 1 |

@@ -27,7 +27,7 @@
 | `Google Sheets` | 3 | Excel |
 | `JavaScript` | 3 | JavaScript |
 | `Julia` | 3 | Julia |
-| `Lean` | 3 | Lean |
+| `Lean` | 3 | Lean 4 |
 | `Perl` | 3 | Perl |
 | `PHP` | 3 | PHP |
 | `PowerShell` | 3 | PowerShell |

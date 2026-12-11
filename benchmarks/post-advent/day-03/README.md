@@ -39,7 +39,7 @@ The archive contains **454 comments**, including **305 top-level posts** and **1
 | Elle | 2 | 2 | 4 |
 | Excel | 2 | 2 | 2 |
 | Goal | 2 | 2 | 3 |
-| Lean | 2 | 2 | 6 |
+| Lean 4 | 2 | 2 | 6 |
 | m4 | 2 | 2 | 2 |
 | Mojo | 2 | 2 | 3 |
 | Nim | 2 | 2 | 3 |

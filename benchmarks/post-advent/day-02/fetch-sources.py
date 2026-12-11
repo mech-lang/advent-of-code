@@ -239,7 +239,7 @@ def get_page(link):
     if u.hostname == 'docs.google.com':
         raise ValueError('Public spreadsheet formula source needs a separate capture')
     if u.hostname == 'pastebin.com':
-        url = 'https://pastebin.com/raw/' + u.path.strip('/')
+        url = 'https://pastebin.com/raw/' + u.path.strip('/').removeprefix('raw/')
     elif u.hostname == 'pastey.gg':
         url = f'{u.scheme}://{u.netloc}/raw/{u.path.strip("/")}'
     else:

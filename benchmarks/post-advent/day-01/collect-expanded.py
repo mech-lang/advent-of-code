@@ -20,7 +20,7 @@ LANGS={
  'Ada':'ada','APL':'apl','Assembly':'s','Bash':'sh','C':'c','C#':'cs','C++':'cpp','Clojure':'clj',
  'COBOL':'cob','Common Lisp':'lisp','Crystal':'cr','D':'d','Elixir':'exs','Emacs Lisp':'el',
  'F#':'fs','Factor':'factor','Forth':'fs','Fortran':'f90','Gleam':'gleam','Go':'go','Haskell':'hs',
- 'J':'ijs','Java':'java','JavaScript':'js','Julia':'jl','K':'k','Kotlin':'kt','Lean':'lean','Lisp':'lisp',
+ 'J':'ijs','Java':'java','JavaScript':'js','Julia':'jl','K':'k','Kotlin':'kt','Lean 4':'lean','Lisp':'lisp',
  'Lua':'lua','Nim':'nim','OCaml':'ml','Odin':'odin','Pascal':'pas','Perl':'pl','PHP':'php',
  'PowerShell':'ps1','Prolog':'pl','Python':'py','R':'r','Racket':'rkt','Raku':'raku','Roc':'roc',
  'Ruby':'rb','Rust':'rs','Scala':'scala','Scheme':'scm','Shell':'sh','SQL':'sql','Swift':'swift',
@@ -40,6 +40,8 @@ def permalink(id):
 def norm(s):
     raw=s.replace(r'\_', '_').strip(' \\*_')
     n=raw.casefold()
+    if re.fullmatch(r'lean(?:[ -]*v?4(?:\.\d+)*)?', n):
+        return 'Lean 4'
     if re.fullmatch(r'(?:x86_64|aarch64|arm64)\s+(?:asm|assembly)', n):
         return 'Assembly'
     for starts,l in [

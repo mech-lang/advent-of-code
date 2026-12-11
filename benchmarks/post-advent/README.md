@@ -1,6 +1,6 @@
 # Advent of Code 2026 community solution study
 
-The collected days contain **1,286 single-language posts across 95 languages**.
+The collected days contain **1,555 single-language posts across 96 languages**.
 
 ![Cumulative language frequency on a log scale](cumulative/language-frequency.png)
 
@@ -11,11 +11,12 @@ The collected days contain **1,286 single-language posts across 95 languages**.
 | [1](day-01/README.md) | 330 | 82 | 314 | 69 |
 | [2](day-02/README.md) | 372 | 83 | 367 | — |
 | [3](day-03/README.md) | 295 | 77 | 295 | — |
-| [4](day-04/README.md) | 289 | 72 | 288 | — |
+| [4](day-04/README.md) | 289 | 71 | 288 | — |
+| [5](day-05/README.md) | 269 | 68 | 267 | — |
 
 ## Collection and measurement
 
-The counts use explicit LANGUAGE tags on top-level comments. Case, version, and tooling variants share a language label. Excel includes Google Sheets and LibreOffice Calc. Each day's ledger records multi-language posts, part indications, and source availability. Timings cover programs that passed both answer checks.
+Each top-level post tagged with one language counts once, regardless of how many parts or source files it includes. Case, version, and tooling variants share a language label. Excel includes Google Sheets and LibreOffice Calc. Lean tags use the Lean 4 label. Each day's ledger records multi-language posts, part indications, and source availability. Timings cover programs that passed both answer checks.
 
 ## Collect another day
 

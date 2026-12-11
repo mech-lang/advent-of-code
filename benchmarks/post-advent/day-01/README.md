@@ -37,7 +37,7 @@ The archive contains **630 comments** from the Day 1 megathread, including **344
 | Common Lisp | 3 | 3 | 0 | 0 |
 | Goal | 3 | 3 | 0 | 0 |
 | Julia | 3 | 3 | 2 | 2 |
-| Lean | 3 | 3 | 0 | 0 |
+| Lean 4 | 3 | 3 | 0 | 0 |
 | Nim | 3 | 3 | 2 | 2 |
 | Pascal | 3 | 2 | 0 | 0 |
 | PHP | 3 | 3 | 0 | 0 |

@@ -131,7 +131,7 @@ The collected days contain **{total_posts:,} single-language posts across {len(t
     text += """
 ## Collection and measurement
 
-The counts use explicit LANGUAGE tags on top-level comments. Case, version, and tooling variants share a language label. Excel includes Google Sheets and LibreOffice Calc. Each day's ledger records multi-language posts, part indications, and source availability. Timings cover programs that passed both answer checks.
+Each top-level post tagged with one language counts once, regardless of how many parts or source files it includes. Case, version, and tooling variants share a language label. Excel includes Google Sheets and LibreOffice Calc. Lean tags use the Lean 4 label. Each day's ledger records multi-language posts, part indications, and source availability. Timings cover programs that passed both answer checks.
 
 ## Collect another day
 

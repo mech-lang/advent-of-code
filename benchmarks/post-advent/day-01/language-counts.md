@@ -36,7 +36,7 @@ Source candidates include snippets, helpers, and linked files awaiting a runnabl
 | Common Lisp | 3 | 3 | 0 | 0 | — | — | — | — | — |
 | Goal | 3 | 3 | 0 | 0 | — | — | — | — | — |
 | Julia | 3 | 3 | 2 | 2 | 6 | 5 | 433.176 | 282.048 | 584.305 |
-| Lean | 3 | 3 | 0 | 0 | — | — | — | — | — |
+| Lean 4 | 3 | 3 | 0 | 0 | — | — | — | — | — |
 | Nim | 3 | 3 | 2 | 2 | 29.5 | 8 | 3.146 | 3.075 | 3.217 |
 | Pascal | 3 | 2 | 0 | 0 | — | — | — | — | — |
 | PHP | 3 | 3 | 0 | 0 | — | — | — | — | — |

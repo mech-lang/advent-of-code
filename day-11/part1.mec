@@ -1,0 +1,25 @@
+Advent of Code 2026: Day 11
+===========================
++> text/*
++> @input := cli/stdin
++> @output := cli/stdout
+===========================
+
+Each instruction has one signed operand and, optionally, a second number
+for its condition. Skip the update when the current value fails that test.
+
+  step(acc<i64>, line<string>) => next<i64> :=
+    words := line_split
+    args := [n | n<i64> <- words]
+    operands! := words_length? | 0 => true | 5 => args_length == 1 | 9 => args_length == 2 | * => false.
+    next := args?
+      | [] => acc
+      | [*, limit], words[8] == "<" ∧ acc >= limit => acc
+      | [*, limit], words[8] == ">" ∧ acc <= limit => acc
+      | *, words[4] == "+" => acc + args[1]
+      | * => args[1] - acc.
+
+Run the instructions in order, starting with the item number.
+
+  location := lines(@input/text)_fold(2026, step)
+  @output/line <- location<string>

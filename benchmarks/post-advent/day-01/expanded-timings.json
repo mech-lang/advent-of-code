@@ -37,8 +37,8 @@
       "adapter": "Original source, common fixture path or stdin",
       "invocations": 1,
       "validation": {
-        "example": "expected ('186276', '193050'), got ()",
-        "puzzle": "expected ('208811148', '36672000'), got ()"
+        "example": "Diagnostic details kept in the local cache",
+        "puzzle": "Diagnostic details kept in the local cache"
       },
       "status": "validation_failed"
     },
@@ -362,8 +362,8 @@
       "adapter": "Enable Perl say",
       "invocations": 1,
       "validation": {
-        "example": "expected ('186276', '193050'), got ('186276',)",
-        "puzzle": "expected ('208811148', '36672000'), got ('208811148',)"
+        "example": "Diagnostic details kept in the local cache",
+        "puzzle": "Diagnostic details kept in the local cache"
       },
       "one_part": true,
       "status": "one_answer",
@@ -566,8 +566,8 @@
       "adapter": "Original source, common fixture path or stdin",
       "invocations": 1,
       "validation": {
-        "example": "expected ('186276', '193050'), got ('193050',)",
-        "puzzle": "expected ('208811148', '36672000'), got ('36672000',)"
+        "example": "Diagnostic details kept in the local cache",
+        "puzzle": "Diagnostic details kept in the local cache"
       },
       "one_part": true,
       "status": "one_answer",
@@ -587,8 +587,8 @@
       "adapter": "Original source, common fixture path or stdin",
       "invocations": 1,
       "validation": {
-        "example": "program1.rb:2: syntax error, unexpected .., expecting ']'\n...ally[-3..].reduce(:*), tally[..2].reduce(:*)\n...                             ^~",
-        "puzzle": "program1.rb:2: syntax error, unexpected .., expecting ']'\n...ally[-3..].reduce(:*), tally[..2].reduce(:*)\n...                             ^~"
+        "example": "Syntax error",
+        "puzzle": "Syntax error"
       },
       "status": "validation_failed"
     },
@@ -1215,7 +1215,7 @@
       "loc": 29,
       "bytes": 932,
       "status": "adapter_or_build_needed",
-      "reason": "Rust solver functions need an explicit input-type adapter"
+      "reason": "Diagnostic details kept in the local cache"
     },
     {
       "id": "19tg9aiivpxj7",
@@ -1229,7 +1229,7 @@
       "loc": 29,
       "bytes": 903,
       "status": "adapter_or_build_needed",
-      "reason": "Rust solver functions need an explicit input-type adapter"
+      "reason": "Diagnostic details kept in the local cache"
     },
     {
       "id": "19tg9aiivpxj7",
@@ -1243,7 +1243,7 @@
       "loc": 32,
       "bytes": 999,
       "status": "adapter_or_build_needed",
-      "reason": "Rust crate imports need project-specific adapter"
+      "reason": "Diagnostic details kept in the local cache"
     },
     {
       "id": "19tg9aiivpxj7",
@@ -1257,7 +1257,7 @@
       "loc": 9,
       "bytes": 265,
       "status": "adapter_or_build_needed",
-      "reason": "Rust crate imports need project-specific adapter"
+      "reason": "Diagnostic details kept in the local cache"
     },
     {
       "id": "19tg9aiivpxj7",
@@ -1271,7 +1271,7 @@
       "loc": 9,
       "bytes": 265,
       "status": "adapter_or_build_needed",
-      "reason": "Rust crate imports need project-specific adapter"
+      "reason": "Diagnostic details kept in the local cache"
     },
     {
       "id": "19tg9aiivpxj7",
@@ -1285,7 +1285,7 @@
       "loc": 39,
       "bytes": 1214,
       "status": "adapter_or_build_needed",
-      "reason": "Rust source has no standalone main"
+      "reason": "Diagnostic details kept in the local cache"
     },
     {
       "id": "19tg9aiivpxj7",
@@ -1299,7 +1299,7 @@
       "loc": 39,
       "bytes": 1214,
       "status": "adapter_or_build_needed",
-      "reason": "Rust source has no standalone main"
+      "reason": "Diagnostic details kept in the local cache"
     },
     {
       "id": "19tg9aiivpxj7",
@@ -1313,7 +1313,7 @@
       "loc": 30,
       "bytes": 841,
       "status": "adapter_or_build_needed",
-      "reason": "Rust solver functions need an explicit input-type adapter"
+      "reason": "Diagnostic details kept in the local cache"
     },
     {
       "id": "19tg9aiivpxj7",
@@ -1327,7 +1327,7 @@
       "loc": 30,
       "bytes": 841,
       "status": "adapter_or_build_needed",
-      "reason": "Rust solver functions need an explicit input-type adapter"
+      "reason": "Diagnostic details kept in the local cache"
     },
     {
       "id": "19tg9clq3o8p0",
@@ -1588,8 +1588,8 @@
       "adapter": "Pass local file as ARGS[1]",
       "invocations": 1,
       "validation": {
-        "example": "andidates are:\n  sort(!Matched::AbstractUnitRange) got unsupported keyword argument \"lt\"\n   @ Base range.jl:1413\n  sort(!Matched::AbstractRange) got unsupported keyword argument \"lt\"\n   @ Base range.jl:1416\n  sort(!Matched::AbstractVector; kws...)\n   @ Base sort.jl:1769\n  ...\n\nStacktrace:\n [1] solve(inp::String)\n   @ Main <study-execution>/program-035/program1.jl:8\n [2] top-level scope\n   @ <study-execution>/program-035/program1.jl:13\nin expression starting at <study-execution>/program-035/program1.jl:13",
-        "puzzle": "andidates are:\n  sort(!Matched::AbstractUnitRange) got unsupported keyword argument \"lt\"\n   @ Base range.jl:1413\n  sort(!Matched::AbstractRange) got unsupported keyword argument \"lt\"\n   @ Base range.jl:1416\n  sort(!Matched::AbstractVector; kws...)\n   @ Base sort.jl:1769\n  ...\n\nStacktrace:\n [1] solve(inp::String)\n   @ Main <study-execution>/program-035/program1.jl:8\n [2] top-level scope\n   @ <study-execution>/program-035/program1.jl:13\nin expression starting at <study-execution>/program-035/program1.jl:13"
+        "example": "Diagnostic details kept in the local cache",
+        "puzzle": "Diagnostic details kept in the local cache"
       },
       "status": "validation_failed"
     },
@@ -1607,8 +1607,8 @@
       "adapter": "Original source, common fixture path or stdin",
       "invocations": 1,
       "validation": {
-        "example": "Traceback (most recent call last):\n  File \"<study-execution>/program-036/program1.py\", line 25, in <module>\n    main()\n    ~~~~^^\n  File \"<study-execution>/program-036/program1.py\", line 14, in main\n    with open(input_path) as f:\n         ~~~~^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/home/[REDACTED]/Repos/advent-of-code/tasks/2026/01/input'",
-        "puzzle": "Traceback (most recent call last):\n  File \"<study-execution>/program-036/program1.py\", line 25, in <module>\n    main()\n    ~~~~^^\n  File \"<study-execution>/program-036/program1.py\", line 14, in main\n    with open(input_path) as f:\n         ~~~~^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/home/[REDACTED]/Repos/advent-of-code/tasks/2026/01/input'"
+        "example": "Diagnostic details kept in the local cache",
+        "puzzle": "Diagnostic details kept in the local cache"
       },
       "status": "validation_failed"
     },
@@ -1929,7 +1929,7 @@
       "loc": 10,
       "bytes": 427,
       "status": "adapter_or_build_needed",
-      "reason": "invalid syntax. Perhaps you forgot a comma? (<unknown>, line 15)"
+      "reason": "Diagnostic details kept in the local cache"
     },
     {
       "id": "19tga7q6fiwow",
@@ -1943,7 +1943,7 @@
       "loc": 1,
       "bytes": 120,
       "status": "adapter_or_build_needed",
-      "reason": "dynamic evaluation needs direct review"
+      "reason": "Diagnostic details kept in the local cache"
     },
     {
       "id": "19tga9t1zy9s1",
@@ -1957,7 +1957,7 @@
       "loc": 15,
       "bytes": 556,
       "status": "adapter_or_build_needed",
-      "reason": "                              ^\nprogram1.cpp:19:33: error: use of undeclared identifier 'views'\n   19 | auto lowestThree = sortedNums | views::reverse | keys | take(3);\n      |                                 ^\nprogram1.cpp:19:50: error: use of undeclared identifier 'keys'\n   19 | auto lowestThree = sortedNums | views::reverse | keys | take(3);\n      |                                                  ^\nprogram1.cpp:19:57: error: use of undeclared identifier 'take'\n   19 | auto lowestThree = sortedNums | views::reverse | keys | take(3);\n      |                                                         ^\nprogram1.cpp:20:43: error: use of undeclared identifier 'std'\n   20 | println(\"{}\", fold_left(lowestThree, 1LL, std::multiplies<int>()));\n      |                                           ^\nfatal error: too many errors emitted, stopping now [-ferror-limit=]\n1 warning and 20 errors generated."
+      "reason": "Diagnostic details kept in the local cache"
     },
     {
       "id": "19tgafgflc079",
@@ -1973,8 +1973,8 @@
       "adapter": "Original source, common fixture path or stdin",
       "invocations": 1,
       "validation": {
-        "example": "Runtime error: stack has too few elements\n    0: (main)",
-        "puzzle": "expected ('208811148', '36672000'), got ('168',)"
+        "example": "Diagnostic details kept in the local cache",
+        "puzzle": "Diagnostic details kept in the local cache"
       },
       "status": "validation_failed"
     },
@@ -1992,8 +1992,8 @@
       "adapter": "Original source, common fixture path or stdin",
       "invocations": 1,
       "validation": {
-        "example": "program1.sh: line 1: !:s/-r: No such file or directory",
-        "puzzle": "program1.sh: line 1: !:s/-r: No such file or directory"
+        "example": "Diagnostic details kept in the local cache",
+        "puzzle": "Diagnostic details kept in the local cache"
       },
       "status": "validation_failed"
     },
@@ -2072,8 +2072,8 @@
       "adapter": "Replace machine-local input path with equivalent local file",
       "invocations": 1,
       "validation": {
-        "example": "run exit -5",
-        "puzzle": "run exit -5"
+        "example": "Diagnostic details kept in the local cache",
+        "puzzle": "Diagnostic details kept in the local cache"
       },
       "status": "validation_failed"
     },
@@ -2089,7 +2089,7 @@
       "loc": 10,
       "bytes": 398,
       "status": "adapter_or_build_needed",
-      "reason": "invalid syntax (<unknown>, line 14)"
+      "reason": "Diagnostic details kept in the local cache"
     },
     {
       "id": "19tgb4vnz914w",
@@ -2164,7 +2164,7 @@
       "loc": 12,
       "bytes": 479,
       "status": "adapter_or_build_needed",
-      "reason": "Rust solver functions need an explicit input-type adapter"
+      "reason": "Diagnostic details kept in the local cache"
     },
     {
       "id": "19tgbfgpm4xky",
@@ -2241,8 +2241,8 @@
       "adapter": "Original main",
       "invocations": 1,
       "validation": {
-        "example": "expected ('186276', '193050'), got ('186276',)",
-        "puzzle": "expected ('208811148', '36672000'), got ('208811148',)"
+        "example": "Diagnostic details kept in the local cache",
+        "puzzle": "Diagnostic details kept in the local cache"
       },
       "one_part": true,
       "status": "one_answer",
@@ -2260,7 +2260,7 @@
       "loc": 17,
       "bytes": 630,
       "status": "adapter_or_build_needed",
-      "reason": "Python import outside the available standard-library runner"
+      "reason": "Diagnostic details kept in the local cache"
     },
     {
       "id": "19tgbxskgilfp",
@@ -2274,7 +2274,7 @@
       "loc": 20,
       "bytes": 520,
       "status": "adapter_or_build_needed",
-      "reason": "Rust source has no standalone main"
+      "reason": "Diagnostic details kept in the local cache"
     },
     {
       "id": "19tgbxskgilfp",
@@ -2288,7 +2288,7 @@
       "loc": 17,
       "bytes": 361,
       "status": "adapter_or_build_needed",
-      "reason": "Rust source has no standalone main"
+      "reason": "Diagnostic details kept in the local cache"
     },
     {
       "id": "19tgbzssxb4lh",
@@ -2302,7 +2302,7 @@
       "loc": 15,
       "bytes": 563,
       "status": "adapter_or_build_needed",
-      "reason": "Rust solver functions need an explicit input-type adapter"
+      "reason": "Diagnostic details kept in the local cache"
     },
     {
       "id": "19tgbzssxb4lh",
@@ -2318,8 +2318,8 @@
       "adapter": "Original source, common fixture path or stdin",
       "invocations": 1,
       "validation": {
-        "example": "expected ('186276', '193050'), got ()",
-        "puzzle": "expected ('208811148', '36672000'), got ()"
+        "example": "Diagnostic details kept in the local cache",
+        "puzzle": "Diagnostic details kept in the local cache"
       },
       "status": "validation_failed"
     },
@@ -2335,7 +2335,7 @@
       "loc": 75,
       "bytes": 2166,
       "status": "adapter_or_build_needed",
-      "reason": "Rust crate imports need project-specific adapter"
+      "reason": "Diagnostic details kept in the local cache"
     },
     {
       "id": "19tgc9w2cgwlh",
@@ -2351,8 +2351,8 @@
       "adapter": "Preserve line boundaries without a synthetic blank EOF row",
       "invocations": 1,
       "validation": {
-        "example": "expected ('186276', '193050'), got ()",
-        "puzzle": "expected ('208811148', '36672000'), got ()"
+        "example": "Diagnostic details kept in the local cache",
+        "puzzle": "Diagnostic details kept in the local cache"
       },
       "status": "validation_failed"
     },
@@ -2370,8 +2370,8 @@
       "adapter": "Original source, common fixture path or stdin",
       "invocations": 1,
       "validation": {
-        "example": "Traceback (most recent call last):\n  File \"<study-execution>/program-062/program1.py\", line 4, in <module>\n    class Solution(IntSplitSolution):\n                   ^^^^^^^^^^^^^^^^\nNameError: name 'IntSplitSolution' is not defined",
-        "puzzle": "Traceback (most recent call last):\n  File \"<study-execution>/program-062/program1.py\", line 4, in <module>\n    class Solution(IntSplitSolution):\n                   ^^^^^^^^^^^^^^^^\nNameError: name 'IntSplitSolution' is not defined"
+        "example": "Diagnostic details kept in the local cache",
+        "puzzle": "Diagnostic details kept in the local cache"
       },
       "status": "validation_failed"
     },
@@ -2387,7 +2387,7 @@
       "loc": 14,
       "bytes": 586,
       "status": "adapter_or_build_needed",
-      "reason": "Python import outside the available standard-library runner"
+      "reason": "Diagnostic details kept in the local cache"
     },
     {
       "id": "19tgctbl3b08x",
@@ -2401,7 +2401,7 @@
       "loc": 32,
       "bytes": 764,
       "status": "adapter_or_build_needed",
-      "reason": "swiftc: error: couldn't create cache file '/var/folders/dm/wq2dx4rj733bb3k003l_pzqr0000gn/T/xcrun_db-hbIgqfdd' (errno=Operation not permitted)\nswiftc: error: couldn't create cache file '/var/folders/dm/wq2dx4rj733bb3k003l_pzqr0000gn/T/xcrun_db-Seg2qfDJ' (errno=Operation not permitted)\nswiftc: error: couldn't create cache file '/var/folders/dm/wq2dx4rj733bb3k003l_pzqr0000gn/T/xcrun_db-EQOtFxrv' (errno=Operation not permitted)\nprogram1.swift:7:8: error: no such module 'AoCTools'\n 5 | //\n 6 | \n 7 | import AoCTools\n   |        `- error: no such module 'AoCTools'\n 8 | \n 9 | final class Day01: AdventOfCodeDay {"
+      "reason": "Diagnostic details kept in the local cache"
     },
     {
       "id": "19tgcztgpswld",
@@ -2478,8 +2478,8 @@
       "adapter": "Original source, common fixture path or stdin",
       "invocations": 1,
       "validation": {
-        "example": "al/modules/esm/loader:708:20)\n    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:728:38)\n    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:766:56)\n    at #resolve (node:internal/modules/esm/loader:690:17)\n    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:610:35)\n    at ModuleJob.syncLink (node:internal/modules/esm/module_job:277:33)\n    at ModuleJob.link (node:internal/modules/esm/module_job:389:17) {\n  code: 'ERR_MODULE_NOT_FOUND',\n  url: 'file://<study-execution>/common/io.ts'\n}\n\nNode.js v26.8.1",
-        "puzzle": "al/modules/esm/loader:708:20)\n    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:728:38)\n    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:766:56)\n    at #resolve (node:internal/modules/esm/loader:690:17)\n    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:610:35)\n    at ModuleJob.syncLink (node:internal/modules/esm/module_job:277:33)\n    at ModuleJob.link (node:internal/modules/esm/module_job:389:17) {\n  code: 'ERR_MODULE_NOT_FOUND',\n  url: 'file://<study-execution>/common/io.ts'\n}\n\nNode.js v26.8.1"
+        "example": "Diagnostic details kept in the local cache",
+        "puzzle": "Diagnostic details kept in the local cache"
       },
       "status": "validation_failed"
     },
@@ -2556,7 +2556,7 @@
       "loc": 11,
       "bytes": 415,
       "status": "adapter_or_build_needed",
-      "reason": "Python import outside the available standard-library runner"
+      "reason": "Diagnostic details kept in the local cache"
     },
     {
       "id": "19tgeokzjvldv",
@@ -2570,7 +2570,7 @@
       "loc": 13,
       "bytes": 538,
       "status": "adapter_or_build_needed",
-      "reason": "Python import outside the available standard-library runner"
+      "reason": "Diagnostic details kept in the local cache"
     },
     {
       "id": "19tgeqwpscmir",
@@ -2586,8 +2586,8 @@
       "adapter": "Original source, common fixture path or stdin",
       "invocations": 1,
       "validation": {
-        "example": "expected ('186276', '193050'), got ()",
-        "puzzle": "expected ('208811148', '36672000'), got ()"
+        "example": "Diagnostic details kept in the local cache",
+        "puzzle": "Diagnostic details kept in the local cache"
       },
       "status": "validation_failed"
     },
@@ -2603,7 +2603,7 @@
       "loc": 21,
       "bytes": 826,
       "status": "adapter_or_build_needed",
-      "reason": "Haskell custom package, parser, or missing second part"
+      "reason": "Diagnostic details kept in the local cache"
     },
     {
       "id": "19tgfzqzyjklh",
@@ -2619,8 +2619,8 @@
       "adapter": "Original source, common fixture path or stdin",
       "invocations": 1,
       "validation": {
-        "example": "Traceback (most recent call last):\n  File \"<study-execution>/program-076/program1.py\", line 1, in <module>\n    given =Counter(map(int, open(\"input.txt\").read().strip().split(\"\\n\")))\n           ^^^^^^^\nNameError: name 'Counter' is not defined",
-        "puzzle": "Traceback (most recent call last):\n  File \"<study-execution>/program-076/program1.py\", line 1, in <module>\n    given =Counter(map(int, open(\"input.txt\").read().strip().split(\"\\n\")))\n           ^^^^^^^\nNameError: name 'Counter' is not defined"
+        "example": "Diagnostic details kept in the local cache",
+        "puzzle": "Diagnostic details kept in the local cache"
       },
       "status": "validation_failed"
     },
@@ -2636,7 +2636,7 @@
       "loc": 64,
       "bytes": 1575,
       "status": "adapter_or_build_needed",
-      "reason": "C or C++ source has no standalone main"
+      "reason": "Diagnostic details kept in the local cache"
     },
     {
       "id": "19tggx1kkbtaa",
@@ -2650,7 +2650,7 @@
       "loc": 37,
       "bytes": 1307,
       "status": "adapter_or_build_needed",
-      "reason": "Rust solver functions need an explicit input-type adapter"
+      "reason": "Diagnostic details kept in the local cache"
     },
     {
       "id": "19tgh8tznzp4y",
@@ -2664,7 +2664,7 @@
       "loc": 19,
       "bytes": 600,
       "status": "adapter_or_build_needed",
-      "reason": "C or C++ source has no standalone main"
+      "reason": "Diagnostic details kept in the local cache"
     },
     {
       "id": "19tgh8tznzp4y",
@@ -2680,7 +2680,7 @@
       "adapter": "Original source, common fixture path or stdin",
       "invocations": 1,
       "validation": {
-        "example": "run exit -10",
+        "example": "Diagnostic details kept in the local cache",
         "puzzle": "pass"
       },
       "status": "validation_failed"
@@ -2761,8 +2761,8 @@
       "adapter": "Enable Perl say",
       "invocations": 1,
       "validation": {
-        "example": "Perl v5.36.0 required--this is only v5.34.1, stopped at program1.pl line 15.\nBEGIN failed--compilation aborted at program1.pl line 15.",
-        "puzzle": "Perl v5.36.0 required--this is only v5.34.1, stopped at program1.pl line 15.\nBEGIN failed--compilation aborted at program1.pl line 15."
+        "example": "Diagnostic details kept in the local cache",
+        "puzzle": "Diagnostic details kept in the local cache"
       },
       "status": "validation_failed"
     },
@@ -2839,7 +2839,7 @@
       "loc": 8,
       "bytes": 300,
       "status": "adapter_or_build_needed",
-      "reason": "Rust source has no standalone main"
+      "reason": "Diagnostic details kept in the local cache"
     },
     {
       "id": "19tgjupvx68ea",
@@ -2853,7 +2853,7 @@
       "loc": 26,
       "bytes": 945,
       "status": "adapter_or_build_needed",
-      "reason": "Rust source has no standalone main"
+      "reason": "Diagnostic details kept in the local cache"
     },
     {
       "id": "19tgjupvx68ea",
@@ -2867,7 +2867,7 @@
       "loc": 11,
       "bytes": 248,
       "status": "adapter_or_build_needed",
-      "reason": "find module or crate `shared` in this scope\n --> program1.rs:9:9\n  |\n9 |         shared::aoc_main(\"day1\", true, day::aoc_algo).await\n  |         ^^^^^^ use of unresolved module or unlinked crate `shared`\n  |\n  = help: you might be missing a crate named `shared`\n\nerror[E0433]: cannot find module or crate `day` in this scope\n --> program1.rs:9:40\n  |\n9 |         shared::aoc_main(\"day1\", true, day::aoc_algo).await\n  |                                        ^^^ use of unresolved module or unlinked crate `day`\n  |\n  = help: you might be missing a crate named `day`\n\nerror[E0752]: `main` function is not allowed to be `async`\n --> program1.rs:2:1\n  |\n2 | async fn main() {\n  | ^^^^^^^^^^^^^^^ `main` function is not allowed to be `async`\n\nerror: aborting due to 6 previous errors\n\nSome errors have detailed explanations: E0433, E0752.\nFor more information about an error, try `rustc --explain E0433`."
+      "reason": "Diagnostic details kept in the local cache"
     },
     {
       "id": "19tgjupvx68ea",
@@ -2881,7 +2881,7 @@
       "loc": 94,
       "bytes": 2479,
       "status": "adapter_or_build_needed",
-      "reason": "Rust source has no standalone main"
+      "reason": "Diagnostic details kept in the local cache"
     },
     {
       "id": "19tgkuhwujx8j",
@@ -2895,7 +2895,7 @@
       "loc": 13,
       "bytes": 491,
       "status": "adapter_or_build_needed",
-      "reason": "Haskell custom package, parser, or missing second part"
+      "reason": "Diagnostic details kept in the local cache"
     },
     {
       "id": "19tgldp3g3951",
@@ -2911,8 +2911,8 @@
       "adapter": "Original source, common fixture path or stdin",
       "invocations": 1,
       "validation": {
-        "example": "expected ('186276', '193050'), got ('186276',)",
-        "puzzle": "expected ('208811148', '36672000'), got ('208811148',)"
+        "example": "Diagnostic details kept in the local cache",
+        "puzzle": "Diagnostic details kept in the local cache"
       },
       "one_part": true,
       "status": "one_answer",
@@ -2932,8 +2932,8 @@
       "adapter": "Original source, common fixture path or stdin",
       "invocations": 1,
       "validation": {
-        "example": "expected ('186276', '193050'), got ('193050',)",
-        "puzzle": "expected ('208811148', '36672000'), got ('36672000',)"
+        "example": "Diagnostic details kept in the local cache",
+        "puzzle": "Diagnostic details kept in the local cache"
       },
       "one_part": true,
       "status": "one_answer",
@@ -2951,7 +2951,7 @@
       "loc": 43,
       "bytes": 2009,
       "status": "adapter_or_build_needed",
-      "reason": "unexpected indent (<unknown>, line 1)"
+      "reason": "Diagnostic details kept in the local cache"
     },
     {
       "id": "19tgn5h0oj94y",
@@ -3089,8 +3089,8 @@
       "adapter": "Original source, common fixture path or stdin",
       "invocations": 1,
       "validation": {
-        "example": "Traceback (most recent call last):\n  File \"<study-execution>/program-100/program1.py\", line 4, in <module>\n    with open (\"input/day1.txt\") as input:\n         ~~~~~^^^^^^^^^^^^^^^^^^\nNotADirectoryError: [Errno 20] Not a directory: 'input/day1.txt'",
-        "puzzle": "Traceback (most recent call last):\n  File \"<study-execution>/program-100/program1.py\", line 4, in <module>\n    with open (\"input/day1.txt\") as input:\n         ~~~~~^^^^^^^^^^^^^^^^^^\nNotADirectoryError: [Errno 20] Not a directory: 'input/day1.txt'"
+        "example": "Diagnostic details kept in the local cache",
+        "puzzle": "Diagnostic details kept in the local cache"
       },
       "status": "validation_failed"
     },
@@ -3106,7 +3106,7 @@
       "loc": 13,
       "bytes": 502,
       "status": "adapter_or_build_needed",
-      "reason": "undeclared identifier 'std'\n    6 |       while (std::getline(input, line)) ++m[std::stoi(line)];\n      |                                             ^\nprogram1.cpp:10:29: error: expected '(' for function-style cast or type construction\n   10 |       std::multimap<int, int> mRev;\n      |                          ~~~^\nprogram1.cpp:10:31: error: use of undeclared identifier 'mRev'\n   10 |       std::multimap<int, int> mRev;\n      |                               ^\nprogram1.cpp:6:43: error: use of undeclared identifier 'm'\n    6 |       while (std::getline(input, line)) ++m[std::stoi(line)];\n      |                                           ^\nprogram1.cpp:19:5: error: expected ']'\n   19 |     }\n      |     ^\nprogram1.cpp:6:44: note: to match this '['\n    6 |       while (std::getline(input, line)) ++m[std::stoi(line)];\n      |                                            ^\n11 errors generated."
+      "reason": "Diagnostic details kept in the local cache"
     },
     {
       "id": "19tgovlqod2bn",
@@ -3181,7 +3181,7 @@
       "loc": 15,
       "bytes": 306,
       "status": "adapter_or_build_needed",
-      "reason": "SQL entries need a declared engine, schema and import adapter"
+      "reason": "Diagnostic details kept in the local cache"
     },
     {
       "id": "19tgphxxvihog",
@@ -3195,7 +3195,7 @@
       "loc": 29,
       "bytes": 990,
       "status": "adapter_or_build_needed",
-      "reason": "invalid non-printable character U+00A0 (<unknown>, line 3)"
+      "reason": "Diagnostic details kept in the local cache"
     },
     {
       "id": "19tgq2v1v6dj6",
@@ -3270,7 +3270,7 @@
       "loc": 2,
       "bytes": 100,
       "status": "adapter_or_build_needed",
-      "reason": "<study-execution>/program-106/program1.nim(1, 11) Error: invalid indentation"
+      "reason": "Diagnostic details kept in the local cache"
     },
     {
       "id": "19tgq5cfmdkw5",
@@ -3284,7 +3284,7 @@
       "loc": 46,
       "bytes": 895,
       "status": "adapter_or_build_needed",
-      "reason": "Nim common.ints dependency requires upstream source"
+      "reason": "Diagnostic details kept in the local cache"
     },
     {
       "id": "19tgq5cfmdkw5",
@@ -3359,7 +3359,7 @@
       "loc": 28,
       "bytes": 994,
       "status": "adapter_or_build_needed",
-      "reason": "error: environment variable `CARGO_MANIFEST_DIR` not defined at compile time\n --> program1.rs:6:24\n  |\n6 |     let path = concat!(env!(\"CARGO_MANIFEST_DIR\"), \"/data.txt\");\n  |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  |\n  = help: `CARGO_MANIFEST_DIR` may not be available for the current Cargo target\n  = help: Cargo sets build script variables at run time. Use `std::env::var(\"CARGO_MANIFEST_DIR\")` instead\n\nerror: aborting due to 1 previous error"
+      "reason": "Diagnostic details kept in the local cache"
     },
     {
       "id": "19tgqwrwktzid",
@@ -3497,8 +3497,8 @@
       "adapter": "Enable Perl say",
       "invocations": 1,
       "validation": {
-        "example": "String found where operator expected at program1.pl line 3, near \"@s = nsort_by { $c{$_} } keys %c; say product @s[$_ .. $_ + 2] for -3, 0'\"\n  (Might be a runaway multi-line '' string starting on line 2)\n\t(Missing semicolon on previous line?)\nBareword found where operator expected at program1.pl line 3, near \"@s = nsort_by { $c{$_} } keys %c; say product @s[$_ .. $_ + 2] for -3, 0' input\"\n\t(Missing operator before input?)\nsyntax error at program1.pl line 2, near \"=:\"\nExecution of program1.pl aborted due to compilation errors.",
-        "puzzle": "String found where operator expected at program1.pl line 3, near \"@s = nsort_by { $c{$_} } keys %c; say product @s[$_ .. $_ + 2] for -3, 0'\"\n  (Might be a runaway multi-line '' string starting on line 2)\n\t(Missing semicolon on previous line?)\nBareword found where operator expected at program1.pl line 3, near \"@s = nsort_by { $c{$_} } keys %c; say product @s[$_ .. $_ + 2] for -3, 0' input\"\n\t(Missing operator before input?)\nsyntax error at program1.pl line 2, near \"=:\"\nExecution of program1.pl aborted due to compilation errors."
+        "example": "Syntax error",
+        "puzzle": "Syntax error"
       },
       "status": "validation_failed"
     },
@@ -3514,7 +3514,7 @@
       "loc": 13,
       "bytes": 364,
       "status": "adapter_or_build_needed",
-      "reason": "error[E0599]: no method named `counts` found for struct `Map<I, F>` in the current scope\n --> program1.rs:5:10\n  |\n2 |       let arr = s\n  |  _______________-\n3 | |         .lines()\n4 | |         .map(|s| s.trim().parse::<u64>().unwrap())\n5 | |         .counts()\n  | |_________-^^^^^^\n  |\nhelp: there is a method `count` with a similar name\n  |\n5 -         .counts()\n5 +         .count()\n  |\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0599`."
+      "reason": "Diagnostic details kept in the local cache"
     },
     {
       "id": "19tgukre2cx6p",
@@ -3590,7 +3590,7 @@
       "loc": 13,
       "bytes": 428,
       "status": "adapter_or_build_needed",
-      "reason": "Python import outside the available standard-library runner"
+      "reason": "Diagnostic details kept in the local cache"
     },
     {
       "id": "19tgw676f5h51",
@@ -3606,8 +3606,8 @@
       "adapter": "Enable Perl say",
       "invocations": 1,
       "validation": {
-        "example": "Can't locate Lingua/tlhInganHol/yIghun.pm in @INC (you may need to install the Lingua::tlhInganHol::yIghun module) (@INC contains: /Library/Perl/5.34/darwin-thread-multi-2level /Library/Perl/5.34 /Network/Library/Perl/5.34/darwin-thread-multi-2level /Network/Library/Perl/5.34 /Library/Perl/Updates/5.34.1 /System/Library/Perl/5.34/darwin-thread-multi-2level /System/Library/Perl/5.34 /System/Library/Perl/Extras/5.34/darwin-thread-multi-2level /System/Library/Perl/Extras/5.34) at program1.pl line 2.\nBEGIN failed--compilation aborted at program1.pl line 2.",
-        "puzzle": "Can't locate Lingua/tlhInganHol/yIghun.pm in @INC (you may need to install the Lingua::tlhInganHol::yIghun module) (@INC contains: /Library/Perl/5.34/darwin-thread-multi-2level /Library/Perl/5.34 /Network/Library/Perl/5.34/darwin-thread-multi-2level /Network/Library/Perl/5.34 /Library/Perl/Updates/5.34.1 /System/Library/Perl/5.34/darwin-thread-multi-2level /System/Library/Perl/5.34 /System/Library/Perl/Extras/5.34/darwin-thread-multi-2level /System/Library/Perl/Extras/5.34) at program1.pl line 2.\nBEGIN failed--compilation aborted at program1.pl line 2."
+        "example": "Diagnostic details kept in the local cache",
+        "puzzle": "Diagnostic details kept in the local cache"
       },
       "status": "validation_failed"
     },
@@ -3625,8 +3625,8 @@
       "adapter": "Original source, common fixture path or stdin",
       "invocations": 1,
       "validation": {
-        "example": "expected ('186276', '193050'), got ()",
-        "puzzle": "expected ('208811148', '36672000'), got ()"
+        "example": "Diagnostic details kept in the local cache",
+        "puzzle": "Diagnostic details kept in the local cache"
       },
       "status": "validation_failed"
     },
@@ -3642,7 +3642,7 @@
       "loc": 4,
       "bytes": 83,
       "status": "adapter_or_build_needed",
-      "reason": "SQL entries need a declared engine, schema and import adapter"
+      "reason": "Diagnostic details kept in the local cache"
     },
     {
       "id": "19tgyhhtii4g1",
@@ -3658,8 +3658,8 @@
       "adapter": "Original source, common fixture path or stdin",
       "invocations": 1,
       "validation": {
-        "example": "expected ('186276', '193050'), got ()",
-        "puzzle": "expected ('208811148', '36672000'), got ()"
+        "example": "Diagnostic details kept in the local cache",
+        "puzzle": "Diagnostic details kept in the local cache"
       },
       "status": "validation_failed"
     },
@@ -3871,8 +3871,8 @@
       "adapter": "Original source, common fixture path or stdin",
       "invocations": 1,
       "validation": {
-        "example": "program1.rb:1:in `<main>': undefined local variable or method `input' for main:Object (NameError)",
-        "puzzle": "program1.rb:1:in `<main>': undefined local variable or method `input' for main:Object (NameError)"
+        "example": "Diagnostic details kept in the local cache",
+        "puzzle": "Diagnostic details kept in the local cache"
       },
       "status": "validation_failed"
     },
@@ -3888,7 +3888,7 @@
       "loc": 59,
       "bytes": 1502,
       "status": "adapter_or_build_needed",
-      "reason": "te: 'aoc' declared here\n    4 | import aoc;\n      |        ^\nprogram1.cpp:14:25: error: use of undeclared identifier 'usize'; did you mean 'using'?\n   14 |         .map(aoc::parse<usize>)\n      |                         ^~~~~\n      |                         using\nprogram1.cpp:14:25: error: expected expression\nprogram1.cpp:15:35: error: use of undeclared identifier 'freqs'\n   15 |         .for_each([&](auto i) { ++freqs.at(i); });\n      |                                   ^\nprogram1.cpp:17:12: error: use of undeclared identifier 'flux'\n   17 |     return flux::zip(flux::iota(0uz, freqs.size()), flux::ref(freqs))\n      |            ^\nprogram1.cpp:17:22: error: use of undeclared identifier 'flux'\n   17 |     return flux::zip(flux::iota(0uz, freqs.size()), flux::ref(freqs))\n      |                      ^\nfatal error: too many errors emitted, stopping now [-ferror-limit=]\n20 errors generated."
+      "reason": "Diagnostic details kept in the local cache"
     },
     {
       "id": "19th03ikbvm6a",
@@ -3902,7 +3902,7 @@
       "loc": 14,
       "bytes": 475,
       "status": "adapter_or_build_needed",
-      "reason": "Rust source has no standalone main"
+      "reason": "Diagnostic details kept in the local cache"
     },
     {
       "id": "19th0eukbtibo",
@@ -3918,8 +3918,8 @@
       "adapter": "Original source, common fixture path or stdin",
       "invocations": 1,
       "validation": {
-        "example": "expected ('186276', '193050'), got ('186276',)",
-        "puzzle": "expected ('208811148', '36672000'), got ('208811148',)"
+        "example": "Diagnostic details kept in the local cache",
+        "puzzle": "Diagnostic details kept in the local cache"
       },
       "one_part": true,
       "status": "one_answer",
@@ -3939,8 +3939,8 @@
       "adapter": "Original source, common fixture path or stdin",
       "invocations": 1,
       "validation": {
-        "example": "Traceback (most recent call last):\n  File \"<study-execution>/program-127/program1.py\", line 1, in <module>\n    counts[num] = counts.get(num, 0) + 1\n                  ^^^^^^\nNameError: name 'counts' is not defined",
-        "puzzle": "Traceback (most recent call last):\n  File \"<study-execution>/program-127/program1.py\", line 1, in <module>\n    counts[num] = counts.get(num, 0) + 1\n                  ^^^^^^\nNameError: name 'counts' is not defined"
+        "example": "Diagnostic details kept in the local cache",
+        "puzzle": "Diagnostic details kept in the local cache"
       },
       "status": "validation_failed"
     },
@@ -3956,7 +3956,7 @@
       "loc": 12,
       "bytes": 370,
       "status": "adapter_or_build_needed",
-      "reason": "SQL entries need a declared engine, schema and import adapter"
+      "reason": "Diagnostic details kept in the local cache"
     },
     {
       "id": "19th11jrtfnd0",
@@ -4033,8 +4033,8 @@
       "adapter": "Original source, common fixture path or stdin",
       "invocations": 1,
       "validation": {
-        "example": "program1.rb:1:in `<main>': undefined method `tally' for ARGF:ARGF.class (NoMethodError)",
-        "puzzle": "program1.rb:1:in `<main>': undefined method `tally' for ARGF:ARGF.class (NoMethodError)"
+        "example": "Diagnostic details kept in the local cache",
+        "puzzle": "Diagnostic details kept in the local cache"
       },
       "status": "validation_failed"
     },
@@ -4050,7 +4050,7 @@
       "loc": 71,
       "bytes": 1589,
       "status": "adapter_or_build_needed",
-      "reason": "Rust solver functions need an explicit input-type adapter"
+      "reason": "Diagnostic details kept in the local cache"
     },
     {
       "id": "19th3xjmlr7r6",
@@ -4064,7 +4064,7 @@
       "loc": 28,
       "bytes": 765,
       "status": "adapter_or_build_needed",
-      "reason": "Rust crate imports need project-specific adapter"
+      "reason": "Diagnostic details kept in the local cache"
     },
     {
       "id": "19th4nhpo32tg",
@@ -4078,7 +4078,7 @@
       "loc": 1,
       "bytes": 88,
       "status": "adapter_or_build_needed",
-      "reason": "SQL entries need a declared engine, schema and import adapter"
+      "reason": "Diagnostic details kept in the local cache"
     },
     {
       "id": "19th54uiui1a9",
@@ -4092,7 +4092,7 @@
       "loc": 25,
       "bytes": 974,
       "status": "adapter_or_build_needed",
-      "reason": "clang++: error: couldn't create cache file '/var/folders/dm/wq2dx4rj733bb3k003l_pzqr0000gn/T/xcrun_db-6LRxiblD' (errno=Operation not permitted)\nprogram1.cpp:3:10: fatal error: 'utils.hpp' file not found\n    3 | #include <utils.hpp>\n      |          ^~~~~~~~~~~\n1 error generated."
+      "reason": "Diagnostic details kept in the local cache"
     },
     {
       "id": "19th5hoo9y681",
@@ -4167,7 +4167,7 @@
       "loc": 81,
       "bytes": 1756,
       "status": "adapter_or_build_needed",
-      "reason": "Rust solution embeds a compile-time input file"
+      "reason": "Diagnostic details kept in the local cache"
     },
     {
       "id": "19th6f6znwg79",
@@ -4183,8 +4183,8 @@
       "adapter": "Original source, common fixture path or stdin",
       "invocations": 1,
       "validation": {
-        "example": "program1.rb:1:in `<main>': undefined method `tally' for #<Array:0x000000749b5fe780> (NoMethodError)",
-        "puzzle": "program1.rb:1:in `<main>': undefined method `tally' for #<Array:0x0000007a5ee6eeb0> (NoMethodError)"
+        "example": "Diagnostic details kept in the local cache",
+        "puzzle": "Diagnostic details kept in the local cache"
       },
       "status": "validation_failed"
     },
@@ -4261,7 +4261,7 @@
       "loc": 41,
       "bytes": 1308,
       "status": "adapter_or_build_needed",
-      "reason": "clang++: error: couldn't create cache file '/var/folders/dm/wq2dx4rj733bb3k003l_pzqr0000gn/T/xcrun_db-IBidKBDW' (errno=Operation not permitted)\nprogram1.cpp:40:1: error: 'main' must return 'int'\n   40 | void main()\n      | ^~~~\n      | int\n1 error generated."
+      "reason": "Diagnostic details kept in the local cache"
     },
     {
       "id": "19th88cln4u82",
@@ -4336,7 +4336,7 @@
       "loc": 86,
       "bytes": 2893,
       "status": "adapter_or_build_needed",
-      "reason": "unexpected indent (<unknown>, line 3)"
+      "reason": "Diagnostic details kept in the local cache"
     },
     {
       "id": "19tha7b7sri83",
@@ -4474,8 +4474,8 @@
       "adapter": "Original source, common fixture path or stdin",
       "invocations": 1,
       "validation": {
-        "example": "Traceback (most recent call last):\n  File \"<study-execution>/program-144/program1.py\", line 1, in <module>\n    data = [*dict(Counter(np.loadtxt(filename, int)).most_common())]\n                  ^^^^^^^\nNameError: name 'Counter' is not defined",
-        "puzzle": "Traceback (most recent call last):\n  File \"<study-execution>/program-144/program1.py\", line 1, in <module>\n    data = [*dict(Counter(np.loadtxt(filename, int)).most_common())]\n                  ^^^^^^^\nNameError: name 'Counter' is not defined"
+        "example": "Diagnostic details kept in the local cache",
+        "puzzle": "Diagnostic details kept in the local cache"
       },
       "status": "validation_failed"
     },
@@ -4493,8 +4493,8 @@
       "adapter": "Original source, common fixture path or stdin",
       "invocations": 1,
       "validation": {
-        "example": "Traceback (most recent call last):\n  File \"<study-execution>/program-145/program1.py\", line 1, in <module>\n    data = pd.read_csv(filename,header=None).value_counts().reset_index()[0]\n           ^^\nNameError: name 'pd' is not defined. Did you mean: 'id'?",
-        "puzzle": "Traceback (most recent call last):\n  File \"<study-execution>/program-145/program1.py\", line 1, in <module>\n    data = pd.read_csv(filename,header=None).value_counts().reset_index()[0]\n           ^^\nNameError: name 'pd' is not defined. Did you mean: 'id'?"
+        "example": "Diagnostic details kept in the local cache",
+        "puzzle": "Diagnostic details kept in the local cache"
       },
       "status": "validation_failed"
     },
@@ -4512,8 +4512,8 @@
       "adapter": "Original source, common fixture path or stdin",
       "invocations": 1,
       "validation": {
-        "example": "expected ('186276', '193050'), got ()",
-        "puzzle": "expected ('208811148', '36672000'), got ()"
+        "example": "Diagnostic details kept in the local cache",
+        "puzzle": "Diagnostic details kept in the local cache"
       },
       "status": "validation_failed"
     },
@@ -4529,7 +4529,7 @@
       "loc": 7,
       "bytes": 509,
       "status": "adapter_or_build_needed",
-      "reason": "SQL entries need a declared engine, schema and import adapter"
+      "reason": "Diagnostic details kept in the local cache"
     },
     {
       "id": "19thc4fly1vr4",
@@ -4543,7 +4543,7 @@
       "loc": 7,
       "bytes": 393,
       "status": "adapter_or_build_needed",
-      "reason": "SQL entries need a declared engine, schema and import adapter"
+      "reason": "Diagnostic details kept in the local cache"
     },
     {
       "id": "19thc4vpt8bgh",
@@ -4559,8 +4559,8 @@
       "adapter": "Original source, common fixture path or stdin",
       "invocations": 1,
       "validation": {
-        "example": "usage: ./solver1 <input.txt>",
-        "puzzle": "usage: ./solver1 <input.txt>"
+        "example": "Diagnostic details kept in the local cache",
+        "puzzle": "Diagnostic details kept in the local cache"
       },
       "status": "validation_failed"
     },
@@ -4576,7 +4576,7 @@
       "loc": 33,
       "bytes": 1036,
       "status": "adapter_or_build_needed",
-      "reason": "Rust solution embeds a compile-time input file"
+      "reason": "Diagnostic details kept in the local cache"
     },
     {
       "id": "19thcmpgc4kjp",
@@ -4590,7 +4590,7 @@
       "loc": 17,
       "bytes": 449,
       "status": "adapter_or_build_needed",
-      "reason": "expected an indented block after 'for' statement on line 6 (<unknown>, line 7)"
+      "reason": "Diagnostic details kept in the local cache"
     },
     {
       "id": "19the1aeh50xt",
@@ -4667,8 +4667,8 @@
       "adapter": "Original source, common fixture path or stdin",
       "invocations": 1,
       "validation": {
-        "example": "expected ('186276', '193050'), got ('186276',)",
-        "puzzle": "expected ('208811148', '36672000'), got ('208811148',)"
+        "example": "Diagnostic details kept in the local cache",
+        "puzzle": "Diagnostic details kept in the local cache"
       },
       "one_part": true,
       "status": "one_answer",
@@ -4686,7 +4686,7 @@
       "loc": 36,
       "bytes": 1099,
       "status": "adapter_or_build_needed",
-      "reason": "espace 'std'; did you mean 'isunordered'?\n   17 |     std::unordered\\_map<int, int> idMap;\n      |     ~~~~~^~~~~~~~~\n      |          isunordered\n/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/cmath:362:9: note: 'isunordered' declared here\n  362 | using ::isunordered _LIBCPP_USING_IF_EXISTS;\n      |         ^\nprogram1.cpp:17:19: error: expected expression\n   17 |     std::unordered\\_map<int, int> idMap;\n      |                   ^\nprogram1.cpp:21:9: error: use of undeclared identifier 'idMap'\n   21 |         idMap[number]++;\n      |         ^\nprogram1.cpp:26:9: error: use of undeclared identifier 'idMap'\n   26 |         idMap.begin(), idMap.end()\n      |         ^\nprogram1.cpp:26:24: error: use of undeclared identifier 'idMap'\n   26 |         idMap.begin(), idMap.end()\n      |                        ^\n6 errors generated."
+      "reason": "Diagnostic details kept in the local cache"
     },
     {
       "id": "19thgaypw3apv",
@@ -4822,7 +4822,7 @@
       "loc": 22,
       "bytes": 556,
       "status": "adapter_or_build_needed",
-      "reason": "SQL entries need a declared engine, schema and import adapter"
+      "reason": "Diagnostic details kept in the local cache"
     },
     {
       "id": "19thgulkqxwjl",
@@ -4836,7 +4836,7 @@
       "loc": 17,
       "bytes": 565,
       "status": "adapter_or_build_needed",
-      "reason": "SQL entries need a declared engine, schema and import adapter"
+      "reason": "Diagnostic details kept in the local cache"
     },
     {
       "id": "19thh54bgg5qa",
@@ -4852,8 +4852,8 @@
       "adapter": "Original source, common fixture path or stdin",
       "invocations": 1,
       "validation": {
-        "example": ":1\n[LANGUAGE: Javascript]\n         ^\n\nSyntaxError: Unexpected token ':'\n    at wrapSafe (node:internal/modules/cjs/loader:1866:18)\n    at Module._compile (node:internal/modules/cjs/loader:1908:20)\n    at Object..js (node:internal/modules/cjs/loader:2074:10)\n    at Module.load (node:internal/modules/cjs/loader:1656:32)\n    at Module._load (node:internal/modules/cjs/loader:1448:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47\n\nNode.js v26.8.1",
-        "puzzle": ":1\n[LANGUAGE: Javascript]\n         ^\n\nSyntaxError: Unexpected token ':'\n    at wrapSafe (node:internal/modules/cjs/loader:1866:18)\n    at Module._compile (node:internal/modules/cjs/loader:1908:20)\n    at Object..js (node:internal/modules/cjs/loader:2074:10)\n    at Module.load (node:internal/modules/cjs/loader:1656:32)\n    at Module._load (node:internal/modules/cjs/loader:1448:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47\n\nNode.js v26.8.1"
+        "example": "Syntax error",
+        "puzzle": "Syntax error"
       },
       "status": "validation_failed"
     },
@@ -4930,7 +4930,7 @@
       "loc": 50,
       "bytes": 2052,
       "status": "adapter_or_build_needed",
-      "reason": "Rust solver functions need an explicit input-type adapter"
+      "reason": "Diagnostic details kept in the local cache"
     },
     {
       "id": "19thihs6dbda8",
@@ -5127,7 +5127,7 @@
       "loc": 32,
       "bytes": 1014,
       "status": "adapter_or_build_needed",
-      "reason": "Python import outside the available standard-library runner"
+      "reason": "Diagnostic details kept in the local cache"
     },
     {
       "id": "19thmyki2swed",
@@ -5143,8 +5143,8 @@
       "adapter": "Original source, common fixture path or stdin",
       "invocations": 1,
       "validation": {
-        "example": "expected ('186276', '193050'), got ('76', '43', '57', '6', '78', '45', '55')",
-        "puzzle": "expected ('208811148', '36672000'), got ('708', '637', '463', '7', '382', '384', '250')"
+        "example": "Diagnostic details kept in the local cache",
+        "puzzle": "Diagnostic details kept in the local cache"
       },
       "status": "validation_failed"
     },
@@ -5160,7 +5160,7 @@
       "loc": 30,
       "bytes": 663,
       "status": "adapter_or_build_needed",
-      "reason": "module exports need their own stdin adapter"
+      "reason": "Diagnostic details kept in the local cache"
     },
     {
       "id": "19thndvk3ed4x",
@@ -5176,8 +5176,8 @@
       "adapter": "Original source, common fixture path or stdin",
       "invocations": 1,
       "validation": {
-        "example": "expected ('186276', '193050'), got ('186276',)",
-        "puzzle": "expected ('208811148', '36672000'), got ('208811148',)"
+        "example": "Diagnostic details kept in the local cache",
+        "puzzle": "Diagnostic details kept in the local cache"
       },
       "one_part": true,
       "status": "one_answer",
@@ -5197,8 +5197,8 @@
       "adapter": "Original source, common fixture path or stdin",
       "invocations": 1,
       "validation": {
-        "example": "expected ('186276', '193050'), got ('193050',)",
-        "puzzle": "expected ('208811148', '36672000'), got ('36672000',)"
+        "example": "Diagnostic details kept in the local cache",
+        "puzzle": "Diagnostic details kept in the local cache"
       },
       "one_part": true,
       "status": "one_answer",
@@ -5218,8 +5218,8 @@
       "adapter": "Original source, common fixture path or stdin",
       "invocations": 1,
       "validation": {
-        "example": "]\n\tno file '/opt/homebrew/share/lua/5.5/lib/input.lua'\n\tno file '/opt/homebrew/share/lua/5.5/lib/input/init.lua'\n\tno file '/opt/homebrew/lib/lua/5.5/lib/input.lua'\n\tno file '/opt/homebrew/lib/lua/5.5/lib/input/init.lua'\n\tno file './lib/input.lua'\n\tno file './lib/input/init.lua'\n\tno file '/opt/homebrew/lib/lua/5.5/lib/input.so'\n\tno file '/opt/homebrew/lib/lua/5.5/loadall.so'\n\tno file './lib/input.so'\n\tno file '/opt/homebrew/lib/lua/5.5/lib.so'\n\tno file '/opt/homebrew/lib/lua/5.5/loadall.so'\n\tno file './lib.so'\nstack traceback:\n\t[C]: in global 'require'\n\tprogram1.lua:1: in main chunk\n\t[C]: in ?",
-        "puzzle": "]\n\tno file '/opt/homebrew/share/lua/5.5/lib/input.lua'\n\tno file '/opt/homebrew/share/lua/5.5/lib/input/init.lua'\n\tno file '/opt/homebrew/lib/lua/5.5/lib/input.lua'\n\tno file '/opt/homebrew/lib/lua/5.5/lib/input/init.lua'\n\tno file './lib/input.lua'\n\tno file './lib/input/init.lua'\n\tno file '/opt/homebrew/lib/lua/5.5/lib/input.so'\n\tno file '/opt/homebrew/lib/lua/5.5/loadall.so'\n\tno file './lib/input.so'\n\tno file '/opt/homebrew/lib/lua/5.5/lib.so'\n\tno file '/opt/homebrew/lib/lua/5.5/loadall.so'\n\tno file './lib.so'\nstack traceback:\n\t[C]: in global 'require'\n\tprogram1.lua:1: in main chunk\n\t[C]: in ?"
+        "example": "Diagnostic details kept in the local cache",
+        "puzzle": "Diagnostic details kept in the local cache"
       },
       "status": "validation_failed"
     },
@@ -5357,7 +5357,7 @@
       "loc": 50,
       "bytes": 1832,
       "status": "adapter_or_build_needed",
-      "reason": "clang++: error: couldn't create cache file '/var/folders/dm/wq2dx4rj733bb3k003l_pzqr0000gn/T/xcrun_db-JXjAHVWE' (errno=Operation not permitted)\nprogram1.cpp:14:10: warning: #embed is a Clang extension [-Wc23-extensions]\n   14 |         #embed \"inputs/day01.in\"\n      |          ^\nprogram1.cpp:14:16: fatal error: 'inputs/day01.in' file not found\n   14 |         #embed \"inputs/day01.in\"\n      |                ^\n1 warning and 1 error generated."
+      "reason": "Diagnostic details kept in the local cache"
     },
     {
       "id": "19thtpvq58lqa",
@@ -5371,7 +5371,7 @@
       "loc": 37,
       "bytes": 1245,
       "status": "adapter_or_build_needed",
-      "reason": "C or C++ source has no standalone main"
+      "reason": "Diagnostic details kept in the local cache"
     },
     {
       "id": "19thu93ok5890",
@@ -5570,8 +5570,8 @@
       "adapter": "Original source, common fixture path or stdin",
       "invocations": 1,
       "validation": {
-        "example": "expected ('186276', '193050'), got ()",
-        "puzzle": "expected ('208811148', '36672000'), got ()"
+        "example": "Diagnostic details kept in the local cache",
+        "puzzle": "Diagnostic details kept in the local cache"
       },
       "status": "validation_failed"
     },
@@ -5648,7 +5648,7 @@
       "loc": 15,
       "bytes": 719,
       "status": "adapter_or_build_needed",
-      "reason": "Python import outside the available standard-library runner"
+      "reason": "Diagnostic details kept in the local cache"
     },
     {
       "id": "19ti664gcuakk",
@@ -5662,7 +5662,7 @@
       "loc": 62,
       "bytes": 1327,
       "status": "adapter_or_build_needed",
-      "reason": "Rust solver functions need an explicit input-type adapter"
+      "reason": "Diagnostic details kept in the local cache"
     },
     {
       "id": "19ticlxjlk9ab",
@@ -5676,7 +5676,7 @@
       "loc": 58,
       "bytes": 1449,
       "status": "adapter_or_build_needed",
-      "reason": "clang: error: couldn't create cache file '/var/folders/dm/wq2dx4rj733bb3k003l_pzqr0000gn/T/xcrun_db-hLL69VC3' (errno=Operation not permitted)\nprogram1.c:4:10: fatal error: 'input.h' file not found\n    4 | #include \"input.h\"\n      |          ^~~~~~~~~\n1 error generated."
+      "reason": "Diagnostic details kept in the local cache"
     },
     {
       "id": "19tijc782fv28",
@@ -5692,8 +5692,8 @@
       "adapter": "Original source, common fixture path or stdin",
       "invocations": 1,
       "validation": {
-        "example": "program1.sh: line 1: 76*43*57* : syntax error: operand expected (error token is \" \")",
-        "puzzle": "expected ('208811148', '36672000'), got ('208811148',)"
+        "example": "Syntax error",
+        "puzzle": "Diagnostic details kept in the local cache"
       },
       "one_part": true,
       "status": "one_answer"
@@ -5712,8 +5712,8 @@
       "adapter": "Original source, common fixture path or stdin",
       "invocations": 1,
       "validation": {
-        "example": "program1.sh: line 1: 55*45*78* : syntax error: operand expected (error token is \" \")",
-        "puzzle": "expected ('208811148', '36672000'), got ('36672000',)"
+        "example": "Syntax error",
+        "puzzle": "Diagnostic details kept in the local cache"
       },
       "one_part": true,
       "status": "one_answer"
@@ -5793,8 +5793,8 @@
       "adapter": "Original source, common fixture path or stdin",
       "invocations": 1,
       "validation": {
-        "example": "program1.rb:1:in `block (3 levels) in <main>': undefined local variable or method `_1' for main:Object (NameError)\n\tfrom program1.rb:1:in `tap'\n\tfrom program1.rb:1:in `block (2 levels) in <main>'\n\tfrom program1.rb:1:in `each'\n\tfrom program1.rb:1:in `reduce'\n\tfrom program1.rb:1:in `block in <main>'\n\tfrom program1.rb:1:in `map'\n\tfrom program1.rb:1:in `<main>'",
-        "puzzle": "program1.rb:1:in `block (3 levels) in <main>': undefined local variable or method `_1' for main:Object (NameError)\n\tfrom program1.rb:1:in `tap'\n\tfrom program1.rb:1:in `block (2 levels) in <main>'\n\tfrom program1.rb:1:in `each'\n\tfrom program1.rb:1:in `reduce'\n\tfrom program1.rb:1:in `block in <main>'\n\tfrom program1.rb:1:in `map'\n\tfrom program1.rb:1:in `<main>'"
+        "example": "Diagnostic details kept in the local cache",
+        "puzzle": "Diagnostic details kept in the local cache"
       },
       "status": "validation_failed"
     },
@@ -5812,8 +5812,8 @@
       "adapter": "Original source, common fixture path or stdin",
       "invocations": 1,
       "validation": {
-        "example": "expected ('186276', '193050'), got ()",
-        "puzzle": "The 3 most common numbers are:\n463 with 7 instances.\n708 with 6 instances.\n637 with 6 instances.\nFinal answer: 208811148"
+        "example": "Diagnostic details kept in the local cache",
+        "puzzle": "Diagnostic details kept in the local cache"
       },
       "status": "validation_failed"
     },
@@ -5829,7 +5829,7 @@
       "loc": 31,
       "bytes": 1070,
       "status": "adapter_or_build_needed",
-      "reason": "Rust solver functions need an explicit input-type adapter"
+      "reason": "Diagnostic details kept in the local cache"
     },
     {
       "id": "19tjjttfkp3b6",
@@ -5843,7 +5843,7 @@
       "loc": 1,
       "bytes": 67,
       "status": "adapter_or_build_needed",
-      "reason": "Rust source has no standalone main"
+      "reason": "Diagnostic details kept in the local cache"
     },
     {
       "id": "19tjnll8zpv5t",
@@ -5859,8 +5859,8 @@
       "adapter": "Original source, common fixture path or stdin",
       "invocations": 1,
       "validation": {
-        "example": "expected ('186276', '193050'), got ('186276',)",
-        "puzzle": "expected ('208811148', '36672000'), got ('208811148',)"
+        "example": "Diagnostic details kept in the local cache",
+        "puzzle": "Diagnostic details kept in the local cache"
       },
       "one_part": true,
       "status": "one_answer",
@@ -5880,8 +5880,8 @@
       "adapter": "Original source, common fixture path or stdin",
       "invocations": 1,
       "validation": {
-        "example": "Traceback (most recent call last):\n  File \"<study-execution>/program-192/program1.py\", line 1, in <module>\n    print(prod(id for id, _ in id_counter.most_common()[:-3-1:-1]))\n          ^^^^\nNameError: name 'prod' is not defined",
-        "puzzle": "Traceback (most recent call last):\n  File \"<study-execution>/program-192/program1.py\", line 1, in <module>\n    print(prod(id for id, _ in id_counter.most_common()[:-3-1:-1]))\n          ^^^^\nNameError: name 'prod' is not defined"
+        "example": "Diagnostic details kept in the local cache",
+        "puzzle": "Diagnostic details kept in the local cache"
       },
       "status": "validation_failed"
     },
@@ -5899,8 +5899,8 @@
       "adapter": "Original source, common fixture path or stdin",
       "invocations": 1,
       "validation": {
-        "example": "expected ('186276', '193050'), got ('186276',)",
-        "puzzle": "expected ('208811148', '36672000'), got ('208811148',)"
+        "example": "Diagnostic details kept in the local cache",
+        "puzzle": "Diagnostic details kept in the local cache"
       },
       "one_part": true,
       "status": "one_answer",
@@ -5920,8 +5920,8 @@
       "adapter": "Original source, common fixture path or stdin",
       "invocations": 1,
       "validation": {
-        "example": "expected ('186276', '193050'), got ('193050',)",
-        "puzzle": "expected ('208811148', '36672000'), got ('36672000',)"
+        "example": "Diagnostic details kept in the local cache",
+        "puzzle": "Diagnostic details kept in the local cache"
       },
       "one_part": true,
       "status": "one_answer",
@@ -5941,8 +5941,8 @@
       "adapter": "Original source, common fixture path or stdin",
       "invocations": 1,
       "validation": {
-        "example": "expected ('186276', '193050'), got ()",
-        "puzzle": "expected ('208811148', '36672000'), got ()"
+        "example": "Diagnostic details kept in the local cache",
+        "puzzle": "Diagnostic details kept in the local cache"
       },
       "status": "validation_failed"
     },
@@ -5960,8 +5960,8 @@
       "adapter": "Original source, common fixture path or stdin",
       "invocations": 1,
       "validation": {
-        "example": "expected ('186276', '193050'), got ('186276',)",
-        "puzzle": "expected ('208811148', '36672000'), got ('208811148',)"
+        "example": "Diagnostic details kept in the local cache",
+        "puzzle": "Diagnostic details kept in the local cache"
       },
       "one_part": true,
       "status": "one_answer",
@@ -5979,7 +5979,7 @@
       "loc": 26,
       "bytes": 834,
       "status": "adapter_or_build_needed",
-      "reason": "error: couldn't read `input/day01.txt`: Not a directory (os error 20)\n --> program1.rs:7:21\n  |\n7 |     let mut input = include_str!(\"input/day01.txt\")\n  |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  |\nhelp: there is a file with the same name in a different directory\n  |\n7 -     let mut input = include_str!(\"input/day01.txt\")\n7 +     let mut input = include_str!(\"day01.txt\")\n  |\n\nerror: aborting due to 1 previous error"
+      "reason": "Diagnostic details kept in the local cache"
     },
     {
       "id": "19tm1m8b3v5kx",
@@ -5993,7 +5993,7 @@
       "loc": 4,
       "bytes": 174,
       "status": "adapter_or_build_needed",
-      "reason": "Haskell custom package, parser, or missing second part"
+      "reason": "Diagnostic details kept in the local cache"
     },
     {
       "id": "19tm1m8b3v5kx",
@@ -6007,7 +6007,7 @@
       "loc": 38,
       "bytes": 1545,
       "status": "adapter_or_build_needed",
-      "reason": "Haskell custom package, parser, or missing second part"
+      "reason": "Diagnostic details kept in the local cache"
     },
     {
       "id": "19tm40uw66z2b",
@@ -6085,8 +6085,8 @@
       "adapter": "Original source, common fixture path or stdin",
       "invocations": 1,
       "validation": {
-        "example": "expected ('186276', '193050'), got ('193050',)",
-        "puzzle": "expected ('208811148', '36672000'), got ('36672000',)"
+        "example": "Diagnostic details kept in the local cache",
+        "puzzle": "Diagnostic details kept in the local cache"
       },
       "one_part": true,
       "status": "one_answer",
@@ -6104,7 +6104,7 @@
       "loc": 25,
       "bytes": 621,
       "status": "adapter_or_build_needed",
-      "reason": "Haskell custom package, parser, or missing second part"
+      "reason": "Diagnostic details kept in the local cache"
     },
     {
       "id": "19topx7l2xb7o",
@@ -6118,7 +6118,7 @@
       "loc": 2,
       "bytes": 113,
       "status": "adapter_or_build_needed",
-      "reason": "Haskell custom package, parser, or missing second part"
+      "reason": "Diagnostic details kept in the local cache"
     },
     {
       "id": "19tqpoo0x6tqb",
@@ -6134,8 +6134,8 @@
       "adapter": "Original source, common fixture path or stdin",
       "invocations": 1,
       "validation": {
-        "example": "program1.rb:1: `$' without identifiers is not allowed as a global variable name",
-        "puzzle": "program1.rb:1: `$' without identifiers is not allowed as a global variable name"
+        "example": "Diagnostic details kept in the local cache",
+        "puzzle": "Diagnostic details kept in the local cache"
       },
       "status": "validation_failed"
     },

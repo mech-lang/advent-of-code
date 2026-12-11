@@ -12,8 +12,11 @@ import shutil
 import subprocess
 import sys
 from tempfile import NamedTemporaryFile, TemporaryDirectory
+
 from urllib.parse import urlencode, urlsplit
 from urllib.request import Request, urlopen
+
+from public_reports import public_bytes
 
 STUDY = Path(__file__).resolve().parent
 TOOLS = STUDY / 'day-02'
@@ -128,7 +131,7 @@ The collected days contain **{total_posts:,} single-language posts across {len(t
     text += """
 ## Collection and measurement
 
-The counts use explicit language tags on top-level comments. Case, version, and tooling variants share a language label. Excel includes Google Sheets and LibreOffice Calc. Each day's ledger records multi-language posts, part indications, and source availability. Timings cover programs that passed both answer checks.
+The counts use explicit LANGUAGE tags on top-level comments. Case, version, and tooling variants share a language label. Excel includes Google Sheets and LibreOffice Calc. Each day's ledger records multi-language posts, part indications, and source availability. Timings cover programs that passed both answer checks.
 
 ## Collect another day
 
@@ -155,7 +158,7 @@ Open the day's `source-review.csv` for links that need attention. Place a recove
 ]
 ```
 
-Rerun with `--offline` to incorporate the recovered files and update the reports. Source files and original archive bodies live in the local cache. The public reports carry links, file digests, and collection status.
+For recovered inline code, use the comment permalink as `url`. Rerun with `--offline` to incorporate the recovered files and update the reports. Source files and original archive bodies live in the local cache. The public reports carry links, file digests, and collection status. For self-contained pastes, the reports link to the Reddit comments that shared them.
 """
     return text
 
@@ -179,9 +182,9 @@ def publish(args, cache, report, cumulative):
         index = study_index(args.year, paths, cumulative)
         for source in report.iterdir():
             if source.suffix != '.svg':
-                write_atomic(study / f'day-{args.day:02d}' / source.name, source.read_bytes())
+                write_atomic(study / f'day-{args.day:02d}' / source.name, public_bytes(source))
         for name in ('language-counts.csv', 'language-frequency.png'):
-            write_atomic(study / 'cumulative' / name, (cumulative / name).read_bytes())
+            write_atomic(study / 'cumulative' / name, public_bytes(cumulative / name))
         write_atomic(study / 'README.md', index.encode())
     print(f'Updated the study through {len(paths)} collected days.')
 

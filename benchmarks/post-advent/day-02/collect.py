@@ -46,7 +46,7 @@ def norm(s):
         (('python','cpython','pypy'),'Python'),(('javascript','node js'),'JavaScript'),
         (('typescript','ts'),'TypeScript'),(('dyalog','apl'),'APL'),
         (('c++','cpp'),'C++'),(('csharp','c sharp'),'C#'),(('kotlin',),'Kotlin'),(('ocaml',),'OCaml'),
-        (('scheme',),'Scheme'),(('swift',),'Swift'),(('scala',),'Scala'),
+        (('scheme','guile scheme'),'Scheme'),(('swift',),'Swift'),(('scala',),'Scala'),
         (('emacs lisp','elisp'),'Emacs Lisp'),(('common lisp',),'Common Lisp'),
         (('bash',),'Bash'),(('unix/linux','shell','posix shell'),'Shell'),
         (('smalltalk',),'Smalltalk'),(('ngn/k',),'K'),
@@ -56,7 +56,7 @@ def norm(s):
         (('swiprolog','swi-prolog','prolog'),'Prolog'),
         (('postgresql','oracle sql','mysql','databricks sql','duckdb sql','sqlite','sql','single-statement sql'),'SQL'),
         (('libre office calc','libreoffice calc'),'Excel'),
-        (('google sheets',),'Excel'),(('excel',),'Excel'),
+        (('google sheets',),'Excel'),(('excel','microsoft excel','ms excel'),'Excel'),
     ]:
         if n.startswith(starts):
             return l
@@ -73,7 +73,7 @@ def tag_languages(tag):
         return ['Go', 'Assembly']
     if lower in {'paper + pen', 'while riding my bike'}:
         return []
-    parts=re.split(r'\s+(?:\+|&|and|/)\s+',tag,flags=re.I)
+    parts=re.split(r'\s*(?<!\+)\+(?!\+)\s*|\s*&\s*|\s+(?:and|/)\s+',tag,flags=re.I)
     parts=[re.sub(r'^part\s+[12]\s*:\s*', '', part, flags=re.I) for part in parts]
     labels=[norm(part) for part in parts if not part.casefold().startswith('whatever you used')]
     return [label for label in labels if label.casefold() not in {'','none','unknown','n/a'}]
@@ -302,12 +302,15 @@ def main():
                     if clean.startswith(('awk ', 'gawk ', 'mawk ')):
                         pieces.append(('awk',clean+'\n'))
             if not pieces and lang==['Excel']:
-                pieces.extend(('', line.strip()+'\n') for line in body.splitlines()
+                pieces.extend(('', line.replace(r'\*','*').strip()+'\n') for line in body.splitlines()
                               if re.match(r'^\s*=[^=\s]', line))
             for index,(hint,data) in enumerate(pieces,1):
                 ext=LANGS.get(norm(hint),LANGS.get(lang[0],'txt') if lang else 'txt')
                 save(row,'inline',f'{index}.{ext}',data,row['permalink'],review='snippet')
-        for ix,url in enumerate(links(body),1):
+        posted_links=links(body)
+        if row['permalink'] in by_url and row['permalink'] not in posted_links:
+            posted_links.append(row['permalink'])
+        for ix,url in enumerate(posted_links,1):
             k=kind(url)
             outcome={'url':url,'kind':k}
             row['links'].append(outcome)

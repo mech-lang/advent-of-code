@@ -1,6 +1,6 @@
 # Advent of Code 2026 community solution study
 
-The collected days contain **997 single-language posts across 93 languages**.
+The collected days contain **1,286 single-language posts across 95 languages**.
 
 ![Cumulative language frequency on a log scale](cumulative/language-frequency.png)
 
@@ -11,10 +11,11 @@ The collected days contain **997 single-language posts across 93 languages**.
 | [1](day-01/README.md) | 330 | 82 | 314 | 69 |
 | [2](day-02/README.md) | 372 | 83 | 367 | — |
 | [3](day-03/README.md) | 295 | 77 | 295 | — |
+| [4](day-04/README.md) | 289 | 72 | 288 | — |
 
 ## Collection and measurement
 
-The counts use explicit language tags on top-level comments. Case, version, and tooling variants share a language label. Excel includes Google Sheets and LibreOffice Calc. Each day's ledger records multi-language posts, part indications, and source availability. Timings cover programs that passed both answer checks.
+The counts use explicit LANGUAGE tags on top-level comments. Case, version, and tooling variants share a language label. Excel includes Google Sheets and LibreOffice Calc. Each day's ledger records multi-language posts, part indications, and source availability. Timings cover programs that passed both answer checks.
 
 ## Collect another day
 
@@ -41,4 +42,4 @@ Open the day's `source-review.csv` for links that need attention. Place a recove
 ]
 ```
 
-Rerun with `--offline` to incorporate the recovered files and update the reports. Source files and original archive bodies live in the local cache. The public reports carry links, file digests, and collection status.
+For recovered inline code, use the comment permalink as `url`. Rerun with `--offline` to incorporate the recovered files and update the reports. Source files and original archive bodies live in the local cache. The public reports carry links, file digests, and collection status. For self-contained pastes, the reports link to the Reddit comments that shared them.

@@ -334,6 +334,12 @@ def get_page(link):
     tree = snippets(link, text_source(data), final_url)
     if tree:
         return tree
+    if u.hostname == 'repo.or.cz' and '/blob/HEAD:/' in u.path:
+        project, _, path = unquote(u.path).partition('/blob/HEAD:/')
+        if path and not is_input(PurePosixPath(path).name):
+            repository = 'https://repo.or.cz' + project
+            return git_sources(link, repository, 'HEAD', lambda paths: [p for p in paths if p == path],
+                               lambda revision, file: f'{repository}/blob/{revision}:/{quote(file, safe="/")}')
     raise ValueError('Page contains no extractable code blocks')
 
 

@@ -40,7 +40,7 @@ def log_ticks(maximum):
 
 
 def draw(rows, period, output):
-    posts_total = sum(posts for _, posts in rows)
+    submission_count = sum(posts for _, posts in rows)
     column_size = (len(rows) + 1) // 2
     step = 22
     first_row = 164
@@ -53,11 +53,11 @@ def draw(rows, period, output):
     marks = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{height}" viewBox="0 0 {WIDTH} {height}" role="img">',
         f'<title>{escape(title)}</title>',
-        f'<desc>{posts_total} single-language posts across {len(rows)} languages. The bars use a logarithmic scale and show exact counts.</desc>',
+        f'<desc>{submission_count} tagged submissions across {len(rows)} languages. The bars use a logarithmic scale and show exact counts.</desc>',
         f'<rect width="{WIDTH}" height="{height}" fill="{BACKGROUND}"/>',
         label(32, 53, title, 34, weight=700),
-        label(33, 83, f'{posts_total} single-language posts across {len(rows)} languages', 18, color=MUTED),
-        label(32, 121, 'Tagged posts on a log scale', 17, weight=700),
+        label(33, 83, f'{submission_count} tagged submissions across {len(rows)} languages', 18, color=MUTED),
+        label(32, 121, 'Tagged submissions on a log scale', 17, weight=700),
     ]
     for column, entries in enumerate((rows[:column_size], rows[column_size:])):
         left = 32 + column * 520

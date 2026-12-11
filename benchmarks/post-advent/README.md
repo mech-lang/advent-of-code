@@ -1,26 +1,27 @@
 # Advent of Code 2026 community solution study
 
-The collected days contain **2,156 single-language posts across 100 languages**.
+The collected days contain **2,318 tagged submissions across 101 languages**.
 
 ![Cumulative language frequency on a log scale](cumulative/language-frequency.png)
 
 [Per-day and cumulative counts for every language](cumulative/language-counts.csv)
 
-| Day | Tagged posts | Languages | Posts with source candidates | Timed programs |
+| Day | Tagged submissions | Languages | Submissions with source candidates | Timed programs |
 | --- | ---: | ---: | ---: | ---: |
-| [1](day-01/README.md) | 330 | 82 | 314 | 69 |
-| [2](day-02/README.md) | 372 | 83 | 367 | — |
-| [3](day-03/README.md) | 295 | 77 | 295 | — |
-| [4](day-04/README.md) | 289 | 71 | 288 | — |
-| [5](day-05/README.md) | 269 | 68 | 267 | — |
-| [6](day-06/README.md) | 227 | 54 | 221 | — |
-| [7](day-07/README.md) | 114 | 41 | 114 | — |
-| [8](day-08/README.md) | 181 | 55 | 181 | — |
-| [9](day-09/README.md) | 79 | 29 | 79 | — |
+| [1](day-01/README.md) | 345 | 83 | 328 | 69 |
+| [2](day-02/README.md) | 382 | 85 | 376 | — |
+| [3](day-03/README.md) | 299 | 77 | 299 | — |
+| [4](day-04/README.md) | 293 | 71 | 292 | — |
+| [5](day-05/README.md) | 277 | 68 | 275 | — |
+| [6](day-06/README.md) | 233 | 56 | 228 | — |
+| [7](day-07/README.md) | 122 | 42 | 122 | — |
+| [8](day-08/README.md) | 190 | 58 | 189 | — |
+| [9](day-09/README.md) | 85 | 31 | 85 | — |
+| [10](day-10/README.md) | 92 | 29 | 92 | — |
 
 ## Collection and measurement
 
-Each top-level post tagged with one language counts once, regardless of how many parts or source files it includes. Case, version, and tooling variants share a language label. Excel includes Google Sheets and LibreOffice Calc. Lean tags use the Lean 4 label. Each day's ledger records multi-language posts, part indications, and source availability. Timings cover programs that passed both answer checks.
+A top-level post contributes one count per independently submitted language, even when a submission has several files or covers one part. Multi-language workflows are excluded. Case, version, and tooling variants share a language label. Excel includes Google Sheets and LibreOffice Calc. Lean tags use the Lean 4 label. The [review ledger](submission-reviews.json) records how multi-language tags and source-bearing author replies were handled. Replies can supply a missing part for the original submission. Timings cover programs that passed both answer checks.
 
 ## Collect another day
 

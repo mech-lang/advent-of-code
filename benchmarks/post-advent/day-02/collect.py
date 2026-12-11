@@ -39,9 +39,11 @@ def norm(s):
         return 'Lean 4'
     if re.fullmatch(r'(?:x86_64|aarch64|arm64|risc[- ]?v)\s+(?:asm|assembly)', n):
         return 'Assembly'
-    if n in {'js', 'csharp/c#', 'f#/fsharp', 'shell, bash', 'golfed m4', 'mfour', '(cursed) haskell'}:
+    if re.fullmatch(r'dc\s*\((?:gnu\s+)?v?\d+(?:\.\d+)*\)', n):
+        return 'dc'
+    if n in {'js', 'csharp/c#', 'c#/csharp', 'f#/fsharp', 'shell, bash', 'golfed m4', 'mfour', '(cursed) haskell'}:
         return {
-            'js': 'JavaScript', 'csharp/c#': 'C#', 'f#/fsharp': 'F#',
+            'js': 'JavaScript', 'csharp/c#': 'C#', 'c#/csharp': 'C#', 'f#/fsharp': 'F#',
             'shell, bash': 'Bash', 'golfed m4': 'm4', 'mfour': 'm4',
             '(cursed) haskell': 'Haskell',
         }[n]
@@ -66,6 +68,8 @@ def norm(s):
     return next((l for l in LANGS if n==l.casefold()),raw)
 
 def posted_tags(body):
+    # Accept a closing brace typo on a standalone language tag.
+    body=re.sub(r'(?im)^([ \t]*\\?\[[ \t]*languages?[ \t]*:[^]{}\r\n]+?)\\?\}[ \t]*$', r'\1]', body)
     body=re.sub(r'(\[\s*language(?:s)?\s*:\s*)\[([^\]\n]+)\]\([^()\n]*\)', r'\1\2', body, flags=re.I)
     return [tag.strip(' \\') for tag in TAG.findall(body)]
 

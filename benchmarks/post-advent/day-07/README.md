@@ -4,28 +4,29 @@ The archive contains **209 comments**, including **124 top-level posts** and **8
 
 ## Language counts
 
-**114** top-level posts identify one grouped language. They cover **41** languages. The count excludes **7** posts with tags naming multiple languages and **3** posts without a usable language tag. Case, version, and tooling variants share a language label. Excel includes Google Sheets and LibreOffice Calc. [Static chart](language-frequency.png) · [Grouped counts](language-counts.csv) · [Original tags](literal-tag-counts.csv)
+**120** top-level posts contributed **122** tagged submissions across **42** languages. Separate implementations in different languages each contribute a count. The ledger records **1** tagged posts excluded after review or awaiting review and **3** posts without a usable language tag. Case, version, and tooling variants share a language label. Excel includes Google Sheets and LibreOffice Calc. [Static chart](language-frequency.png) · [Grouped counts](language-counts.csv) · [Original tags](literal-tag-counts.csv)
 
-| Language | Tagged posts | Posts with source | Files and snippets |
+| Language | Tagged submissions | Submissions with source | Files and snippets |
 | --- | ---: | ---: | ---: |
-| Python | 27 | 27 | 38 |
-| Rust | 14 | 14 | 19 |
+| Python | 30 | 30 | 43 |
+| Rust | 15 | 15 | 20 |
 | C# | 7 | 7 | 16 |
 | C++ | 5 | 5 | 9 |
 | Haskell | 5 | 5 | 21 |
-| JavaScript | 4 | 4 | 5 |
+| JavaScript | 5 | 5 | 7 |
 | Kotlin | 4 | 4 | 5 |
+| TypeScript | 4 | 4 | 6 |
 | F# | 3 | 3 | 5 |
 | Go | 3 | 3 | 3 |
 | Odin | 3 | 3 | 3 |
-| TypeScript | 3 | 3 | 5 |
+| Ruby | 3 | 3 | 3 |
 | Uiua | 3 | 3 | 4 |
 | Pascal | 2 | 2 | 4 |
-| Ruby | 2 | 2 | 2 |
 | Swift | 2 | 2 | 2 |
 | Wolfram Language | 2 | 2 | 4 |
 | Anathame | 1 | 1 | 1 |
 | awk | 1 | 1 | 2 |
+| Clojure | 1 | 1 | 1 |
 | Common Lisp | 1 | 1 | 1 |
 | dc | 1 | 1 | 2 |
 | Elixir | 1 | 1 | 1 |
@@ -52,8 +53,8 @@ The archive contains **209 comments**, including **124 top-level posts** and **8
 
 ## Source coverage
 
-Source candidates were recovered for **114/114** eligible posts, yielding **188 files and snippets** in that group. **0** eligible posts have no recovered source yet. Across the full archive, the cache contains **211 files and snippets**, including source recovered from replies.
+Source candidates were recovered for **122/122** submissions, yielding **199 files and snippets**. **0** submissions have no recovered source yet. The archive contains **211 files and snippets**, including files in replies. The submission ledger associates a reviewed author reply with the original submission when it supplies source for a missing part.
 
-**85** eligible posts have labels or declarations for both parts. **12** have one part indicated. Each post's part indications and source status appear in the comment ledger. A later validation pass can determine which candidates produce both answers. Each text file has its own nonblank line count. Structured source and binary projects have no line count.
+**92** submissions have source with both parts indicated. **13** have one part indicated. A later validation pass can determine which candidates produce both answers. Each text file has its own nonblank line count. Structured source and binary projects have no line count.
 
-[Comment and exclusion ledger](archived-comments.csv) · [Source file manifest](source-files.csv) · [Sources needing review](source-review.csv) · [Archive inventory](archive-inventory.json)
+[Submission ledger](submission-ledger.csv) · [Comment and exclusion ledger](archived-comments.csv) · [Source file manifest](source-files.csv) · [Sources needing review](source-review.csv) · [Archive inventory](archive-inventory.json)

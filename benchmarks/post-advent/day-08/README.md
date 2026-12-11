@@ -4,26 +4,26 @@ The archive contains **270 comments**, including **190 top-level posts** and **8
 
 ## Language counts
 
-**181** top-level posts identify one grouped language. They cover **55** languages. The count excludes **5** posts with tags naming multiple languages and **4** posts without a usable language tag. Case, version, and tooling variants share a language label. Excel includes Google Sheets and LibreOffice Calc. [Static chart](language-frequency.png) · [Grouped counts](language-counts.csv) · [Original tags](literal-tag-counts.csv)
+**185** top-level posts contributed **190** tagged submissions across **58** languages. Separate implementations in different languages each contribute a count. The ledger records **1** tagged posts excluded after review or awaiting review and **4** posts without a usable language tag. Case, version, and tooling variants share a language label. Excel includes Google Sheets and LibreOffice Calc. [Static chart](language-frequency.png) · [Grouped counts](language-counts.csv) · [Original tags](literal-tag-counts.csv)
 
-| Language | Tagged posts | Posts with source | Files and snippets |
+| Language | Tagged submissions | Submissions with source | Files and snippets |
 | --- | ---: | ---: | ---: |
-| Python | 48 | 48 | 57 |
-| Rust | 22 | 22 | 37 |
+| Python | 51 | 51 | 61 |
+| Rust | 23 | 23 | 38 |
 | C# | 11 | 11 | 15 |
 | C++ | 7 | 7 | 13 |
+| JavaScript | 6 | 6 | 7 |
 | F# | 5 | 5 | 10 |
 | Haskell | 5 | 5 | 15 |
-| JavaScript | 5 | 5 | 6 |
 | Perl | 5 | 5 | 10 |
 | C | 4 | 4 | 20 |
 | Kotlin | 4 | 4 | 5 |
 | Scheme | 4 | 4 | 5 |
 | TypeScript | 4 | 4 | 6 |
+| Uiua | 4 | 4 | 6 |
 | Java | 3 | 3 | 3 |
 | Odin | 3 | 3 | 3 |
 | Scala | 3 | 3 | 3 |
-| Uiua | 3 | 3 | 3 |
 | awk | 2 | 2 | 2 |
 | Clojure | 2 | 2 | 2 |
 | Go | 2 | 2 | 2 |
@@ -32,10 +32,12 @@ The archive contains **270 comments**, including **190 top-level posts** and **8
 | Pascal | 2 | 2 | 4 |
 | Anathame | 1 | 1 | 1 |
 | APL | 1 | 1 | 1 |
+| Bash | 1 | 1 | 1 |
 | Batchfile | 1 | 1 | 2 |
 | Common Lisp | 1 | 1 | 1 |
 | Crystal | 1 | 1 | 1 |
 | dc | 1 | 1 | 2 |
+| Desmos | 1 | 0 | 0 |
 | Elixir | 1 | 1 | 1 |
 | Elle | 1 | 1 | 1 |
 | Excel | 1 | 1 | 1 |
@@ -62,12 +64,13 @@ The archive contains **270 comments**, including **190 top-level posts** and **8
 | Smalltalk | 1 | 1 | 3 |
 | SQL | 1 | 1 | 1 |
 | Swift | 1 | 1 | 1 |
+| Tcl | 1 | 1 | 1 |
 | Vim | 1 | 1 | 1 |
 
 ## Source coverage
 
-Source candidates were recovered for **181/181** eligible posts, yielding **272 files and snippets** in that group. **0** eligible posts have no recovered source yet. Across the full archive, the cache contains **296 files and snippets**, including source recovered from replies.
+Source candidates were recovered for **189/190** submissions, yielding **283 files and snippets**. **1** submissions have no recovered source yet. The archive contains **296 files and snippets**, including files in replies. The submission ledger associates a reviewed author reply with the original submission when it supplies source for a missing part.
 
-**124** eligible posts have labels or declarations for both parts. **17** have one part indicated. Each post's part indications and source status appear in the comment ledger. A later validation pass can determine which candidates produce both answers. Each text file has its own nonblank line count. Structured source and binary projects have no line count.
+**130** submissions have source with both parts indicated. **19** have one part indicated. A later validation pass can determine which candidates produce both answers. Each text file has its own nonblank line count. Structured source and binary projects have no line count.
 
-[Comment and exclusion ledger](archived-comments.csv) · [Source file manifest](source-files.csv) · [Sources needing review](source-review.csv) · [Archive inventory](archive-inventory.json)
+[Submission ledger](submission-ledger.csv) · [Comment and exclusion ledger](archived-comments.csv) · [Source file manifest](source-files.csv) · [Sources needing review](source-review.csv) · [Archive inventory](archive-inventory.json)

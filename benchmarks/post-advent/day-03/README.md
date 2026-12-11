@@ -4,12 +4,12 @@ The archive contains **454 comments**, including **305 top-level posts** and **1
 
 ## Language counts
 
-**295** top-level posts identify one grouped language. They cover **77** languages. The count excludes **3** posts with tags naming multiple languages and **7** posts without a usable language tag. Case, version, and tooling variants share a language label. Excel includes Google Sheets and LibreOffice Calc. [Static chart](language-frequency.png) · [Grouped counts](language-counts.csv) · [Original tags](literal-tag-counts.csv)
+**297** top-level posts contributed **299** tagged submissions across **77** languages. Separate implementations in different languages each contribute a count. The ledger records **1** tagged posts excluded after review or awaiting review and **7** posts without a usable language tag. Case, version, and tooling variants share a language label. Excel includes Google Sheets and LibreOffice Calc. [Static chart](language-frequency.png) · [Grouped counts](language-counts.csv) · [Original tags](literal-tag-counts.csv)
 
-| Language | Tagged posts | Posts with source | Files and snippets |
+| Language | Tagged submissions | Submissions with source | Files and snippets |
 | --- | ---: | ---: | ---: |
-| Python | 73 | 73 | 122 |
-| Rust | 28 | 28 | 38 |
+| Python | 75 | 75 | 125 |
+| Rust | 29 | 29 | 39 |
 | C++ | 14 | 14 | 15 |
 | C# | 12 | 12 | 18 |
 | Haskell | 11 | 11 | 22 |
@@ -24,6 +24,7 @@ The archive contains **454 comments**, including **305 top-level posts** and **1
 | SQL | 5 | 5 | 6 |
 | Java | 4 | 4 | 5 |
 | OCaml | 4 | 4 | 4 |
+| Uiua | 4 | 4 | 6 |
 | Zig | 4 | 4 | 5 |
 | APL | 3 | 3 | 3 |
 | Clojure | 3 | 3 | 3 |
@@ -32,7 +33,6 @@ The archive contains **454 comments**, including **305 top-level posts** and **1
 | Pascal | 3 | 3 | 4 |
 | Ruby | 3 | 3 | 4 |
 | Scala | 3 | 3 | 3 |
-| Uiua | 3 | 3 | 3 |
 | Assembly | 2 | 2 | 4 |
 | awk | 2 | 2 | 2 |
 | Dart | 2 | 2 | 4 |
@@ -78,7 +78,7 @@ The archive contains **454 comments**, including **305 top-level posts** and **1
 | R | 1 | 1 | 1 |
 | Raku | 1 | 1 | 1 |
 | Roc | 1 | 1 | 1 |
-| Rockstar | 1 | 1 | 1 |
+| Rockstar | 1 | 1 | 2 |
 | Sabre | 1 | 1 | 6 |
 | Scheme | 1 | 1 | 1 |
 | Swift | 1 | 1 | 1 |
@@ -88,8 +88,8 @@ The archive contains **454 comments**, including **305 top-level posts** and **1
 
 ## Source coverage
 
-Source candidates were recovered for **295/295** eligible posts, yielding **476 files and snippets** in that group. **0** eligible posts have no recovered source yet. Across the full archive, the cache contains **505 files and snippets**, including source recovered from replies.
+Source candidates were recovered for **299/299** submissions, yielding **484 files and snippets**. **0** submissions have no recovered source yet. The archive contains **505 files and snippets**, including files in replies. The submission ledger associates a reviewed author reply with the original submission when it supplies source for a missing part.
 
-**215** eligible posts have labels or declarations for both parts. **23** have one part indicated. Each post's part indications and source status appear in the comment ledger. A later validation pass can determine which candidates produce both answers. Each text file has its own nonblank line count. Structured source and binary projects have no line count.
+**220** submissions have source with both parts indicated. **22** have one part indicated. A later validation pass can determine which candidates produce both answers. Each text file has its own nonblank line count. Structured source and binary projects have no line count.
 
-[Comment and exclusion ledger](archived-comments.csv) · [Source file manifest](source-files.csv) · [Sources needing review](source-review.csv) · [Archive inventory](archive-inventory.json)
+[Submission ledger](submission-ledger.csv) · [Comment and exclusion ledger](archived-comments.csv) · [Source file manifest](source-files.csv) · [Sources needing review](source-review.csv) · [Archive inventory](archive-inventory.json)

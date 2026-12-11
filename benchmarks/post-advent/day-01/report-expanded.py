@@ -9,8 +9,12 @@ import json
 from math import ceil, floor, log10
 from pathlib import Path
 from statistics import mean, median
+import sys
 
 ROOT=Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT.parent))
+from submission_reviews import load_reviews, reviewed_submissions, write_submissions
+
 ACCENT='#126678'
 PALETTE=['#126678','#a44824','#6156a0','#86721e','#913575','#096588','#466536',
          '#bb5d67','#76543a','#4c6573','#338465','#2b41a2','#676953','#ca6532']
@@ -35,7 +39,7 @@ def svg(path,parts):
 def frequency(path,totals,verified,lang_count):
     data=totals
     title='Day 1 language tags'
-    subt=f'All {lang_count} grouped labels. Counts refer to archived top-level comments.'
+    subt=f'All {lang_count} grouped labels. Each independent language in a top-level post counts once.'
     a=begin(810,136+24*len(data),title,subt)
     a.append(t(170,91,'Language-tagged comments',css='small'))
     a.append(t(535,91,'Dark = verified and timed',css='small'))
@@ -94,10 +98,16 @@ def main():
     c=inv['coverage']
     by_id={r['id']:r for r in inv['comments']}
     top=[r for r in inv['comments'] if r['top_level']]
-    eligible=[r for r in top if len(r['languages'])==1]
-    eligible_by_id={r['id']:r['languages'][0] for r in eligible}
+    reviews=load_reviews()
+    submissions=list(reviewed_submissions(inv['comments'], reviews))
+    by_post=defaultdict(list)
+    for group in submissions:
+        by_post[group['post']['id']].append(group)
+    eligible=[r for r in top if by_post[r['id']]]
+    keys={(g['post']['id'],g['language']) for g in submissions}
     rows=[r for r in timing['variants'] if r['id']=='local-mech'
-          or eligible_by_id.get(r['id'])==r['language']]
+          or (r['id'],r['language']) in keys]
+    write_submissions(a.out/'submission-ledger.csv', submissions)
     timed=[r for r in rows if r['status']=='verified']
     assert timing['rounds']>0 and timed
     for r in timed:
@@ -105,10 +115,9 @@ def main():
         assert all(len(v)==timing['rounds'] for v in r['samples_ms'].values())
         assert all(v=='pass' for v in r['validation'].values())
     timing['variants']=rows
-    timing['scope']='Top-level posts tagged with one language, plus separate local Mech comparison'
     (a.out/'expanded-timings.json').write_text(json.dumps(timing,indent=2,ensure_ascii=False)+'\n')
-    tagged=Counter(r['languages'][0] for r in eligible)
-    source=Counter(r['languages'][0] for r in eligible if r['files'])
+    tagged=Counter(r['language'] for r in submissions)
+    source=Counter(r['language'] for r in submissions if r['files'])
     literal=Counter(tag for r in eligible for tag in set(r['language_tags']))
     grouped=defaultdict(list)
     by_comment=defaultdict(list)
@@ -150,13 +159,12 @@ def main():
     literal_md.extend(['','[CSV](literal-tag-counts.csv) · [Grouped program counts](language-counts.md)'])
     (a.out/'literal-tag-counts.md').write_text('\n'.join(literal_md)+'\n')
     langs=['# Day 1 counts by explicit language tag','',
-           'Each counted top-level post has tags for one language. Case variants, language versions, '
-           'and tooling descriptions are grouped under that language.',
-           f'{c["multiple_language_top_level"]} posts with tags for multiple languages are excluded '
-           'and recorded in the comment ledger.',
+           'Each independent language implementation in a top-level post counts once. Case variants, '
+           'language versions, and tooling labels share a language group.',
+           'The submission ledger records separate implementations and follow-up source.',
            'Variants count verified implementations from those posts. A post can contribute more than one variant.',
            'Source candidates include snippets, helpers, and linked files awaiting a runnable setup.','',
-           '| Language | Tagged posts | With source | Timed posts | Timed variants | Mean LOC | Smallest LOC | Mean ms | Fastest ms | Slowest ms |',
+           '| Language | Tagged submissions | With source | Timed posts | Timed variants | Mean LOC | Smallest LOC | Mean ms | Fastest ms | Slowest ms |',
            '| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |']
     def fm(x):return f'{x:.3f}' if x is not None else '—'
     for d in table:
@@ -167,8 +175,8 @@ def main():
     for r in inv['comments']:
         vs=by_comment[r['id']]
         states=Counter(v['status'] for v in vs)
-        if r['top_level'] and len(r['languages'])>1:
-            status='excluded_multiple_languages'
+        if r['top_level'] and len(r['languages'])>1 and not by_post[r['id']]:
+            status='excluded_after_review'
         elif states['verified']:
             status='verified'
         elif states['one_answer']:
@@ -184,9 +192,10 @@ def main():
         post_rows.append(dict(id=r['id'],author=r['author'],parent=r['parent'],top_level=r['top_level'],
             permalink=r['permalink'],tag_as_written='; '.join(r['language_tags']),
             languages='; '.join(r['languages']),files=len(r['files']),status=status,
+            counted_languages=' | '.join(group['language'] for group in by_post[r['id']]),
             attempted_variants=len(vs),timed_variants=states['verified']))
     csv_file(a.out/'archived-comments.csv',['id','author','parent','top_level','permalink','tag_as_written','languages',
-             'files','status','attempted_variants','timed_variants'],post_rows)
+             'files','status','attempted_variants','timed_variants','counted_languages'],post_rows)
     arow=[]
     for r in rows:
         d=dict(r,files='; '.join(r['files']),example_ms=r.get('median_ms',{}).get('example'),
@@ -220,9 +229,9 @@ The archive contains **{c['archived_comments']} comments** from the Day 1 megath
 
 ## Language counts
 
-**{len(eligible)}** top-level comments have tags that identify one language and enter the counts. **{c['multiple_language_top_level']}** posts with tags for multiple languages are excluded. The table groups `c++`, `C++23`, and `C++23-ish` under C++, Bash with Unix utilities under Bash, and both Google Sheets and LibreOffice Calc under Excel. The comment ledger records the posted tags and the exclusion decision for each archived comment.
+**{len(eligible)}** top-level posts contributed **{len(submissions)}** tagged submissions. Each independent language implementation in a post contributes one count. The table groups `c++`, `C++23`, and `C++23-ish` under C++, Bash with Unix utilities under Bash, and both Google Sheets and LibreOffice Calc under Excel. The submission ledger links any source supplied in an author reply.
 
-| Language | Tagged posts | Posts with source | Timed posts | Timed variants |
+| Language | Tagged submissions | Submissions with source | Timed posts | Timed variants |
 | --- | ---: | ---: | ---: | ---: |
 """
     for l,n in ordered:
@@ -244,7 +253,7 @@ The runner checked **{len(attempts)} tagged candidates or assembled variants** a
     info+=f"""
 **{partial} top-level posts** had exactly one part independently verified and no timed two-part variant. Two separately published, verified parts can enter as one variant with both invocation times counted. Sources that need a missing runtime, a private helper, or further porting remain in the ledger.
 
-[All archived comments](archived-comments.csv) · [Source and link inventory](archive-inventory.json) · [Variant and exclusion ledger](expanded-submissions.csv)
+[Submission ledger](submission-ledger.csv) · [All archived comments](archived-comments.csv) · [Source and link inventory](archive-inventory.json) · [Variant and exclusion ledger](expanded-submissions.csv)
 
 ## Shared puzzle input results
 

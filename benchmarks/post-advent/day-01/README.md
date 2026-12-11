@@ -4,22 +4,24 @@ The archive contains **630 comments** from the Day 1 megathread, including **344
 
 ## Language counts
 
-**330** top-level comments have tags that identify one language and enter the counts. **8** posts with tags for multiple languages are excluded. The table groups `c++`, `C++23`, and `C++23-ish` under C++, Bash with Unix utilities under Bash, and both Google Sheets and LibreOffice Calc under Excel. The comment ledger records the posted tags and the exclusion decision for each archived comment.
+**337** top-level posts contributed **345** tagged submissions. Each independent language implementation in a post contributes one count. The table groups `c++`, `C++23`, and `C++23-ish` under C++, Bash with Unix utilities under Bash, and both Google Sheets and LibreOffice Calc under Excel. The submission ledger links any source supplied in an author reply.
 
-| Language | Tagged posts | Posts with source | Timed posts | Timed variants |
+| Language | Tagged submissions | Submissions with source | Timed posts | Timed variants |
 | --- | ---: | ---: | ---: | ---: |
-| Python | 58 | 56 | 32 | 35 |
-| Rust | 28 | 26 | 5 | 5 |
+| Python | 62 | 60 | 32 | 35 |
+| Rust | 31 | 29 | 5 | 5 |
 | C++ | 18 | 17 | 3 | 3 |
 | C# | 14 | 14 | 0 | 0 |
 | Haskell | 11 | 11 | 6 | 6 |
 | C | 9 | 8 | 4 | 4 |
 | Ruby | 8 | 7 | 0 | 0 |
 | SQL | 8 | 8 | 0 | 0 |
+| Perl | 7 | 6 | 1 | 1 |
 | Bash | 6 | 6 | 3 | 3 |
 | Clojure | 6 | 6 | 0 | 0 |
 | Excel | 6 | 4 | 0 | 0 |
 | F# | 6 | 6 | 0 | 0 |
+| Go | 6 | 6 | 0 | 0 |
 | JavaScript | 6 | 6 | 3 | 3 |
 | PowerShell | 6 | 6 | 0 | 0 |
 | Elixir | 5 | 5 | 0 | 0 |
@@ -27,13 +29,12 @@ The archive contains **630 comments** from the Day 1 megathread, including **344
 | Kotlin | 5 | 5 | 0 | 0 |
 | OCaml | 5 | 5 | 0 | 0 |
 | Odin | 5 | 5 | 0 | 0 |
-| Perl | 5 | 5 | 1 | 1 |
 | R | 5 | 5 | 0 | 0 |
 | APL | 4 | 4 | 0 | 0 |
-| Go | 4 | 4 | 0 | 0 |
 | Roc | 4 | 4 | 0 | 0 |
 | Scala | 4 | 3 | 0 | 0 |
 | TypeScript | 4 | 4 | 3 | 3 |
+| Uiua | 4 | 4 | 0 | 0 |
 | Common Lisp | 3 | 3 | 0 | 0 |
 | Goal | 3 | 3 | 0 | 0 |
 | Julia | 3 | 3 | 2 | 2 |
@@ -42,7 +43,7 @@ The archive contains **630 comments** from the Day 1 megathread, including **344
 | Pascal | 3 | 2 | 0 | 0 |
 | PHP | 3 | 3 | 0 | 0 |
 | Racket | 3 | 3 | 0 | 0 |
-| Uiua | 3 | 3 | 0 | 0 |
+| Shell | 3 | 2 | 1 | 1 |
 | D | 2 | 2 | 0 | 0 |
 | Factor | 2 | 2 | 0 | 0 |
 | Gleam | 2 | 2 | 0 | 0 |
@@ -51,7 +52,7 @@ The archive contains **630 comments** from the Day 1 megathread, including **344
 | Raku | 2 | 2 | 0 | 0 |
 | Rockstar | 2 | 2 | 0 | 0 |
 | Scheme | 2 | 2 | 0 | 0 |
-| Shell | 2 | 1 | 1 | 1 |
+| Smalltalk | 2 | 2 | 0 | 0 |
 | Swift | 2 | 2 | 0 | 0 |
 | Zig | 2 | 2 | 0 | 0 |
 | Ada | 1 | 1 | 0 | 0 |
@@ -68,6 +69,7 @@ The archive contains **630 comments** from the Day 1 megathread, including **344
 | Chatter | 1 | 1 | 0 | 0 |
 | COBOL | 1 | 1 | 0 | 0 |
 | Crystal | 1 | 1 | 0 | 0 |
+| dc | 1 | 1 | 0 | 0 |
 | Easylang | 1 | 0 | 0 | 0 |
 | Elle | 1 | 1 | 0 | 0 |
 | Emacs Lisp | 1 | 1 | 0 | 0 |
@@ -86,16 +88,15 @@ The archive contains **630 comments** from the Day 1 megathread, including **344
 | Quest | 1 | 1 | 0 | 0 |
 | Sabre | 1 | 1 | 0 | 0 |
 | Scratch | 1 | 0 | 0 | 0 |
-| Smalltalk | 1 | 1 | 0 | 0 |
 | Tinsel | 1 | 1 | 0 | 0 |
 | Vim | 1 | 1 | 0 | 0 |
 | Wolfram Language | 1 | 1 | 0 | 0 |
 
-[All 82 grouped language labels and program counts](language-counts.md) · [Literal tag counts](literal-tag-counts.md) · [Frequency chart](expanded-languages.svg)
+[All 83 grouped language labels and program counts](language-counts.md) · [Literal tag counts](literal-tag-counts.md) · [Frequency chart](expanded-languages.svg)
 
 ## Program coverage
 
-Downloaded code or extracted snippets are available for **327/344 top-level comments**. The local source cache contains **504 files and snippets** across top-level comments and replies. A single program may use several files. A source candidate can also be a partial solution or an excerpt.
+Downloaded code or extracted snippets are available for **327/344 top-level comments**. The local source cache contains **506 files and snippets** across top-level comments and replies. A single program may use several files. A source candidate can also be a partial solution or an excerpt.
 
 The runner checked **196 tagged candidates or assembled variants** and timed **69 variants from 66 comment IDs in 13 languages**, plus the separate Mech comparison. **6 Haskell entries** validated both parts and were timed. The archive inventory records the source or the specific collection failure for all 344 top-level comments.
 
@@ -108,7 +109,7 @@ The runner checked **196 tagged candidates or assembled variants** and timed **6
 
 **9 top-level posts** had exactly one part independently verified and no timed two-part variant. Two separately published, verified parts can enter as one variant with both invocation times counted. Sources that need a missing runtime, a private helper, or further porting remain in the ledger.
 
-[All archived comments](archived-comments.csv) · [Source and link inventory](archive-inventory.json) · [Variant and exclusion ledger](expanded-submissions.csv)
+[Submission ledger](submission-ledger.csv) · [All archived comments](archived-comments.csv) · [Source and link inventory](archive-inventory.json) · [Variant and exclusion ledger](expanded-submissions.csv)
 
 ## Shared puzzle input results
 

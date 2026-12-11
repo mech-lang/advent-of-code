@@ -110,16 +110,16 @@ def gathered_days(study, day, report):
 
 def study_index(year, paths, cumulative):
     totals = read_counts(cumulative / 'language-counts.csv')
-    total_posts = sum(int(r['tagged_posts']) for r in totals)
+    total_submissions = sum(int(r['tagged_posts']) for r in totals)
     text = f"""# Advent of Code {year} community solution study
 
-The collected days contain **{total_posts:,} single-language posts across {len(totals)} languages**.
+The collected days contain **{total_submissions:,} tagged submissions across {len(totals)} languages**.
 
 ![Cumulative language frequency on a log scale](cumulative/language-frequency.png)
 
 [Per-day and cumulative counts for every language](cumulative/language-counts.csv)
 
-| Day | Tagged posts | Languages | Posts with source candidates | Timed programs |
+| Day | Tagged submissions | Languages | Submissions with source candidates | Timed programs |
 | --- | ---: | ---: | ---: | ---: |
 """
     for day, path in paths.items():
@@ -131,7 +131,7 @@ The collected days contain **{total_posts:,} single-language posts across {len(t
     text += """
 ## Collection and measurement
 
-Each top-level post tagged with one language counts once, regardless of how many parts or source files it includes. Case, version, and tooling variants share a language label. Excel includes Google Sheets and LibreOffice Calc. Lean tags use the Lean 4 label. Each day's ledger records multi-language posts, part indications, and source availability. Timings cover programs that passed both answer checks.
+A top-level post contributes one count per independently submitted language, even when a submission has several files or covers one part. Multi-language workflows are excluded. Case, version, and tooling variants share a language label. Excel includes Google Sheets and LibreOffice Calc. Lean tags use the Lean 4 label. The [review ledger](submission-reviews.json) records how multi-language tags and source-bearing author replies were handled. Replies can supply a missing part for the original submission. Timings cover programs that passed both answer checks.
 
 ## Collect another day
 

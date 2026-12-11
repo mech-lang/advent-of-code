@@ -1,10 +1,10 @@
 # Day 1 language tag mapping
 
-125 distinct tags across 330 eligible top-level comments. Each row counts a tag at most once per comment.
+132 distinct tags across 337 eligible top-level comments. Each row counts a tag at most once per comment.
 
 | Tag as posted | Tagged posts | Grouped under |
 | --- | ---: | --- |
-| `Python` | 46 | Python |
+| `Python` | 48 | Python |
 | `Rust` | 25 | Rust |
 | `C++` | 15 | C++ |
 | `C#` | 14 | C# |
@@ -20,27 +20,27 @@
 | `Java` | 4 | Java |
 | `OCaml` | 4 | OCaml |
 | `Odin` | 4 | Odin |
+| `Perl` | 4 | Perl |
 | `Python 3` | 4 | Python |
 | `Python3` | 4 | Python |
+| `Uiua` | 4 | Uiua |
 | `Common Lisp` | 3 | Common Lisp |
 | `Dyalog APL` | 3 | APL |
+| `Go` | 3 | Go |
 | `Google Sheets` | 3 | Excel |
 | `JavaScript` | 3 | JavaScript |
 | `Julia` | 3 | Julia |
 | `Lean` | 3 | Lean 4 |
-| `Perl` | 3 | Perl |
 | `PHP` | 3 | PHP |
 | `PowerShell` | 3 | PowerShell |
 | `Racket` | 3 | Racket |
 | `Roc` | 3 | Roc |
 | `rust` | 3 | Rust |
 | `Scala` | 3 | Scala |
-| `Uiua` | 3 | Uiua |
 | `D` | 2 | D |
 | `Excel` | 2 | Excel |
 | `Factor` | 2 | Factor |
 | `Gleam` | 2 | Gleam |
-| `Go` | 2 | Go |
 | `Goal` | 2 | Goal |
 | `Javascript` | 2 | JavaScript |
 | `Lua` | 2 | Lua |
@@ -73,6 +73,7 @@
 | `COBOL` | 1 | COBOL |
 | `Crystal` | 1 | Crystal |
 | `Databricks SQL` | 1 | SQL |
+| `dc` | 1 | dc |
 | `duckdb SQL` | 1 | SQL |
 | `Easylang` | 1 | Easylang |
 | `elisp` | 1 | Emacs Lisp |
@@ -81,6 +82,7 @@
 | `Fuzion` | 1 | Fuzion |
 | `GO` | 1 | Go |
 | `go` | 1 | Go |
+| `go/arm64 asm` | 1 | Go, Assembly |
 | `goal` | 1 | Goal |
 | `Golang` | 1 | Go |
 | `Goose` | 1 | Goose |
@@ -105,23 +107,28 @@
 | `Pascal .. specifically Free Pascal` | 1 | Pascal |
 | `Pascal / Free Pascal` | 1 | Pascal |
 | `perl` | 1 | Perl |
+| `Perl + Rust` | 1 | Perl, Rust |
 | `Perl... in the original Klingon` | 1 | Perl |
 | `PFCL` | 1 | PFCL |
 | `PostgreSQL` | 1 | SQL |
 | `PowerShell 7.6` | 1 | PowerShell |
 | `python` | 1 | Python |
+| `Python & Rust` | 1 | Python, Rust |
 | `PYTHON3` | 1 | Python |
 | `Quest` | 1 | Quest |
 | `Raku` | 1 | Raku |
 | `raku` | 1 | Raku |
 | `roc` | 1 | Roc |
+| `RUST + Python 3` | 1 | Rust, Python |
 | `Sabre` | 1 | Sabre |
 | `Scala 2` | 1 | Scala |
 | `Scheme` | 1 | Scheme |
 | `Scheme (R6RS)` | 1 | Scheme |
 | `Scratch` | 1 | Scratch |
 | `Shell` | 1 | Shell |
+| `shell` | 1 | Shell |
 | `Single-Statement SQL Server T-SQL` | 1 | SQL |
+| `Smalltalk` | 1 | Smalltalk |
 | `Smalltalk (Pharo14)` | 1 | Smalltalk |
 | `SwiProlog` | 1 | Prolog |
 | `Tinsel` | 1 | Tinsel |

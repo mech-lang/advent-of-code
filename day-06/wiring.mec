@@ -9,7 +9,7 @@ Advent of Code 2026: Day 6
 =========================
 
   rows := [pair | line <- lines(@input/text), pair<(string,string)> <- [split-once(line, "-")]]
-  wires := [(a, b) | (left, tail) <- rows, a := parse-u64(left), field <- split(replace(tail, ",", " ")), b := parse-u64(field)]
+  wires := [(a, b) | (left, tail) <- rows, a<u64> <- [parse-u64(left)], field <- split(replace(tail, ",", " ")), b<u64> <- [parse-u64(field)]]
   wiring := graph/edge-index/undirected(wires)
   degrees := wiring_degrees
 

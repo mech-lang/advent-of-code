@@ -2,7 +2,6 @@ Advent of Code 2026: Day 6
 ==========================
 +> text/*
 +> bits/*
-+> number/parse-u64
 +> stats/sum
 +> @input := cli/stdin
 +> @output := cli/stdout
@@ -173,7 +172,7 @@ The previous frontier is enough to exclude already visited neighbors.
   wide-manual := result.1? | true => "" | * => normalized.
 
   rows := lines(replace(replace(wide-manual, "-", " "), ",", " "))
-  links := [(a, b) | row <- rows, words := split(row), words_length > 0, a := parse-u64(words[1]), i <- 1..=words_length, i > 1, b := parse-u64(words[i])]
+  links := [(a, b) | row <- rows, words := split(row), words_length > 0, a<u64> <- [words[1]], i <- 1..=words_length, i > 1, b<u64> <- [words[i]]]
 
   sources := [((direction == 1)? | true => edge.1 | false => edge.2) | edge <- links, direction <- 1u64..=2u64]
   targets := [((direction == 1)? | true => edge.2 | false => edge.1) | edge <- links, direction <- 1u64..=2u64]
@@ -195,7 +194,7 @@ The previous frontier is enough to exclude already visited neighbors.
     last := edge-bound(light, first, end, true)
     adjacent := {tos[i] | i <- first..=last, i < last}.
 
-  lights := {parse-u64(words[1]) | row <- rows, words := split(row), words_length > 0} ∪ {edge.2 | edge <- links}
+  lights := {id | row <- rows, words := split(row), words_length > 0, id<u64> <- [words[1]]} ∪ {edge.2 | edge <- links}
   boundary := {light | light <- lights, adjacent := neighbors(light), adjacent_size < 4}
 
   innermost(frontier<{u64}>, previous<{u64}>) => middle<u64> :=

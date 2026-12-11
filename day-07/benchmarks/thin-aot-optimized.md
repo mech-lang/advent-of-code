@@ -1,5 +1,7 @@
 # Day 7 Part 1 thin AOT
 
+[Measured Mech sources](https://github.com/mech-lang/advent-of-code/tree/579c956f5e62eb630bd5e4e5a82defba38d354fc/day-07) precede the change to optional number parsing. The timing samples below belong to those sources.
+
 Both Mech variants were faster than Fadi88’s Rust solver in every measured case.
 The closest result was the indexed solver on the deep chain with preloaded
 input at 0.979× Rust. The run used an Apple M1 Mac mini with macOS 15.6.1.
@@ -12,7 +14,7 @@ solver builds a rule map and the compact solver looks up rules directly in
 the input. Their depth-first traversal carries resolved points back to their
 parents. Cranelift compiles the traversal and arithmetic. The thin host
 handles hash tables, UTF-8 spans and I/O.
-[Indexed Mech](../part1.mec) · [Compact Mech](../compact.mec)
+[Indexed Mech](https://github.com/mech-lang/advent-of-code/blob/579c956f5e62eb630bd5e4e5a82defba38d354fc/day-07/part1.mec) · [Compact Mech](https://github.com/mech-lang/advent-of-code/blob/579c956f5e62eb630bd5e4e5a82defba38d354fc/day-07/compact.mec)
 
 The compiler reuses private map storage after the preceding version’s last read
 and uses hash lookups as maps grow. It indexes repeated line-prefix searches

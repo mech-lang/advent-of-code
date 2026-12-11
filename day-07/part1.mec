@@ -14,7 +14,9 @@ Advent of Code 2026: Day 7
   signed(word<string>) => n<f64> :=
     first := word[1]
     start<u64> := (first == "-" ∨ first == "+")? | true => 2 | false => 1.
-    magnitude := parse-u64(word[start..=word_length])
+    parsed := parse-u64(word[start..=word_length])
+    valid! := parsed? | _ => false | * => true.
+    magnitude := parsed? | _ => 0u64 | x => x.
     n := (first == "-" ∧ magnitude != 0)? | true => -(magnitude<f64>) | false => magnitude<f64>.
 
   coordinates(word<string>) => p<point> :=

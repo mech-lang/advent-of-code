@@ -1,5 +1,4 @@
 +> map
-+> number
 +> text
 +> @input := cli/stdin
 +> @output := cli/stdout
@@ -8,7 +7,7 @@ keys<[u64?]> := text/lines(@input/text)
 ids := [id | id<u64> <- keys]
 labels<[string]> := ids
 histogram := map/histogram(labels)
-bins := [number/parse-u64(label) | label <- map/keys(histogram)]
+bins := [id | id<u64> <- map/keys(histogram)]
 counts := map/values(histogram)
 inventory := | count<u64> id<u64> | counts bins |
 order := inventory_sort-indices([(.count, :desc), (.id, :asc)])

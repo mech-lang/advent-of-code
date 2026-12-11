@@ -1,0 +1,17 @@
++> map
++> text
++> @input := cli/stdin
++> @output := cli/stdout
+
+keys<[u64?]> := text/lines(@input/text)
+ids := [id | id<u64> <- keys]
+labels := [id<string> | id <- ids]
+histogram := map/histogram(labels)
+bins := [id | id<u64> <- map/keys(histogram)]
+sorted := bins[bins_sort-indices(:asc)]
+freqs := [histogram{id<string>} | id <- sorted]
+ranked := sorted[freqs_sort-indices(:desc)]
+most := ranked[1] * ranked[2] * ranked[3]
+least := ranked[-1] * ranked[-2] * ranked[-3]
+@output/line <- most<string>
+@output/line <- least<string>

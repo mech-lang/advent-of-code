@@ -1,5 +1,7 @@
 # Day 6 timing results
 
+[Source archive](https://github.com/mech-lang/advent-of-code/tree/579c956f5e62eb630bd5e4e5a82defba38d354fc/day-06) from before the optional parsing update. These timings describe the earlier builds.
+
 Hosted JIT and interpreter timings cover both parts through 301×301.
 [Hosted timings](hosted-timings.md) · [Two-answer source](../graph.mec)
 

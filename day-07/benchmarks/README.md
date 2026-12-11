@@ -1,5 +1,7 @@
 # Day 7 Part 1 posted solutions
 
+[Measured Mech sources](https://github.com/mech-lang/advent-of-code/tree/579c956f5e62eb630bd5e4e5a82defba38d354fc/day-07) precede the change to optional number parsing. The timing samples below belong to those sources.
+
 The updated thin AOT results use the same inputs and baselines. [Optimized run](thin-aot-optimized.md)
 
 Measured on an Apple M1 Mac mini running macOS 15.6.1. The posted Rust solver
@@ -12,7 +14,7 @@ Rust uses a cached recursive lookup. Nim plans the relevant connected
 component and evaluates its sparse equations. Both retain exact rational
 coordinates. Mech uses a dependency worklist and stores coordinates as
 `f64`. The indexed version builds a rule map. The compact version searches
-the input text for each rule it needs. [Indexed Mech](../part1.mec) · [Compact Mech](../compact.mec)
+the input text for each rule it needs. [Indexed Mech](https://github.com/mech-lang/advent-of-code/blob/579c956f5e62eb630bd5e4e5a82defba38d354fc/day-07/part1.mec) · [Compact Mech](https://github.com/mech-lang/advent-of-code/blob/579c956f5e62eb630bd5e4e5a82defba38d354fc/day-07/compact.mec)
 
 ## Timing windows
 

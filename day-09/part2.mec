@@ -2,6 +2,7 @@ Advent of Code 2026: Day 9, Part 2
 =================================
 +> text/*
 +> stats/sum
++> ./circuit.mec/finish
 +> @input := cli/stdin
 +> @output := cli/stdout
 =================================
@@ -76,11 +77,7 @@ Follow required edges until the path ends or returns to its start. Joining the t
               | i <- 1..=board_length].
     done := [1 | tile <- pruned, tile != 0, (degree-table[tile + 1] != 2) ∨ (local-table[tile + 1] != tile)]_length == 0
     advanced := [1 | i <- 1..=board_length, pruned[i] != board[i]]_length > 0
-    progress! := done ∨ advanced
     repaired := (done ∨ ¬advanced)? | true => pruned | * => repair(pruned, stride, count).
-
-  price(tile<u64>) => cost<u64> :=
-    cost := tile? | 20 => 2 | 60 => 3 | 24 => 5 | 72 => 7 | 8 => 11 | 56 => 13 | * => 0.
 
   rows := lines(@input/text)
   width := rows[1]_length
@@ -90,11 +87,13 @@ Follow required edges until the path ends or returns to its start. Joining the t
   padded := border + "#" + join(rows, "##") + "#" + border
   board<[u64]> := [palette{tile} | tile <- padded]
   sites := [i | i <- 1..=board_length, board[i] != 0]
-  finished := repair(board, stride, sites_length)
-  valid! := [1 | i <- sites, tile := finished[i], (price(tile) == 0) ∨ (align(finished, i, stride) != tile)]_length == 0
-  start := sites[1]
-  circuit := follow(finished, stride, start, start, 0, 0)
-  connected! := (circuit.1 == start) ∧ (circuit.2 == sites_length)
-  preserved! := [1 | i <- sites, board[i] != 40, board[i] != finished[i]]_length == 0
-  answer := sum([price(finished[i]) * ((i - 1) / stride + 1000 * ((i - 1) % stride - 1)) | i <- sites])
+  reduced := repair(board, stride, sites_length)
+  preserved! := [1 | i <- sites, board[i] != 40, board[i] != reduced[i]]_length == 0
+
+If local repairs stall, keep all remaining ports for the circuit search.
+It checks the complete loop against the original number of traces.
+
+  ports<[u64]> := [1 2 4 8]
+  masks := [sum([ports[d] | d <- 1..=weights_length, edge(tile, d) != 0]) | tile <- reduced]
+  answer := finish(masks, stride, sites_length)
   @output/line <- answer<string>

@@ -1,0 +1,68 @@
+Advent of Code 2026: Day 9
+==========================
++> text/lines
++> stats/sum
++> ./circuit.mec/finish
++> @input := cli/stdin
++> @output := cli/stdout
+==========================
+
+  <point> := <(u64,u64)>
+  <wiring> := <{point:{point}}>
+  shapes := {"#":0, ".":15, "|":5, "-":10, "F":6, "7":12, "L":3, "J":9}
+  costs<[u64]> := [0 0 0 11 0 2 5 0 0 13 3 0 7 0 0 0]
+  rows := lines(@input/text)
+  stride := rows[1]_length + 2
+  rectangular! := [1 | row <- rows, row_length + 2 != stride]_length == 0
+  tiles := [((y, x), mask, y + 1000 * (x - 1)) |
+    (y, row) <- enumerate(rows),
+    (x, glyph) <- enumerate(row), mask := shapes{glyph}, mask != 0]
+  gaps := [(p, weight) | (p, mask, weight) <- tiles, mask == 15]
+
+  ports(p<point>) => <[(u64,point)]:1,4> :=
+    [(1, (p.1 - 1, p.2)) (2, (p.1, p.2 + 1)) (4, (p.1 + 1, p.2)) (8, (p.1, p.2 - 1))].
+  g<wiring> := {p: {q | (d, q) <- ports(p), (bits / d) % 2 == 1} | (p, bits, *) <- tiles}
+
+Follow the fixed chain and keep its closing edge if the chain already
+visits every trace. A shorter loop would isolate the remaining tiles.
+
+  follow(g<wiring>, prev<point>, p<point>, length<u64>) => tip<(point,u64)> :=
+    edges := g{p}
+    tip := (edges ∖ {prev})?
+      | {next}, (prev ∈ edges) ∧ (next ∈ g) ∧ (length < tiles_length) => follow(g, p, next, length + 1)
+      | * => (p, length).
+  prune(g<wiring>, p<point>, q<point>, mutual<{point}>) => edges<{point}> :=
+    (tip, length) := follow(g, p, q, 1)
+    edges := (length + 1 < tiles_length)? | true => mutual ∖ {tip} | * => mutual.
+  repair(g<wiring>, p<point>, old<{point}>, circuit<bool>) => edges<{point}> :=
+    mutual := {q | q <- old, q ∈ g, p ∈ g{q}}
+    edges := [q | q <- mutual, ((g{q})<[point]>)_length == 2]?
+      | [a, b] => {a,b}
+      | [q], circuit => prune(g, p, q, mutual)
+      | * => mutual.
+  settle(g<wiring>, circuit<bool>, i<u64>, last-change<u64>) => fixed<wiring> :=
+    p := gaps[i].1
+    old := g{p}
+    edges := (old<[point]>)? | [*, *] => old | * => repair(g, p, old, circuit).
+    next-index := i % gaps_length + 1
+    fixed := ([q | q <- old, q ∉ edges]_length > 0)?
+      | true => settle(g_replace(p, edges), circuit, next-index, i)
+      | false, i == last-change => g
+      | * => settle(g, circuit, next-index, last-change).
+  known-cost := sum([costs[bits + 1] * weight | (*, bits, weight) <- tiles, bits != 15])
+  price(g<wiring>) => <u64> := known-cost + sum([costs[bits + 1] * weight |
+    (p, weight) <- gaps, edges := g{p}, bits := sum([d | (d, q) <- ports(p), q ∈ edges])]).
+  partial := (gaps_length == 0)? | true => g | * => settle(g, false, 1, gaps_length).
+  circuit := (gaps_length == 0)? | true => partial | * => settle(partial, true, 1, gaps_length).
+
+Pack the remaining neighbor sets into the padded board used by the
+[circuit search](circuit.mec). An obstruction contributes no ports.
+
+  mask-at(p<point>) => mask<u64> :=
+    mask := (p ∈ circuit)?
+      | true => sum([d | (d, q) <- ports(p), q ∈ circuit{p}])
+      | * => 0.
+  masks := [mask-at((y - 1, x - 1)) | y <- 1..=(rows_length + 2), x <- 1..=stride]
+  second := finish(masks, stride, tiles_length)
+  @output/line <- (price(partial))<string>
+  @output/line <- second<string>

@@ -1,0 +1,70 @@
+Advent of Code 2026: Day 9
+==========================
++> text/*
++> stats/sum
++> @input := cli/stdin
++> @output := cli/stdout
+==========================
+
+  <point> := <(u64,u64)>
+  <wiring> := <{point:{u64}}>
+  palette := {".":15, "|":5, "-":10, "F":6, "7":12, "L":3, "J":9}
+  prices<[u64]> := [0 0 0 11 0 2 5 0 0 13 3 0 7 0 0 0]
+  directions<[u64]> := [1 2 4 8]
+  rows := lines(@input/text)
+  width := rows[1]_length
+  rectangular! := [1 | row <- rows, row_length != width]_length == 0
+  sites := [(y, x) | y <- 1..=rows_length, row := rows[y], x <- 1..=width, row[x] != "#"]
+  vertices := {p | p <- sites}
+  n := sites_length
+  empty<[u64]:1,_> := []
+  step(p<point>, d<u64>) => q<point> :=
+    q := d? | 1 => (p.1 - 1, p.2) | 2 => (p.1, p.2 + 1) | 4 => (p.1 + 1, p.2) | * => (p.1, p.2 - 1).
+  reverse(d<u64>) => back<u64> := back := (4 * d) % 15.
+  degree(g<wiring>, p<point>) => count<u64> := count := [d | d <- g{p}]_length.
+  restore(bits<[u64]>) => g<wiring> :=
+    g := {p: {d | d <- directions, (bits[i] / d) % 2 == 1, step(p, d) ∈ vertices} | i <- 1..=n, p := sites[i]}.
+
+Keep reciprocal directions. In Part 2, also rule out edges that close a loop before it reaches every tile.
+
+  follow(g<wiring>, start<point>, p<point>, back<u64>, length<u64>) => end<(point,u64)> :=
+    exits := [d | d <- g{p}, d != back, (back == 0) ∨ ((back ∈ g{p}) ∧ (p ∉ {start}))]
+    end := (back == 0, exits)?
+      | (true, [d, *]) => follow(g, start, step(p, d), reverse(d), 1)
+      | (false, [neighbor]) => follow(g, start, step(p, neighbor), reverse(neighbor), length + 1)
+      | * => (p, length).
+  narrow(g<wiring>, p<point>, circuit<bool>) => edges<{u64}> :=
+    possible := {d | d <- g{p}, reverse(d) ∈ g{step(p, d)}}
+    forced := {d | d <- possible, degree(g, step(p, d)) == 2}
+    edges := (circuit ∧ ([d | d <- possible]_length > 2), [d | d <- forced])?
+      | (*, [a, b]) => forced
+      | (true, [d]) => {q | end := follow(g, p, step(p, d), reverse(d), 1), q <- possible, (end.2 + 1 >= n) ∨ (step(p, q) ∉ {end.1})}
+      | * => possible.
+  settle(g<wiring>, circuit<bool>) => fixed<wiring> :=
+    next := {p: narrow(g, p, circuit) | p <- sites}
+    fixed := ([1 | p <- sites, degree(next, p) < degree(g, p)]_length == 0)? | true => next | * => settle(next, circuit).
+  price(g<wiring>) => micros<u64> :=
+    micros := sum([prices[sum([d | d <- g{p}]) + 1] * (p.1 + 1000 * (p.2 - 1)) | p <- sites]).
+
+Try each allowed pair at the first open tile, then resume the next board when a guess fails.
+
+  solve(g<wiring>, pending<[u64]:1,_>) => result<(bool,u64)> :=
+    fixed := settle(g, true)
+    open := [i | i <- 1..=n, degree(fixed, sites[i]) != 2]
+    valid := [1 | i <- open, degree(fixed, sites[i]) < 2]_length == 0
+    start := sites[1]
+    ready := (open_length == 0)? | true => (follow(fixed, start, start, 0, 0)).2 == n | * => false.
+    options := [mask | valid, open_length > 0, i := open[1], allowed := fixed{sites[i]},
+                       bits := [sum([d | d <- fixed{p}]) | p <- sites], a <- allowed, b <- allowed, a < b,
+                       j <- 1..=n, mask := (j == i)? | true => a + b | * => bits[j].]
+    todo := [options pending]
+    result := (ready, todo_length == 0)?
+      | (true, *) => (true, price(fixed))
+      | (*, true) => (false, 0u64)
+      | * => solve(restore(todo[1..=n]), [todo[j] | j <- 1..=todo_length, j > n]).
+
+  partial := settle(restore([palette{rows[p.1][p.2]} | p <- sites]), false)
+  result := solve(partial, empty)
+  found! := result.1
+  @output/line <- (price(partial))<string>
+  @output/line <- (result.2)<string>

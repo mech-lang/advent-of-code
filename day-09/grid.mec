@@ -1,0 +1,136 @@
+Advent of Code 2026: Day 9
+==========================
++> text/*
++> stats/sum
++> bits/*
++> ./circuit.mec/finish
++> @input := cli/stdin
++> @output := cli/stdout
+==========================
+
+The four low bits are the north, east, south and west ports. Bit 16 marks
+an unresolved trace. A zero border keeps each neighbor lookup in bounds.
+
+  <grid> := <[u64]:_,_>
+  shapes<{string:u64}> := {"#":0, ".":31, "|":5, "-":10, "F":6, "7":12, "L":3, "J":9}
+  cost<[u64]> := [0 0 0 11 0 2 5 0 0 13 3 0 7 0 0 0]
+  degree<[u64]> := [0 1 1 2 1 2 2 3 1 2 2 3 2 3 3 4]
+  flags<[u64]> := [0 17 18 3 20 5 6 23 24 9 10 27 12 29 30 31]
+  rows := lines(@input/text)
+  stride := byte-length(rows[1]) + 2
+  rectangular! := [1 | row <- rows, byte-length(row) + 2 != stride]_length == 0
+  wall := join(["#" | x <- 1..=stride], "")
+  padded := lines(wall + "\n#" + join(rows, "#\n#") + "#\n" + wall)
+  board := [[shapes{tile} | tile <- row]' | row <- padded]
+  area := stride * padded_length
+  trace-count := [1 | mask <- board, mask != 0]_length
+  holes := [p | (p,mask) <- enumerate(board), mask == 31]
+
+  slots<[u64]> := [1 2 3 4 5 6 7 8]
+  offsets<[u64]> := [offset | d <- slots, offset := d?
+    | 1 => wrapping-sub(0, stride) | 2 => 1 | 4 => stride | 8 => wrapping-sub(0, 1) | * => 0.]
+  step(p<u64>, d<u64>) => <u64> := wrapping-add(p, offsets[d]).
+  back(d<u64>) => <u64> := or(and(4 * d, 15), d / 4).
+  candidates(g<grid>, p<u64>, old<u64>) => pair<(u64,u64)> :=
+    (n, e, s, w) := (g[p - stride], g[p + 1], g[p + stride], g[p - 1])
+    mutual := and(old, (n / 4) % 2 + 2 * ((e / 8) % 2) + 4 * (s % 2) + 8 * ((w / 2) % 2))
+    unresolved := n / 16 + 2 * (e / 16) + 4 * (s / 16) + 8 * (w / 16)
+    forced := and(mutual, 15 - unresolved)
+    pair := (mutual, forced).
+  keep-local(pair<(u64,u64)>) => <u64> :=
+    (degree[pair.2 + 1] == 2)? | true => pair.2 | * => flags[pair.1 + 1].
+  <work> := <[u64]:1,_>
+Only unresolved positions survive to the next pass. Compact the list
+as it is scanned.
+
+  local(g<grid>, agenda<work>, i<u64>, count<u64>, kept<u64>, dirty<bool>) => fixed<grid> :=
+    p := agenda[i]
+    old := g[p]
+    mask := keep-local(candidates(g,p,old))
+    still := (mask >= 16)? | true => 1u64 | * => 0.
+    n := kept + still
+    changed := mask != old
+    progress := dirty ∨ changed
+    end := i == count
+    done := end ∧ ((n == 0) ∨ ¬progress)
+    (next-i,next-count,next-kept,next-dirty) := end?
+      | true => (1u64,n,0u64,false) | * => (i + 1,count,n,progress).
+    ~pending := agenda
+    pending[kept + 1] = p
+    ~next := g
+    next[p] = mask
+    fixed := done? | true => next | * => local(next,pending,next-i,next-count,next-kept,next-dirty).
+  price(g<grid>) => <u64> :=
+    sum([cost[and(mask,15) + 1] * ((p - 1) / stride + 1000 * ((p - 1) % stride - 1)) | (p,mask) <- enumerate(g), mask != 0]).
+
+  partial := (holes_length == 0)? | true => board | * => local(board, holes, 1, holes_length, 0, false).
+  first := price(partial)
+
+Record the endpoints of paths fixed in Part 1. Part 2 can skip those paths
+when testing whether an edge would close a smaller circuit.
+
+  <path> := <(u64,u64,u64,u64)>
+  walk(g<grid>, p<u64>, incoming<u64>, depth<u64>) => tip<(u64,u64,u64)> :=
+    mask := g[p]
+    go := (mask < 16) ∧ (and(mask, incoming) != 0)
+    leave := xor(and(mask,15), incoming)
+    tip := go? | true => walk(g, step(p, leave), back(leave), depth + 1) | * => (p, incoming, depth).
+  path-from(g<grid>, p<u64>, d<u64>) => link<path> :=
+    tip := walk(g, step(p,d), back(d), 1)
+    link := (d, tip.1, tip.2, tip.3).
+  record(g<grid>, p<u64>) => link<path> :=
+    old := g[p]
+    forced := ((old == 0) ∨ (old < 16))? | true => 0u64 | * => (candidates(g,p,old)).2.
+    link := (degree[forced + 1] == 1)? | true => path-from(g,p,forced) | * => (0u64,0u64,0u64,0u64).
+  jumps := [record(partial,p) | p <- 1..=area]
+
+  advance(p<u64>, d<u64>) => hop<(u64,u64,u64)> :=
+    link := jumps[p]
+    hop := (d == link.1)? | true => (link.2, link.3, link.4) | * => (step(p,d), back(d), 1u64).
+  follow(g<grid>, p<u64>, incoming<u64>, depth<u64>) => tip<(u64,u64)> :=
+    mask := g[p]
+    go := (mask < 16) ∧ (and(mask, incoming) != 0)
+    (q, i, k) := go? | true => advance(p, xor(and(mask,15),incoming)) | * => (p,incoming,0u64).
+    tip := go? | true => follow(g,q,i,depth + k) | * => (p,depth).
+  avoid-loop(g<grid>, p<u64>, d<u64>, mutual<u64>) => filtered<u64> :=
+    (q,i,k) := advance(p,d)
+    tip := follow(g, q, i, k)
+    side := (tip.1 == p - stride, tip.1 == p + 1, tip.1 == p + stride, tip.1 == p - 1)?
+      | (true, *, *, *) => 1u64 | (*, true, *, *) => 2 | (*, *, true, *) => 4 | (*, *, *, true) => 8 | * => 0.
+    blocked := (tip.2 + 1 < trace-count)? | true => side | * => 0.
+    filtered := and(mutual, 15 - blocked).
+  repair(g<grid>, p<u64>, old<u64>) => mask<u64> :=
+    (mutual, forced) := candidates(g,p,old)
+    count := degree[forced + 1]
+    mask := (count == 2, (count == 1) ∧ (degree[mutual + 1] > 2))?
+      | (true, *) => forced
+      | (*, true) => flags[avoid-loop(g, p, forced, mutual) + 1]
+      | * => flags[mutual + 1].
+
+  open := [p | p <- holes, partial[p] >= 16]
+  settle(g<grid>, agenda<work>, i<u64>, count<u64>, kept<u64>, dirty<bool>) => fixed<grid> :=
+    p := agenda[i]
+    old := g[p]
+    mask := repair(g,p,old)
+    still := (mask >= 16)? | true => 1u64 | * => 0.
+    n := kept + still
+    changed := mask != old
+    progress := dirty ∨ changed
+    end := i == count
+    done := end ∧ ((n == 0) ∨ ¬progress)
+    (next-i,next-count,next-kept,next-dirty) := end?
+      | true => (1u64,n,0u64,false) | * => (i + 1,count,n,progress).
+    ~pending := agenda
+    pending[kept + 1] = p
+    ~next := g
+    next[p] = mask
+    fixed := done? | true => next | * => settle(next,pending,next-i,next-count,next-kept,next-dirty).
+  reduced := (open_length == 0)? | true => partial | * => settle(partial, open, 1, open_length, 0, false).
+
+If any choices remain, try them in the [circuit search](circuit.mec).
+Verify the closed loop covers every trace before scoring it.
+
+  masks := [and(mask,15) | mask <- reduced]
+  second := finish(masks, stride, trace-count)
+  @output/line <- first<string>
+  @output/line <- second<string>

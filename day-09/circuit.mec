@@ -1,0 +1,98 @@
+Advent of Code 2026: Day 9 circuit search
+==========================================
++> stats/sum
+==========================================
+
+%% Each tile stores its possible ports in four bits. The board has a one-cell
+border of zeroes. Keep the original trace count so that a tile that loses all
+its ports cannot disappear into that border.
+
+  directions<[u64]> := [1 2 4 8]
+  prices<[u64]> := [0 0 0 11 0 2 5 0 0 13 3 0 7 0 0 0]
+  degree<[u64]> := [0 1 1 2 1 2 2 3 1 2 2 3 2 3 3 4]
+  has(mask<u64>, d<u64>) => <bool> := (mask / d) % 2 == 1.
+  reverse(d<u64>) => <u64> := (4 * d) % 15.
+  step(i<u64>, d<u64>, stride<u64>) => <u64> :=
+    d? | 1 => i - stride | 2 => i + 1 | 4 => i + stride | * => i - 1.
+
+1. Follow fixed traces
+----------------------
+
+Stop at the next undecided tile or on returning to the start. Check the
+incoming edge even on the final step. An early return leaves a smaller loop.
+
+  walk(tiles<[u64]>, stride<u64>, start<u64>, at<u64>, back<u64>, count<u64>) => end<(u64,u64)> :=
+    mask := tiles[at]
+    stop := (at == start) ∨ (degree[mask + 1] != 2) ∨ (count >= tiles_length)
+    end := (has(mask, back), stop)?
+      | (false, *) => (0u64, 0u64)
+      | (*, true) => (at, count)
+      | * => walk(tiles, stride, start, step(at, mask - back, stride), reverse(mask - back), count + 1).
+
+  follow(tiles<[u64]>, stride<u64>, start<u64>, d<u64>) => <(u64,u64)> :=
+    walk(tiles, stride, start, step(start, d, stride), reverse(d), 1).
+
+2. Propagate each choice
+------------------------
+
+Keep reciprocal ports. Two fixed neighbors determine a tile. With one
+fixed neighbor, exclude the other end of its path only if joining it
+would close a loop before all traces have been visited.
+
+  narrow(tiles<[u64]>, stride<u64>, n<u64>, i<u64>, circuit<bool>) => mask<u64> :=
+    possible := [d | d <- directions, has(tiles[i], d), has(tiles[step(i, d, stride)], reverse(d))]
+    forced := [d | d <- possible, degree[tiles[step(i, d, stride)] + 1] == 2]
+    edges := (forced_length == 2)? | true => forced | * => possible.
+    end := (circuit ∧ (forced_length == 1) ∧ (possible_length > 2))?
+      | true => follow(tiles, stride, i, forced[1])
+      | * => (0u64, n).
+    mask := sum([d | d <- edges, (end.2 + 1 >= n) ∨ (step(i, d, stride) != end.1)]).
+
+  settle(tiles<[u64]>, stride<u64>, n<u64>, circuit<bool>) => fixed<[u64]> :=
+    next := [(old == 0)? | true => 0 | * => narrow(tiles, stride, n, i, circuit). | (i, old) <- enumerate(tiles)]
+    changed := [1 | (i, old) <- enumerate(tiles), next[i] != old]_length > 0
+    fixed := changed? | true => settle(next, stride, n, circuit) | * => next.
+
+3. Backtrack when deduction stalls
+----------------------------------
+
+Try each pair of ports on the first unresolved tile. Keep alternatives as
+consecutive boards on a stack. A completed board must form one circuit of
+exactly the original length.
+
+  branches(tiles<[u64]>, pivot<u64>) => boards<[u64]:1,_> :=
+    boards := [value | a <- directions, b <- directions, a < b, has(tiles[pivot], a), has(tiles[pivot], b),
+                       i <- 1..=tiles_length, value := (i == pivot)? | true => a + b | * => tiles[i].].
+
+  connected(tiles<[u64]>, stride<u64>, start<u64>, n<u64>) => yes<bool> :=
+    exits := [d | d <- directions, has(tiles[start], d)]
+    end := follow(tiles, stride, start, exits[1])
+    yes := (end.1 == start) ∧ (end.2 == n).
+
+  search(tiles<[u64]>, stride<u64>, n<u64>, pending<[u64]:1,_>) => solved<(bool,u64)> :=
+    size := tiles_length
+    empty := [i | i <- tiles, false]
+    sites := [i | (i, mask) <- enumerate(tiles), mask != 0]
+    unresolved := [i | i <- sites, degree[tiles[i] + 1] > 2]
+    valid := (n > 0) ∧ (sites_length == n) ∧ ([1 | i <- sites, degree[tiles[i] + 1] < 2]_length == 0)
+    ready := (valid ∧ (unresolved_length == 0))? | true => connected(tiles, stride, sites[1], n) | * => false.
+    options := (valid ∧ (unresolved_length > 0))? | true => branches(tiles, unresolved[1]) | * => empty.
+    todo := [options pending]
+    solved := (ready, todo_length == 0)?
+      | (true, *) => (true, print-time(tiles, stride))
+      | (*, true) => (false, 0u64)
+      | * => search(settle(todo[1..=size], stride, n, true), stride, n, ((todo_length > size)?
+        | true => todo[(size + 1)..=todo_length]'
+        | * => empty)).
+
+  print-time(tiles<[u64]>, stride<u64>) => <u64> :=
+    sum([prices[mask + 1] * ((i - 1) / stride + 1000 * ((i - 1) % stride - 1)) | (i, mask) <- enumerate(tiles), mask != 0]).
+
+  finish(tiles<[u64]>, stride<u64>, n<u64>) => total<u64> :=
+    full := search(tiles, stride, n, [i | i <- tiles, false])
+    found! := full.1
+    total := full.2.
+
+  <+ settle
+  <+ print-time
+  <+ finish

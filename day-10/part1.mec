@@ -1,0 +1,123 @@
+Advent of Code 2026: Day 10
+==========================
++> graph
++> text/*
++> @input := cli/stdin
++> @output := cli/stdout
+==========================
+
+For each region, build an undirected graph of the walkable tiles. Then
+measure the shortest route from each robot to each reachable shelter.
+The robots are interchangeable. The matched routes give an integral flow.
+Canceling cycles leaves a flow that can be carried out one move at a time
+by following a route backward from a vacancy to the nearest robot.
+
+  <words> := <[u64]:1,_>
+  <size> := <(u64,u64)>
+  <choice> := <(u64,u64)>
+  infinity := 18446744073709551615u64
+  glyphs<{string:u64}> := {"#": 0, ".": 1, "@": 2, "S": 3}
+  input := @input/text
+  rows := lines("\n" + input + "\n\n")
+  stride := byte-length(input) + 1
+  breaks := [i | (i, line) <- enumerate(rows), line == ""]
+
+The assignment uses shortest augmenting paths. The work row holds the
+robot potentials followed by five equal blocks for the shelters. Those
+blocks hold negated potentials, owners, slacks, predecessors and visited
+flags. Shelter index 1 is a dummy that starts each path.
+
+  reset(work<words>, d<size>, j<u64>) => ready<words> :=
+    (n, k) := d
+    ~next := work
+    next[n + 2 * k + j] = infinity
+    next[n + 4 * k + j] = 0
+    ready := (j == k)? | true => next | * => reset(next, d, j + 1).
+
+  scan(costs<words>, work<words>, d<size>, r<u64>, from<u64>, j<u64>, best<choice>) => result<(words,choice)> :=
+    (n, k) := d
+    used := work[n + 4 * k + j] != 0
+    cost := costs[(r - 1) * (k - 1) + j - 1]
+    gap := cost + work[n + j] - work[r]
+    slot := n + 2 * k + j
+    improve := ¬used ∧ (gap < work[slot])
+    slack := improve? | true => gap | * => work[slot].
+    previous := improve? | true => from | * => work[n + 3 * k + j].
+    pick := (¬used ∧ (slack < best.1))? | true => (slack, j) | * => best.
+    ~next := work
+    next[slot] = slack
+    next[n + 3 * k + j] = previous
+    result := (j == k)? | true => (next, pick) | * => scan(costs, next, d, r, from, j + 1, pick).
+
+  raise(work<words>, d<size>, delta<u64>, j<u64>) => result<words> :=
+    (n, k) := d
+    used := work[n + 4 * k + j] != 0
+    (r, up, down) := used? | true => (work[n + k + j], delta, 0u64) | * => (1u64, 0u64, delta).
+    ~next := work
+    next[r] = work[r] + up
+    next[n + j] = work[n + j] + up
+    next[n + 2 * k + j] = work[n + 2 * k + j] - down
+    result := (j == k)? | true => next | * => raise(next, d, delta, j + 1).
+
+  reroute(work<words>, d<size>, j<u64>) => result<words> :=
+    (n, k) := d
+    prev := work[n + 3 * k + j]
+    ~next := work
+    next[n + k + j] = work[n + k + prev]
+    result := (prev == 1)? | true => next | * => reroute(next, d, prev).
+
+  augment(costs<words>, work<words>, d<size>, j<u64>) => result<words> :=
+    (n, k) := d
+    owner := work[n + k + j]
+    ~marked := work
+    marked[n + 4 * k + j] = 1
+    (candidate, pick) := scan(costs, marked, d, owner, j, 2, (infinity, 1u64))
+    (delta, best) := pick
+    next := raise(candidate, d, delta, 1)
+    result := (next[n + k + best] == 0)?
+      | true => reroute(next, d, best)
+      | * => augment(costs, next, d, best).
+
+  assign(costs<words>, work<words>, d<size>, r<u64>) => total<u64> :=
+    (n, k) := d
+    ~ready := reset(work, d, 1)
+    ready[n + k + 1] = r
+    next := augment(costs, ready, d, 1)
+    total := (r == n)? | true => next[n + 1] | * => assign(costs, next, d, r + 1).
+
+  matching(costs<words>, n<u64>, m<u64>) => total<u64> :=
+    k := m + 1
+    work := [0u64 | i <- 1..=(n + 5 * k)]
+    total := (n == 0)? | true => 0 | * => assign(costs, work, (n, k), 1).
+
+A missing route is priced above the cost of any feasible assignment.
+
+  route-cost(reachable<{(u64,u64)}>, shelter<u64>, absent<u64>) => cost<u64> :=
+    cost := [d | (target, d) <- reachable, target == shelter]?
+      | [distance] => distance
+      | * => absent.
+
+  solve(first<u64>, last<u64>) => result<(bool,u64)> :=
+    tiles := [(y * stride + x, mask) | y <- first..=last, (x, glyph) <- enumerate(rows[y]), mask := glyphs{glyph}, mask != 0]
+    walkable := {p | (p, *) <- tiles}
+    robots := [p | (p, mask) <- tiles, mask == 2]
+    shelters := {p | (p, mask) <- tiles, mask == 3}
+    edges := [(p, q) | p <- walkable, q <- [p + 1 p + stride], q ∈ walkable]
+    paths := graph/edge-index/undirected(edges)
+    n := robots_length
+    m := [1 | shelter <- shelters]_length
+    absent := (tiles_length + 1) * (n + 1)
+    costs := [route-cost(reachable, shelter, absent) | robot <- robots,
+      reachable := paths_distances(robot, shelters), shelter <- shelters]
+    total := (n > m)? | true => absent | * => matching(costs, n, m).
+    result := (total < absent, total).
+
+  product(values<words>, i<u64>, total<u64>) => answer<u64> :=
+    answer := (i > values_length)? | true => total | * => product(values, i + 1, total * values[i]).
+
+  results := [solve(first, last) | (i, left) <- enumerate(breaks), i < breaks_length,
+    right := breaks[i + 1], first := left + 1, last := right - 1, first <= last]
+  possible! := [1 | (ok, *) <- results, ¬ok]_length == 0
+  minimums := [moves | (true, moves) <- results]
+  answer := product(minimums, 1, 1)
+  @output/line <- answer<string>

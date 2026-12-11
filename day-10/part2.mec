@@ -1,0 +1,228 @@
+Advent of Code 2026: Day 10, Part Two
+====================================
++> graph
++> text/*
++> stats/sum
++> @input := cli/stdin
++> @output := cli/stdout
+====================================
+
+A state records every robot's tile. A broadcast updates all of those tiles
+together, including any robot already in a shelter.
+
+  <words> := <[u64]:1,_>
+  <pairs> := <[(u64,u64)]:1,_>
+  <ranks> := <{(u64,u64):u64}>
+  <world> := <(words, words, u64)>
+  empty<{u64}> := {}
+  directions<[u64]> := [1 2 3 4]
+  glyphs<{string:u64}> := {"#": 0, ".": 1, "@": 2, "S": 3}
+  input := @input/text
+  rows := lines("\n" + input + "\n\n")
+  breaks := [i | (i, line) <- enumerate(rows), line == ""]
+  stride := byte-length(input) + 1
+
+  neighbor(p<u64>, d<u64>) => <u64> :=
+    d? | 1 => p + 1 | 2 => p + stride | 3 => p - 1 | * => p - stride.
+  greater(a<u64>, b<u64>) => <u64> :=
+    (a > b)? | true => a | * => b.
+  biggest(values<words>, i<u64>, best<u64>) => result<u64> :=
+    result := (i > values_length)?
+      | true => best
+      | * => biggest(values, i + 1, greater(values[i], best)).
+  power(base<u64>, n<u64>, value<u64>) => result<u64> :=
+    result := (n == 0)? | true => value | * => power(base, n - 1, value * base).
+
+  turn(index<ranks>, room<u64>, p<u64>, slot<u64>, d<u64>) => destination<u64> :=
+    q := (p == 0)? | true => 0 | * => neighbor(p, d).
+    key := (room, q)
+    destination := (key ∈ index)? | true => index{key} | * => slot.
+  scs-fill(a<words>, b<words>, row<words>, i<u64>, j<u64>, k<u64>, width<u64>) => cost<words> :=
+    v := (i == 1 ∨ j == 1)?
+      | true => i + j - 2
+      | * => ((a[i - 1] == b[j - 1])?
+        | true => row[k - width - 1] + 1
+        | * => least(row[k - width], row[k - 1]) + 1).
+    last-column := j == width
+    y := last-column? | true => i + 1 | * => i.
+    x := last-column? | true => 1 | * => j + 1.
+    ~next := row
+    next[k] = v
+    cost := (k == row_length)? | true => next | * => scs-fill(a,b,next,y,x,k + 1,width).
+
+  least(a<u64>, b<u64>) => <u64> :=
+    (a < b)? | true => a | * => b.
+
+  scs(a<words>, b<words>) => costs<words> :=
+    width := b_length + 1
+    blank := [0u64 | i <- 1..=((a_length + 1) * width)]
+    costs := scs-fill(a,b,blank,1,1,1,width).
+
+For separate rooms, the longest remaining solo route gives a lower bound.
+In tree-shaped rooms every pair of routes must appear in the same broadcast.
+The shortest sequence that contains both routes gives a stronger bound.
+
+  <guide> := <(words,words,words,words)>
+  digit(s<u64>, weight<u64>, base<u64>) => <u64> :=
+    (s / weight) % base.
+
+  advance(w<world>, s<u64>, d<u64>) => next<u64> :=
+    (moves, weights, base) := w
+    next := sum([weight * moves[((i - 1) * base + digit(s,weight,base)) * 4 + d] | (i,weight) <- enumerate(weights)]).
+
+  remaining(w<world>, g<guide>, s<u64>) => bound<u64> :=
+    (moves, weights, base) := w
+    (depths, projected, plan, costs) := g
+    own := biggest([depths[(i - 1) * base + digit(s,weight,base) + 1] | (i,weight) <- enumerate(weights)],1,0)
+    bound := paired(w,g,s,1,own).
+
+  paired(w<world>, g<guide>, s<u64>, i<u64>, best<u64>) => bound<u64> :=
+    (depths, projected, plan, costs) := g
+    bound := (i > plan_length)? | true => best | * => paired(w,g,s,i + 4,greater(best,estimate(w,g,s,i))).
+
+  estimate(w<world>, g<guide>, s<u64>, i<u64>) => bound<u64> :=
+    (moves, weights, base) := w
+    (depths, projected, plan, costs) := g
+    a := plan[i]
+    b := plan[i + 1]
+    x := projected[(a - 1) * base + digit(s,weights[a],base) + 1]
+    y := projected[(b - 1) * base + digit(s,weights[b],base) + 1]
+    bound := costs[plan[i + 2] + x * plan[i + 3] + y].
+
+The priority changes by at most two per instruction, so three buckets
+hold the open states. Each state is expanded when its lowest priority is due.
+
+  best-first(w<world>, g<guide>, target<u64>, f<u64>, queued<{u64}>, soon<{u64}>, later<{u64}>, closed<{u64}>) => answer<u64> :=
+    front := queued ∖ closed
+    visited := closed ∪ front
+    added := [(cost + remaining(w,g,q),q) | s <- front, cost := f - remaining(w,g,s) + 1,
+      d <- directions, q := advance(w,s,d), q != s]
+    here := {s | (p,s) <- added, p == f}
+    next := soon ∪ {s | (p,s) <- added, p == f + 1}
+    last := later ∪ {s | (p,s) <- added, p == f + 2}
+    shift := here ⊆ empty
+    priority := shift? | true => f + 1 | * => f.
+    now<{u64}> := shift? | true => next | * => here.
+    forward<{u64}> := shift? | true => last | * => next.
+    following<{u64}> := shift? | true => empty | * => last.
+    answer := (target ∈ front, shift ∧ (next ∪ last) ⊆ empty)?
+      | (true,*) => f + 1
+      | (*,true) => 0
+      | * => best-first(w,g,target,priority,now,forward,following,visited).
+
+  <labels> := <[(u64,u64,u64,u64)]:1,_>
+
+  window(row<words>, a<u64>, b<u64>) => values<words> :=
+    values := [row[i] | i <- a..=b].
+
+  tree-room(moves<words>, base<u64>, room<u64>, n<u64>) => tree<bool> :=
+    arcs := [1 | i <- 1..=n, d <- directions, moves[((room - 1) * base + i - 1) * 4 + d] != i - 1]_length
+    tree := arcs == 2 * (n - 1).
+
+  prepare-guide(w<world>, distances<ranks>, labels<labels>, cells<words>, sizes<words>, initial<words>, goals<words>) => score<u64> :=
+    (moves, weights, base) := w
+    depths := [level(distances,p,(i - 1) / base + 1) | (i,p) <- enumerate(cells)]
+    lengths := [depths[(room - 1) * base + s + 1] | (room,s) <- enumerate(initial)]
+    usable := {room | (room,n) <- enumerate(sizes), tree-room(moves,base,room,n)}
+    projected<ranks> := {(room,p): (distances{(room,p)} + lengths[room] - d) / 2
+      | (room,p,j,d) <- labels, room ∈ usable}
+    projection := [level(projected,p,(i - 1) / base + 1) | (i,p) <- enumerate(cells)]
+    codes<ranks> := {(room,t): d | (room,p,j,from-start) <- labels, room ∈ usable,
+      t := distances{(room,p)}, t != 0, t + from-start == lengths[room], d <- directions,
+      q := moves[((room - 1) * base + j) * 4 + d], depths[(room - 1) * base + q + 1] + 1 == t}
+    steps := [level(codes,i,room) | (room,n) <- enumerate(lengths), i <- 1..=base]
+    longest := biggest(lengths,1,0)
+    pairs<pairs> := [(a,b) | a <- usable, b <- usable, a < b,
+      weights_length <= 5 ∨ lengths[a] == longest ∨ lengths[b] == longest]
+    widths := [(lengths[b] + 1) | (a,b) <- pairs]
+    spans := [(lengths[a] + 1) * widths[k] | (k,(a,b)) <- enumerate(pairs)]
+    costs := [value | (a,b) <- pairs,
+      row := scs(window(steps,(a - 1) * base + 1,(a - 1) * base + lengths[a]),
+        window(steps,(b - 1) * base + 1,(b - 1) * base + lengths[b])), value <- row]
+    plan := [v | (i,(a,b)) <- enumerate(pairs), v <- [a b 1 + sum([n | (j,n) <- enumerate(spans), j < i]) widths[i]]]
+    start := sum([initial[i] * weight | (i,weight) <- enumerate(weights)])
+    goal := sum([goals[i] * weight | (i,weight) <- enumerate(weights)])
+    guide := (depths,projection,plan,costs)
+    h := remaining(w,guide,start)
+    score := best-first(w,guide,goal,h,{start},empty,empty,empty).
+
+  level(index<ranks>, p<u64>, room<u64>) => value<u64> :=
+    key := (room,p)
+    value := (key ∈ index)? | true => index{key} | * => 0.
+
+Only occupied corridors need collision checks. A line of robots can advance
+by one tile when the end of that line has a vacancy in the broadcast direction.
+
+  can-move(ground<{u64}>, occupied<{u64}>, tile<u64>, d<u64>) => ready<bool> :=
+    q := neighbor(tile, d)
+    ready := (q ∈ ground, q ∈ occupied)?
+      | (false, *) => false
+      | (true, false) => true
+      | * => can-move(ground, occupied, q, d).
+
+  occupants(w<world>, cells<words>, state<u64>) => filled<{u64}> :=
+    (moves, weights, base) := w
+    filled := {cells[(i - 1) * base + (state / weight) % base + 1] | (i, weight) <- enumerate(weights)}.
+
+  occupied-turn(w<world>, cells<words>, ground<{u64}>, occupied<{u64}>, room<u64>, slot<u64>, d<u64>) => destination<u64> :=
+    (moves, weights, base) := w
+    tile := cells[(room - 1) * base + slot + 1]
+    destination := can-move(ground, occupied, tile, d)?
+      | true => moves[(room - 1) * base * 4 + slot * 4 + d]
+      | * => slot.
+
+  motion(w<world>, cells<words>, ground<{u64}>, state<u64>, d<u64>) => result<u64> :=
+    weights := w.2
+    base := w.3
+    occupied := occupants(w, cells, state)
+    result := sum([occupied-turn(w, cells, ground, occupied, room, (state / weight) % base, d) * weight |
+      (room, weight) <- enumerate(weights)]).
+
+  shared(w<world>, cells<words>, ground<{u64}>, shelters<{u64}>, current<{u64}>, seen<{u64}>, depth<u64>) => distance<u64> :=
+    found := [1 | state <- current, done := occupants(w, cells, state), done ⊆ shelters]_length != 0
+    next := {motion(w, cells, ground, state, d) | state <- current, d <- directions} ∖ seen
+    distance := (found, next ⊆ empty)?
+      | (true, *) => depth
+      | (*, true) => 0
+      | * => shared(w, cells, ground, shelters, next, seen ∪ next, depth + 1).
+
+  solve(first<u64>, last<u64>) => distance<u64> :=
+    tiles := [(y * stride + x, mask) | y <- first..=last, (x, glyph) <- enumerate(rows[y]), mask := glyphs{glyph}, mask != 0]
+    ground := {p | (p, *) <- tiles}
+    starts := [p | (p, mask) <- tiles, mask == 2]
+    robots<{u64}> := starts
+    shelters := {p | (p, mask) <- tiles, mask == 3}
+    edges := [(p,q) | p <- ground, q <- [p + 1 p + stride], q ∈ ground]
+    paths := graph/edge-index/undirected(edges)
+    labels<labels> := [(room, p, j - 1, d) | (room, robot) <- enumerate(starts),
+      reached := paths_distances(robot, ground), reachable := [(p,d) | (p,d) <- reached], (j, (p,d)) <- enumerate(reachable)]
+    index<ranks> := {(room, p): slot | (room, p, slot, *) <- labels}
+    sizes := [[1 | (id, p, slot, *) <- labels, id == room]_length | (room, robot) <- enumerate(starts)]
+    base := biggest(sizes, 1, 1)
+    cells := [cell | (room, robot) <- enumerate(starts),
+      locations := [p | (r, p, slot, *) <- labels, r == room], j <- 1..=base,
+      cell := (j <= locations_length)? | true => (locations[j]) | * => 0.]
+    weights := [power(base, i - 1, 1) | (i, robot) <- enumerate(starts)]
+    moves := [turn(index, room, p, (j - 1) % base, d) | (j,p) <- enumerate(cells), room := (j - 1) / base + 1, d <- directions]
+    w := (moves, weights, base)
+    initial := [index{(room, robot)} | (room, robot) <- enumerate(starts)]
+    goals := [(candidates? | [p] => p | * => base) | (room, robot) <- enumerate(starts),
+      candidates := [slot | (id, p, slot, *) <- labels, id == room, p ∈ shelters]]
+    distances<ranks> := {(room,p): d | (room,g) <- enumerate(goals), g < base, at := cells[(room - 1) * base + g + 1], (p,d) <- paths_distances(at,ground)}
+    separate := [1 | (room, p, slot, *) <- labels, p ∈ robots]_length == starts_length
+    unique-goals := [1 | g <- goals, g == base]_length == 0
+    start := sum([initial[i] * weight | (i, weight) <- enumerate(weights)])
+    distance := (starts_length == 0, separate ∧ unique-goals)?
+      | (true, *) => 1
+      | (*, true) => prepare-guide(w,distances,labels,cells,sizes,initial,goals)
+      | * => shared(w, cells, ground, shelters, {start}, {start}, 1).
+
+  product(values<words>, i<u64>, total<u64>) => answer<u64> :=
+    answer := (i > values_length)? | true => total | * => product(values, i + 1, total * values[i]).
+
+  distances := [solve(first, last) | (i, left) <- enumerate(breaks), i < breaks_length,
+    right := breaks[i + 1], first := left + 1, last := right - 1, first <= last]
+  possible! := [1 | distance <- distances, distance == 0]_length == 0
+  minimums := [distance - 1 | distance <- distances, distance > 0]
+  answer := product(minimums, 1, 1)
+  @output/line <- answer<string>

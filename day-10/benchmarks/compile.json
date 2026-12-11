@@ -1,0 +1,215 @@
+{
+  "rounds": 5,
+  "shuffle_seed": 20261211,
+  "puzzle_sha256": "3a7c30aa25b8c569eb64e6da551fd9ac14758c3f547bf8cb7bdb53631b6ab9a7",
+  "source_sha256": {
+    "Mech compact": "afd4c576a0c4532e5d9f8f1a06b593035ad27b7ec0c49963b286beaaeb929276",
+    "Mech generic": "6b09f56d64e7dd331b50e94bc94cffd2042ca505751230e06a2b91f7ec1166ae",
+    "Nim single": "6b0ed521dc7ecc87c81631f3a1d826d9a95e24d8df58970eb90e6f5d7123511e",
+    "Nim parallel": "6b0ed521dc7ecc87c81631f3a1d826d9a95e24d8df58970eb90e6f5d7123511e",
+    "Rust priority": "23c4b1b9b04d9537fcee1596e2bb1155674453e3b73885bf4c914dc3af1a6a3a",
+    "Rust scan": "23c4b1b9b04d9537fcee1596e2bb1155674453e3b73885bf4c914dc3af1a6a3a",
+    "Mech previous fast": "3ebd41fbe62dbcd01389738e55671ceb06ca72c2f3b1e37432da16294e417a25",
+    "Python bytecode": "9f7bab514b14f209ba5b0a54653c05440d1437739645aa69130004da14572324"
+  },
+  "samples_ms": {
+    "Mech compact": [
+      {
+        "total": 12176.950042,
+        "to_object": 227.111014,
+        "after_object": 11949.839028
+      },
+      {
+        "total": 12016.535666,
+        "to_object": 224.198126,
+        "after_object": 11792.33754
+      },
+      {
+        "total": 11884.706958,
+        "to_object": 220.465862,
+        "after_object": 11664.241096000002
+      },
+      {
+        "total": 11584.881208,
+        "to_object": 219.373998,
+        "after_object": 11365.507210000002
+      },
+      {
+        "total": 11805.545583,
+        "to_object": 225.898455,
+        "after_object": 11579.647127999999
+      }
+    ],
+    "Mech generic": [
+      {
+        "total": 12077.147709,
+        "to_object": 67.565968,
+        "after_object": 12009.581741
+      },
+      {
+        "total": 11941.338792,
+        "to_object": 66.054985,
+        "after_object": 11875.283807
+      },
+      {
+        "total": 11628.930458,
+        "to_object": 64.252523,
+        "after_object": 11564.677935000002
+      },
+      {
+        "total": 11771.365208,
+        "to_object": 63.687641,
+        "after_object": 11707.677566999999
+      },
+      {
+        "total": 11479.713667,
+        "to_object": 75.209222,
+        "after_object": 11404.504445
+      }
+    ],
+    "Nim single": [
+      {
+        "total": 1537.986959
+      },
+      {
+        "total": 1665.300167
+      },
+      {
+        "total": 1863.9675
+      },
+      {
+        "total": 2054.591292
+      },
+      {
+        "total": 1517.535
+      }
+    ],
+    "Nim parallel": [
+      {
+        "total": 1641.933417
+      },
+      {
+        "total": 1523.972125
+      },
+      {
+        "total": 1595.151375
+      },
+      {
+        "total": 1537.268334
+      },
+      {
+        "total": 1589.422208
+      }
+    ],
+    "Rust priority": [
+      {
+        "total": 435.564208
+      },
+      {
+        "total": 931.069083
+      },
+      {
+        "total": 923.34125
+      },
+      {
+        "total": 574.253125
+      },
+      {
+        "total": 374.612375
+      }
+    ],
+    "Rust scan": [
+      {
+        "total": 1210.205125
+      },
+      {
+        "total": 1000.8745
+      },
+      {
+        "total": 363.445125
+      },
+      {
+        "total": 1129.590875
+      },
+      {
+        "total": 934.882333
+      }
+    ],
+    "Mech previous fast": [
+      {
+        "total": 12280.924375,
+        "to_object": 290.700484,
+        "after_object": 11990.223891
+      },
+      {
+        "total": 11895.67625,
+        "to_object": 172.088112,
+        "after_object": 11723.588138000001
+      },
+      {
+        "total": 11595.12,
+        "to_object": 171.351902,
+        "after_object": 11423.768098
+      },
+      {
+        "total": 11811.003584,
+        "to_object": 174.001395,
+        "after_object": 11637.002189
+      },
+      {
+        "total": 12554.726125,
+        "to_object": 171.869391,
+        "after_object": 12382.856733999999
+      }
+    ],
+    "Python bytecode": [
+      {
+        "total": 54.832125
+      },
+      {
+        "total": 48.942833
+      },
+      {
+        "total": 43.100375
+      },
+      {
+        "total": 49.679
+      },
+      {
+        "total": 54.895291
+      }
+    ]
+  },
+  "medians_ms": {
+    "Mech compact": {
+      "total": 11884.706958,
+      "after_object": 11664.241096000002,
+      "to_object": 224.198126
+    },
+    "Mech generic": {
+      "total": 11771.365208,
+      "after_object": 11707.677566999999,
+      "to_object": 66.054985
+    },
+    "Nim single": {
+      "total": 1665.300167
+    },
+    "Nim parallel": {
+      "total": 1589.422208
+    },
+    "Rust priority": {
+      "total": 574.253125
+    },
+    "Rust scan": {
+      "total": 1000.8745
+    },
+    "Mech previous fast": {
+      "total": 11895.67625,
+      "after_object": 11723.588138000001,
+      "to_object": 172.088112
+    },
+    "Python bytecode": {
+      "total": 49.679
+    }
+  }
+}

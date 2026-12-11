@@ -1,0 +1,511 @@
+Advent of Code 2026: Day 10, both parts
+====================================
++> text/*
++> stats/sum
++> reduce/product
++> bits
++> @input := cli/stdin
++> @output := cli/stdout
+====================================
+
+A state packs each robot's tile index. A broadcast updates every robot,
+including robots already in a shelter. One flood from all shelters labels
+the separate rooms and gives every reached tile its distance to a shelter.
+
+  <words> := <[u64]:1,_>
+  <pairs> := <[(u64,u64)]:1,_>
+  <ranks> := <{(u64,u64):u64}>
+  <world> := <(words, words, u64)>
+  empty<{u64}> := {}
+  directions<[u64]> := [1 2 3 4]
+  glyphs<{string:u64}> := {"#": 0, ".": 1, "@": 2, "S": 3}
+  input := @input/text
+  rows := lines("\n" + input + "\n\n")
+  breaks := [i | (i, line) <- enumerate(rows), line == ""]
+
+  neighbor(p<u64>, d<u64>, width<u64>) => <u64> :=
+    d? | 1 => p + 1 | 2 => p + width | 3 => p - 1 | * => p - width.
+  greater(a<u64>, b<u64>) => <u64> :=
+    (a > b)? | true => a | * => b.
+  biggest(values<words>, i<u64>, best<u64>) => result<u64> :=
+    result := (i > values_length)?
+      | true => best
+      | * => biggest(values, i + 1, greater(values[i], best)).
+  power(base<u64>, n<u64>, value<u64>) => result<u64> :=
+    result := (n == 0)? | true => value | * => power(base, n - 1, value * base).
+  only(values<words>, missing<u64>) => goal<u64> :=
+    goal := values? | [p] => p | * => missing.
+
+  turn(index<ranks>, room<u64>, p<u64>, slot<u64>, d<u64>, width<u64>) => destination<u64> :=
+    q := (p == 0)? | true => 0 | * => neighbor(p,d,width).
+    key := (room, q)
+    destination := (key ∈ index)? | true => index{key} | * => slot.
+
+Reverse distances are exact for a pair. At a given tile and direction
+the predecessor is the adjacent tile, the same tile at a wall, or both.
+
+  reverse-step(moves<words>, base<u64>, room<u64>, p<u64>, d<u64>, stay<bool>) => previous<u64> :=
+    direction := stay? | true => d | * => (d + 1) % 4 + 1.
+    q := moves[((room - 1) * base + p) * 4 + direction]
+    previous := (stay == (q == p))? | true => q | * => base.
+
+  <advance-result> := <(words,u64)>
+  reverse-arc(back<words>, row<words>, base<u64>, a<u64>, b<u64>, depth<u64>, tail<u64>, move<u64>) => result<advance-result> :=
+    d := 2 * (move / 4)
+    x := back[a + d + move % 2 + 1]
+    y := back[b + d + move % 4 / 2 + 1]
+    valid := x < base ∧ y < base
+    p := valid? | true => x * base + y + 1 | * => 1.
+    fresh := valid ∧ row[p] == 0
+    end := fresh? | true => tail + 1 | * => tail.
+    q := base * base + end
+    old := row[q]
+    value := fresh? | true => depth | * => row[p].
+    state := fresh? | true => p - 1 | * => old.
+    ~next := row
+    next[p] = value
+    next[q] = state
+    result := (move == 15)? | true => (next,end) | * => reverse-arc(back,next,base,a,b,depth,end,move + 1).
+
+  reverse-wave(back<words>, row<words>, base<u64>, a<u64>, b<u64>, head<u64>, tail<u64>) => distances<words> :=
+    s := row[base * base + head]
+    x := (a * base + s / base) * 8
+    y := (b * base + s % base) * 8
+    (next,end) := reverse-arc(back,row,base,x,y,row[s + 1] + 1,tail,0)
+    distances := (head == end)? | true => next | * => reverse-wave(back,next,base,a,b,head + 1,end).
+
+  database(back<words>, base<u64>, a<u64>, b<u64>, goal<u64>) => distances<words> :=
+    area := base * base
+    seed := [seed-entry(i,goal + 1,area + 1,goal) | i <- 1..=(2 * area)]
+    distances := reverse-wave(back,seed,base,a - 1,b - 1,1,1).
+
+The row encodes where the longest common subsequence grows. A prefix
+popcount recovers the length for any smaller prefix of the right route.
+
+  chunks(n<u64>) => <u64> :=
+    n / 64 + 1.
+
+  popcount(v<u64>) => n<u64> :=
+    pairs := v - bits/and(bits/shift-right-wrap(v,1u64),6148914691236517205u64)
+    quads := bits/and(pairs,3689348814741910323u64) + bits/and(bits/shift-right-wrap(pairs,2u64),3689348814741910323u64)
+    octets := bits/and(quads + bits/shift-right-wrap(quads,4u64),1085102592571150095u64)
+    n := bits/shift-right-wrap(bits/wrapping-mul(octets,72340172838076673u64),56u64).
+
+  lcs-fill(a<words>, masks<words>, row<words>, width<u64>, i<u64>, j<u64>, at<u64>, borrow<u64>, carry<u64>, prefix<u64>) => cost<words> :=
+    old := row[at - 2 * width]
+    x := bits/or(old,masks[(a[i] - 1) * width + j])
+    y := bits/or(bits/shift-left-wrap(old,1u64),carry)
+    delta := bits/wrapping-sub(bits/wrapping-sub(x,y),borrow)
+    value := bits/and(x,bits/not(delta))
+    end := j == width
+    yrow := end? | true => i + 1 | * => i.
+    xword := end? | true => 1 | * => j + 1.
+    needs-borrow := end == false ∧ ((x < y) ∨ (x == y ∧ borrow != 0))
+    next-borrow := needs-borrow? | true => 1u64 | * => 0.
+    next-carry := end? | true => 1 | * => bits/shift-right-wrap(old,63u64).
+    next-prefix := end? | true => 0 | * => prefix + popcount(value).
+    finish := at + 1 == row_length
+    ~next := row
+    next[at] = value
+    next[at + 1] = prefix
+    cost := finish? | true => next | * => lcs-fill(a,masks,next,width,yrow,xword,at + 2,next-borrow,next-carry,next-prefix).
+
+  route-bits(a<words>, b<words>) => costs<words> :=
+    width := chunks(b_length)
+    masks := [sum([bits/shift-left-wrap(1u64,(i - 1) % 64) | (i,c) <- enumerate(b), c == d, (i - 1) / 64 + 1 == k])
+      | d <- directions, k <- 1..=width]
+    blank := [0u64 | i <- 1..=(2 * (a_length + 1) * width)]
+    costs := (a_length == 0)? | true => [0u64 | i <- 1..=(2 * width)] | * => lcs-fill(a,masks,blank,width,1,1,2 * width + 1,0,1,0).
+
+  route-length(costs<words>, x<u64>, y<u64>, start<u64>, width<u64>) => h<u64> :=
+    offset := start + 2 * (x * width + y / 64)
+    mask := bits/shift-left-wrap(1u64,y % 64) - 1
+    h := x + y + 1 - costs[offset + 1] - popcount(bits/and(costs[offset],mask)).
+
+  <guide> := <(words,words,words,words,u64)>
+The search uses priority buckets for distance traveled plus a lower bound.
+Small rooms use exact pair distances. Large tree-shaped rooms use the
+shortest common supersequence of pairs of routes from their start-to-goal paths.
+
+  <key-slot> := <(u64,u64,bool)>
+  tile(state<u64>, weight<u64>, base<u64>) => <u64> :=
+    (state / weight) % base.
+  expected(w<world>, g<guide>, s<u64>) => h<u64> :=
+    (moves, weights, base) := w
+    (depths, project, plan, costs, queues) := g
+    h := (base <= 22 ∧ plan_length != 0, weights_length == 2 ∧ plan_length == 4)?
+      | (true,*) => exact-bound(plan,costs,base,s,1,1)
+      | (*,true) => two-bound(w,g,s)
+      | * => rank-guide(w,g,s,0,1).
+
+  exact-bound(plan<words>, costs<words>, base<u64>, s<u64>, i<u64>, best<u64>) => limit<u64> :=
+    x := (s / plan[i]) % base
+    y := (s / plan[i + 1]) % base
+    h := costs[plan[i + 2] + x * base + y]
+    limit := (h == 0,i + 4 > plan_length)?
+      | (true,*) => 0
+      | (*,true) => greater(h,best)
+      | * => exact-bound(plan,costs,base,s,i + 4,greater(h,best)).
+
+  two-bound(w<world>, g<guide>, s<u64>) => h<u64> :=
+    (moves, weights, base) := w
+    (depths, project, plan, costs, queues) := g
+    x := s % base + 1
+    y := s / base + base + 1
+    result := route-length(costs,project[x],project[y],1,plan[4])
+    h := greater(result,1 + greater(depths[x],depths[y])).
+
+  rank-guide(w<world>, g<guide>, s<u64>, k<u64>, best<u64>) => limit<u64> :=
+    (depths, project, plan, costs, queues) := g
+    within := k < plan_length
+    h := within? | true => pair-lookup(w,g,s,k) | * => best.
+    limit := (within,h == 0)?
+      | (false,*) => finish-bound(w,depths,s,1,best)
+      | (*,true) => 0
+      | * => rank-guide(w,g,s,k + 4,greater(h,best)).
+
+  pair-lookup(w<world>, g<guide>, s<u64>, i<u64>) => h<u64> :=
+    (moves, weights, base) := w
+    (depths, project, plan, costs, queues) := g
+    a := plan[i + 1]
+    b := plan[i + 2]
+    x := project[(a - 1) * base + tile(s,weights[a],base) + 1]
+    y := project[(b - 1) * base + tile(s,weights[b],base) + 1]
+    h := route-length(costs,x,y,plan[i + 3],plan[i + 4]).
+
+  finish-bound(w<world>, depths<words>, s<u64>, i<u64>, best<u64>) => limit<u64> :=
+    (moves, weights, base) := w
+    limit := (i > weights_length)?
+      | true => best
+      | * => finish-bound(w,depths,s,i + 1,greater(best,1 + depths[(i - 1) * base + tile(s,weights[i],base) + 1])).
+
+  seek(mem<words>, key<u64>, first<u64>, i<u64>, n<u64>, checked<u64>) => slot<key-slot> :=
+    old := mem[first + i]
+    slot := (old == 0 ∨ old == key, checked == n)?
+      | (true,*) => (first + i,key,old == 0)
+      | (*,true) => (0u64,0u64,false)
+      | * => seek(mem,key,first,(i + 1) % n,n,checked + 1).
+
+  flag(mem<words>, first<u64>, state<u64>, slots<u64>, dense<bool>) => slot<key-slot> :=
+    slot := dense? | true => bit-slot(mem,first,state) | * => seek(mem,state + 1,first,bits/wrapping-add(state,state / slots) % slots,slots,1).
+
+  bit-slot(mem<words>, first<u64>, state<u64>) => slot<key-slot> :=
+    i := first + state / 64
+    mask := bits/shift-left-wrap(1u64,state % 64)
+    word := mem[i]
+    slot := (i,bits/or(word,mask),bits/and(word,mask) == 0).
+
+  cell(q<u64>, n<u64>, capacity<u64>, queues<u64>) => <u64> :=
+    queues + 1 + ((q - 1) * capacity + n - 1) * 2.
+
+  <choices> := <(u64,u64,u64,u64)>
+  all-moves(w<world>, state<u64>, i<u64>, acc<choices>) => moves<choices> :=
+    (table,weights,base) := w
+    end := i > weights_length
+    next := end? | true => acc | * => collect-moves(w,state,i,acc).
+    moves := end? | true => acc | * => all-moves(w,state,i + 1,next).
+
+  collect-moves(w<world>, state<u64>, i<u64>, acc<choices>) => moves<choices> :=
+    (table,weights,base) := w
+    weight := weights[i]
+    at := ((i - 1) * base + (state / weight) % base) * 4
+    moves := (acc.1 + weight * table[at + 1],acc.2 + weight * table[at + 2],
+      acc.3 + weight * table[at + 3],acc.4 + weight * table[at + 4]).
+
+  pick-move(moves<choices>, d<u64>) => q<u64> :=
+    q := d? | 1 => moves.1 | 2 => moves.2 | 3 => moves.3 | * => moves.4.
+
+  <phase> := <(words,u64,u64,u64,u64,u64,u64)>
+
+  run-search(w<world>, g<guide>, mem<words>, area<u64>, goal<u64>, cap<u64>, f<u64>, pending<u64>, state<u64>, depth<u64>, d<u64>, choices<choices>) => answer<u64> :=
+    decision := (d == 0)?
+      | true => pop-state(mem,area,goal,cap,g.5,f,pending)
+      | * => push-state(w,g,mem,area,cap,f,pending,state,depth,d,pick-move(choices,d)).
+    (next,priority,waiting,here,gone,dir,outcome) := decision
+    options := (d == 0 ∧ dir == 1)? | true => all-moves(w,here,1,(0u64,0u64,0u64,0u64)) | * => choices.
+    answer := (outcome == 0)?
+      | true => run-search(w,g,next,area,goal,cap,priority,waiting,here,gone,dir,options)
+      | * => outcome - 1.
+
+  pop-state(mem<words>, area<u64>, goal<u64>, cap<u64>, queues<u64>, f<u64>, pending<u64>) => result<phase> :=
+    b := f % queues + 1
+    size := mem[b]
+    result := (pending == 0, size == 0)?
+      | (true,*) => (mem,f,pending,0u64,0u64,0u64,1u64)
+      | (*,true) => (mem,f + 1,pending,0u64,0u64,0u64,0u64)
+      | * => pop-live(mem,area,goal,cap,queues,f,pending,b,size).
+
+  pop-live(mem<words>, area<u64>, goal<u64>, cap<u64>, queues<u64>, f<u64>, pending<u64>, bucket<u64>, size<u64>) => result<phase> :=
+    i := cell(bucket,size,cap,queues)
+    s := mem[i]
+    g := mem[i + 1]
+    first := queues * (2 * cap + 1) + 1
+    (slot,key,fresh) := flag(mem,first,s,4 * cap + 1,area != 0)
+    address := greater(slot,first)
+    dir := fresh? | true => 1u64 | * => 0.
+    ~next := mem
+    next[bucket] = size - 1
+    next[address] = key
+    result := (s == goal, slot == 0)?
+      | (true,*) => (next,f,pending,s,g,0u64,g + 3)
+      | (*,true) => (next,f,pending,s,g,0u64,2u64)
+      | * => (next,f,pending - 1,s,g,dir,0u64).
+
+  push-state(w<world>, g<guide>, mem<words>, area<u64>, cap<u64>, f<u64>, pending<u64>, s<u64>, cost<u64>, d<u64>, q<u64>) => result<phase> :=
+    first := g.5 * (2 * cap + 1) + 1
+    (slot,key,fresh) := flag(mem,first,q,4 * cap + 1,area != 0)
+    next-d := (d == 4)? | true => 0 | * => d + 1.
+    lower := (fresh ∧ q != s)? | true => expected(w,g,q) | * => 0.
+    result := (lower == 0, slot == 0)?
+      | (*,true) => (mem,f,pending,s,cost,next-d,2u64)
+      | (true,*) => (mem,f,pending,s,cost,next-d,0u64)
+      | * => push-live(mem,g.5,cap,f,pending,s,cost,next-d,q,(cost + lower) % g.5 + 1).
+
+  push-live(mem<words>, queues<u64>, cap<u64>, f<u64>, pending<u64>, s<u64>, depth<u64>, d<u64>, q<u64>, bucket<u64>) => result<phase> :=
+    size := mem[bucket]
+    result := (size == cap)?
+      | true => (mem,f,pending,s,depth,d,2u64)
+      | * => insert-state(mem,queues,cap,f,pending,s,depth,d,q,bucket,size + 1).
+
+  insert-state(mem<words>, queues<u64>, cap<u64>, f<u64>, pending<u64>, s<u64>, depth<u64>, d<u64>, q<u64>, bucket<u64>, size<u64>) => result<phase> :=
+    i := cell(bucket,size,cap,queues)
+    ~next := mem
+    next[bucket] = size
+    next[i] = q
+    next[i + 1] = depth + 1
+    result := (next,f,pending + 1,s,depth,d,0u64).
+
+  seed-entry(i<u64>, q<u64>, p<u64>, start<u64>) => v<u64> :=
+    v := (i == q,i == p)? | (true,*) => 1 | (*,true) => start | * => 0.
+
+  search-budget(w<world>, g<guide>, area<u64>, start<u64>, goal<u64>, cap<u64>, lower<u64>) => distance<u64> :=
+    queues := g.5
+    f := lower - 1
+    b := f % queues + 1
+    p := cell(b,1,cap,queues)
+    slots := (area == 0)? | true => 4 * cap + 1 | * => area / 64 + 1.
+    mem := [seed-entry(i,b,p,start) | i <- 1..=(queues * (2 * cap + 1) + slots)]
+    found := run-search(w,g,mem,area,goal,cap,f,1,0,0,0,(0u64,0u64,0u64,0u64))
+    distance := (found == 1,found > 1)?
+      | (true,*) => search-budget(w,g,area,start,goal,cap * 2,lower)
+      | (*,true) => found - 1
+      | * => 0.
+
+  <labels> := <[(u64,u64,u64,u64)]:1,_>
+
+  prefix(lengths<words>, i<u64>, total<u64>) => offset<u64> :=
+    offset := (i == 1)? | true => total | * => prefix(lengths,i - 1,total + lengths[i - 1]).
+
+  window(row<words>, a<u64>, b<u64>) => values<words> :=
+    values := [row[i] | i <- a..=b].
+
+  pair-cost(back<words>, steps<words>, goals<words>, lengths<words>, base<u64>, a<u64>, b<u64>) => cost<words> :=
+    cost := (base <= 22)?
+      | true => window(database(back,base,a,b,goals[a] * base + goals[b]),1,base * base)
+      | * => route-bits(window(steps,(a - 1) * base + 1,(a - 1) * base + lengths[a]),
+          window(steps,(b - 1) * base + 1,(b - 1) * base + lengths[b])).
+
+  tree-room(moves<words>, base<u64>, room<u64>, n<u64>) => tree<bool> :=
+    arcs := [1 | i <- 1..=n, d <- directions, moves[((room - 1) * base + i - 1) * 4 + d] != i - 1]_length
+    tree := arcs == 2 * (n - 1).
+
+  guide-search(w<world>, depths<words>, sizes<words>, cells<words>, initial<words>, goals<words>) => score<u64> :=
+    (moves, weights, base) := w
+    exact := base <= 22
+    lengths := [depths[(room - 1) * base + s + 1] | (room,s) <- enumerate(initial)]
+    usable := {room | (room,n) <- enumerate(sizes), exact ∨ tree-room(moves,base,room,n)}
+    routes := [v | (room,count) <- enumerate(sizes), selected := exact == false ∧ (room ∈ usable),
+      route := (selected)? | true => room-route(moves,depths,base,room,initial[room],count,lengths[room])
+        | * => [0u64 | i <- 1..=(2 * base)]., v <- route]
+    projection := [room-projection(routes,base,i) | (i,p) <- enumerate(cells), exact == false]
+    steps := [routes[(room - 1) * base * 2 + base + i] | (room,c) <- enumerate(sizes), i <- 1..=base, exact == false]
+    longest := biggest(lengths,1,0)
+    pairs<pairs> := [(a,b) | a <- usable, b <- usable, a < b,
+      (exact == false) ∨ lengths[a] == longest ∨ lengths[b] == longest]
+    widths := [pair-width(exact,base,lengths[b]) | (a,b) <- pairs]
+    spans := [pair-span(exact,base,lengths[a],widths[k]) | (k,(a,b)) <- enumerate(pairs)]
+    back := [reverse-step(moves,base,(i - 1) / base + 1,(i - 1) % base,d,stay)
+      | (i,p) <- enumerate(cells), exact, d <- directions, stay <- [false true]]
+    costs := [value | (a,b) <- pairs, row := pair-cost(back,steps,goals,lengths,base,a,b), value <- row]
+    plan := [v | (i,(a,b)) <- enumerate(pairs), v <- [pair-key(exact,weights,a) pair-key(exact,weights,b) prefix(spans,i,1) widths[i]]]
+    queues := exact? | true => biggest(costs,1,1) + 2 | * => 3.
+    start := sum([initial[i] * weight | (i,weight) <- enumerate(weights)])
+    goal := sum([goals[i] * weight | (i,weight) <- enumerate(weights)])
+    guide := (depths,projection,plan,costs,queues)
+    lower := expected(w,guide,start)
+    room-weight := weights[-1]
+    area := (room-weight <= 4194304 / base)? | true => room-weight * base | * => 0.
+    factor<u64> := (base < 64)? | true => 16 | * => 2.
+    capacity := greater(128,base * weights_length * factor)
+    score := (lower == 0)? | true => 0 | * => search-budget(w,guide,area,start,goal,capacity,lower).
+
+  pair-key(exact<bool>, weights<words>, room<u64>) => key<u64> :=
+    key := exact? | true => weights[room] | * => room.
+
+  pair-width(exact<bool>, base<u64>, length<u64>) => width<u64> :=
+    width := exact? | true => base | * => chunks(length).
+
+  pair-span(exact<bool>, base<u64>, length<u64>, width<u64>) => count<u64> :=
+    count := exact? | true => base * width | * => 2 * (length + 1) * width.
+
+  room-projection(routes<words>, base<u64>, i<u64>) => <u64> :=
+    routes[(i - 1) / base * 2 * base + (i - 1) % base + 1].
+
+Only occupied corridors need collision checks. A line of robots can advance
+by one tile when the end of that line has a vacancy in the broadcast direction.
+
+  can-move(ground<{u64}>, occupied<{u64}>, tile<u64>, d<u64>, width<u64>) => ready<bool> :=
+    q := neighbor(tile,d,width)
+    ready := (q ∈ ground, q ∈ occupied)?
+      | (false, *) => false
+      | (true, false) => true
+      | * => can-move(ground,occupied,q,d,width).
+
+  occupants(w<world>, cells<words>, state<u64>) => filled<{u64}> :=
+    (moves, weights, base) := w
+    filled := {cells[(i - 1) * base + (state / weight) % base + 1] | (i, weight) <- enumerate(weights)}.
+
+  occupied-turn(w<world>, cells<words>, ground<{u64}>, occupied<{u64}>, room<u64>, slot<u64>, d<u64>, width<u64>) => destination<u64> :=
+    (moves, weights, base) := w
+    tile := cells[(room - 1) * base + slot + 1]
+    destination := can-move(ground,occupied,tile,d,width)?
+      | true => moves[(room - 1) * base * 4 + slot * 4 + d]
+      | * => slot.
+
+  motion(w<world>, cells<words>, ground<{u64}>, state<u64>, d<u64>, width<u64>) => result<u64> :=
+    weights := w.2
+    base := w.3
+    occupied := occupants(w, cells, state)
+    result := sum([occupied-turn(w, cells, ground, occupied, room, (state / weight) % base, d, width) * weight |
+      (room, weight) <- enumerate(weights)]).
+
+  shared(w<world>, cells<words>, ground<{u64}>, shelters<{u64}>, current<{u64}>, seen<{u64}>, depth<u64>, width<u64>) => distance<u64> :=
+    found := [1 | state <- current, done := occupants(w, cells, state), done ⊆ shelters]_length != 0
+    next := {motion(w, cells, ground, state, d, width) | state <- current, d <- directions} ∖ seen
+    distance := (found, next ⊆ empty)?
+      | (true, *) => depth
+      | (*, true) => 0
+      | * => shared(w, cells, ground, shelters, next, seen ∪ next, depth + 1,width).
+
+  <flood-result> := <(words,u64)>
+  scan-room(board<words>, width<u64>, mem<words>, len<u64>, head<u64>, tail<u64>, d<u64>) => found<flood-result> :=
+    p := mem[len + head]
+    q := neighbor(p,d,width)
+    prior := mem[q]
+    fresh := board[q] != 0 ∧ prior == 0
+    stop := d == 4
+    end := fresh? | true => tail + 1 | * => tail.
+    value := fresh? | true => mem[p] + 1 | * => prior.
+    slot := len + end
+    address := fresh? | true => q | * => mem[slot].
+    next-head := stop? | true => head + 1 | * => head.
+    heading := stop? | true => 1 | * => d + 1.
+    ~next := mem
+    next[q] = value
+    next[slot] = address
+    found := (stop ∧ (end == head))? | true => (next,end) | * => scan-room(board,width,next,len,next-head,end,heading).
+
+  flood(board<words>, p<u64>, width<u64>) => result<flood-result> :=
+    n := board_length
+    seed := [seed-entry(i,p,n + 1,p) | i <- 1..=(2 * n)]
+    result := scan-room(board,width,seed,n,1,1,1).
+
+  board-tile(y<u64>, x<u64>, first<u64>, last<u64>) => mask<u64> :=
+    edge := y == 1 ∨ y == last - first + 3 ∨ x == 1
+    mask := edge? | true => 0 | * => cell-mask(rows[first + y - 2],x - 1).
+
+  cell-mask(row<string>, x<u64>) => mask<u64> :=
+    mask := (x <= row_length)? | true => glyphs{row[x]} | * => 0.
+
+  owner(label<u64>, stride<u64>) => <u64> :=
+    label / stride.
+
+  seed-label(board<words>, goals<words>, n<u64>, i<u64>) => value<u64> :=
+    value := (i <= n)?
+      | true => ((board[i] == 3)? | true => i * (n + 1) + 1 | * => 0)
+      | * => ((i - n <= goals_length)? | true => goals[i - n] | * => 0).
+
+  all-rooms(board<words>, width<u64>, goals<words>) => result<flood-result> :=
+    n := board_length
+    seeded := [seed-label(board,goals,n,i) | i <- 1..=(2 * n)]
+    result := scan-room(board,width,seeded,n,1,goals_length,1).
+
+  room-route(moves<words>, depths<words>, base<u64>, room<u64>, start<u64>, count<u64>, length<u64>) => data<words> :=
+    offset := (room - 1) * base
+    parent := [link(moves,depths,offset,i - 1,1) | i <- 1..=count]
+    blank := [0u64 | i <- 1..=(2 * base)]
+    data := trace(parent,blank,base,start,count,length).
+
+  link(moves<words>, depths<words>, offset<u64>, p<u64>, d<u64>) => code<u64> :=
+    q := moves[(offset + p) * 4 + d]
+    depth := depths[offset + p + 1]
+    code := (depth == 0, depths[offset + q + 1] + 1 == depth)?
+      | (true,*) => 1
+      | (*,true) => 4 * q + d
+      | * => link(moves,depths,offset,p,d + 1).
+
+  trace(parent<words>, row<words>, base<u64>, p<u64>, count<u64>, depth<u64>) => data<words> :=
+    code := parent[p + 1] - 1
+    i := (depth == 0)? | true => 1 | * => base + depth.
+    value := (depth == 0)? | true => 0 | * => code % 4 + 1.
+    ~next := row
+    next[p + 1] = depth
+    next[i] = value
+    data := (depth == 0)?
+      | true => fill-projection(parent,next,2,count)
+      | * => trace(parent,next,base,code / 4,count,depth - 1).
+
+  fill-projection(parent<words>, row<words>, i<u64>, count<u64>) => data<words> :=
+    p := (parent[i] - 1) / 4 + 1
+    value := (row[i] == 0)? | true => row[p] | * => row[i].
+    ~next := row
+    next[i] = value
+    data := (i == count)? | true => next | * => fill-projection(parent,next,i + 1,count).
+
+  one-room(board<words>, width<u64>, info<words>, reached<u64>, starts<words>) => answer<u64> :=
+    n := board_length
+    stride := n + 1
+    labeled<labels> := [(room,p,k - 1,(info[p] - 1) % stride) | (room,seed) <- enumerate(starts),
+      tag := owner(info[seed],stride), positions := [p | j <- 1..=reached, p := info[n + j], owner(info[p],stride) == tag],
+      (k,p) <- enumerate(positions)]
+    index<ranks> := {(room,p): j | (room,p,j,depth) <- labeled}
+    sizes := [[1 | (i,p,j,d) <- labeled, i == room]_length | (room,seed) <- enumerate(starts)]
+    base := biggest(sizes,1,1)
+    cells := [coordinate | (room,count) <- enumerate(sizes), positions := [p | (i,p,j,d) <- labeled, i == room],
+      k <- 1..=base, coordinate := (k <= count)? | true => positions[k] | * => 0.]
+    depths := [shelter-depth(info,stride,p) | p <- cells]
+    initial := [index{(room,p)} | (room,p) <- enumerate(starts)]
+    goals := [0u64 | p <- starts]
+    weights := [power(base,i - 1,1) | (i,p) <- enumerate(starts)]
+    moves := [turn(index,room,p,(i - 1) % base,d,width) | (i,p) <- enumerate(cells), room := (i - 1) / base + 1, d <- directions]
+    w := (moves,weights,base)
+    answer := guide-search(w,depths,sizes,cells,initial,goals).
+
+  shelter-depth(info<words>, stride<u64>, p<u64>) => depth<u64> :=
+    depth := (p == 0)? | true => 0 | * => (info[p] - 1) % stride.
+
+  external-exit(board<words>, starts<words>, goals<words>, width<u64>) => result<(u64,u64)> :=
+    (info,reached) := all-rooms(board,width,goals)
+    n := board_length
+    stride := n + 1
+    tagged := [owner(info[p],stride) | p <- starts]
+    room-ids<{u64}> := tagged
+    missing := 0u64 ∈ room-ids
+    shared := [1 | j <- 1..=reached, p := info[n + j], t := owner(info[p],stride), d <- directions,
+      q := neighbor(p,d,width), board[q] != 0, owner(info[q],stride) != t]_length != 0
+    paired! := ¬missing ∧ room-ids_size == starts_length ∧ starts_length == goals_length ∧ ¬shared
+    individual := sum([shelter-depth(info,stride,p) | p <- starts])
+    together := one-room(board,width,info,reached,starts)
+    result := (individual,together - 1).
+
+  solve(first<u64>, last<u64>) => result<(u64,u64)> :=
+    width := biggest([row_length | i <- first..=last, row := rows[i]],1,0) + 2
+    board := [board-tile(y,x,first,last) | y <- 1..=(last - first + 3), x <- 1..=width]
+    starts := [i | (i,glyph) <- enumerate(board), glyph == 2]
+    goals := [i | (i,glyph) <- enumerate(board), glyph == 3]
+    result := (starts_length == 0)? | true => (0u64,0u64) | * => external-exit(board,starts,goals,width).
+
+  answers<|individual<u64> together<u64>|> := [solve(first, last) | (i, left) <- enumerate(breaks), i < breaks_length,
+    right := breaks[i + 1], first := left + 1, last := right - 1, first <= last]
+  @output/line <- (product(answers.individual))<string>
+  @output/line <- (product(answers.together))<string>

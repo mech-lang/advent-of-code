@@ -1,0 +1,51 @@
+Advent of Code 2026: Day 10
+===========================
++> graph
++> reduce/{maximum, product}
++> stats/sum
++> text/lines
++> @input := cli/stdin
++> @output := cli/stdout
+===========================
+
+Blank lines separate regions. An extra column keeps horizontal moves from wrapping.
+  rows := lines("\n" + @input/text + "\n\n")
+  width := maximum([row_length | row <- rows]) + 1
+  breaks := [y | (y, "") <- enumerate(rows)]
+  regions := [(a, b) | (i, a) <- enumerate(breaks), i < breaks_length, b := breaks[i + 1], b > a + 1]
+  glyphs<{string:u64}> := {".": 0, "@": 1, "S": 2}
+  tiles := [(y * width + x, glyphs{c}) | (y, row) <- enumerate(rows), (x, c) <- enumerate(row), c != "#"]
+  floor := {p | (p, *) <- tiles}
+  robots := {p | (p, tag) <- tiles, tag == 1}
+  shelters := [p | (p, tag) <- tiles, tag == 2]
+
+Measure distances from each shelter and check that every occupied room has one pair.
+  paths := graph/edge-index/undirected([(p, q) | p <- floor, q <- [p + 1 p + width], q ∈ floor])
+  labels := [(s, p, d) | s <- shelters, (p, d) <- paths_distances(s, floor)]
+  starts := [(p, s, d) | (s, p, d) <- labels, p ∈ robots]
+  each-robot! := starts_length == robots_size ∧ {p | (p, *, *) <- starts}_size == robots_size
+  each-shelter! := starts_length == shelters_length ∧ {s | (*, s, *) <- starts}_size == shelters_length
+
+Use the board size as a blocked marker. No shortest path can be that long.
+  depths<{u64:u64}> := {p:d | (*, p, d) <- labels}
+  blocked := rows_length * width
+  depth(p<u64>) => <u64> := (p ∈ depths)? | true => depths{p} | * => blocked.
+  board := depth(1..=blocked)
+
+One broadcast can reduce the longest remaining distance by at most one.
+  step(p<u64>, d<u64>) => dest<u64> :=
+    q := d? | 1 => p + 1 | 2 => p + width | 3 => p - 1 | * => p - width.
+    dest := (board[q] == blocked)? | true => p | * => q.
+  moves(state<graph/search/node>) => <graph/search/edges> := {(1u64, step(state, d)) | d <- 1..=4u64}.
+  remaining(state<graph/search/node>) => <u64> := maximum(board[state]).
+
+Part 1 sums individual distances. Part 2 moves all robots together.
+  solve(span<(u64,u64)>) => result<(u64,u64)> :=
+    group<|robot<u64> shelter<u64> steps<u64>|> := [r | r <- starts, y := r.1 / width, y > span.1, y < span.2]
+    (found, cost) := graph/search/a-star(group.robot', group.shelter', moves, remaining)
+    solvable! := found
+    result := (sum(group.steps), cost).
+
+  results<|individual<u64> together<u64>|> := solve(regions)
+  @output/line <- (product(results.individual))<string>
+  @output/line <- (product(results.together))<string>

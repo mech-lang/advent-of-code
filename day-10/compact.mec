@@ -1,0 +1,43 @@
+Advent of Code 2026: Day 10
+===========================
++> graph/search/product/*
++> reduce/{maximum, product}
++> stats/sum
++> text/lines
++> @input := cli/stdin
++> @output := cli/stdout
+===========================
+
+A blank row separates regions and the extra column prevents horizontal wraparound.
+
+  rows := lines("\n" + @input/text + "\n\n")
+  width := maximum([row_length | row <- rows]) + 1
+  breaks := [y | (y, "") <- enumerate(rows)]
+  regions := [(a, b) | (i, a) <- enumerate(breaks), i < breaks_length, b := breaks[i + 1], b > a + 1]
+  glyphs<{string:u64}> := {".": 0, "@": 1, "S": 2}
+  tiles := [(y * width + x, glyphs{c}) | (y, row) <- enumerate(rows), (x, c) <- enumerate(row), c != "#"]
+  floor<{u64:u64}> := {p:t | (p, t) <- tiles}
+  robots := [p | (p, t) <- tiles, t == 1]
+  shelters := [p | (p, t) <- tiles, t == 2]
+
+Directions 1 and 3 are opposites, as are 2 and 4. A blocked robot stays put.
+
+  step(p<u64>, d<u64>) => dest<u64> :=
+    q := d? | 1 => p + 1 | 2 => p + width | 3 => p - 1 | * => p - width.
+    dest := (q ∈ floor)? | true => q | * => p.
+
+  paths := reversible(rows_length * width, shelters, 4, step)
+  paired! := robots_length == shelters_length ∧ {component(paths, p) | p <- robots}_size == robots_length
+
+Each component has one robot and one shelter. Sum their distances for Part 1.
+For Part 2 find the shortest sequence of moves shared by the whole region.
+
+  solve(span<(u64, u64)>) => result<(u64, u64)> :=
+    group := [p | p <- robots, y := p / width, y > span.1, y < span.2]
+    (found, together) := a-star(paths, group)
+    solvable! := found
+    result := (sum([distance(paths, p) | p <- group]), together).
+
+  results<|individual<u64> together<u64>|> := solve(regions)
+  @output/line <- (product(results.individual))<string>
+  @output/line <- (product(results.together))<string>

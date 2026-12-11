@@ -1,0 +1,3580 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unsigned integer reductions · Mech Standard Library</title>
+<style>/*
+ * Canonical Mech color roles.
+ *
+ * This file contains color, interaction, and depth tokens only. Component
+ * styles belong in style.css, mechdown.css, mech-source.css, and mech-repl.css.
+ * Names describe jobs rather than arbitrary shade ladders.
+ *
+ * Permanent rule: solid fills only. Never use gradients.
+ */
+
+:root {
+  color-scheme: dark;
+
+  /* Surfaces: keep the established page, content, and code depths distinct. */
+  --mech-canvas: hsl(206 24% 6%);
+  --mech-surface-subtle: hsl(207 23% 8%);
+  --mech-surface-accent: hsl(205 10% 47%);
+  --mech-surface-dark: hsl(206 24% 3%);
+  --mech-surface-elevated: #151b21;
+  --mech-code-bg: #090d11;
+  --mech-panel: #171c26;
+  --mech-panel-raised: #1f2533;
+  --mech-output-bg: #020303;
+  --mech-border: #4d5257;
+  --mech-page-border: #35393d;
+  --mech-heading-rule: #343b46;
+  --mech-divider: #7e8892;
+  --mech-table-row-odd: hsl(222 25% 9%);
+  --mech-table-row-even: #171c26;
+  --mech-table-row-hover: hsl(222 25% 17%);
+  --mech-control-surface: #171d21;
+  --mech-control-border: #777;
+
+  /* Text: body prose, shell chrome, code, and captions are separate blog roles. */
+  --mech-text-reading: hsl(40 100% 95%); /* warm emphasis and selection text */
+  --mech-text-primary: #f3f3e6;
+  --mech-text-subheading: rgb(242, 234, 217);
+  --mech-text-body: hsl(206 24% 90%); /* paragraphs and long-form copy */
+  --mech-text-code: hsl(41 49% 90%);
+  --mech-text-code-dark: hsl(41 49% 25%);
+  --mech-text-secondary: #bebcaa;
+  --mech-text-muted: #827f6b;
+  --mech-text-hero-secondary: #aabebe;
+  --mech-text-hero-primary: hsl(168 97% 95%);
+  --mech-text-caption: #eadec2;
+  --mech-text-abstract: #dcd4c9;
+  --mech-text-footnote: #ada594;
+  --mech-text-table-heading: #dbc3a5;
+  --mech-text-equation: #efd5cd;
+  --mech-console-text: #e6edf3;
+
+  /* Brand and interaction: the blog's gold roles, in their original order. */
+  --mech-brand: #f2b63d;
+  --mech-brand-deep: hsl(42 89% 60%);
+  --mech-link: hsl(42 89% 70%);
+  --mech-link-hover: hsl(42 89% 80%);
+  --mech-brand-highlight: #ffefc9;
+  --mech-reference-hover: #f18181;
+  --mech-logo: rgb(246 192 78);
+  --mech-mika: #f3c15c;
+  --mech-nav-hover: #ecd7ad;
+  --mech-blue-primary: #2f6fa3;
+  --mech-blue-bright: #3e86c1;
+  --mech-focus: var(--mech-brand);
+
+  /* Editorial families used by the shell, TOC, and supporting furniture. */
+  --mech-editorial-teal-soft: hsl(163 39% 71%);
+  --mech-editorial-teal: hsl(164 47% 45%);
+  --mech-editorial-teal-deep: hsl(164 47% 35%);
+  --mech-editorial-coral-soft: rgb(205 159 141);
+  --mech-editorial-coral: rgb(224 122 82);
+  --mech-editorial-coral-deep: #c96840;
+  --mech-editorial-purple-soft: hsl(254 12% 58%);
+  --mech-editorial-purple: hsl(255 22% 54%);
+  --mech-editorial-purple-deep: hsl(255 21% 46%);
+  --mech-hero-accent: hsl(168 100% 75%);
+  --mech-toc-accent: hsl(308 42% 69%);
+  --mech-toc-accent-soft: hsl(308 42% 59%);
+  --mech-toc-text: hsl(308 17% 73%);
+  --mech-toc-border: var(--mech-toc-text);
+  --mech-list-emoji: #ee6262;
+  --mech-footer-heading-rule: #7f7f7f;
+  --mech-mika-divider: #d29a2e;
+
+  /* Supporting accents retained for diagrams, badges, and illustrations. */
+  --mech-accent-coral: hsl(10 100% 75%);
+  --mech-accent-orange: hsl(29 100% 75%);
+  --mech-accent-yellow: hsl(55 100% 75%);
+  --mech-accent-green: hsl(128 100% 75%);
+  --mech-accent-teal: hsl(168 100% 75%);
+  --mech-accent-cyan: hsl(206 100% 75%);
+  --mech-accent-blue: hsl(240 100% 75%);
+  --mech-accent-indigo: hsl(253 100% 75%);
+  --mech-accent-purple: hsl(272 100% 75%);
+  --mech-accent-magenta: hsl(312 100% 75%);
+  --mech-accent-rose: hsl(338 100% 75%);
+  --mech-accent-red: hsl(0 100% 75%);
+
+  /* Feedback */
+  --mech-info: hsl(230 100% 75%);
+  --mech-warning: hsl(20 100% 75%);
+  --mech-error: hsl(350 100% 75%);
+  --mech-success: hsl(130 100% 75%);
+  --mech-idea: hsl(271 100% 75%);
+  --mech-question: hsl(191 100% 75%);
+  --mech-status-success: #3fb950;
+  --mech-status-error: #f85149;
+
+  /* Quiet syntax foundation */
+  --mech-syntax-operator: #c09cc9;
+  --mech-syntax-bracket: #c09cc9;
+  --mech-syntax-tuple-structure: #ab7ab8;
+  --mech-syntax-variable: #eddaf1;
+  --mech-syntax-literal: #9bc7f3;
+  --mech-syntax-field: #63abb7;
+  --mech-syntax-comment: #939a9e;
+  --mech-syntax-comment-structure: #5c6467;
+
+  /* Construct families */
+  --mech-syntax-function: #bbddc2;
+  --mech-syntax-function-structure: #99cca4;
+  --mech-syntax-function-flow: #77bb86;
+  --mech-syntax-kind: #f09fca;
+  --mech-syntax-kind-structure: #d574a8;
+  --mech-syntax-atom: #d7c0a4;
+  --mech-syntax-atom-structure: #ad9273;
+  --mech-syntax-match: var(--mech-syntax-atom);
+  --mech-syntax-match-flow: var(--mech-syntax-atom-structure);
+  --mech-syntax-machine: #d8a5e4;
+  --mech-syntax-machine-flow: #8e90bd;
+  --mech-syntax-context: #acc9d2;
+  --mech-syntax-context-provider: #cbdce2;
+  --mech-syntax-path: #84b4c2;
+  --mech-syntax-capability: var(--mech-syntax-atom);
+  --mech-syntax-invariant: var(--mech-warning);
+  --mech-syntax-namespace: #afb4d4;
+  --mech-syntax-import: var(--mech-syntax-operator);
+
+  /* Selection, scrolling, and depth */
+  --mech-selection-bg: rgb(242 182 61 / 24%);
+  --mech-selection-text: var(--mech-text-reading);
+  --mech-scrollbar: rgb(128 128 128 / 70%);
+  --mech-scrollbar-hover: rgb(160 160 160 / 85%);
+  --mech-shadow-inline-code: 0 0 2px rgb(0 0 0 / 70%);
+  --mech-shadow-content-block: 5px 5px 5px rgb(0 0 0 / 70%);
+  --mech-shadow-table: 0 1px 4px rgb(0 0 0 / 50%);
+  --mech-shadow-header: 0 4px 10px rgb(0 0 0);
+  --mech-shadow-popover: 0 10px 22px rgb(0 0 0 / 58%);
+  --mech-shadow-modal: 0 1px 20px rgb(0 0 0);
+  --mech-shadow-focus: 0 24px 52px rgb(0 0 0 / 72%);
+  --mech-shadow-label: 1px 1px 2px rgb(0 0 0 / 80%);
+  --mech-shadow-side: -8px 0 28px rgb(0 0 0 / 45%);
+  --mech-image-shadow: 0 10px 20px rgb(0 0 0 / 45%);
+  --mech-brand-glow: 0 0 18px rgb(246 202 93 / 22%);
+
+  /* Older size names remain aliases; components use the job-based names. */
+  --mech-shadow-small: var(--mech-shadow-inline-code);
+  --mech-shadow-medium: var(--mech-shadow-popover);
+  --mech-shadow-large: var(--mech-shadow-focus);
+
+  /* Existing public names retained as compatibility aliases. */
+  --bg-primary: var(--mech-canvas);
+  --bg-secondary: var(--mech-surface-subtle);
+  --bg-accent: var(--mech-surface-accent);
+  --bg-dark: var(--mech-surface-dark);
+  --bg-elevated: var(--mech-surface-elevated);
+  --bg-tertiary: var(--mech-panel-raised);
+  --mika-primary: var(--mech-mika);
+  --accent-primary: var(--mech-brand);
+  --accent-hover: var(--mech-nav-hover);
+  --accent-shadow: rgb(195 146 39);
+  --accent-soft: var(--mech-brand-highlight);
+  --blue-primary: var(--mech-blue-primary);
+  --blue-bright: var(--mech-blue-bright);
+  --border: var(--mech-page-border);
+  --border-strong: var(--mech-page-border);
+  --text-primary: var(--mech-text-primary);
+  --text-subheading: var(--mech-text-subheading);
+  --text-secondary: var(--mech-text-secondary);
+  --text-muted: var(--mech-text-muted);
+  --body-primary: var(--mech-text-body);
+  --success: var(--mech-status-success);
+  --error: var(--mech-status-error);
+  --console-bg: var(--mech-output-bg);
+  --console-text: var(--mech-console-text);
+
+  --accent-secondary-teal-soft: var(--mech-editorial-teal-soft);
+  --accent-secondary-teal: var(--mech-editorial-teal);
+  --accent-secondary-teal-hover: var(--mech-editorial-teal-deep);
+  --accent-secondary-coral-soft: var(--mech-editorial-coral-soft);
+  --accent-secondary-coral: var(--mech-editorial-coral);
+  --accent-secondary-coral-hover: var(--mech-editorial-coral-deep);
+  --accent-secondary-purple-soft: var(--mech-editorial-purple-soft);
+  --accent-secondary-purple: var(--mech-editorial-purple);
+  --accent-secondary-purple-hover: var(--mech-editorial-purple-deep);
+
+  --title-underline-color: var(--mech-link);
+  --callout-background-color: var(--mech-panel-raised);
+  --accent-coral: var(--mech-accent-coral);
+  --accent-orange: var(--mech-accent-orange);
+  --accent-yellow: var(--mech-accent-yellow);
+  --accent-green: var(--mech-accent-green);
+  --accent-teal: var(--mech-accent-teal);
+  --accent-cyan: var(--mech-accent-cyan);
+  --accent-blue: var(--mech-accent-blue);
+  --accent-indigo: var(--mech-accent-indigo);
+  --accent-purple: var(--mech-accent-purple);
+  --accent-magenta: var(--mech-accent-magenta);
+  --accent-rose: var(--mech-accent-rose);
+  --accent-red: var(--mech-accent-red);
+}
+
+::selection {
+  background: var(--mech-selection-bg);
+  color: var(--mech-selection-text);
+}
+</style>
+<style>@import url(https://cdn.jsdelivr.net/npm/firacode@6.2.0/distr/fira_code.css);
+
+/*
+ * Mech source presentation layer.
+ *
+ * The formatter intentionally emits structured div/span/table markup so
+ * every token and two-dimensional value can retain syntax highlighting.
+ * data-mech-source is the component boundary; removing this stylesheet
+ * leaves the semantic text/markup in place without source presentation.
+ */
+
+[data-mech-source] {
+  /* Semantic bridges keep this component independently embeddable. */
+  --mech-source-operator: var(--mech-syntax-operator, #c09cc9);
+  --mech-source-bracket: var(--mech-syntax-bracket, #c09cc9);
+  --mech-source-tuple-structure: var(--mech-syntax-tuple-structure, #ab7ab8);
+  --mech-source-function: var(--mech-syntax-function, #bbddc2);
+  --mech-source-function-structure: var(--mech-syntax-function-structure, #99cca4);
+  --mech-source-function-flow: var(--mech-syntax-function-flow, #77bb86);
+  --mech-source-match: var(--mech-syntax-match, #d7c0a4);
+  --mech-source-match-flow: var(--mech-syntax-match-flow, #ad9273);
+  --mech-source-literal: var(--mech-syntax-literal, #9bc7f3);
+  --mech-source-variable: var(--mech-syntax-variable, #eddaf1);
+  --mech-source-field: var(--mech-syntax-field, #63abb7);
+  --mech-source-kind: var(--mech-syntax-kind, #f09fca);
+  --mech-source-kind-structure: var(--mech-syntax-kind-structure, #d574a8);
+  --mech-source-atom: var(--mech-syntax-atom, #d7c0a4);
+  --mech-source-atom-structure: var(--mech-syntax-atom-structure, #ad9273);
+  --mech-source-context: var(--mech-syntax-context, #acc9d2);
+  --mech-source-context-provider: var(--mech-syntax-context-provider, #cbdce2);
+  --mech-source-path: var(--mech-syntax-path, #84b4c2);
+  --mech-source-machine: var(--mech-syntax-machine, #d8a5e4);
+  --mech-source-machine-flow: var(--mech-syntax-machine-flow, #8e90bd);
+  --mech-source-invariant: var(--mech-syntax-invariant, #ffaa80);
+  --mech-source-namespace: var(--mech-syntax-namespace, #afb4d4);
+  --mech-source-comment: var(--mech-syntax-comment, #939a9e);
+  --mech-source-comment-structure: var(--mech-syntax-comment-structure, #5c6467);
+  --mech-source-scrollbar: var(--mech-scrollbar, rgb(128 128 128 / 70%));
+  --mech-source-scrollbar-hover: var(--mech-scrollbar-hover, rgb(160 160 160 / 85%));
+  --mech-source-shadow-inline: var(--mech-shadow-inline-code, 0 0 2px rgb(0 0 0 / 70%));
+  --mech-source-shadow-block: var(--mech-shadow-content-block, 5px 5px 5px rgb(0 0 0 / 70%));
+  --mech-source-shadow-table: var(--mech-shadow-table, 0 1px 4px rgb(0 0 0 / 50%));
+
+  /* Compatibility aliases for existing embedders and downstream themes. */
+  --bracket-color: var(--mech-source-bracket);
+  --op-color: var(--mech-source-operator);
+  --function-signature-color: var(--mech-source-function);
+  --function-name-color: var(--mech-source-function);
+  --function-bracket-color: var(--mech-source-function-structure);
+  --function-arrow-color: var(--mech-source-function-flow);
+  --literal-color: var(--mech-source-literal);
+  --contrast-color-high: var(--mech-source-variable);
+  --contrast-color-mid: var(--mech-source-operator);
+  --contrast-color-low: var(--mech-source-tuple-structure);
+  --main-color-high: var(--mech-link-hover, hsl(42 89% 80%));
+  --main-color-mid: var(--mech-link, hsl(42 89% 70%));
+  --main-color-low: var(--mech-brand-deep, hsl(42 89% 60%));
+  --atom-color-high: var(--mech-source-atom);
+  --atom-color-mid: var(--mech-source-atom);
+  --atom-color-low: var(--mech-source-atom-structure);
+  --out-bracket-color: var(--mech-source-variable);
+  --sidebar-width: 300px;
+  --text-color-light: var(--mech-text-reading, hsl(40 100% 95%));
+  --text-color: var(--mech-text-code, hsl(41 49% 90%));
+  --text-color-dark: var(--mech-text-code-dark, hsl(41 49% 25%));
+  --code-border-color: var(--mech-border, #4d5257);
+  --inline-code-border-color: var(--mech-border, #4d5257);
+  --code-background-color: var(--mech-code-bg, #090d11);
+  --code-output-background-color: var(--mech-output-bg, #020303);
+  --var-name-color: var(--mech-source-variable);
+  --field-name-color: var(--mech-source-field);
+  --invariant-name-color: var(--mech-source-invariant);
+  --kind-annotation-color: var(--mech-source-kind);
+  --kind-annotation-color-dark: var(--mech-source-kind-structure);
+  --body-background-color: var(--mech-canvas, hsl(206 24% 6%));
+  --abstract-background-color: var(--mech-panel, #171c26);
+  --mechdown-table-odd-row-background-color: var(--mech-table-row-odd, hsl(222 25% 9%));
+  --mechdown-table-even-row-background-color: var(--mech-table-row-even, #171c26);
+  --mechdown-table-row-hover-background-color: var(--mech-table-row-hover, hsl(222 25% 17%));
+  --h2-underline-color: var(--mech-heading-rule, #343b46);
+  --toc-heading-number-color: var(--mech-toc-text, hsl(308 17% 73%));
+  --toc-accent: var(--mech-toc-accent, hsl(308 42% 69%));
+  --toc-accent-soft: var(--mech-toc-accent-soft, hsl(308 42% 59%));
+  --toc-text-secondary: var(--mech-toc-text, hsl(308 17% 73%));
+  --toc-border: var(--mech-toc-border, hsl(308 17% 73%));
+  --title-underline-color: var(--mech-link, hsl(42 89% 70%));
+  --callout-background-color: var(--mech-panel-raised, #1f2533);
+  --warning-color: var(--mech-warning, #ffaa80);
+  --error-color: var(--mech-error, #ff8095);
+  --info-color: var(--mech-info, #8095ff);
+  --success-color: var(--mech-success, #80ff95);
+  --idea-color: var(--mech-idea, #c180ff);
+  --question-color: var(--mech-question, #80e8ff);
+  --code-namespace-label-color: var(--mech-source-namespace);
+  --pattern-color: var(--mech-source-function-structure);
+  --pattern-paren-color: var(--mech-source-function-flow);
+  --pattern-parent-color: var(--pattern-paren-color);
+  --logo-color: var(--mech-logo, rgb(246 192 78));
+
+  color: var(--text-color);
+  font-family: 'FiraCodeRegular', 'SFMono-Regular', Menlo, Consolas, monospace;
+  min-width: 0;
+}
+
+:where([data-mech-source]).mech-invariant-define,
+:where([data-mech-source]) .mech-invariant-define {
+    color: var(--op-color);
+}
+
+:where([data-mech-source]).mech-invariant-name,
+:where([data-mech-source]) .mech-invariant-name {
+    color: var(--warning-color);
+}
+
+:where([data-mech-source]).mech-invariant-define-op,
+:where([data-mech-source]) .mech-invariant-define-op {
+    padding-left: 6px;
+    padding-right: 6px;
+    color: var(--op-color);
+}
+
+:where([data-mech-source]).mech-map,
+:where([data-mech-source]) .mech-map {
+    color: var(--op-color);
+}
+
+:where([data-mech-source]).mech-set,
+:where([data-mech-source]) .mech-set {
+    color: var(--op-color);
+}
+
+:where([data-mech-source]).mech-set-comprehension,
+:where([data-mech-source]) .mech-set-comprehension {
+    color: var(--op-color);
+}
+
+:where([data-mech-source]).mech-set-open,
+:where([data-mech-source]) .mech-set-open {
+    color: var(--bracket-color);
+}
+
+:where([data-mech-source]).mech-set-close,
+:where([data-mech-source]) .mech-set-close {
+    color: var(--bracket-color);
+}
+
+:where([data-mech-source]).mech-set-bar,
+:where([data-mech-source]) .mech-set-bar {
+    color: var(--op-color);
+}
+
+:where([data-mech-source]).mech-matrix,
+:where([data-mech-source]) .mech-matrix {
+    display: inline-flex;
+}
+
+:where([data-mech-source]).mech-comp-bar,
+:where([data-mech-source]) .mech-comp-bar {
+    color: var(--op-color);
+}
+
+:where([data-mech-source]).mech-generator-arrow,
+:where([data-mech-source]) .mech-generator-arrow {
+    color: var(--op-color);
+}
+
+:where([data-mech-source]).mech-matrix-comprehension,
+:where([data-mech-source]) .mech-matrix-comprehension {
+    display: inline-flex;
+    align-items: flex-end;
+    white-space: nowrap;
+    color: var(--op-color);
+}
+
+:where([data-mech-source]).mech-matrix-comprehension .mech-comp-expr,
+:where([data-mech-source]) .mech-matrix-comprehension .mech-comp-expr,
+:where([data-mech-source]).mech-matrix-comprehension .mech-comp-quals,
+:where([data-mech-source]) .mech-matrix-comprehension .mech-comp-quals {
+    display: inline-flex;
+}
+
+:where([data-mech-source]).mech-matrix-comprehension .mech-bracket.end,
+:where([data-mech-source]) .mech-matrix-comprehension .mech-bracket.end {
+    margin-left: 0;
+}
+
+:where([data-mech-source]).mech-bracket.end,
+:where([data-mech-source]) .mech-bracket.end {
+    align-self: flex-end;
+    margin-left: -10px;
+}
+
+:where([data-mech-source]).mech-slice-ref,
+:where([data-mech-source]) .mech-slice-ref {
+    display: inline-flex;
+}
+
+:where([data-mech-source]).mech-matrix-column,
+:where([data-mech-source]) .mech-matrix-column {
+    display: flex;
+    flex-direction: column;
+    padding-right: 10px;
+}
+
+:where([data-mech-source]).mech-variable-define-op,
+:where([data-mech-source]) .mech-variable-define-op {
+    padding-left:  6px;
+    padding-right: 6px;
+    color: var(--op-color);
+}
+
+:where([data-mech-source]).mech-variable-assign,
+:where([data-mech-source]) .mech-variable-assign {
+    display: flex;
+    flex-direction: row;
+    gap: 6px;
+}
+
+:where([data-mech-source]).mech-enum-name,
+:where([data-mech-source]) .mech-enum-name {
+    color: var(--kind-annotation-color);
+}
+
+:where([data-mech-source]).mech-enum-define,
+:where([data-mech-source]) .mech-enum-define {
+    display: inline-flex;
+    gap: 6px;
+    color: var(--op-color);
+}
+
+:where([data-mech-source]).mech-enum-variant,
+:where([data-mech-source]) .mech-enum-variant {
+    color: var(--literal-color);
+}
+
+:where([data-mech-source]).mech-kind-define-op,
+:where([data-mech-source]) .mech-kind-define-op {
+    padding-left:  6px;
+    padding-right: 6px;
+    color: var(--op-color);
+}
+
+:where([data-mech-source]).mech-range-operator,
+:where([data-mech-source]) .mech-range-operator {
+    color: var(--op-color);
+}
+
+:where([data-mech-source]).mech-assign-op,
+:where([data-mech-source]) .mech-assign-op {
+    color: var(--op-color);
+}
+
+:where([data-mech-source]).mech-transition-statement,
+:where([data-mech-source]) .mech-transition-statement {
+    color: var(--op-color);
+}
+
+:where([data-mech-source]).mech-transition-output,
+:where([data-mech-source]) .mech-transition-output {
+    color: var(--op-color);
+}
+
+:where([data-mech-source]).mech-fsm-arm-last,
+:where([data-mech-source]) .mech-fsm-arm-last {
+    color: var(--op-color);
+}
+
+:where([data-mech-source]).mech-term,
+:where([data-mech-source]) .mech-term {
+    display: inline-flex;
+}
+
+:where([data-mech-source]).mech-formula-operator,
+:where([data-mech-source]) .mech-formula-operator {
+    padding-left: 6px;
+    padding-right: 6px;
+}
+
+:where([data-mech-source]).mech-variable-mutable,
+:where([data-mech-source]) .mech-variable-mutable {
+    color: var(--op-color);
+}
+
+:where([data-mech-source]).mech-section-element,
+:where([data-mech-source]) .mech-section-element {
+}
+
+:where([data-mech-source]).mech-fsm-specification
+
+.mech-fsm-sigil,
+:where([data-mech-source]) .mech-fsm-specification
+
+.mech-fsm-sigil {
+    display: inline-flex;
+}
+
+:where([data-mech-source]).mech-code-block,
+:where([data-mech-source]) .mech-code-block {
+    display: block;
+    background-color: var(--code-background-color);
+    color: var(--text-color);
+    font-family: 'FiraCodeLight', monospace;
+    font-size: 1rem;
+    line-height: 18px;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid var(--code-border-color);
+    margin-bottom: 20px;
+    overflow-x: auto;
+    box-shadow: var(--mech-source-shadow-block);
+}
+
+:where([data-mech-source]).mech-code-block::-webkit-scrollbar,
+:where([data-mech-source]) .mech-code-block::-webkit-scrollbar {
+    height: 8px; /* Horizontal scrollbar height */
+}
+
+:where([data-mech-source]).mech-code-block::-webkit-scrollbar-track,
+:where([data-mech-source]) .mech-code-block::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+:where([data-mech-source]).mech-code-block::-webkit-scrollbar-thumb,
+:where([data-mech-source]) .mech-code-block::-webkit-scrollbar-thumb {
+    background: var(--mech-source-scrollbar);
+    border-radius: 10px;
+}
+
+:where([data-mech-source]).mech-code-block::-webkit-scrollbar-thumb:hover,
+:where([data-mech-source]) .mech-code-block::-webkit-scrollbar-thumb:hover {
+    background: var(--mech-source-scrollbar-hover);
+}
+
+:where([data-mech-source]).mech-code-block,
+:where([data-mech-source]) .mech-code-block {
+    scrollbar-color: var(--mech-source-scrollbar) transparent;
+    scrollbar-width: thin;
+}
+
+:where([data-mech-source]).mech-grammar,
+:where([data-mech-source]) .mech-grammar {
+    display: block;
+    background-color: var(--code-background-color);
+    color: var(--text-color);
+    font-family: 'FiraCodeLight', monospace;
+    font-size: 1rem;
+    line-height: 18px;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid var(--code-border-color);
+    margin-bottom: 20px;
+    overflow-x: auto;
+    box-shadow: var(--mech-source-shadow-block);
+}
+
+:where([data-mech-source]).mech-grammar::-webkit-scrollbar,
+:where([data-mech-source]) .mech-grammar::-webkit-scrollbar {
+    height: 8px; /* Horizontal scrollbar height */
+}
+
+:where([data-mech-source]).mech-grammar::-webkit-scrollbar-track,
+:where([data-mech-source]) .mech-grammar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+:where([data-mech-source]).mech-grammar::-webkit-scrollbar-thumb,
+:where([data-mech-source]) .mech-grammar::-webkit-scrollbar-thumb {
+    background: var(--mech-source-scrollbar);
+    border-radius: 10px;
+}
+
+:where([data-mech-source]).mech-grammar::-webkit-scrollbar-thumb:hover,
+:where([data-mech-source]) .mech-grammar::-webkit-scrollbar-thumb:hover {
+    background: var(--mech-source-scrollbar-hover);
+}
+
+:where([data-mech-source]).mech-grammar,
+:where([data-mech-source]) .mech-grammar {
+    scrollbar-color: var(--mech-source-scrollbar) transparent;
+    scrollbar-width: thin;
+}
+
+:where([data-mech-source]).mech-grammar-identifier,
+:where([data-mech-source]) .mech-grammar-identifier {
+    color: var(--var-name-color);
+}
+
+:where([data-mech-source]).mech-grammar-definition,
+:where([data-mech-source]) .mech-grammar-definition {
+    color: var(--var-name-color);
+}
+
+:where([data-mech-source]).mech-grammar-definition a,
+:where([data-mech-source]) .mech-grammar-definition a {
+    color: var(--var-name-color);
+    text-decoration: none;
+}
+
+:where([data-mech-source]).mech-grammar-definition a:hover,
+:where([data-mech-source]) .mech-grammar-definition a:hover {
+    color: var(--var-name-color);
+    text-decoration: underline;
+}
+
+:where([data-mech-source]).mech-grammar-choice,
+:where([data-mech-source]) .mech-grammar-choice {
+    margin-left: 20px;
+}
+
+:where([data-mech-source]).mech-grammar-sequence,
+:where([data-mech-source]) .mech-grammar-sequence {
+    margin-left: 20px;
+}
+
+:where([data-mech-source]).mech-grammar-terminal,
+:where([data-mech-source]) .mech-grammar-terminal {
+    color: var(--literal-color);
+}
+
+:where([data-mech-source]).mech-grammar-rule,
+:where([data-mech-source]) .mech-grammar-rule {
+    color: var(--op-color);
+}
+
+:where([data-mech-source]).mech-code,
+:where([data-mech-source]) .mech-code {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+}
+
+:where([data-mech-source]).mech-match-op,
+:where([data-mech-source]) .mech-match-op {
+    color: var(--op-color);
+}
+
+:where([data-mech-source]).mech-code-block > *:not(:last-child),
+:where([data-mech-source]) .mech-code-block > *:not(:last-child) {
+    margin-bottom: 5px;
+}
+
+:where([data-mech-source]).mech-code .mech-comment,
+:where([data-mech-source]) .mech-code .mech-comment {
+    margin: 0px;
+    padding: 0px;
+}
+
+:where([data-mech-source]).mech-code .mech-comment p,
+:where([data-mech-source]) .mech-code .mech-comment p {
+    line-height: inherit;
+}
+
+:where([data-mech-source]).mech-statement,
+:where([data-mech-source]) .mech-statement {
+    min-width: 225px;
+}
+
+:where([data-mech-source]).mech-inline-mech-code-formatted  .mech-statement,
+:where([data-mech-source]) .mech-inline-mech-code-formatted  .mech-statement {
+    min-width:fit-content;
+}
+
+:where([data-mech-source]).mech-variable-define,
+:where([data-mech-source]) .mech-variable-define {
+    display: flex;
+}
+
+/* Table definitions keep the binding on one line, then give the table the
+ * full code-block width from the source margin. */
+:where([data-mech-source]).mech-code:has(> .mech-statement-table-define),
+:where([data-mech-source]) .mech-code:has(> .mech-statement-table-define),
+:where([data-mech-source]).mech-statement-table-define,
+:where([data-mech-source]) .mech-statement-table-define,
+:where([data-mech-source]).mech-variable-define-table,
+:where([data-mech-source]) .mech-variable-define-table,
+:where([data-mech-source]).mech-variable-define-table > .mech-expression,
+:where([data-mech-source]) .mech-variable-define-table > .mech-expression,
+:where([data-mech-source]).mech-variable-define-table > .mech-expression > .mech-structure,
+:where([data-mech-source]) .mech-variable-define-table > .mech-expression > .mech-structure {
+    display: block;
+}
+
+:where([data-mech-source]).mech-variable-define-table .mech-table,
+:where([data-mech-source]) .mech-variable-define-table .mech-table {
+    margin-left: 0;
+    margin-right: auto;
+    margin-top: 5px;
+}
+
+/* Long host capability sets are source blocks: the declaration owns the
+ * opening brace, each capability gets one indented row, and the closing brace
+ * returns to the declaration column. */
+:where([data-mech-source]).mech-statement-context-block,
+:where([data-mech-source]) .mech-statement-context-block,
+:where([data-mech-source]).mech-context-declaration-block,
+:where([data-mech-source]) .mech-context-declaration-block,
+:where([data-mech-source]).mech-context-capabilities-block,
+:where([data-mech-source]) .mech-context-capabilities-block,
+:where([data-mech-source]).mech-context-capability-row,
+:where([data-mech-source]) .mech-context-capability-row,
+:where([data-mech-source]).mech-context-declaration-block > .mech-context-capabilities-close,
+:where([data-mech-source]) .mech-context-declaration-block > .mech-context-capabilities-close {
+    display: block;
+}
+
+:where([data-mech-source]).mech-context-capabilities-block,
+:where([data-mech-source]) .mech-context-capabilities-block {
+    margin-left: 2ch;
+}
+
+/* Canonical source already supplies capability newlines and indentation.
+ * Keep its role spans inline so the preserved text owns each visual row. */
+:where([data-mech-source]).mech-context-preformatted,
+:where([data-mech-source]) .mech-context-preformatted,
+:where([data-mech-source]).mech-context-preformatted > .mech-context-capability-row,
+:where([data-mech-source]) .mech-context-preformatted > .mech-context-capability-row {
+    display: inline;
+}
+
+:where([data-mech-source]).mech-fsm-specification-header,
+:where([data-mech-source]) .mech-fsm-specification-header {
+    display: inline-flex;
+}
+
+:where([data-mech-source]).mech-variable-mutable,
+:where([data-mech-source]) .mech-variable-mutable {
+    color: var(--op-color);
+}
+
+:where([data-mech-source]).mech-var-name,
+:where([data-mech-source]) .mech-var-name {
+    color: var(--var-name-color);
+    font-style: bold;
+    white-space: nowrap;
+}
+
+:where([data-mech-source]).mech-output-kind,
+:where([data-mech-source]) .mech-output-kind {
+    margin-bottom: 10px;
+}
+
+:where([data-mech-source]).mech-boolean,
+:where([data-mech-source]) .mech-boolean {
+    color: var(--literal-color);
+}
+
+:where([data-mech-source]).mech-atom,
+:where([data-mech-source]) .mech-atom {
+    color: var(--literal-color);
+}
+
+:where([data-mech-source]).mech-empty,
+:where([data-mech-source]) .mech-empty {
+    color: var(--literal-color);
+}
+
+:where([data-mech-source]).mech-grammar-define-op,
+:where([data-mech-source]) .mech-grammar-define-op {
+    padding-right: 12px;
+    color: var(--op-color);
+}
+
+:where([data-mech-source]).mech-grammar-choice-op,
+:where([data-mech-source]) .mech-grammar-choice-op {
+    color: var(--op-color);
+}
+
+:where([data-mech-source]).mech-grammar-repeat1-op,
+:where([data-mech-source]) .mech-grammar-repeat1-op {
+    color: var(--op-color);
+}
+
+:where([data-mech-source]).mech-grammar-repeat0-op,
+:where([data-mech-source]) .mech-grammar-repeat0-op {
+    color: var(--op-color);
+}
+
+:where([data-mech-source]).mech-grammar-not-op,
+:where([data-mech-source]) .mech-grammar-not-op {
+    color: var(--op-color);
+}
+
+:where([data-mech-source]).mech-grammar-optional-op,
+:where([data-mech-source]) .mech-grammar-optional-op {
+    color: var(--op-color);
+}
+
+:where([data-mech-source]).mech-literal,
+:where([data-mech-source]) .mech-literal {
+}
+
+:where([data-mech-source]).mech-matrix .mech-number,
+:where([data-mech-source]) .mech-matrix .mech-number {
+    text-align: right;
+}
+
+:where([data-mech-source]).mech-number,
+:where([data-mech-source]) .mech-number {
+    color: var(--literal-color);
+}
+
+:where([data-mech-source]).mech-factor,
+:where([data-mech-source]) .mech-factor {
+    display: inline-flex;
+}
+
+:where([data-mech-source]).mech-term,
+:where([data-mech-source]) .mech-term {
+}
+
+:where([data-mech-source]).mech-inline-mech-code-formatted .mech-code-block,
+:where([data-mech-source]) .mech-inline-mech-code-formatted .mech-code-block {
+    display: inline-flex;
+    vertical-align: middle;
+    background-color: var(--code-background-color);
+    border: 1px solid var(--inline-code-border-color);
+    font-family: 'FiraCodeLight', monospace;
+    font-size: 1rem;
+    padding: 0px 6px 0px 6px;
+    margin: 0px 2px 0px 2px;
+    border-radius: 3px;
+    box-shadow: var(--mech-source-shadow-inline);
+}
+
+:where([data-mech-source]).mech-inline-mech-code-formatted .mech-code-block,
+:where([data-mech-source]) .mech-inline-mech-code-formatted .mech-code-block {
+    background-color: var(--code-background-color);
+    border-radius: 5px 5px 5px 5px !important;
+    border-bottom: 1px solid var(--code-border-color) !important;
+    margin-bottom: 0px;
+    box-shadow: var(--mech-source-shadow-inline);
+}
+
+:where([data-mech-source]).mech-fenced-mech-block .mech-code-block,
+:where([data-mech-source]) .mech-fenced-mech-block .mech-code-block {
+    background-color: var(--code-background-color);
+    border-radius: 10px 10px 0px 0px;
+    border-bottom: 0px solid var(--code-border-color);
+    margin-bottom: 0px;
+    box-shadow: none;
+}
+
+:where([data-mech-source]).mech-fenced-mech-block.no-output .mech-code-block,
+:where([data-mech-source]) .mech-fenced-mech-block.no-output .mech-code-block {
+    border-radius: 10px;
+    border-bottom: 1px solid var(--code-border-color);
+}
+
+:where([data-mech-source]).mech-inline-mech-code,
+:where([data-mech-source]) .mech-inline-mech-code {
+    background-color: var(--code-background-color);
+    border: 1px solid var(--inline-code-border-color);
+    color: var(--literal-color);
+    font-family: 'FiraCodeLight', monospace;
+    font-size: 1rem;
+    padding: 0px 6px 0px 6px;
+    margin: 0px 2px 0px 2px;
+    border-radius: 3px;
+    box-shadow: var(--mech-source-shadow-inline);
+}
+
+:where([data-mech-source]).mech-formula-operator,
+:where([data-mech-source]) .mech-formula-operator {
+    color: var(--op-color);
+}
+
+:where([data-mech-source]).mech-not-op,
+:where([data-mech-source]) .mech-not-op {
+    color: var(--op-color);
+}
+
+:where([data-mech-source]).mech-op-assign-op,
+:where([data-mech-source]) .mech-op-assign-op {
+    padding-left: 6px;
+    padding-right: 6px;
+    color: var(--op-color);
+}
+
+:where([data-mech-source]).mech-all,
+:where([data-mech-source]) .mech-all {
+    color: var(--op-color);
+}
+
+:where([data-mech-source]).mech-transpose-op,
+:where([data-mech-source]) .mech-transpose-op {
+    color: var(--op-color);
+}
+
+:where([data-mech-source]).mech-negate-op,
+:where([data-mech-source]) .mech-negate-op {
+    color: var(--op-color);
+}
+
+:where([data-mech-source]).mech-record,
+:where([data-mech-source]) .mech-record {
+    color: var(--op-color);
+    display: flex;
+}
+
+:where([data-mech-source]).mech-binding,
+:where([data-mech-source]) .mech-binding {
+    display: inline-flex;
+}
+
+:where([data-mech-source]).mech-function-call,
+:where([data-mech-source]) .mech-function-call {
+    display: inline-flex;
+}
+
+:where([data-mech-source]).mech-function-call .mech-argument-list,
+:where([data-mech-source]) .mech-function-call .mech-argument-list {
+    color: var(--function-bracket-color);
+}
+
+:where([data-mech-source]).mech-function-call .mech-left-paren,
+:where([data-mech-source]) .mech-function-call .mech-left-paren,
+:where([data-mech-source]).mech-function-call .mech-right-paren,
+:where([data-mech-source]) .mech-function-call .mech-right-paren {
+    color: var(--function-bracket-color);
+}
+
+:where([data-mech-source]).mech-slice,
+:where([data-mech-source]) .mech-slice {
+    display: inline-flex;
+}
+
+:where([data-mech-source]).mech-subscript,
+:where([data-mech-source]) .mech-subscript {
+    display: inline-flex;
+}
+
+:where([data-mech-source]).mech-bracket,
+:where([data-mech-source]) .mech-bracket {
+    display: inline-flex;
+    color: var(--bracket-color);
+}
+
+:where([data-mech-source]).mech-start-brace,
+:where([data-mech-source]) .mech-start-brace {
+    color: var(--bracket-color);
+}
+
+:where([data-mech-source]).mech-start-paren,
+:where([data-mech-source]) .mech-start-paren {
+    color: var(--bracket-color);
+}
+
+:where([data-mech-source]).mech-end-paren,
+:where([data-mech-source]) .mech-end-paren {
+    color: var(--bracket-color);
+}
+
+:where([data-mech-source]).mech-clickable:hover,
+:where([data-mech-source]) .mech-clickable:hover {
+    background-color: var(--mech-panel-raised, #1f2533);
+    cursor: pointer;
+}
+
+:where([data-mech-source]).mech-inline-expand,
+:where([data-mech-source]) .mech-inline-expand {
+    color: var(--mech-brand, #f2b63d);
+    cursor: pointer;
+    font-weight: 700;
+}
+
+:where([data-mech-source]).mech-end-brace,
+:where([data-mech-source]) .mech-end-brace {
+    color: var(--bracket-color);
+}
+
+:where([data-mech-source]).mech-subscript,
+:where([data-mech-source]) .mech-subscript {
+    color: var(--op-color);
+}
+
+:where([data-mech-source]).mech-dot,
+:where([data-mech-source]) .mech-dot {
+    color: var(--field-name-color);
+}
+
+:where([data-mech-source]).mech-binding-colon-op,
+:where([data-mech-source]) .mech-binding-colon-op {
+    padding-right: 6px;
+}
+
+:where([data-mech-source]).mech-right-paren,
+:where([data-mech-source]) .mech-right-paren {
+    color: var(--bracket-color);
+}
+
+:where([data-mech-source]).mech-left-paren,
+:where([data-mech-source]) .mech-left-paren {
+    color: var(--bracket-color);
+}
+
+:where([data-mech-source]).mech-binding-name,
+:where([data-mech-source]) .mech-binding-name {
+    color: var(--field-name-color);
+    padding-left: 6px;
+}
+
+:where([data-mech-source]).mech-parenthetical,
+:where([data-mech-source]) .mech-parenthetical {
+    color: var(--bracket-color);
+}
+
+:where([data-mech-source]).mech-function-name,
+:where([data-mech-source]) .mech-function-name {
+    color: var(--function-name-color);
+}
+
+:where([data-mech-source]).mech-kind-annotation,
+:where([data-mech-source]) .mech-kind-annotation {
+    display: inline-flex;
+}
+
+:where([data-mech-source]).mech-kind,
+:where([data-mech-source]) .mech-kind {
+    color: var(--kind-annotation-color);
+    display: inline-flex;
+}
+
+:where([data-mech-source]).mech-fsm-define-op,
+:where([data-mech-source]) .mech-fsm-define-op {
+    padding-left: 6px;
+}
+
+:where([data-mech-source]).mech-fsm-output,
+:where([data-mech-source]) .mech-fsm-output {
+    padding-left: 6px;
+    color: var(--op-color);
+}
+
+:where([data-mech-source]).mech-fsm-input,
+:where([data-mech-source]) .mech-fsm-input {
+    color: var(--mech-source-machine-flow);
+    display: inline-flex;
+}
+
+:where([data-mech-source]).mech-fsm-name,
+:where([data-mech-source]) .mech-fsm-name {
+    color: var(--mech-source-machine);
+}
+
+:where([data-mech-source]).mech-kind-annotation,
+:where([data-mech-source]) .mech-kind-annotation {
+    color: var(--kind-annotation-color-dark);
+}
+
+:where([data-mech-source]).mech-kind .mech-literal .mech-number,
+:where([data-mech-source]) .mech-kind .mech-literal .mech-number {
+    color: var(--kind-annotation-color);
+}
+
+:where([data-mech-source]).mech-kind-annotation .mech-empty,
+:where([data-mech-source]) .mech-kind-annotation .mech-empty {
+    color: var(--kind-annotation-color);
+}
+
+:where([data-mech-source]).mech-fsm-state,
+:where([data-mech-source]) .mech-fsm-state {
+    display: inline-flex;
+}
+
+:where([data-mech-source]).mech-fsm-states,
+:where([data-mech-source]) .mech-fsm-states {
+    display: flex;
+    flex-direction: column;
+    margin-left: 20px;
+    line-height: 18px;
+}
+
+:where([data-mech-source]).mech-state-definition,
+:where([data-mech-source]) .mech-state-definition {
+    display: inline-flex;
+    color: var(--atom-color-mid);
+}
+
+:where([data-mech-source]).mech-state-definition .mech-left-paren,
+:where([data-mech-source]) .mech-state-definition .mech-left-paren {
+    color: var(--atom-color-low);
+}
+
+:where([data-mech-source]).mech-state-definition .mech-right-paren,
+:where([data-mech-source]) .mech-state-definition .mech-right-paren {
+    color: var(--atom-color-low);
+}
+
+:where([data-mech-source]).mech-match-arms,
+:where([data-mech-source]) .mech-match-arms {
+    display: flex;
+    flex-direction: column;
+    margin-left: -6ch;
+    color: var(--op-color);
+    line-height: 18px;
+}
+
+:where([data-mech-source]).mech-fsm-arms,
+:where([data-mech-source]) .mech-fsm-arms {
+    margin-left: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+:where([data-mech-source]).mech-fsm-arm,
+:where([data-mech-source]) .mech-fsm-arm {
+    display: inline-flex;
+}
+
+:where([data-mech-source]).mech-fsm-implementation-header,
+:where([data-mech-source]) .mech-fsm-implementation-header {
+    display: inline-flex;
+}
+
+:where([data-mech-source]).mech-tuple-struct,
+:where([data-mech-source]) .mech-tuple-struct {
+    display: inline-flex;
+    color: var(--op-color);
+}
+
+:where([data-mech-source]).mech-fsm-sigil,
+:where([data-mech-source]) .mech-fsm-sigil {
+    color: var(--op-color);
+}
+
+:where([data-mech-source]).mech-fsm-state,
+:where([data-mech-source]) .mech-fsm-state {
+    color: var(--op-color);
+}
+
+:where([data-mech-source]).mech-tuple-struct-patterns,
+:where([data-mech-source]) .mech-tuple-struct-patterns {
+    display: inline-flex;
+}
+
+:where([data-mech-source]).mech-fsm-define-op,
+:where([data-mech-source]) .mech-fsm-define-op {
+    padding-right: 6px;
+    color: var(--op-color);
+}
+
+:where([data-mech-source]).mech-matrix.empty .end,
+:where([data-mech-source]) .mech-matrix.empty .end {
+    margin-left: 0px;
+}
+
+:where([data-mech-source]).mech-fsm-implementation,
+:where([data-mech-source]) .mech-fsm-implementation {
+    margin-top: 20px;
+}
+
+:where([data-mech-source]).mech-fsm-guards,
+:where([data-mech-source]) .mech-fsm-guards {
+    display: flex;
+    flex-direction: column;
+    margin-left: 20px;
+    line-height: 18px;
+}
+
+:where([data-mech-source]).mech-fsm-guard-arm,
+:where([data-mech-source]) .mech-fsm-guard-arm {
+    color: var(--op-color);
+    display: inline-flex;
+}
+
+:where([data-mech-source]).mech-guard-condition,
+:where([data-mech-source]) .mech-guard-condition {
+    padding-left: 6px;
+}
+
+:where([data-mech-source]).mech-transition-output,
+:where([data-mech-source]) .mech-transition-output {
+    padding-left: 0px;
+}
+
+:where([data-mech-source]).mech-state-variables,
+:where([data-mech-source]) .mech-state-variables {
+    display: inline-flex;
+}
+
+:where([data-mech-source]).mech-transition-next,
+:where([data-mech-source]) .mech-transition-next {
+    padding-left: 0px;
+    color: var(--op-color);
+}
+
+:where([data-mech-source]).mech-guard-condition,
+:where([data-mech-source]) .mech-guard-condition {
+    display: inline-flex;
+    margin: 0px;
+}
+
+:where([data-mech-source]).mech-pattern-wildcard,
+:where([data-mech-source]) .mech-pattern-wildcard {
+    display: inline-flex;
+    color: var(--pattern-color);
+}
+
+:where([data-mech-source]).mech-tuple-struct,
+:where([data-mech-source]) .mech-tuple-struct {
+    margin-right: 6px;
+}
+
+:where([data-mech-source]).mech-tuple,
+:where([data-mech-source]) .mech-tuple {
+    color: var(--op-color);
+}
+
+:where([data-mech-source]).mech-tuple-destructure,
+:where([data-mech-source]) .mech-tuple-destructure {
+    display: flex;
+    gap: 6px;
+    color: var(--op-color);
+}
+
+:where([data-mech-source]).mech-state-name,
+:where([data-mech-source]) .mech-state-name {
+    color: var(--atom-color-mid);
+}
+
+:where([data-mech-source]).mech-code-block .mech-code:first-child .mech-comment,
+:where([data-mech-source]) .mech-code-block .mech-code:first-child .mech-comment {
+    margin-top: 0px;
+    padding-top: 0px;
+}
+
+:where([data-mech-source]).mech-comment,
+:where([data-mech-source]) .mech-comment {
+    color: var(--mech-source-comment-structure);
+    font-style: italic;
+    padding-top: 20px;
+    display: flex; /* align contents horizontally */
+    gap: 4px;
+}
+
+:where([data-mech-source]).mech-comment p,
+:where([data-mech-source]) .mech-comment p {
+    margin: 0;
+    color: var(--mech-source-comment);
+    display: inline;
+}
+
+:where([data-mech-source]).mech-comment-sigil,
+:where([data-mech-source]) .mech-comment-sigil {
+    color: var(--mech-source-comment-structure);
+    white-space: nowrap;
+}
+
+:where([data-mech-source]).mech-string,
+:where([data-mech-source]) .mech-string {
+    white-space: pre;
+    color: var(--literal-color);
+}
+
+:where([data-mech-source]).mech-field-name,
+:where([data-mech-source]) .mech-field-name {
+    color: var(--field-name-color);
+}
+
+:where([data-mech-source]).mech-table-header,
+:where([data-mech-source]) .mech-table-header {
+    color: var(--mech-text-table-heading, #dbc3a5);
+    text-align: center;
+    font-weight: bold;
+    border-bottom: 1px solid var(--code-border-color);
+}
+
+:where([data-mech-source]).mech-table-cell.left,
+:where([data-mech-source]) .mech-table-cell.left {
+    text-align: left;
+}
+
+:where([data-mech-source]).mech-table-cell.right,
+:where([data-mech-source]) .mech-table-cell.right {
+    text-align: right;
+}
+
+:where([data-mech-source]).mech-table-cell.center,
+:where([data-mech-source]) .mech-table-cell.center {
+    text-align: center;
+}
+
+:where([data-mech-source]).mech-table .mech-table-header-cell,
+:where([data-mech-source]) .mech-table .mech-table-header-cell {
+    text-align: center;
+}
+
+:where([data-mech-source]).mech-table-rows,
+:where([data-mech-source]) .mech-table-rows {
+}
+
+:where([data-mech-source]).mech-table-row,
+:where([data-mech-source]) .mech-table-row {
+}
+
+:where([data-mech-source]).mech-table,
+:where([data-mech-source]) .mech-table {
+    background-color: var(--mechdown-table-even-row-background-color);
+    color: var(--text-color);
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 20px;
+    padding: 0px;
+    border-collapse: collapse;
+    border: 1px solid var(--code-border-color);
+    box-shadow: var(--mech-source-shadow-table);
+}
+
+:where([data-mech-source]).mech-output-value .mech-table:last-child,
+:where([data-mech-source]) .mech-output-value .mech-table:last-child {
+  margin-bottom: 0;
+}
+
+:where([data-mech-source]).mech-code-block .mech-table:last-child,
+:where([data-mech-source]) .mech-code-block .mech-table:last-child {
+  margin-bottom: 0;
+}
+
+:where([data-mech-source]).mech-table th,
+:where([data-mech-source]) .mech-table th,
+:where([data-mech-source]).mech-table td,
+:where([data-mech-source]) .mech-table td {
+  padding: 5px;
+}
+
+:where([data-mech-source]).mech-table thead,
+:where([data-mech-source]) .mech-table thead {
+    background-color: var(--mechdown-table-odd-row-background-color);
+}
+
+:where([data-mech-source]).mech-table .mech-table-header-cell,
+:where([data-mech-source]) .mech-table .mech-table-header-cell {
+    padding: 10px;
+}
+
+:where([data-mech-source]).mech-table .mech-table-row-even,
+:where([data-mech-source]) .mech-table .mech-table-row-even {
+    background-color: var(--mechdown-table-even-row-background-color);
+}
+
+:where([data-mech-source]).mech-table .mech-table-row-odd,
+:where([data-mech-source]) .mech-table .mech-table-row-odd {
+    background-color: var(--mechdown-table-odd-row-background-color);
+}
+
+:where([data-mech-source]).mech-table .mech-table-cell,
+:where([data-mech-source]) .mech-table .mech-table-cell {
+    padding: 20px 10px 20px 10px;
+    border-bottom: 1px solid var(--code-border-color);
+}
+
+:where([data-mech-source]).mech-table tbody tr:hover,
+:where([data-mech-source]) .mech-table tbody tr:hover {
+    background-color: var(--mechdown-table-row-hover-background-color);
+}
+
+:where([data-mech-source]).mech-table a,
+:where([data-mech-source]) .mech-table a {
+    color: var(--main-color-high);
+    text-decoration: underline;
+}
+
+:where([data-mech-source]).mech-table a:hover,
+:where([data-mech-source]) .mech-table a:hover {
+    color: var(--mech-reference-hover, #f18181);
+}
+
+:where([data-mech-source]).mech-runtime-error,
+:where([data-mech-source]) .mech-runtime-error {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid color-mix(in srgb, var(--error-color) 65%, transparent);
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--code-background-color) 90%, var(--error-color) 10%);
+    padding: 14px 16px;
+    color: var(--text-color);
+    white-space: normal;
+}
+
+:where([data-mech-source]).mech-output-value:has(.mech-runtime-error),
+:where([data-mech-source]) .mech-output-value:has(.mech-runtime-error) {
+  padding-left: 0px;
+}
+
+:where([data-mech-source]).mech-runtime-error-header,
+:where([data-mech-source]) .mech-runtime-error-header {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+:where([data-mech-source]).mech-runtime-error-header > div,
+:where([data-mech-source]) .mech-runtime-error-header > div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+:where([data-mech-source]).mech-runtime-error-icon,
+:where([data-mech-source]) .mech-runtime-error-icon {
+    flex: 0 0 22px;
+    width: 22px;
+    height: 22px;
+    background-color: var(--error-color);
+    mask: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xMiAxNmguMDEiLz48cGF0aCBkPSJNMTIgOHY0Ii8+PHBhdGggZD0iTTE1LjMxMiAyYTIgMiAwIDAgMSAxLjQxNC41ODZsNC42ODggNC42ODhBMiAyIDAgMCAxIDIyIDguNjg4djYuNjI0YTIgMiAwIDAgMS0uNTg2IDEuNDE0bC00LjY4OCA0LjY4OGEyIDIgMCAwIDEtMS40MTQuNTg2SDguNjg4YTIgMiAwIDAgMS0xLjQxNC0uNTg2bC00LjY4OC00LjY4OEEyIDIgMCAwIDEgMiAxNS4zMTJWOC42ODhhMiAyIDAgMCAxIC41ODYtMS40MTRsNC42ODgtNC42ODhBMiAyIDAgMCAxIDguNjg4IDJ6Ii8+PC9zdmc+") center/100% no-repeat;
+    -webkit-mask: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xMiAxNmguMDEiLz48cGF0aCBkPSJNMTIgOHY0Ii8+PHBhdGggZD0iTTE1LjMxMiAyYTIgMiAwIDAgMSAxLjQxNC41ODZsNC42ODggNC42ODhBMiAyIDAgMCAxIDIyIDguNjg4djYuNjI0YTIgMiAwIDAgMS0uNTg2IDEuNDE0bC00LjY4OCA0LjY4OGEyIDIgMCAwIDEtMS40MTQuNTg2SDguNjg4YTIgMiAwIDAgMS0xLjQxNC0uNTg2bC00LjY4OC00LjY4OEEyIDIgMCAwIDEgMiAxNS4zMTJWOC42ODhhMiAyIDAgMCAxIC41ODYtMS40MTRsNC42ODgtNC42ODhBMiAyIDAgMCAxIDguNjg4IDJ6Ii8+PC9zdmc+") center/100% no-repeat;
+}
+
+:where([data-mech-source]).mech-runtime-error-title,
+:where([data-mech-source]) .mech-runtime-error-title {
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--error-color);
+}
+
+:where([data-mech-source]).mech-runtime-error-message,
+:where([data-mech-source]) .mech-runtime-error-message {
+    margin-top: 0px;
+    line-height: 1.4;
+    word-break: break-word;
+}
+
+:where([data-mech-source]).mech-runtime-error-meta,
+:where([data-mech-source]) .mech-runtime-error-meta {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid color-mix(in srgb, var(--error-color) 35%, transparent);
+}
+
+:where([data-mech-source]).mech-runtime-error-meta-row,
+:where([data-mech-source]) .mech-runtime-error-meta-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 0.9rem;
+}
+
+:where([data-mech-source]).mech-runtime-error-meta-row + .mech-runtime-error-meta-row,
+:where([data-mech-source]) .mech-runtime-error-meta-row + .mech-runtime-error-meta-row {
+    margin-top: 4px;
+}
+
+:where([data-mech-source]).mech-runtime-error-meta-label,
+:where([data-mech-source]) .mech-runtime-error-meta-label {
+    color: var(--text-color-light);
+}
+
+:where([data-mech-source]).mech-runtime-error-meta-value,
+:where([data-mech-source]) .mech-runtime-error-meta-value {
+    font-family: "Fira Code", "JetBrains Mono", monospace;
+}
+
+:where([data-mech-source]).mech-runtime-error-section,
+:where([data-mech-source]) .mech-runtime-error-section {
+    margin-top: 12px;
+}
+
+:where([data-mech-source]).mech-runtime-error-section-title,
+:where([data-mech-source]) .mech-runtime-error-section-title {
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+:where([data-mech-source]).mech-runtime-error-list,
+:where([data-mech-source]) .mech-runtime-error-list {
+    margin: 0;
+    padding-left: 18px;
+}
+
+:where([data-mech-source]).mech-runtime-error-token,
+:where([data-mech-source]) .mech-runtime-error-token {
+    font-family: "Fira Code", "JetBrains Mono", monospace;
+}
+
+:where([data-mech-source]).mech-runtime-error-token-range,
+:where([data-mech-source]) .mech-runtime-error-token-range {
+    color: var(--text-color-light);
+    font-family: "Fira Code", "JetBrains Mono", monospace;
+}
+
+:where([data-mech-source]).mech-fenced-mech-block,
+:where([data-mech-source]) .mech-fenced-mech-block {
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-shadow: var(--mech-source-shadow-block);
+}
+
+:where([data-mech-source]).mech-code-block.hidden,
+:where([data-mech-source]) .mech-code-block.hidden {
+    display: none;
+}
+
+:where([data-mech-source]).mech-fenced-mech-block,
+:where([data-mech-source]) .mech-fenced-mech-block {
+  position: relative;   /* makes this the anchor for absolute positioning */
+}
+
+:where([data-mech-source]).mech-code-block-namespace,
+:where([data-mech-source]) .mech-code-block-namespace {
+    color: var(--code-namespace-label-color);
+    position: absolute;
+    top: -10px;
+    right: 15px;
+    background: var(--mech-canvas, hsl(206 24% 6%));
+    padding: 2px 10px;
+    border-radius: 10px;
+    font-size: 0.7rem;
+    border: 1px solid var(--code-namespace-label-color);
+}
+
+:where([data-mech-source]).mech-code-block-namespace a,
+:where([data-mech-source]) .mech-code-block-namespace a {
+    color: var(--code-namespace-label-color);
+    text-decoration: none;
+}
+
+:where([data-mech-source]).mech-block-output,
+:where([data-mech-source]) .mech-block-output {
+    margin-top: 0px;
+    background-color: var(--code-output-background-color);
+    color: var(--text-color);
+    font-family: 'FiraCodeLight', monospace;
+    font-size: 1rem;
+    padding: 20px;
+    border: 1px solid var(--code-border-color);
+    border-radius: 0px 0px 10px 10px; /* Only bottom corners rounded */
+    overflow-x: auto;
+}
+
+:where([data-mech-source]).mech-block-output::-webkit-scrollbar,
+:where([data-mech-source]) .mech-block-output::-webkit-scrollbar {
+    height: 8px; /* Horizontal scrollbar height */
+}
+
+:where([data-mech-source]).mech-block-output::-webkit-scrollbar-track,
+:where([data-mech-source]) .mech-block-output::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+:where([data-mech-source]).mech-block-output::-webkit-scrollbar-thumb,
+:where([data-mech-source]) .mech-block-output::-webkit-scrollbar-thumb {
+    background: var(--mech-source-scrollbar);
+    border-radius: 10px;
+}
+
+:where([data-mech-source]).mech-block-output::-webkit-scrollbar-thumb:hover,
+:where([data-mech-source]) .mech-block-output::-webkit-scrollbar-thumb:hover {
+    background: var(--mech-source-scrollbar-hover);
+}
+
+:where([data-mech-source]).mech-block-output,
+:where([data-mech-source]) .mech-block-output {
+    scrollbar-color: var(--mech-source-scrollbar) transparent;
+    scrollbar-width: thin;
+}
+
+:where([data-mech-source]).mech-output-value .mech-matrix,
+:where([data-mech-source]) .mech-output-value .mech-matrix {
+    margin: 5px;
+}
+
+:where([data-mech-source]).mech-output-value .mech-matrix td,
+:where([data-mech-source]) .mech-output-value .mech-matrix td {
+    max-width: 150px;
+    overflow: hidden;
+    padding: 5px 10px 5px 10px;
+}
+
+:where([data-mech-source]).mech-output-value,
+:where([data-mech-source]) .mech-output-value {
+    padding-left: 10px;
+}
+
+:where([data-mech-source]).mech-matrix-element,
+:where([data-mech-source]) .mech-matrix-element {
+    text-align: right;
+}
+
+:where([data-mech-source]).mech-matrix-outer,
+:where([data-mech-source]) .mech-matrix-outer {
+    width: fit-content;
+    position:relative;
+    border-left: 3px solid var(--out-bracket-color);
+    border-right: 3px solid var(--out-bracket-color);
+}
+
+:where([data-mech-source]).mech-matrix-outer:after,
+:where([data-mech-source]) .mech-matrix-outer:after {
+    content:'';
+    position:absolute;
+    height:3px;
+    width: 3px;
+    right:0;
+    border-top: 3px solid var(--out-bracket-color);
+}
+
+:where([data-mech-source]).mech-matrix-outer:before,
+:where([data-mech-source]) .mech-matrix-outer:before {
+      content:'';
+    position:absolute;
+    height:3px;
+    width: 3px;
+    border-top: 3px solid var(--out-bracket-color);
+}
+
+:where([data-mech-source]).mech-matrix-inner:before,
+:where([data-mech-source]) .mech-matrix-inner:before {
+      content:'';
+    position:absolute;
+    height:3px;
+    width: 3px;
+    bottom:0;
+    border-bottom: 3px solid var(--out-bracket-color);
+}
+
+:where([data-mech-source]).mech-matrix-inner:after,
+:where([data-mech-source]) .mech-matrix-inner:after {
+      content:'';
+    position:absolute;
+    height:3px;
+    width: 3px;
+    bottom:0; right:0;
+    border-bottom: 3px solid var(--out-bracket-color);
+}
+
+:where([data-mech-source]).mech-output-kind,
+:where([data-mech-source]) .mech-output-kind {
+    color: var(--kind-annotation-color);
+    font-weight: bold;
+    font-family: 'FiraCodeRegular', monospace;
+    margin-bottom: 10px;
+}
+
+:where([data-mech-source]).mech-function-match-arms,
+:where([data-mech-source]) .mech-function-match-arms {
+    margin-bottom: 10px;
+}
+
+:where([data-mech-source]).mech-function-signature .mech-left-paren,
+:where([data-mech-source]) .mech-function-signature .mech-left-paren {
+    color: var(--function-bracket-color);
+}
+
+:where([data-mech-source]).mech-function-signature .mech-right-paren,
+:where([data-mech-source]) .mech-function-signature .mech-right-paren {
+    color: var(--function-bracket-color);
+}
+
+:where([data-mech-source]).mech-function-arrow,
+:where([data-mech-source]) .mech-function-arrow {
+    color: var(--function-arrow-color);
+}
+
+:where([data-mech-source]).mech-function-match-arms .mech-function-arrow,
+:where([data-mech-source]) .mech-function-match-arms .mech-function-arrow {
+    margin-right: 10px;
+}
+
+:where([data-mech-source]).mech-function-match-arms,
+:where([data-mech-source]) .mech-function-match-arms {
+    display: block;
+    padding-left: 2ch;
+}
+
+:where([data-mech-source]).mech-function-match-arm,
+:where([data-mech-source]) .mech-function-match-arm {
+    display: block;
+    line-height: 1.1;
+}
+
+:where([data-mech-source]).mech-function-period,
+:where([data-mech-source]) .mech-function-period {
+    display: none;
+}
+
+:where([data-mech-source]).mech-function-branch,
+:where([data-mech-source]) .mech-function-branch {
+    padding-right: 5px;
+    color: var(--function-arrow-color);
+}
+
+:where([data-mech-source]).mech-function-match-arm:last-of-type::after,
+:where([data-mech-source]) .mech-function-match-arm:last-of-type::after {
+    content: ".";
+    color: var(--function-arrow-color);
+}
+
+:where([data-mech-source]).mech-function-input,
+:where([data-mech-source]) .mech-function-input {
+    color: var(--function-signature-color);
+}
+
+:where([data-mech-source]).mech-pattern,
+:where([data-mech-source]) .mech-pattern {
+    color: var(--pattern-color);
+}
+
+:where([data-mech-source]).mech-pattern .mech-left-paren,
+:where([data-mech-source]) .mech-pattern .mech-left-paren {
+    color: var(--pattern-paren-color);
+}
+
+:where([data-mech-source]).mech-pattern .mech-right-paren,
+:where([data-mech-source]) .mech-pattern .mech-right-paren {
+    color: var(--pattern-paren-color);
+}
+
+:where([data-mech-source]).mech-pattern .mech-number,
+:where([data-mech-source]) .mech-pattern .mech-number {
+    color: var(--pattern-color);
+}
+
+:where([data-mech-source]).mech-pattern .mech-var-name,
+:where([data-mech-source]) .mech-pattern .mech-var-name {
+    color: var(--pattern-color);
+}
+
+:where([data-mech-source]).mech-pattern .mech-atom-name,
+:where([data-mech-source]) .mech-pattern .mech-atom-name {
+    color: var(--atom-color-mid);
+}
+
+:where([data-mech-source]).mech-atom-name,
+:where([data-mech-source]) .mech-atom-name {
+    color: var(--atom-color-mid);
+}
+
+:where([data-mech-source]).mech-enum-variant-name,
+:where([data-mech-source]) .mech-enum-variant-name {
+    color: var(--atom-color-mid);
+}
+
+:where([data-mech-source]).mech-enum-variant-payload,
+:where([data-mech-source]) .mech-enum-variant-payload {
+    color: var(--atom-color-low);
+}
+
+:where([data-mech-source]).mech-pattern .mech-tuple-struct,
+:where([data-mech-source]) .mech-pattern .mech-tuple-struct {
+    color: var(--pattern-color);
+}
+
+:where([data-mech-source]).mech-tuple-struct .mech-right-paren,
+:where([data-mech-source]) .mech-tuple-struct .mech-right-paren {
+    color: var(--atom-color-low);
+}
+
+:where([data-mech-source]).mech-tuple-struct .mech-left-paren,
+:where([data-mech-source]) .mech-tuple-struct .mech-left-paren {
+    color: var(--atom-color-low);
+}
+
+:where([data-mech-source]).mech-tuple-struct .mech-tuple-struct-sigil,
+:where([data-mech-source]) .mech-tuple-struct .mech-tuple-struct-sigil {
+    color: var(--atom-color-low);
+}
+
+:where([data-mech-source]).mech-tuple-struct .mech-tuple-struct-name,
+:where([data-mech-source]) .mech-tuple-struct .mech-tuple-struct-name {
+    color: var(--atom-color-mid);
+}
+
+:where([data-mech-source]).mech-tuple-struct,
+:where([data-mech-source]) .mech-tuple-struct {
+    color: var(--literal-color);
+}
+
+:where([data-mech-source]).mech-record-kind:has(.mech-record-field ~ .mech-record-field),
+:where([data-mech-source]) .mech-record-kind:has(.mech-record-field ~ .mech-record-field) {
+  display: block;
+  white-space: pre;
+  margin-left: 2ch;
+}
+
+:where([data-mech-source]).mech-record-kind:has(.mech-record-field ~ .mech-record-field)
+  > .mech-record-kind-open::after,
+:where([data-mech-source]) .mech-record-kind:has(.mech-record-field ~ .mech-record-field)
+  > .mech-record-kind-open::after {
+  content: "\A  ";
+}
+
+:where([data-mech-source]).mech-record-kind:has(.mech-record-field ~ .mech-record-field)
+  > .mech-record-field + .mech-record-field::before,
+:where([data-mech-source]) .mech-record-kind:has(.mech-record-field ~ .mech-record-field)
+  > .mech-record-field + .mech-record-field::before {
+  content: "\A  ";
+}
+
+:where([data-mech-source]).mech-record-kind:has(.mech-record-field ~ .mech-record-field)
+  > .mech-record-kind-close::before,
+:where([data-mech-source]) .mech-record-kind:has(.mech-record-field ~ .mech-record-field)
+  > .mech-record-kind-close::before {
+  content: "\A";
+}
+
+:where([data-mech-source]).mech-record-kind:has(.mech-record-field ~ .mech-record-field)
+  > .mech-record-field:has(.mech-record-kind) + .mech-record-field::before,
+:where([data-mech-source]) .mech-record-kind:has(.mech-record-field ~ .mech-record-field)
+  > .mech-record-field:has(.mech-record-kind) + .mech-record-field::before {
+  content: "  ";
+}
+
+:where([data-mech-source]).mech-matrix-kind::before,
+:where([data-mech-source]) .mech-matrix-kind::before {
+    content: "⟨";
+    color: var(--kind-annotation-color-dark);
+}
+
+:where([data-mech-source]).mech-matrix-kind::after,
+:where([data-mech-source]) .mech-matrix-kind::after {
+    content: "⟩";
+    color: var(--kind-annotation-color-dark);
+}
+
+:where([data-mech-source]).mech-record-kind::before,
+:where([data-mech-source]) .mech-record-kind::before {
+    content: "⟨";
+    color: var(--kind-annotation-color-dark);
+}
+
+:where([data-mech-source]).mech-record-kind::after,
+:where([data-mech-source]) .mech-record-kind::after {
+    content: "⟩";
+    color: var(--kind-annotation-color-dark);
+}
+
+:where([data-mech-source]).mech-kind-define > .mech-kind-annotation:first-child::before,
+:where([data-mech-source]) .mech-kind-define > .mech-kind-annotation:first-child::before {
+    content: "⟨";
+    color: var(--kind-annotation-color-dark);
+}
+
+:where([data-mech-source]).mech-kind-define > .mech-kind-annotation:first-child::after,
+:where([data-mech-source]) .mech-kind-define > .mech-kind-annotation:first-child::after {
+    content: "⟩";
+    color: var(--kind-annotation-color-dark);
+}
+
+:where([data-mech-source]).mech-kind:has(> .mech-kind > .mech-scalar-kind):has(> .mech-option-question)::before,
+:where([data-mech-source]) .mech-kind:has(> .mech-kind > .mech-scalar-kind):has(> .mech-option-question)::before {
+  content: "⟨";
+  color: var(--kind-annotation-color-dark);
+}
+
+:where([data-mech-source]).mech-kind:has(> .mech-kind > .mech-scalar-kind):has(> .mech-option-question)::after,
+:where([data-mech-source]) .mech-kind:has(> .mech-kind > .mech-scalar-kind):has(> .mech-option-question)::after {
+  content: "⟩";
+  color: var(--kind-annotation-color-dark);
+}
+
+:where([data-mech-source]).mech-kind:has(> .mech-scalar-kind):not(.mech-matrix-kind-inner > .mech-kind):not(:has(+ .mech-option-question))::before,
+:where([data-mech-source]) .mech-kind:has(> .mech-scalar-kind):not(.mech-matrix-kind-inner > .mech-kind):not(:has(+ .mech-option-question))::before {
+  content: "⟨";
+  color: var(--kind-annotation-color-dark);
+}
+
+:where([data-mech-source]).mech-kind:has(> .mech-scalar-kind):not(.mech-matrix-kind-inner > .mech-kind):not(:has(+ .mech-option-question))::after,
+:where([data-mech-source]) .mech-kind:has(> .mech-scalar-kind):not(.mech-matrix-kind-inner > .mech-kind):not(:has(+ .mech-option-question))::after {
+  content: "⟩";
+  color: var(--kind-annotation-color-dark);
+}
+
+:where([data-mech-source]).mech-kind:has(.mech-record-kind),
+:where([data-mech-source]) .mech-kind:has(.mech-record-kind),
+:where([data-mech-source]).mech-kind-annotation:has(.mech-record-kind),
+:where([data-mech-source]) .mech-kind-annotation:has(.mech-record-kind) {
+  display: contents;
+}
+
+:where([data-mech-source]).mech-record-kind-open,
+:where([data-mech-source]) .mech-record-kind-open {
+    color: var(--kind-annotation-color-dark);
+}
+
+:where([data-mech-source]).mech-record-kind-close,
+:where([data-mech-source]) .mech-record-kind-close {
+    color: var(--kind-annotation-color-dark);
+}
+
+:where([data-mech-source]).mech-matrix-kind-open,
+:where([data-mech-source]) .mech-matrix-kind-open {
+    color: var(--kind-annotation-color-dark);
+}
+
+:where([data-mech-source]).mech-matrix-kind-close,
+:where([data-mech-source]) .mech-matrix-kind-close {
+    color: var(--kind-annotation-color-dark);
+}
+
+/*
+ * Semantic syntax palette.
+ *
+ * Color follows the Mech construct being read, not the runtime data type.
+ * These late rules intentionally leave the formatter's layout rules above
+ * intact while correcting the old global pattern/type color leakage.
+ */
+
+:where([data-mech-source], [data-mech-source] *):is(
+  .mech-var-name,
+  .mech-argument-name,
+  .mech-function-argument-name,
+  .mech-grammar-identifier,
+  .mech-grammar-definition
+) {
+  color: var(--mech-source-variable);
+}
+
+:where([data-mech-source], [data-mech-source] *):is(
+  .mech-field-name,
+  .mech-binding-name,
+  .mech-dot,
+  .mech-dot-int
+) {
+  color: var(--mech-source-field);
+}
+
+:where([data-mech-source], [data-mech-source] *):is(
+  .mech-literal,
+  .mech-number,
+  .mech-string,
+  .mech-boolean,
+  .mech-empty,
+  .mech-complex-number,
+  .mech-rational,
+  .mech-grammar-terminal
+) {
+  color: var(--mech-source-literal);
+}
+
+:where([data-mech-source], [data-mech-source] *):is(
+  .mech-variable-mutable,
+  .mech-variable-define-op,
+  .mech-variable-assign-op,
+  .mech-kind-define-op,
+  .mech-enum-define-op,
+  .mech-enum-variant-sep,
+  .mech-assign-op,
+  .mech-op-assign-op,
+  .mech-formula-operator,
+  .mech-range-operator,
+  .mech-range-increment,
+  .mech-negate-op,
+  .mech-not-op,
+  .mech-transpose-op,
+  .mech-all,
+  .mech-colon-op,
+  .mech-binding-colon-op,
+  .mech-set-bar,
+  .mech-comp-bar,
+  .mech-generator-arrow,
+  .mech-split-table,
+  .mech-flatten-table,
+  .mech-define-op,
+  .mech-fsm-define-op,
+  .mech-send-op,
+  .mech-code-terminal,
+  .mech-grammar-define-op,
+  .mech-grammar-choice-op,
+  .mech-grammar-repeat1-op,
+  .mech-grammar-repeat0-op,
+  .mech-grammar-not-op,
+  .mech-grammar-optional-op,
+  .mech-grammar-peek-op,
+  .mech-grammar-range-op,
+  .mech-grammar-sequence-op,
+  .mech-pattern-array-op,
+  .mech-pattern-separator,
+  .mech-state-variable-separator,
+  .mech-tuple-separator
+) {
+  color: var(--mech-source-operator);
+}
+
+:where([data-mech-source], [data-mech-source] *):is(
+  .mech-bracket,
+  .mech-brace,
+  .mech-grammar-group,
+  .mech-grammar-list,
+  .mech-start-brace,
+  .mech-end-brace,
+  .mech-set-open,
+  .mech-set-close,
+  .mech-pattern-array-open,
+  .mech-pattern-array-close
+) {
+  color: var(--mech-source-bracket);
+}
+
+:where([data-mech-source]) .mech-tuple > :is(
+  .mech-start-paren,
+  .mech-end-paren,
+  .mech-start-brace,
+  .mech-end-brace
+),
+:where([data-mech-source]) .mech-tuple-destructure .mech-tuple-vars > :is(
+  .mech-start-paren,
+  .mech-end-paren
+),
+:where([data-mech-source], [data-mech-source] *):is(.mech-parenthetical) {
+  color: var(--mech-source-tuple-structure);
+}
+
+:where([data-mech-source]) .mech-literal .mech-matrix .mech-bracket {
+  color: var(--mech-source-literal);
+}
+
+/* Kinds: pink bodies with darker rose structure. */
+:where([data-mech-source], [data-mech-source] *):is(
+  .mech-kind,
+  .mech-scalar-kind,
+  .mech-any-kind,
+  .mech-empty-kind,
+  .mech-atom-kind,
+  .mech-enum-name,
+  .mech-record-field-name,
+  .mech-output-kind,
+  .mech-repl-result-kind,
+  .mech-matrix-size-value
+) {
+  color: var(--mech-source-kind);
+}
+
+:where([data-mech-source], [data-mech-source] *):is(
+  .mech-kind-annotation,
+  .mech-kind-structure,
+  .mech-kind-annotation-open,
+  .mech-kind-annotation-close,
+  .mech-option-question,
+  .mech-set-kind-open,
+  .mech-set-kind-close,
+  .mech-tuple-kind-open,
+  .mech-tuple-kind-close,
+  .mech-matrix-kind-open,
+  .mech-matrix-kind-close,
+  .mech-record-kind-open,
+  .mech-record-kind-close,
+  .mech-table-kind-open,
+  .mech-table-kind-close,
+  .mech-map-kind-open,
+  .mech-map-kind-close,
+  .mech-map-kind-sep,
+  .mech-record-field-kind-open,
+  .mech-record-field-kind-close,
+  .mech-set-size,
+  .mech-matrix-literal,
+  .mech-matrix-size-colon,
+  .mech-matrix-size-separator,
+  .mech-table-kind-size
+) {
+  color: var(--mech-source-kind-structure);
+}
+
+:where([data-mech-source]) .mech-kind :is(.mech-number, .mech-empty),
+:where([data-mech-source]) .mech-kind-annotation :is(.mech-number, .mech-empty) {
+  color: var(--mech-source-kind);
+}
+
+/* A generic pattern has no construct color of its own. */
+:where([data-mech-source], [data-mech-source] *):is(.mech-pattern, .mech-pattern-wildcard) {
+  color: inherit;
+}
+
+:where([data-mech-source]) .mech-pattern .mech-var-name {
+  color: var(--mech-source-variable);
+}
+
+:where([data-mech-source]) .mech-pattern .mech-number {
+  color: var(--mech-source-literal);
+}
+
+:where([data-mech-source]) .mech-pattern :is(.mech-tuple-struct, .mech-pattern-tuple, .mech-pattern-array) {
+  color: var(--mech-source-tuple-structure);
+}
+
+:where([data-mech-source]) .mech-pattern .mech-pattern-tuple > :is(
+  .mech-left-paren,
+  .mech-right-paren
+) {
+  color: var(--mech-source-tuple-structure);
+}
+
+/* Functions stay green; identifiers and literals inside calls keep their roles. */
+:where([data-mech-source], [data-mech-source] *).mech-function-name {
+  color: var(--mech-source-function);
+  font-weight: 700;
+}
+
+:where([data-mech-source], [data-mech-source] *):is(
+  .mech-function-input,
+  .mech-function-equals,
+  .mech-function-pattern
+),
+:where([data-mech-source]) .mech-function-call > .mech-argument-list,
+:where([data-mech-source]) :is(.mech-function-call, .mech-function-signature) > :is(.mech-left-paren, .mech-right-paren) {
+  color: var(--mech-source-function-structure);
+}
+
+:where([data-mech-source]) .mech-function-pattern :is(
+  .mech-pattern,
+  .mech-pattern-array,
+  .mech-pattern-tuple,
+  .mech-tuple-struct,
+  .mech-var-name,
+  .mech-number,
+  .mech-pattern-wildcard,
+  .mech-pattern-separator
+) {
+  color: var(--mech-source-function-structure);
+}
+
+:where([data-mech-source]) .mech-function-pattern :is(.mech-left-paren, .mech-right-paren) {
+  color: var(--mech-source-function-flow);
+}
+
+:where([data-mech-source], [data-mech-source] *):is(
+  .mech-function-arrow,
+  .mech-function-branch,
+  .mech-function-period
+) {
+  color: var(--mech-source-function-flow);
+  font-weight: 600;
+}
+
+/* Match rails and patterns share one sand family. */
+:where([data-mech-source], [data-mech-source] *):is(
+  .mech-match-branch,
+  .mech-match-pattern,
+  .mech-match-guard-separator
+),
+:where([data-mech-source]) .mech-match-pattern > .mech-pattern,
+:where([data-mech-source]) .mech-match-pattern > .mech-pattern :is(
+  .mech-pattern,
+  .mech-pattern-array,
+  .mech-pattern-tuple,
+  .mech-tuple-struct,
+  .mech-var-name,
+  .mech-number,
+  .mech-pattern-wildcard
+) {
+  color: var(--mech-source-match);
+  font-weight: 600;
+}
+
+:where([data-mech-source], [data-mech-source] *):is(
+  .mech-match-op,
+  .mech-match-arrow,
+  .mech-match-terminal
+),
+:where([data-mech-source]) .mech-match-pattern > .mech-pattern :is(
+  .mech-left-paren,
+  .mech-right-paren,
+  .mech-atom-sigil,
+  .mech-enum-variant-sigil,
+  .mech-tuple-struct-sigil,
+  .mech-pattern-separator
+) {
+  color: var(--mech-source-match-flow);
+  font-weight: 600;
+}
+
+/* Atom and state names are the same yellow everywhere. */
+:where([data-mech-source], [data-mech-source] *):is(
+  .mech-atom,
+  .mech-atom-name,
+  .mech-enum-variant-name,
+  .mech-tuple-struct-name,
+  .mech-state-definition,
+  .mech-state-name
+) {
+  color: var(--mech-source-atom);
+}
+
+:where([data-mech-source], [data-mech-source] *):is(
+  .mech-atom-sigil,
+  .mech-enum-variant-sigil,
+  .mech-state-name-sigil,
+  .mech-tuple-struct-sigil,
+  .mech-enum-variant-payload
+),
+:where([data-mech-source]) :is(.mech-tuple-struct, .mech-state-definition) > :is(.mech-left-paren, .mech-right-paren) {
+  color: var(--mech-source-atom-structure);
+}
+
+:where([data-mech-source], [data-mech-source] *).mech-state-name,
+:where([data-mech-source]) :is(.mech-fsm-state, .mech-fsm-start, .mech-fsm-arm-pattern) .mech-tuple-struct-name {
+  font-weight: 700;
+}
+
+:where([data-mech-source]) .mech-function-pattern :is(.mech-atom-name, .mech-enum-variant-name, .mech-tuple-struct-name),
+:where([data-mech-source]) .mech-match-pattern :is(.mech-atom-name, .mech-enum-variant-name, .mech-tuple-struct-name) {
+  color: var(--mech-source-atom);
+}
+
+/* State-machine identity is orchid; machine motion and rails are periwinkle. */
+:where([data-mech-source], [data-mech-source] *):is(.mech-fsm-name, .mech-fsm-sigil) {
+  color: var(--mech-source-machine);
+  font-weight: 700;
+}
+
+:where([data-mech-source], [data-mech-source] *):is(
+  .mech-fsm-input,
+  .mech-fsm-args,
+  .mech-fsm-output,
+  .mech-fsm-state,
+  .mech-fsm-arm-last,
+  .mech-fsm-start-op,
+  .mech-transition-next,
+  .mech-transition-output,
+  .mech-transition-async,
+  .mech-transition-statement,
+  .mech-transition-code,
+  .mech-fsm-pipe,
+  .mech-fsm-pipe-start,
+  .mech-fsm-pipe-transitions,
+  .mech-fsm-declare-pipe
+),
+:where([data-mech-source]) :is(
+  .mech-fsm,
+  .mech-fsm-instance,
+  .mech-fsm-specification-header,
+  .mech-fsm-implementation-header
+) > :is(.mech-left-paren, .mech-right-paren) {
+  color: var(--mech-source-machine-flow);
+}
+
+/* Guard rails are one sand-yellow signal in match and machine forms. */
+:where([data-mech-source], [data-mech-source] *).mech-fsm-guard-arm {
+  color: var(--mech-source-match);
+  font-weight: 600;
+}
+
+:where([data-mech-source]) .mech-fsm-guard-arm .mech-pattern-wildcard {
+  color: var(--mech-source-match);
+  font-weight: 600;
+}
+
+:where([data-mech-source]) .mech-fsm-arm-last .mech-pattern-wildcard {
+  color: var(--mech-source-machine-flow);
+  font-weight: 600;
+}
+
+:where([data-mech-source]) :is(.mech-fsm-state, .mech-fsm-start, .mech-fsm-arm-pattern) :is(
+  .mech-atom-name,
+  .mech-enum-variant-name,
+  .mech-tuple-struct-name,
+  .mech-state-name
+) {
+  color: var(--mech-source-atom);
+}
+
+/* Host contexts use one cool family with distinct provider/path steps. */
+:where([data-mech-source], [data-mech-source] *):is(
+  .mech-context-name,
+  .mech-context-reference
+),
+:where([data-mech-source]) .mech-context-send > .mech-target {
+  color: var(--mech-source-context);
+}
+
+:where([data-mech-source], [data-mech-source] *).mech-context-provider {
+  color: var(--mech-source-context-provider);
+}
+
+:where([data-mech-source], [data-mech-source] *).mech-context-path {
+  color: var(--mech-source-path);
+}
+
+:where([data-mech-source], [data-mech-source] *):is(
+  .mech-context-scheme-op,
+  .mech-context-capabilities-open,
+  .mech-context-capabilities-close,
+  .mech-context-capability-separator
+) {
+  color: var(--mech-source-operator);
+}
+
+:where([data-mech-source]) .mech-context-capability .mech-atom-name {
+  color: var(--mech-source-atom);
+}
+
+:where([data-mech-source]) .mech-context-capability :is(
+  .mech-atom-sigil,
+  .mech-left-paren,
+  .mech-right-paren
+) {
+  color: var(--mech-source-atom-structure);
+}
+
+:where([data-mech-source], [data-mech-source] *).mech-invariant-name {
+  color: var(--mech-source-invariant);
+}
+
+:where([data-mech-source], [data-mech-source] *).mech-code-block-namespace {
+  background: var(--mech-canvas, hsl(206 24% 6%));
+  color: var(--mech-source-namespace);
+}
+
+:where([data-mech-source], [data-mech-source] *).mech-comment {
+  color: var(--mech-source-comment-structure);
+}
+
+:where([data-mech-source], [data-mech-source] *).mech-comment p {
+  color: var(--mech-source-comment);
+}
+
+:where([data-mech-source], [data-mech-source] *).mech-code-block {
+  color: var(--text-color);
+}
+
+:where([data-mech-source], [data-mech-source] *).mech-clickable:hover {
+  background-color: var(--mech-panel-raised, #1f2533);
+}
+
+:where([data-mech-source], [data-mech-source] *).mech-inline-expand {
+  color: var(--mech-brand, #f2b63d);
+}
+
+:where([data-mech-source]) .mech-table a:hover {
+  color: var(--mech-reference-hover, #f18181);
+}
+</style>
+<style>/*
+ * Mechdown document presentation layer.
+ *
+ * Every rule is rooted at data-mechdown. Omitting this stylesheet leaves the
+ * formatter semantic HTML: headings, paragraphs, lists, tables, figures,
+ * blockquotes, pre/code, citations, and footnotes remain ordinary elements.
+ */
+
+[data-mechdown] {
+  --mechdown-text: var(--mech-text-body, var(--body-primary, hsl(206 24% 90%)));
+  --mechdown-heading: var(--mech-text-primary, var(--text-primary, #f3f3e6));
+  --mechdown-subheading: var(--mech-text-subheading, var(--text-subheading, rgb(242, 234, 217)));
+  --mechdown-text-secondary: var(--mech-text-secondary, var(--text-secondary, #bebcaa));
+  --mechdown-muted: var(--mech-text-muted, var(--text-muted, #827f6b));
+  --mechdown-accent: var(--mech-brand, var(--accent-primary, #f2b63d));
+  --mechdown-link: var(--mech-link, var(--accent-hover, hsl(42 89% 70%)));
+  --mechdown-link-hover: var(--mech-link-hover, hsl(42 89% 80%));
+  --mechdown-reference-hover: var(--mech-reference-hover, #f18181);
+  --mechdown-section-annotation: var(--mech-editorial-purple-soft, var(--accent-secondary-purple-soft, hsl(254 12% 58%)));
+  --mechdown-inline-code: var(--mech-syntax-variable, var(--var-name-color, #eddaf1));
+  --mechdown-border: var(--mech-border, var(--border, #4d5257));
+  --mechdown-surface: var(--mech-panel, var(--bg-secondary, #171c26));
+  --mechdown-callout-surface: var(--mech-panel-raised, var(--callout-background-color, #1f2533));
+  --mechdown-code-surface: var(--mech-code-bg, var(--code-background-color, #090d11));
+  --mechdown-highlight: var(--mech-selection-bg, rgb(242 182 61 / 24%));
+  --mechdown-highlight-text: var(--mech-selection-text, hsl(40 100% 95%));
+  --mechdown-info: var(--mech-info, #8095ff);
+  --mechdown-warning: var(--mech-warning, #ffaa80);
+  --mechdown-error: var(--mech-error, #ff8095);
+  --mechdown-success: var(--mech-success, #80ff95);
+  --mechdown-idea: var(--mech-idea, #c180ff);
+  --mechdown-question: var(--mech-question, #80e8ff);
+  --mechdown-table-heading: var(--mech-text-table-heading, #dbc3a5);
+  --mechdown-table-row-odd: var(--mech-table-row-odd, hsl(222 25% 9%));
+  --mechdown-table-row-even: var(--mech-table-row-even, #171c26);
+  --mechdown-table-row-hover: var(--mech-table-row-hover, hsl(222 25% 17%));
+  --mechdown-caption: var(--mech-text-caption, #eadec2);
+  --mechdown-footnote: var(--mech-text-footnote, #ada594);
+  --mechdown-equation: var(--mech-text-equation, #efd5cd);
+  --mechdown-shadow: var(--mech-shadow-content-block, 5px 5px 5px rgb(0 0 0 / 70%));
+  --mechdown-inline-shadow: var(--mech-shadow-inline-code, 0 0 2px rgb(0 0 0 / 70%));
+  --mechdown-table-shadow: var(--mech-shadow-table, 0 1px 4px rgb(0 0 0 / 50%));
+  /* Normalize legacy formatter roles to the live blog presentation. Source
+   * blocks redefine both roles inside data-mech-source. */
+  --text-color-light: var(--mechdown-text);
+  --contrast-color-low: var(--mech-brand-deep, hsl(42 89% 60%));
+  color: var(--mechdown-text);
+  counter-reset: mechdown-section;
+  line-height: 1.7;
+  min-width: 0;
+}
+
+[data-mechdown] section {
+  min-width: 0;
+}
+
+/* Preserve the established long-form reading measure inside every document
+ * shim; the surrounding blog/docs shell still owns the outer columns. */
+[data-mechdown] .mech-content {
+  margin-top: 50px;
+  min-width: 0;
+}
+
+[data-mechdown] .mech-program {
+  margin-inline: auto;
+  max-width: 700px;
+  min-width: 0;
+}
+
+[data-mechdown] h1,
+[data-mechdown] h2,
+[data-mechdown] h3,
+[data-mechdown] h4,
+[data-mechdown] h5,
+[data-mechdown] h6 {
+  font-family: "IBM Plex Mono", "SFMono-Regular", ui-monospace, Menlo, monospace;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+[data-mechdown] h1 {
+  color: var(--mechdown-heading);
+}
+
+[data-mechdown] h2,
+[data-mechdown] h3,
+[data-mechdown] h4,
+[data-mechdown] h5,
+[data-mechdown] h6 {
+  color: var(--mechdown-subheading);
+}
+
+[data-mechdown] h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  margin: 0 0 1.5rem;
+}
+
+[data-mechdown] h2 {
+  border-bottom: 1px dotted var(--mechdown-border);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  margin: 2.5rem 0 1rem;
+  padding-bottom: 0.5rem;
+}
+
+[data-mechdown] h3 {
+  font-size: 1.35rem;
+  margin: 2rem 0 0.8rem;
+}
+
+[data-mechdown] h4,
+[data-mechdown] h5,
+[data-mechdown] h6 {
+  font-size: 1rem;
+  margin: 1.5rem 0 0.6rem;
+}
+
+/*
+ * Editorial section hierarchy. This is part of the established blog-derived
+ * Mechdown language, so every document shim preserves it by default.
+ */
+[data-mechdown] .mechdown-section {
+  counter-reset: mechdown-subsection mechdown-subsubsection mechdown-h5 mechdown-h6;
+  max-width: 100%;
+  min-width: 0;
+  padding: 0 10px 30px;
+  width: 100%;
+}
+
+[data-mechdown] .mechdown-section.mechdown-titled-section {
+  counter-increment: mechdown-section;
+}
+
+[data-mechdown] .mechdown-section > h2,
+[data-mechdown] .mechdown-section > h3 {
+  align-items: flex-start;
+  border-bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25em;
+  padding-bottom: 10px;
+}
+
+[data-mechdown] .mechdown-section > h4,
+[data-mechdown] .mechdown-section > h5,
+[data-mechdown] .mechdown-section > h6 {
+  align-items: baseline;
+  border-bottom: 0;
+  display: flex;
+  flex-direction: row;
+  gap: 0.5em;
+  padding-bottom: 0;
+}
+
+[data-mechdown] .mechdown-section > h2 {
+  font-size: 34px;
+  letter-spacing: 0.01em;
+  margin: 0 0 14px -20px;
+}
+
+[data-mechdown] .mech-section-annotations {
+  color: var(--mechdown-section-annotation);
+  font-size: 0.42em;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+}
+
+[data-mechdown] .mechdown-section > h3 {
+  counter-increment: mechdown-subsection;
+  counter-reset: mechdown-subsubsection mechdown-h5 mechdown-h6;
+  font-size: 24px;
+  margin: 30px 0 12px;
+}
+
+[data-mechdown] .mechdown-section > h4 {
+  counter-increment: mechdown-subsubsection;
+  counter-reset: mechdown-h5 mechdown-h6;
+}
+
+[data-mechdown] .mechdown-section > h5 {
+  color: var(--accent-soft, var(--mechdown-text));
+  counter-increment: mechdown-h5;
+  counter-reset: mechdown-h6;
+}
+
+[data-mechdown] .mechdown-section > h6 {
+  color: var(--accent-soft, var(--mechdown-text));
+  counter-increment: mechdown-h6;
+}
+
+[data-mechdown] .mechdown-section > h2::before,
+[data-mechdown] .mechdown-section > h3::before,
+[data-mechdown] .mechdown-section > h4::before,
+[data-mechdown] .mechdown-section > h5::before,
+[data-mechdown] .mechdown-section > h6::before {
+  color: var(--mechdown-accent);
+  flex-shrink: 0;
+  font-family: "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 0.4em;
+  font-weight: 700;
+  letter-spacing: 0.21em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+[data-mechdown] .mechdown-section > h2::before {
+  content: "section " counter(mechdown-section, decimal);
+  display: block;
+}
+
+[data-mechdown] .mechdown-section > h3::before {
+  content: counter(mechdown-section, decimal) "." counter(mechdown-subsection, decimal);
+  display: block;
+  font-size: 12px;
+}
+
+[data-mechdown] .mechdown-section > h4::before {
+  content: counter(mechdown-section, decimal) "." counter(mechdown-subsection, decimal) "." counter(mechdown-subsubsection, decimal);
+  font-size: 10px;
+}
+
+[data-mechdown] .mechdown-section > h5::before {
+  content: counter(mechdown-section, decimal) "." counter(mechdown-subsection, decimal) "." counter(mechdown-subsubsection, decimal) "." counter(mechdown-h5, decimal);
+  display: none;
+  font-size: 10px;
+}
+
+[data-mechdown] .mechdown-section > h6::before {
+  content: counter(mechdown-section, decimal) "." counter(mechdown-subsection, decimal) "." counter(mechdown-subsubsection, decimal) "." counter(mechdown-h5, decimal) "." counter(mechdown-h6, decimal);
+  font-size: 10px;
+}
+
+[data-mechdown] h1 a,
+[data-mechdown] h2 a,
+[data-mechdown] h3 a,
+[data-mechdown] h4 a,
+[data-mechdown] h5 a,
+[data-mechdown] h6 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+[data-mechdown] :is(h2, h3, h4, h5, h6):is(:hover, :focus-within),
+[data-mechdown] :is(h2, h3, h4, h5, h6) a:is(:hover, :focus-visible) {
+  color: var(--mech-brand-deep, hsl(42 89% 60%));
+  outline: none;
+}
+
+[data-mechdown] .mech-program-subtitle > a {
+  color: inherit;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+[data-mechdown] .mech-program-subtitle:is(:hover, :focus-within) > a {
+  color: var(--mech-brand-deep, hsl(42 89% 60%));
+}
+
+[data-mechdown]
+  :is(.mech-paragraph, .mechdown-paragraph):not(
+    [data-mech-source] *,
+    :where(
+      .mech-summary,
+      .mech-abstract,
+      .mech-block-quote,
+      .mech-info-block,
+      .mech-question-block,
+      .mech-success-block,
+      .mech-warning-block,
+      .mech-error-block,
+      .mech-idea-block,
+      .mech-figure-caption,
+      .mech-footnote,
+      .mech-citation,
+      .mechdown-table,
+      .mech-prompt
+    ) *
+  ) {
+  color: var(--mech-text-body, var(--body-primary, hsl(206 24% 90%)));
+  font-size: 1.06rem;
+  font-weight: 400;
+  line-height: 1.85;
+}
+
+[data-mechdown] .mechdown-paragraph:not([data-mech-source] *),
+[data-mechdown] .mech-paragraph:not([data-mech-source] *) {
+  margin: 0 0 1rem;
+  overflow-wrap: anywhere;
+}
+
+[data-mechdown] .mech-strong,
+[data-mechdown] strong {
+  color: inherit;
+  font-weight: 750;
+}
+
+[data-mechdown] .mech-em {
+  color: inherit;
+}
+
+[data-mechdown] .mech-hyperlink,
+[data-mechdown] .mech-section-reference-link {
+  color: var(--mechdown-link);
+  text-decoration-color: currentColor;
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+[data-mechdown] .mech-hyperlink:is(:hover, :focus-visible),
+[data-mechdown] .mech-section-reference-link:is(:hover, :focus-visible) {
+  color: var(--mechdown-link-hover);
+  text-decoration-color: currentColor;
+  outline: none;
+}
+
+[data-mechdown] .mech-inline-code {
+  background: var(--mechdown-code-surface);
+  border: 1px solid var(--mechdown-border);
+  border-radius: 3px;
+  box-shadow: var(--mechdown-inline-shadow);
+  color: var(--mechdown-inline-code);
+  font: 1em/1.4 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  margin-inline: 2px;
+  padding: 0 6px;
+  white-space: nowrap;
+}
+
+[data-mechdown] a.mech-hyperlink .mech-inline-code {
+  border-color: var(--mechdown-link);
+  border-style: dashed;
+  color: var(--mechdown-link);
+  display: inline-block;
+  padding: 0 3px;
+  text-decoration: none;
+}
+
+[data-mechdown] a.mech-hyperlink:is(:hover, :focus-visible) .mech-inline-code {
+  border-color: var(--mechdown-link-hover);
+  color: var(--mechdown-link-hover);
+}
+
+[data-mechdown] .mech-error {
+  color: var(--mechdown-error);
+}
+
+[data-mechdown] .mech-section-error {
+  background: var(--mechdown-callout-surface);
+  border-left: 4px solid var(--mechdown-error);
+  border-radius: 3px;
+  color: var(--mechdown-text);
+  margin: 20px 0;
+  padding: 16px 20px;
+}
+
+[data-mechdown] .mech-section-error strong {
+  color: var(--mechdown-error);
+}
+
+[data-mechdown] .mech-byline,
+[data-mechdown] .mech-program-byline {
+  color: var(--mechdown-muted);
+  font-size: 1em;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.2;
+  margin: 0 0 1em;
+  text-align: center;
+}
+
+[data-mechdown] :is(.mech-byline, .mech-program-byline) .mech-paragraph {
+  color: inherit;
+  margin: 0;
+}
+
+[data-mechdown] .mech-prompt {
+  align-items: baseline;
+  color: var(--mechdown-text);
+  display: flex;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  gap: 0.65em;
+  margin: 1rem 0;
+}
+
+[data-mechdown] .mech-prompt-sigil {
+  color: var(--mechdown-accent);
+  flex: 0 0 auto;
+  font-weight: 700;
+}
+
+[data-mechdown] .mech-prompt > .mech-paragraph {
+  margin: 0;
+}
+
+[data-mechdown] pre.mech-code-block:not([data-mech-source]) {
+  background: var(--mechdown-code-surface);
+  border: 1px solid var(--mechdown-border);
+  border-radius: 10px;
+  box-shadow: var(--mechdown-shadow);
+  color: var(--mechdown-text);
+  font: 0.9rem/1.6 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  max-width: 100%;
+  overflow: auto;
+  margin-bottom: 20px;
+  padding: 20px;
+  white-space: pre;
+}
+
+[data-mechdown] .mech-highlight,
+[data-mechdown] mark {
+  background: var(--mechdown-highlight);
+  border: 0;
+  border-bottom: 1px solid var(--mechdown-accent);
+  border-radius: 0;
+  color: var(--mechdown-highlight-text);
+  padding: 0.05em 0.22em;
+}
+
+[data-mechdown] ul,
+[data-mechdown] ol {
+  margin: 0 0 1rem;
+  padding-left: 1.6rem;
+}
+
+[data-mechdown] li + li {
+  margin-top: 0.35rem;
+}
+
+[data-mechdown] li::marker {
+  color: var(--mechdown-accent);
+}
+
+[data-mechdown] .mech-list-item-emoji {
+  color: var(--mech-list-emoji, #ee6262);
+  line-height: 0;
+  list-style: none;
+  position: relative;
+}
+
+[data-mechdown] .mech-list-item-emoji::before {
+  color: var(--mech-list-emoji, #ee6262);
+  content: attr(data-bullet);
+  font-size: 1rem;
+  left: auto;
+  position: relative;
+  right: 30px;
+  top: 13px;
+}
+
+[data-mechdown] .mech-check-list {
+  list-style: none;
+  margin-top: 0.5em;
+  padding-left: 9px;
+}
+
+[data-mechdown] .mech-check-list-item {
+  align-items: flex-start;
+  color: var(--mech-text-abstract, #dcd4c9);
+  display: flex;
+  gap: 0.5em;
+  margin: 0;
+}
+
+[data-mechdown] .mech-check-list-item input[type="checkbox"] {
+  appearance: none;
+  background: var(--mech-control-surface, #171d21);
+  border: 2px solid var(--mech-control-border, #777);
+  border-radius: 3px;
+  cursor: pointer;
+  height: 16px;
+  margin-top: 3px;
+  position: relative;
+  width: 16px;
+}
+
+[data-mechdown] .mech-check-list-item input[type="checkbox"]:checked {
+  border-color: var(--mechdown-link);
+}
+
+[data-mechdown] .mech-check-list-item input[type="checkbox"]:checked::after {
+  color: var(--mechdown-link);
+  content: "✓";
+  font-size: 12px;
+  left: 1px;
+  line-height: 1;
+  position: absolute;
+  top: 0;
+}
+
+[data-mechdown] .mechdown-table {
+  background: var(--mechdown-table-row-even);
+  border: 1px solid var(--mechdown-border);
+  border-collapse: collapse;
+  display: block;
+  margin: 1.5rem auto 20px;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 0;
+  box-shadow: var(--mechdown-table-shadow);
+  width: max-content;
+}
+
+[data-mechdown] .mechdown-table th,
+[data-mechdown] .mechdown-table td {
+  border-bottom: 1px solid var(--mechdown-border);
+  padding: 5px;
+  text-align: left;
+  vertical-align: top;
+}
+
+[data-mechdown] .mechdown-table th {
+  background: var(--mechdown-table-row-odd);
+  color: var(--mechdown-table-heading);
+  font: 650 0.82rem/1.4 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+[data-mechdown] .mechdown-table .mech-table-header-cell {
+  padding: 10px;
+  text-align: center;
+}
+
+[data-mechdown] .mechdown-table .mech-table-cell {
+  border-bottom: 1px solid var(--mechdown-border);
+  padding: 20px 10px;
+}
+
+[data-mechdown] .mechdown-table .mech-table-row-odd {
+  background: var(--mechdown-table-row-odd);
+}
+
+[data-mechdown] .mechdown-table .mech-table-row-even {
+  background: var(--mechdown-table-row-even);
+}
+
+[data-mechdown] .mechdown-table tbody tr:nth-child(odd) {
+  background: var(--mechdown-table-row-odd);
+}
+
+[data-mechdown] .mechdown-table tbody tr:nth-child(even) {
+  background: var(--mechdown-table-row-even);
+}
+
+[data-mechdown] .mechdown-table tbody tr:hover {
+  background: var(--mechdown-table-row-hover);
+}
+
+[data-mechdown] .mechdown-table a {
+  color: var(--mechdown-link-hover);
+  text-decoration-line: underline;
+  text-decoration-style: solid;
+  text-underline-offset: 2px;
+}
+
+[data-mechdown] .mechdown-table a:is(:hover, :focus-visible) {
+  color: var(--mechdown-reference-hover);
+  outline: none;
+}
+
+[data-mechdown] .mechdown-table .center {
+  text-align: center;
+}
+
+[data-mechdown] .mechdown-table .right {
+  text-align: right;
+}
+
+[data-mechdown] :is(.mech-output-value, .mech-code-block) > .mechdown-table:last-child {
+  margin-bottom: 0;
+}
+
+[data-mechdown] .mechdown-table .mech-table-cell .mech-paragraph {
+  margin: 0;
+  padding: 0;
+}
+
+[data-mechdown] .mech-block-quote {
+  background: var(--mechdown-callout-surface);
+  border-left: 4px solid var(--mechdown-link);
+  border-radius: 3px;
+  color: var(--mechdown-text);
+  margin: 1.5rem 0;
+  padding: 1rem 1.25rem;
+  width: 100%;
+}
+
+[data-mechdown] .mech-block-quote p {
+  margin: 0.5rem 0 0;
+}
+
+[data-mechdown] .mech-block-quote > :last-child {
+  margin-bottom: 0;
+}
+
+[data-mechdown] .mech-info-block,
+[data-mechdown] .mech-question-block,
+[data-mechdown] .mech-success-block,
+[data-mechdown] .mech-warning-block,
+[data-mechdown] .mech-error-block,
+[data-mechdown] .mech-idea-block {
+  --mechdown-callout-color: var(--mechdown-info);
+  background: var(--mechdown-callout-surface);
+  border: 0;
+  border-left: 4px solid var(--mechdown-callout-color);
+  border-radius: 3px;
+  color: var(--mechdown-text);
+  font-style: normal;
+  margin: 20px 0;
+  padding: 20px 20px 20px 50px;
+  position: relative;
+  width: 100%;
+}
+
+[data-mechdown] .mech-question-block {
+  --mechdown-callout-color: var(--mechdown-question);
+}
+
+[data-mechdown] .mech-success-block {
+  --mechdown-callout-color: var(--mechdown-success);
+}
+
+[data-mechdown] .mech-warning-block {
+  --mechdown-callout-color: var(--mechdown-warning);
+}
+
+[data-mechdown] .mech-error-block {
+  --mechdown-callout-color: var(--mechdown-error);
+}
+
+[data-mechdown] .mech-idea-block {
+  --mechdown-callout-color: var(--mechdown-idea);
+}
+
+[data-mechdown] .mech-info-block::before,
+[data-mechdown] .mech-question-block::before,
+[data-mechdown] .mech-success-block::before,
+[data-mechdown] .mech-warning-block::before,
+[data-mechdown] .mech-error-block::before,
+[data-mechdown] .mech-idea-block::before {
+  background-color: var(--mechdown-callout-color);
+  border-radius: 50%;
+  content: " ";
+  height: 30px;
+  left: 10px;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 30px;
+}
+
+[data-mechdown] .mech-info-block::before {
+  mask: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGNsYXNzPSJsdWNpZGUgbHVjaWRlLWluZm8taWNvbiBsdWNpZGUtaW5mbyI+PGNpcmNsZSBjeD0iMTIiIGN5PSIxMiIgcj0iMTAiLz48cGF0aCBkPSJNMTIgMTZ2LTQiLz48cGF0aCBkPSJNMTIgOGguMDEiLz48L3N2Zz4=") center/70% no-repeat;
+  -webkit-mask: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGNsYXNzPSJsdWNpZGUgbHVjaWRlLWluZm8taWNvbiBsdWNpZGUtaW5mbyI+PGNpcmNsZSBjeD0iMTIiIGN5PSIxMiIgcj0iMTAiLz48cGF0aCBkPSJNMTIgMTZ2LTQiLz48cGF0aCBkPSJNMTIgOGguMDEiLz48L3N2Zz4=") center/70% no-repeat;
+}
+
+[data-mechdown] .mech-warning-block::before {
+  mask: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGNsYXNzPSJsdWNpZGUgbHVjaWRlLXRyaWFuZ2xlLWFsZXJ0LWljb24gbHVjaWRlLXRyaWFuZ2xlLWFsZXJ0Ij48cGF0aCBkPSJtMjEuNzMgMTgtOC0xNGEyIDIgMCAwIDAtMy40OCAwbC04IDE0QTIgMiAwIDAgMCA0IDIxaDE2YTIgMiAwIDAgMCAxLjczLTMiLz48cGF0aCBkPSJNMTIgOXY0Ii8+PHBhdGggZD0iTTEyIDE3aC4wMSIvPjwvc3ZnPg==") center/70% no-repeat;
+  -webkit-mask: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGNsYXNzPSJsdWNpZGUgbHVjaWRlLXRyaWFuZ2xlLWFsZXJ0LWljb24gbHVjaWRlLXRyaWFuZ2xlLWFsZXJ0Ij48cGF0aCBkPSJtMjEuNzMgMTgtOC0xNGEyIDIgMCAwIDAtMy40OCAwbC04IDE0QTIgMiAwIDAgMCA0IDIxaDE2YTIgMiAwIDAgMCAxLjczLTMiLz48cGF0aCBkPSJNMTIgOXY0Ii8+PHBhdGggZD0iTTEyIDE3aC4wMSIvPjwvc3ZnPg==") center/70% no-repeat;
+}
+
+[data-mechdown] .mech-question-block::before {
+  mask: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGNsYXNzPSJsdWNpZGUgbHVjaWRlLWNpcmNsZS1xdWVzdGlvbi1tYXJrLWljb24gbHVjaWRlLWNpcmNsZS1xdWVzdGlvbi1tYXJrIj48Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSIxMCIvPjxwYXRoIGQ9Ik05LjA5IDlhMyAzIDAgMCAxIDUuODMgMWMwIDItMyAzLTMgMyIvPjxwYXRoIGQ9Ik0xMiAxN2guMDEiLz48L3N2Zz4=") center/70% no-repeat;
+  -webkit-mask: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGNsYXNzPSJsdWNpZGUgbHVjaWRlLWNpcmNsZS1xdWVzdGlvbi1tYXJrLWljb24gbHVjaWRlLWNpcmNsZS1xdWVzdGlvbi1tYXJrIj48Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSIxMCIvPjxwYXRoIGQ9Ik05LjA5IDlhMyAzIDAgMCAxIDUuODMgMWMwIDItMyAzLTMgMyIvPjxwYXRoIGQ9Ik0xMiAxN2guMDEiLz48L3N2Zz4=") center/70% no-repeat;
+}
+
+[data-mechdown] .mech-error-block::before {
+  mask: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGNsYXNzPSJsdWNpZGUgbHVjaWRlLW9jdGFnb24tYWxlcnQtaWNvbiBsdWNpZGUtb2N0YWdvbi1hbGVydCI+PHBhdGggZD0iTTEyIDE2aC4wMSIvPjxwYXRoIGQ9Ik0xMiA4djQiLz48cGF0aCBkPSJNMTUuMzEyIDJhMiAyIDAgMCAxIDEuNDE0LjU4Nmw0LjY4OCA0LjY4OEEyIDIgMCAwIDEgMjIgOC42ODh2Ni42MjRhMiAyIDAgMCAxLS41ODYgMS40MTRsLTQuNjg4IDQuNjg4YTIgMiAwIDAgMS0xLjQxNC41ODZIOC42ODhhMiAyIDAgMCAxLTEuNDE0LS41ODZsLTQuNjg4LTQuNjg4QTIgMiAwIDAgMSAyIDE1LjMxMlY4LjY4OGEyIDIgMCAwIDEgLjU4Ni0xLjQxNGw0LjY4OC00LjY4OEEyIDIgMCAwIDEgOC42ODggMnoiLz48L3N2Zz4=") center/70% no-repeat;
+  -webkit-mask: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGNsYXNzPSJsdWNpZGUgbHVjaWRlLW9jdGFnb24tYWxlcnQtaWNvbiBsdWNpZGUtb2N0YWdvbi1hbGVydCI+PHBhdGggZD0iTTEyIDE2aC4wMSIvPjxwYXRoIGQ9Ik0xMiA4djQiLz48cGF0aCBkPSJNMTUuMzEyIDJhMiAyIDAgMCAxIDEuNDE0LjU4Nmw0LjY4OCA0LjY4OEEyIDIgMCAwIDEgMjIgOC42ODh2Ni42MjRhMiAyIDAgMCAxLS41ODYgMS40MTRsLTQuNjg4IDQuNjg4YTIgMiAwIDAgMS0xLjQxNC41ODZIOC42ODhhMiAyIDAgMCAxLTEuNDE0LS41ODZsLTQuNjg4LTQuNjg4QTIgMiAwIDAgMSAyIDE1LjMxMlY4LjY4OGEyIDIgMCAwIDEgLjU4Ni0xLjQxNGw0LjY4OC00LjY4OEEyIDIgMCAwIDEgOC42ODggMnoiLz48L3N2Zz4=") center/70% no-repeat;
+}
+
+[data-mechdown] .mech-success-block::before {
+  mask: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGNsYXNzPSJsdWNpZGUgbHVjaWRlLWNpcmNsZS1jaGVjay1pY29uIGx1Y2lkZS1jaXJjbGUtY2hlY2siPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjEwIi8+PHBhdGggZD0ibTkgMTIgMiAyIDQtNCIvPjwvc3ZnPg==") center/70% no-repeat;
+  -webkit-mask: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGNsYXNzPSJsdWNpZGUgbHVjaWRlLWNpcmNsZS1jaGVjay1pY29uIGx1Y2lkZS1jaXJjbGUtY2hlY2siPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjEwIi8+PHBhdGggZD0ibTkgMTIgMiAyIDQtNCIvPjwvc3ZnPg==") center/70% no-repeat;
+}
+
+[data-mechdown] .mech-idea-block::before {
+  mask: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGNsYXNzPSJsdWNpZGUgbHVjaWRlLWxpZ2h0YnVsYi1pY29uIGx1Y2lkZS1saWdodGJ1bGIiPjxwYXRoIGQ9Ik0xNSAxNGMuMi0xIC43LTEuNyAxLjUtMi41IDEtLjkgMS41LTIuMiAxLjUtMy41QTYgNiAwIDAgMCA2IDhjMCAxIC4yIDIuMiAxLjUgMy41LjcuNyAxLjMgMS41IDEuNSAyLjUiLz48cGF0aCBkPSJNOSAxOGg2Ii8+PHBhdGggZD0iTTEwIDIyaDQiLz48L3N2Zz4=") center/70% no-repeat;
+  -webkit-mask: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGNsYXNzPSJsdWNpZGUgbHVjaWRlLWxpZ2h0YnVsYi1pY29uIGx1Y2lkZS1saWdodGJ1bGIiPjxwYXRoIGQ9Ik0xNSAxNGMuMi0xIC43LTEuNyAxLjUtMi41IDEtLjkgMS41LTIuMiAxLjUtMy41QTYgNiAwIDAgMCA2IDhjMCAxIC4yIDIuMiAxLjUgMy41LjcuNyAxLjMgMS41IDEuNSAyLjUiLz48cGF0aCBkPSJNOSAxOGg2Ii8+PHBhdGggZD0iTTEwIDIyaDQiLz48L3N2Zz4=") center/70% no-repeat;
+}
+
+[data-mechdown] .mech-info-block > :last-child,
+[data-mechdown] .mech-question-block > :last-child,
+[data-mechdown] .mech-success-block > :last-child,
+[data-mechdown] .mech-warning-block > :last-child,
+[data-mechdown] .mech-error-block > :last-child,
+[data-mechdown] .mech-idea-block > :last-child {
+  margin-bottom: 0;
+}
+
+[data-mechdown] :is(
+  .mech-info-block,
+  .mech-question-block,
+  .mech-success-block,
+  .mech-warning-block,
+  .mech-error-block,
+  .mech-idea-block
+) p {
+  font-size: 12pt;
+  line-height: 1.5;
+  margin: 0;
+}
+
+[data-mechdown] .mech-abstract,
+[data-mechdown] .mech-summary {
+  color: var(--mechdown-text-secondary);
+  font-size: 1.05rem;
+  margin: 1.5rem 0 2rem;
+}
+
+[data-mechdown] .mech-abstract {
+  background: var(--mechdown-surface);
+  border: 1px solid var(--mechdown-accent);
+  border-radius: 8px;
+  box-shadow: var(--mechdown-shadow);
+  color: var(--mech-text-abstract, #dcd4c9);
+  margin-inline: 2rem;
+  padding: 2rem;
+}
+
+[data-mechdown] .mech-abstract p {
+  line-height: 25pt;
+  margin: 0;
+  text-align: justify;
+}
+
+[data-mechdown] .mech-abstract > :last-child {
+  margin-bottom: 0;
+}
+
+[data-mechdown] .mech-thematic-break {
+  border: 0;
+  border-top: 2px dotted var(--mech-divider, #7e8892);
+  margin: 30px 0;
+  opacity: 0.7;
+  width: 100%;
+}
+
+[data-mechdown] .mech-figure,
+[data-mechdown] .mech-figure-table {
+  margin: 2rem auto;
+  max-width: 100%;
+}
+
+[data-mechdown] .mech-figure {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 10px;
+}
+
+[data-mechdown] .mech-image,
+[data-mechdown] .mech-figure img,
+[data-mechdown] .mech-figure-table img {
+  display: block;
+  height: auto;
+  max-width: 100%;
+}
+
+[data-mechdown] .mech-figure-caption {
+  color: var(--mechdown-caption);
+  display: flex;
+  flex-direction: row;
+  font-size: 1rem;
+  font-style: italic;
+  gap: 0.5em;
+  line-height: 1.4;
+  margin-top: 1rem;
+  text-align: left;
+}
+
+[data-mechdown] .mech-figure-label,
+[data-mechdown] .mech-figure-subfigure-label {
+  color: var(--mechdown-accent);
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+[data-mechdown] .mech-figure-label {
+  font-size: 1rem;
+  min-width: 60px;
+  text-align: right;
+}
+
+[data-mechdown] .mech-figure-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 100%;
+  width: 100%;
+}
+
+[data-mechdown] .mech-figure-table-row {
+  align-items: end;
+  display: grid;
+  gap: 10px;
+  width: 100%;
+}
+
+[data-mechdown] .mech-figure-table-cell {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-width: 0;
+  overflow: hidden;
+}
+
+[data-mechdown] .mech-figure-panel {
+  max-width: 100%;
+  position: relative;
+  width: fit-content;
+}
+
+[data-mechdown] .mech-figure-grid-image {
+  display: block;
+  height: clamp(150px, 24vw, 260px);
+  max-width: 100%;
+  object-fit: contain;
+  width: auto;
+}
+
+[data-mechdown] .mech-figure-subfigure-label {
+  font-weight: 700;
+  left: 8px;
+  position: absolute;
+  text-shadow: var(--mech-shadow-label, 1px 1px 2px rgb(0 0 0 / 80%));
+  text-transform: lowercase;
+  top: 8px;
+  z-index: 1;
+}
+
+[data-mechdown] .mech-figure-table-caption {
+  color: inherit;
+  display: block;
+  font-style: normal;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+[data-mechdown] .mech-figure-table-caption .mech-figure-label {
+  display: inline;
+  font-size: 1rem;
+  font-style: italic;
+  margin-right: 0.4em;
+  min-width: 0;
+  text-align: left;
+}
+
+[data-mechdown] .mech-figure-caption-ref {
+  color: var(--mechdown-accent);
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  margin-right: 0.2em;
+}
+
+[data-mechdown] .mech-figure-caption-text {
+  color: inherit;
+  font-family: inherit;
+  margin-right: 0.8em;
+}
+
+[data-mechdown] .mech-figure-caption p {
+  margin: 0;
+}
+
+[data-mechdown] .mech-figure-caption .mech-paragraph {
+  color: var(--mechdown-text);
+}
+
+[data-mechdown] .mech-float .mech-figure-caption {
+  display: block;
+  line-height: 1.3;
+  margin-top: 0.5em;
+}
+
+[data-mechdown] .mech-float .mech-figure-label {
+  display: inline;
+  margin-right: 0.35em;
+  min-width: 0;
+}
+
+[data-mechdown] .mech-reference {
+  align-items: baseline;
+  color: var(--mechdown-link-hover);
+  font-family: "Fira Code", "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+[data-mechdown] .mech-reference a {
+  color: inherit;
+  text-decoration: none;
+}
+
+[data-mechdown] .mech-reference a:is(:hover, :focus-visible) {
+  color: var(--mechdown-reference-hover);
+  outline: none;
+}
+
+[data-mechdown] .mech-citation-link-icon {
+  background-color: currentColor;
+  color: var(--mech-brand-deep, hsl(42 89% 60%));
+  display: inline-block;
+  height: 12px;
+  mask-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTE1IDNoNnY2Ii8+PHBhdGggZD0iTTEwIDE0IDIxIDMiLz48cGF0aCBkPSJNMTggMTN2NmEyIDIgMCAwIDEtMiAySDVhMiAyIDAgMCAxLTItMlY4YTIgMiAwIDAgMSAyLTJoNiIvPjwvc3ZnPg==");
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+  vertical-align: -0.08em;
+  width: 12px;
+  -webkit-mask-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTE1IDNoNnY2Ii8+PHBhdGggZD0iTTEwIDE0IDIxIDMiLz48cGF0aCBkPSJNMTggMTN2NmEyIDIgMCAwIDEtMiAySDVhMiAyIDAgMCAxLTItMlY4YTIgMiAwIDAgMSAyLTJoNiIvPjwvc3ZnPg==");
+  -webkit-mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+}
+
+[data-mechdown] .mech-citation-external-link:is(:hover, :focus-visible) .mech-citation-link-icon {
+  color: var(--mechdown-link-hover);
+}
+
+[data-mechdown] .mech-mika-section {
+  background: var(--mechdown-code-surface);
+  border: 1px dashed var(--mech-syntax-operator, #c09cc9);
+  border-radius: 10px;
+  padding-inline: 15px;
+}
+
+[data-mechdown] .mech-mika {
+  color: var(--mechdown-accent);
+  display: block;
+  float: left;
+  font-family: "Fira Code", "SFMono-Regular", Menlo, Consolas, monospace;
+  padding-right: 10px;
+  padding-top: 18px;
+}
+
+[data-mechdown] .mech-float.left {
+  float: left;
+  margin: 0.5rem 1.5rem 1rem 0;
+  max-width: 45%;
+}
+
+[data-mechdown] .mech-float .mech-figure {
+  align-items: stretch;
+  margin: 0;
+}
+
+[data-mechdown] .mech-float.right {
+  float: right;
+  margin: 0.5rem 0 1rem 1.5rem;
+  max-width: 45%;
+}
+
+[data-mechdown] .mech-equation {
+  color: var(--mechdown-equation);
+  margin: 1.5rem 0;
+  max-width: 100%;
+  overflow-x: auto;
+  text-align: center;
+}
+
+[data-mechdown] .mech-inline-equation {
+  color: var(--mechdown-equation);
+  font-size: 10pt;
+}
+
+[data-mechdown] .mech-diagram {
+  display: block;
+  margin: 1.5rem auto;
+  max-width: 100%;
+  overflow-x: auto;
+  text-align: center;
+}
+
+[data-mechdown] .mech-diagram :is(.edgePath path, .flowchart-link) {
+  fill: none !important;
+  stroke: var(--mech-syntax-path, #84b4c2) !important;
+  stroke-width: 2.5px !important;
+}
+
+[data-mechdown] .mech-diagram :is(.edgePath marker, marker) {
+  fill: var(--mech-syntax-path, #84b4c2) !important;
+  stroke: var(--mech-syntax-path, #84b4c2) !important;
+}
+
+[data-mechdown] .mech-diagram .edgeLabel,
+[data-mechdown] .mech-diagram text {
+  color: var(--mechdown-text) !important;
+  fill: var(--mechdown-text) !important;
+}
+
+[data-mechdown] .mech-diagram .edgeLabel {
+  font-size: 14px !important;
+}
+
+[data-mechdown] .mech-diagram :is(.edgeLabel, .edgeLabel p, .edgeLabel rect, .labelBkg) {
+  background: transparent !important;
+  fill: transparent !important;
+}
+
+[data-mechdown] .mech-diagram .node :is(rect, circle, ellipse, polygon, path) {
+  fill: var(--mechdown-surface) !important;
+  stroke: var(--mech-syntax-machine-flow, #8e90bd) !important;
+}
+
+[data-mechdown] .mech-footnotes,
+[data-mechdown] .mech-works-cited {
+  margin-top: 2.5rem;
+}
+
+[data-mechdown] .mech-backmatter-heading {
+  border-bottom: 0;
+  color: var(--mechdown-text);
+  column-span: all;
+  counter-increment: none;
+  counter-reset: none;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: normal;
+  margin: 30px 0 12px;
+  padding: 0;
+  text-transform: none;
+}
+
+[data-mechdown] .mech-backmatter-heading::before {
+  content: none !important;
+}
+
+[data-mechdown] .mech-footnote,
+[data-mechdown] .mech-citation {
+  align-items: baseline;
+  display: flex;
+  gap: 0.65rem;
+  margin: 0.6rem 0;
+}
+
+[data-mechdown] .mech-footnote {
+  align-items: flex-start;
+  color: var(--mechdown-footnote);
+  font-size: 0.9em;
+  gap: 0.75em;
+  margin-top: 1em;
+}
+
+[data-mechdown] .mech-citation {
+  color: var(--mech-text-code, hsl(41 49% 90%));
+}
+
+[data-mechdown] .mech-footnote-id,
+[data-mechdown] .mech-citation-id {
+  color: var(--mechdown-link);
+  flex: 0 0 auto;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+[data-mechdown] .mech-footnote-id {
+  font-weight: 700;
+  min-width: 2em;
+  text-align: right;
+}
+
+[data-mechdown] .mech-citation-id {
+  flex-shrink: 0;
+  padding: 3px 10px;
+}
+
+[data-mechdown] .mech-footnote-body,
+[data-mechdown] .mech-citation-text {
+  min-width: 0;
+}
+
+[data-mechdown] .mech-footnote-body .mech-paragraph + .mech-paragraph {
+  margin-top: 10px;
+}
+
+[data-mechdown] .mech-footnote .mech-paragraph {
+  color: var(--mech-text-code, hsl(41 49% 90%));
+  line-height: 1.6;
+  margin: 0;
+}
+
+[data-mechdown] .mech-citation p {
+  margin: 0 0 10px;
+}
+
+[data-mechdown] .mech-footnote-reference {
+  color: var(--mechdown-link-hover);
+  cursor: pointer;
+  font-size: 0.7em;
+  font-weight: 700;
+  margin-left: 0.1em;
+  min-width: 2em;
+  text-align: right;
+  text-decoration: none;
+  transition: color 0.2s;
+  vertical-align: super;
+}
+
+[data-mechdown] .mech-footnote-reference:is(:hover, :focus-visible) {
+  color: var(--mechdown-reference-hover);
+  outline: none;
+  text-decoration: underline;
+}
+
+[data-mechdown] .mech-citation-external-link {
+  color: var(--mechdown-link-hover);
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+[data-mechdown] .mech-citation-external-link:is(:hover, :focus-visible) {
+  color: var(--mechdown-reference-hover);
+  outline: none;
+  text-decoration: underline;
+}
+
+[data-mechdown] .mech-citation-link-text {
+  word-break: break-all;
+}
+
+[data-mechdown] .mech-error-source {
+  max-width: 100%;
+  overflow: auto;
+  white-space: pre-wrap;
+}
+
+@media (max-width: 760px) {
+  [data-mechdown] .mechdown-section {
+    padding-inline: 0;
+  }
+
+  [data-mechdown] .mechdown-section > h2 {
+    margin-left: 0;
+  }
+
+  [data-mechdown] .mech-abstract {
+    margin-inline: 0;
+    padding: 1.25rem;
+  }
+
+  [data-mechdown] .mech-block-quote,
+  [data-mechdown] .mech-info-block,
+  [data-mechdown] .mech-question-block,
+  [data-mechdown] .mech-success-block,
+  [data-mechdown] .mech-warning-block,
+  [data-mechdown] .mech-error-block,
+  [data-mechdown] .mech-idea-block {
+    width: 100%;
+  }
+
+  [data-mechdown] .mech-float.left,
+  [data-mechdown] .mech-float.right {
+    float: none;
+    margin: 1.5rem 0;
+    max-width: 100%;
+  }
+
+  [data-mechdown] .mech-footnote,
+  [data-mechdown] .mech-citation {
+    align-items: flex-start;
+  }
+}
+</style>
+<style>
+*{box-sizing:border-box}
+:root{font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color-scheme:dark;background:var(--mech-bg,#0d1015);color:var(--mech-text,#dddacd);--gold:var(--mech-brand,#eeb751);--faint:var(--mech-text-secondary,#bab9b2);--line:var(--mech-border,#373b43)}
+body{margin:0 auto;max-width:1232px;padding:0 clamp(20px,4vw,56px)}
+a{color:inherit;text-decoration:none}
+a:hover,a:focus-visible,.banner a[aria-current]{color:var(--gold);text-decoration:underline;text-underline-offset:4px}
+a:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.banner{display:flex;align-items:baseline;flex-wrap:wrap;gap:12px 26px;padding:20px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--faint)}
+.banner strong{color:var(--gold);font-weight:760;letter-spacing:-.5px;font-size:21px;margin-right:auto}
+.banner strong span{font-weight:500;font-size:14px;letter-spacing:0;margin-left:7px;color:var(--faint)}
+main{display:grid;grid-template-columns:minmax(195px,23%) minmax(0,1fr);gap:clamp(34px,5vw,78px);align-items:start;padding-block:38px 70px}
+.toc{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto;font-size:14px;line-height:1.35;padding:0 10px 4px 0}
+.toc-title,.path{color:var(--gold);font:600 13px/1.4 ui-monospace,Menlo,monospace}
+.toc-title{letter-spacing:.12em;text-transform:uppercase;margin-bottom:19px}
+.toc ul{list-style:none;padding:0;margin:0}
+.toc>ul>li{margin:0 0 20px;font-weight:650}
+.toc .toc-sub{border-left:1px solid var(--line);font-size:13px;font-weight:420;padding-left:14px;color:var(--faint)}
+.toc a{display:block;margin:9px 0}
+article{min-width:0}
+article>header{border-bottom:1px solid var(--line);padding-bottom:26px;margin-bottom:34px}
+article[data-mechdown] h1{font-size:clamp(2.25rem,4vw,3.1rem);font-weight:720;line-height:1.09;letter-spacing:-.035em;margin:14px 0 20px;text-wrap:balance}
+article[data-mechdown] .mech-abstract{box-shadow:none;background:transparent;border:none;padding:0;max-width:70ch;margin:0;font-size:18px;color:var(--faint);font-style:normal}
+article[data-mechdown] .mech-abstract p{margin:0;line-height:1.6;font-style:normal}
+article[data-mechdown] .mechdown-section{padding:0 0 36px}
+article[data-mechdown] .mechdown-section>h2{margin-left:0;font-size:clamp(26px,3vw,32px);letter-spacing:-.02em}
+article[data-mechdown] .mechdown-section>h3{font-size:22px;letter-spacing:-.01em}
+article[data-mechdown] :is(h2,h3){line-height:1.27;scroll-margin-top:26px}
+article[data-mechdown] :is(h2,h3):target{color:var(--gold)}
+article[data-mechdown] p{max-width:75ch;text-wrap:pretty}
+article[data-mechdown] pre{max-width:100%;overflow-x:auto;padding:18px 21px;background:var(--mechdown-code-surface);border-radius:8px;tab-size:2;white-space:pre}
+article[data-mechdown] pre code{font:13px/1.68 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:inherit;word-break:normal}
+article[data-mechdown] figure{margin:20px 0;max-width:100%}
+article[data-mechdown] figure.mech-code-block>pre{margin:0;box-shadow:none;border:0;padding:8px 14px}
+article[data-mechdown] .mech-table{font-size:15px;width:100%;margin-block:20px}
+article[data-mechdown] .mech-inline-code{overflow-wrap:anywhere}
+@media (max-width:820px){
+  main{display:flex;flex-direction:column;gap:26px;padding-top:22px}
+  .banner{gap:6px 16px}.banner strong{width:100%}
+  .toc{position:static;max-height:none;width:100%;border-bottom:1px solid var(--line);padding-bottom:14px}
+  .toc-title{margin:0 0 10px}.toc>ul{display:flex;flex-wrap:wrap;gap:6px 18px}.toc>ul>li,.toc a{margin:0}.toc-sub{display:none}
+  article{width:100%}article[data-mechdown] .mech-table{display:block;overflow-x:auto}
+}
+@media print{main{display:block}.banner,.toc{display:none}article[data-mechdown] pre{white-space:pre-wrap;overflow-wrap:anywhere}}
+</style>
+</head>
+<body>
+<nav class="banner" aria-label="Library modules"><strong>Mech<span>Standard library</span></strong><a href="graph.html">Graphs</a><a href="edge-index.html">Edge index</a><a href="a-star.html">Weighted A*</a><a href="product.html">Product search</a><a href="reduce.html" aria-current="page">Reductions</a></nav>
+<main>
+<nav class='toc mech-toc' aria-label='Table of contents'><div class='toc-title'>Contents</div><ul><li><a href='#1'>Reducing a collection</a></li><li><a href='#2'>Implementation</a><ul class='toc-sub'><li><a href='#2.1'>Combine two values</a></li><li><a href='#2.2'>Fold from the identity</a></li></ul></li></ul></nav>
+<article data-mechdown>
+<header><div class="path">reduce</div><h1>Unsigned integer reductions</h1><aside class='mech-abstract'><p>Reduce every entry of an unsigned integer sequence or matrix to one value. Each operation folds the input from its identity, so an empty input also has a defined result.</p></aside></header>
+<section class='mechdown-section mechdown-titled-section'><h2 class='mech-subtitle' id='1'>Reducing a collection</h2><figure class='mech-code-block' data-mech-source><pre><code>+&gt; reduce/*
+
+values&lt;[u64]&gt; := [3 1 4]
+lo := minimum(values)
+hi := maximum(values)
+total := product(values)
+</code></pre></figure><table class='mech-table'><thead><tr><th class='mech-table-cell mech-align-left'>Operation </th><th class='mech-table-cell mech-align-right'>Result for <code class='mech-inline-code'>[3 1 4]</code> </th><th class='mech-table-cell mech-align-right'>Empty input </th></tr></thead><tbody><tr><td class='mech-table-cell mech-align-left'><code class='mech-inline-code'>minimum</code> </td><td class='mech-table-cell mech-align-right'>1 </td><td class='mech-table-cell mech-align-right'>18,446,744,073,709,551,615 </td></tr><tr><td class='mech-table-cell mech-align-left'><code class='mech-inline-code'>maximum</code> </td><td class='mech-table-cell mech-align-right'>4 </td><td class='mech-table-cell mech-align-right'>0 </td></tr><tr><td class='mech-table-cell mech-align-left'><code class='mech-inline-code'>product</code> </td><td class='mech-table-cell mech-align-right'>12 </td><td class='mech-table-cell mech-align-right'>1 </td></tr></tbody></table></section><section class='mechdown-section mechdown-titled-section'><h2 class='mech-subtitle' id='2'>Implementation</h2><h3 class='mech-subtitle' id='2.1'>Combine two values</h3><pre class='mech-code' data-mech-source><code>larger(a&lt;u64&gt;, b&lt;u64&gt;) =&gt; &lt;u64&gt; := (<span class='mech-var-name' data-mech-var-name='a'>a</span> &gt; <span class='mech-var-name' data-mech-var-name='b'>b</span>)? | true =&gt; <span class='mech-var-name' data-mech-var-name='a'>a</span> | * =&gt; <span class='mech-var-name' data-mech-var-name='b'>b</span>.
+  smaller(a&lt;u64&gt;, b&lt;u64&gt;) =&gt; &lt;u64&gt; := (<span class='mech-var-name' data-mech-var-name='a'>a</span> &lt; <span class='mech-var-name' data-mech-var-name='b'>b</span>)? | true =&gt; <span class='mech-var-name' data-mech-var-name='a'>a</span> | * =&gt; <span class='mech-var-name' data-mech-var-name='b'>b</span>.
+  multiply(a&lt;u64&gt;, b&lt;u64&gt;) =&gt; &lt;u64&gt; := <span class='mech-var-name' data-mech-var-name='a'>a</span> * <span class='mech-var-name' data-mech-var-name='b'>b</span>.
+
+</code></pre><h3 class='mech-subtitle' id='2.2'>Fold from the identity</h3><p>Each initial value leaves the first entry unchanged. For <code class='mech-inline-code'>minimum</code>, the identity is the largest value a <code class='mech-inline-code'>u64</code> can hold.</p><pre class='mech-code' data-mech-source><code>  maximum(values&lt;[u64]&gt;) =&gt; &lt;u64&gt; := <span class='mech-var-name' data-mech-var-name='values'>values</span>_fold(<span class='mech-number'>0</span>,<span class='mech-var-name' data-mech-var-name='larger'>larger</span>).
+  minimum(values&lt;[u64]&gt;) =&gt; &lt;u64&gt; := <span class='mech-var-name' data-mech-var-name='values'>values</span>_fold(<span class='mech-number'>18_446_744_073_709_551_615u64</span>,<span class='mech-var-name' data-mech-var-name='smaller'>smaller</span>).
+  product(values&lt;[u64]&gt;) =&gt; &lt;u64&gt; := <span class='mech-var-name' data-mech-var-name='values'>values</span>_fold(<span class='mech-number'>1</span>,<span class='mech-var-name' data-mech-var-name='multiply'>multiply</span>).
+
+  &lt;+ maximum
+  &lt;+ minimum
+  &lt;+ product
+</code></pre></section>
+</article>
+</main>
+</body>
+</html>

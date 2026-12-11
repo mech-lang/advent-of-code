@@ -10,7 +10,7 @@ The collected days contain **997 single-language posts across 93 languages**.
 | --- | ---: | ---: | ---: | ---: |
 | [1](day-01/README.md) | 330 | 82 | 314 | 69 |
 | [2](day-02/README.md) | 372 | 83 | 367 | — |
-| [3](day-03/README.md) | 295 | 77 | 290 | — |
+| [3](day-03/README.md) | 295 | 77 | 295 | — |
 
 ## Collection and measurement
 

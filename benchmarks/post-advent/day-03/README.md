@@ -9,7 +9,7 @@ The archive contains **454 comments**, including **305 top-level posts** and **1
 | Language | Tagged posts | Posts with source | Files and snippets |
 | --- | ---: | ---: | ---: |
 | Python | 73 | 73 | 122 |
-| Rust | 28 | 27 | 37 |
+| Rust | 28 | 28 | 38 |
 | C++ | 14 | 14 | 15 |
 | C# | 12 | 12 | 18 |
 | Haskell | 11 | 11 | 22 |
@@ -20,8 +20,8 @@ The archive contains **454 comments**, including **305 top-level posts** and **1
 | Kotlin | 6 | 6 | 9 |
 | F# | 5 | 5 | 8 |
 | Julia | 5 | 5 | 27 |
-| Odin | 5 | 4 | 4 |
-| SQL | 5 | 4 | 5 |
+| Odin | 5 | 5 | 6 |
+| SQL | 5 | 5 | 6 |
 | Java | 4 | 4 | 5 |
 | OCaml | 4 | 4 | 4 |
 | Zig | 4 | 4 | 5 |
@@ -30,7 +30,7 @@ The archive contains **454 comments**, including **305 top-level posts** and **1
 | Common Lisp | 3 | 3 | 4 |
 | Lua | 3 | 3 | 3 |
 | Pascal | 3 | 3 | 4 |
-| Ruby | 3 | 2 | 3 |
+| Ruby | 3 | 3 | 4 |
 | Scala | 3 | 3 | 3 |
 | Uiua | 3 | 3 | 3 |
 | Assembly | 2 | 2 | 4 |
@@ -40,7 +40,7 @@ The archive contains **454 comments**, including **305 top-level posts** and **1
 | Excel | 2 | 2 | 2 |
 | Goal | 2 | 2 | 3 |
 | Lean | 2 | 2 | 6 |
-| m4 | 2 | 1 | 1 |
+| m4 | 2 | 2 | 2 |
 | Mojo | 2 | 2 | 3 |
 | Nim | 2 | 2 | 3 |
 | Perl | 2 | 2 | 11 |
@@ -88,8 +88,8 @@ The archive contains **454 comments**, including **305 top-level posts** and **1
 
 ## Source coverage
 
-Source candidates were recovered for **290/295** eligible posts, yielding **470 files and snippets** in that group. **5** eligible posts have no recovered source yet. Across the full archive, the cache contains **499 files and snippets**, including source recovered from replies.
+Source candidates were recovered for **295/295** eligible posts, yielding **476 files and snippets** in that group. **0** eligible posts have no recovered source yet. Across the full archive, the cache contains **505 files and snippets**, including source recovered from replies.
 
-**210** eligible posts have labels or declarations for both parts. **23** have one part indicated. Each post's part indications and source status appear in the comment ledger. A later validation pass can determine which candidates produce both answers. Each text file has its own nonblank line count. Structured source and binary projects have no line count.
+**215** eligible posts have labels or declarations for both parts. **23** have one part indicated. Each post's part indications and source status appear in the comment ledger. A later validation pass can determine which candidates produce both answers. Each text file has its own nonblank line count. Structured source and binary projects have no line count.
 
 [Comment and exclusion ledger](archived-comments.csv) · [Source file manifest](source-files.csv) · [Sources needing review](source-review.csv) · [Archive inventory](archive-inventory.json)

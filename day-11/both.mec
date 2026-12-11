@@ -1,0 +1,75 @@
+Advent of Code 2026: Day 11
+===========================
++> text/*
++> stats/sum
++> @input := cli/stdin
++> @output := cli/stdout
+===========================
+
+A rule applies `sign * acc + amount` on one or both sides of a cut.
+For `acc > y` the right side starts at `y + 1`, so equality always skips
+the conditional instruction.
+
+  <rule> := <(i64, i64, i64, bool, bool)>
+  <jumps> := <[(i64, i64)]:1,_>
+
+  parse(line<string>) => rule<rule> :=
+    words := line_split
+    args := [n | n<i64> <- words]
+    operands! := words_length? | 5 => args_length == 1 | 9 => args_length == 2 | * => false.
+    sign := (words[4] == "+")? | true => 1i64 | * => -1i64.
+    (cut, left, right) := args?
+      | [*, y], words[8] == "<" => (y, true, false)
+      | [*, y] => (y + 1i64, false, true)
+      | * => (0i64, true, true).
+    rule := (sign, args[1], cut, left, right).
+
+  active(r<rule>, x<i64>) => <bool> := (x < r.3)? | true => r.4 | * => r.5.
+
+Part 1
+------
+
+Run the instructions in order starting at the given item number.
+
+  step(acc<i64>, r<rule>) => <i64> := active(r, acc)? | true => r.1 * acc + r.2 | * => acc.
+
+  rows := [line | line <- lines(@input/text), line_length > 0]
+  program := parse(rows)
+  item := 2026i64
+
+  part-one := program_fold(item, step)
+  @output/line <- part-one<string>
+
+Part 2
+------
+
+Start with one location at every integer. A pair `(p, w)` records a change
+of `w` in the number of ways to reach a value, starting at `p`.
+
+Far to the left and right, the two counts always add up to two. Each end
+of the original number line still maps to one end after every instruction.
+The right count minus the left count is the sum of all jumps. Start at
+their average, one. To get the count immediately before a cut, add half
+the total weight on its left and subtract half the weight on its right.
+
+  before(edges<jumps>, cut<i64>) => <i64> :=
+    1i64 + sum([((p < cut)? | true => w | * => -w) | (p, w) <- edges]) / 2i64.
+
+Split the count at the cut so the two sides can move independently.
+Reflection sends a jump at `p` to `t + 1 - p` and reverses its sign,
+since the jump separates the integers `p - 1` and `p`.
+
+  spread(edges<jumps>, r<rule>) => next<jumps> :=
+    (s, t, cut, left, right) := r
+    offset := (s == 1i64)? | true => t | * => t + 1i64.
+    mass := (left, right)?
+      | (true, true) => 0i64
+      | (true, *) => before(edges, cut)
+      | * => -before(edges, cut).
+    moved := [(active(r, p)? | true => (s * p + offset, s * w) | * => (p, w)) | (p, w) <- edges, w != 0i64]
+    next := [moved (cut, mass) (s * cut + offset, -s * mass)].
+
+  flat<jumps> := []
+  final := program_fold(flat, spread)
+  part-two := before(final, item + 1i64)
+  @output/line <- part-two<string>

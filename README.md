@@ -2,7 +2,7 @@
 
 The `2026` branch contains this year's solutions. Start future years from `main`.
 
-Use the [pinned v0.4 compiler and standard library](https://github.com/mech-lang/mech/tree/8ed06da48bd24fc48f59160cb71000b6f9d68f2d) for Days 1–10. Day 11 also needs thin AOT support for signed integer sequences and patterns. Historical benchmark reports identify the revisions they measured.
+Use the [pinned v0.4 compiler and standard library](https://github.com/mech-lang/mech/tree/8ed06da48bd24fc48f59160cb71000b6f9d68f2d) for Days 1–10. Day 11 also needs the v0.4 compiler changes for signed sequences, patterns, sums and tuple rows. Historical benchmark reports identify the revisions they measured.
 
 | Day | Solutions | Timings and checks |
 | --- | --- | --- |
@@ -16,7 +16,7 @@ Use the [pinned v0.4 compiler and standard library](https://github.com/mech-lang
 | 8 | [Both parts](day-08/both.mec) · [Part 1](day-08/part1.mec) · [Part 2](day-08/part2.mec) | [Day 8](day-08/benchmarks) |
 | 9 | [Both parts](day-09/compact.mec) · [Grid](day-09/grid.mec) · [Map](day-09/map.mec) · [Circuit search](day-09/circuit.mec) | [Verification](day-09/README.md) |
 | 10 | [Both parts](day-10/compact.mec) · [Generic A*](day-10/generic.mec) · [Library guide](day-10/library) | [Execution and compile times](day-10/benchmarks) |
-| 11 | [Part 1](day-11/part1.mec) · [Example](day-11/example.txt) | [Accumulator checks](day-11/verify.py) |
+| 11 | [Both parts](day-11/both.mec) · [Part 1](day-11/part1.mec) · [Example](day-11/example.txt) | [Both parts](day-11/verify-both.py) · [Accumulator checks](day-11/verify.py) |
 
 [All timing reports and raw samples](benchmarks/README.md) · [Posted solution comparisons for Days 1–4](benchmarks/reddit-frontier.md)
 

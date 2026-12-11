@@ -1,0 +1,282 @@
+"""Fetch the public files and pastes referenced by a solution megathread."""
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+from hashlib import sha1
+from html.parser import HTMLParser
+import json
+from pathlib import Path, PurePosixPath
+import re
+from urllib.parse import quote, unquote, urlencode, urljoin, urlsplit, urlunsplit
+from urllib.request import Request, urlopen
+
+from collect import SOURCE_EXT, blocks, is_input
+
+ROOT = Path(__file__).resolve().parent
+SOURCE_LIMIT = 2 * 1024 * 1024
+TREE_LIMIT = 12 * 1024 * 1024
+
+
+class PreformattedText(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.depth = 0
+        self.current = []
+        self.snippets = []
+        self.links = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag == 'pre':
+            self.depth += 1
+        if tag == 'br' and self.depth:
+            self.current.append('\n')
+        if tag == 'a':
+            href = dict(attrs).get('href')
+            if href:
+                self.links.append(href)
+
+    def handle_endtag(self, tag):
+        if tag == 'pre' and self.depth:
+            self.depth -= 1
+            if not self.depth:
+                self.snippets.append(''.join(self.current).strip('\n'))
+                self.current.clear()
+
+    def handle_data(self, data):
+        if self.depth:
+            self.current.append(data)
+
+
+def get(url, limit=SOURCE_LIMIT):
+    request = Request(url, headers={'User-Agent': 'Mozilla/5.0', 'Accept': '*/*'})
+    with urlopen(request, timeout=12) as response:
+        data = response.read(limit + 1)
+        if len(data) > limit:
+            raise ValueError(f'Response exceeds {limit} bytes')
+        return data, response.headers.get_content_type(), response.geturl()
+
+
+def get_json(url, limit=SOURCE_LIMIT):
+    return json.loads(get(url, limit)[0])
+
+
+def text_source(data):
+    text = data.decode('utf-8')
+    chars = text.strip()
+    if not chars or '\0' in chars or chars.startswith('version https://git-lfs.github.com/spec/v1'):
+        raise ValueError('Empty source, binary data or Git LFS pointer')
+    return text
+
+
+def record(link, url, name, data, review=None, blob=False):
+    text = text_source(data)
+    if re.fullmatch(r'[roygbv\s]{20,}', text):
+        raise ValueError('Payload consists of Day 2 puzzle instructions')
+    blob_sha = sha1(f'blob {len(data)}\0'.encode() + data).hexdigest() if blob else None
+    return dict(url=link['url'], origin=link['kind'], name=name, content=text,
+                file_url=url, review=review, blob_sha=blob_sha)
+
+
+def snippets(link, text, url):
+    if urlsplit(url).path.lower().endswith(('.md', '.rst')):
+        candidates = [code for _, code in blocks(text)]
+    else:
+        parser = PreformattedText()
+        parser.feed(text)
+        candidates = parser.snippets
+    results = []
+    for i, code in enumerate(candidates, 1):
+        if not code.strip():
+            continue
+        try:
+            results.append(record(link, url, f'excerpt-{i}.txt', (code.rstrip() + '\n').encode(), 'page excerpt'))
+        except ValueError:
+            continue
+    return results
+
+
+def gh_raw(repo, path):
+    return 'https://raw.githubusercontent.com/' + repo + '/' + quote(path, safe='/@:')
+
+
+def gh_file(link, repo, path):
+    url = gh_raw(repo, path)
+    data, ctype, final_url = get(url)
+    name = PurePosixPath(path).name
+    if ctype == 'text/html' or name.lower().endswith(('.md', '.rst')):
+        result = snippets(link, text_source(data), final_url)
+        if not result:
+            raise ValueError('Document contains no extractable code')
+        return result
+    return [record(link, final_url, name, data, blob=True)]
+
+
+def source_paths(paths, prefix, year, day):
+    corner = re.compile(rf'(?<![a-z0-9])(?:day[-_ ]*|d[-_ ]*|aoc[-_ ]*|puzzle[-_ ]*)?0*{day}(?!\d)', re.I)
+    year_pattern = re.compile(r'(?<!\d)(20\d{2})(?!\d)')
+    scoped = []
+    for path in paths:
+        if prefix and path != prefix and not path.startswith(prefix + '/'):
+            continue
+        file = PurePosixPath(path)
+        if is_input(file.name) or file.stem.lower() in {'input', 'example', 'sample', 'test_input'}:
+            continue
+        if file.suffix.lower().lstrip('.') not in SOURCE_EXT and file.suffix.lower() not in {'.md', '.rs', '.mech', '.mec', '.xlsx', '.yml'}:
+            continue
+        years = {int(value) for value in year_pattern.findall(path)}
+        if years and year not in years:
+            continue
+        parts = file.with_suffix('').parts
+        if not any(corner.search(part) for part in parts):
+            continue
+        scoped.append((bool(years), path))
+    if any(has_year for has_year, _ in scoped):
+        scoped = [(has_year, path) for has_year, path in scoped if has_year]
+    found = [path for _, path in scoped]
+    code = [path for path in found if not path.lower().endswith('.md')]
+    return sorted(code or found)
+
+
+def get_github(link, year, day):
+    u = urlsplit(link['url'])
+    parts = unquote(u.path.strip('/')).split('/')
+    repo = '/'.join(parts[:2])
+    if len(parts) >= 5 and parts[2] == 'blob':
+        if is_input(parts[-1]):
+            raise ValueError('Path names a puzzle input')
+        return gh_file(link, repo, '/'.join(parts[3:]))
+    if len(parts) == 2 or (len(parts) >= 4 and parts[2] == 'tree'):
+        ref, prefix = (parts[3], '/'.join(parts[4:])) if len(parts) >= 4 else ('HEAD', '')
+        url = f'https://api.github.com/repos/{repo}/git/trees/{quote(ref, safe="")}?recursive=1'
+        tree = get_json(url, TREE_LIMIT)
+        paths = [node['path'] for node in tree['tree'] if node['type'] == 'blob']
+        found = source_paths(paths, prefix, year, day)
+        if not found:
+            raise ValueError(f'No Day {day} source file identified in repository tree')
+        results = []
+        for path in found:
+            try:
+                results.extend(gh_file(link, repo, ref + '/' + path))
+            except (OSError, ValueError) as error:
+                results.append(dict(url=link['url'], error=f'{path}: {error}'))
+        if tree.get('truncated'):
+            results.append(dict(url=link['url'], error='GitHub returned a truncated repository tree'))
+        return results
+    if len(parts) >= 4 and parts[2] == 'commit':
+        commit = get_json(f'https://api.github.com/repos/{repo}/commits/{quote(parts[3], safe="")}')
+        paths = source_paths([f['filename'] for f in commit.get('files', []) if f['status'] != 'removed'], '', year, day)
+        if paths:
+            return [entry for path in paths for entry in gh_file(link, repo, parts[3] + '/' + path)]
+    raise ValueError('GitHub link has no source file or identifiable Day solution')
+
+
+def get_gist(link):
+    gist_id = unquote(urlsplit(link['url']).path.strip('/')).split('/')[-1]
+    gist = get_json('https://api.github.com/gists/' + quote(gist_id, safe=''))
+    result = []
+    for name, file in gist['files'].items():
+        if is_input(name):
+            continue
+        data = get(file['raw_url'])[0] if file.get('truncated') else (file.get('content') or '').encode()
+        if data:
+            result.append(record(link, file['raw_url'], name, data))
+    if not result:
+        raise ValueError('Gist has no usable non-input text files')
+    return result
+
+
+def forge_url(u):
+    path = u.path
+    if '/-/blob/' in path:
+        path = path.replace('/-/blob/', '/-/raw/', 1)
+    elif '/src/branch/' in path:
+        path = path.replace('/src/branch/', '/raw/branch/', 1)
+    elif '/src/commit/' in path:
+        path = path.replace('/src/commit/', '/raw/commit/', 1)
+    elif u.hostname == 'git.sr.ht' and '/item/' in path:
+        path = path.replace('/tree/', '/blob/', 1)
+    elif u.hostname == 'repo.or.cz' and '/blob/HEAD:/' in path:
+        path = path.replace('/blob/HEAD:/', '/blob_plain/HEAD:/', 1)
+    return urlunsplit((u.scheme, u.netloc, path, u.query, ''))
+
+
+def gitlab_tree(link, year, day):
+    u = urlsplit(link['url'])
+    project, ref_path = u.path.lstrip('/').split('/-/tree/', 1)
+    ref, _, prefix = ref_path.partition('/')
+    api = urlunsplit((u.scheme, u.netloc, '/api/v4/projects/' + quote(project, safe='') + '/repository/tree',
+                      urlencode({'ref': ref, 'path': prefix, 'per_page': 100, 'recursive': 'true'}), ''))
+    files = get_json(api)
+    candidates = source_paths([f['path'] for f in files if f['type'] == 'blob'], prefix, year, day)
+    if not candidates:
+        raise ValueError(f'No Day {day} source file identified in GitLab directory')
+    result = []
+    for path in candidates:
+        url = f'{u.scheme}://{u.netloc}/{project}/-/raw/{ref}/{quote(path, safe="/")}'
+        data, _, final_url = get(url)
+        result.append(record(link, final_url, PurePosixPath(path).name, data, blob=True))
+    return result
+
+
+def get_page(link):
+    u = urlsplit(link['url'])
+    if u.hostname == 'docs.google.com':
+        raise ValueError('Public spreadsheet formula source needs a separate capture')
+    if u.hostname == 'pastebin.com':
+        url = 'https://pastebin.com/raw/' + u.path.strip('/')
+    elif u.hostname == 'pastey.gg':
+        url = f'{u.scheme}://{u.netloc}/raw/{u.path.strip("/")}'
+    else:
+        url = forge_url(u)
+    data, ctype, final_url = get(url)
+    name = PurePosixPath(unquote(urlsplit(final_url).path)).name or 'source.txt'
+    if is_input(name):
+        raise ValueError('Path names a puzzle input')
+    if ctype != 'text/html':
+        return [record(link, final_url, name, data)]
+    tree = snippets(link, text_source(data), final_url)
+    if tree:
+        return tree
+    raise ValueError('Page contains no extractable code blocks')
+
+
+def fetch(link, year, day):
+    try:
+        category = link['kind']
+        if category in {'github_file', 'github_directory', 'github_repo', 'github_document'}:
+            return get_github(link, year, day)
+        if category == 'gist':
+            return get_gist(link)
+        if category == 'other_forge' and '/-/tree/' in link['url']:
+            return gitlab_tree(link, year, day)
+        return get_page(link)
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        return [dict(url=link['url'], error=str(error))]
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--year', type=int, default=2026)
+    parser.add_argument('--day', type=int, required=True)
+    parser.add_argument('--jobs', type=int, default=8)
+    parser.add_argument('--retry', action='store_true', help='Retry URLs with no usable source')
+    args = parser.parse_args()
+    queue = json.loads((ROOT / 'source-queue.json').read_text())
+    destination = ROOT / 'source-fetch.json'
+    rows = json.loads(destination.read_text()) if destination.exists() else []
+    available = {row['url'] for row in rows if row.get('content')}
+    done = available if args.retry else {row['url'] for row in rows}
+    pending = [link for link in queue if link['url'] not in done]
+    retried_urls = {link['url'] for link in pending}
+    rows = [row for row in rows if row['url'] not in retried_urls]
+    print(f'Fetching {len(pending)} unresolved links', flush=True)
+    with ThreadPoolExecutor(max_workers=args.jobs) as pool:
+        for batch in pool.map(lambda link: fetch(link, args.year, args.day), pending):
+            rows.extend(batch)
+    destination.write_text(json.dumps(rows, ensure_ascii=False) + '\n')
+    successful = {row['url'] for row in rows if row.get('content')}
+    print(f'Links with source: {len(successful)}. Captured files: {sum(bool(row.get("content")) for row in rows)}.')
+    print(f'Links without source: {len({row["url"] for row in rows} - successful)}.')
+
+
+if __name__ == '__main__':
+    main()

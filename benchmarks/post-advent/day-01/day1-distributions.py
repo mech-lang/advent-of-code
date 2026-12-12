@@ -28,7 +28,7 @@ row_height = 26
 left, right, top = 199, 878, 157
 bottom = top + row_height * len(order)
 
-def chart(name, title, axis, measure, passes, unit, *, precision=3):
+def chart(name, title, axis, measure, passes, unit, *, precision=3, relative=True):
     measured = {language: [(value, row) for row in groups[language]
                             if (value := measure(row)) is not None]
                 for language in order}
@@ -41,17 +41,20 @@ def chart(name, title, axis, measure, passes, unit, *, precision=3):
     reference_description = (
         f"shared by {ties} variants" if ties > 1 else f"measured by {leader['author']}"
     )
-    largest = max(value for value, _ in all_observations) / reference
-    domain = .955,max(1.5,largest*1.09)
+    scale = reference if relative else 1
+    largest = max(value for value, _ in all_observations) / scale
+    domain = .955 * (reference / scale),max(1.5,largest*1.09)
     ticks = [1,1.5,2,3,5,10,20,50,100,200,500,1000,2000]
+    if not relative:
+        ticks = [tick for tick in ticks if tick == int(tick)]
     svg = Element("svg", xmlns="http://www.w3.org/2000/svg", width=str(width),
                   height=str(bottom + 109), viewBox=f"0 0 {width} {bottom+109}",
                   role="img", **{"aria-labelledby":"chart-title chart-description"})
     SubElement(svg,"title",id="chart-title").text = title
     SubElement(svg,"desc",id="chart-description").text = (
         f"{total} individual benchmark variants by language on a logarithmic axis. "
-        f"One times equals {reference_text}, {reference_description}. "
-        "The Mech measurement is marked by a diamond."
+        + (f"One times equals {reference_text}, {reference_description}. " if relative else "")
+        + "The Mech measurement is marked by a diamond."
     )
 
     def add(tag, **attributes):
@@ -64,7 +67,7 @@ def chart(name, title, axis, measure, passes, unit, *, precision=3):
 
     def position(value):
         low, high = domain
-        return left + (right-left) * log(value/reference/low) / log(high/low)
+        return left + (right-left) * log(value/scale/low) / log(high/low)
 
     add("rect",x=0,y=0,width=width,height=bottom+109,fill="#ffffff")
     label(title,36,55,31,wordmark,650)
@@ -74,10 +77,11 @@ def chart(name, title, axis, measure, passes, unit, *, precision=3):
     label("One dot per variant",54,124,13,muted)
     add("polygon",points="209,113 215,119 209,125 203,119",fill=highlight)
     label("Mech",221,124,13,muted)
-    identity = leader["language"] if leader["id"] == "local-mech" else f"{leader['author']} · {leader['language']}"
-    if ties > 1:
-        identity = f"{ties} variants"
-    label(f"1× = {reference_text} · {identity}",right,124,13,wordmark,500,"end")
+    if relative:
+        identity = leader["language"] if leader["id"] == "local-mech" else f"{leader['author']} · {leader['language']}"
+        if ties > 1:
+            identity = f"{ties} variants"
+        label(f"1× = {reference_text} · {identity}",right,124,13,wordmark,500,"end")
     label("Language",35,149,12,muted,500)
     label("Variants",180,149,12,muted,500,"end")
 
@@ -89,9 +93,9 @@ def chart(name, title, axis, measure, passes, unit, *, precision=3):
             add("rect",x=29,y=y,width=854,height=row_height,fill="#f5f8fb")
 
     for tick in (value for value in ticks if domain[0] <= value <= domain[1]):
-        x = position(tick * reference)
+        x = position(tick * scale)
         add("line",x1=x,x2=x,y1=top,y2=bottom,stroke="#9fb2bf" if tick==1 else grid,stroke_width=1)
-        label(f"{tick:g}×",x,bottom+22,13,muted,400,"middle")
+        label(f"{tick:g}×" if relative else f"{tick:g}",x,bottom+22,13,muted,400,"middle")
 
     for index, language in enumerate(order):
         y = top + row_height * (index + .5)
@@ -108,9 +112,10 @@ def chart(name, title, axis, measure, passes, unit, *, precision=3):
             assert left <= x <= right,(language,value)
             if language == "Mech":
                 add("polygon",points=f"{x},{y-6} {x+6},{y} {x},{y+6} {x-6},{y}",fill=highlight)
-                ratio_format = ".3f" if precision else ".4g"
-                label(f"{value/reference:{ratio_format}}× · {value:.{precision}f} {unit}",
-                      x+13,y+5,13,wordmark,550)
+                value_text = f"{value:.{precision}f} {unit}"
+                if relative:
+                    value_text = f"{value/reference:.3f}× · {value_text}"
+                label(value_text,x+13,y+5,13,wordmark,550)
                 continue
             offset = min(offsets,key=lambda candidate:sum(
                 max(0,36-(x-other_x)**2-(candidate-other_offset)**2)
@@ -127,7 +132,8 @@ def chart(name, title, axis, measure, passes, unit, *, precision=3):
     label(axis,(left+right)/2,bottom+48,15,ink,500,"middle")
     label(passes,37,bottom+82,13,muted)
     (output/(name+".svg")).write_bytes(tostring(svg,encoding="utf-8"))
-    print(f"{name}: {total} points, {len(order)} rows, 1× = {reference:.6g} {unit}")
+    scale_text = f"1× = {reference:.6g} {unit}" if relative else unit
+    print(f"{name}: {total} points, {len(order)} rows, {scale_text}")
 
 chart("day-01-launch-time","Day 1 launch-to-exit time","Time relative to fastest median (×, log scale)",
       lambda r:r["median_ms"].get("puzzle"),
@@ -140,6 +146,6 @@ def rss(row):
 chart("day-01-peak-memory","Day 1 peak memory","Peak RSS relative to smallest median (×, log scale)",
       rss,f"Median of {study['memory_rounds']} separate peak RSS measurements per variant.","MiB")
 
-chart("day-01-loc","Day 1 lines of code","LOC relative to shortest variant (×, log scale)",
+chart("day-01-loc","Day 1 lines of code","Lines of code (LOC, log scale)",
       lambda row: row["loc"],
-      "Nonblank lines in the published source, including comments and tests.","LOC",precision=0)
+      "Nonblank lines in the published source, including comments and tests.","LOC",precision=0,relative=False)

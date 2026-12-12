@@ -8,7 +8,7 @@ The collected days contain **2,318 tagged submissions across 101 languages**.
 
 | Day | Tagged submissions | Languages | Submissions with source candidates | Timed programs |
 | --- | ---: | ---: | ---: | ---: |
-| [1](day-01/README.md) | 345 | 83 | 328 | 69 |
+| [1](day-01/README.md) | 345 | 83 | 328 | 89 |
 | [2](day-02/README.md) | 382 | 85 | 376 | — |
 | [3](day-03/README.md) | 299 | 77 | 299 | — |
 | [4](day-04/README.md) | 293 | 71 | 292 | — |

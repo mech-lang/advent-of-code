@@ -10,14 +10,16 @@ From this directory, use the published inventory and samples.
 python3 report-expanded.py --timings expanded-timings.json --out /tmp/day-01-report
 ```
 
-The Markdown and CSV counts use explicit tags on top-level comments. Only posts whose tags resolve to one language enter the study. The comment ledger records posts tagged with multiple languages as exclusions. Literal spellings and grouped labels have separate tables.
+The counts use explicit tags on top-level comments. A post can contribute multiple independently written implementations. The shared review ledger associates each implementation with its files and author replies. Keep `submission_reviews.py` and `submission-reviews.json` one directory above the Day 1 scripts.
 
 ## Rerun the programs
 
 1. Copy the collector and runner to a scratch directory with the frozen `archive-tree.json`, `archive-post.json`, and `source-fetch.json` from the local source cache. Run `python3 collect-expanded.py` to reconstruct `sources/`. Match the hashes against the inventory.
 2. Place the normalized public example and your Day 1 puzzle input in `execution/example.txt` and `execution/puzzle.txt`. Use one decimal ID per line. The summary files include fixture hashes.
-3. Make the available compilers and interpreters accessible to the runner. For Rust, put the toolchain's `bin` directory on PATH when Rustup's home-directory shims are unavailable to the subprocess. Set `AOC_DAY1_GHC` and `AOC_DAY1_NIM` to the actual compiler binaries. This run used GHC 9.6.7 and Nim 2.4.2. The local helper directory contains the posted helpers used by individual adapters and the optional Mech control.
+3. Make the available compilers and interpreters accessible to the runner. For Rust, put the toolchain's `bin` directory on PATH when Rustup's home-directory shims are unavailable to the subprocess. Set `AOC_DAY1_GHC` and `AOC_DAY1_NIM` to the actual compiler binaries. This run used GHC 9.6.7, Nim 2.4.2, Go 1.27.5, and .NET SDK 10.0.405. Set `AOC_DAY1_DOTNET` to the SDK's `dotnet` executable for the C# and F# submissions. On macOS, use the compiler binaries and SDK from the same Xcode toolchain. The local helper directory contains the posted helpers used by individual adapters and the optional Mech control.
 4. Run `python3 benchmark-expanded.py --suffix=-new` inside a process sandbox with network access disabled and access limited to the scratch directory and required runtimes. Review the adapter and validation results in `execution/expanded-timings-new.json`.
 5. Pass that file to `report-expanded.py --timings` to regenerate the report for the new run.
 
 The measurement includes one process launch per submitted program or one per separately launched part. Output verification and compilation run outside that window. Every timed run checks both puzzle answers before retaining its sample.
+
+The archived programs and fixture contents stay in the private scratch directory. The published report contains source links, hashes, and measurements. It filters diagnostic text that may quote a submission.

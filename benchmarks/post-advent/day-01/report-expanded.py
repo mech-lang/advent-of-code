@@ -13,6 +13,7 @@ import sys
 
 ROOT=Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT.parent))
+from public_reports import public_bytes, public_record
 from submission_reviews import load_reviews, reviewed_submissions, write_submissions
 
 ACCENT='#126678'
@@ -24,6 +25,9 @@ def csv_file(p,keys,items):
         out=csv.DictWriter(f,fieldnames=keys,extrasaction='ignore')
         out.writeheader()
         out.writerows(items)
+    cleaned = public_bytes(p)
+    if p.read_bytes() != cleaned:
+        p.write_bytes(cleaned)
 
 def t(x,y,s,align='start',css=''):
     return f'<text x="{x:.2f}" y="{y:.2f}" class="{css}" text-anchor="{align}">{escape(str(s))}</text>'
@@ -94,7 +98,7 @@ def main():
     parser.add_argument('--out',type=Path,default=ROOT/'artifacts')
     a=parser.parse_args()
     a.out.mkdir(parents=True,exist_ok=True)
-    inv=json.loads(a.inventory.read_text());timing=json.loads(a.timings.read_text())
+    inv=json.loads(public_bytes(a.inventory));timing=public_record(json.loads(a.timings.read_text()))
     c=inv['coverage']
     by_id={r['id']:r for r in inv['comments']}
     top=[r for r in inv['comments'] if r['top_level']]
@@ -179,8 +183,10 @@ def main():
             status='excluded_after_review'
         elif states['verified']:
             status='verified'
-        elif states['one_answer']:
+        elif any(v.get('verified_part') for v in vs):
             status='one_answer_verified'
+        elif states['one_answer']:
+            status='one_answer_matched_one_fixture'
         elif not r['files']:
             status=r.get('source_state','no_code_in_reply')
         elif vs:
@@ -196,17 +202,30 @@ def main():
             attempted_variants=len(vs),timed_variants=states['verified']))
     csv_file(a.out/'archived-comments.csv',['id','author','parent','top_level','permalink','tag_as_written','languages',
              'files','status','attempted_variants','timed_variants','counted_languages'],post_rows)
+    mech = next((r for r in timed if r['id'] == 'local-mech'), None)
+
+    def puzzle_ratio(row):
+        if mech and row['status'] == 'verified':
+            return median(program / control for program, control in
+                          zip(row['samples_ms']['puzzle'], mech['samples_ms']['puzzle']))
+        return None
+
     arow=[]
-    for r in rows:
+    for r in sorted(rows, key=lambda r: r.get('median_ms', {}).get('puzzle', float('inf'))):
         d=dict(r,files='; '.join(r['files']),example_ms=r.get('median_ms',{}).get('example'),
-               puzzle_ms=r.get('median_ms',{}).get('puzzle'))
+               puzzle_ms=r.get('median_ms',{}).get('puzzle'),
+               followup_comments=' | '.join(r.get('followup_comments', [])),
+               puzzle_vs_mech=puzzle_ratio(r))
+        if d['puzzle_vs_mech'] is not None:
+            d['puzzle_vs_mech'] = round(d['puzzle_vs_mech'], 6)
         if r.get('validation_fixture_overrides'):
             d['fixture_note']=json.dumps(r['validation_fixture_overrides'])
         if 'reason' not in d and r['status']!='verified':
             d['reason']=json.dumps(r.get('validation',{}))
         arow.append(d)
     csv_file(a.out/'expanded-submissions.csv',['id','author','language','variant','permalink','files','status',
-             'loc','bytes','adapter','invocations','verified_part','puzzle_ms','example_ms','fixture_note','reason'],arow)
+             'loc','bytes','adapter','invocations','verified_part','puzzle_ms','example_ms',
+             'puzzle_vs_mech','fixture_note','followup_comments','reason'],arow)
     frequency(a.out/'expanded-languages.svg',ordered,posts,len(ordered))
     scatter(a.out/'expanded-loc-vs-speed.svg',timed)
     missing=c['live_observed_count']-c['archived_comments']
@@ -216,14 +235,20 @@ def main():
     ids={r['id'] for r in timed_community}
     codes={r['language'] for r in timed_community}
     winner=min(timed_community,key=launch)
-    mech=next((r for r in timed if r['id']=='local-mech'),None)
     slowest=max(timed,key=launch)
     shortest=min(timed,key=lambda r:(r['loc'],r['bytes']))
     h=grouped['Haskell']
     attempts=[r for r in rows if r['id']!='local-mech']
     partial=sum(r['top_level'] and r['status']=='one_answer_verified' for r in post_rows)
     variant_states=Counter(r['status'] for r in attempts)
+    attempted = {(r['id'], r['language']) for r in attempts}
+    verified = {(r['id'], r['language']) for r in timed_community}
+    unattempted = Counter(g['language'] for g in submissions
+                          if g['files'] and (g['post']['id'], g['language']) not in attempted)
+    puzzle = timing['inputs']['puzzle']
     info=f"""# Day 1 community benchmark
+
+**{len(timed_community)} community variants** across **{len(codes)} languages** passed both answer checks and were timed, along with Mech thin AOT. The shared puzzle input contained **{puzzle['count']:,} IDs**. [All timings](#all-timed-variants) · [LOC vs. speed](expanded-loc-vs-speed.svg) · [Raw samples](expanded-timings.json)
 
 The archive contains **{c['archived_comments']} comments** from the Day 1 megathread, including **{c['top_level']} top-level comments** and **{c['replies']} replies**. Its newest comment was created on {latest} UTC. The live count reported by the user was **{c['live_observed_count']}**, a gap of **{missing} comments**. The archive exposes no more collapsed branches, and direct access to the full live listing returned HTTP 403 during collection. [Day 1 megathread]({inv['thread']}) · [Arctic Shift archive]({inv['archive']})
 
@@ -243,7 +268,7 @@ The archive contains **{c['archived_comments']} comments** from the Day 1 megath
 
 Downloaded code or extracted snippets are available for **{code}/{len(top)} top-level comments**. The local source cache contains **{c['source_files']} files and snippets** across top-level comments and replies. A single program may use several files. A source candidate can also be a partial solution or an excerpt.
 
-The runner checked **{len(attempts)} tagged candidates or assembled variants** and timed **{len(timed_community)} variants from {len(ids)} comment IDs in {len(codes)} languages**, plus the separate Mech comparison. **{len(h)} Haskell entries** validated both parts and were timed. The archive inventory records the source or the specific collection failure for all {c['top_level']} top-level comments.
+The runner attempted **{len(attempts)} variants** from **{len(attempted)} of {sum(source.values())} submissions with source candidates**. The timed variants represent **{len(verified)} submitted implementations** from **{len(ids)} distinct posts**. The archive inventory records source links and collection failures for all {c['top_level']} top-level comments.
 
 | Result among attempted variants | Count |
 | --- | ---: |
@@ -251,7 +276,7 @@ The runner checked **{len(attempts)} tagged candidates or assembled variants** a
     for status,n in variant_states.most_common():
         info+=f'| {status.replace("_"," ")} | {n} |\n'
     info+=f"""
-**{partial} top-level posts** had exactly one part independently verified and no timed two-part variant. Two separately published, verified parts can enter as one variant with both invocation times counted. Sources that need a missing runtime, a private helper, or further porting remain in the ledger.
+**{partial} top-level posts** had exactly one part independently verified and no timed two-part variant. Two separately published, verified parts can enter as one variant with both invocation times counted. **{sum(unattempted.values())} submissions with source candidates** are still awaiting a runner, source adapter, or supporting files. They remain in the coverage ledger.
 
 [Submission ledger](submission-ledger.csv) · [All archived comments](archived-comments.csv) · [Source and link inventory](archive-inventory.json) · [Variant and exclusion ledger](expanded-submissions.csv)
 
@@ -261,7 +286,7 @@ The runner checked **{len(attempts)} tagged candidates or assembled variants** a
 | --- | --- |
 | Fastest community variant by median | {winner['author']} ({winner['language']}) · {launch(winner):.3f} ms |
 | Slowest by median | {slowest['author']} ({slowest['language']}) · {launch(slowest):.3f} ms |
-| Smallest verified | {shortest['author']} ({shortest['language']}) · {shortest['loc']} nonblank lines |
+| Smallest verified | {shortest['author']} ({shortest['language']}) · {shortest['loc']} nonblank line{'s' if shortest['loc'] != 1 else ''} |
 | Median across timed variants | {median(launch(r) for r in timed):.3f} ms · {median(r['loc'] for r in timed):g} nonblank lines |
 | Mean across timed variants | {mean(launch(r) for r in timed):.3f} ms · {mean(r['loc'] for r in timed):.2f} nonblank lines |
 """
@@ -271,14 +296,29 @@ The runner checked **{len(attempts)} tagged candidates or assembled variants** a
         hs_min=min(h,key=launch)
         info+=f"| Fastest Haskell median | {hs_min['author']} · {launch(hs_min):.3f} ms |\n"
     info+=f"""
-The main task is frequency aggregation and rank selection. Startup, input handling, and whether an entry launches twice can dominate the launch times. LOC counts nonblank lines in the original files assigned to the variant, including any comments or tests in those files. Adapter lines are excluded. The measured host was {timing['host']}. Each timed input has {timing['rounds']} shuffled samples after two warmups with both outputs checked. The timer includes process launch, input and output, and a blocking wait for child exit. A separate deadline bounds each launch. The Bash and Shell submissions in the timing table used `/bin/sh` on this host. Compilation is outside the time window.
+LOC counts nonblank lines in the variant’s original files, including comments and tests, with adapter lines excluded. The measured host was {timing['host']}. Each timed input has {timing['rounds']} shuffled samples after two warmups with both outputs checked. The timer includes process launch, input and output, and a blocking wait for child exit. A separate deadline bounds each launch. Compilation is outside the time window. The puzzle ratios are medians of per-round ratios to Mech. A ratio above 1× means a longer launch-to-exit time.
 
 [LOC vs. speed](expanded-loc-vs-speed.svg) · [Raw samples and validation](expanded-timings.json) · [Collector](collect-expanded.py) · [Benchmark runner](benchmark-expanded.py) · [Reproduction notes](reproduce-expanded.md)
 
 [43-post pilot report](pilot-43.md) · [Paired Mech vs. Nim](nim-parity.md)
+
+## All timed variants
+
+Rows are sorted by the median on the shared puzzle input. A dash in the example column marks a fixed-width parser that was verified against a three-digit example. Its puzzle timing uses the shared input.
+
+| Language | Submission | Variant | LOC | Example ms | Puzzle ms | Puzzle vs. Mech |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
 """
+    for r in sorted(timed, key=launch):
+        author = r['author']
+        link = r['permalink'] or '../../../day-01/both.mec'
+        label = r['variant'].replace('|', '&#124;').replace('`', '&#96;')
+        ratio = puzzle_ratio(r)
+        ratio_text = f'{ratio:.3f}×' if ratio is not None else '—'
+        info += (f"| {r['language']} | [{author}]({link}) | {label} | {r['loc']} | "
+                 f"{fm(r['median_ms'].get('example'))} | {fm(launch(r))} | {ratio_text} |\n")
     (a.out/'README.md').write_text(info)
-    (a.out/'archive-inventory.json').write_bytes(a.inventory.read_bytes())
+    (a.out/'archive-inventory.json').write_bytes(public_bytes(a.inventory))
     print('coverage', c)
     print('tag groups',len(tagged),'literal tags',len(literal),'timed community',len(timed_community),'unique comment ids',len(ids),'languages',len(codes),'Haskell',len(h))
     print('Haskell medians',[(r['author'],r['median_ms']['puzzle']) for r in h])

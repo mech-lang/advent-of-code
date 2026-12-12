@@ -11,29 +11,35 @@ from time import perf_counter_ns
 import argparse, ast, json, os, re, resource, shutil, signal, sys
 
 BASE=Path(__file__).resolve().parent
+sys.path.insert(0, str(BASE.parent))
+from submission_reviews import load_reviews, reviewed_submissions
 WORK=BASE/'execution'
 SOURCE=BASE/'sources'
 SUPPORTED={
  'Python':{'py'}, 'JavaScript':{'js','mjs','cjs'}, 'TypeScript':{'ts','mts','cts'},
  'Rust':{'rs'}, 'C':{'c'}, 'C++':{'cpp','cxx','cc'}, 'Bash':{'sh'}, 'Shell':{'sh'},
- 'Lua':{'lua'}, 'Perl':{'pl'}, 'Ruby':{'rb'}, 'Julia':{'jl'}, 'Swift':{'swift'},
+ 'Lua':{'lua'}, 'Perl':{'pl','sh'}, 'Ruby':{'rb'}, 'Julia':{'jl'}, 'Swift':{'swift'},
  'Fortran':{'f','f90','f95'}, 'SQL':{'sql'}, 'Nim':{'nim'}, 'Haskell':{'hs'},
+ 'awk':{'awk','sh'}, 'dc':{'dc','sh'}, 'Go':{'go'}, 'C#':{'cs'}, 'F#':{'fs','fsx'},
 }
 RUNNERS={
   'Python':[sys.executable], 'JavaScript':['node'], 'TypeScript':['node'],
   'Bash':['/bin/sh'], 'Shell':['/bin/sh'],'Lua':['lua'],'Perl':['/usr/bin/perl','-E'],
+  'awk':['/usr/bin/awk','-f'], 'dc':['/bin/sh'],
   'Ruby':['/usr/bin/ruby'],'Julia':['julia','--startup-file=no','--history-file=no'],
 }
 COMPILED={
  'Rust':['rustc','--edition=2024','-O','-C','target-cpu=native'],
- 'C':['/usr/bin/clang','-O3','-std=gnu17','-mcpu=apple-m1'],
- 'C++':['/usr/bin/clang++','-O3','-std=c++23','-mcpu=apple-m1'],
+ 'C':['clang','-O3','-std=gnu17','-mcpu=apple-m1'],
+ 'C++':['clang++','-O3','-std=c++2b','-mcpu=apple-m1'],
  'Swift':['swiftc','-O'],'Fortran':['gfortran','-O3'],
+ 'Go':['go','build','-buildvcs=false'],
 }
 SAFE_MODULES=set('collections math sys os re pathlib time functools itertools operator typing dataclasses array heapq argparse fileinput string io statistics pprint bisect json enum copy inspect numbers fractions decimal textwrap'.split())
 PART_RE=re.compile(r'(?:part[-_ ]*|(?:^|[-_.])(?:pt|p|q))(1|2|one|two)(?:$|[-_.])',re.I)
 DANGEROUS=re.compile(r'(?i)\b(?:curl|wget|password|session[_ ]?cookie|sudo|chmod|ssh|keychain|nsworkspace|dlopen|loadlibrary|ptrace|socket|requests|subprocess|os\.system|rm\s+-rf)\b')
 GHC=Path(os.environ.get('AOC_DAY1_GHC',str(BASE/'toolchains'/'ghc'/'bin'/'ghc')))
+DOTNET=Path(os.environ['AOC_DAY1_DOTNET']).resolve() if 'AOC_DAY1_DOTNET' in os.environ else None
 NIM=Path(os.environ.get('AOC_DAY1_NIM') or shutil.which('nim') or BASE/'toolchains'/'nim'/'bin'/'nim')
 
 def answer(data):
@@ -48,7 +54,7 @@ def output_values(s):
     s=re.sub(r'\x1b\[[0-9;]*m','',s)
     for line in s.splitlines():
         line=line.strip()
-        m=re.fullmatch(r'(?:(?:solution for |the answer to (?:the )?)?part[ _-]*|p|ans(?:wer)?[ _-]*)([12])\s*(?:answer\s*)?(?:[:=]|is)\s*(\d+)',line,re.I)
+        m=re.fullmatch(r'(?:(?:solution for |(?:final )?answer (?:to (?:the )?)?)?part[ _-]*|p|ans(?:wer)?[ _-]*)([12])\s*(?:answer\s*)?(?:[:=]|is)\s*(\d+)',line,re.I)
         if m:
             labelled[int(m[1])]=m[2]
             continue
@@ -99,6 +105,11 @@ def candidate_groups(row,lang):
     # Links to Part 1 and Part 2 can be separate files in one submission.
     first=[f for f in files if part_number(f)==1]
     second=[f for f in files if part_number(f)==2]
+    if lang == 'F#' and row['author'] == 'POGtastic':
+        module = [f for f in files if f['file'].endswith('github-Library.fs')]
+        solver = [f for f in files if f['file'].endswith('github-Program.fs')]
+        if module and solver:
+            return [('posted solver and Prelude module', module + solver)]
     if len(first)==len(second)==1:
         return [('paired source files',first+second)]
     if row['author']=='Ok-Builder-2348':
@@ -139,10 +150,18 @@ def setup(paths,payload):
         p.write_bytes(payload)
 
 def env_for(w):
-    return dict(PATH=os.environ['PATH'], TMPDIR=str(w),
-                LC_ALL='C', PYTHONDONTWRITEBYTECODE='1',
-                CLANG_MODULE_CACHE_PATH=str(WORK/'clang-cache'),
-                JULIA_DEPOT_PATH=str(WORK/'julia-depot'))
+    env = dict(PATH=os.environ['PATH'], TMPDIR=str(w),
+               LC_ALL='C', PYTHONDONTWRITEBYTECODE='1',
+               CLANG_MODULE_CACHE_PATH=str(WORK/'clang-cache'),
+               JULIA_DEPOT_PATH=str(WORK/'julia-depot'),
+               GOCACHE=str(WORK/'go-cache'), GOPATH=str(WORK/'go-workspace'),
+               GOPROXY='off', GOTOOLCHAIN='local', GOENV='off', GOTELEMETRY='off',
+               DOTNET_CLI_HOME=str(WORK/'dotnet-home'), DOTNET_CLI_TELEMETRY_OPTOUT='1',
+               DOTNET_SKIP_FIRST_TIME_EXPERIENCE='1', DOTNET_EnableDiagnostics='0')
+    for name in ('DEVELOPER_DIR', 'SDKROOT'):
+        if name in os.environ:
+            env[name] = os.environ[name]
+    return env
 
 class LaunchTimeout(Exception):
     """The blocking launch exceeded its deadline."""
@@ -294,6 +313,10 @@ def fallback_boilerplate(w,row,lang,files):
     if len(files)!=1:
         return None
     author=row['author']; f=files[0]; source=(SOURCE/f['file']).read_text()
+    if lang=='Perl' and author=='musifter':
+        checked_source=safely_read(f,lang)
+        put(w,'solver.pl','use feature "say"; use List::Util "product";\n'+checked_source)
+        return [['/usr/bin/perl','solver.pl']],'Import the standard product function and enable say',set()
     if lang=='Python' and author=='Wayoshi' and 'from aocd.models import Puzzle' in source:
         io='import sys\nclass Puzzle:\n    def __init__(self, **kw): self.input_data=sys.stdin.read().rstrip("\\n")'
         put(w,'solve.py',source.replace('from aocd.models import Puzzle',io)+'\nprint(part1)\nprint(part2)\n')
@@ -345,7 +368,7 @@ def fallback_boilerplate(w,row,lang,files):
         return [['node','wrapper.mjs']],'Supply Deno file and argument APIs through Node',{'input.txt'}
     if lang=='Lua' and author=='glebusharick':
         put(w,'solver.lua',source+'\nlocal d = read_input("input.txt")\nprint(part1(d))\nprint(part2(d))\n')
-        return [['lua','solver.lua']],'Call the posted read and two solution functions',{'input.txt'}
+        return [['lua','solver.lua']],'Call the posted read and two solution functions',filenames([source])
     if lang=='Swift' and author=='Gryphon-63':
         # The original submission uses ~/Source Code/.../input.txt.
         # Prefer an I/O adapter only if that literal is still present.
@@ -368,10 +391,99 @@ def fallback_boilerplate(w,row,lang,files):
         return [['./runner']],'Upstream common module and stdin entry point',set()
     return None
 
+
+def dotnet_runner(w, row, lang, files):
+    if not DOTNET or not DOTNET.is_file():
+        raise FileNotFoundError('Set AOC_DAY1_DOTNET to an installed dotnet host')
+    root = DOTNET.parent
+    sdk = sorted((root / 'sdk').iterdir())[-1]
+    profile = sorted((root / 'packs/Microsoft.NETCore.App.Ref').iterdir())[-1]
+    refs = next((profile / 'ref').glob('net*'))
+    tfm = refs.name
+    framework = sorted((root / 'shared/Microsoft.NETCore.App').iterdir())[-1].name
+    runtime = json.dumps({'runtimeOptions': {'tfm': tfm, 'framework': {
+        'name': 'Microsoft.NETCore.App', 'version': framework}}})
+    src = [safely_read(f, lang) for f in files]
+    names = filenames(src)
+    commands = []
+    author = row['author']
+    if lang == 'F#':
+        tool = sdk / 'FSharp'
+        code = '\n'.join(src)
+        if author == 'POGtastic':
+            paths = [put(w, name, text) for name, text in zip(('Prelude.fs', 'Program.fs'), src)]
+            args = ['input.txt']
+            note = 'Use the published Prelude and pass the local input path'
+        elif author == 'r_so9':
+            code = 'let input = System.IO.File.ReadLines("input.txt")\n' + code
+            code += '\nprintfn "%d\\n%d" part1 part2\n'
+            paths = [put(w, 'Program.fs', code)]
+            args = []
+            note = 'Bind the input lines and print the published values'
+        elif author in {'lboshuizen', 'rumkuhgel'} and code.lstrip().startswith(('module', '///')):
+            if author == 'lboshuizen':
+                code = re.sub(r'(?m)^let Solve:.*\n?', '', code)
+                body = ('let data = Day01.parse input\n'
+                        'printfn "%d\\n%d" (Day01.part1 data) (Day01.part2 data)\n')
+            else:
+                code = code.split('let run () =')[0]
+                body = 'printfn "%d\\n%d" (Day01.part1 input) (Day01.part2 input)\n'
+            main = 'let input = System.IO.File.ReadAllLines("input.txt")\n' + body
+            paths = [put(w, 'Day01.fs', code), put(w, 'Program.fs', main)]
+            args = []
+            note = 'Call both posted implementations with local input and print the answers'
+        else:
+            raise ValueError('F# source needs an entry point or its upstream helpers')
+        checked([str(DOTNET), str(tool/'fsc.dll'), '--targetprofile:netcore', '--optimize+',
+                 '--out:solver.dll', *map(str, paths)], w, timeout=45)
+        shutil.copyfile(tool/'FSharp.Core.dll', w/'FSharp.Core.dll')
+        put(w, 'solver.runtimeconfig.json', runtime)
+        return [[str(DOTNET), 'solver.dll', *args]], note, names
+
+    put(w, 'GlobalUsings.cs', 'global using System;\nglobal using System.IO;\n'
+        'global using System.Linq;\nglobal using System.Collections.Generic;\n')
+    wrappers = {
+        'Xeekatar': (
+            'namespace Puzzles.advent_2026; public abstract class Puzzle(string path) {'
+            ' public string[] Lines => File.ReadAllLines(path);'
+            ' public abstract long Part1(); public abstract long Part2(); }',
+            'var d=new Puzzles.advent_2026.Day1("input.txt"); Console.WriteLine(d.Part1()); Console.WriteLine(d.Part2());'),
+        'heijp06': ('', 'var d=new Src.Puzzle(System.Collections.Immutable.ImmutableList.CreateRange(File.ReadLines("input.txt")));'
+            ' Console.WriteLine(d.Part1()); Console.WriteLine(d.Part2());'),
+        'Lindi-CSO': ('namespace AdvenOfCode.Contracts; public interface IPuzzleSolver<T> {}',
+            'var p=new AoC_2026.Day01(); Console.WriteLine(p.SolvePart1("input.txt")); Console.WriteLine(p.SolvePart2("input.txt"));'),
+        'ktwrd': ('namespace AdventOfCode.Y2026; public interface IDayHandler {}'
+            ' public sealed class AdventAttribute(int year, int day) : Attribute {}',
+            'new AdventOfCode.Y2026.Day1().Run(File.ReadAllLines("input.txt"),out var a,out var b);'
+            ' Console.WriteLine(a); Console.WriteLine(b);'),
+        'Outrageous72': ('', 'Aoc2026.Day1();'),
+        'ushahids': ('namespace AdventOfCode.Days.Day01; public interface ISolver {}',
+            'var s=File.ReadAllText("input.txt").TrimEnd(); var p=new AdventOfCode.Days.Day01.Day01();'
+            ' Console.WriteLine(p.PartOne(s)); Console.WriteLine(p.PartTwo(s));'),
+    }
+    for i, code in enumerate(src, 1):
+        target = f'solver{i}'
+        sources = ['GlobalUsings.cs', put(w, f'Program{i}.cs', code)]
+        names |= {'input.txt'}
+        if author in wrappers and (author!='Outrageous72' or 'static partial class' in code):
+            shim, entry = wrappers[author]
+            if shim:
+                sources.append(put(w, f'Framework{i}.cs', shim))
+            sources.append(put(w, f'Main{i}.cs', entry))
+        checked([str(DOTNET), str(sdk/'Roslyn/bincore/csc.dll'), '-nologo', '-nostdlib',
+                 '-optimize+', '-langversion:latest', '-out:'+target+'.dll',
+                 *('-r:'+str(ref) for ref in sorted(refs.glob('*.dll'))),
+                 *map(str,sources)], w, timeout=45)
+        put(w, target+'.runtimeconfig.json', runtime)
+        commands.append([str(DOTNET), target+'.dll'])
+    return commands, 'Compile in Release mode with SDK imports and any needed entry point', names
+
 def prepare(w,row,lang,files):
     special=fallback_boilerplate(w,row,lang,files)
     if special:
         return special
+    if lang in {'C#', 'F#'}:
+        return dotnet_runner(w, row, lang, files)
     if lang=='Haskell':
         if not GHC.exists():
             raise FileNotFoundError('GHC')
@@ -394,7 +506,12 @@ def prepare(w,row,lang,files):
             else:
                 out=f'program{index}{ext}'
                 put(w,out,source)
-                command=RUNNERS[lang]+[out]
+                if lang == 'awk' and ext == '.sh':
+                    command = ['/bin/sh', out]
+                elif lang == 'Bash' and source.startswith(('#!/bin/bash', '#!/usr/bin/env bash')):
+                    command = ['/bin/bash', out]
+                else:
+                    command = RUNNERS[lang] + [out]
                 if lang=='Julia' and 'ARGS[1]' in source:
                     command.append('input.txt')
                     notes.append('Pass local file as ARGS[1]')
@@ -424,7 +541,11 @@ def prepare(w,row,lang,files):
             # An #include local file, embed, or hardcoded literal remains a compile or verification failure.
             put(w,out,source)
             target=f'solver{index}'
-            checked(COMPILED[lang]+[out,'-o',target],w)
+            compiler = COMPILED[lang]
+            if lang == 'Go':
+                checked(compiler + ['-o', target, out], w, timeout=75)
+            else:
+                checked(compiler + [out, '-o', target], w)
             commands.append(['./'+target])
         elif lang=='Nim':
             if not NIM.exists():
@@ -437,7 +558,14 @@ def prepare(w,row,lang,files):
             checked([str(NIM),'c','-d:release','--hints:off','--nimcache:'+str(w/'nimcache'),'-o:'+target,out],w,timeout=50)
             commands.append(['./'+target])
         elif lang=='SQL':
-            raise ValueError('SQL entries need a declared engine, schema and import adapter')
+            if row['author'] != 'siddfinch' or not re.search(r'(?m)^\.import\s+input\.txt\s+\w+\s*$', source):
+                raise ValueError('SQL entry needs its declared engine, schema and import adapter')
+            # Route explanatory result sets away from stdout and keep both answer queries.
+            source = re.sub(r'(?m)^\.headers\s+on\s*$', '.once /dev/null', source)
+            source = source.replace('-- three least common IDs', '.once /dev/null\n-- three least common IDs')
+            put(w, 'solver.sql', source)
+            commands.append(['/usr/bin/sqlite3', '-bail', ':memory:', '.read solver.sql'])
+            notes.append('SQLite with the posted local CSV import and answer queries')
     return commands,'; '.join(dict.fromkeys(notes)) or 'Original source, common fixture path or stdin',paths
 
 def execute(commands,w,payload,with_arg=False,measure=False):
@@ -452,23 +580,24 @@ def execute(commands,w,payload,with_arg=False,measure=False):
     return tuple(values),ms
 
 def variants(data):
-    for r in data['comments']:
-        if r['classification']!='tagged_submission' or len(r['languages'])!=1:
+    for group in reviewed_submissions(data['comments'], load_reviews()):
+        language = group['language']
+        files = group['files']
+        if language not in SUPPORTED or not files:
             continue
-        if not r['files']:
-            continue
-        for l in r['languages']:
-            if l not in SUPPORTED:
-                continue
-            gs=haskell_variants(r) if l=='Haskell' else candidate_groups(r,l)
-            for var,fs in gs:
-                yield r,l,var,fs
+        row = dict(group['post'], files=files, replies=group['replies'])
+        candidates = haskell_variants(row) if language == 'Haskell' else candidate_groups(row, language)
+        for variant, selected in candidates:
+            if all((SOURCE / f['file']).is_file() for f in selected):
+                yield row, language, variant, selected
+
 
 def verify_job(task,inputs,wants):
     index,row,language,variant,files=task
     r=dict(id=row['id'],author=row['author'],language=language,variant=variant,
            permalink=row['permalink'],files=[f['file'] for f in files],
-           loc=sum(f['nonblank_loc'] for f in files),bytes=sum(f['bytes'] for f in files))
+           loc=sum(f['nonblank_loc'] for f in files),bytes=sum(f['bytes'] for f in files),
+           followup_comments=row['replies'])
     w=WORK/f'program-{index:03}'
     w.mkdir(exist_ok=True)
     try:
@@ -492,10 +621,21 @@ def verify_job(task,inputs,wants):
                 assert all(len(line)==3 and line.isdigit() for line in payload.splitlines())
             setup(paths,payload)
             try:
-                seen,_=execute(cmds,w,payload,use_arg)
-                if seen!=wants[name] and name=='example' and any('argv' in (SOURCE/f['file']).read_text() for f in files):
-                    seen,_=execute(cmds,w,payload,True)
-                    use_arg=True
+                if name == 'example':
+                    requires_path = any(re.search(r'\b(?:argv|std::env::args|os\.Args|ARGS)\b',
+                                                  (SOURCE / f['file']).read_text()) for f in files)
+                    try:
+                        seen, _ = execute(cmds, w, payload)
+                    except RuntimeError:
+                        if not requires_path:
+                            raise
+                        seen, _ = execute(cmds, w, payload, True)
+                        use_arg = True
+                    if not use_arg and not seen and requires_path:
+                        seen, _ = execute(cmds, w, payload, True)
+                        use_arg = True
+                else:
+                    seen, _ = execute(cmds, w, payload, use_arg)
                 observed[name]=seen
                 r['validation'][name]='pass' if seen==expected else f'expected {expected}, got {seen}'
                 if len(seen)==1 and seen[0] in wants[name]:

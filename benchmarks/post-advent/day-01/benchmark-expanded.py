@@ -13,11 +13,12 @@ import argparse, ast, json, os, re, resource, shutil, signal, sys, tempfile
 BASE=Path(__file__).resolve().parent
 sys.path.insert(0, str(BASE.parent))
 from submission_reviews import load_reviews, reviewed_submissions
+from recovery_adapters import recovered_program
 WORK=BASE/'execution'
 SOURCE=BASE/'sources'
 SUPPORTED={
  'Python':{'py'}, 'JavaScript':{'js','mjs','cjs'}, 'TypeScript':{'ts','mts','cts'},
- 'Rust':{'rs'}, 'C':{'c'}, 'C++':{'cpp','cxx','cc'}, 'Bash':{'sh'}, 'Shell':{'sh'},
+ 'Rust':{'rs'}, 'C':{'c'}, 'C++':{'cpp','cxx','cc','hpp','ixx'}, 'Bash':{'sh'}, 'Shell':{'sh'},
  'Lua':{'lua'}, 'Perl':{'pl','sh'}, 'Ruby':{'rb'}, 'Julia':{'jl'}, 'Swift':{'swift'},
  'Fortran':{'f','f90','f95'}, 'SQL':{'sql'}, 'Nim':{'nim'}, 'Haskell':{'hs'},
  'awk':{'awk','sh'}, 'dc':{'dc','sh'}, 'Go':{'go'}, 'C#':{'cs'}, 'F#':{'fs','fsx'},
@@ -25,7 +26,10 @@ SUPPORTED={
  'Zig':{'zig'}, 'Odin':{'odin'}, 'Uiua':{'ua'}, 'Common Lisp':{'lisp'}, 'Lisp':{'lisp'},
  'Scheme':{'scm','sls'}, 'Forth':{'fs'}, 'R':{'r'}, 'Raku':{'raku','rakumod','p6'},
  'Racket':{'rkt'}, 'Prolog':{'pl','pro'}, 'Vim':{'vim'},'PHP':{'php'},
- 'Elixir':{'exs','ex'}, 'Scala':{'scala'},
+ 'Elixir':{'exs','ex'}, 'Scala':{'scala'}, 'D':{'d'}, 'Pascal':{'pas'},
+ 'Crystal':{'cr'}, 'Emacs Lisp':{'el'}, 'Goal':{'goal','txt'}, 'Ivy':{'ivy','txt'},
+ 'Rockstar':{'rock','txt'}, 'BQN':{'bqn','txt'}, 'Easylang':{'el'}, 'APL':{'apl'}, 'COBOL':{'cob'},
+ 'Gleam':{'gleam'}, 'Ada':{'ada'},
 }
 RUNNERS={
   'Python':[sys.executable], 'JavaScript':['node'], 'TypeScript':['node'],
@@ -57,10 +61,16 @@ def answer(data):
 
 def output_values(s):
     # Parse bare answer lines, two-number tuples and explicitly labelled parts.
-    exact=[]; labelled={}
+    exact=[]; labelled={}; products=[]
     s=re.sub(r'\x1b\[[0-9;]*m','',s)
     for line in s.splitlines():
         line=line.strip()
+        line = re.sub(r'^\[1\]\s+','',line)
+        product = re.fullmatch(r'(?:Product|Final answer):\s*(\d+)',line,re.I)
+        if product:
+            products.append(product[1])
+            continue
+        line = re.sub(r'^(Result\s+[12]):',lambda m: 'Part '+m[1][-1]+':',line,flags=re.I)
         mapping = re.fullmatch(r'\{:part-1 (\d+),? :part-2 (\d+)\}', line)
         if mapping:
             exact.extend(mapping.groups())
@@ -88,7 +98,7 @@ def output_values(s):
         m=re.fullmatch(r'[\[({]?\s*(\d+)(?:\.0+)?\s*(?:(?:[,| \t]+)\s*(\d+)(?:\.0+)?)?\s*[\])}]?',line)
         if m:
             exact.extend(x for x in m.groups() if x)
-    return tuple(labelled[k] for k in sorted(labelled)) if labelled else tuple(exact)
+    return tuple(labelled[k] for k in sorted(labelled)) if labelled else tuple(products or exact)
 
 def public_file_name(f):
     return f['file'].split('--',1)[-1]
@@ -146,6 +156,12 @@ def candidate_groups(row,lang):
         names = ('github-Common.fs','github-Part1.fs','github-Part2.fs')
         if all(n in by_suffix for n in names):
             return [('posted shared solver and both parts', [by_suffix[n] for n in names])]
+    if lang in {'Pascal','COBOL'} and row['author'] in {'NullQuantity325573','GaloisGirl2'} and len(files)==2:
+        return [('paired published programs',files)]
+    if lang == 'Bash' and row['author'] == 'Smylers' and len(files)==2:
+        return [('posted command with its history substitution',files)]
+    if lang == 'Rockstar' and len(files)==2:
+        return [('paired published Rockstar parts',files)]
     if lang == 'Go' and row['author'] == 'sirgwain':
         return [(public_file_name(f),[f]) for f in row['files'] if Path(f['file']).suffix in {'.go','.s'}]
     if row['author'] in {'osalbahr', 'lurkerburzerker'} and len(files) == 2:
@@ -204,7 +220,7 @@ def env_for(w):
                XDG_DATA_HOME=str(w/'data'))
     for name in ('DEVELOPER_DIR', 'SDKROOT', 'JAVA_HOME', 'SBCL_HOME', 'OCAMLLIB', 'R_HOME',
                  'LD_LIBRARY_PATH', 'DYLD_FALLBACK_LIBRARY_PATH', 'KOTLIN_HOME',
-                 'CHICKEN_REPOSITORY_PATH', 'ERL_ROOTDIR', 'ERL_FLAGS'):
+                 'CHICKEN_REPOSITORY_PATH', 'ERL_ROOTDIR', 'ERL_FLAGS', 'NQP_HOME', 'RAKUDO_HOME'):
         if name in os.environ:
             env[name] = os.environ[name]
     return env
@@ -217,14 +233,35 @@ def launch_timeout(signum, frame):
     raise LaunchTimeout
 
 
-def run(cmd,w,data=None,timeout=8,measure=False):
+def wait_peak_rss(process, data):
+    """Feed the usual stdin pipe and collect the invocation's high-water RSS."""
+    if data is not None:
+        with process.stdin:
+            try:
+                pending = memoryview(data)
+                while pending:
+                    pending = pending[os.write(process.stdin.fileno(), pending):]
+            except BrokenPipeError:
+                pass  # File-reading programs may exit without consuming stdin.
+    _, status, usage = os.wait4(process.pid, 0)
+    process.returncode = os.waitstatus_to_exitcode(status)
+    # Darwin reports bytes. Linux reports KiB.
+    return usage.ru_maxrss * (1 if sys.platform == 'darwin' else 1024)
+
+
+def run(cmd,w,data=None,timeout=8,measure=False,peak_memory=False):
     # Keep every invocation bounded, including stray child processes.
     with open(w/'stdout.log','w+b') as out,open(w/'stderr.log','w+b') as err:
         start=perf_counter_ns()
         with Popen(cmd,cwd=w,stdin=-1 if data is not None else DEVNULL,stdout=out,stderr=err,
-                   env=env_for(w),start_new_session=True) as p:
+                   env=env_for(w),start_new_session=True,bufsize=0 if peak_memory else -1) as p:
             try:
-                if measure:
+                if peak_memory:
+                    signal.setitimer(signal.ITIMER_REAL, timeout)
+                    rss_bytes = wait_peak_rss(p, data)
+                    if rss_bytes <= 0:
+                        raise ValueError('Operating system did not report a positive peak RSS')
+                elif measure:
                     # Popen.wait(timeout=...) polls and rounds short launches
                     # up to its next sleep interval. Time the blocking wait.
                     signal.setitimer(signal.ITIMER_REAL, timeout)
@@ -239,11 +276,12 @@ def run(cmd,w,data=None,timeout=8,measure=False):
                 p.wait()
                 raise TimeoutExpired(cmd, timeout) from None
             finally:
-                if measure:
+                if measure or peak_memory:
                     signal.setitimer(signal.ITIMER_REAL, 0)
             elapsed=(perf_counter_ns()-start)/1e6
         out.seek(0);err.seek(0)
-        return p.returncode,out.read(200000).decode(errors='replace'),err.read(200000).decode(errors='replace'),elapsed
+        metric = rss_bytes if peak_memory else elapsed
+        return p.returncode,out.read(200000).decode(errors='replace'),err.read(200000).decode(errors='replace'),metric
 
 def checked(cmd,w,timeout=35):
     code,out,err,_=run(cmd,w,timeout=timeout)
@@ -839,7 +877,8 @@ def portable_program(w, row, lang, files):
                 if package:
                     classname = package[1]+'.'+classname
             checked([compiler,'-d','.',*sources_java], w,timeout=55)
-            commands.append(['java','-XX:-UsePerfData','-cp','.',classname])
+            jargs=['input.txt'] if author=='Competitive-Ant158' and 'args[0]' in source else []
+            commands.append(['java','-XX:-UsePerfData','-cp','.',classname,*jargs])
             note = 'Compile with javac and use local input and framework glue'
         elif lang == 'Kotlin':
             if author == 'Falcon731':
@@ -954,6 +993,9 @@ PORTABLE = {'PowerShell','Uiua','Zig','Odin','Java','Kotlin','Clojure','Common L
             'Lisp','R','Scheme','Racket','Raku','PHP','Vim','Forth','Prolog','SQL','Elixir','Scala'}
 
 def prepare(w,row,lang,files):
+    recovered = recovered_program(w,row,lang,files,sys.modules[__name__])
+    if recovered:
+        return recovered
     framework = {'Python':python_framework,'Rust':rust_framework}.get(lang)
     if framework:
         adapted = framework(w,row,files)
@@ -1086,17 +1128,17 @@ def prepare(w,row,lang,files):
             notes.append('SQLite with the posted local CSV import and answer queries')
     return commands,'; '.join(dict.fromkeys(notes)) or 'Original source, common fixture path or stdin',paths
 
-def execute(commands,w,payload,with_arg=False,measure=False):
-    values=[];ms=0
+def execute(commands,w,payload,with_arg=False,measure=False,peak_memory=False):
+    values=[];metric=0
     for cmd in commands:
         args=cmd+(['input.txt'] if with_arg else [])
-        code,out,err,dt=run(args,w,payload,measure=measure)
-        ms+=dt
+        code,out,err,sample=run(args,w,payload,measure=measure,peak_memory=peak_memory)
+        metric = max(metric, sample) if peak_memory else metric + sample
         if code:
             raise RuntimeError(err[-600:].strip() or out[-400:].strip() or f'run exit {code}')
         display = err if Path(cmd[0]).name == 'uiua' else out
         values.extend(output_values(display))
-    return tuple(values),ms
+    return tuple(values),metric
 
 def variants(data):
     for group in reviewed_submissions(data['comments'], load_reviews()):
@@ -1192,15 +1234,51 @@ def verify_job(task,inputs,wants,run_dir):
                  failure_kind=failure_kind(error))
     return r,None
 
+def measure_memory(jobs, inputs, wants, rounds, rng):
+    """Run a separate answer-checked peak RSS pass for the timed variants."""
+    for row, _ in jobs:
+        row['peak_rss_samples_bytes'] = {}
+        row['median_peak_rss_bytes'] = {}
+        row['memory_failed_fixtures'] = []
+    for name, payload in inputs.items():
+        active = [(row, group) for row, group in jobs if name in row['median_ms']]
+        for row, group in active:
+            for _, _, paths, _, _ in group:
+                setup(paths, payload)
+            row['peak_rss_samples_bytes'][name] = []
+        for _ in range(rounds):
+            for row, group in rng.sample(active, len(active)):
+                try:
+                    values = ()
+                    peak = 0
+                    for commands, cwd, _, with_arg, reverse in group:
+                        part, sample = execute(commands,cwd,payload,with_arg,peak_memory=True)
+                        values += part[::-1] if reverse else part
+                        peak = max(peak, sample)
+                    if values != wants[name]:
+                        raise ValueError('Answers differ during the memory pass')
+                    row['peak_rss_samples_bytes'][name].append(peak)
+                except (ValueError, RuntimeError, TimeoutExpired, OSError):
+                    row['memory_failed_fixtures'].append(name)
+                    row['peak_rss_samples_bytes'].pop(name, None)
+                    active.remove((row, group))
+        for row, _ in active:
+            row['median_peak_rss_bytes'][name] = median(row['peak_rss_samples_bytes'][name])
+        print(name,'memory samples',len(active),'variants',flush=True)
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--rounds',type=int,default=15)
+    p.add_argument('--memory-rounds',type=int,default=3)
     p.add_argument('--workers',type=int,default=3)
     p.add_argument('--languages',nargs='+')
     p.add_argument('--authors',nargs='+')
     p.add_argument('--validation-only',action='store_true')
     p.add_argument('--suffix',default='')
     opts=p.parse_args()
+    if opts.rounds < 1 or opts.memory_rounds < 0:
+        p.error('Use at least one timing round and a nonnegative number of memory rounds')
     resource.setrlimit(resource.RLIMIT_CORE,(0,0))
     resource.setrlimit(resource.RLIMIT_FSIZE,(25*1024*1024,25*1024*1024))
     inputs={k:(WORK/(k+'.txt')).read_bytes() for k in ('example','puzzle')}
@@ -1255,6 +1333,8 @@ def main():
     print('Verified',len(jobs),'of',len(rows),flush=True)
     def save():
         data=dict(rounds=opts.rounds if not opts.validation_only else 0,
+                 memory_rounds=opts.memory_rounds if not opts.validation_only else 0,
+                 memory_metric='Maximum resident set size from wait4, in bytes',
                  host=os.uname().sysname+' '+os.uname().release+' '+os.uname().machine,
                  window='launch to exit with blocking child wait', inputs={k:dict(bytes=len(v),sha256=sha256(v).hexdigest(),
                  count=len(v.splitlines()),answers=wants[k]) for k,v in inputs.items()},
@@ -1293,5 +1373,8 @@ def main():
     for r,_ in ongoing:
         r['median_ms']={k:median(v) for k,v in r['samples_ms'].items()}
     save()
+    if opts.memory_rounds:
+        measure_memory(ongoing, inputs, wants, opts.memory_rounds, rng)
+        save()
 if __name__=='__main__':
     main()

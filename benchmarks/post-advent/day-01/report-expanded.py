@@ -55,7 +55,7 @@ def diagnostic_category(variant):
     return None
 
 
-def annotate_submissions(path, groups, variants):
+def annotate_submissions(path, groups, variants, demos):
     by_key = defaultdict(list)
     for variant in variants:
         by_key[variant['id'], variant['language']].append(variant)
@@ -63,6 +63,7 @@ def annotate_submissions(path, groups, variants):
         ledger = list(csv.DictReader(stream))
     groups_by_key = {(g['post']['id'], g['language']): g for g in groups}
     outcomes = Counter()
+    by_demo = {(r['id'],r['language']): r for r in demos}
     for row in ledger:
         key = row['comment_id'], row['language']
         group = groups_by_key[key]
@@ -72,6 +73,9 @@ def annotate_submissions(path, groups, variants):
         if measured:
             state = 'Timed both parts'
             detail = 'Both answers verified before retaining each sample'
+        elif key in by_demo:
+            state = 'Verified embedded-input demo'
+            detail = by_demo[key]['kind']
         elif not group['files']:
             state = 'No source candidate'
             detail = 'See collection status and links in the archive inventory'
@@ -101,9 +105,13 @@ def annotate_submissions(path, groups, variants):
                    timed_variants=len(measured))
         if measured:
             row['best_puzzle_ms'] = min(v['median_ms']['puzzle'] for v in measured)
+            peaks = [v.get('median_peak_rss_bytes', {}).get('puzzle') for v in measured]
+            peaks = [peak for peak in peaks if peak is not None]
+            if peaks:
+                row['lowest_peak_rss_bytes'] = min(peaks)
         outcomes[state] += 1
     csv_file(path, SUBMISSION_FIELDS + ['timing_status','timing_detail',
-             'attempted_variants','timed_variants','best_puzzle_ms'], ledger)
+             'attempted_variants','timed_variants','best_puzzle_ms','lowest_peak_rss_bytes'], ledger)
     return outcomes
 
 
@@ -202,7 +210,15 @@ def main():
         assert set(r['samples_ms'])==set(r['median_ms']) and 'puzzle' in r['median_ms']
         assert all(len(v)==timing['rounds'] for v in r['samples_ms'].values())
         assert all(v=='pass' for v in r['validation'].values())
-    submission_outcomes = annotate_submissions(a.out/'submission-ledger.csv', submissions, rows)
+        if timing.get('memory_rounds'):
+            peaks = r.get('peak_rss_samples_bytes', {})
+            mem = r.get('median_peak_rss_bytes', {})
+            assert set(peaks) == set(mem)
+            assert set(peaks) | set(r.get('memory_failed_fixtures', [])) == set(r['samples_ms'])
+            assert all(len(samples) == timing['memory_rounds'] and min(samples) > 0
+                       and median(samples) == mem[name] for name, samples in peaks.items())
+    demos = timing.get('embedded_demos', [])
+    submission_outcomes = annotate_submissions(a.out/'submission-ledger.csv', submissions, rows, demos)
     timing['variants']=rows
     (a.out/'expanded-timings.json').write_text(json.dumps(timing,indent=2,ensure_ascii=False)+'\n')
     tagged=Counter(r['language'] for r in submissions)
@@ -228,10 +244,15 @@ def main():
             summary.update(mean_loc=round(mean(loc),2),min_loc=min(loc),
               mean_ms=round(mean(ms),6),median_ms=round(median(ms),6),
               fastest_ms=launch(m),fastest_author=m['author'],slowest_ms=launch(s),slowest_author=s['author'])
+            peaks=[r['median_peak_rss_bytes']['puzzle'] for r in g if 'puzzle' in r.get('median_peak_rss_bytes', {})]
+            if peaks:
+                summary.update(lowest_peak_rss_mib=round(min(peaks)/2**20,3),
+                               median_peak_rss_mib=round(median(peaks)/2**20,3))
         return summary
     table=[stats(lang,n) for lang,n in ordered]
     fields=['language','tagged_posts','posts_with_source_candidates','timed_top_level_posts','timed_variants',
-            'mean_loc','min_loc','mean_ms','median_ms','fastest_ms','fastest_author','slowest_ms','slowest_author']
+            'mean_loc','min_loc','mean_ms','median_ms','fastest_ms','fastest_author','slowest_ms','slowest_author',
+            'lowest_peak_rss_mib','median_peak_rss_mib']
     csv_file(a.out/'language-counts.csv',fields,table)
     literal_order=sorted(literal.items(),key=lambda v:(-v[1],v[0].casefold(),v[0]))
     aliases=inv['language_aliases']
@@ -256,6 +277,7 @@ def main():
            '| Language | Tagged submissions | With source | Timed posts | Timed variants | Mean LOC | Smallest LOC | Mean ms | Fastest ms | Slowest ms |',
            '| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |']
     def fm(x):return f'{x:.3f}' if x is not None else '—'
+    def mib(n):return fm(n/2**20) if n is not None else '—'
     for d in table:
         langs.append(f"| {d['language']} | {d['tagged_posts']} | {d['posts_with_source_candidates']} | {d['timed_top_level_posts']} | {d['timed_variants']} | {d.get('mean_loc','—')} | {d.get('min_loc','—')} | {fm(d.get('mean_ms'))} | {fm(d.get('fastest_ms'))} | {fm(d.get('slowest_ms'))} |")
     langs.extend(['','[Original tag spellings](literal-tag-counts.md) · [Complete CSV](language-counts.csv)'])
@@ -300,7 +322,9 @@ def main():
         d=dict(r,files='; '.join(r['files']),example_ms=r.get('median_ms',{}).get('example'),
                puzzle_ms=r.get('median_ms',{}).get('puzzle'),
                followup_comments=' | '.join(r.get('followup_comments', [])),
-               puzzle_vs_mech=puzzle_ratio(r))
+               puzzle_vs_mech=puzzle_ratio(r),
+               puzzle_peak_rss_bytes=r.get('median_peak_rss_bytes', {}).get('puzzle'),
+               example_peak_rss_bytes=r.get('median_peak_rss_bytes', {}).get('example'))
         if d['puzzle_vs_mech'] is not None:
             d['puzzle_vs_mech'] = round(d['puzzle_vs_mech'], 6)
         if r.get('validation_fixture_overrides'):
@@ -310,7 +334,8 @@ def main():
         arow.append(d)
     csv_file(a.out/'expanded-submissions.csv',['id','author','language','variant','permalink','files','status',
              'loc','bytes','adapter','invocations','verified_part','puzzle_ms','example_ms',
-             'puzzle_vs_mech','fixture_note','followup_comments','reason'],arow)
+             'puzzle_vs_mech','puzzle_peak_rss_bytes','example_peak_rss_bytes',
+             'fixture_note','followup_comments','reason'],arow)
     frequency(a.out/'expanded-languages.svg',ordered,posts,len(ordered))
     scatter(a.out/'expanded-loc-vs-speed.svg',timed)
     missing=c['live_observed_count']-c['archived_comments']
@@ -399,17 +424,35 @@ LOC counts nonblank lines in the variant’s original files, including comments 
 
 Rows are sorted by the median on the shared puzzle input. A dash in the example column marks a fixed-width parser that was verified against a three-digit example. Its puzzle timing uses the shared input.
 
-| Language | Submission | Variant | LOC | Example ms | Puzzle ms | Puzzle vs. Mech |
-| --- | --- | --- | ---: | ---: | ---: | ---: |
+| Language | Submission | Variant | LOC | Example ms | Puzzle ms | Puzzle vs. Mech | Example peak RSS MiB | Puzzle peak RSS MiB |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 """
+    if timing.get('memory_rounds'):
+        notes = (f"Peak RSS is the median of {timing['memory_rounds']} separate, answer-checked memory runs "
+                 "per fixture. The larger invocation peak is reported for separately launched parts. "
+                 "The timer runs in a separate pass. [macOS resource accounting]"
+                 "(https://github.com/apple/darwin-xnu/blob/main/bsd/man/man2/getrusage.2)\n\n")
+        info=info.replace('| Language | Submission | Variant | LOC',notes+'| Language | Submission | Variant | LOC',1)
     for r in sorted(timed, key=launch):
         author = r['author']
         link = r['permalink'] or '../../../day-01/both.mec'
         label = r['variant'].replace('|', '&#124;').replace('`', '&#96;')
         ratio = puzzle_ratio(r)
         ratio_text = f'{ratio:.3f}×' if ratio is not None else '—'
+        peaks=r.get('median_peak_rss_bytes', {})
         info += (f"| {r['language']} | [{author}]({link}) | {label} | {r['loc']} | "
-                 f"{fm(r['median_ms'].get('example'))} | {fm(launch(r))} | {ratio_text} |\n")
+                 f"{fm(r['median_ms'].get('example'))} | {fm(launch(r))} | {ratio_text} | "
+                 f"{mib(peaks.get('example'))} | {mib(peaks.get('puzzle'))} |\n")
+    if demos:
+        info += ("\n## Verified embedded-input demos\n\n"
+                 "Each fixture was embedded in a separate build. The launch comparison above uses a shared runtime input. "
+                 "The demo memory values use the same three-pass peak RSS measurement.\n\n"
+                 "| Language | Submission | Example peak RSS MiB | Puzzle peak RSS MiB | Build note |\n"
+                 "| --- | --- | ---: | ---: | --- |\n")
+        for r in demos:
+            peaks=r['median_peak_rss_bytes']
+            url=by_id[r['id']]['permalink']
+            info+=f"| {r['language']} | [{r['author']}]({url}) | {mib(peaks['example'])} | {mib(peaks['puzzle'])} | {r['kind']} |\n"
     (a.out/'README.md').write_text(info)
     (a.out/'archive-inventory.json').write_bytes(public_bytes(a.inventory))
     print('coverage', c)

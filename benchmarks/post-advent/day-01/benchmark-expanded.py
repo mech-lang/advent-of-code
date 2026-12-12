@@ -29,7 +29,10 @@ SUPPORTED={
  'Elixir':{'exs','ex'}, 'Scala':{'scala'}, 'D':{'d'}, 'Pascal':{'pas'},
  'Crystal':{'cr'}, 'Emacs Lisp':{'el'}, 'Goal':{'goal','txt'}, 'Ivy':{'ivy','txt'},
  'Rockstar':{'rock','txt'}, 'BQN':{'bqn','txt'}, 'Easylang':{'el'}, 'APL':{'apl'}, 'COBOL':{'cob'},
- 'Gleam':{'gleam'}, 'Ada':{'ada'},
+ 'Gleam':{'gleam'}, 'Ada':{'ada'}, 'Roc':{'roc'},
+ 'Factor':{'factor'}, 'Fuzion':{'fz'}, 'J':{'ijs'}, 'Lean 4':{'lean'},
+ 'Nilang':{'nl'}, 'Tinsel':{'tin','txt'}, 'Quest':{'quest','txt'},
+ 'Intcode':{'intcodes'},
 }
 RUNNERS={
   'Python':[sys.executable], 'JavaScript':['node'], 'TypeScript':['node'],
@@ -107,7 +110,8 @@ def output_values(s):
         m=re.fullmatch(r'[\[({]?\s*(\d+)(?:\.0+)?\s*(?:(?:[,| \t]+)\s*(\d+)(?:\.0+)?)?\s*[\])}]?',line)
         if m:
             exact.extend(x for x in m.groups() if x)
-    return tuple(labelled[k] for k in sorted(labelled)) if labelled else tuple(products or exact)
+    values = [labelled[k] for k in sorted(labelled)] if labelled else (products or exact)
+    return tuple(value.lstrip('0') or '0' for value in values)
 
 def public_file_name(f):
     return f['file'].split('--',1)[-1]
@@ -140,6 +144,8 @@ def safely_read(f, language):
 
 def candidate_groups(row,lang):
     files=[f for f in row['files'] if Path(f['file']).suffix[1:].lower() in SUPPORTED.get(lang,set())]
+    if lang == 'Lean 4' and row['author'] == 'Sad_Listen_4414':
+        files = [f for f in files if public_file_name(f) == 'github-Solution.lean']
     fallback_files = {
         ('C#', 'encse'): {'source_page-code-1.txt'},
         ('JavaScript', 'IvanR3D'): {'source_page-code-1.txt'},
@@ -272,11 +278,12 @@ def wait_peak_rss(process, data):
     return usage.ru_maxrss * (1 if sys.platform == 'darwin' else 1024)
 
 
-def run(cmd,w,data=None,timeout=8,measure=False,peak_memory=False):
+def run(cmd,w,data=None,timeout=8,measure=False,peak_memory=False,discard_stdout=False):
     # Keep every invocation bounded, including stray child processes.
     with open(w/'stdout.log','w+b') as out,open(w/'stderr.log','w+b') as err:
         start=perf_counter_ns()
-        with Popen(cmd,cwd=w,stdin=-1 if data is not None else DEVNULL,stdout=out,stderr=err,
+        with Popen(cmd,cwd=w,stdin=-1 if data is not None else DEVNULL,
+                   stdout=DEVNULL if discard_stdout else out,stderr=err,
                    env=env_for(w),start_new_session=True,bufsize=0 if peak_memory else -1) as p:
             try:
                 if peak_memory:
@@ -660,6 +667,49 @@ def dotnet_runner(w, row, lang, files):
     framework = sorted((root / 'shared/Microsoft.NETCore.App').iterdir())[-1].name
     runtime = json.dumps({'runtimeOptions': {'tfm': tfm, 'framework': {
         'name': 'Microsoft.NETCore.App', 'version': framework}}})
+    if lang == 'Intcode':
+        bytecode = next((SOURCE/f['file'] for f in row['files'] if f['file'].endswith('--github-a.intcode')), None)
+        if not bytecode:
+            raise FileNotFoundError('The author’s assembled Intcode program is missing')
+        data = bytecode.read_text().strip()
+        if not re.fullmatch(r'-?\d+(?:,-?\d+)*', data):
+            raise ValueError('Invalid assembled Intcode program')
+        put(w, 'day1.intcode', data)
+        runner = (BASE/'helpers'/'intcoderun.linq').read_text().split('</Query>', 1)[1]
+        runner = runner.replace('void Main(string[] argv)', 'void Run(string[] argv)')
+        runner = runner.replace('const bool TRACE_INPUT = true;', 'const bool TRACE_INPUT = false;')
+        put(w, 'Runner.cs', """
+using System;
+using System.IO;
+using System.Linq;
+using System.Collections.Generic;
+using System.Collections.Concurrent;
+using System.Collections.Immutable;
+using System.Globalization;
+using System.Diagnostics;
+using System.Text;
+using System.Threading.Tasks;
+using memval_t = System.Int64;
+class Runner {
+    public static void Main(string[] args) => new Runner().Run(args);
+""" + runner + """
+}
+static class Util {
+    public static void Break() => throw new InvalidOperationException("Intcode breakpoint");
+    public static string RawHtml(string text) => text;
+    public static string CurrentQueryPath => Path.GetFullPath("Runner.cs");
+}
+static class Display {
+    public static void Dump<T>(this T value, string label = "") { }
+}
+""")
+        csc = sdk/'Roslyn'/'bincore'/'csc.dll'
+        ref_args = [f'-r:{f}' for f in sorted(refs.glob('*.dll'))]
+        checked([str(DOTNET), str(csc), '-nologo', '-optimize+', '-define:CMD', '-out:solver.dll',
+                 *ref_args, 'Runner.cs'], w, timeout=45)
+        put(w, 'solver.runtimeconfig.json', runtime)
+        return [[str(DOTNET), 'solver.dll', 'day1.intcode', '-']], \
+               'Run the assembled program with the author’s Intcode VM and a .NET console entry point', set()
     src = [safely_read(f, lang) for f in files]
     names = filenames(src)
     commands = []
@@ -1044,7 +1094,7 @@ def prepare(w,row,lang,files):
     special=fallback_boilerplate(w,row,lang,files)
     if special:
         return special
-    if lang in {'C#', 'F#'}:
+    if lang in {'C#', 'F#', 'Intcode'}:
         return dotnet_runner(w, row, lang, files)
     if lang in PORTABLE:
         program = portable_program(w, row, lang, files)
@@ -1172,11 +1222,15 @@ def execute(commands,w,payload,with_arg=False,measure=False,peak_memory=False):
     values=[];metric=0
     for cmd in commands:
         args=cmd+(['input.txt'] if with_arg else [])
-        code,out,err,sample=run(args,w,payload,measure=measure,peak_memory=peak_memory)
+        buffer_output = w/'answers.txt' if Path(cmd[0]).name == 'vim' and 'keystrokes' in cmd else None
+        if buffer_output:
+            buffer_output.unlink(missing_ok=True)
+        code,out,err,sample=run(args,w,payload,measure=measure,peak_memory=peak_memory,
+                                discard_stdout=bool(buffer_output))
         metric = max(metric, sample) if peak_memory else metric + sample
         if code:
             raise RuntimeError(err[-600:].strip() or out[-400:].strip() or f'run exit {code}')
-        display = err if Path(cmd[0]).name == 'uiua' else out
+        display = buffer_output.read_text() if buffer_output else (err if Path(cmd[0]).name == 'uiua' else out)
         values.extend(output_values(display))
     return tuple(values),metric
 
@@ -1232,6 +1286,12 @@ def verify_job(task,inputs,wants,run_dir):
                     fixture_used[name]='three-digit version of example'
                     allowed.discard(name)
                 assert all(len(line)==3 and line.isdigit() for line in payload.splitlines())
+            if language == 'Vim' and row['author'] == 'Smylers' and name == 'example':
+                # The posted macro needs IDs between the two result triplets.
+                payload = payload.rstrip(b'\n') + b'\n' + b'101\n'*7 + b'102\n'*8 + b'103\n'*9
+                expected = answer(payload)
+                fixture_used[name] = 'example extended by three IDs with distinct higher counts'
+                allowed.discard(name)
             setup(paths,payload)
             try:
                 if name == 'example':

@@ -3,14 +3,217 @@
 from pathlib import Path
 import os
 import re
+import shlex
 import shutil
 import sys
 import textwrap
 
 
+def roc_program(w, row, files, bench):
+    platform = os.environ.get('AOC_DAY1_ROC_PLATFORM')
+    if not platform:
+        raise FileNotFoundError('Set AOC_DAY1_ROC_PLATFORM to the local basic-cli main.roc')
+    source = bench.safely_read(files[0], 'Roc')
+    fixture_import = re.compile(r'^import "[^"]+" as (\w+)\s*:\s*Str\s*$', re.MULTILINE)
+    inputs = [name for name in fixture_import.findall(source) if name != 'test_input']
+    if len(inputs) != 1 or not re.search(r'^main! = \|[^|]+\| \{$', source, re.MULTILINE):
+        return None
+    source = fixture_import.sub('', source)
+    source = re.sub(r'^(main! = \|[^|]+\| \{)$',
+                    rf'\1\n    {inputs[0]} = Str.from_utf8(Stdin.read_to_end!()?)?',
+                    source, count=1, flags=re.MULTILINE)
+    relative_platform = os.path.relpath(Path(platform).resolve(), w)
+    header = f'app [main!] {{ pf: platform "{relative_platform}" }}\nimport pf.Stdin\n'
+    if 'echo!(' in source:
+        header += 'import pf.Stdout\necho! = |line| {\n    _ = Stdout.write!(line)\n    {}\n}\n'
+    note = 'Roc LLVM speed build with basic-cli runtime stdin and stdout'
+    if row['author'] == 'Dense-Virus-1692':
+        source = re.sub(r'^(\s*)echo!\(part2\(', r'\1Stdout.line!(part1(data.trim()).to_str())?\n\1echo!(part2(',
+                        source, count=1, flags=re.MULTILINE)
+        note += '; call the published Part 1 function as well'
+    bench.put(w, 'solver.roc', header + source)
+    flags = []
+    if http := os.environ.get('AOC_DAY1_ROC_HTTP'):
+        url = re.search(r'http: "(https://[^"]+)"', Path(platform).read_text())
+        if url:
+            flags = ['--replace-dep', url[1], str(Path(http).resolve())]
+    bench.checked(['roc', 'build', 'solver.roc', '--opt=speed', '--output=solver', '--jobs=2', *flags],
+                  w, timeout=90)
+    return [['./solver']], note, set()
+
+
+def sql_program(w, row, files, bench):
+    source = bench.safely_read(files[0], 'SQL')
+    author = row['author']
+    if author == 'skazhy':
+        source = re.sub(r'(?ms)^DO \$\$.*?END \$\$;', '', source)
+        source = re.sub(r'(?m)^\\copy[^\n]*',
+                        "COPY aoc2026_1 FROM 'input.txt' (FORMAT csv, HEADER false);", source)
+        note = 'DuckDB fixture import and built-in product aggregate with the posted SQL queries'
+    else:
+        table, field, columns = (('day01_puzzle01', 'id_num', 'frequency, id') if author == 'WinterSith'
+                                 else ('d11', 'id', 'id, frequency'))
+        source = re.sub(r'(?m)--[^\n]*', '', source).strip().rstrip(';')
+        source = f"""CREATE TABLE {table} ({field} INTEGER);
+COPY {table} FROM 'input.txt' (FORMAT csv, HEADER false);
+WITH ranked({columns}) AS ({source}),
+ids AS (SELECT list(id ORDER BY frequency) AS ordered FROM ranked)
+SELECT list_aggregate(ordered[-3:], 'product')::BIGINT,
+       list_aggregate(ordered[:3], 'product')::BIGINT FROM ids;
+"""
+        note = 'DuckDB fixture schema; multiply the IDs at each end of the posted ranked result'
+    bench.put(w, 'solver.sql', source)
+    return [['duckdb', '-no-stdin', '-csv', '-noheader', ':memory:', '-f', 'solver.sql']], note, {'input.txt'}
+
+
+def gleam_program(w, row, files, bench):
+    packages = os.environ.get('AOC_DAY1_GLEAM_PACKAGES')
+    if not packages:
+        raise FileNotFoundError('Set AOC_DAY1_GLEAM_PACKAGES to the staged offline packages')
+    source = bench.safely_read(files[0], 'Gleam')
+    author = row['author']
+    if author == 'favorite_stuff':
+        imports = ['dict.{type Dict}', 'function', 'int', 'io', 'list', 'option',
+                   'order.{type Order}', 'pair', 'result', 'string']
+        prelude = ''.join(f'import gleam/{module}\n' for module in imports) + 'import simplifile\n'
+        source = prelude + re.sub(r'(?m)^(\s*)echo (part_\w+\(nums\))$',
+                                  r'\1io.println(int.to_string(\2))', source)
+    elif author == 'Yaaaaaaaaaaaat':
+        source = source.replace('pub fn main() -> Nil', 'fn solve(descending: Bool) -> Nil')
+        source = source.replace('|> list.reverse()', '|> order_values(descending)')
+        source = source.replace('io.println("Result:  " <> result)', 'io.println(result)')
+        source += """
+fn order_values(values: List(a), descending: Bool) -> List(a) {
+  case descending {
+    True -> list.reverse(values)
+    False -> values
+  }
+}
+
+pub fn main() {
+  solve(True)
+  solve(False)
+}
+"""
+    else:
+        return None
+    bench.put(w, 'src/solver.gleam', source)
+    package_root = Path(packages).resolve()
+    bench.put(w, 'gleam.toml', f"""name = "day1"
+version = "0.1.0"
+target = "javascript"
+
+[dependencies]
+gleam_stdlib = {{ path = "{package_root/'gleam-stdlib'}" }}
+simplifile = {{ path = "{package_root/'simplifile'}" }}
+filepath = {{ path = "{package_root/'filepath'}" }}
+""")
+    bench.checked(['gleam', 'build', '--target', 'javascript'], w, timeout=45)
+    return [['node', '--input-type=module', '-e',
+             'import {main} from "./build/dev/javascript/day1/solver.mjs"; main();']], \
+           'Compile the submitted Gleam functions to JavaScript with local library packages', bench.filenames([source])
+
+
+def lean_program(w, row, files, bench):
+    lean = os.environ.get('AOC_DAY1_LEAN')
+    if not lean:
+        raise FileNotFoundError('Set AOC_DAY1_LEAN to the Lean compiler executable')
+    source = bench.safely_read(files[0], 'Lean 4')
+    author = row['author']
+    source_files = ['solver.c']
+    lean_cmd = ['/usr/bin/env', 'LEAN_PATH='+str(w), lean]
+    if author == 'daysleeperx':
+        source = 'import Std.Data.HashMap\nopen Std\nlocal notation "ℕ" => Nat\n' + source
+        source += """
+def main : IO Unit := do
+  let input ← IO.FS.readFile "input.txt"
+  let numbers := input.splitOn "\\n" |>.filterMap String.toNat?
+  IO.println (part1 numbers)
+  IO.println (part2 numbers)
+"""
+    elif author == 'Sad_Listen_4414':
+        helper = (bench.BASE/'helpers'/'lean-intascii.lean').read_text()
+        bench.put(w, 'Aoc/Lib/IntAscii.lean', helper)
+        bench.checked(lean_cmd + ['-o', 'Aoc/Lib/IntAscii.olean', '-c', 'intascii.c', 'Aoc/Lib/IntAscii.lean'],
+                      w, timeout=90)
+        source_files.append('intascii.c')
+        source = re.sub(r'(?m)^import Aoc.Lib.Runner\s*$', '', source)
+        source = re.sub(r'(?m)^def main.*$', '', source)
+        source += """
+def main : IO Unit := do
+  let input ← IO.FS.readFile "input.txt"
+  IO.println (Aoc.Y2026.Day01.part1 input)
+  IO.println (Aoc.Y2026.Day01.part2 input)
+"""
+    bench.put(w, 'solver.lean', source)
+    bench.checked(lean_cmd + ['-c', 'solver.c', 'solver.lean'], w, timeout=60)
+    root = Path(lean).resolve().parent.parent
+    library = root/'lib'/'lean'
+    bench.checked(['clang', '-O3', '-I'+str(root/'include'), *source_files, '-L'+str(library),
+                   '-Wl,-rpath,'+str(library), '-lleanshared', '-lInit_shared', '-o', 'solver'], w, timeout=60)
+    return [['./solver']], 'Compile Lean through C with local input and prebuilt Lean runtime libraries', {'input.txt'}
+
+
 def recovered_program(w, row, language, files, bench):
     """Provide a local entry point around the published source."""
+    if language == 'Roc':
+        return roc_program(w, row, files, bench)
+    if language == 'SQL' and row['author'] in {'skazhy', 'WinterSith', 'varma_05'}:
+        return sql_program(w, row, files, bench)
+    if language == 'Gleam':
+        return gleam_program(w, row, files, bench)
+    if language == 'Lean 4':
+        return lean_program(w, row, files, bench)
     author = row['author']
+    if language == 'Scheme' and author == 'CowImaginary3155':
+        runtime = os.environ.get('AOC_DAY1_GAUCHE')
+        if not runtime:
+            raise FileNotFoundError('Set AOC_DAY1_GAUCHE to the Gauche Scheme executable')
+        source = bench.safely_read(files[0], language)
+        helper = (bench.BASE/'helpers'/'aoc-scheme.scm').read_text()
+        bench.put(w, 'aoc.scm', helper)
+        source = source.replace('(load "../aoc.scm")', '(include "aoc.scm")')
+        source = source.replace('(load "input.scm")', """
+(define input
+  (call-with-input-file "input.txt"
+    (lambda (port)
+      (let read-ids ((ids '()))
+        (let ((id (read port)))
+          (if (eof-object? id) (reverse ids) (read-ids (cons id ids))))))))
+""")
+        imports = '(import (scheme base) (scheme file) (scheme read) (scheme write))\n'
+        file = bench.put(w, 'solver.scm', imports + source)
+        prefix = Path(runtime).resolve().parent.parent
+        library = next(prefix.glob('share/gauche-*/[0-9]*/lib'), None)
+        modules = next((prefix/'lib').glob('gauche-*/[0-9]*/aarch64-*'), None)
+        flags = ['-I'+str(library)] if library else []
+        if modules:
+            flags.append('-A'+str(modules))
+        return [[runtime, *flags, '-r7', file.name]], 'Load the author’s Scheme helper and read the local text fixture', {'input.txt'}
+    if language == 'Vim' and author == 'Smylers':
+        source = bench.safely_read(files[0], language)
+        keys = {'Enter': '\r', 'Esc': '\x1b', 'Ctrl+V': '\x16', 'Ctrl+A': '\x01', 'Ctrl+R': '\x12'}
+        script = ''.join(source.splitlines())
+        for name, key in keys.items():
+            script = script.replace(f'⟨{name}⟩', key)
+        if '⟨' in script or '⟩' in script:
+            raise ValueError('Unrecognized key notation')
+        bench.put(w, 'keystrokes', script + '\x1b:silent w! answers.txt\r:qa!\r')
+        command = ['/usr/bin/vim', '-Nu', 'NONE', '-i', 'NONE', '-n', '-N', '--not-a-term',
+                   '-s', 'keystrokes', 'input.txt']
+        return [command], 'Replay the posted Vim keystrokes and measure Vim directly', {'input.txt'}
+    if author == 'musifter' and language in {'dc', 'Shell'}:
+        source = bench.safely_read(files[0], language).strip()
+        if language == 'dc':
+            args = shlex.split(source)
+            if len(args) == 3 and args[:2] == ['dc', '-finput'] and args[2].startswith('-e') and '<r' in args[2]:
+                return [args, [*args[:2], args[2].replace('<r', '>r')]], \
+                       'Run both comparison directions described by the author', {'input'}
+        elif 'tail -3' in source:
+            programs = [bench.put(w, f'part-{part}.sh', script)
+                        for part, script in enumerate((source, source.replace('tail -3', 'head -3')), 1)]
+            return [['/bin/sh', f.name] for f in programs], \
+                   'Run both pipeline variants described by the author', {'input'}
     known = {
         'mendelmunkis', 'HAEC_EST_SPARTA', 'UseUnlucky3830', 'prince_jyggalag',
         'shmoodla', 'CEOnism', 'rjray', 'dantose', 'M4N14C', 'careyi4',
@@ -23,10 +226,12 @@ def recovered_program(w, row, language, files, bench):
         'hugh_tc', 'AllanTaylor314', 'Mattasdqwe', 'Due-Mortgage-6854',
         'torohangupta', 'xelf', 'Freecelebritypics', 'ropecrawler',
         'dgkimpton', 'Alextopher', 'mazedlx', 'tuijnman', 'yieldtoben',
+        '0rac1e', 'mschaap',
         'Slow-Assistance-4303', 'Teekomet', 'lunar_mycroft', 'izahariev96', 'DBSmiley', 'maitre_lld',
     }
     portable = {'Pascal', 'D', 'Crystal', 'Emacs Lisp', 'Goal', 'Ivy', 'Rockstar',
-                'COBOL', 'Ada', 'Gleam', 'Racket', 'Easylang', 'APL', 'BQN', 'Forth'}
+                'COBOL', 'Ada', 'Gleam', 'Racket', 'Easylang', 'APL', 'BQN', 'Forth',
+                'Factor', 'Fuzion', 'J', 'Nilang', 'Tinsel', 'Quest'}
     if author not in known and language not in portable:
         return None
 
@@ -111,6 +316,64 @@ fn main() {
     commands = []
     for i, source in enumerate(snippets, 1):
         target = f'recovered{i}'
+        if language == 'J':
+            console = shutil.which('jconsole')
+            if not console:
+                raise FileNotFoundError('J console')
+            file = bench.put(w, target + '.ijs', 'echo ' + source.strip() + '\nexit 0\n')
+            return [[str(Path(console).resolve()), file.name]], 'Run the submitted J sentence as a file', names
+        if language == 'Factor':
+            factor = os.environ.get('AOC_DAY1_FACTOR')
+            if not factor:
+                raise FileNotFoundError('Set AOC_DAY1_FACTOR to the Factor VM executable')
+            if author == 'AndydeCleyre':
+                source = source.replace('vocab:aoc-2026/01/input.txt', 'input.txt')
+                source = 'USING: memoize prettyprint ;\n' + source + '\npart1 .\npart2 .\n'
+            file = bench.put(w, target + '.factor', source)
+            cache_home = w/'factor-cache'
+            (cache_home/'Library'/'Caches').mkdir(parents=True)
+            return [['/usr/bin/env', 'CFFIXED_USER_HOME='+str(cache_home), factor, '-no-user-init',
+                     str(file)]], 'Load the posted Factor vocabulary with local input', names
+        if language == 'Fuzion':
+            fuzion = os.environ.get('AOC_DAY1_FUZION')
+            gc = os.environ.get('AOC_DAY1_FUZION_GC')
+            if not fuzion or not gc:
+                raise FileNotFoundError('Set AOC_DAY1_FUZION to fz and AOC_DAY1_FUZION_GC to the native Boehm GC prefix')
+            (w/'gc').symlink_to(Path(gc).resolve(), target_is_directory=True)
+            source = source.replace('io.stdin.read_lines!', 'io.stdin.read_lines')
+            source = source.replace('.map l->l.parse_i64!', '.map (l -> (l.parse_i64).or_default(0))')
+            source = source.replace('gs[k]! .count', '(gs[k].or_default((Sequence i64).empty)).count')
+            source = source.replace('say "$part1:$part2"', 'say part1\n  say part2')
+            file = bench.put(w, target + '.fz', source)
+            bench.checked(['/usr/bin/env', 'JAVA_TOOL_OPTIONS=-Djava.io.tmpdir='+str(w/'tmp'),
+                           fuzion, '-c', '-o=solver', '-CC=clang', '-CFlags=-O3 -Igc/include -Lgc/lib',
+                           file.name], w, timeout=90)
+            return [['./solver']], 'Compile the submitted Fuzion program through C with the 0.098 library spellings', names
+        if language == 'Nilang':
+            stdlib = os.environ.get('AOC_DAY1_NILANG_STDLIB')
+            if not stdlib:
+                raise FileNotFoundError('Set AOC_DAY1_NILANG_STDLIB to the upstream std/main.nl')
+            file = bench.put(w, target + '.nl', source)
+            return [['nilang', '--std-lib=' + stdlib, file.name]], 'Author’s Nilang interpreter and stdin', names
+        if language == 'Tinsel':
+            file = bench.put(w, target + '.tin', source)
+            return [['tinsel', 'run', '--native', '--no-examples', '--input', 'input.txt', file.name]], \
+                   'Author’s native Tinsel engine, compiling at launch', names
+        if language == 'Quest':
+            compiler = os.environ.get('AOC_DAY1_QUEST')
+            if not compiler:
+                raise FileNotFoundError('Set AOC_DAY1_QUEST to the upstream Quest bootstrap compiler')
+            file = bench.put(w, target + '.quest', source)
+            bench.checked([compiler, 'compile', str(file), '--build-dir', str(w/'quest-build'),
+                           '-o', str(w/'solver')], w, timeout=90)
+            return [['./solver']], 'Build a native executable with the upstream Quest bootstrap', names
+        if language == 'Raku' and author in {'0rac1e', 'mschaap'}:
+            if author == '0rac1e':
+                source = 'say ' + source.lstrip()
+            else:
+                source = "my $inputfile = 'input.txt'.IO;\n" + source
+            file = bench.put(w, target + '.raku', source)
+            return [['raku', file.name]], 'Bind the shared input file and print the submitted result', names
         if language == 'C' and author in {'mendelmunkis','ywgdana'}:
             source = source.replace('day 1 part ', 'Part ')
             file = bench.put(w,target+'.c',source)
@@ -485,6 +748,14 @@ fn main() {
             commands.append(['./'+target,*args])
         elif language in {'D','Crystal','COBOL'}:
             ext={'D':'.d','Crystal':'.cr','COBOL':'.cob'}[language]
+            if language == 'COBOL':
+                # A line-sequential file reads space padding for shorter IDs.
+                source = source.replace('01 INPUTRECORD PIC 9(3).', '01 INPUTRECORD PIC X(3).')
+                source = source.replace('77 RESULT PIC 9(10)', '77 REC-ID PIC 9(3).\n         77 RESULT PIC 9(10)')
+                source = source.replace('COMPUTE WS-ID(INPUTRECORD) = INPUTRECORD.',
+                                        'COMPUTE REC-ID = FUNCTION NUMVAL(INPUTRECORD).\n'
+                                        '           MOVE REC-ID TO WS-ID(REC-ID).')
+                source = source.replace('WS-COUNT(INPUTRECORD)', 'WS-COUNT(REC-ID)')
             file=bench.put(w,target+ext,source)
             build={'D':['ldc2','-O3','-release','-of='+target,file.name],
                    'Crystal':['crystal','build','--release',file.name,'-o',target],
@@ -509,7 +780,8 @@ fn main() {
             commands.append(['./'+target])
         elif language=='Emacs Lisp' or (language=='Lisp' and author=='Lispwizard'):
             if author=='Lispwizard':
-                source=source.replace("(require'cl)","(require 'cl-lib)").replace('(incf ','(cl-incf ').replace('(loop ','(cl-loop ')
+                source=source.replace("(require'cl)","(require 'cl-lib) (require 'subr-x)")
+                source=source.replace('(incf ','(cl-incf ').replace('(loop ','(cl-loop ').replace('(second ', '(cadr ')
                 source += ('\n(let ((input (with-temp-buffer (insert-file-contents "input.txt") '
                            '(string-trim-right (buffer-string))))) '
                            '(princ (aoc2026-01-part1 input)) (terpri) '
@@ -544,7 +816,7 @@ fn main() {
             source+='\ns" input.txt" read-ascii-file bye\n'
             file=bench.put(w,target+'.fs',source)
             args=['--image-file',str(image),'-p',str(image.parent)+':'+str(root/'share/gforth/0.7.3')] if image else []
-            commands.append([exe,*args,file.name])
+            commands.append([exe,*args,str(file)])
         elif language in {'Goal','Ivy','Rockstar','Racket','Easylang','APL','BQN'}:
             exe,ext={
                 'Goal':('goal','.goal'),'Ivy':('ivy','.ivy'),'Rockstar':('rockstar','.rock'),

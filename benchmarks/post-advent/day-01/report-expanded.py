@@ -313,8 +313,7 @@ def main():
 
     def puzzle_ratio(row):
         if mech and row['status'] == 'verified':
-            return median(program / control for program, control in
-                          zip(row['samples_ms']['puzzle'], mech['samples_ms']['puzzle']))
+            return row['median_ms']['puzzle'] / mech['median_ms']['puzzle']
         return None
 
     arow=[]
@@ -414,7 +413,7 @@ The runner attempted **{len(attempts)} variants** from **{len(attempted)} of {su
         hs_min=min(h,key=launch)
         info+=f"| Fastest Haskell median | {hs_min['author']} · {launch(hs_min):.3f} ms |\n"
     info+=f"""
-LOC counts nonblank lines in the variant’s original files, including comments and tests, with adapter lines excluded. The measured host was {timing['host']}. Each timed input has {timing['rounds']} shuffled samples after two warmups with both outputs checked. The timer includes process launch, input and output, and a blocking wait for child exit. A separate deadline bounds each launch. Ahead-of-time builds run before measurement. Source-driven runtimes include code loading and any compilation they perform on launch. The paired puzzle column divides the program’s time by Mech’s time in the same shuffled round, then takes the median of those ratios. The puzzle time column reports each program’s median independently. A paired ratio above 1× means the program took longer in the median paired comparison.
+LOC counts nonblank lines in the variant’s original files, including comments and tests, with adapter lines excluded. The measured host was {timing['host']}. Each timed input has {timing['rounds']} shuffled samples after two warmups with both outputs checked. The timer includes process launch, input and output, and a blocking wait for child exit. A separate deadline bounds each launch. Ahead-of-time builds run before measurement. Source-driven runtimes include code loading and any compilation they perform on launch. The comparison with Mech divides each puzzle median by the Mech median. This compares measurements from the same host across collection passes.
 
 [Launch times](day-01-launch-time.svg) · [Peak RSS](day-01-peak-memory.svg) · [Lines of code](day-01-loc.svg) · [LOC vs. speed](expanded-loc-vs-speed.svg) · [Raw samples and validation](expanded-timings.json) · [Collector](collect-expanded.py) · [Benchmark runner](benchmark-expanded.py) · [Reproduction notes](reproduce-expanded.md)
 
@@ -424,7 +423,7 @@ LOC counts nonblank lines in the variant’s original files, including comments 
 
 Rows are sorted by the median on the shared puzzle input. A dash in the example column marks a fixed-width parser that was verified against a three-digit example. Its puzzle timing uses the shared input.
 
-| Language | Submission | Variant | LOC | Example ms | Puzzle ms | Paired puzzle / Mech | Example peak RSS MiB | Puzzle peak RSS MiB |
+| Language | Submission | Variant | LOC | Example ms | Puzzle ms | Puzzle / Mech | Example peak RSS MiB | Puzzle peak RSS MiB |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 """
     if timing.get('memory_rounds'):

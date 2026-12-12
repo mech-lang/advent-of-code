@@ -5106,15 +5106,69 @@
       "adapter": "Use the published algorithm with a local input and runnable entry point",
       "invocations": 1,
       "validation": {
-        "example": "Diagnostic details kept in the local cache",
-        "puzzle": "Diagnostic details kept in the local cache"
+        "example": "pass",
+        "puzzle": "pass"
       },
-      "run_failure_kinds": {
-        "example": "build or process error",
-        "puzzle": "build or process error"
+      "status": "verified",
+      "samples_ms": {
+        "example": [
+          6.018792,
+          6.1255,
+          6.014792,
+          5.546875,
+          6.034792,
+          6.061291,
+          5.9345,
+          6.049292,
+          5.542583,
+          6.090541,
+          6.059,
+          5.5085,
+          6.024208,
+          5.523875,
+          5.6005
+        ],
+        "puzzle": [
+          6.949458,
+          6.900375,
+          6.712,
+          7.192791,
+          6.85775,
+          7.171125,
+          6.845583,
+          7.3275,
+          7.230541,
+          6.870084,
+          6.890291,
+          6.709791,
+          7.225916,
+          7.556042,
+          6.721791
+        ]
       },
-      "status": "validation_failed",
-      "diagnostic_category": "Build, process, or answer check failed"
+      "with_input_arg": false,
+      "validation_fixture_overrides": {},
+      "median_ms": {
+        "example": 6.018792,
+        "puzzle": 6.900375
+      },
+      "peak_rss_samples_bytes": {
+        "example": [
+          2768896,
+          2752512,
+          2785280
+        ],
+        "puzzle": [
+          2752512,
+          2736128,
+          2719744
+        ]
+      },
+      "median_peak_rss_bytes": {
+        "example": 2768896,
+        "puzzle": 2736128
+      },
+      "memory_failed_fixtures": []
     },
     {
       "id": "19tgbxskgilfp",
@@ -5464,15 +5518,69 @@
       "adapter": "Use the published algorithm with a local input and runnable entry point",
       "invocations": 1,
       "validation": {
-        "example": "Diagnostic details kept in the local cache",
-        "puzzle": "Diagnostic details kept in the local cache"
+        "example": "pass",
+        "puzzle": "pass"
       },
-      "run_failure_kinds": {
-        "example": "build or process error",
-        "puzzle": "build or process error"
+      "status": "verified",
+      "samples_ms": {
+        "example": [
+          28.14025,
+          27.761125,
+          28.548708,
+          28.373083,
+          28.573542,
+          28.206584,
+          28.547042,
+          28.796625,
+          28.065792,
+          28.905875,
+          28.905542,
+          27.767458,
+          28.597959,
+          28.965333,
+          28.74775
+        ],
+        "puzzle": [
+          32.749042,
+          32.967875,
+          31.869209,
+          31.01025,
+          31.567875,
+          31.525208,
+          31.029125,
+          30.911292,
+          30.966167,
+          31.403292,
+          31.012416,
+          31.550708,
+          31.367,
+          30.846291,
+          31.518459
+        ]
       },
-      "status": "validation_failed",
-      "diagnostic_category": "Input path, local dependency, or executable missing"
+      "with_input_arg": false,
+      "validation_fixture_overrides": {},
+      "median_ms": {
+        "example": 28.548708,
+        "puzzle": 31.403292
+      },
+      "peak_rss_samples_bytes": {
+        "example": [
+          23969792,
+          24035328,
+          23986176
+        ],
+        "puzzle": [
+          24281088,
+          24264704,
+          24264704
+        ]
+      },
+      "median_peak_rss_bytes": {
+        "example": 23986176,
+        "puzzle": 24264704
+      },
+      "memory_failed_fixtures": []
     },
     {
       "id": "19tgc9w2cgwlh",
@@ -6060,15 +6168,72 @@
       "loc": 1,
       "bytes": 66,
       "followup_comments": [],
-      "adapter": "Original source, common fixture path or stdin",
-      "invocations": 1,
+      "adapter": "Run both pipeline variants described by the author",
+      "invocations": 2,
       "validation": {
-        "example": "Diagnostic details kept in the local cache",
-        "puzzle": "Diagnostic details kept in the local cache"
+        "example": "pass",
+        "puzzle": "pass"
       },
-      "one_part": true,
-      "status": "one_answer",
-      "verified_part": 1
+      "status": "verified",
+      "samples_ms": {
+        "example": [
+          18.997793,
+          18.720417,
+          18.743042,
+          17.948292,
+          17.780251,
+          18.685499,
+          18.611625,
+          18.434458,
+          17.793334,
+          17.649708,
+          18.957041,
+          18.56975,
+          18.775708,
+          18.0495,
+          17.676459
+        ],
+        "puzzle": [
+          19.47575,
+          19.440874,
+          19.12075,
+          18.579374,
+          19.957417,
+          18.854457,
+          19.894333,
+          18.338125,
+          19.024249,
+          18.507958,
+          18.681166,
+          19.561542,
+          19.118084,
+          18.99525,
+          19.001667
+        ]
+      },
+      "with_input_arg": false,
+      "validation_fixture_overrides": {},
+      "median_ms": {
+        "example": 18.56975,
+        "puzzle": 19.024249
+      },
+      "peak_rss_samples_bytes": {
+        "example": [
+          2228224,
+          2228224,
+          2228224
+        ],
+        "puzzle": [
+          2228224,
+          2228224,
+          2228224
+        ]
+      },
+      "median_peak_rss_bytes": {
+        "example": 2228224,
+        "puzzle": 2228224
+      },
+      "memory_failed_fixtures": []
     },
     {
       "id": "19tgd2lafpxj8",
@@ -6161,15 +6326,72 @@
       "loc": 1,
       "bytes": 110,
       "followup_comments": [],
-      "adapter": "Original source, common fixture path or stdin",
-      "invocations": 1,
+      "adapter": "Run both comparison directions described by the author",
+      "invocations": 2,
       "validation": {
-        "example": "Diagnostic details kept in the local cache",
-        "puzzle": "Diagnostic details kept in the local cache"
+        "example": "pass",
+        "puzzle": "pass"
       },
-      "one_part": true,
-      "status": "one_answer",
-      "verified_part": 1
+      "status": "verified",
+      "samples_ms": {
+        "example": [
+          5.841791,
+          6.36975,
+          5.861333,
+          6.381708,
+          6.372,
+          5.873042,
+          5.972541,
+          6.490208,
+          6.040959,
+          5.89075,
+          6.385459,
+          6.01825,
+          5.999917,
+          6.439708,
+          6.455958
+        ],
+        "puzzle": [
+          16.572958,
+          16.112083,
+          16.146125,
+          16.487291,
+          16.229791,
+          16.026917,
+          16.704041,
+          16.335624,
+          16.060834,
+          16.147459,
+          16.484167,
+          16.601791,
+          16.013584,
+          16.185625,
+          16.412667
+        ]
+      },
+      "with_input_arg": false,
+      "validation_fixture_overrides": {},
+      "median_ms": {
+        "example": 6.040959,
+        "puzzle": 16.229791
+      },
+      "peak_rss_samples_bytes": {
+        "example": [
+          1769472,
+          1769472,
+          1769472
+        ],
+        "puzzle": [
+          2113536,
+          2113536,
+          2097152
+        ]
+      },
+      "median_peak_rss_bytes": {
+        "example": 1769472,
+        "puzzle": 2113536
+      },
+      "memory_failed_fixtures": []
     },
     {
       "id": "19tgd8hcle9kw",
@@ -6683,18 +6905,72 @@
       "loc": 1,
       "bytes": 62,
       "followup_comments": [],
-      "adapter": "Native runtime with shared inputs",
+      "adapter": "Bind the shared input file and print the submitted result",
       "invocations": 1,
       "validation": {
-        "example": "Diagnostic details kept in the local cache",
-        "puzzle": "Diagnostic details kept in the local cache"
+        "example": "pass",
+        "puzzle": "pass"
       },
-      "run_failure_kinds": {
-        "example": "build or process error",
-        "puzzle": "build or process error"
+      "status": "verified",
+      "samples_ms": {
+        "example": [
+          118.123375,
+          118.090708,
+          118.217,
+          118.748792,
+          118.648875,
+          118.698875,
+          118.17475,
+          117.864416,
+          117.692083,
+          117.90175,
+          118.858833,
+          117.751375,
+          118.528458,
+          117.939833,
+          118.466209
+        ],
+        "puzzle": [
+          126.665875,
+          300.316875,
+          121.724083,
+          123.613041,
+          122.218417,
+          122.151917,
+          122.257875,
+          126.88775,
+          122.121083,
+          122.043041,
+          122.660791,
+          122.063542,
+          121.634709,
+          122.897792,
+          121.603709
+        ]
       },
-      "status": "validation_failed",
-      "diagnostic_category": "Build, process, or answer check failed"
+      "with_input_arg": false,
+      "validation_fixture_overrides": {},
+      "median_ms": {
+        "example": 118.17475,
+        "puzzle": 122.218417
+      },
+      "peak_rss_samples_bytes": {
+        "example": [
+          128811008,
+          129040384,
+          129564672
+        ],
+        "puzzle": [
+          131350528,
+          132431872,
+          131678208
+        ]
+      },
+      "median_peak_rss_bytes": {
+        "example": 129040384,
+        "puzzle": 131678208
+      },
+      "memory_failed_fixtures": []
     },
     {
       "id": "19tgeokzjvldv",
@@ -9603,18 +9879,72 @@
       "loc": 3,
       "bytes": 152,
       "followup_comments": [],
-      "adapter": "Native runtime with shared inputs",
+      "adapter": "Bind the shared input file and print the submitted result",
       "invocations": 1,
       "validation": {
-        "example": "Diagnostic details kept in the local cache",
-        "puzzle": "Diagnostic details kept in the local cache"
+        "example": "pass",
+        "puzzle": "pass"
       },
-      "run_failure_kinds": {
-        "example": "build or process error",
-        "puzzle": "build or process error"
+      "status": "verified",
+      "samples_ms": {
+        "example": [
+          116.782834,
+          117.213334,
+          116.49675,
+          117.13575,
+          116.468917,
+          116.435959,
+          117.714917,
+          116.840542,
+          116.824375,
+          117.253542,
+          116.258041,
+          116.916666,
+          116.50325,
+          116.986458,
+          117.282875
+        ],
+        "puzzle": [
+          128.300625,
+          123.595167,
+          122.774333,
+          122.597042,
+          122.914083,
+          123.012667,
+          123.138333,
+          123.490875,
+          123.4605,
+          123.062417,
+          123.536416,
+          123.077584,
+          122.617667,
+          124.012708,
+          122.997416
+        ]
       },
-      "status": "validation_failed",
-      "diagnostic_category": "Build, process, or answer check failed"
+      "with_input_arg": false,
+      "validation_fixture_overrides": {},
+      "median_ms": {
+        "example": 116.840542,
+        "puzzle": 123.077584
+      },
+      "peak_rss_samples_bytes": {
+        "example": [
+          126648320,
+          126713856,
+          127385600
+        ],
+        "puzzle": [
+          129679360,
+          130646016,
+          130301952
+        ]
+      },
+      "median_peak_rss_bytes": {
+        "example": 126713856,
+        "puzzle": 130301952
+      },
+      "memory_failed_fixtures": []
     },
     {
       "id": "19tgldp3g3951",
@@ -12476,18 +12806,50 @@
       "loc": 3,
       "bytes": 190,
       "followup_comments": [],
-      "adapter": "Native runtime with shared inputs",
+      "adapter": "Replay the posted Vim keystrokes and measure Vim directly",
       "invocations": 1,
       "validation": {
-        "example": "Diagnostic details kept in the local cache",
-        "puzzle": "Diagnostic details kept in the local cache"
+        "example": "pass",
+        "puzzle": "pass"
       },
-      "run_failure_kinds": {
-        "example": "build or process error",
-        "puzzle": "build or process error"
+      "status": "verified",
+      "samples_ms": {
+        "puzzle": [
+          130.742666,
+          126.081458,
+          126.151,
+          125.658792,
+          125.708708,
+          125.067958,
+          124.990875,
+          125.150167,
+          124.63475,
+          125.066916,
+          125.334125,
+          126.04975,
+          125.253167,
+          126.484917,
+          125.563083
+        ]
       },
-      "status": "validation_failed",
-      "diagnostic_category": "Build, process, or answer check failed"
+      "with_input_arg": false,
+      "validation_fixture_overrides": {
+        "example": "example extended by three IDs with distinct higher counts"
+      },
+      "median_ms": {
+        "puzzle": 125.563083
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          7864320,
+          7880704,
+          7880704
+        ]
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 7880704
+      },
+      "memory_failed_fixtures": []
     },
     {
       "id": "19tgw07o10xz5",
@@ -12843,10 +13205,72 @@
       "loc": 4,
       "bytes": 83,
       "followup_comments": [],
-      "status": "adapter_or_build_needed",
-      "reason": "Diagnostic details kept in the local cache",
-      "failure_kind": "adapter or dependency required",
-      "diagnostic_category": "Build, process, or answer check failed"
+      "adapter": "DuckDB fixture schema; multiply the IDs at each end of the posted ranked result",
+      "invocations": 1,
+      "validation": {
+        "example": "pass",
+        "puzzle": "pass"
+      },
+      "status": "verified",
+      "samples_ms": {
+        "example": [
+          29.670958,
+          29.748084,
+          30.082958,
+          29.598333,
+          29.862541,
+          30.060083,
+          29.983917,
+          29.923834,
+          30.137334,
+          30.292459,
+          29.714208,
+          29.985583,
+          30.1075,
+          29.823916,
+          29.669833
+        ],
+        "puzzle": [
+          33.403666,
+          33.931625,
+          31.860167,
+          31.828208,
+          31.981417,
+          31.804292,
+          32.315625,
+          31.995666,
+          32.993042,
+          31.941541,
+          31.938083,
+          32.121084,
+          32.279334,
+          32.190375,
+          31.722708
+        ]
+      },
+      "with_input_arg": false,
+      "validation_fixture_overrides": {},
+      "median_ms": {
+        "example": 29.923834,
+        "puzzle": 31.995666
+      },
+      "peak_rss_samples_bytes": {
+        "example": [
+          39960576,
+          39878656,
+          39780352
+        ],
+        "puzzle": [
+          40091648,
+          40271872,
+          40222720
+        ]
+      },
+      "median_peak_rss_bytes": {
+        "example": 39878656,
+        "puzzle": 40222720
+      },
+      "memory_failed_fixtures": []
     },
     {
       "id": "19tgy3ursubcy",
@@ -14833,10 +15257,72 @@
       "loc": 1,
       "bytes": 88,
       "followup_comments": [],
-      "status": "adapter_or_build_needed",
-      "reason": "Diagnostic details kept in the local cache",
-      "failure_kind": "adapter or dependency required",
-      "diagnostic_category": "Build, process, or answer check failed"
+      "adapter": "DuckDB fixture schema; multiply the IDs at each end of the posted ranked result",
+      "invocations": 1,
+      "validation": {
+        "example": "pass",
+        "puzzle": "pass"
+      },
+      "status": "verified",
+      "samples_ms": {
+        "example": [
+          30.200541,
+          29.858416,
+          30.152542,
+          29.868375,
+          29.935917,
+          29.699666,
+          29.662875,
+          30.313833,
+          30.298459,
+          29.681708,
+          29.67775,
+          30.232625,
+          29.657083,
+          29.569833,
+          29.773875
+        ],
+        "puzzle": [
+          33.422042,
+          32.445541,
+          31.87125,
+          31.758916,
+          31.798875,
+          32.250542,
+          32.143792,
+          32.380875,
+          32.301833,
+          31.869584,
+          31.952959,
+          31.798,
+          32.201667,
+          32.23725,
+          31.795959
+        ]
+      },
+      "with_input_arg": false,
+      "validation_fixture_overrides": {},
+      "median_ms": {
+        "example": 29.858416,
+        "puzzle": 32.143792
+      },
+      "peak_rss_samples_bytes": {
+        "example": [
+          39895040,
+          39927808,
+          39944192
+        ],
+        "puzzle": [
+          40337408,
+          40239104,
+          40288256
+        ]
+      },
+      "median_peak_rss_bytes": {
+        "example": 39927808,
+        "puzzle": 40288256
+      },
+      "memory_failed_fixtures": []
     },
     {
       "id": "19th4wd8m8wlc",
@@ -17307,15 +17793,69 @@
       "adapter": "Use the published algorithm with a local input and runnable entry point",
       "invocations": 2,
       "validation": {
-        "example": "Diagnostic details kept in the local cache",
-        "puzzle": "Diagnostic details kept in the local cache"
+        "example": "pass",
+        "puzzle": "pass"
       },
-      "run_failure_kinds": {
-        "example": "build or process error",
-        "puzzle": "build or process error"
+      "status": "verified",
+      "samples_ms": {
+        "example": [
+          13.8115,
+          14.391375,
+          13.936417,
+          14.430083,
+          13.886957,
+          14.535416,
+          13.894291,
+          14.144125,
+          14.471251,
+          14.438709,
+          14.084625,
+          13.989375,
+          14.242792,
+          14.276084,
+          14.424124
+        ],
+        "puzzle": [
+          16.224999,
+          16.278624,
+          15.653083,
+          15.546917,
+          15.513625,
+          15.52025,
+          15.163625,
+          16.496,
+          15.10575,
+          15.404042,
+          15.735999,
+          15.044832,
+          14.992416,
+          15.53025,
+          15.427459
+        ]
       },
-      "status": "validation_failed",
-      "diagnostic_category": "Missing or incompatible dependency"
+      "with_input_arg": false,
+      "validation_fixture_overrides": {},
+      "median_ms": {
+        "example": 14.242792,
+        "puzzle": 15.52025
+      },
+      "peak_rss_samples_bytes": {
+        "example": [
+          2965504,
+          2965504,
+          2949120
+        ],
+        "puzzle": [
+          2965504,
+          2981888,
+          2981888
+        ]
+      },
+      "median_peak_rss_bytes": {
+        "example": 2965504,
+        "puzzle": 2981888
+      },
+      "memory_failed_fixtures": []
     },
     {
       "id": "19thgaypw3apv",
@@ -17591,10 +18131,72 @@
       "loc": 22,
       "bytes": 556,
       "followup_comments": [],
-      "status": "adapter_or_build_needed",
-      "reason": "Diagnostic details kept in the local cache",
-      "failure_kind": "adapter or dependency required",
-      "diagnostic_category": "Build, process, or answer check failed"
+      "adapter": "DuckDB fixture import and built-in product aggregate with the posted SQL queries",
+      "invocations": 1,
+      "validation": {
+        "example": "pass",
+        "puzzle": "pass"
+      },
+      "status": "verified",
+      "samples_ms": {
+        "example": [
+          29.87125,
+          29.745708,
+          30.209292,
+          30.211458,
+          30.060792,
+          29.730042,
+          29.634834,
+          29.912833,
+          29.941292,
+          29.722541,
+          29.933917,
+          30.107208,
+          30.033125,
+          30.198542,
+          29.978666
+        ],
+        "puzzle": [
+          33.319792,
+          33.560625,
+          31.594416,
+          31.582583,
+          31.939542,
+          31.621042,
+          31.821583,
+          31.586625,
+          33.424958,
+          32.261167,
+          31.99575,
+          31.732125,
+          31.742916,
+          32.125583,
+          32.239083
+        ]
+      },
+      "with_input_arg": false,
+      "validation_fixture_overrides": {},
+      "median_ms": {
+        "example": 29.941292,
+        "puzzle": 31.939542
+      },
+      "peak_rss_samples_bytes": {
+        "example": [
+          39174144,
+          39239680,
+          39141376
+        ],
+        "puzzle": [
+          39419904,
+          39501824,
+          39436288
+        ]
+      },
+      "median_peak_rss_bytes": {
+        "example": 39174144,
+        "puzzle": 39436288
+      },
+      "memory_failed_fixtures": []
     },
     {
       "id": "19thgulkqxwjl",
@@ -18060,14 +18662,72 @@
       "loc": 36,
       "bytes": 974,
       "followup_comments": [],
-      "adapter": "Original source, common fixture path or stdin",
-      "invocations": 0,
+      "adapter": "Compile the submitted Gleam functions to JavaScript with local library packages",
+      "invocations": 1,
       "validation": {
-        "example": "Diagnostic details kept in the local cache",
-        "puzzle": "Diagnostic details kept in the local cache"
+        "example": "pass",
+        "puzzle": "pass"
       },
-      "status": "validation_failed",
-      "diagnostic_category": "Outputs did not match the shared fixtures"
+      "status": "verified",
+      "samples_ms": {
+        "example": [
+          54.193916,
+          53.284167,
+          53.112375,
+          55.226583,
+          53.1435,
+          53.708375,
+          53.353459,
+          53.734375,
+          55.101583,
+          53.014208,
+          53.009666,
+          52.906875,
+          52.690542,
+          54.313417,
+          53.353208
+        ],
+        "puzzle": [
+          62.50425,
+          62.576042,
+          61.686125,
+          61.962209,
+          63.183417,
+          61.538666,
+          61.5945,
+          61.429417,
+          61.708458,
+          62.240542,
+          61.683458,
+          66.053666,
+          61.148666,
+          61.851292,
+          63.225542
+        ]
+      },
+      "with_input_arg": false,
+      "validation_fixture_overrides": {},
+      "median_ms": {
+        "example": 53.353208,
+        "puzzle": 61.851292
+      },
+      "peak_rss_samples_bytes": {
+        "example": [
+          50020352,
+          49823744,
+          50069504
+        ],
+        "puzzle": [
+          55967744,
+          56131584,
+          56213504
+        ]
+      },
+      "median_peak_rss_bytes": {
+        "example": 50020352,
+        "puzzle": 56131584
+      },
+      "memory_failed_fixtures": []
     },
     {
       "id": "19thk7bz49gqs",
@@ -18081,14 +18741,72 @@
       "loc": 29,
       "bytes": 779,
       "followup_comments": [],
-      "adapter": "Original source, common fixture path or stdin",
-      "invocations": 0,
+      "adapter": "Compile the submitted Gleam functions to JavaScript with local library packages",
+      "invocations": 1,
       "validation": {
-        "example": "Diagnostic details kept in the local cache",
-        "puzzle": "Diagnostic details kept in the local cache"
+        "example": "pass",
+        "puzzle": "pass"
       },
-      "status": "validation_failed",
-      "diagnostic_category": "Outputs did not match the shared fixtures"
+      "status": "verified",
+      "samples_ms": {
+        "example": [
+          54.857042,
+          53.60725,
+          54.276542,
+          54.538166,
+          52.328375,
+          52.447042,
+          53.528458,
+          52.632125,
+          52.346959,
+          53.004959,
+          52.789292,
+          54.471125,
+          54.732541,
+          54.979917,
+          52.914541
+        ],
+        "puzzle": [
+          62.341834,
+          61.015292,
+          62.7625,
+          61.090208,
+          61.173084,
+          62.877542,
+          60.7655,
+          61.823542,
+          62.61,
+          60.856875,
+          62.856,
+          61.207708,
+          62.852042,
+          60.808959,
+          62.105083
+        ]
+      },
+      "with_input_arg": false,
+      "validation_fixture_overrides": {},
+      "median_ms": {
+        "example": 53.528458,
+        "puzzle": 61.823542
+      },
+      "peak_rss_samples_bytes": {
+        "example": [
+          49659904,
+          50036736,
+          49922048
+        ],
+        "puzzle": [
+          56295424,
+          56098816,
+          56082432
+        ]
+      },
+      "median_peak_rss_bytes": {
+        "example": 49922048,
+        "puzzle": 56098816
+      },
+      "memory_failed_fixtures": []
     },
     {
       "id": "19thlkmykad4z",
@@ -19877,18 +20595,72 @@
       "loc": 8,
       "bytes": 310,
       "followup_comments": [],
-      "adapter": "Native runtime with shared inputs",
+      "adapter": "Load the author’s Scheme helper and read the local text fixture",
       "invocations": 1,
       "validation": {
-        "example": "Diagnostic details kept in the local cache",
-        "puzzle": "Diagnostic details kept in the local cache"
+        "example": "pass",
+        "puzzle": "pass"
       },
-      "run_failure_kinds": {
-        "example": "build or process error",
-        "puzzle": "build or process error"
+      "status": "verified",
+      "samples_ms": {
+        "example": [
+          58.838708,
+          59.734125,
+          57.850709,
+          58.792708,
+          58.797834,
+          57.640959,
+          56.845,
+          58.239917,
+          60.131584,
+          59.429,
+          58.516583,
+          58.917458,
+          57.403792,
+          59.40375,
+          58.617125
+        ],
+        "puzzle": [
+          66.196375,
+          65.529,
+          66.274125,
+          67.888625,
+          67.064958,
+          67.0795,
+          67.493542,
+          67.604083,
+          68.082666,
+          68.038125,
+          67.809292,
+          65.828667,
+          67.347166,
+          67.715834,
+          67.31425
+        ]
       },
-      "status": "validation_failed",
-      "diagnostic_category": "Build, process, or answer check failed"
+      "with_input_arg": false,
+      "validation_fixture_overrides": {},
+      "median_ms": {
+        "example": 58.792708,
+        "puzzle": 67.347166
+      },
+      "peak_rss_samples_bytes": {
+        "example": [
+          33947648,
+          33964032,
+          33947648
+        ],
+        "puzzle": [
+          33947648,
+          33964032,
+          33947648
+        ]
+      },
+      "median_peak_rss_bytes": {
+        "example": 33947648,
+        "puzzle": 33947648
+      },
+      "memory_failed_fixtures": []
     },
     {
       "id": "19ticlxjlk9ab",
@@ -22020,6 +22792,1191 @@
       "median_peak_rss_bytes": {
         "example": 1703936,
         "puzzle": 1671168
+      },
+      "memory_failed_fixtures": []
+    },
+    {
+      "id": "19tgg65u5qlmo",
+      "author": "sondr3_",
+      "language": "Roc",
+      "variant": "inline-1.roc",
+      "permalink": "https://www.reddit.com/r/adventofcode/comments/1y9uelt/2026_day_1_solutions/19tgg65u5qlmo/",
+      "files": [
+        "19tgg65u5qlmo--inline-1.roc"
+      ],
+      "loc": 30,
+      "bytes": 901,
+      "followup_comments": [],
+      "adapter": "Roc LLVM speed build with basic-cli runtime stdin and stdout",
+      "invocations": 1,
+      "validation": {
+        "example": "pass",
+        "puzzle": "pass"
+      },
+      "status": "verified",
+      "samples_ms": {
+        "example": [
+          4.1145,
+          3.52225,
+          4.016708,
+          4.10975,
+          4.053917,
+          3.931917,
+          4.0805,
+          4.065417,
+          3.536,
+          3.593375,
+          4.201417,
+          4.064542,
+          3.923041,
+          3.488417,
+          3.555917
+        ],
+        "puzzle": [
+          4.056417,
+          4.315542,
+          3.85075,
+          4.147125,
+          3.800959,
+          4.166958,
+          4.303416,
+          4.38225,
+          4.222333,
+          3.791417,
+          3.779958,
+          3.879958,
+          3.762708,
+          3.693125,
+          3.683459
+        ]
+      },
+      "with_input_arg": false,
+      "validation_fixture_overrides": {},
+      "median_ms": {
+        "example": 4.016708,
+        "puzzle": 3.879958
+      },
+      "peak_rss_samples_bytes": {
+        "example": [
+          2392064,
+          2392064,
+          2326528
+        ],
+        "puzzle": [
+          2965504,
+          2539520,
+          2539520
+        ]
+      },
+      "median_peak_rss_bytes": {
+        "example": 2392064,
+        "puzzle": 2539520
+      },
+      "memory_failed_fixtures": []
+    },
+    {
+      "id": "19tghg8l3d0xs",
+      "author": "sillyshrimp",
+      "language": "Roc",
+      "variant": "inline-1.roc",
+      "permalink": "https://www.reddit.com/r/adventofcode/comments/1y9uelt/2026_day_1_solutions/19tghg8l3d0xs/",
+      "files": [
+        "19tghg8l3d0xs--inline-1.roc"
+      ],
+      "loc": 33,
+      "bytes": 860,
+      "followup_comments": [],
+      "adapter": "Roc LLVM speed build with basic-cli runtime stdin and stdout",
+      "invocations": 1,
+      "validation": {
+        "example": "pass",
+        "puzzle": "pass"
+      },
+      "status": "verified",
+      "samples_ms": {
+        "example": [
+          3.9505,
+          4.058958,
+          3.467625,
+          3.463708,
+          4.083417,
+          3.551417,
+          4.0795,
+          3.548917,
+          4.064834,
+          3.924292,
+          3.733083,
+          3.517916,
+          3.56225,
+          3.976875,
+          3.878625
+        ],
+        "puzzle": [
+          3.828583,
+          4.105,
+          4.223375,
+          4.203875,
+          4.212667,
+          4.268375,
+          3.717375,
+          4.142042,
+          4.261,
+          4.190375,
+          4.22725,
+          4.198459,
+          4.168167,
+          4.252792,
+          4.218917
+        ]
+      },
+      "with_input_arg": false,
+      "validation_fixture_overrides": {},
+      "median_ms": {
+        "example": 3.878625,
+        "puzzle": 4.203875
+      },
+      "peak_rss_samples_bytes": {
+        "example": [
+          2293760,
+          2392064,
+          2293760
+        ],
+        "puzzle": [
+          2654208,
+          2523136,
+          2523136
+        ]
+      },
+      "median_peak_rss_bytes": {
+        "example": 2293760,
+        "puzzle": 2523136
+      },
+      "memory_failed_fixtures": []
+    },
+    {
+      "id": "19tgyyvbk5ou9",
+      "author": "Witty_Arugula_5601",
+      "language": "Roc",
+      "variant": "gist-day1.roc",
+      "permalink": "https://www.reddit.com/r/adventofcode/comments/1y9uelt/2026_day_1_solutions/19tgyyvbk5ou9/",
+      "files": [
+        "19tgyyvbk5ou9--gist-day1.roc"
+      ],
+      "loc": 27,
+      "bytes": 910,
+      "followup_comments": [],
+      "adapter": "Roc LLVM speed build with basic-cli runtime stdin and stdout",
+      "invocations": 1,
+      "validation": {
+        "example": "pass",
+        "puzzle": "pass"
+      },
+      "status": "verified",
+      "samples_ms": {
+        "example": [
+          3.947417,
+          4.169917,
+          3.414917,
+          3.453167,
+          3.507208,
+          4.084375,
+          4.210834,
+          3.504459,
+          3.497625,
+          3.970583,
+          4.218792,
+          4.069542,
+          3.477375,
+          3.517417,
+          3.501541
+        ],
+        "puzzle": [
+          4.051625,
+          4.349125,
+          4.324209,
+          4.279,
+          4.243583,
+          3.836833,
+          3.704292,
+          3.742125,
+          4.269292,
+          4.35475,
+          3.845833,
+          3.765834,
+          4.268875,
+          4.005459,
+          4.26675
+        ]
+      },
+      "with_input_arg": false,
+      "validation_fixture_overrides": {},
+      "median_ms": {
+        "example": 3.517417,
+        "puzzle": 4.243583
+      },
+      "peak_rss_samples_bytes": {
+        "example": [
+          2359296,
+          2277376,
+          2277376
+        ],
+        "puzzle": [
+          2506752,
+          2506752,
+          2703360
+        ]
+      },
+      "median_peak_rss_bytes": {
+        "example": 2277376,
+        "puzzle": 2506752
+      },
+      "memory_failed_fixtures": []
+    },
+    {
+      "id": "19th6zb3cijuq",
+      "author": "Dense-Virus-1692",
+      "language": "Roc",
+      "variant": "paste-1.roc",
+      "permalink": "https://www.reddit.com/r/adventofcode/comments/1y9uelt/2026_day_1_solutions/19th6zb3cijuq/",
+      "files": [
+        "19th6zb3cijuq--paste-1.roc"
+      ],
+      "loc": 51,
+      "bytes": 1312,
+      "followup_comments": [],
+      "adapter": "Roc LLVM speed build with basic-cli runtime stdin and stdout; call the published Part 1 function as well",
+      "invocations": 1,
+      "validation": {
+        "example": "pass",
+        "puzzle": "pass"
+      },
+      "status": "verified",
+      "samples_ms": {
+        "example": [
+          3.573791,
+          4.043875,
+          3.432792,
+          3.586042,
+          3.538458,
+          3.477291,
+          4.00825,
+          3.997292,
+          3.985042,
+          4.00725,
+          4.231875,
+          4.024333,
+          3.507125,
+          3.437208,
+          3.99325
+        ],
+        "puzzle": [
+          4.028125,
+          4.424,
+          4.388333,
+          4.316042,
+          4.259542,
+          4.006,
+          4.364417,
+          4.4695,
+          4.029875,
+          4.378334,
+          4.331334,
+          4.485917,
+          4.327166,
+          3.887375,
+          4.311792
+        ]
+      },
+      "with_input_arg": false,
+      "validation_fixture_overrides": {},
+      "median_ms": {
+        "example": 3.985042,
+        "puzzle": 4.327166
+      },
+      "peak_rss_samples_bytes": {
+        "example": [
+          2342912,
+          2408448,
+          2342912
+        ],
+        "puzzle": [
+          2686976,
+          2523136,
+          2523136
+        ]
+      },
+      "median_peak_rss_bytes": {
+        "example": 2342912,
+        "puzzle": 2523136
+      },
+      "memory_failed_fixtures": []
+    },
+    {
+      "id": "19tgbhx6p5y4k",
+      "author": "AMathMonkey",
+      "language": "Factor",
+      "variant": "inline-1.factor",
+      "permalink": "https://www.reddit.com/r/adventofcode/comments/1y9uelt/2026_day_1_solutions/19tgbhx6p5y4k/",
+      "files": [
+        "19tgbhx6p5y4k--inline-1.factor"
+      ],
+      "loc": 5,
+      "bytes": 256,
+      "followup_comments": [],
+      "adapter": "Load the posted Factor vocabulary with local input",
+      "invocations": 1,
+      "validation": {
+        "example": "pass",
+        "puzzle": "pass"
+      },
+      "status": "verified",
+      "samples_ms": {
+        "example": [
+          77.568792,
+          77.890792,
+          77.293167,
+          78.007542,
+          76.707625,
+          78.015625,
+          76.793417,
+          76.955291,
+          76.800375,
+          78.01175,
+          78.021292,
+          77.477625,
+          76.869625,
+          76.866833,
+          77.45975
+        ],
+        "puzzle": [
+          78.099708,
+          77.29525,
+          77.5265,
+          79.197333,
+          78.093125,
+          78.436084,
+          77.984875,
+          78.36625,
+          77.369084,
+          78.35225,
+          78.797416,
+          77.694417,
+          77.5055,
+          77.351583,
+          78.13
+        ]
+      },
+      "with_input_arg": false,
+      "validation_fixture_overrides": {},
+      "median_ms": {
+        "example": 77.45975,
+        "puzzle": 78.093125
+      },
+      "peak_rss_samples_bytes": {
+        "example": [
+          174997504,
+          174931968,
+          174899200
+        ],
+        "puzzle": [
+          175046656,
+          175063040,
+          175079424
+        ]
+      },
+      "median_peak_rss_bytes": {
+        "example": 174931968,
+        "puzzle": 175063040
+      },
+      "memory_failed_fixtures": []
+    },
+    {
+      "id": "19tgbrryp8o3m",
+      "author": "AndydeCleyre",
+      "language": "Factor",
+      "variant": "github-01.factor",
+      "permalink": "https://www.reddit.com/r/adventofcode/comments/1y9uelt/2026_day_1_solutions/19tgbrryp8o3m/",
+      "files": [
+        "19tgbrryp8o3m--github-01.factor"
+      ],
+      "loc": 14,
+      "bytes": 540,
+      "followup_comments": [],
+      "adapter": "Load the posted Factor vocabulary with local input",
+      "invocations": 1,
+      "validation": {
+        "example": "pass",
+        "puzzle": "pass"
+      },
+      "status": "verified",
+      "samples_ms": {
+        "example": [
+          81.230916,
+          81.114,
+          81.2665,
+          80.883042,
+          82.08975,
+          80.409125,
+          81.414875,
+          81.679208,
+          81.537625,
+          80.801667,
+          80.767416,
+          81.764541,
+          80.816417,
+          80.733625,
+          80.522084
+        ],
+        "puzzle": [
+          82.42975,
+          82.115208,
+          81.364875,
+          82.01275,
+          81.484,
+          82.172334,
+          81.972584,
+          81.595792,
+          82.091333,
+          81.59825,
+          81.469333,
+          81.72325,
+          82.249541,
+          82.046583,
+          81.159167
+        ]
+      },
+      "with_input_arg": false,
+      "validation_fixture_overrides": {},
+      "median_ms": {
+        "example": 81.114,
+        "puzzle": 81.972584
+      },
+      "peak_rss_samples_bytes": {
+        "example": [
+          175210496,
+          175210496,
+          175210496
+        ],
+        "puzzle": [
+          175210496,
+          175226880,
+          175226880
+        ]
+      },
+      "median_peak_rss_bytes": {
+        "example": 175210496,
+        "puzzle": 175226880
+      },
+      "memory_failed_fixtures": []
+    },
+    {
+      "id": "19tgbwuc7cum9",
+      "author": "egalitarian_elephant",
+      "language": "Nilang",
+      "variant": "github-day1.nl",
+      "permalink": "https://www.reddit.com/r/adventofcode/comments/1y9uelt/2026_day_1_solutions/19tgbwuc7cum9/",
+      "files": [
+        "19tgbwuc7cum9--github-day1.nl"
+      ],
+      "loc": 24,
+      "bytes": 576,
+      "followup_comments": [],
+      "adapter": "Author’s Nilang interpreter and stdin",
+      "invocations": 1,
+      "validation": {
+        "example": "pass",
+        "puzzle": "pass"
+      },
+      "status": "verified",
+      "samples_ms": {
+        "example": [
+          18.893916,
+          18.959,
+          18.551875,
+          18.625417,
+          19.05225,
+          18.989625,
+          18.997041,
+          18.62975,
+          18.495916,
+          18.959958,
+          18.532958,
+          18.613291,
+          18.9975,
+          18.985792,
+          19.143209
+        ],
+        "puzzle": [
+          104.577875,
+          105.004125,
+          104.820625,
+          104.921667,
+          105.00875,
+          104.566833,
+          104.880959,
+          105.0385,
+          104.894542,
+          104.750291,
+          104.553791,
+          105.017,
+          105.695834,
+          104.869709,
+          104.892459
+        ]
+      },
+      "with_input_arg": false,
+      "validation_fixture_overrides": {},
+      "median_ms": {
+        "example": 18.959,
+        "puzzle": 104.892459
+      },
+      "peak_rss_samples_bytes": {
+        "example": [
+          15876096,
+          15712256,
+          15958016
+        ],
+        "puzzle": [
+          21299200,
+          21413888,
+          21594112
+        ]
+      },
+      "median_peak_rss_bytes": {
+        "example": 15876096,
+        "puzzle": 21413888
+      },
+      "memory_failed_fixtures": []
+    },
+    {
+      "id": "19tgc8uuvx1j7",
+      "author": "paulhaahr",
+      "language": "Quest",
+      "variant": "inline-1.txt",
+      "permalink": "https://www.reddit.com/r/adventofcode/comments/1y9uelt/2026_day_1_solutions/19tgc8uuvx1j7/",
+      "files": [
+        "19tgc8uuvx1j7--inline-1.txt"
+      ],
+      "loc": 57,
+      "bytes": 1947,
+      "followup_comments": [],
+      "adapter": "Build a native executable with the upstream Quest bootstrap",
+      "invocations": 1,
+      "validation": {
+        "example": "pass",
+        "puzzle": "pass"
+      },
+      "status": "verified",
+      "samples_ms": {
+        "example": [
+          4.567709,
+          4.491209,
+          3.997458,
+          4.046583,
+          3.999542,
+          4.261791,
+          4.457708,
+          4.086916,
+          4.45175,
+          4.48475,
+          4.717708,
+          3.944167,
+          4.468333,
+          4.101167,
+          4.466292
+        ],
+        "puzzle": [
+          4.891166,
+          4.797375,
+          4.82875,
+          4.434459,
+          5.052916,
+          4.856041,
+          4.830625,
+          4.881459,
+          4.899417,
+          4.876459,
+          4.800458,
+          4.852083,
+          4.513791,
+          4.755166,
+          4.512958
+        ]
+      },
+      "with_input_arg": false,
+      "validation_fixture_overrides": {},
+      "median_ms": {
+        "example": 4.45175,
+        "puzzle": 4.830625
+      },
+      "peak_rss_samples_bytes": {
+        "example": [
+          2342912,
+          2342912,
+          2342912
+        ],
+        "puzzle": [
+          3080192,
+          3080192,
+          3080192
+        ]
+      },
+      "median_peak_rss_bytes": {
+        "example": 2342912,
+        "puzzle": 3080192
+      },
+      "memory_failed_fixtures": []
+    },
+    {
+      "id": "19tge3j6rbqbn",
+      "author": "0rac1e",
+      "language": "J",
+      "variant": "inline-1.ijs",
+      "permalink": "https://www.reddit.com/r/adventofcode/comments/1y9uelt/2026_day_1_solutions/19tge3j6rbqbn/",
+      "files": [
+        "19tge3j6rbqbn--inline-1.ijs"
+      ],
+      "loc": 1,
+      "bytes": 49,
+      "followup_comments": [],
+      "adapter": "Run the submitted J sentence as a file",
+      "invocations": 1,
+      "validation": {
+        "example": "pass",
+        "puzzle": "pass"
+      },
+      "status": "verified",
+      "samples_ms": {
+        "example": [
+          22.472459,
+          22.383083,
+          22.967375,
+          22.80475,
+          22.516083,
+          22.627917,
+          22.624875,
+          22.975875,
+          22.918792,
+          22.385,
+          22.469125,
+          22.922958,
+          22.651833,
+          22.51225,
+          22.592291
+        ],
+        "puzzle": [
+          22.808584,
+          23.16525,
+          22.709834,
+          22.746584,
+          23.264958,
+          23.152917,
+          22.957334,
+          23.095083,
+          23.14675,
+          22.76475,
+          23.675709,
+          22.562375,
+          23.126875,
+          23.15325,
+          22.819667
+        ]
+      },
+      "with_input_arg": false,
+      "validation_fixture_overrides": {},
+      "median_ms": {
+        "example": 22.624875,
+        "puzzle": 23.095083
+      },
+      "peak_rss_samples_bytes": {
+        "example": [
+          96747520,
+          96731136,
+          96747520
+        ],
+        "puzzle": [
+          96796672,
+          96780288,
+          96796672
+        ]
+      },
+      "median_peak_rss_bytes": {
+        "example": 96747520,
+        "puzzle": 96796672
+      },
+      "memory_failed_fixtures": []
+    },
+    {
+      "id": "19tgfyrl1m96q",
+      "author": "mpsandiford",
+      "language": "Tinsel",
+      "variant": "inline-1.txt",
+      "permalink": "https://www.reddit.com/r/adventofcode/comments/1y9uelt/2026_day_1_solutions/19tgfyrl1m96q/",
+      "files": [
+        "19tgfyrl1m96q--inline-1.txt"
+      ],
+      "loc": 4,
+      "bytes": 130,
+      "followup_comments": [],
+      "adapter": "Author’s native Tinsel engine, compiling at launch",
+      "invocations": 1,
+      "validation": {
+        "example": "pass",
+        "puzzle": "pass"
+      },
+      "status": "verified",
+      "samples_ms": {
+        "example": [
+          5.531125,
+          5.649042,
+          5.472209,
+          6.108125,
+          6.245542,
+          6.100292,
+          6.072042,
+          6.076042,
+          6.087,
+          6.120667,
+          6.04025,
+          6.046916,
+          6.1945,
+          5.601917,
+          5.646541
+        ],
+        "puzzle": [
+          5.840459,
+          6.211833,
+          6.175667,
+          5.864833,
+          6.195292,
+          6.652959,
+          6.221375,
+          5.827333,
+          6.393541,
+          5.847416,
+          6.169083,
+          5.792917,
+          6.164333,
+          6.206208,
+          6.148666
+        ]
+      },
+      "with_input_arg": false,
+      "validation_fixture_overrides": {},
+      "median_ms": {
+        "example": 6.072042,
+        "puzzle": 6.169083
+      },
+      "peak_rss_samples_bytes": {
+        "example": [
+          6209536,
+          6209536,
+          6209536
+        ],
+        "puzzle": [
+          6242304,
+          6242304,
+          6242304
+        ]
+      },
+      "median_peak_rss_bytes": {
+        "example": 6209536,
+        "puzzle": 6242304
+      },
+      "memory_failed_fixtures": []
+    },
+    {
+      "id": "19tj8ogxac744",
+      "author": "stevie-o-read-it",
+      "language": "Intcode",
+      "variant": "github-aoc-2026-day1.intcodeS",
+      "permalink": "https://www.reddit.com/r/adventofcode/comments/1y9uelt/2026_day_1_solutions/19tj8ogxac744/",
+      "files": [
+        "19tj8ogxac744--github-aoc-2026-day1.intcodeS"
+      ],
+      "loc": 813,
+      "bytes": 26234,
+      "followup_comments": [],
+      "adapter": "Run the assembled program with the author’s Intcode VM and a .NET console entry point",
+      "invocations": 1,
+      "validation": {
+        "example": "pass",
+        "puzzle": "pass"
+      },
+      "status": "verified",
+      "samples_ms": {
+        "example": [
+          39.407958,
+          39.181708,
+          39.64175,
+          39.39375,
+          39.229209,
+          39.566125,
+          38.831708,
+          39.256541,
+          39.333584,
+          39.135041,
+          39.288375,
+          39.223625,
+          39.209292,
+          39.352458,
+          39.016708
+        ],
+        "puzzle": [
+          552.548042,
+          546.127292,
+          551.870625,
+          551.915083,
+          545.764,
+          545.914291,
+          544.166292,
+          545.340416,
+          545.492208,
+          547.248042,
+          544.4475,
+          544.058083,
+          545.495666,
+          544.216042,
+          546.42425
+        ]
+      },
+      "with_input_arg": false,
+      "validation_fixture_overrides": {},
+      "median_ms": {
+        "example": 39.256541,
+        "puzzle": 545.764
+      },
+      "peak_rss_samples_bytes": {
+        "example": [
+          45400064,
+          45334528,
+          45334528
+        ],
+        "puzzle": [
+          54050816,
+          53968896,
+          54001664
+        ]
+      },
+      "median_peak_rss_bytes": {
+        "example": 45334528,
+        "puzzle": 54001664
+      },
+      "memory_failed_fixtures": []
+    },
+    {
+      "id": "19thjrp3d80ea",
+      "author": "LtHummus",
+      "language": "Lean 4",
+      "variant": "paste-1.lean",
+      "permalink": "https://www.reddit.com/r/adventofcode/comments/1y9uelt/2026_day_1_solutions/19thjrp3d80ea/",
+      "files": [
+        "19thjrp3d80ea--paste-1.lean"
+      ],
+      "loc": 15,
+      "bytes": 688,
+      "followup_comments": [],
+      "adapter": "Compile Lean through C with local input and prebuilt Lean runtime libraries",
+      "invocations": 1,
+      "validation": {
+        "example": "pass",
+        "puzzle": "pass"
+      },
+      "status": "verified",
+      "samples_ms": {
+        "example": [
+          28.479333,
+          28.4275,
+          28.491708,
+          28.379875,
+          28.405666,
+          28.560334,
+          28.447041,
+          28.545292,
+          28.540541,
+          28.453583,
+          28.360791,
+          28.426542,
+          28.6055,
+          28.483584,
+          28.423583
+        ],
+        "puzzle": [
+          28.923667,
+          28.994333,
+          28.952667,
+          28.951083,
+          28.985042,
+          28.940083,
+          28.8635,
+          28.827916,
+          28.934625,
+          28.988792,
+          28.924792,
+          28.85775,
+          28.909625,
+          28.828917,
+          28.944667
+        ]
+      },
+      "with_input_arg": false,
+      "validation_fixture_overrides": {},
+      "median_ms": {
+        "example": 28.453583,
+        "puzzle": 28.934625
+      },
+      "peak_rss_samples_bytes": {
+        "example": [
+          12288000,
+          12255232,
+          12304384
+        ],
+        "puzzle": [
+          12500992,
+          12500992,
+          12500992
+        ]
+      },
+      "median_peak_rss_bytes": {
+        "example": 12288000,
+        "puzzle": 12500992
+      },
+      "memory_failed_fixtures": []
+    },
+    {
+      "id": "19tibd0um5cld",
+      "author": "daysleeperx",
+      "language": "Lean 4",
+      "variant": "inline-1.lean",
+      "permalink": "https://www.reddit.com/r/adventofcode/comments/1y9uelt/2026_day_1_solutions/19tibd0um5cld/",
+      "files": [
+        "19tibd0um5cld--inline-1.lean"
+      ],
+      "loc": 11,
+      "bytes": 413,
+      "followup_comments": [],
+      "adapter": "Compile Lean through C with local input and prebuilt Lean runtime libraries",
+      "invocations": 1,
+      "validation": {
+        "example": "pass",
+        "puzzle": "pass"
+      },
+      "status": "verified",
+      "samples_ms": {
+        "example": [
+          28.525958,
+          28.584583,
+          28.383625,
+          28.497667,
+          28.482958,
+          28.426416,
+          28.651,
+          28.5235,
+          28.550333,
+          28.502542,
+          28.483667,
+          28.458334,
+          28.474917,
+          28.437292,
+          28.430792
+        ],
+        "puzzle": [
+          29.063542,
+          29.213541,
+          28.975084,
+          29.092,
+          29.407125,
+          29.121,
+          29.086917,
+          29.239458,
+          29.106167,
+          29.077667,
+          29.123042,
+          29.038375,
+          29.080375,
+          29.2135,
+          29.161166
+        ]
+      },
+      "with_input_arg": false,
+      "validation_fixture_overrides": {},
+      "median_ms": {
+        "example": 28.483667,
+        "puzzle": 29.106167
+      },
+      "peak_rss_samples_bytes": {
+        "example": [
+          12353536,
+          12369920,
+          12353536
+        ],
+        "puzzle": [
+          12615680,
+          12615680,
+          12648448
+        ]
+      },
+      "median_peak_rss_bytes": {
+        "example": 12353536,
+        "puzzle": 12615680
+      },
+      "memory_failed_fixtures": []
+    },
+    {
+      "id": "19tiitylrbnyb",
+      "author": "Sad_Listen_4414",
+      "language": "Lean 4",
+      "variant": "github-Solution.lean",
+      "permalink": "https://www.reddit.com/r/adventofcode/comments/1y9uelt/2026_day_1_solutions/19tiitylrbnyb/",
+      "files": [
+        "19tiitylrbnyb--github-Solution.lean"
+      ],
+      "loc": 45,
+      "bytes": 2441,
+      "followup_comments": [],
+      "adapter": "Compile Lean through C with local input and prebuilt Lean runtime libraries",
+      "invocations": 1,
+      "validation": {
+        "example": "pass",
+        "puzzle": "pass"
+      },
+      "status": "verified",
+      "samples_ms": {
+        "example": [
+          28.483333,
+          28.260875,
+          28.218042,
+          28.257625,
+          28.231583,
+          28.286875,
+          28.17725,
+          28.206083,
+          28.237417,
+          28.2955,
+          28.277833,
+          28.305375,
+          28.233208,
+          28.266625,
+          28.25225
+        ],
+        "puzzle": [
+          28.395792,
+          28.325416,
+          28.346458,
+          28.368625,
+          28.430042,
+          28.378125,
+          28.359834,
+          28.474083,
+          28.395625,
+          28.567292,
+          28.65075,
+          28.335125,
+          28.31525,
+          28.316167,
+          28.356708
+        ]
+      },
+      "with_input_arg": false,
+      "validation_fixture_overrides": {},
+      "median_ms": {
+        "example": 28.257625,
+        "puzzle": 28.368625
+      },
+      "peak_rss_samples_bytes": {
+        "example": [
+          11026432,
+          10960896,
+          11010048
+        ],
+        "puzzle": [
+          11010048,
+          10977280,
+          10977280
+        ]
+      },
+      "median_peak_rss_bytes": {
+        "example": 11010048,
+        "puzzle": 10977280
+      },
+      "memory_failed_fixtures": []
+    },
+    {
+      "id": "19tiq6tmugmpx",
+      "author": "fridi_s",
+      "language": "Fuzion",
+      "variant": "github-part2.fz",
+      "permalink": "https://www.reddit.com/r/adventofcode/comments/1y9uelt/2026_day_1_solutions/19tiq6tmugmpx/",
+      "files": [
+        "19tiq6tmugmpx--github-part2.fz"
+      ],
+      "loc": 14,
+      "bytes": 340,
+      "followup_comments": [],
+      "adapter": "Compile the submitted Fuzion program through C with the 0.098 library spellings",
+      "invocations": 1,
+      "validation": {
+        "example": "pass",
+        "puzzle": "pass"
+      },
+      "status": "verified",
+      "samples_ms": {
+        "example": [
+          5.679541,
+          5.672292,
+          5.685875,
+          5.507709,
+          5.512792,
+          5.469875,
+          5.408583,
+          5.502084,
+          5.4075,
+          5.398292,
+          5.443458,
+          5.540125,
+          5.377,
+          5.382792,
+          5.363541
+        ],
+        "puzzle": [
+          207.097333,
+          225.507792,
+          223.80525,
+          224.432375,
+          227.678125,
+          226.253417,
+          224.687625,
+          211.412917,
+          231.619583,
+          225.575083,
+          207.996208,
+          211.478917,
+          227.28275,
+          228.285208,
+          219.265541
+        ]
+      },
+      "with_input_arg": false,
+      "validation_fixture_overrides": {},
+      "median_ms": {
+        "example": 5.469875,
+        "puzzle": 224.687625
+      },
+      "peak_rss_samples_bytes": {
+        "example": [
+          4243456,
+          4227072,
+          4243456
+        ],
+        "puzzle": [
+          9043968,
+          10764288,
+          9060352
+        ]
+      },
+      "median_peak_rss_bytes": {
+        "example": 4243456,
+        "puzzle": 9060352
       },
       "memory_failed_fixtures": []
     }

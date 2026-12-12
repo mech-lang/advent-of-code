@@ -66,7 +66,11 @@ def output_values(s):
     for line in s.splitlines():
         line=line.strip()
         line = re.sub(r'^\[1\]\s+','',line)
-        product = re.fullmatch(r'(?:Product|Final answer):\s*(\d+)',line,re.I)
+        listed = re.fullmatch(r'Part\s+([12]):\s+\d+(?:\s+\d+)*\s*->\s*(\d+)',line,re.I)
+        if listed:
+            labelled[int(listed[1])] = listed[2]
+            continue
+        product = re.fullmatch(r'(?:Product|Final answer|Answer)\s*[:=]\s*(\d+)',line,re.I)
         if product:
             products.append(product[1])
             continue
@@ -79,6 +83,11 @@ def output_values(s):
         if len(pair) == 2:
             labelled.update((int(part), number) for part, number in pair)
             continue
+        rendered_product = re.fullmatch(r'The result is \(.*\)\s+(\d+)',line)
+        if rendered_product:
+            products.append(rendered_product[1])
+            continue
+        line = re.sub(r'(?i)\bpart (one|two)\b',lambda m: 'part '+('1' if m[1].lower()=='one' else '2'),line)
         line = re.sub(r'(?i)^(Part[ _]?[12])\s+(?:result|answer)\s*:',r'\1:',line)
         line = re.sub(r'(?i)^(Part[ _]?[12])\s+\([^)]*\):',r'\1:',line)
         line = re.sub(r'(?i)^(Part[ _]?[12]:\s*\d+)\s+\([^)]*\)$',r'\1',line)
@@ -146,6 +155,20 @@ def candidate_groups(row,lang):
     # Links to Part 1 and Part 2 can be separate files in one submission.
     first=[f for f in files if part_number(f)==1]
     second=[f for f in files if part_number(f)==2]
+    if lang == 'Rust' and row['author'] == 'lunar_mycroft':
+        by_suffix = {public_file_name(f): f for f in files}
+        revisions = (
+            ('paired source files', 'github-part1.rs', 'github-part2.rs'),
+            ('paired revised source files', 'github-part1-3fef7f62.rs', 'github-part2-e7245efd.rs'),
+        )
+        return [(label, [by_suffix[a], by_suffix[b]]) for label, a, b in revisions
+                if a in by_suffix and b in by_suffix]
+    if lang == 'BQN' and row['author'] == 'flwyd':
+        linked = [f for f in files if f['file'].endswith('github-day1.bqn')]
+        if linked:
+            return [(public_file_name(linked[0]), linked)]
+    if lang == 'Bash' and row['author'] == 'greycat70' and len(files) == 2:
+        return [('paired published parts', files)]
     if lang == 'F#' and row['author'] == 'POGtastic':
         module = [f for f in files if f['file'].endswith('github-Library.fs')]
         solver = [f for f in files if f['file'].endswith('github-Program.fs')]
@@ -615,8 +638,8 @@ def fallback_boilerplate(w,row,lang,files):
     if lang=='Nim' and author=='p88h' and f['origin']=='pinned':
         return [[str(BASE/'helpers'/'nim-pinned')]],'Pinned published revision, stdin wrapper from the project comparison',set()
     if lang=='Nim' and author=='p88h' and 'input.ints' in source:
-        helper=(BASE/'helpers'/'nim-common.nim').read_text()
-        if 'iterator ints' not in helper:
+        helper=(BASE/'helpers'/'p88h-ints.nim').read_text()
+        if 'proc ints*' not in helper:
             raise ValueError('Nim common.ints dependency requires upstream source')
         put(w,'common.nim',helper)
         put(w,'solver.nim',source)
@@ -656,6 +679,8 @@ def dotnet_runner(w, row, lang, files):
             note = 'Bind the input lines and print the published values'
         elif author == 'mvorber':
             code = code.replace('    open AOC.Misc','').split('    let solve:')[0]
+            code = code.replace('let part1 = f Seq.sortByDescending','let part1 (ids: int seq) = f Seq.sortByDescending ids')
+            code = code.replace('let part2 = f Seq.sortBy','let part2 (ids: int seq) = f Seq.sortBy ids')
             main = ('let data=System.IO.File.ReadLines("input.txt") |> Seq.map int\n'
                     'printfn "%d\\n%d" (AOC.Day1.part1 data) (AOC.Day1.part2 data)\n')
             paths = [put(w,'Day01.fs',code),put(w,'Program.fs',main)]
@@ -746,6 +771,20 @@ def dotnet_runner(w, row, lang, files):
                 ' Console.WriteLine(s.Part1()); Console.WriteLine(s.Part2());\n'
                 'sealed class Published(string Input) {\n' + methods + '\n}\n')
             note = 'Call the posted fixed-width solver from a local input file'
+        if author == 'xiety666' and 'namespace' not in code:
+            code = 'namespace A2026.Problem01; public static class Solver {\n' + code + '\n}\n'
+        if author == 'Outrageous72' and 'static partial class' in code:
+            methods = code[code.index('        int Part1('):]
+            code = (
+                'static partial class Aoc2026 { public static void Day1() {\n'
+                'var input=File.ReadAllLines("input.txt");\n'
+                'Console.WriteLine(Part1(input)); Console.WriteLine(Part2(input));\n'
+                + methods + '\n'
+                'static class InputExtensions { public static IEnumerable<int> ToInts(this string[] values)'
+                '=>values.Select(int.Parse); }\n'
+            )
+            wrappers[author] = ('', 'Aoc2026.Day1();')
+            note = 'Call the two posted C# parts with local input and emit results instead of input-specific assertions'
         if author == 'Outrageous72' and 'static partial class' not in code:
             code += ('\nvar data=File.ReadAllLines("input.txt");'
                      'Console.WriteLine(Aggregate(data,false));Console.WriteLine(Aggregate(data,true));'
@@ -887,7 +926,7 @@ def portable_program(w, row, lang, files):
                 source += ('\nfun main() { val d=Day01(java.io.File("input.txt").readLines().map(String::toInt));'
                            ' println(d.solvePart1()); println(d.solvePart2()); }\n')
             file = put(w, 'Main.kt', source)
-            checked(['kotlinc',file.name,'-include-runtime','-d',target+'.jar'],w,timeout=60)
+            checked(['kotlinc','-J-Djava.io.tmpdir='+str(w/'tmp'),file.name,'-include-runtime','-d',target+'.jar'],w,timeout=60)
             commands.append(['java','-XX:-UsePerfData','-jar',target+'.jar'])
         elif lang == 'Clojure':
             if author == 'Gabe-tron':
@@ -983,7 +1022,8 @@ def portable_program(w, row, lang, files):
             if lang == 'R' and '--file' in runner[lang]:
                 commands.append(runner[lang][:-1]+['--file='+file.name])
             else:
-                commands.append(runner[lang]+[file.name])
+                args = ['--','input.txt'] if lang == 'Prolog' else []
+                commands.append(runner[lang]+[file.name,*args])
     if any(not cmd[0].startswith('.') and shutil.which(cmd[0]) is None for cmd in commands):
         missing = [cmd[0] for cmd in commands if not cmd[0].startswith('.') and shutil.which(cmd[0]) is None]
         raise FileNotFoundError(', '.join(dict.fromkeys(missing)))
@@ -1280,7 +1320,8 @@ def main():
     if opts.rounds < 1 or opts.memory_rounds < 0:
         p.error('Use at least one timing round and a nonnegative number of memory rounds')
     resource.setrlimit(resource.RLIMIT_CORE,(0,0))
-    resource.setrlimit(resource.RLIMIT_FSIZE,(25*1024*1024,25*1024*1024))
+    # Linkers may write larger artifacts before any execution is timed.
+    resource.setrlimit(resource.RLIMIT_FSIZE,(128*1024*1024,128*1024*1024))
     inputs={k:(WORK/(k+'.txt')).read_bytes() for k in ('example','puzzle')}
     wants={k:answer(v) for k,v in inputs.items()}
     inv=json.loads((BASE/'archive-inventory.json').read_text())
@@ -1313,7 +1354,7 @@ def main():
         rows.append(r)
         jobs.append((r,jobx+joby))
     if not opts.languages and not opts.authors:
-        control=BASE/'helpers'/'mech-both'
+        control=Path(os.environ.get('AOC_DAY1_MECH_CONTROL',BASE/'helpers'/'mech-both'))
         if control.exists():
             w=run_dir/'mech-control'
             w.mkdir(exist_ok=True)
@@ -1327,6 +1368,7 @@ def main():
             r=dict(id='local-mech',author='Mech',language='Mech',variant='both.mec thin AOT',
                    permalink=None,files=['mech-both.mec'],adapter='Cranelift standalone thin host',
                    invocations=1,loc=sum(bool(l.strip()) for l in source.splitlines()),bytes=len(source),
+                   binary_sha256=sha256(control.read_bytes()).hexdigest(),
                    status='verified',validation={k:'pass' for k in inputs},samples_ms={k:[] for k in inputs})
             rows.append(r)
             jobs.append((r,[(cmd,w,[],False,False)]))
@@ -1343,6 +1385,7 @@ def main():
     save()
     if opts.validation_only:
         return
+    resource.setrlimit(resource.RLIMIT_FSIZE,(25*1024*1024,25*1024*1024))
     signal.signal(signal.SIGALRM, launch_timeout)
     rng=Random(202612011)
     ongoing=jobs[:]

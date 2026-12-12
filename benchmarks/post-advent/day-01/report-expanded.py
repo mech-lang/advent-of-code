@@ -358,7 +358,7 @@ def main():
     puzzle = timing['inputs']['puzzle']
     info=f"""# Day 1 community benchmark
 
-**{len(timed_community)} community variants** across **{len(codes)} languages** passed both answer checks and were timed, along with Mech thin AOT. The shared puzzle input contained **{puzzle['count']:,} IDs**. [All timings](#all-timed-variants) · [LOC vs. speed](expanded-loc-vs-speed.svg) · [Raw samples](expanded-timings.json)
+**{len(timed_community)} community variants** across **{len(codes)} languages** passed both answer checks and were timed, along with Mech. The shared puzzle input contained **{puzzle['count']:,} IDs**. [All timings](#all-timed-variants) · [LOC vs. speed](expanded-loc-vs-speed.svg) · [Raw samples](expanded-timings.json)
 
 The archive contains **{c['archived_comments']} comments** from the Day 1 megathread, including **{c['top_level']} top-level comments** and **{c['replies']} replies**. Its newest comment was created on {latest} UTC. The live count reported by the user was **{c['live_observed_count']}**, a gap of **{missing} comments**. The archive exposes no more collapsed branches, and direct access to the full live listing returned HTTP 403 during collection. [Day 1 megathread]({inv['thread']}) · [Arctic Shift archive]({inv['archive']})
 
@@ -409,14 +409,14 @@ The runner attempted **{len(attempts)} variants** from **{len(attempted)} of {su
 | Mean across timed variants | {mean(launch(r) for r in timed):.3f} ms · {mean(r['loc'] for r in timed):.2f} nonblank lines |
 """
     if mech:
-        info+=f"| Mech thin AOT comparison | {launch(mech):.3f} ms |\n"
+        info+=f"| Mech | {launch(mech):.3f} ms |\n"
     if h:
         hs_min=min(h,key=launch)
         info+=f"| Fastest Haskell median | {hs_min['author']} · {launch(hs_min):.3f} ms |\n"
     info+=f"""
 LOC counts nonblank lines in the variant’s original files, including comments and tests, with adapter lines excluded. The measured host was {timing['host']}. Each timed input has {timing['rounds']} shuffled samples after two warmups with both outputs checked. The timer includes process launch, input and output, and a blocking wait for child exit. A separate deadline bounds each launch. Ahead-of-time builds run before measurement. Source-driven runtimes include code loading and any compilation they perform on launch. The paired puzzle column divides the program’s time by Mech’s time in the same shuffled round, then takes the median of those ratios. The puzzle time column reports each program’s median independently. A paired ratio above 1× means the program took longer in the median paired comparison.
 
-[LOC vs. speed](expanded-loc-vs-speed.svg) · [Raw samples and validation](expanded-timings.json) · [Collector](collect-expanded.py) · [Benchmark runner](benchmark-expanded.py) · [Reproduction notes](reproduce-expanded.md)
+[Launch times](day-01-launch-time.svg) · [Peak RSS](day-01-peak-memory.svg) · [LOC vs. speed](expanded-loc-vs-speed.svg) · [Raw samples and validation](expanded-timings.json) · [Collector](collect-expanded.py) · [Benchmark runner](benchmark-expanded.py) · [Reproduction notes](reproduce-expanded.md)
 
 [43-post pilot report](pilot-43.md) · [Paired Mech vs. Nim](nim-parity.md) · [Paired Mech vs. TCH69 C++](thin-aot-cpp.md)
 
@@ -436,7 +436,8 @@ Rows are sorted by the median on the shared puzzle input. A dash in the example 
     for r in sorted(timed, key=launch):
         author = r['author']
         link = r['permalink'] or '../../../day-01/both.mec'
-        label = r['variant'].replace('|', '&#124;').replace('`', '&#96;')
+        variant = 'both.mec' if r['id']=='local-mech' else r['variant']
+        label = variant.replace('|', '&#124;').replace('`', '&#96;')
         ratio = puzzle_ratio(r)
         ratio_text = f'{ratio:.3f}×' if ratio is not None else '—'
         peaks=r.get('median_peak_rss_bytes', {})

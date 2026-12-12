@@ -26,3 +26,25 @@ The measurement includes one process launch per submitted program or one per sep
 The archived programs and fixture contents stay in the private scratch directory. The published report contains source links, hashes, and measurements. It filters diagnostic text that may quote a submission.
 
 The runner measures peak resident set size with `wait4` in a separate pass using identical inputs and validation. Use `--memory-rounds` to set the number of peak RSS samples per fixture. For multiple sequential programs, the runner retains the largest invocation peak. The CSV files report bytes and the Markdown table reports MiB.
+
+## Rerun the recovered entries
+
+Stage the files in [the recovery dependency list](recovery-dependencies.json) under the local `helpers/` directory. The list records the upstream Git blob for each helper. For the entries that use only part of a helper, assemble the listed declarations in the local file. Keep the helpers and third-party runtimes in scratch storage.
+
+- Set `AOC_DAY1_EXTRA_RUST_LIBS` to a release dependency directory built with the runner's Rust 1.98.1 toolchain. The extra crates are itertools 0.15.0, tap 1.0.1, fxhash 0.2.1, rustc-hash 2.1.4, and aoc-parse 0.2.18. Keep `AOC_DAY1_RUST_LIBS` for the earlier Rust entries.
+- Set `AOC_DAY1_GHC_PACKAGE_DB` to a local GHC 9.6.7 package database containing unordered-containers 0.2.20 and its dependencies. This run used base-orphans 0.9.2, os-string 2.0.2, and hashable 1.4.4.0.
+- Set `AOC_DAY1_PYTHON_LIBS` to the installed NumPy 2.5.5 and pandas 3.1.2 wheels for CPython 3.14. Expose the locally staged binaries for GNU Bash 5.3.20, GNU dc 1.5.2, SWI-Prolog 11.0.2, PHP CLI 8.6.0, and [CBQN](https://github.com/dzaima/CBQN/tree/bce2dbafd8cc6c0e2197b2dc713e4bca37358141). The PHP build used `--disable-all --enable-cli --disable-cgi --disable-phpdbg --without-pear`. The CBQN build used `REPLXX=0 FFI=0`.
+- For the Perl script that requires a newer interpreter, make Perl 5.44 available as `perl5.44` and set `AOC_DAY1_PERL_LIBS` to its local core module directories joined by colons. The remaining Perl entries use their existing interpreter selections.
+- To run the Easylang entry, stage `easyw.js` and `easyw.wasm` in a directory and set `AOC_DAY1_EASYLANG_RUNTIME` to it. The local loader runs the published interpreter under Node and feeds the current fixture through stdin. [Easylang runtime](https://easylang.online/apps/) · [Local loader](easylang-runner.mjs)
+- Set `AOC_DAY1_MECH_CONTROL` to the optimized thin AOT executable built from the combined Day 1 solution with its run configuration. The timing data records its executable digest. [Mech source](../../../day-01/both.mec) · [Run configuration](../../../day-01/run.mcfg) · [Compiler comparison](thin-aot-cpp.md)
+
+The five APL entries use Dyalog constructs such as the key operator and native file functions. GNU APL 2.0 starts with shared variables disabled in the sandbox, then rejects those programs at the language level. The Dyalog download requires acceptance of its distribution terms. [Dyalog download and terms](https://dyalog.com/download-zone.htm)
+
+## Regenerate the timing and memory charts
+
+```sh
+python3 day1-distributions.py expanded-timings.json /tmp/day-01-report day1-language-colors.json
+swift ../render-chart.swift /tmp/day-01-report/day-01-launch-time.svg /tmp/day-01-report/day-01-peak-memory.svg
+```
+
+The charts use the benchmark site's colors for languages present there, GitHub Linguist colors for additional languages with a defined color, and distinct supplemental colors for the remaining languages. Both charts use the same language order and include every available puzzle measurement. Each scale divides the plotted median by the lowest median for that metric. The 1× labels show the reference measurements in milliseconds and MiB. [Benchmark site](https://mech-lang.org/benchmarks/) · [Linguist color definitions](https://github.com/github-linguist/linguist/blob/main/lib/linguist/languages.yml)

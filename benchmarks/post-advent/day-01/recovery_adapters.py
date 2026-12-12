@@ -5,6 +5,7 @@ import os
 import re
 import shutil
 import sys
+import textwrap
 
 
 def recovered_program(w, row, language, files, bench):
@@ -19,6 +20,10 @@ def recovered_program(w, row, language, files, bench):
         'Competitive-Ant158', 'JoshuaBurg', 'TheScown', 'sim642', 'lluque8',
         'Lispwizard', 'Tipa16384', 'DeadlyRedCube', 'Thick-Ad-9170', 'DelightfulCodeWeasel', 'daic0r',
         'lonelyroom-eklaghor', 'Langston723', 'Busy-Contact-5133', 'Vim',
+        'hugh_tc', 'AllanTaylor314', 'Mattasdqwe', 'Due-Mortgage-6854',
+        'torohangupta', 'xelf', 'Freecelebritypics', 'ropecrawler',
+        'dgkimpton', 'Alextopher', 'mazedlx', 'tuijnman', 'yieldtoben',
+        'Slow-Assistance-4303', 'Teekomet', 'lunar_mycroft', 'izahariev96', 'DBSmiley', 'maitre_lld',
     }
     portable = {'Pascal', 'D', 'Crystal', 'Emacs Lisp', 'Goal', 'Ivy', 'Rockstar',
                 'COBOL', 'Ada', 'Gleam', 'Racket', 'Easylang', 'APL', 'BQN', 'Forth'}
@@ -29,6 +34,78 @@ def recovered_program(w, row, language, files, bench):
     if any(bench.DANGEROUS.search(code) for code in snippets) and author != 'Jdup1n':
         return None
     names = bench.filenames(snippets) | {'input.txt'}
+    if language == 'Rust' and author in {'ropecrawler', 'dgkimpton', 'lunar_mycroft', 'Alextopher'}:
+        libraries = os.environ.get('AOC_DAY1_EXTRA_RUST_LIBS')
+        if not libraries:
+            raise FileNotFoundError('Set AOC_DAY1_EXTRA_RUST_LIBS to the pinned offline Rust libraries')
+        helpers = bench.BASE/'helpers'
+        if author == 'ropecrawler':
+            source = re.sub(r'(?m)^(?:use aoc_runner_derive::.*;|#\[aoc(?:_generator)?\(.*\)\])\n', '',snippets[0])
+            source += r"""
+fn main() {
+    let input = std::fs::read_to_string("input.txt").unwrap();
+    let ids = parse_input(&input);
+    println!("{}\n{}", part1(&ids), part2(&ids));
+}
+"""
+            crates = ('aoc_parse',)
+        elif author == 'dgkimpton' and 'pub fn aoc_algo(' in snippets[0]:
+            pipe = (helpers/'dgkimpton-Pipe.rs').read_text()
+            source = snippets[0].replace('use shared::Pipe;',pipe)
+            source += r"""
+fn main() {
+    let input = std::fs::read_to_string("input.txt").unwrap();
+    println!("{}\n{}", aoc_algo(false, &input), aoc_algo(true, &input));
+}
+"""
+            crates = ('itertools','fxhash')
+        elif author == 'Alextopher':
+            # The upstream executable benchmarks and compares both functions.
+            source = snippets[0].split('pub fn main()',1)[0]
+            source = source.replace('use aoc::IterJunk;', 'mod iterstuff; use iterstuff::IterJunk;')
+            source = source.replace('use aoc::{bench, input_str};','')
+            bench.put(w,'iterstuff.rs',(helpers/'alextopher-iterstuff.rs').read_text())
+            source += r"""
+fn main() {
+    let input = std::fs::read_to_string("input.txt").unwrap();
+    let (part1, part2) = hashmap(&input);
+    assert_eq!((part1, part2), sort_only(&input));
+    println!("{}\n{}", part1, part2);
+}
+"""
+            crates = ('rustc_hash',)
+        elif author == 'lunar_mycroft' and len(snippets) == 2:
+            bench.put(w,'part1.rs',snippets[0])
+            bench.put(w,'part2.rs',snippets[1])
+            bench.put(w,'counter.rs',(helpers/'lunar-counter.rs').read_text())
+            source = r"""
+extern crate self as common;
+mod counter;
+mod part1;
+mod part2;
+struct Puzzle {
+    ids: Box<[u16]>,
+}
+fn main() {
+    let input = std::fs::read_to_string("input.txt").unwrap();
+    let ids: Box<[u16]> = input.split('\n').map(str::trim)
+        .filter(|s| !s.is_empty()).map(|s| s.parse().unwrap()).collect();
+    println!("{}\n{}", part1::process(Puzzle { ids: ids.clone() }), part2::process(Puzzle { ids }));
+}
+"""
+            crates = ('itertools','tap')
+        else:
+            return None
+        options = ['-L','dependency='+libraries]
+        for crate in crates:
+            matches = sorted(Path(libraries).glob(f'lib{crate}-*.rlib'))
+            if len(matches) != 1:
+                raise FileNotFoundError(f'Expected one built offline library for {crate}')
+            options += ['--extern',f'{crate}={matches[0]}']
+        file = bench.put(w,'recovered.rs',source)
+        bench.checked(bench.COMPILED['Rust']+options+[file.name,'-o','recovered'],w)
+        return [['./recovered']], 'Link the posted Rust solver with its dependencies and a local entry point', names
+
     if len(snippets) > 1 and language not in {'Pascal','Bash','Rockstar','Racket','Scala','COBOL'}:
         return None
     commands = []
@@ -42,6 +119,130 @@ def recovered_program(w, row, language, files, bench):
                 commands.extend([['./'+target,str(part),'input.txt'] for part in (1,2)])
             else:
                 commands.append(['./'+target])
+        elif language == 'Python':
+            names.add('input.txt')
+            if author == 'hugh_tc':
+                source = 'from math import prod\n' + source
+                source = source.replace('print(t.most_common(3))',
+                                        'print(prod(key for key, _ in t.most_common(3)))')
+                source = source.replace('print(t.most_common()[-3:])',
+                                        'print(prod(key for key, _ in t.most_common()[-3:]))')
+                note = 'Multiply the three IDs in each list printed by the posted Counter'
+            elif author == 'AllanTaylor314':
+                names.add('inputs/2026/01.txt')
+                target = '2026/01'
+                note = 'Supply the published repository-relative fixture path'
+            elif author == 'Mattasdqwe':
+                source = textwrap.dedent(source)
+                source += ('\nfrom math import prod\nentries = generate_entries()\n'
+                           'print(prod(int(e.item_id) for e in entries[:3]))\n'
+                           'print(prod(int(e.item_id) for e in entries[-3:]))\n')
+                note = 'Call the published bucket ordering and multiply its three IDs at each end'
+            elif author == 'Due-Mortgage-6854':
+                start = source.index('for n in nums:')
+                end = source.index('\n\nprint(', start)
+                block = source[start:end].splitlines()
+                indentation = (0, 4, 8, 4, 8, 12, 12, 8, 12, 12, 8)
+                if len(block) != len(indentation):
+                    return None
+                source = (source[:start] + '\n'.join(' ' * depth + line.strip() for depth, line
+                                                      in zip(indentation, block, strict=True)) + source[end:])
+                note = 'Restore indentation to the posted Python loop'
+            elif author == 'torohangupta':
+                source = textwrap.dedent(source).replace(r'.split("\n")', '.splitlines()')
+                source += '\nprint(part_1())\nprint(part_2())\n'
+                note = 'Restore indentation, read lines with a trailing newline, and call both published functions'
+            elif author == 'Teekomet' and 'from fileReader import' in source:
+                helper = (bench.BASE/'helpers'/'teekomet-fileReader.py').read_text()
+                if bench.DANGEROUS.search(helper):
+                    return None
+                bench.put(w,'fileReader.py',helper)
+                source = re.sub(r'(?m)^sys.path.append\(.*\)\n','',source)
+                note = 'Restore the linked input helper beside the published solver'
+            elif author == 'xelf':
+                libraries = os.environ.get('AOC_DAY1_PYTHON_LIBS')
+                if not libraries:
+                    raise FileNotFoundError('NumPy and pandas need the offline Day 1 Python libraries directory')
+                source = (f'import sys\nsys.path.insert(0, {libraries!r})\n'
+                          'import math\nfrom collections import Counter\nfilename = "input.txt"\n'
+                          + ('import numpy as np\n' if 'np.loadtxt' in source else 'import pandas as pd\n') + source)
+                note = 'Supply the local fixture and the imports used by the posted Python expression'
+            else:
+                return None
+            file = bench.put(w,target+'.py',source)
+            commands.append([sys.executable,file.relative_to(w).as_posix()])
+        elif language == 'PHP' and author in {'mazedlx','tuijnman','yieldtoben'}:
+            names.add('1.input')
+            if author == 'mazedlx':
+                source = ('<?php\n$input = rtrim(file_get_contents("input.txt"), "\r\n");\n'+source)
+                source = re.sub(r'(?m)^echo ([^\n;]+);',r'echo \1, PHP_EOL;',source)
+            file = bench.put(w,target+'.php',source)
+            args = ['input.txt'] if '$argv[1]' in source else []
+            commands.append(['php',file.name,*args])
+            note = 'Run the published PHP solver with the local fixture and line-separated results'
+        elif language == 'Go' and author == 'Busy-Contact-5133':
+            source = source.replace('"fmt"', '"fmt"\n"os"',1)
+            source = source.replace('var input string = ""','')
+            source = source.replace('inputSplit := strings.Split(input, "\\n")',
+                r'data, err := os.ReadFile("input.txt"); if err != nil { panic(err) }; '
+                r'inputSplit := strings.Split(strings.TrimSpace(string(data)), "\n")')
+            source = source.replace('m := nextMin(rst, counts)',r'choose := nextMin; '
+                r'if len(os.Args) > 1 && os.Args[1] == "part1" { choose = nextMax }; '
+                r'm := choose(rst, counts)')
+            source = source.replace('fmt.Println(m)','')
+            file = bench.put(w,target+'.go',source)
+            bench.checked(bench.COMPILED['Go']+['-o',target,file.name],w)
+            commands.extend([['./'+target,'part1'],['./'+target,'part2']])
+            note = 'Feed the same fixture to the posted nextMax and nextMin selections'
+        elif language == 'Go' and author == 'Slow-Assistance-4303':
+            source = source.replace('package Day1','package main',1)
+            source = source.replace('"AOC2026/Utils"','"os"\n"strings"',1)
+            source = re.sub(r'(?s)\tlines, err :=.*?\n\tfreq :=',
+                            '\tdata, err := os.ReadFile("input.txt"); if err != nil { panic(err) }\n'
+                            '\tlines := strings.Fields(string(data))\n\tfreq :=',source)
+            source = re.sub(r'(?s)\tfmt.Println\(Utils.Yellow.*?\n\t\}', '\tfmt.Println(ans)',source)
+            source += '\nfunc main() { Part1(false); Part2(false) }\n'
+            file = bench.put(w,target+'.go',source)
+            bench.checked(bench.COMPILED['Go']+['-o',target,file.name],w)
+            commands.append(['./'+target])
+            note = 'Use local file I/O and call the two posted Go functions with submission disabled'
+        elif language == 'Kotlin' and author in {'izahariev96','DBSmiley'}:
+            if author == 'izahariev96':
+                source = re.sub(r'(?m)^import (?:Task|readInput)\n','',source)
+                source = source.replace('object Task01 : Task', 'object Task01')
+                source = source.replace('override fun ', 'fun ')
+                source = source.replace('readInput("_2026/01")', 'java.io.File("input.txt").readText().trimEnd()')
+                source += '\nfun main() { println(Task01.partA()); println(Task01.partB()) }\n'
+                note = 'Replace Kotlin framework input with local file input and call the two posted parts'
+            elif 'FastReader' in source:
+                source = re.sub(r'(?s)    val fastReader = .*?\n    }',
+                                '    val ids = java.io.File(inputFilename).readLines().map(String::toInt)',source)
+                source = re.sub(r'(?m)^    (?:val printer = .*|printer.end.*)\n','',source)
+                source = source.replace('printer.printResults(part1Result, part2Result)',
+                                        'println(part1Result); println(part2Result)')
+                note = 'Provide a local reader and print both results from the posted Kotlin solver'
+            else:
+                return None
+            file = bench.put(w,'Main.kt',source)
+            bench.checked(['kotlinc','-J-Djava.io.tmpdir='+str(w/'tmp'),file.name,
+                           '-include-runtime','-d',target+'.jar'],w,timeout=60)
+            commands.append(['java','-XX:-UsePerfData','-jar',target+'.jar'])
+        elif language == 'Rust' and author == 'Freecelebritypics':
+            source += r"""
+fn main() {
+    let input = std::fs::read_to_string("input.txt").unwrap();
+    let mut ids = input.lines().map(|id| id.parse::<u32>().unwrap());
+    let first = ids.next().unwrap();
+    let (min, max) = ids.fold((first, first), |(min, max), id| (min.min(id), max.max(id)));
+    let ids = frequency_order(&input, min, max);
+    println!("{}", ids.iter().rev().take(3).product::<u32>());
+    println!("{}", ids.iter().take(3).product::<u32>());
+}
+"""
+            file = bench.put(w,target+'.rs',source)
+            bench.checked(bench.COMPILED['Rust']+[file.name,'-o',target],w)
+            commands.append(['./'+target])
+            note = 'Derive the posted function’s bounds and multiply the three IDs at each end'
         elif language == 'Ruby' and author=='HAEC_EST_SPARTA':
             source = re.sub(r'(?m)^require "util"\s*$', '',source)
             source += '\nids = Day01.parse(File.read("input.txt"))\nputs Day01.part_one(ids), Day01.part_two(ids)\n'
@@ -101,7 +302,12 @@ def recovered_program(w, row, language, files, bench):
                 commands.append(['Rscript','--vanilla',file.name])
         elif language=='Perl' and author=='muthm59':
             file=bench.put(w,target+'.pl',source)
-            commands.append(['perl',file.name,'input.txt'])
+            perl = shutil.which('perl5.44') or shutil.which('perl')
+            if not perl:
+                raise FileNotFoundError('Perl 5.36 or later')
+            libs = os.environ.get('AOC_DAY1_PERL_LIBS','').split(os.pathsep)
+            commands.append([perl,*('-I'+p for p in libs if p),file.name,'input.txt'])
+            note = 'Run the posted Perl script with the local fixture file'
         elif language=='Bash':
             if author=='UnixBashBoy':
                 source=source.replace('head -c 11',"sed 's/\\*$//'")
@@ -147,6 +353,15 @@ def recovered_program(w, row, language, files, bench):
             file=bench.put(w,target+'.rs',head+source+main)
             bench.checked(bench.COMPILED['Rust']+[file.name,'-o',target],w)
             commands.append(['./'+target])
+        elif language == 'Haskell' and author == 'maitre_lld':
+            package_db = os.environ.get('AOC_DAY1_GHC_PACKAGE_DB')
+            if not package_db:
+                raise FileNotFoundError('Set AOC_DAY1_GHC_PACKAGE_DB to the offline unordered-containers installation')
+            file = bench.put(w,'Main.hs',source)
+            bench.checked(bench.ghc_flags()+['-package-db',package_db,'-package','unordered-containers',
+                                           file.name,'-o',target],w,timeout=55)
+            commands.append(['./'+target])
+            note = 'Build the posted Haskell main with its HashMap package'
         elif language=='Haskell' and author=='Foldzilla':
             file=bench.put(w,'Day1/Day1.hs',source)
             bench.put(w,'Part.hs','module Part where\ndata Part = Part1 | Part2\n')
@@ -276,7 +491,7 @@ def recovered_program(w, row, language, files, bench):
                    'COBOL':['cobc','-x','-free','-O3','-o',target,file.name]}[language]
             if language=='D' and author=='Dullstar':
                 bench.put(w,'input.d','module input; import std.file: readText; string get_input(int year,int day) {return readText("input.txt");}')
-                source += '\nvoid main(){ auto r=solve(parse_input()); writeln(r.pt1);writeln(r.pt2); }\n'
+                source += '\nvoid main(){ auto r=solve(parse_input()); writeln(cast(long)r.pt1);writeln(cast(long)r.pt2); }\n'
                 bench.put(w,file.name,source)
                 build.append('input.d')
             if language=='Crystal' and author=='greenergarlic':
@@ -348,9 +563,31 @@ def recovered_program(w, row, language, files, bench):
                     source += "\\nlines = sys 'read' 'input.txt'\\npart1 lines\\npart2 lines\\n".replace('\\n','\n')
                 else:
                     source = "ids = ivy@ sys 'read' 'input.txt'\n"+source
+            if language=='BQN' and author=='flwyd':
+                helper = (bench.BASE/'helpers'/'flwyd-strings.bqn').read_text()
+                bench.put(w,'strings.bqn',helper)
+                if '•Import "../../lang/bqn/runner.bqn"' in source:
+                    source = source.replace('../../lang/bqn/strings.bqn','strings.bqn')
+                    source = source[:source.index('⟨day, •args⟩')]
+                else:
+                    source = ('strings ← •Import "strings.bqn"\nday ← {\n'+source+'\n}\n')
+                source += '\nlines ← •file.Lines "input.txt"\n•Out day.Part1 lines\n•Out day.Part2 lines\n'
+                note = 'Use the published BQN functions and strings module with local fixture lines'
+            if language=='Easylang' and author=='chkas':
+                source = source.split('\ninput_data\n',1)[0]+'\n'
+                note = 'Read the fixture through stdin with the published example input removed'
+                runtime = os.environ.get('AOC_DAY1_EASYLANG_RUNTIME')
+                if runtime:
+                    file = bench.put(w,target+ext,source)
+                    commands.append(['node',str(bench.BASE/'easylang-runner.mjs'),str(file),runtime])
+                    continue
+
             if language=='Racket' and author=='RudeGuy2000':
                 source='#lang racket\n'+source+'\n(for-each displayln (solve "input.txt"))\n'
             file=bench.put(w,target+ext,source)
+            if language == 'APL':
+                commands.append([exe,'--noSV','--script','-f',file.name])
+                continue
             args=['input.txt'] if language=='Racket' and '#:args' in source else []
             commands.append([exe,file.name,*args])
         else:

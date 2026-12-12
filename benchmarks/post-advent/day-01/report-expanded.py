@@ -6,6 +6,7 @@ from datetime import datetime, timezone
 from hashlib import sha256
 from html import escape
 import json
+import re
 from math import ceil, floor, log10
 from pathlib import Path
 from statistics import mean, median
@@ -14,7 +15,7 @@ import sys
 ROOT=Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT.parent))
 from public_reports import public_bytes, public_record
-from submission_reviews import load_reviews, reviewed_submissions, write_submissions
+from submission_reviews import SUBMISSION_FIELDS, load_reviews, reviewed_submissions, write_submissions
 
 ACCENT='#126678'
 PALETTE=['#126678','#a44824','#6156a0','#86721e','#913575','#096588','#466536',
@@ -28,6 +29,83 @@ def csv_file(p,keys,items):
     cleaned = public_bytes(p)
     if p.read_bytes() != cleaned:
         p.write_bytes(cleaned)
+
+def diagnostic_category(variant):
+    if variant.get('diagnostic_category'):
+        return variant['diagnostic_category']
+    text = ' '.join([variant.get('reason', ''), *variant.get('validation', {}).values()]).casefold()
+    if re.search(r'(?:timeout|timed out)', text):
+        return 'Execution or compiler timeout'
+    if re.search(r'(?:compile.time input|#embed)', text):
+        return 'Input compiled into the program'
+    if re.search(r'(?:no standalone main|entry point|main class|no main manifest|undefined entry)', text):
+        return 'Missing standalone entry point'
+    if re.search(r'(?:undefined (?:function|reference)|unbound module|cannot find module|symbol not found|no such module|unresolved reference|(?:module|package|crate).*not (?:found|in std))', text):
+        return 'Missing or incompatible dependency'
+    if re.search(r'(?:no such file|filenotfound|failed to open|error opening file)', text):
+        return 'Input path, local dependency, or executable missing'
+    if re.search(r'(?:syntax error|invalid syntax|unexpected indent|expected an indented)', text):
+        return 'Source syntax or formatting problem'
+    if variant.get('failure_kind') == 'runtime or local file missing':
+        return 'Runtime or local dependency unavailable'
+    if variant.get('status') == 'validation_failed' and not variant.get('run_failure_kinds'):
+        return 'Outputs did not match the shared fixtures'
+    if variant.get('status') in {'adapter_or_build_needed', 'validation_failed', 'failed_during_timing'}:
+        return 'Build, process, or answer check failed'
+    return None
+
+
+def annotate_submissions(path, groups, variants):
+    by_key = defaultdict(list)
+    for variant in variants:
+        by_key[variant['id'], variant['language']].append(variant)
+    with path.open(newline='') as stream:
+        ledger = list(csv.DictReader(stream))
+    groups_by_key = {(g['post']['id'], g['language']): g for g in groups}
+    outcomes = Counter()
+    for row in ledger:
+        key = row['comment_id'], row['language']
+        group = groups_by_key[key]
+        checked = by_key[key]
+        measured = [v for v in checked if v['status']=='verified']
+        parts = sorted({v['verified_part'] for v in checked if v.get('verified_part')})
+        if measured:
+            state = 'Timed both parts'
+            detail = 'Both answers verified before retaining each sample'
+        elif not group['files']:
+            state = 'No source candidate'
+            detail = 'See collection status and links in the archive inventory'
+        elif group['language'] == 'Excel':
+            state = 'Spreadsheet setup needed'
+            detail = 'Requires a spreadsheet engine and the original worksheet context'
+        elif not checked:
+            state = 'Runnable setup missing'
+            if group['language'] == 'Mech':
+                detail = 'The archived source still needs its own build. The measured control uses the repository source.'
+            elif group['language'] == 'C++':
+                detail = 'The published module or header needs its surrounding project or an entry point'
+            else:
+                detail = 'No compatible runner or standalone source bundle is configured'
+        elif parts:
+            state = 'Only one part verified'
+            detail = 'Verified part ' + ', '.join(map(str, parts))
+        elif any(v['status'] in {'validation_failed','failed_during_timing','one_answer'} for v in checked):
+            state = 'Failed answer or execution check'
+            kinds = {v.get('diagnostic_category') for v in checked} - {None}
+            detail = '. '.join(sorted(kinds)) or 'No variant consistently returned both answers on the common fixtures'
+        else:
+            state = 'Build, runtime, or adapter needed'
+            kinds = {v.get('diagnostic_category') for v in checked} - {None}
+            detail = '. '.join(sorted(kinds)) or 'See the attempted variants'
+        row.update(timing_status=state, timing_detail=detail, attempted_variants=len(checked),
+                   timed_variants=len(measured))
+        if measured:
+            row['best_puzzle_ms'] = min(v['median_ms']['puzzle'] for v in measured)
+        outcomes[state] += 1
+    csv_file(path, SUBMISSION_FIELDS + ['timing_status','timing_detail',
+             'attempted_variants','timed_variants','best_puzzle_ms'], ledger)
+    return outcomes
+
 
 def t(x,y,s,align='start',css=''):
     return f'<text x="{x:.2f}" y="{y:.2f}" class="{css}" text-anchor="{align}">{escape(str(s))}</text>'
@@ -98,7 +176,13 @@ def main():
     parser.add_argument('--out',type=Path,default=ROOT/'artifacts')
     a=parser.parse_args()
     a.out.mkdir(parents=True,exist_ok=True)
-    inv=json.loads(public_bytes(a.inventory));timing=public_record(json.loads(a.timings.read_text()))
+    inv = json.loads(public_bytes(a.inventory))
+    timing = json.loads(a.timings.read_text())
+    for variant in timing['variants']:
+        category = diagnostic_category(variant)
+        if category:
+            variant['diagnostic_category'] = category
+    timing = public_record(timing)
     c=inv['coverage']
     by_id={r['id']:r for r in inv['comments']}
     top=[r for r in inv['comments'] if r['top_level']]
@@ -118,6 +202,7 @@ def main():
         assert set(r['samples_ms'])==set(r['median_ms']) and 'puzzle' in r['median_ms']
         assert all(len(v)==timing['rounds'] for v in r['samples_ms'].values())
         assert all(v=='pass' for v in r['validation'].values())
+    submission_outcomes = annotate_submissions(a.out/'submission-ledger.csv', submissions, rows)
     timing['variants']=rows
     (a.out/'expanded-timings.json').write_text(json.dumps(timing,indent=2,ensure_ascii=False)+'\n')
     tagged=Counter(r['language'] for r in submissions)
@@ -270,7 +355,15 @@ Downloaded code or extracted snippets are available for **{code}/{len(top)} top-
 
 The runner attempted **{len(attempts)} variants** from **{len(attempted)} of {sum(source.values())} submissions with source candidates**. The timed variants represent **{len(verified)} submitted implementations** from **{len(ids)} distinct posts**. The archive inventory records source links and collection failures for all {c['top_level']} top-level comments.
 
-| Result among attempted variants | Count |
+**{len(submissions)-len(verified)} of {len(submissions)} tagged submissions ({1-len(verified)/len(submissions):.1%}) remain untimed.** Among submissions with source candidates, **{sum(source.values())-len(verified)} of {sum(source.values())} ({1-len(verified)/sum(source.values()):.1%})** remain untimed.
+
+| Status across all tagged submissions | Submissions |
+| --- | ---: |
+"""
+    for status,n in submission_outcomes.most_common():
+        info+=f'| {status} | {n} |\n'
+    info+="""
+| Result among attempted variants | Variants |
 | --- | ---: |
 """
     for status,n in variant_states.most_common():
@@ -278,7 +371,7 @@ The runner attempted **{len(attempts)} variants** from **{len(attempted)} of {su
     info+=f"""
 **{partial} top-level posts** had exactly one part independently verified and no timed two-part variant. Two separately published, verified parts can enter as one variant with both invocation times counted. **{sum(unattempted.values())} submissions with source candidates** are still awaiting a runner, source adapter, or supporting files. They remain in the coverage ledger.
 
-[Submission ledger](submission-ledger.csv) · [All archived comments](archived-comments.csv) · [Source and link inventory](archive-inventory.json) · [Variant and exclusion ledger](expanded-submissions.csv)
+[Status and timing for every tagged submission](submission-ledger.csv) · [All archived comments](archived-comments.csv) · [Source and link inventory](archive-inventory.json) · [Variant and exclusion ledger](expanded-submissions.csv)
 
 ## Shared puzzle input results
 
@@ -296,7 +389,7 @@ The runner attempted **{len(attempts)} variants** from **{len(attempted)} of {su
         hs_min=min(h,key=launch)
         info+=f"| Fastest Haskell median | {hs_min['author']} · {launch(hs_min):.3f} ms |\n"
     info+=f"""
-LOC counts nonblank lines in the variant’s original files, including comments and tests, with adapter lines excluded. The measured host was {timing['host']}. Each timed input has {timing['rounds']} shuffled samples after two warmups with both outputs checked. The timer includes process launch, input and output, and a blocking wait for child exit. A separate deadline bounds each launch. Compilation is outside the time window. The puzzle ratios are medians of per-round ratios to Mech. A ratio above 1× means a longer launch-to-exit time.
+LOC counts nonblank lines in the variant’s original files, including comments and tests, with adapter lines excluded. The measured host was {timing['host']}. Each timed input has {timing['rounds']} shuffled samples after two warmups with both outputs checked. The timer includes process launch, input and output, and a blocking wait for child exit. A separate deadline bounds each launch. Ahead-of-time builds run before measurement. Source-driven runtimes include code loading and any compilation they perform on launch. The puzzle ratios are medians of per-round ratios to Mech. A ratio above 1× means a longer launch-to-exit time.
 
 [LOC vs. speed](expanded-loc-vs-speed.svg) · [Raw samples and validation](expanded-timings.json) · [Collector](collect-expanded.py) · [Benchmark runner](benchmark-expanded.py) · [Reproduction notes](reproduce-expanded.md)
 

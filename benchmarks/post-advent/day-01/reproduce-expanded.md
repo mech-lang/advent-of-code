@@ -40,11 +40,12 @@ Stage the files in [the recovery dependency list](recovery-dependencies.json) un
 
 The five APL entries use Dyalog constructs such as the key operator and native file functions. GNU APL 2.0 starts with shared variables disabled in the sandbox, then rejects those programs at the language level. The Dyalog download requires acceptance of its distribution terms. [Dyalog download and terms](https://dyalog.com/download-zone.htm)
 
-## Regenerate the timing and memory charts
+## Regenerate the benchmark charts
 
 ```sh
 python3 day1-distributions.py expanded-timings.json /tmp/day-01-report day1-language-colors.json
-swift ../render-chart.swift /tmp/day-01-report/day-01-launch-time.svg /tmp/day-01-report/day-01-peak-memory.svg
+swift ../render-chart.swift /tmp/day-01-report/day-01-launch-time.svg \
+    /tmp/day-01-report/day-01-peak-memory.svg /tmp/day-01-report/day-01-loc.svg
 ```
 
-The charts use the benchmark site's colors for languages present there, GitHub Linguist colors for additional languages with a defined color, and distinct supplemental colors for the remaining languages. Both charts use the same language order and include every available puzzle measurement. Each scale divides the plotted median by the lowest median for that metric. The 1× labels show the reference measurements in milliseconds and MiB. [Benchmark site](https://mech-lang.org/benchmarks/) · [Linguist color definitions](https://github.com/github-linguist/linguist/blob/main/lib/linguist/languages.yml)
+The charts use the benchmark site's colors for languages present there, GitHub Linguist colors for additional languages with a defined color, and distinct supplemental colors for the remaining languages. The charts share a language order and cover the timed variants. Each scale divides its values by the smallest value for that metric. Runtime and memory use medians. The LOC chart uses the nonblank source-line count. [Benchmark site](https://mech-lang.org/benchmarks/) · [Linguist color definitions](https://github.com/github-linguist/linguist/blob/main/lib/linguist/languages.yml)

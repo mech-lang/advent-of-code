@@ -416,7 +416,7 @@ The runner attempted **{len(attempts)} variants** from **{len(attempted)} of {su
     info+=f"""
 LOC counts nonblank lines in the variant’s original files, including comments and tests, with adapter lines excluded. The measured host was {timing['host']}. Each timed input has {timing['rounds']} shuffled samples after two warmups with both outputs checked. The timer includes process launch, input and output, and a blocking wait for child exit. A separate deadline bounds each launch. Ahead-of-time builds run before measurement. Source-driven runtimes include code loading and any compilation they perform on launch. The paired puzzle column divides the program’s time by Mech’s time in the same shuffled round, then takes the median of those ratios. The puzzle time column reports each program’s median independently. A paired ratio above 1× means the program took longer in the median paired comparison.
 
-[Launch times](day-01-launch-time.svg) · [Peak RSS](day-01-peak-memory.svg) · [LOC vs. speed](expanded-loc-vs-speed.svg) · [Raw samples and validation](expanded-timings.json) · [Collector](collect-expanded.py) · [Benchmark runner](benchmark-expanded.py) · [Reproduction notes](reproduce-expanded.md)
+[Launch times](day-01-launch-time.svg) · [Peak RSS](day-01-peak-memory.svg) · [Lines of code](day-01-loc.svg) · [LOC vs. speed](expanded-loc-vs-speed.svg) · [Raw samples and validation](expanded-timings.json) · [Collector](collect-expanded.py) · [Benchmark runner](benchmark-expanded.py) · [Reproduction notes](reproduce-expanded.md)
 
 [43-post pilot report](pilot-43.md) · [Paired Mech vs. Nim](nim-parity.md) · [Paired Mech vs. TCH69 C++](thin-aot-cpp.md)
 

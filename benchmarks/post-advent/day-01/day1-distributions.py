@@ -28,7 +28,7 @@ row_height = 26
 left, right, top = 199, 878, 157
 bottom = top + row_height * len(order)
 
-def chart(name, title, axis, measure, passes, unit):
+def chart(name, title, axis, measure, passes, unit, *, precision=3):
     measured = {language: [(value, row) for row in groups[language]
                             if (value := measure(row)) is not None]
                 for language in order}
@@ -36,6 +36,11 @@ def chart(name, title, axis, measure, passes, unit):
     total = len(all_observations)
     reference, leader = min(all_observations,
                             key=lambda entry:(entry[0], entry[1]["language"], entry[1]["author"]))
+    reference_text = f"{reference:.{precision}f} {unit}"
+    ties = sum(value == reference for value, _ in all_observations)
+    reference_description = (
+        f"shared by {ties} variants" if ties > 1 else f"measured by {leader['author']}"
+    )
     largest = max(value for value, _ in all_observations) / reference
     domain = .955,max(1.5,largest*1.09)
     ticks = [1,1.5,2,3,5,10,20,50,100,200,500,1000,2000]
@@ -45,7 +50,7 @@ def chart(name, title, axis, measure, passes, unit):
     SubElement(svg,"title",id="chart-title").text = title
     SubElement(svg,"desc",id="chart-description").text = (
         f"{total} individual benchmark variants by language on a logarithmic axis. "
-        f"One times equals {reference:.3f} {unit}, measured by {leader['author']}. "
+        f"One times equals {reference_text}, {reference_description}. "
         "The Mech measurement is marked by a diamond."
     )
 
@@ -70,7 +75,9 @@ def chart(name, title, axis, measure, passes, unit):
     add("polygon",points="209,113 215,119 209,125 203,119",fill=highlight)
     label("Mech",221,124,13,muted)
     identity = leader["language"] if leader["id"] == "local-mech" else f"{leader['author']} · {leader['language']}"
-    label(f"1× = {reference:.3f} {unit} · {identity}",right,124,13,wordmark,500,"end")
+    if ties > 1:
+        identity = f"{ties} variants"
+    label(f"1× = {reference_text} · {identity}",right,124,13,wordmark,500,"end")
     label("Language",35,149,12,muted,500)
     label("Variants",180,149,12,muted,500,"end")
 
@@ -101,7 +108,9 @@ def chart(name, title, axis, measure, passes, unit):
             assert left <= x <= right,(language,value)
             if language == "Mech":
                 add("polygon",points=f"{x},{y-6} {x+6},{y} {x},{y+6} {x-6},{y}",fill=highlight)
-                label(f"{value/reference:.3f}× · {value:.3f} {unit}",x+13,y+5,13,wordmark,550)
+                ratio_format = ".3f" if precision else ".4g"
+                label(f"{value/reference:{ratio_format}}× · {value:.{precision}f} {unit}",
+                      x+13,y+5,13,wordmark,550)
                 continue
             offset = min(offsets,key=lambda candidate:sum(
                 max(0,36-(x-other_x)**2-(candidate-other_offset)**2)
@@ -130,3 +139,7 @@ def rss(row):
 
 chart("day-01-peak-memory","Day 1 peak memory","Peak RSS relative to smallest median (×, log scale)",
       rss,f"Median of {study['memory_rounds']} separate peak RSS measurements per variant.","MiB")
+
+chart("day-01-loc","Day 1 lines of code","LOC relative to shortest variant (×, log scale)",
+      lambda row: row["loc"],
+      "Nonblank lines in the published source, including comments and tests.","LOC",precision=0)

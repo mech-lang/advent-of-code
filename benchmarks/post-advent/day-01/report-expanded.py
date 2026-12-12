@@ -414,17 +414,17 @@ The runner attempted **{len(attempts)} variants** from **{len(attempted)} of {su
         hs_min=min(h,key=launch)
         info+=f"| Fastest Haskell median | {hs_min['author']} · {launch(hs_min):.3f} ms |\n"
     info+=f"""
-LOC counts nonblank lines in the variant’s original files, including comments and tests, with adapter lines excluded. The measured host was {timing['host']}. Each timed input has {timing['rounds']} shuffled samples after two warmups with both outputs checked. The timer includes process launch, input and output, and a blocking wait for child exit. A separate deadline bounds each launch. Ahead-of-time builds run before measurement. Source-driven runtimes include code loading and any compilation they perform on launch. The puzzle ratios are medians of per-round ratios to Mech. A ratio above 1× means a longer launch-to-exit time.
+LOC counts nonblank lines in the variant’s original files, including comments and tests, with adapter lines excluded. The measured host was {timing['host']}. Each timed input has {timing['rounds']} shuffled samples after two warmups with both outputs checked. The timer includes process launch, input and output, and a blocking wait for child exit. A separate deadline bounds each launch. Ahead-of-time builds run before measurement. Source-driven runtimes include code loading and any compilation they perform on launch. The paired puzzle column divides the program’s time by Mech’s time in the same shuffled round, then takes the median of those ratios. The puzzle time column reports each program’s median independently. A paired ratio above 1× means the program took longer in the median paired comparison.
 
 [LOC vs. speed](expanded-loc-vs-speed.svg) · [Raw samples and validation](expanded-timings.json) · [Collector](collect-expanded.py) · [Benchmark runner](benchmark-expanded.py) · [Reproduction notes](reproduce-expanded.md)
 
-[43-post pilot report](pilot-43.md) · [Paired Mech vs. Nim](nim-parity.md)
+[43-post pilot report](pilot-43.md) · [Paired Mech vs. Nim](nim-parity.md) · [Paired Mech vs. TCH69 C++](thin-aot-cpp.md)
 
 ## All timed variants
 
 Rows are sorted by the median on the shared puzzle input. A dash in the example column marks a fixed-width parser that was verified against a three-digit example. Its puzzle timing uses the shared input.
 
-| Language | Submission | Variant | LOC | Example ms | Puzzle ms | Puzzle vs. Mech | Example peak RSS MiB | Puzzle peak RSS MiB |
+| Language | Submission | Variant | LOC | Example ms | Puzzle ms | Paired puzzle / Mech | Example peak RSS MiB | Puzzle peak RSS MiB |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 """
     if timing.get('memory_rounds'):

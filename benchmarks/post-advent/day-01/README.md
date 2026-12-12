@@ -138,11 +138,11 @@ The runner attempted **361 variants** from **298 of 337 submissions with source 
 | Mech thin AOT comparison | 2.999 ms |
 | Fastest Haskell median | Quasido · 19.816 ms |
 
-LOC counts nonblank lines in the variant’s original files, including comments and tests, with adapter lines excluded. The measured host was Darwin 27.2.0 arm64. Each timed input has 15 shuffled samples after two warmups with both outputs checked. The timer includes process launch, input and output, and a blocking wait for child exit. A separate deadline bounds each launch. Ahead-of-time builds run before measurement. Source-driven runtimes include code loading and any compilation they perform on launch. The puzzle ratios are medians of per-round ratios to Mech. A ratio above 1× means a longer launch-to-exit time.
+LOC counts nonblank lines in the variant’s original files, including comments and tests, with adapter lines excluded. The measured host was Darwin 27.2.0 arm64. Each timed input has 15 shuffled samples after two warmups with both outputs checked. The timer includes process launch, input and output, and a blocking wait for child exit. A separate deadline bounds each launch. Ahead-of-time builds run before measurement. Source-driven runtimes include code loading and any compilation they perform on launch. The paired puzzle column divides the program’s time by Mech’s time in the same shuffled round, then takes the median of those ratios. The puzzle time column reports each program’s median independently. A paired ratio above 1× means the program took longer in the median paired comparison.
 
 [LOC vs. speed](expanded-loc-vs-speed.svg) · [Raw samples and validation](expanded-timings.json) · [Collector](collect-expanded.py) · [Benchmark runner](benchmark-expanded.py) · [Reproduction notes](reproduce-expanded.md)
 
-[43-post pilot report](pilot-43.md) · [Paired Mech vs. Nim](nim-parity.md)
+[43-post pilot report](pilot-43.md) · [Paired Mech vs. Nim](nim-parity.md) · [Paired Mech vs. TCH69 C++](thin-aot-cpp.md)
 
 ## All timed variants
 
@@ -150,7 +150,7 @@ Rows are sorted by the median on the shared puzzle input. A dash in the example 
 
 Peak RSS is the median of 3 separate, answer-checked memory runs per fixture. The larger invocation peak is reported for separately launched parts. The timer runs in a separate pass. [macOS resource accounting](https://github.com/apple/darwin-xnu/blob/main/bsd/man/man2/getrusage.2)
 
-| Language | Submission | Variant | LOC | Example ms | Puzzle ms | Puzzle vs. Mech | Example peak RSS MiB | Puzzle peak RSS MiB |
+| Language | Submission | Variant | LOC | Example ms | Puzzle ms | Paired puzzle / Mech | Example peak RSS MiB | Puzzle peak RSS MiB |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | C++ | [TCH69](https://www.reddit.com/r/adventofcode/comments/1y9uelt/2026_day_1_solutions/19thc4vpt8bgh/) | inline-1.cpp | 40 | 3.611 | 2.972 | 1.036× | 1.656 | 1.656 |
 | Mech | [Mech](../../../day-01/both.mec) | both.mec thin AOT | 27 | 3.556 | 2.999 | 1.000× | 1.625 | 1.594 |

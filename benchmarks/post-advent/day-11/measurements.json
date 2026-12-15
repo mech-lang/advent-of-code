@@ -1,0 +1,7453 @@
+{
+  "day": 11,
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "rounds": 15,
+  "memory_rounds": 5,
+  "warmups": 2,
+  "seed": 20261211,
+  "inputs": {
+    "puzzle": {
+      "count": 194,
+      "unit": "instructions",
+      "bytes": 5656,
+      "conditional_instructions": 96,
+      "sha256": "e390dea8167cab7d5eedcecfb7b2a84b99e03eddab4a4a99a9450322b2826e10",
+      "no_final_lf_sha256": "d5cef41ac3506d3c163dc62f1cd5721219bd7205b0507d94c3145f522f509665",
+      "answers": [
+        19499804,
+        133737155209166
+      ]
+    },
+    "audit": {
+      "count": 12,
+      "unit": "instructions",
+      "bytes": 305,
+      "conditional_instructions": 8,
+      "sha256": "6ab5c558947a0a6e355fa2a8edc005107d366de53d2b27c26cd7737d74c8a024",
+      "no_final_lf_sha256": "fce736025d8960075769a0c147fab195c9418fcee23f7e3344f864758084b473",
+      "answers": [
+        3545,
+        40
+      ]
+    }
+  },
+  "variants": [
+    {
+      "id": "local-mech",
+      "comment_id": "local-mech",
+      "author": "Mech",
+      "language": "Mech",
+      "post_url": "../../../day-11/both.mec",
+      "part_indication": "both parts indicated",
+      "status": "verified",
+      "notes": [
+        "Published Mech fold for both parts, built with Cranelift and the thin host"
+      ],
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "sources": [],
+      "loc": 59,
+      "community_comment_id": "19tysepa3bf34",
+      "community_post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tysepa3bf34/",
+      "binary_sha256": "b175f0c33e1bbc78cf90af0fbfac6eea25310b815e73a271e833203ee102af34",
+      "source_sha256": "097394063de8501bd3e93144f981eeb1393185e8534925704c69eaf3dd50c137",
+      "samples_ms": {
+        "puzzle": [
+          2.715667,
+          2.640792,
+          2.664584,
+          2.6425,
+          2.667875,
+          2.714375,
+          2.599375,
+          2.822,
+          2.642625,
+          2.643542,
+          2.615084,
+          2.65,
+          2.63625,
+          2.643041,
+          2.603792,
+          2.635167,
+          2.625833,
+          2.609791,
+          2.622792,
+          2.6245,
+          2.595625,
+          2.894209,
+          2.613625,
+          2.576,
+          2.651708,
+          2.601625,
+          2.688833,
+          2.618625,
+          2.63325,
+          2.6115,
+          2.568292,
+          2.66375,
+          2.580542,
+          2.644542,
+          2.707292,
+          2.695708,
+          2.654709,
+          2.570875,
+          2.623834,
+          2.604708,
+          2.6365,
+          2.617292,
+          2.646792,
+          2.722417,
+          2.597,
+          2.583417,
+          2.8415,
+          2.665042,
+          2.609917,
+          2.589959,
+          2.621083,
+          2.6155,
+          2.606833,
+          2.61275,
+          2.657417,
+          2.602709,
+          2.592666,
+          2.599166,
+          2.634833,
+          2.693417,
+          2.612791,
+          2.639333,
+          2.605792,
+          2.596458,
+          2.637167,
+          2.650416,
+          2.63175,
+          2.572084,
+          2.614416,
+          2.724208,
+          2.682167,
+          2.610125,
+          2.642333,
+          2.686708,
+          2.644166,
+          2.677625,
+          2.911875,
+          2.919125,
+          2.59025,
+          2.595958,
+          2.611833,
+          2.614542,
+          2.630375,
+          2.639541,
+          2.621833,
+          2.867,
+          2.646333,
+          2.538916,
+          3.20375,
+          3.176709,
+          2.779292,
+          2.653541,
+          2.605625,
+          2.647375,
+          2.917875,
+          2.691417,
+          2.609542,
+          2.675583,
+          2.629,
+          2.62675,
+          2.658792,
+          2.568958,
+          2.61825,
+          2.638125,
+          2.61975,
+          2.634167,
+          2.625959,
+          2.636417,
+          2.623167,
+          2.670708,
+          2.61525,
+          2.633708,
+          2.678084,
+          2.892666,
+          2.594417,
+          2.647167,
+          2.656458,
+          2.602416,
+          2.642833,
+          2.645708,
+          2.594333,
+          2.712791,
+          2.594459,
+          2.849042,
+          2.626541,
+          2.609708,
+          2.626167,
+          2.634417,
+          2.741458,
+          2.630625,
+          2.61225,
+          2.638917,
+          2.577583,
+          2.644333,
+          2.584042,
+          2.645667,
+          2.620292,
+          2.609875,
+          2.558667,
+          2.911083,
+          2.686791,
+          2.639834,
+          2.597041,
+          2.671125,
+          2.598208,
+          2.586292,
+          2.646708,
+          2.661,
+          2.591083,
+          2.577458,
+          2.652584
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          1736704,
+          1736704,
+          1736704,
+          1736704,
+          1736704,
+          1736704,
+          1736704,
+          1736704,
+          1736704,
+          1736704,
+          1736704
+        ]
+      },
+      "median_ms": {
+        "puzzle": 2.634167
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 1736704
+      },
+      "measurement_batch": "finalists"
+    },
+    {
+      "comment_id": "19ty2yvm76e5g",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19ty2yvm76e5g/",
+      "author": "Maza_Point",
+      "language": "Python",
+      "part_indication": "both parts indicated",
+      "id": "19ty2yvm76e5g",
+      "status": "verified",
+      "notes": [
+        "Call both posted functions on the shared program"
+      ],
+      "sources": [
+        {
+          "file": "19ty2yvm76e5g--github_file-code.py",
+          "url": "https://raw.githubusercontent.com/MuhammadSaadSiddique/AdventofCode/main/2026/11/code.py",
+          "sha256": "9b005668764ed9b041e19761f1528ad7516fd00a67d8c22def64bb86b1fe55f6",
+          "nonblank_loc": "149"
+        }
+      ],
+      "loc": 149,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          372.27275,
+          370.521458,
+          369.547125,
+          369.168083,
+          369.141333,
+          366.400208,
+          372.759166
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          77430784,
+          77414400,
+          77463552
+        ]
+      },
+      "median_ms": {
+        "puzzle": 369.547125
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 77430784
+      },
+      "measurement_batch": "slow"
+    },
+    {
+      "comment_id": "19ty3ga7d8pib",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19ty3ga7d8pib/",
+      "author": "seligman99",
+      "language": "Python",
+      "part_indication": "both parts indicated",
+      "id": "19ty3ga7d8pib",
+      "status": "verified",
+      "notes": [],
+      "sources": [
+        {
+          "file": "19ty3ga7d8pib--github_file-day_11.py",
+          "url": "https://raw.githubusercontent.com/seligman/aoc/master/2026/Helpers/day_11.py",
+          "sha256": "6018f537f9a90535ac457b20e2009aab547762570f7943e2e4534c4348328fb0",
+          "nonblank_loc": "92"
+        }
+      ],
+      "loc": 92,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          46.167792,
+          45.925125,
+          46.226333,
+          45.921875,
+          46.42825,
+          45.814458,
+          45.909042,
+          45.606583,
+          46.158334,
+          46.2405,
+          46.326459,
+          45.817166,
+          45.833792,
+          46.272792,
+          46.127791
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          14909440,
+          15073280,
+          14827520,
+          15056896,
+          15024128
+        ]
+      },
+      "median_ms": {
+        "puzzle": 46.127791
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 15024128
+      },
+      "measurement_batch": "main"
+    },
+    {
+      "comment_id": "19ty3safi8bvo",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19ty3safi8bvo/",
+      "author": "hugh_tc",
+      "language": "Python",
+      "part_indication": "both parts indicated",
+      "id": "19ty3safi8bvo",
+      "status": "verified",
+      "notes": [],
+      "sources": [
+        {
+          "file": "19ty3safi8bvo--github_file-11.py",
+          "url": "https://raw.githubusercontent.com/hughcoleman/advent-of-code/main/2026/11.py",
+          "sha256": "9e94c853ec800d1181b151439bebd242aa0f3bd0a98f7cbac13f439ed776d8ac",
+          "nonblank_loc": "49"
+        }
+      ],
+      "loc": 49,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          706.355542,
+          707.416875,
+          680.040458,
+          694.917875,
+          695.690417,
+          709.826791,
+          707.256
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          70598656,
+          70795264,
+          70615040
+        ]
+      },
+      "median_ms": {
+        "puzzle": 706.355542
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 70615040
+      },
+      "measurement_batch": "slow"
+    },
+    {
+      "comment_id": "19ty3vz5xhoo0",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19ty3vz5xhoo0/",
+      "author": "Ok-Bus4754",
+      "language": "Python",
+      "part_indication": "both parts indicated",
+      "id": "19ty3vz5xhoo0",
+      "status": "verified",
+      "notes": [],
+      "sources": [
+        {
+          "file": "19ty3vz5xhoo0--github_file-solution.py",
+          "url": "https://raw.githubusercontent.com/Fadi88/AoC/master/2026/days/day11/solution.py",
+          "sha256": "aa87449ac942280af861e6c7661d9f766ccdd423f68bfd73ace3e52c701fbdde",
+          "nonblank_loc": "87"
+        }
+      ],
+      "loc": 87,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          332.305042,
+          338.729459,
+          332.442167,
+          332.526333,
+          331.691875,
+          330.5715,
+          332.469792
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          65798144,
+          65748992,
+          65798144
+        ]
+      },
+      "median_ms": {
+        "puzzle": 332.442167
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 65798144
+      },
+      "measurement_batch": "slow"
+    },
+    {
+      "comment_id": "19ty46fgm2r6r",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19ty46fgm2r6r/",
+      "author": "vanveenfromardis",
+      "language": "C#",
+      "part_indication": "both parts indicated",
+      "id": "19ty46fgm2r6r",
+      "status": "build failed",
+      "notes": [],
+      "sources": [],
+      "loc": null,
+      "recovery_blocker": "Project library or module missing"
+    },
+    {
+      "comment_id": "19ty4f1rehnoi",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19ty4f1rehnoi/",
+      "author": "Spiritual_Guide202",
+      "language": "Ruby",
+      "part_indication": "only part 1 indicated",
+      "id": "19ty4f1rehnoi",
+      "status": "verified part 1 only",
+      "notes": [
+        "Call the posted Ruby solver on the shared file"
+      ],
+      "sources": [
+        {
+          "file": "19ty4f1rehnoi--inline-1.rb",
+          "url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19ty4f1rehnoi/",
+          "sha256": "02c6f5bba0b165703ad2565cf0067364bd7ab2877ce7bc13b65f469d162dd487",
+          "nonblank_loc": "5"
+        }
+      ],
+      "loc": 5,
+      "recovery_blocker": "Only Part 1 verified"
+    },
+    {
+      "comment_id": "19ty4nsnqfb4x",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19ty4nsnqfb4x/",
+      "author": "Ok-Builder-2348",
+      "language": "Python",
+      "part_indication": "both parts indicated",
+      "id": "19ty4nsnqfb4x",
+      "status": "verified",
+      "notes": [],
+      "sources": [
+        {
+          "file": "19ty4nsnqfb4x--paste-1.py",
+          "url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19ty4nsnqfb4x/",
+          "sha256": "5183b4cf29d9f80b3f4d801887cccca6af870774c5b0192c6e8709fc274d8748",
+          "nonblank_loc": "31"
+        },
+        {
+          "file": "19ty4nsnqfb4x--paste-2.py",
+          "url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19ty4nsnqfb4x/",
+          "sha256": "3b542fc541788efaf022e3f7cfff4b80d4e26ca5fcc2760b8d1366252384abbd",
+          "nonblank_loc": "58"
+        }
+      ],
+      "loc": 89,
+      "launches": 2,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "samples_ms": {
+        "puzzle": [
+          951.454,
+          953.992084,
+          954.4485
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          94142464,
+          93962240,
+          93880320
+        ]
+      },
+      "median_ms": {
+        "puzzle": 953.992084
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 93962240
+      },
+      "measurement_batch": "extended"
+    },
+    {
+      "comment_id": "19ty4qylbg4yo",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19ty4qylbg4yo/",
+      "author": "1234abcdcba4321",
+      "language": "JavaScript",
+      "part_indication": "parts unlabeled",
+      "id": "19ty4qylbg4yo",
+      "status": "verified",
+      "notes": [
+        "Call both posted JavaScript functions with the expected browser text"
+      ],
+      "sources": [
+        {
+          "file": "19ty4qylbg4yo--paste-1.js",
+          "url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19ty4qylbg4yo/",
+          "sha256": "6831d3a149512302625ca899597a525e6e9e01a328933f7bbb1dbb8713f5d465",
+          "nonblank_loc": "98"
+        }
+      ],
+      "loc": 98,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          177.70825,
+          187.016292,
+          181.798208,
+          181.3415,
+          182.54525,
+          182.52325,
+          179.9295,
+          181.630666,
+          180.582333,
+          184.823541,
+          178.8475,
+          179.451667,
+          184.267458,
+          179.556167,
+          177.155042
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          166330368,
+          165953536,
+          166363136,
+          165658624,
+          162529280
+        ]
+      },
+      "median_ms": {
+        "puzzle": 181.3415
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 165953536
+      },
+      "measurement_batch": "main"
+    },
+    {
+      "comment_id": "19ty513r9tmhu",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19ty513r9tmhu/",
+      "author": "Old-Dinner4434",
+      "language": "TypeScript",
+      "part_indication": "both parts indicated",
+      "id": "19ty513r9tmhu",
+      "status": "verified",
+      "notes": [
+        "Call the submitted TypeScript solution methods on the shared program"
+      ],
+      "sources": [
+        {
+          "file": "19ty513r9tmhu--other_forge-day11.ts",
+          "url": "https://gitlab.com/sunderee/advent-of-code-typescript/-/raw/master/src/solutions/2026/day11.ts",
+          "sha256": "ca2c87cb75897b294adf741706ad0ca317560bf27c1f042965c29041ced65db2",
+          "nonblank_loc": "118"
+        }
+      ],
+      "loc": 118,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          156.285958,
+          151.83875,
+          151.677125,
+          153.51125,
+          152.0295,
+          151.24375,
+          150.966584,
+          154.915042,
+          160.38625,
+          152.893625,
+          306.162833,
+          155.705833,
+          166.227667,
+          151.646917,
+          157.321042
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          200540160,
+          206716928,
+          202145792,
+          201097216,
+          201523200
+        ]
+      },
+      "median_ms": {
+        "puzzle": 153.51125
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 201523200
+      },
+      "measurement_batch": "main"
+    },
+    {
+      "comment_id": "19ty5mmhb3xnk",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19ty5mmhb3xnk/",
+      "author": "Eva-Rosalene",
+      "language": "TypeScript",
+      "part_indication": "both parts indicated",
+      "id": "19ty5mmhb3xnk",
+      "status": "verified",
+      "notes": [
+        "Use the submitted TypeScript functions with a local runner"
+      ],
+      "sources": [
+        {
+          "file": "19ty5mmhb3xnk--github_file-index.ts",
+          "url": "https://raw.githubusercontent.com/lerarosalene/aoc-2026/b3f2f8ca369d061a8c1b6f57de8f24a428430c25/src/days/day-11/index.ts",
+          "sha256": "c7301d23345a0f5f27a40c751281345b4e6902baef2bb045c238176ba356a632",
+          "nonblank_loc": "222"
+        }
+      ],
+      "loc": 222,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          262.016541,
+          272.851,
+          246.6635,
+          249.136667,
+          247.401417,
+          253.886791,
+          245.254334
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          258375680,
+          250724352,
+          258818048
+        ]
+      },
+      "median_ms": {
+        "puzzle": 249.136667
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 258375680
+      },
+      "measurement_batch": "slow"
+    },
+    {
+      "comment_id": "19ty5q8qnzmlc",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19ty5q8qnzmlc/",
+      "author": "jonathan_paulson",
+      "language": "Python",
+      "part_indication": "only part 2 indicated",
+      "id": "19ty5q8qnzmlc",
+      "status": "runtime error",
+      "notes": [],
+      "sources": [],
+      "loc": null,
+      "recovery_blocker": "Runtime or input setup failed"
+    },
+    {
+      "comment_id": "19ty6mpxas2zo",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19ty6mpxas2zo/",
+      "author": "jhandros",
+      "language": "Python",
+      "part_indication": "parts unlabeled",
+      "id": "19ty6mpxas2zo",
+      "status": "verified",
+      "notes": [],
+      "sources": [
+        {
+          "file": "19ty6mpxas2zo--inline-1.py",
+          "url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19ty6mpxas2zo/",
+          "sha256": "d20cf8ec859992aede6e1b965c8e5d6232ea799ed6af2a33157c70aa1b463442",
+          "nonblank_loc": "28"
+        }
+      ],
+      "loc": 28,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          1011.761209,
+          1016.834166,
+          1023.109666
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          93978624,
+          93945856,
+          94027776
+        ]
+      },
+      "median_ms": {
+        "puzzle": 1016.834166
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 93978624
+      },
+      "measurement_batch": "extended"
+    },
+    {
+      "comment_id": "19ty6qflfo3s3",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19ty6qflfo3s3/",
+      "author": "sim642",
+      "language": "Scala",
+      "part_indication": "both parts indicated",
+      "id": "19ty6qflfo3s3",
+      "status": "verified",
+      "notes": [
+        "Compile and run the published Scala program with the local input binding"
+      ],
+      "sources": [
+        {
+          "file": "19ty6qflfo3s3--github_file-Day11.scala",
+          "url": "https://raw.githubusercontent.com/sim642/adventofcode/master/src/main/scala/eu/sim642/adventofcode2026/Day11.scala",
+          "sha256": "65b94790dd7b779e5ee17f76989ec9ba3c765336de9b03e41f24572f21bc8fc7",
+          "nonblank_loc": "139"
+        }
+      ],
+      "loc": 139,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          306.218625,
+          310.421708,
+          311.312542,
+          312.750709,
+          307.048125,
+          307.837917,
+          302.479916
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          170295296,
+          169328640,
+          166215680
+        ]
+      },
+      "median_ms": {
+        "puzzle": 307.837917
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 169328640
+      },
+      "measurement_batch": "slow"
+    },
+    {
+      "comment_id": "19ty6ron58xeq",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19ty6ron58xeq/",
+      "author": "Noble_Mushtak",
+      "language": "Python",
+      "part_indication": "both parts indicated",
+      "id": "19ty6ron58xeq",
+      "status": "verified part 1 only",
+      "notes": [],
+      "sources": [
+        {
+          "file": "19ty6ron58xeq--github_directory-part1.py",
+          "url": "https://raw.githubusercontent.com/Noble-Mushtak/Advent-of-Code/main/2026/day11/part1.py",
+          "sha256": "63be73e3bdea534acbcbaa479096c898cea36b5f2c9d124129c6493bb1ed24ab",
+          "nonblank_loc": "27"
+        }
+      ],
+      "loc": 27,
+      "recovery_blocker": "Only Part 1 verified"
+    },
+    {
+      "comment_id": "19ty6uapblo2t",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19ty6uapblo2t/",
+      "author": "lluque8",
+      "language": "Scala",
+      "part_indication": "both parts indicated",
+      "id": "19ty6uapblo2t",
+      "status": "verified",
+      "notes": [
+        "Compile and run the published Scala program with the local input binding"
+      ],
+      "sources": [
+        {
+          "file": "19ty6uapblo2t--github_file-Day11.scala",
+          "url": "https://raw.githubusercontent.com/lupari/aoc2026/main/src/main/scala/Day11.scala",
+          "sha256": "03ef7764708e529fe07d173cd623972aa6a5a1255ab5f29c6451dc0d6d02efa9",
+          "nonblank_loc": "69"
+        }
+      ],
+      "loc": 69,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          162.475333,
+          161.649792,
+          162.088209,
+          161.752458,
+          160.8285,
+          162.970459,
+          162.901833,
+          160.618875,
+          161.602,
+          162.575708,
+          283.530459,
+          162.366417,
+          163.74825,
+          162.121084,
+          161.776833
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          82100224,
+          82477056,
+          82100224,
+          81772544,
+          82067456
+        ]
+      },
+      "median_ms": {
+        "puzzle": 162.121084
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 82100224
+      },
+      "measurement_batch": "main"
+    },
+    {
+      "comment_id": "19ty6utnvutk2",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19ty6utnvutk2/",
+      "author": "No_Mobile_8915",
+      "language": "Python",
+      "part_indication": "both parts indicated",
+      "id": "19ty6utnvutk2",
+      "status": "verified",
+      "notes": [],
+      "sources": [
+        {
+          "file": "19ty6utnvutk2--paste-1.py",
+          "url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19ty6utnvutk2/",
+          "sha256": "27d54ee7aab395001dab30fe6562e718c303496c8f792a780b359287a4cf20e7",
+          "nonblank_loc": "22"
+        },
+        {
+          "file": "19ty6utnvutk2--paste-2.py",
+          "url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19ty6utnvutk2/",
+          "sha256": "93febef94b6057752f6df82d6f839ed761598cf586e535f9a12722d578ac2cf3",
+          "nonblank_loc": "45"
+        }
+      ],
+      "loc": 67,
+      "launches": 2,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "samples_ms": {
+        "puzzle": [
+          496.177334,
+          486.12079200000005,
+          491.41258300000004,
+          479.720875,
+          495.374708,
+          490.16058300000003,
+          490.14633399999997
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          65880064,
+          65978368,
+          65814528
+        ]
+      },
+      "median_ms": {
+        "puzzle": 490.16058300000003
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 65880064
+      },
+      "measurement_batch": "slow"
+    },
+    {
+      "comment_id": "19ty74boscdnk",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19ty74boscdnk/",
+      "author": "Boojum",
+      "language": "Python",
+      "part_indication": "both parts indicated",
+      "id": "19ty74boscdnk",
+      "status": "verified",
+      "notes": [],
+      "sources": [
+        {
+          "file": "19ty74boscdnk--inline-1.py",
+          "url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19ty74boscdnk/",
+          "sha256": "190c96e9496b09cce12f50dde751cd692f4e8696262a9b5c38b5fd9c269393bc",
+          "nonblank_loc": "5"
+        },
+        {
+          "file": "19ty74boscdnk--inline-2.py",
+          "url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19ty74boscdnk/",
+          "sha256": "4c39994c37723b6b1bcc0e06b748f99ee4791e648c5559f34034557af7c46a16",
+          "nonblank_loc": "23"
+        }
+      ],
+      "loc": 28,
+      "launches": 2,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "samples_ms": {
+        "puzzle": [
+          594.8987920000001,
+          599.933167,
+          617.450792,
+          608.182167,
+          604.831416,
+          619.097708,
+          607.856084
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          58556416,
+          58425344,
+          58523648
+        ]
+      },
+      "median_ms": {
+        "puzzle": 607.856084
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 58523648
+      },
+      "measurement_batch": "slow"
+    },
+    {
+      "comment_id": "19ty7l8g8zr50",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19ty7l8g8zr50/",
+      "author": "morgoth1145",
+      "language": "Python",
+      "part_indication": "both parts indicated",
+      "id": "19ty7l8g8zr50",
+      "status": "verified",
+      "notes": [
+        "Bind the published entry point to runtime input"
+      ],
+      "sources": [
+        {
+          "file": "19ty7l8g8zr50--github_file-solution.py",
+          "url": "https://raw.githubusercontent.com/morgoth1145/advent-of-code/1bd7a5da7a316c26546d3453c26091fc5f469ce7/2026/11/solution.py",
+          "sha256": "51bde32bf2ad21ecf79d8a2dd62608acaa8ceb10f40d2b5f4927859c670ba67f",
+          "nonblank_loc": "95"
+        }
+      ],
+      "loc": 95,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          794.415625,
+          796.876667,
+          798.242375,
+          794.252791,
+          794.595208,
+          793.242834,
+          792.475
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          65388544,
+          65142784,
+          65175552
+        ]
+      },
+      "median_ms": {
+        "puzzle": 794.415625
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 65175552
+      },
+      "measurement_batch": "slow"
+    },
+    {
+      "comment_id": "19ty7m837lan7",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19ty7m837lan7/",
+      "author": "maneatingape",
+      "language": "Rust",
+      "part_indication": "both parts indicated",
+      "id": "19ty7m837lan7",
+      "status": "verified",
+      "notes": [
+        "Bind the published entry point to runtime input",
+        "Use the archived Rust solver and low-level parsing helpers with the validated stdin driver"
+      ],
+      "sources": [
+        {
+          "file": "19ty7m837lan7--github_file-day11.rs",
+          "url": "https://raw.githubusercontent.com/maneatingape/advent-of-code-rust/main/src/year2026/day11.rs",
+          "sha256": "dfe479686274ef368dd51e2779da3982ea1c454863ba2767b7d0c064cbbc7137",
+          "nonblank_loc": "82"
+        }
+      ],
+      "loc": 82,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          2.9635,
+          2.971958,
+          3.0385,
+          2.940083,
+          2.90875,
+          2.890875,
+          2.896416,
+          2.949875,
+          2.957959,
+          2.9565,
+          3.040125,
+          2.930917,
+          2.971625,
+          3.005291,
+          2.94875,
+          2.992458,
+          2.995583,
+          2.938708,
+          3.193458,
+          2.967959,
+          2.9255,
+          2.931666,
+          3.110041,
+          2.927625,
+          2.9425,
+          2.976333,
+          2.920708,
+          2.924542,
+          2.914834,
+          2.944375,
+          2.854458,
+          3.001375,
+          2.906208,
+          2.908625,
+          2.974167,
+          3.011917,
+          2.941209,
+          3.023375,
+          2.892583,
+          2.878875,
+          2.958334,
+          2.98075,
+          2.900583,
+          2.933166,
+          3.205959,
+          2.96175,
+          2.890125,
+          2.939959,
+          3.03625,
+          2.881125,
+          2.923333,
+          2.93825,
+          2.966292,
+          2.979333,
+          2.889,
+          2.922,
+          2.927,
+          2.913375,
+          3.180667,
+          2.90075,
+          2.966917,
+          2.946334,
+          2.969166,
+          3.133084,
+          2.959125,
+          2.952917,
+          2.886541,
+          2.88175,
+          2.957666,
+          2.942708,
+          2.900667,
+          2.937166,
+          2.948833,
+          2.957292,
+          2.95375,
+          2.918542,
+          2.9495,
+          2.9255,
+          2.984834,
+          2.925042,
+          2.960916,
+          2.931875,
+          2.93625,
+          2.927584,
+          2.912458,
+          2.89375,
+          2.969792,
+          2.897333,
+          2.917458,
+          3.477875,
+          3.039708,
+          2.989458,
+          2.919959,
+          2.936334,
+          2.896459,
+          2.97175,
+          2.981667,
+          2.953125,
+          2.915584,
+          2.936208,
+          3.079458,
+          2.899291,
+          2.940208,
+          2.956291,
+          2.948333,
+          2.898292,
+          2.916416,
+          2.973625,
+          2.925459,
+          2.913625,
+          2.968167,
+          2.985375,
+          3.175333,
+          2.919958,
+          2.957292,
+          2.949,
+          2.960708,
+          2.942667,
+          2.917958,
+          2.934458,
+          2.922833,
+          2.892833,
+          3.124875,
+          2.99775,
+          2.940375,
+          2.982792,
+          2.919084,
+          2.95475,
+          3.009958,
+          3.018875,
+          2.908792,
+          2.91575,
+          2.942875,
+          3.103083,
+          2.935291,
+          2.966583,
+          2.92175,
+          2.97075,
+          2.967875,
+          2.958125,
+          2.899292,
+          3.064458,
+          2.900125,
+          2.943167,
+          2.994,
+          2.888,
+          3.177917,
+          2.996833,
+          2.920041,
+          2.959167,
+          2.94575
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          1949696,
+          1949696,
+          1949696,
+          1949696,
+          1949696,
+          1949696,
+          1949696,
+          1949696,
+          1949696,
+          1949696,
+          1949696
+        ]
+      },
+      "median_ms": {
+        "puzzle": 2.944375
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 1949696
+      },
+      "measurement_batch": "finalists"
+    },
+    {
+      "comment_id": "19ty7ow3b3pr4",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19ty7ow3b3pr4/",
+      "author": "YenyaKas",
+      "language": "Perl",
+      "part_indication": "both parts indicated",
+      "id": "19ty7ow3b3pr4",
+      "status": "verified",
+      "notes": [
+        "Use the installed Perl and equivalent standard numeric helpers"
+      ],
+      "sources": [
+        {
+          "file": "19ty7ow3b3pr4--inline-1.pl",
+          "url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19ty7ow3b3pr4/",
+          "sha256": "9fccda49473287b5b8b784e42321807937a874ee4060bb8eda3458dc4874967f",
+          "nonblank_loc": "3"
+        },
+        {
+          "file": "19ty7ow3b3pr4--other_forge-22.pl",
+          "url": "https://gitlab.fi.muni.cz/kas/aoc/-/raw/master/2026/22.pl",
+          "sha256": "565f06954fbb479471d2fc2d8b1e371a5d5390117a000947ffba4c34d4c62414",
+          "nonblank_loc": "67"
+        }
+      ],
+      "loc": 70,
+      "launches": 2,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "samples_ms": {
+        "puzzle": [
+          471.29204200000004,
+          465.876917,
+          466.49241700000005,
+          467.339667,
+          470.191709,
+          467.07325000000003,
+          466.289625
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          80527360,
+          80543744,
+          80527360
+        ]
+      },
+      "median_ms": {
+        "puzzle": 467.07325000000003
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 80527360
+      },
+      "measurement_batch": "slow"
+    },
+    {
+      "comment_id": "19ty7p0jm34ma",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19ty7p0jm34ma/",
+      "author": "EverybodyCodes",
+      "language": "JavaScript",
+      "part_indication": "parts unlabeled",
+      "id": "19ty7p0jm34ma",
+      "status": "runtime error",
+      "notes": [],
+      "sources": [],
+      "loc": null,
+      "recovery_blocker": "Validation timed out"
+    },
+    {
+      "comment_id": "19ty7qaf975es",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19ty7qaf975es/",
+      "author": "blacai",
+      "language": "F#",
+      "part_indication": "both parts indicated",
+      "id": "19ty7qaf975es",
+      "status": "verified",
+      "notes": [
+        "Build both original F# modules with a file-based entry point"
+      ],
+      "sources": [
+        {
+          "file": "19ty7qaf975es--github_file-day11_part02.fs",
+          "url": "https://raw.githubusercontent.com/blfuentes/AdventOfCode_AllYears/main/AdventOfCode_2026_FSharp/day11/day11_part02.fs",
+          "sha256": "068ceeb06559715694c21e16a3dcc30d48a7196483d9716b5f186b3cf30bf9f6",
+          "nonblank_loc": "93"
+        },
+        {
+          "file": "19ty7qaf975es--github_file-day11_part01.fs",
+          "url": "https://github.com/blfuentes/AdventOfCode_AllYears/blob/main/AdventOfCode_2026_FSharp/day11/day11_part01.fs",
+          "sha256": "41fb816a043d9509cbf4dcce7cc24bee24f052cff0766bbf55293c073d716165",
+          "nonblank_loc": "47"
+        }
+      ],
+      "loc": 140,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          363.880375,
+          363.715875,
+          364.492125,
+          363.900708,
+          363.545416,
+          359.589875,
+          364.693875
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          89882624,
+          89931776,
+          89849856
+        ]
+      },
+      "median_ms": {
+        "puzzle": 363.880375
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 89882624
+      },
+      "measurement_batch": "slow"
+    },
+    {
+      "comment_id": "19ty7qmdug17o",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19ty7qmdug17o/",
+      "author": "p88h",
+      "language": "Nim",
+      "part_indication": "both parts indicated",
+      "id": "19ty7qmdug17o",
+      "status": "verified",
+      "notes": [
+        "Use the archived Nim solver compiled in release mode with its original parsing helpers"
+      ],
+      "sources": [
+        {
+          "file": "19ty7qmdug17o--github_file-day11.nim",
+          "url": "https://raw.githubusercontent.com/p88h/aoc2026/main/src/day11.nim",
+          "sha256": "ac302fef07698e28aff73a5ad0951c39812c9cf79de71b2b02a5775df256edac",
+          "nonblank_loc": "115"
+        }
+      ],
+      "loc": 115,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          2.922667,
+          2.91825,
+          2.927417,
+          2.91,
+          3.079958,
+          2.898958,
+          2.884,
+          3.190666,
+          2.980833,
+          2.910041,
+          2.908333,
+          2.866667,
+          2.899959,
+          2.867792,
+          2.912667,
+          3.216917,
+          2.871583,
+          2.875167,
+          2.900708,
+          2.9235,
+          2.885625,
+          2.895458,
+          2.974167,
+          2.889125,
+          2.923333,
+          2.879166,
+          2.868041,
+          2.851,
+          2.950958,
+          2.91575,
+          2.860459,
+          2.8935,
+          3.123334,
+          2.9175,
+          2.921333,
+          2.881,
+          2.923375,
+          2.879,
+          2.891958,
+          2.901,
+          2.861084,
+          2.850167,
+          2.881917,
+          2.918667,
+          2.950791,
+          2.872125,
+          2.910458,
+          2.83125,
+          2.853292,
+          2.896542,
+          2.906375,
+          2.900125,
+          2.962875,
+          2.873083,
+          2.929542,
+          2.826041,
+          2.976375,
+          2.865875,
+          2.8885,
+          2.864042,
+          2.891167,
+          2.89725,
+          3.147292,
+          2.9125,
+          3.152208,
+          2.926167,
+          2.923541,
+          2.848583,
+          2.899542,
+          2.887125,
+          3.132125,
+          2.964458,
+          2.921875,
+          2.921209,
+          2.840334,
+          2.883583,
+          2.8585,
+          2.852542,
+          2.871667,
+          2.8855,
+          2.889875,
+          2.885375,
+          2.925375,
+          2.877167,
+          2.893083,
+          2.901917,
+          2.8785,
+          2.848833,
+          2.816541,
+          3.422792,
+          2.90425,
+          2.925708,
+          2.894709,
+          2.897625,
+          2.901916,
+          2.889042,
+          2.912125,
+          2.879292,
+          3.133708,
+          2.839875,
+          2.941667,
+          3.000458,
+          2.932209,
+          2.899167,
+          2.877542,
+          2.927375,
+          2.908875,
+          2.89875,
+          2.8865,
+          2.935875,
+          2.874667,
+          2.876417,
+          2.919375,
+          2.871166,
+          2.867791,
+          2.900084,
+          2.885084,
+          2.961708,
+          2.919666,
+          2.855375,
+          2.944625,
+          2.866083,
+          2.857208,
+          3.101667,
+          2.928083,
+          2.953292,
+          2.893458,
+          2.894,
+          2.89825,
+          2.946875,
+          2.90275,
+          2.94475,
+          2.921292,
+          2.898041,
+          2.887417,
+          2.969875,
+          2.944708,
+          2.863459,
+          2.877292,
+          2.890125,
+          2.926208,
+          2.825958,
+          3.118334,
+          2.900666,
+          2.957208,
+          2.910291,
+          2.9395,
+          2.898084,
+          2.965875,
+          2.8645,
+          2.951
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          1916928,
+          1916928,
+          1916928,
+          1916928,
+          1916928,
+          1916928,
+          1916928,
+          1916928,
+          1916928,
+          1916928,
+          1916928
+        ]
+      },
+      "median_ms": {
+        "puzzle": 2.899959
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 1916928
+      },
+      "measurement_batch": "finalists"
+    },
+    {
+      "comment_id": "19ty88569m0bn",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19ty88569m0bn/",
+      "author": "wherrera10",
+      "language": "Julia",
+      "part_indication": "parts unlabeled",
+      "id": "19ty88569m0bn",
+      "status": "verified",
+      "notes": [
+        "Call the two-answer Julia entry once with local input"
+      ],
+      "sources": [
+        {
+          "file": "19ty88569m0bn--github_file-day11.jl",
+          "url": "https://raw.githubusercontent.com/wherrera10/Advent_of_Code_2026/main/src/day11.jl",
+          "sha256": "5bcda8a4c2dadbf75d45b65639ae0ac2423eeea9449885cc78a435151ab66c38",
+          "nonblank_loc": "67"
+        }
+      ],
+      "loc": 67,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          290.990125,
+          292.307167,
+          288.364916
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          281772032,
+          281722880,
+          281575424
+        ]
+      },
+      "median_ms": {
+        "puzzle": 290.990125
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 281722880
+      },
+      "measurement_batch": "extended"
+    },
+    {
+      "comment_id": "19ty8aru82vj8",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19ty8aru82vj8/",
+      "author": "Alpha_wolf_80",
+      "language": "Python",
+      "part_indication": "both parts indicated",
+      "id": "19ty8aru82vj8",
+      "status": "verified",
+      "notes": [
+        "Bind the published entry point to runtime input",
+        "Bind the published Python solver to the shared input and two-answer output"
+      ],
+      "sources": [
+        {
+          "file": "19ty8aru82vj8--github_file-11.py",
+          "url": "https://raw.githubusercontent.com/fschatbot/Advent-Calendar-Python/master/2026/11.py",
+          "sha256": "cde191cbc2bd041965748a3dbaaa2b6f4c0ad570dfe46eb06d3185e73eca7915",
+          "nonblank_loc": "64"
+        }
+      ],
+      "loc": 64,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          478.936,
+          463.905125,
+          464.099959,
+          464.086292,
+          462.154042,
+          462.95925,
+          461.073667
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          65175552,
+          65224704,
+          65159168
+        ]
+      },
+      "median_ms": {
+        "puzzle": 463.905125
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 65175552
+      },
+      "measurement_batch": "slow"
+    },
+    {
+      "comment_id": "19ty8ubl9h44k",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19ty8ubl9h44k/",
+      "author": "runnerx4",
+      "language": "Scheme",
+      "part_indication": "parts unlabeled",
+      "id": "19ty8ubl9h44k",
+      "status": "verified",
+      "notes": [
+        "Run the posted Scheme interpreter and inverse fold on the shared fixture"
+      ],
+      "sources": [
+        {
+          "file": "19ty8ubl9h44k--paste-1.scm",
+          "url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19ty8ubl9h44k/",
+          "sha256": "6473bb0622f2dd20beee7e9d1ef6a6b38a0d22410b1824f2c961b50848e96b38",
+          "nonblank_loc": "96"
+        }
+      ],
+      "loc": 96,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          1829.289709,
+          1833.210625,
+          1818.058166
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          60850176,
+          60915712,
+          60948480
+        ]
+      },
+      "median_ms": {
+        "puzzle": 1829.289709
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 60915712
+      },
+      "measurement_batch": "extended"
+    },
+    {
+      "comment_id": "19ty91k3rqsyt",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19ty91k3rqsyt/",
+      "author": "DeadlyRedCube",
+      "language": "C++",
+      "part_indication": "both parts indicated",
+      "id": "19ty91k3rqsyt",
+      "status": "verified",
+      "notes": [
+        "Use the archived C++ solver with the original interval helper and stdin driver"
+      ],
+      "sources": [
+        {
+          "file": "19ty91k3rqsyt--github_file-D11-d6f90ff3.ixx",
+          "url": "https://raw.githubusercontent.com/DeadlyRedCube/AdventOfCode/main/2026/D11.ixx",
+          "sha256": "d6f90ff39b20687c1b792b73bdc5b887c51a29b087119902a52f07dc1f866e4a",
+          "nonblank_loc": "118"
+        }
+      ],
+      "loc": 118,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          19.166,
+          18.633708,
+          18.508417,
+          18.545291,
+          18.962625,
+          19.115209,
+          18.757791,
+          19.075708,
+          18.858708,
+          18.746833,
+          18.851583,
+          18.973583,
+          18.718667,
+          19.173916,
+          18.628375
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          6029312,
+          6062080,
+          6045696,
+          6045696,
+          6045696
+        ]
+      },
+      "median_ms": {
+        "puzzle": 18.851583
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 6045696
+      },
+      "measurement_batch": "main"
+    },
+    {
+      "comment_id": "19ty93pykt8gw",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19ty93pykt8gw/",
+      "author": "4HbQ",
+      "language": "Python",
+      "part_indication": "both parts indicated",
+      "id": "19ty93pykt8gw",
+      "status": "verified",
+      "notes": [],
+      "sources": [
+        {
+          "file": "19ty93pykt8gw--inline-1.py",
+          "url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19ty93pykt8gw/",
+          "sha256": "0a541107b012413d7dd832c28f739001d29c328e1831ba21c0f58520ecee7e7c",
+          "nonblank_loc": "4"
+        },
+        {
+          "file": "19ty93pykt8gw--paste-1.py",
+          "url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19ty93pykt8gw/",
+          "sha256": "29a416979cd6feb2bfff33c8c85fff7c8749a6594b94095ec99df656f0e2914a",
+          "nonblank_loc": "12"
+        }
+      ],
+      "loc": 16,
+      "launches": 2,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "samples_ms": {
+        "puzzle": [
+          224.224541,
+          224.337208,
+          219.946626,
+          222.471,
+          220.048458,
+          224.072958,
+          235.198624,
+          223.29583399999999,
+          219.26495799999998,
+          233.45687500000003,
+          221.875375,
+          226.082417,
+          226.062708,
+          224.101332,
+          223.985208
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          48939008,
+          49086464,
+          49070080,
+          49070080,
+          49070080
+        ]
+      },
+      "median_ms": {
+        "puzzle": 224.072958
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 49070080
+      },
+      "measurement_batch": "main"
+    },
+    {
+      "comment_id": "19ty95espj8ro",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19ty95espj8ro/",
+      "author": "yieldtoben",
+      "language": "PHP",
+      "part_indication": "both parts indicated",
+      "id": "19ty95espj8ro",
+      "status": "verified",
+      "notes": [],
+      "sources": [
+        {
+          "file": "19ty95espj8ro--paste-1.php",
+          "url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19ty95espj8ro/",
+          "sha256": "13664049d5a031f5a6905576438ac5df70a39c5fdb6536d89a40dbf5a808de81",
+          "nonblank_loc": "50"
+        }
+      ],
+      "loc": 50,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          348.266875,
+          347.819917,
+          344.480375,
+          347.677875,
+          345.459625,
+          345.560125,
+          344.628458
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          75792384,
+          75792384,
+          75792384
+        ]
+      },
+      "median_ms": {
+        "puzzle": 345.560125
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 75792384
+      },
+      "measurement_batch": "slow"
+    },
+    {
+      "comment_id": "19ty9982vdzj8",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19ty9982vdzj8/",
+      "author": "michelkraemer",
+      "language": "Rust",
+      "part_indication": "both parts indicated",
+      "id": "19ty9982vdzj8",
+      "status": "verified",
+      "notes": [],
+      "sources": [
+        {
+          "file": "19ty9982vdzj8--github_file-main.rs",
+          "url": "https://raw.githubusercontent.com/michel-kraemer/adventofcode-rust/main/2026/day11/src/main.rs",
+          "sha256": "fab4460ca1ee699568bc4c8cd23c305bf26f9da5728f946efaa065c5f4d828f6",
+          "nonblank_loc": "192"
+        }
+      ],
+      "loc": 192,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          4.307667,
+          4.357667,
+          4.210416,
+          3.978417,
+          4.244292,
+          4.249833,
+          4.404042,
+          4.426333,
+          4.11525,
+          4.108875,
+          4.328916,
+          4.549792,
+          4.195625,
+          4.337583,
+          4.367333
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          7929856,
+          7962624,
+          7929856,
+          7962624,
+          7962624
+        ]
+      },
+      "median_ms": {
+        "puzzle": 4.307667
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 7962624
+      },
+      "measurement_batch": "main"
+    },
+    {
+      "comment_id": "19tya9se74dgg",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tya9se74dgg/",
+      "author": "flwyd",
+      "language": "R",
+      "part_indication": "both parts indicated",
+      "id": "19tya9se74dgg",
+      "status": "verified",
+      "notes": [
+        "Repair. Clip strict greater-than ranges at the next integer and preserve the larger endpoint when merging overlapping ranges",
+        "Performance adjustment. Vectorize the same interval clipping and sorted interval union with R parallel min, max and cumulative max",
+        "Run the linked R interval implementation on the local file"
+      ],
+      "sources": [
+        {
+          "file": "19tya9se74dgg--github_file-day11.R",
+          "url": "https://raw.githubusercontent.com/flwyd/adventofcode/main/2026/day11/day11.R",
+          "sha256": "3ddfb03310c7d90fb84a11331f2c28ffd0760cb49b5d28096c3c7618f9436d42",
+          "nonblank_loc": "110"
+        }
+      ],
+      "loc": 110,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          104.24225,
+          103.919958,
+          104.407583,
+          103.87425,
+          104.023,
+          103.742583,
+          104.211458,
+          103.526833,
+          104.046292,
+          104.017208,
+          104.095125,
+          104.018084,
+          103.813291,
+          103.993875,
+          104.616958
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          111542272,
+          111607808,
+          111591424,
+          111493120,
+          111656960
+        ]
+      },
+      "median_ms": {
+        "puzzle": 104.018084
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 111591424
+      },
+      "measurement_batch": "day11-coverage-waved",
+      "previous_status": "runtime error",
+      "adaptation": "logic repair + performance adaptation"
+    },
+    {
+      "comment_id": "19tyafet8wnq9",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tyafet8wnq9/",
+      "author": "Royal_Pin_1971",
+      "language": "PFCL",
+      "part_indication": "parts unlabeled",
+      "id": "19tyafet8wnq9",
+      "status": "adapter needed",
+      "notes": [],
+      "sources": [],
+      "loc": null,
+      "recovery_blocker": "The excerpt references an undefined program and interval helpers, with no local PFCL runner"
+    },
+    {
+      "comment_id": "19tyafw6sh928",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tyafw6sh928/",
+      "author": "domm_plix",
+      "language": "Perl",
+      "part_indication": "both parts indicated",
+      "id": "19tyafw6sh928",
+      "status": "verified part 1 only",
+      "notes": [],
+      "sources": [
+        {
+          "file": "19tyafw6sh928--inline-1.pl",
+          "url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tyafw6sh928/",
+          "sha256": "55bd953c513baa5c96d901402ae3e91c8131cfb4cc48d2cc27186b90c26b2f0a",
+          "nonblank_loc": "1"
+        }
+      ],
+      "loc": 1,
+      "recovery_blocker": "Only Part 1 verified"
+    },
+    {
+      "comment_id": "19tyb114toeg5",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tyb114toeg5/",
+      "author": "xoronth",
+      "language": "Python",
+      "part_indication": "both parts indicated",
+      "id": "19tyb114toeg5",
+      "status": "verified",
+      "notes": [],
+      "sources": [
+        {
+          "file": "19tyb114toeg5--paste-1.py",
+          "url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tyb114toeg5/",
+          "sha256": "ea8ab471a263578a2f2c87caab9cba6a15fb3a6dcd7b65b1e5f97ff04be54ed6",
+          "nonblank_loc": "82"
+        }
+      ],
+      "loc": 82,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          368.840959,
+          366.409666,
+          367.776916,
+          367.112,
+          366.532125,
+          364.777584,
+          369.480417
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          53542912,
+          53542912,
+          53559296
+        ]
+      },
+      "median_ms": {
+        "puzzle": 367.112
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 53542912
+      },
+      "measurement_batch": "slow"
+    },
+    {
+      "comment_id": "19tybirc28x7n",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tybirc28x7n/",
+      "author": "lunar_mycroft",
+      "language": "Rust",
+      "part_indication": "both parts indicated",
+      "id": "19tybirc28x7n",
+      "status": "verified",
+      "notes": [
+        "Use arrayvec for the fixed-capacity parse buffer",
+        "Replace error reporting and remove tracing. Link both modules to runtime input"
+      ],
+      "sources": [
+        {
+          "file": "19tybirc28x7n--github_directory-lib.rs",
+          "url": "https://raw.githubusercontent.com/lunar-mycroft/advent_of_code/main/2026/day-11/src/lib.rs",
+          "sha256": "25c3dc16218cc051bfc6e5bc14b3c6dfa678d3810cceec5a1ba48f2ef8b7ec3f",
+          "nonblank_loc": "133"
+        },
+        {
+          "file": "19tybirc28x7n--github_directory-part1-aa151e31.rs",
+          "url": "https://raw.githubusercontent.com/lunar-mycroft/advent_of_code/main/2026/day-11/src/part1.rs",
+          "sha256": "aa151e312fd4071891d6fd8c20780c5f20552162a53b2e3b30fe3dbef4ea2518",
+          "nonblank_loc": "28"
+        },
+        {
+          "file": "19tybirc28x7n--github_directory-part2-8c4382d8.rs",
+          "url": "https://raw.githubusercontent.com/lunar-mycroft/advent_of_code/main/2026/day-11/src/part2.rs",
+          "sha256": "8c4382d8fcdec9c05881d5cd6e0fc15be21090b87a21ca63b96a85196cf987a7",
+          "nonblank_loc": "75"
+        }
+      ],
+      "loc": 236,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          8.445541,
+          8.26175,
+          8.174,
+          8.203167,
+          8.210708,
+          8.226459,
+          8.396167,
+          8.205458,
+          8.393416,
+          8.229875,
+          8.216958,
+          8.331,
+          8.212959,
+          8.199083,
+          8.393
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          7618560,
+          7618560,
+          7618560,
+          7618560,
+          7618560
+        ]
+      },
+      "median_ms": {
+        "puzzle": 8.226459
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 7618560
+      },
+      "measurement_batch": "day11-coverage-waveb",
+      "previous_status": "build failed",
+      "adaptation": "driver or build"
+    },
+    {
+      "comment_id": "19tybt8u12nfm",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tybt8u12nfm/",
+      "author": "johnpeters42",
+      "language": "Python",
+      "part_indication": "both parts indicated",
+      "id": "19tybt8u12nfm",
+      "status": "verified",
+      "notes": [],
+      "sources": [
+        {
+          "file": "19tybt8u12nfm--paste-1.py",
+          "url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tybt8u12nfm/",
+          "sha256": "1c28f3641ee15bcbd884e070378fe4490e978bf1c4ce2d634fa976ab72948838",
+          "nonblank_loc": "22"
+        },
+        {
+          "file": "19tybt8u12nfm--paste-2.py",
+          "url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tybt8u12nfm/",
+          "sha256": "88401a45f11df42e3545d207c956532c04267c766c76e82da908f8da18e425be",
+          "nonblank_loc": "87"
+        }
+      ],
+      "loc": 109,
+      "launches": 2,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "samples_ms": {
+        "puzzle": [
+          728.912625,
+          717.7670830000001,
+          731.310166,
+          725.723709,
+          719.425874,
+          710.471584,
+          708.1793749999999
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          58507264,
+          58769408,
+          58490880
+        ]
+      },
+      "median_ms": {
+        "puzzle": 719.425874
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 58507264
+      },
+      "measurement_batch": "slow"
+    },
+    {
+      "comment_id": "19tyc09yjwkrl",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tyc09yjwkrl/",
+      "author": "NullQuantity325573",
+      "language": "Pascal",
+      "part_indication": "both parts indicated",
+      "id": "19tyc09yjwkrl",
+      "status": "verified",
+      "notes": [
+        "Compile the posted Pascal source with the macOS SDK"
+      ],
+      "sources": [
+        {
+          "file": "19tyc09yjwkrl--github_directory-day11p1.pas",
+          "url": "https://raw.githubusercontent.com/apprenticewiz/AOC2026/main/day11/day11p1.pas",
+          "sha256": "7334b3c899c6833ffb152354d9efc9b2b5d9582c92b134f088afe04d8ee35b4d",
+          "nonblank_loc": "129"
+        },
+        {
+          "file": "19tyc09yjwkrl--github_directory-day11p2.pas",
+          "url": "https://raw.githubusercontent.com/apprenticewiz/AOC2026/main/day11/day11p2.pas",
+          "sha256": "020ba4262be04a3c3cb323430d5ed677af7f19192700117c296b4955bec2c911",
+          "nonblank_loc": "245"
+        }
+      ],
+      "loc": 374,
+      "launches": 2,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "samples_ms": {
+        "puzzle": [
+          10.104916,
+          10.200541000000001,
+          10.032292,
+          10.132459,
+          9.579875,
+          10.062000000000001,
+          9.655917,
+          9.754624,
+          9.549458000000001,
+          9.957292,
+          10.050583,
+          9.607291,
+          10.561667,
+          10.260584000000001,
+          10.023666
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          2768896,
+          2768896,
+          2768896,
+          2768896,
+          2768896
+        ]
+      },
+      "median_ms": {
+        "puzzle": 10.032292
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 2768896
+      },
+      "measurement_batch": "main"
+    },
+    {
+      "comment_id": "19tycmaitc2ea",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tycmaitc2ea/",
+      "author": "Aoyaba-Poett",
+      "language": "Rust",
+      "part_indication": "both parts indicated",
+      "id": "19tycmaitc2ea",
+      "status": "verified",
+      "notes": [
+        "Bind the published entry point to runtime input"
+      ],
+      "sources": [
+        {
+          "file": "19tycmaitc2ea--paste-1.rs",
+          "url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tycmaitc2ea/",
+          "sha256": "c448a707e84596193fe94a8833691046da3a638d41501f5c0da40dea7ec7a2d2",
+          "nonblank_loc": "145"
+        }
+      ],
+      "loc": 145,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          6.83475,
+          6.952542,
+          6.46425,
+          6.672209,
+          6.872708,
+          6.459292,
+          6.9935,
+          6.705875,
+          6.778084,
+          6.698,
+          7.022209,
+          6.549792,
+          6.408083,
+          7.022667,
+          6.334083
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          14811136,
+          14811136,
+          14827520,
+          14811136,
+          14794752
+        ]
+      },
+      "median_ms": {
+        "puzzle": 6.705875
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 14811136
+      },
+      "measurement_batch": "main"
+    },
+    {
+      "comment_id": "19tycosv7vkf5",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tycosv7vkf5/",
+      "author": "Arcorann",
+      "language": "Python",
+      "part_indication": "only part 2 indicated",
+      "id": "19tycosv7vkf5",
+      "status": "verified",
+      "notes": [
+        "Supply bisect and invoke the posted forward and inverse functions"
+      ],
+      "sources": [
+        {
+          "file": "19tycosv7vkf5--paste-1.py",
+          "url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tycosv7vkf5/",
+          "sha256": "091b9aeeefecc80180ef93f1f068a66c7cec93f1d62cf889e6a9227291a14d4c",
+          "nonblank_loc": "159"
+        }
+      ],
+      "loc": 159,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          35.616458,
+          36.114167,
+          35.407333,
+          35.973625,
+          36.188375,
+          35.756709,
+          36.032333,
+          35.872333,
+          36.286625,
+          35.876083,
+          35.6245,
+          35.708833,
+          35.434167,
+          35.75625,
+          35.913417
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          15712256,
+          15646720,
+          15433728,
+          15695872,
+          15384576
+        ]
+      },
+      "median_ms": {
+        "puzzle": 35.872333
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 15646720
+      },
+      "measurement_batch": "day11-coverage-wavea",
+      "previous_status": "answers differ",
+      "adaptation": "driver or build"
+    },
+    {
+      "comment_id": "19tyd4zkfny8w",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tyd4zkfny8w/",
+      "author": "YOM2_UB",
+      "language": "Python",
+      "part_indication": "both parts indicated",
+      "id": "19tyd4zkfny8w",
+      "status": "verified",
+      "notes": [],
+      "sources": [
+        {
+          "file": "19tyd4zkfny8w--paste-1.py",
+          "url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tyd4zkfny8w/",
+          "sha256": "2304c45a273c5bb38c9c2f29ab4f6cf06aca7306a907b689b27284b6e33b90a4",
+          "nonblank_loc": "80"
+        }
+      ],
+      "loc": 80,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          464.02975,
+          462.979208,
+          456.807416,
+          467.758542,
+          463.990458,
+          472.053792,
+          458.766625
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          56918016,
+          56967168,
+          56885248
+        ]
+      },
+      "median_ms": {
+        "puzzle": 463.990458
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 56918016
+      },
+      "measurement_batch": "slow"
+    },
+    {
+      "comment_id": "19tydk2h3op44",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tydk2h3op44/",
+      "author": "lboshuizen",
+      "language": "F#",
+      "part_indication": "both parts indicated",
+      "id": "19tydk2h3op44",
+      "status": "verified",
+      "notes": [
+        "Call the posted F# entry with its tuple helper"
+      ],
+      "sources": [
+        {
+          "file": "19tydk2h3op44--github_file-Day11.fs",
+          "url": "https://raw.githubusercontent.com/lboshuizen/aoc26/main/Day11.fs",
+          "sha256": "d1ff893ad6bf34895394adc52f53e1b5839532f06451c8a33423e4ae306c4a0a",
+          "nonblank_loc": "29"
+        }
+      ],
+      "loc": 29,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          319.941292,
+          316.382959,
+          319.435584,
+          319.134917,
+          317.800834,
+          318.653583,
+          320.771625
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          99352576,
+          99139584,
+          99172352
+        ]
+      },
+      "median_ms": {
+        "puzzle": 319.134917
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 99172352
+      },
+      "measurement_batch": "slow"
+    },
+    {
+      "comment_id": "19tyevmnmm6g5",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tyevmnmm6g5/",
+      "author": "aknusmag",
+      "language": "Rust",
+      "part_indication": "both parts indicated",
+      "id": "19tyevmnmm6g5",
+      "status": "verified",
+      "notes": [
+        "Connect the archived Rust functions to the shared fixture"
+      ],
+      "sources": [
+        {
+          "file": "19tyevmnmm6g5--github_file-day11.rs",
+          "url": "https://raw.githubusercontent.com/HHMagnus/AdventOfCode2026/master/src/bin/day11.rs",
+          "sha256": "5a603aacb3f428da412b2453b48e078dd6295e3f7f29e8fa292513368e581675",
+          "nonblank_loc": "127"
+        }
+      ],
+      "loc": 127,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          14.719375,
+          14.81425,
+          14.61925,
+          14.816458,
+          14.5795,
+          15.041583,
+          14.958541,
+          15.587625,
+          14.553042,
+          14.863709,
+          15.347875,
+          14.978084,
+          15.346292,
+          14.631875,
+          14.660042
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          7585792,
+          7585792,
+          7585792,
+          7585792,
+          7569408
+        ]
+      },
+      "median_ms": {
+        "puzzle": 14.816458
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 7585792
+      },
+      "measurement_batch": "main"
+    },
+    {
+      "comment_id": "19tyf6tn15cma",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tyf6tn15cma/",
+      "author": "Daniel_Rybe",
+      "language": "Odin",
+      "part_indication": "both parts indicated",
+      "id": "19tyf6tn15cma",
+      "status": "verified",
+      "notes": [
+        "Use the original Odin solver with the local input driver"
+      ],
+      "sources": [
+        {
+          "file": "19tyf6tn15cma--github_file-main.odin",
+          "url": "https://raw.githubusercontent.com/DanRyba253/aoc26/main/day11/main.odin",
+          "sha256": "9aa263a9b61c9bffe7e22245f738dcfb9de61c868413cbdc8dfc897473821fb2",
+          "nonblank_loc": "197"
+        }
+      ],
+      "loc": 197,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          16.639875,
+          16.813458,
+          17.654125,
+          17.032,
+          16.805625,
+          16.745709,
+          16.936292,
+          17.145834,
+          17.11125,
+          16.901834,
+          38.95525,
+          16.515125,
+          16.54925,
+          17.379792,
+          16.538625
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          6193152,
+          6193152,
+          6193152,
+          6193152,
+          6193152
+        ]
+      },
+      "median_ms": {
+        "puzzle": 16.901834
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 6193152
+      },
+      "measurement_batch": "main"
+    },
+    {
+      "comment_id": "19tyfg9wbpzqb",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tyfg9wbpzqb/",
+      "author": "light_ln2",
+      "language": "Python",
+      "part_indication": "both parts indicated",
+      "id": "19tyfg9wbpzqb",
+      "status": "verified",
+      "notes": [],
+      "sources": [
+        {
+          "file": "19tyfg9wbpzqb--paste-1.py",
+          "url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tyfg9wbpzqb/",
+          "sha256": "aeb9c02093eb0ef9550c31596cf3a8cb8ace052a03d3850a79a8e18933bae8b8",
+          "nonblank_loc": "64"
+        }
+      ],
+      "loc": 64,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          50.544125,
+          50.240125,
+          50.401708,
+          50.358542,
+          50.683625,
+          50.198875,
+          50.06475,
+          49.821417,
+          50.420792,
+          50.991667,
+          52.597667,
+          51.011167,
+          50.59025,
+          51.474208,
+          50.137916
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          15171584,
+          15007744,
+          15220736,
+          15204352,
+          14942208
+        ]
+      },
+      "median_ms": {
+        "puzzle": 50.420792
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 15171584
+      },
+      "measurement_batch": "main"
+    },
+    {
+      "comment_id": "19tyftfn8g74x",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tyftfn8g74x/",
+      "author": "super_kitakami_sama",
+      "language": "Go",
+      "part_indication": "both parts indicated",
+      "id": "19tyftfn8g74x",
+      "status": "verified",
+      "notes": [
+        "Call the two published Go functions from a local main"
+      ],
+      "sources": [
+        {
+          "file": "19tyftfn8g74x--paste-1.go",
+          "url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tyftfn8g74x/",
+          "sha256": "87e659d2c86b5c3329e25fdb9334710e3934898e32770f4a6f43359580b49806",
+          "nonblank_loc": "169"
+        }
+      ],
+      "loc": 169,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          14.408083,
+          14.574375,
+          14.438041,
+          14.111375,
+          14.264417,
+          13.837583,
+          14.033583,
+          14.34,
+          14.157,
+          14.131334,
+          14.246583,
+          13.812792,
+          14.201125,
+          14.259333,
+          14.195833
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          18137088,
+          19283968,
+          14696448,
+          17203200,
+          18137088
+        ]
+      },
+      "median_ms": {
+        "puzzle": 14.201125
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 18137088
+      },
+      "measurement_batch": "main"
+    },
+    {
+      "comment_id": "19tyfuyrhjhgl",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tyfuyrhjhgl/",
+      "author": "encse",
+      "language": "C#",
+      "part_indication": "both parts indicated",
+      "id": "19tyfuyrhjhgl",
+      "status": "verified",
+      "notes": [
+        "Use the published C# methods with a local driver"
+      ],
+      "sources": [
+        {
+          "file": "19tyfuyrhjhgl--source_page-excerpt-1.txt",
+          "url": "https://aoc.csokavar.hu/2026/11/",
+          "sha256": "9d0953660b444fa31571041a67b6ae3a34526056f85f8a2c39b31350c6b71652",
+          "nonblank_loc": "85"
+        }
+      ],
+      "loc": 85,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          336.728458,
+          336.8425,
+          335.936416,
+          333.451833,
+          334.831625,
+          339.711083,
+          332.860375
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          85786624,
+          85753856,
+          85770240
+        ]
+      },
+      "median_ms": {
+        "puzzle": 335.936416
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 85770240
+      },
+      "measurement_batch": "slow"
+    },
+    {
+      "comment_id": "19tyhroomialf",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tyhroomialf/",
+      "author": "AllanTaylor314",
+      "language": "Python",
+      "part_indication": "both parts indicated",
+      "id": "19tyhroomialf",
+      "status": "verified",
+      "notes": [
+        "Bind the published entry point to runtime input",
+        "Bind the published Python solver to the shared input and two-answer output"
+      ],
+      "sources": [
+        {
+          "file": "19tyhroomialf--github_file-11.py",
+          "url": "https://raw.githubusercontent.com/AllanTaylor314/AdventOfCode/main/2026/11.py",
+          "sha256": "4690d9847f77fe6cfaf1e20fb7e124467a4ef78fe044115760ee483b33e61698",
+          "nonblank_loc": "231"
+        }
+      ],
+      "loc": 231,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          783.41625,
+          785.340875,
+          785.282583,
+          784.367792,
+          786.787833
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          70467584,
+          70205440,
+          70172672
+        ]
+      },
+      "median_ms": {
+        "puzzle": 785.282583
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 70205440
+      },
+      "measurement_batch": "additional-recovery"
+    },
+    {
+      "comment_id": "19tyi3r13n7ds",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tyi3r13n7ds/",
+      "author": "aimada",
+      "language": "Lobster",
+      "part_indication": "both parts indicated",
+      "id": "19tyi3r13n7ds",
+      "status": "verified",
+      "notes": [
+        "Use the installed headless Lobster engine"
+      ],
+      "sources": [
+        {
+          "file": "19tyi3r13n7ds--gist-day11.lobster",
+          "url": "https://gist.githubusercontent.com/danagle/aff28ace6a69efbc1771015c320c4520/raw/12fdfd8c34e9228c74970fdc4e233b784cc254c8/day11.lobster",
+          "sha256": "43cc251b929e649627fc965dffd46a1de337f5fb25a8310dc3b871b44f0f2e01",
+          "nonblank_loc": "176"
+        }
+      ],
+      "loc": 176,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          139.343125,
+          139.068916,
+          138.713417,
+          142.905334,
+          138.825792,
+          138.204583,
+          138.300875,
+          138.772583,
+          138.702458,
+          138.428959,
+          138.380166,
+          138.6805,
+          138.642708,
+          138.236333,
+          138.546875
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          30294016,
+          30162944,
+          30326784,
+          30244864,
+          30343168
+        ]
+      },
+      "median_ms": {
+        "puzzle": 138.6805
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 30294016
+      },
+      "measurement_batch": "main"
+    },
+    {
+      "comment_id": "19tyi5kavml9g",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tyi5kavml9g/",
+      "author": "terje_wiig_mathisen",
+      "language": "Perl",
+      "part_indication": "no source",
+      "id": "19tyi5kavml9g",
+      "status": "source unavailable",
+      "notes": [],
+      "sources": [],
+      "loc": null,
+      "recovery_blocker": "Original source unavailable"
+    },
+    {
+      "comment_id": "19tyilek5vgv6",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tyilek5vgv6/",
+      "author": "DarkVoidG",
+      "language": "Python",
+      "part_indication": "both parts indicated",
+      "id": "19tyilek5vgv6",
+      "status": "verified",
+      "notes": [],
+      "sources": [
+        {
+          "file": "19tyilek5vgv6--github_file-day11.py",
+          "url": "https://raw.githubusercontent.com/darkvoid97/Advent-of-Code/main/2026/Day%2011/day11.py",
+          "sha256": "808fb8f207c36cc026b21e78e1a92cc55e394fee757d5db18ef2a58aae79e385",
+          "nonblank_loc": "32"
+        }
+      ],
+      "loc": 32,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          535.998791,
+          531.412917,
+          541.833459,
+          539.393583,
+          540.265167,
+          522.010834,
+          541.949709
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          53067776,
+          53084160,
+          53297152
+        ]
+      },
+      "median_ms": {
+        "puzzle": 539.393583
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 53084160
+      },
+      "measurement_batch": "slow"
+    },
+    {
+      "comment_id": "19tyipqhoora8",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tyipqhoora8/",
+      "author": "Ok-Bus4754",
+      "language": "Rust",
+      "part_indication": "both parts indicated",
+      "id": "19tyipqhoora8",
+      "status": "verified",
+      "notes": [
+        "Bind the published entry point to runtime input",
+        "Map the source's file input to the shared local path"
+      ],
+      "sources": [
+        {
+          "file": "19tyipqhoora8--github_file-lib.rs",
+          "url": "https://raw.githubusercontent.com/Fadi88/AoC/master/2026/days/day11/src/lib.rs",
+          "sha256": "3d77b6deecd7118ebcba2a2913cfe41e14d48bd980c4e3945dffa08e7bdcaafe",
+          "nonblank_loc": "119"
+        }
+      ],
+      "loc": 119,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          14.82025,
+          15.088416,
+          15.072959,
+          15.605667,
+          15.237375,
+          15.385584,
+          14.97425,
+          16.838,
+          15.315958,
+          15.415458,
+          15.220875,
+          14.910333,
+          15.308292,
+          15.034041,
+          15.439917
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          22200320,
+          22118400,
+          22200320,
+          22200320,
+          22118400
+        ]
+      },
+      "median_ms": {
+        "puzzle": 15.237375
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 22200320
+      },
+      "measurement_batch": "main"
+    },
+    {
+      "comment_id": "19tyj65ftnmsk",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tyj65ftnmsk/",
+      "author": "PhysPhD",
+      "language": "Python",
+      "part_indication": "only part 1 indicated",
+      "id": "19tyj65ftnmsk",
+      "status": "runtime error",
+      "notes": [],
+      "sources": [],
+      "loc": null,
+      "recovery_blocker": "Runtime or input setup failed"
+    },
+    {
+      "comment_id": "19tyj7o1cibs1",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tyj7o1cibs1/",
+      "author": "musifter",
+      "language": "Perl",
+      "part_indication": "both parts indicated",
+      "id": "19tyj7o1cibs1",
+      "status": "verified",
+      "notes": [
+        "Use the installed Perl and equivalent standard numeric helpers"
+      ],
+      "sources": [
+        {
+          "file": "19tyj7o1cibs1--inline-1.pl",
+          "url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tyj7o1cibs1/",
+          "sha256": "dcfbf0f7c51528a6ab9999a5b73d282bf21017def644aa235845475fae1738d1",
+          "nonblank_loc": "4"
+        },
+        {
+          "file": "19tyj7o1cibs1--pastebin-xkHhtk4r",
+          "url": "https://pastebin.com/raw/xkHhtk4r",
+          "sha256": "1678d09e1fc61ef0f7464ea92293921a822571ef9367aad7745731437be0bc03",
+          "nonblank_loc": "48"
+        }
+      ],
+      "loc": 52,
+      "launches": 2,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "samples_ms": {
+        "puzzle": [
+          504.44375,
+          497.698042,
+          493.72625000000005,
+          493.88262399999996,
+          492.93795800000004,
+          503.452499,
+          492.95412500000003
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          82444288,
+          82444288,
+          82477056
+        ]
+      },
+      "median_ms": {
+        "puzzle": 493.88262399999996
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 82444288
+      },
+      "measurement_batch": "slow"
+    },
+    {
+      "comment_id": "19tyjrr0a12ch",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tyjrr0a12ch/",
+      "author": "AlphishCreature",
+      "language": "C#",
+      "part_indication": "only part 2 indicated",
+      "id": "19tyjrr0a12ch",
+      "status": "verified",
+      "notes": [
+        "Build the complete original C# solution with local file input"
+      ],
+      "sources": [
+        {
+          "file": "19tyjrr0a12ch--github_directory-PiAssembler.cs",
+          "url": "https://raw.githubusercontent.com/Alphish/advent-of-code-2026/main/CSharp/AdventOfCode/AdventOfCode.Day11/PiAssembler.cs",
+          "sha256": "a53ed4eb5b0dc5537a023e45342cbdf8cb391abd7a24220dd82410072f961e07",
+          "nonblank_loc": "28"
+        },
+        {
+          "file": "19tyjrr0a12ch--github_directory-DomainPachinko.cs",
+          "url": "https://raw.githubusercontent.com/Alphish/advent-of-code-2026/main/CSharp/AdventOfCode/AdventOfCode.Day11/DomainPachinko.cs",
+          "sha256": "fde5a7c8b665ca3fa7a1f1b172ae22ca9e458f8ef1947988333bf2ddc1865dc4",
+          "nonblank_loc": "38"
+        },
+        {
+          "file": "19tyjrr0a12ch--github_directory-DomainPachinkoEntry.cs",
+          "url": "https://raw.githubusercontent.com/Alphish/advent-of-code-2026/main/CSharp/AdventOfCode/AdventOfCode.Day11/DomainPachinkoEntry.cs",
+          "sha256": "5dd328f2e738ea2831c6b90e4097f7a4e73b2ff7d393f306212255ca1749e833",
+          "nonblank_loc": "38"
+        },
+        {
+          "file": "19tyjrr0a12ch--github_directory-DomainPachinkoExit.cs",
+          "url": "https://raw.githubusercontent.com/Alphish/advent-of-code-2026/main/CSharp/AdventOfCode/AdventOfCode.Day11/DomainPachinkoExit.cs",
+          "sha256": "62ef94b385b6fe95f93608474b6acee689cbea75a95a086d1cb25c05bbbb4b9f",
+          "nonblank_loc": "50"
+        },
+        {
+          "file": "19tyjrr0a12ch--github_directory-DomainRange.cs",
+          "url": "https://raw.githubusercontent.com/Alphish/advent-of-code-2026/main/CSharp/AdventOfCode/AdventOfCode.Day11/DomainRange.cs",
+          "sha256": "85d21e2aaa419469992d946d2b2707305e03883da981f8e909bc6a7374f0795d",
+          "nonblank_loc": "38"
+        },
+        {
+          "file": "19tyjrr0a12ch--github_directory-PiAssemblerInstruction.cs",
+          "url": "https://raw.githubusercontent.com/Alphish/advent-of-code-2026/main/CSharp/AdventOfCode/AdventOfCode.Day11/PiAssemblerInstruction.cs",
+          "sha256": "a46ecc878e3245aacc3318578628f5da0f353fc38323f69c654e1d684f067efa",
+          "nonblank_loc": "54"
+        }
+      ],
+      "loc": 246,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          177.9545,
+          182.575541,
+          177.194667,
+          178.032417,
+          177.397459,
+          177.878375,
+          177.617542,
+          177.719917,
+          177.812834,
+          177.945125,
+          177.643958,
+          178.684625,
+          178.8615,
+          177.607417,
+          178.421167
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          52609024,
+          52576256,
+          52609024,
+          52658176,
+          52690944
+        ]
+      },
+      "median_ms": {
+        "puzzle": 177.878375
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 52609024
+      },
+      "measurement_batch": "main"
+    },
+    {
+      "comment_id": "19tykc3yqfokh",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tykc3yqfokh/",
+      "author": "Sad_Listen_4414",
+      "language": "Lean 4",
+      "part_indication": "both parts indicated",
+      "id": "19tykc3yqfokh",
+      "status": "adapter needed",
+      "notes": [],
+      "sources": [],
+      "loc": null,
+      "recovery_blocker": "Entry point or input adapter needed"
+    },
+    {
+      "comment_id": "19tylneps5y5c",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tylneps5y5c/",
+      "author": "dijotal",
+      "language": "OCaml",
+      "part_indication": "both parts indicated",
+      "id": "19tylneps5y5c",
+      "status": "verified",
+      "notes": [
+        "Join the author's two OCaml posts with file, parsing, and interval helpers"
+      ],
+      "sources": [
+        {
+          "file": "19tylneps5y5c--inline-1.ml",
+          "url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tylneps5y5c/",
+          "sha256": "d5c1396775d41449bd9dea37965b488f1a5a9557c614bd7067aef8f7821a93d8",
+          "nonblank_loc": "7"
+        },
+        {
+          "file": "19tyu8cn2kpia--inline-1.ml",
+          "url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tyu8cn2kpia/",
+          "sha256": "1e1ddf5d48cdeba665ae47384110aed35f5dc6a9894392b0e36554b11ddaadeb",
+          "nonblank_loc": "37"
+        }
+      ],
+      "loc": 44,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          269.061875,
+          266.946041,
+          266.803667,
+          267.080375,
+          267.523459,
+          267.011,
+          267.903292
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          20267008,
+          20267008,
+          20267008
+        ]
+      },
+      "median_ms": {
+        "puzzle": 267.080375
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 20267008
+      },
+      "measurement_batch": "slow"
+    },
+    {
+      "comment_id": "19tymo17z6x41",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tymo17z6x41/",
+      "author": "TCH69",
+      "language": "C++",
+      "part_indication": "both parts indicated",
+      "id": "19tymo17z6x41",
+      "status": "verified",
+      "notes": [],
+      "sources": [
+        {
+          "file": "19tymo17z6x41--other_forge-main.cc",
+          "url": "https://codeberg.org/tachalorah/Advent-of-Code/raw/branch/master/2026/11/main.cc",
+          "sha256": "c3dbe4d4a4e47747dfc5d1bbdbb845500a887445ae2e9c2b4fe1e5c4280cfe2d",
+          "nonblank_loc": "115"
+        }
+      ],
+      "loc": 115,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          12.826291,
+          12.883916,
+          12.811333,
+          13.092166,
+          12.567667,
+          13.098041,
+          12.6595,
+          13.046375,
+          12.8355,
+          12.698459,
+          12.759042,
+          12.676542,
+          12.827583,
+          12.355708,
+          12.934875
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          9617408,
+          9633792,
+          9617408,
+          9633792,
+          9633792
+        ]
+      },
+      "median_ms": {
+        "puzzle": 12.826291
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 9633792
+      },
+      "measurement_batch": "main"
+    },
+    {
+      "comment_id": "19tynwcozwso4",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tynwcozwso4/",
+      "author": "akanet",
+      "language": "Ruby",
+      "part_indication": "both parts indicated",
+      "id": "19tynwcozwso4",
+      "status": "verified",
+      "notes": [
+        "Call the posted Ruby solver on the shared file"
+      ],
+      "sources": [
+        {
+          "file": "19tynwcozwso4--inline-1.rb",
+          "url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tynwcozwso4/",
+          "sha256": "19e4849e7e3a43caae8e23f5bf825aa4bae9488a3c662e969daa939bc3c66af9",
+          "nonblank_loc": "53"
+        }
+      ],
+      "loc": 53,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          493.023625,
+          493.694875,
+          491.3815,
+          492.586917,
+          491.112833,
+          490.845125,
+          491.114292
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          30720000,
+          30507008,
+          30556160
+        ]
+      },
+      "median_ms": {
+        "puzzle": 491.3815
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 30556160
+      },
+      "measurement_batch": "slow"
+    },
+    {
+      "comment_id": "19tyoapmeg6qp",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tyoapmeg6qp/",
+      "author": "RazarTuk",
+      "language": "Kotlin",
+      "part_indication": "both parts indicated",
+      "id": "19tyoapmeg6qp",
+      "status": "verified",
+      "notes": [
+        "Read the lines once and call both Kotlin functions in place of JMH"
+      ],
+      "sources": [
+        {
+          "file": "19tyoapmeg6qp--paste-1.kt",
+          "url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tyoapmeg6qp/",
+          "sha256": "03be345c78d43a59bac1da15cc7b4ef2d56d2b73ea774fa9a07dc7c7729d46f4",
+          "nonblank_loc": "95"
+        }
+      ],
+      "loc": 95,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          143.753458,
+          142.21225,
+          143.288625,
+          140.801375,
+          143.162333,
+          148.677875,
+          142.894375
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          144392192,
+          143720448,
+          144719872
+        ]
+      },
+      "median_ms": {
+        "puzzle": 143.162333
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 144392192
+      },
+      "measurement_batch": "day11-coverage-waveb-r7",
+      "previous_status": "build failed",
+      "adaptation": "driver or build"
+    },
+    {
+      "comment_id": "19tyoec3wqyar",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tyoec3wqyar/",
+      "author": "Jadarma",
+      "language": "Kotlin",
+      "part_indication": "both parts indicated",
+      "id": "19tyoec3wqyar",
+      "status": "verified",
+      "notes": [],
+      "sources": [
+        {
+          "file": "19tyoec3wqyar--github_file-Y2026D11.kt",
+          "url": "https://raw.githubusercontent.com/Jadarma/advent-of-code-kotlin-solutions/cb2e790c14be9cf6556418cbf8d452ee20e48a43/solutions/aockt/y2026/Y2026D11.kt",
+          "sha256": "4ccf54effeeb3a285dd5b8572c65c6645e768e499ed3fd086cf5a9222d2b7524",
+          "nonblank_loc": "90"
+        }
+      ],
+      "loc": 90,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          155.082375,
+          155.0045,
+          154.810042,
+          154.398584,
+          156.679542,
+          156.260541,
+          167.952208,
+          154.821666,
+          154.282916,
+          156.148833,
+          380.273458,
+          156.873583,
+          155.45975,
+          154.685291,
+          154.632959
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          177242112,
+          177455104,
+          178061312,
+          176373760,
+          176406528
+        ]
+      },
+      "median_ms": {
+        "puzzle": 155.082375
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 177242112
+      },
+      "measurement_batch": "main"
+    },
+    {
+      "comment_id": "19typ83054ffp",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19typ83054ffp/",
+      "author": "RussellDash332",
+      "language": "Python",
+      "part_indication": "both parts indicated",
+      "id": "19typ83054ffp",
+      "status": "verified",
+      "notes": [],
+      "sources": [
+        {
+          "file": "19typ83054ffp--inline-1.py",
+          "url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19typ83054ffp/",
+          "sha256": "ce425495f62b176766b7f40945d4596dd25b466057fbfd996ac981d04e6239da",
+          "nonblank_loc": "1"
+        }
+      ],
+      "loc": 1,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          539.067959,
+          543.506292,
+          527.309709,
+          530.102833,
+          531.844042,
+          530.568667,
+          528.035292
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          125730816,
+          125403136,
+          125714432
+        ]
+      },
+      "median_ms": {
+        "puzzle": 530.568667
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 125714432
+      },
+      "measurement_batch": "slow"
+    },
+    {
+      "comment_id": "19tyqfzjofuhw",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tyqfzjofuhw/",
+      "author": "Wayoshi",
+      "language": "Python",
+      "part_indication": "both parts indicated",
+      "id": "19tyqfzjofuhw",
+      "status": "verified",
+      "notes": [
+        "Supply the puzzle data through the aocd input adapter"
+      ],
+      "sources": [
+        {
+          "file": "19tyqfzjofuhw--paste-1.py",
+          "url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tyqfzjofuhw/",
+          "sha256": "94c741ea19042a399d58fc56dc4278b47c24739e7a94e7858966798cf12c8eaf",
+          "nonblank_loc": "57"
+        }
+      ],
+      "loc": 57,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          9440.718041,
+          9432.908458,
+          9448.497959,
+          9616.800375,
+          9476.705709
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          117899264,
+          117489664,
+          117817344
+        ]
+      },
+      "median_ms": {
+        "puzzle": 9448.497959
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 117817344
+      },
+      "measurement_batch": "additional-recovery"
+    },
+    {
+      "comment_id": "19tyqonkg31uo",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tyqonkg31uo/",
+      "author": "WilkoTom",
+      "language": "Rust",
+      "part_indication": "both parts indicated",
+      "id": "19tyqonkg31uo",
+      "status": "verified",
+      "notes": [
+        "Connect the archived Rust functions to the shared fixture"
+      ],
+      "sources": [
+        {
+          "file": "19tyqonkg31uo--github_file-main.rs",
+          "url": "https://raw.githubusercontent.com/wilkotom/AdventOfCode/main/rust/2026/day11/src/main.rs",
+          "sha256": "905107a25b9bd32497dd170ac767861eca93661b10636afd44b3ee88b32b278d",
+          "nonblank_loc": "109"
+        }
+      ],
+      "loc": 109,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          18.42875,
+          18.265667,
+          18.405792,
+          18.22575,
+          18.229583,
+          18.276833,
+          17.869541,
+          18.234125,
+          17.880125,
+          18.475584,
+          18.242042,
+          18.266167,
+          18.419375,
+          17.913292,
+          17.845833
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          10698752,
+          10715136,
+          10698752,
+          10698752,
+          10715136
+        ]
+      },
+      "median_ms": {
+        "puzzle": 18.242042
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 10698752
+      },
+      "measurement_batch": "main"
+    },
+    {
+      "comment_id": "19tyr32bd7kf9",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tyr32bd7kf9/",
+      "author": "IvanR3D",
+      "language": "JavaScript",
+      "part_indication": "only part 1 indicated",
+      "id": "19tyr32bd7kf9",
+      "status": "runtime error",
+      "notes": [],
+      "sources": [],
+      "loc": null,
+      "recovery_blocker": "Runtime or input setup failed"
+    },
+    {
+      "comment_id": "19tyr4zf2u3oi",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tyr4zf2u3oi/",
+      "author": "hbvhuwe",
+      "language": "Python",
+      "part_indication": "both parts indicated",
+      "id": "19tyr4zf2u3oi",
+      "status": "verified",
+      "notes": [],
+      "sources": [
+        {
+          "file": "19tyr4zf2u3oi--github_file-solution.py",
+          "url": "https://raw.githubusercontent.com/chornonoh-vova/advent-of-code-2026/master/day-11/solution.py",
+          "sha256": "3c0136e5833e63686915041938002690f080efce88f58c6da9c68e9e19c9c322",
+          "nonblank_loc": "106"
+        }
+      ],
+      "loc": 106,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          486.122291,
+          487.509709,
+          487.08725,
+          485.339542,
+          484.938708,
+          481.89025,
+          484.809625
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          70565888,
+          70451200,
+          70467584
+        ]
+      },
+      "median_ms": {
+        "puzzle": 485.339542
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 70467584
+      },
+      "measurement_batch": "slow"
+    },
+    {
+      "comment_id": "19tyrqv5pto2r",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tyrqv5pto2r/",
+      "author": "pkusensei",
+      "language": "Rust",
+      "part_indication": "parts unlabeled",
+      "id": "19tyrqv5pto2r",
+      "status": "verified",
+      "notes": [
+        "Bind the published entry point to runtime input"
+      ],
+      "sources": [
+        {
+          "file": "19tyrqv5pto2r--github_file-lib.rs",
+          "url": "https://raw.githubusercontent.com/pkusensei/adventofcode/ec9ef1bfbd2ad933d848506cf908c1087427b392/2026/d11/src/lib.rs",
+          "sha256": "4e6f4a9d86b60921d48ae47ffeb31c17313673c22c00d86bbe0283198dda1328",
+          "nonblank_loc": "129"
+        }
+      ],
+      "loc": 129,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          11.082625,
+          11.620458,
+          11.617042,
+          11.586875,
+          11.346875,
+          11.139292,
+          11.080417,
+          11.607166,
+          11.686834,
+          11.09725,
+          11.331208,
+          11.028916,
+          11.564208,
+          11.6295,
+          11.458583
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          13058048,
+          13041664,
+          13041664,
+          13041664,
+          13041664
+        ]
+      },
+      "median_ms": {
+        "puzzle": 11.458583
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 13041664
+      },
+      "measurement_batch": "main"
+    },
+    {
+      "comment_id": "19tyrwy3nfew0",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tyrwy3nfew0/",
+      "author": "KindComrade",
+      "language": "C#",
+      "part_indication": "both parts indicated",
+      "id": "19tyrwy3nfew0",
+      "status": "verified",
+      "notes": [
+        "Invoke the posted C# solver with the expected line reader"
+      ],
+      "sources": [
+        {
+          "file": "19tyrwy3nfew0--github_file-Day11.cs",
+          "url": "https://raw.githubusercontent.com/GrigoryanArtem/advent-of-code/master/Puzzles.Runner/2026/Day11.cs",
+          "sha256": "039a526a296c7a66b50cfd71f87e977f151b27bc0f09917cbd7141a547fa0c66",
+          "nonblank_loc": "116"
+        }
+      ],
+      "loc": 116,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          247.491125,
+          248.0155,
+          247.495958,
+          247.015875,
+          244.815917,
+          247.390875,
+          246.752667,
+          247.592042,
+          247.380459,
+          247.373708,
+          247.096667,
+          247.441417,
+          246.86675,
+          247.786,
+          247.132625
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          56147968,
+          56492032,
+          56426496,
+          56508416,
+          56672256
+        ]
+      },
+      "median_ms": {
+        "puzzle": 247.380459
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 56492032
+      },
+      "measurement_batch": "main"
+    },
+    {
+      "comment_id": "19tyssf1zqjhe",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tyssf1zqjhe/",
+      "author": "siddfinch",
+      "language": "C",
+      "part_indication": "both parts indicated",
+      "id": "19tyssf1zqjhe",
+      "status": "verified",
+      "notes": [
+        "Compile the author's Flex scanner and solver for both answers"
+      ],
+      "sources": [
+        {
+          "file": "19tyssf1zqjhe--other_forge-day11.c",
+          "url": "https://gitlab.com/siddfinch/advent-of-code-2026/-/raw/trunk/day11/day11.c",
+          "sha256": "92f96b169838032e3c8cfc88f40e952c90d9bcad4995b3fd9bb4cd6d1f001534",
+          "nonblank_loc": "344"
+        },
+        {
+          "file": "19tyssf1zqjhe--other_forge-day11.h",
+          "url": "https://gitlab.com/siddfinch/advent-of-code-2026/-/raw/trunk/day11/day11.h",
+          "sha256": "cccfb7e308e2ca1d783e7b642850a1cb5f46be726d88aebe11fdd568f59b61af",
+          "nonblank_loc": "20"
+        },
+        {
+          "file": "19tyssf1zqjhe--other_forge-day11.l",
+          "url": "https://gitlab.com/siddfinch/advent-of-code-2026/-/raw/trunk/day11/day11.l",
+          "sha256": "13045c2492eae5e9b16cd9bdf2866fdce294a76674a36199e7aefdf698f653b3",
+          "nonblank_loc": "21"
+        }
+      ],
+      "loc": 385,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          3.4235,
+          3.420125,
+          3.426083,
+          3.428917,
+          3.381375,
+          3.489834,
+          3.31925,
+          3.444291,
+          3.392625,
+          3.434333,
+          3.440459,
+          3.40525,
+          3.432458,
+          3.407458,
+          3.387416,
+          3.417708,
+          3.392709,
+          3.462333,
+          3.367,
+          3.401,
+          3.3755,
+          3.505458,
+          3.411667,
+          3.429084,
+          3.442167,
+          3.386625,
+          3.406292,
+          3.406042,
+          3.458459,
+          3.381458,
+          3.625834,
+          3.358917,
+          3.427375,
+          3.4005,
+          3.391125,
+          3.413834,
+          3.412958,
+          3.370708,
+          3.349542,
+          3.44375,
+          3.376625,
+          3.393,
+          3.389416,
+          3.370291,
+          3.423083,
+          3.406958,
+          3.41475,
+          3.394959,
+          3.383833,
+          3.48525,
+          3.427875,
+          3.381042,
+          3.397,
+          3.36025,
+          3.372875,
+          3.41675,
+          3.357833,
+          3.427791,
+          3.530417,
+          3.35625,
+          3.434875,
+          3.393875,
+          3.44725,
+          3.346042,
+          3.414,
+          3.485125,
+          3.476625,
+          3.392417,
+          3.369584,
+          3.383084,
+          3.413042,
+          3.618709,
+          3.555417,
+          3.362042,
+          3.367917,
+          3.582125,
+          3.403375,
+          3.33725,
+          3.372083,
+          3.601,
+          3.433958,
+          3.360042,
+          3.394459,
+          3.604083,
+          3.359458,
+          3.408416,
+          3.416083,
+          3.329958,
+          3.29625,
+          3.730833,
+          3.527042,
+          3.386042,
+          3.458916,
+          3.524542,
+          3.41425,
+          3.424208,
+          3.413209,
+          3.402666,
+          3.459042,
+          3.399042,
+          3.417083,
+          3.454459,
+          3.628958,
+          3.362125,
+          3.426459,
+          3.401125,
+          3.425709,
+          3.467,
+          3.392792,
+          3.415291,
+          3.401167,
+          3.387166,
+          3.35825,
+          3.368375,
+          3.417041,
+          3.4415,
+          3.438416,
+          3.406708,
+          3.642209,
+          3.441458,
+          3.416375,
+          3.612625,
+          3.665083,
+          3.398458,
+          3.393625,
+          3.414541,
+          3.411792,
+          3.445166,
+          3.614667,
+          3.38575,
+          3.381625,
+          3.436459,
+          3.4385,
+          3.599583,
+          3.375542,
+          3.584375,
+          3.425417,
+          3.54675,
+          3.430333,
+          3.377375,
+          3.38375,
+          3.643375,
+          3.379334,
+          3.435541,
+          3.408375,
+          3.441667,
+          3.377416,
+          3.417458,
+          3.398709,
+          3.391,
+          3.392458
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          1785856,
+          1785856,
+          1785856,
+          1785856,
+          1785856,
+          1802240,
+          1802240,
+          1802240,
+          1802240,
+          1802240,
+          1785856
+        ]
+      },
+      "median_ms": {
+        "puzzle": 3.413042
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 1785856
+      },
+      "measurement_batch": "finalists"
+    },
+    {
+      "comment_id": "19tyssf1zqjhe",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tyssf1zqjhe/",
+      "author": "siddfinch",
+      "language": "Pascal",
+      "part_indication": "both parts indicated",
+      "id": "19tyssf1zqjhe",
+      "status": "verified",
+      "notes": [
+        "Compile the posted Pascal program with local file input"
+      ],
+      "sources": [
+        {
+          "file": "19tyssf1zqjhe--other_forge-day11-pas.pas",
+          "url": "https://gitlab.com/siddfinch/advent-of-code-2026/-/raw/trunk/day11/day11-pas.pas",
+          "sha256": "c8640b84a14d5d1c7ddb7eb22507cec549f39eae8e9112d7e8701cbe330aff83",
+          "nonblank_loc": "176"
+        }
+      ],
+      "loc": 176,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          7.515334,
+          8.2995,
+          7.169542,
+          7.643792,
+          7.433584,
+          7.544667,
+          7.243375,
+          7.055875,
+          7.612375,
+          7.725417,
+          7.606417,
+          8.167292,
+          7.540041,
+          7.350041,
+          7.54975
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          2572288,
+          2572288,
+          2572288,
+          2572288,
+          2572288
+        ]
+      },
+      "median_ms": {
+        "puzzle": 7.544667
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 2572288
+      },
+      "measurement_batch": "main"
+    },
+    {
+      "comment_id": "19tyu9j1w0e8w",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tyu9j1w0e8w/",
+      "author": "_garden_gnome_",
+      "language": "Python",
+      "part_indication": "both parts indicated",
+      "id": "19tyu9j1w0e8w",
+      "status": "verified",
+      "notes": [],
+      "sources": [
+        {
+          "file": "19tyu9j1w0e8w--github_file-Day11.py",
+          "url": "https://raw.githubusercontent.com/mkern75/AdventOfCodePython/main/year2026/Day11.py",
+          "sha256": "f9029d5296237311e4f0e52d4adbfbbb3ece23007a851ed4090d8770513d3af6",
+          "nonblank_loc": "42"
+        }
+      ],
+      "loc": 42,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          35.752875,
+          35.913417,
+          35.826584,
+          36.139375,
+          35.76,
+          35.997833,
+          36.020375,
+          35.80575,
+          35.434125,
+          35.761417,
+          36.051083,
+          36.180458,
+          35.653375,
+          36.09225,
+          35.749416
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          18841600,
+          18825216,
+          18825216,
+          19021824,
+          18989056
+        ]
+      },
+      "median_ms": {
+        "puzzle": 35.826584
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 18841600
+      },
+      "measurement_batch": "main"
+    },
+    {
+      "comment_id": "19tyvpvp2b9r5",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tyvpvp2b9r5/",
+      "author": "DelightfulCodeWeasel",
+      "language": "C++",
+      "part_indication": "both parts indicated",
+      "id": "19tyvpvp2b9r5",
+      "status": "verified",
+      "notes": [
+        "Supply the expected input cursor and answer printer for the C++ solver"
+      ],
+      "sources": [
+        {
+          "file": "19tyvpvp2b9r5--paste-1.cpp",
+          "url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tyvpvp2b9r5/",
+          "sha256": "66fb9cc72df5ef39085c34134918a126fefd7bdc47b6ae021dd3397f69081fa9",
+          "nonblank_loc": "354"
+        }
+      ],
+      "loc": 354,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          3.92925,
+          3.986583,
+          4.114458,
+          3.90625,
+          3.901583
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          2211840,
+          2195456,
+          2211840
+        ]
+      },
+      "median_ms": {
+        "puzzle": 3.92925
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 2211840
+      },
+      "measurement_batch": "additional-recovery"
+    },
+    {
+      "comment_id": "19tyw2jkwxijl",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tyw2jkwxijl/",
+      "author": "theMachine0094",
+      "language": "Rust",
+      "part_indication": "both parts indicated",
+      "id": "19tyw2jkwxijl",
+      "status": "verified",
+      "notes": [
+        "Bind the published entry point to runtime input",
+        "Run the Rust Day 11 code after separating pasted Day 10 Odin code"
+      ],
+      "sources": [
+        {
+          "file": "19tyw2jkwxijl--paste-1.rs",
+          "url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tyw2jkwxijl/",
+          "sha256": "024435fdbb0c1bdcd9f85487476e1c2e9983dd1cc8d1843ccb478d19f64fc661",
+          "nonblank_loc": 284
+        }
+      ],
+      "loc": 284,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          5.950042,
+          6.444208,
+          6.384166,
+          6.344042,
+          6.571625,
+          6.496416,
+          5.982333,
+          6.00575,
+          6.695625,
+          6.540625,
+          6.598792,
+          6.115458,
+          6.428875,
+          6.8,
+          6.538583
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          9273344,
+          9273344,
+          9273344,
+          9273344,
+          9273344
+        ]
+      },
+      "median_ms": {
+        "puzzle": 6.444208
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 9273344
+      },
+      "measurement_batch": "main"
+    },
+    {
+      "comment_id": "19tywkivmot9d",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tywkivmot9d/",
+      "author": "ash30342",
+      "language": "Java",
+      "part_indication": "both parts indicated",
+      "id": "19tywkivmot9d",
+      "status": "verified",
+      "notes": [
+        "Use all three original Java source files in a local launcher"
+      ],
+      "sources": [
+        {
+          "file": "19tywkivmot9d--github_directory-Day11.java",
+          "url": "https://raw.githubusercontent.com/ash42/adventofcode/main/adventofcode2026/src/nl/michielgraat/adventofcode2026/day11/Day11.java",
+          "sha256": "d3b331ba612fde902c94e805ed01a1cec6665c3829559b1f4fc9699ebf3bf78a",
+          "nonblank_loc": "116"
+        },
+        {
+          "file": "19tywkivmot9d--github_directory-Computer.java",
+          "url": "https://raw.githubusercontent.com/ash42/adventofcode/main/adventofcode2026/src/nl/michielgraat/adventofcode2026/day11/Computer.java",
+          "sha256": "92867c2e9f73e174b86a9312cf2ba4282ace12fa1aa6e1d5367b06ab27e8134f",
+          "nonblank_loc": "49"
+        },
+        {
+          "file": "19tywkivmot9d--github_directory-Range.java",
+          "url": "https://raw.githubusercontent.com/ash42/adventofcode/main/adventofcode2026/src/nl/michielgraat/adventofcode2026/day11/Range.java",
+          "sha256": "bc6fe7d63a5eaf1f3a4ed82aaecc338c605968da7c9ec3f0b64c205077de360a",
+          "nonblank_loc": "49"
+        }
+      ],
+      "loc": 214,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          105.540625,
+          106.22075,
+          105.959959,
+          105.200916,
+          105.549541,
+          103.935333,
+          112.405958,
+          105.600708,
+          106.576834,
+          105.924,
+          105.331709,
+          106.9865,
+          106.275125,
+          105.042,
+          105.699875
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          112312320,
+          111525888,
+          115523584,
+          111755264,
+          111443968
+        ]
+      },
+      "median_ms": {
+        "puzzle": 105.699875
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 111755264
+      },
+      "measurement_batch": "main"
+    },
+    {
+      "comment_id": "19tyx1z8ax737",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tyx1z8ax737/",
+      "author": "TiCoinCoin",
+      "language": "Python",
+      "part_indication": "parts unlabeled",
+      "id": "19tyx1z8ax737",
+      "status": "verified",
+      "notes": [
+        "Bind the published Python solver to the shared input and two-answer output"
+      ],
+      "sources": [
+        {
+          "file": "19tyx1z8ax737--github_file-day_11.py",
+          "url": "https://raw.githubusercontent.com/PetitCoinCoin/advent-of-code/main/2026/day_11.py",
+          "sha256": "5bf4f7e745f62e0ed539f4d5d52ea8921a4ee0585d9a38671ea84816f31945b3",
+          "nonblank_loc": "101"
+        }
+      ],
+      "loc": 101,
+      "launches": 2,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          850.9862919999999,
+          832.289542,
+          831.0494160000001,
+          828.775751,
+          828.197083,
+          842.480875,
+          828.138042
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          79773696,
+          80166912,
+          80166912
+        ]
+      },
+      "median_ms": {
+        "puzzle": 831.0494160000001
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 80166912
+      },
+      "measurement_batch": "slow"
+    },
+    {
+      "comment_id": "19tyx25jpxeed",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tyx25jpxeed/",
+      "author": "dzecniv",
+      "language": "Common Lisp",
+      "part_indication": "both parts indicated",
+      "id": "19tyx25jpxeed",
+      "status": "incomplete source",
+      "notes": [],
+      "sources": [],
+      "loc": null,
+      "benchmark_diagnosis": "The available source leaves Part 2 unimplemented",
+      "recovery_blocker": "The available source leaves Part 2 unimplemented"
+    },
+    {
+      "comment_id": "19tyxgm1dr3mt",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tyxgm1dr3mt/",
+      "author": "jwezorek",
+      "language": "C++",
+      "part_indication": "both parts indicated",
+      "id": "19tyxgm1dr3mt",
+      "status": "verified",
+      "notes": [
+        "Use the original C++ utility library and Boost.Interval Container Library"
+      ],
+      "sources": [
+        {
+          "file": "19tyxgm1dr3mt--github_file-day_11.cpp",
+          "url": "https://raw.githubusercontent.com/jwezorek/advent_of_code/main/src/2026/day_11.cpp",
+          "sha256": "09c3afe640c0a759ca1d54f2c7cbf1bcac0fbbe2e5c8b18272c7d6e757c4d0b1",
+          "nonblank_loc": "109"
+        }
+      ],
+      "loc": 109,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          143.213542,
+          142.427209,
+          142.2525,
+          147.03325,
+          147.347417,
+          147.162041,
+          148.53975,
+          142.806875,
+          147.186542,
+          147.378375,
+          147.770583,
+          142.473917,
+          146.9115,
+          147.513333,
+          142.712459
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          28229632,
+          28229632,
+          28246016,
+          28246016,
+          28246016
+        ]
+      },
+      "median_ms": {
+        "puzzle": 147.03325
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 28246016
+      },
+      "measurement_batch": "last-recovery"
+    },
+    {
+      "comment_id": "19tyxq6ol5nog",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tyxq6ol5nog/",
+      "author": "hrunt",
+      "language": "Python",
+      "part_indication": "both parts indicated",
+      "id": "19tyxq6ol5nog",
+      "status": "verified",
+      "notes": [
+        "Bind the published Python solver to the shared input and two-answer output"
+      ],
+      "sources": [
+        {
+          "file": "19tyxq6ol5nog--paste-1.py",
+          "url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tyxq6ol5nog/",
+          "sha256": "d5c8bc383f061ea39ed168e2f14fcffa92448541026b10bee5603f6a018bb82b",
+          "nonblank_loc": "80"
+        }
+      ],
+      "loc": 80,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          361.3785,
+          362.279542,
+          361.473417,
+          361.548333,
+          361.141708,
+          360.046958,
+          359.6005
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          64815104,
+          64995328,
+          64995328
+        ]
+      },
+      "median_ms": {
+        "puzzle": 361.3785
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 64995328
+      },
+      "measurement_batch": "slow"
+    },
+    {
+      "comment_id": "19tyxvpbaqgir",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tyxvpbaqgir/",
+      "author": "hextree",
+      "language": "Python",
+      "part_indication": "both parts indicated",
+      "id": "19tyxvpbaqgir",
+      "status": "verified",
+      "notes": [],
+      "sources": [
+        {
+          "file": "19tyxvpbaqgir--gist-aoc26_11.py",
+          "url": "https://gist.githubusercontent.com/HexTree/0ef74b329cb6ab9ef0e17d176a41cc36/raw/3876a4809c86419cb0e6dad764025b5744a405f4/aoc26_11.py",
+          "sha256": "6990a30165fa3ad51b421cf78f0547945ebc6f213a500e1f3a4dfefce375d58e",
+          "nonblank_loc": "60"
+        }
+      ],
+      "loc": 60,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          44.702583,
+          43.431333,
+          43.771666,
+          43.803,
+          43.957333,
+          43.675,
+          43.707459,
+          43.407833,
+          44.19,
+          43.977042,
+          43.558333,
+          43.510375,
+          43.943208,
+          44.352042,
+          43.916
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          15089664,
+          15187968,
+          14991360,
+          15089664,
+          15007744
+        ]
+      },
+      "median_ms": {
+        "puzzle": 43.803
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 15089664
+      },
+      "measurement_batch": "main"
+    },
+    {
+      "comment_id": "19tyxx8g3sxlv",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tyxx8g3sxlv/",
+      "author": "Withered_Flower__",
+      "language": "C#",
+      "part_indication": "both parts indicated",
+      "id": "19tyxx8g3sxlv",
+      "status": "mixed-language source",
+      "notes": [],
+      "sources": [],
+      "loc": null,
+      "benchmark_diagnosis": "Part 1 executes embedded Python and Part 2 uses C#",
+      "recovery_blocker": "Part 1 executes embedded Python and Part 2 uses C#"
+    },
+    {
+      "comment_id": "19tz093zxb21x",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tz093zxb21x/",
+      "author": "tcbrindle",
+      "language": "C++",
+      "part_indication": "both parts indicated",
+      "id": "19tz093zxb21x",
+      "status": "verified",
+      "notes": [
+        "Build the C++ submission against its original Flux and unordered_dense utilities"
+      ],
+      "sources": [
+        {
+          "file": "19tz093zxb21x--github_file-main.cpp",
+          "url": "https://raw.githubusercontent.com/tcbrindle/advent_of_code_2026/main/dec11/main.cpp",
+          "sha256": "c3262488970106aafa7dd1c5ecafa4c4a62abe190c3a98343daf66b8ac9cc5f2",
+          "nonblank_loc": "146"
+        }
+      ],
+      "loc": 146,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          24.784417,
+          24.97875,
+          24.958541,
+          24.873958,
+          24.872417,
+          24.993542,
+          25.778792,
+          24.642042,
+          24.564333,
+          24.782291,
+          24.663917,
+          24.880375,
+          25.142041,
+          24.775334,
+          24.933666
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          13287424,
+          13303808,
+          13303808,
+          13303808,
+          13303808
+        ]
+      },
+      "median_ms": {
+        "puzzle": 24.873958
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 13303808
+      },
+      "measurement_batch": "main"
+    },
+    {
+      "comment_id": "19tz0whktr7l1",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tz0whktr7l1/",
+      "author": "crumpis",
+      "language": "Python",
+      "part_indication": "both parts indicated",
+      "id": "19tz0whktr7l1",
+      "status": "verified",
+      "notes": [],
+      "sources": [
+        {
+          "file": "19tz0whktr7l1--paste-1.py",
+          "url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tz0whktr7l1/",
+          "sha256": "505eedfe993fcc55c8039f527b07cadd0e154692d221c6c54279ded7e4e7cf87",
+          "nonblank_loc": "93"
+        }
+      ],
+      "loc": 93,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          413.800042,
+          410.312959,
+          411.919833,
+          411.250667,
+          411.620333,
+          410.744291,
+          409.683083
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          66142208,
+          66076672,
+          66093056
+        ]
+      },
+      "median_ms": {
+        "puzzle": 411.250667
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 66093056
+      },
+      "measurement_batch": "slow"
+    },
+    {
+      "comment_id": "19tz101wfpyxw",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tz101wfpyxw/",
+      "author": "LtHummus",
+      "language": "Go",
+      "part_indication": "only part 2 indicated",
+      "id": "19tz101wfpyxw",
+      "status": "verified",
+      "notes": [
+        "Replace compile-time embeds with a runtime file read"
+      ],
+      "sources": [
+        {
+          "file": "19tz101wfpyxw--paste-1.go",
+          "url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tz101wfpyxw/",
+          "sha256": "ad31004fcbec942aafa62e7d492fca284e32db1f888439b9273044e13b5eb2f8",
+          "nonblank_loc": "174"
+        }
+      ],
+      "loc": 174,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          28.95225,
+          28.184917,
+          26.722083,
+          28.805375,
+          27.941792,
+          27.943417,
+          28.21775,
+          27.534125,
+          28.404708,
+          28.143625,
+          27.514083,
+          28.734,
+          28.17625,
+          28.7985,
+          27.817
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          23789568,
+          21807104,
+          25214976,
+          21987328,
+          22020096
+        ]
+      },
+      "median_ms": {
+        "puzzle": 28.17625
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 22020096
+      },
+      "measurement_batch": "day11-coverage-wavea",
+      "previous_status": "build failed",
+      "adaptation": "driver or build"
+    },
+    {
+      "comment_id": "19tz1yqbyjkf7",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tz1yqbyjkf7/",
+      "author": "tymscar",
+      "language": "Racket",
+      "part_indication": "both parts indicated",
+      "id": "19tz1yqbyjkf7",
+      "status": "verified",
+      "notes": [
+        "Use the staged Racket standard library"
+      ],
+      "sources": [
+        {
+          "file": "19tz1yqbyjkf7--github_raw-part1.rkt",
+          "url": "https://raw.githubusercontent.com/tymscar/Advent-Of-Code/refs/heads/master/2026/racket/src/day11/part1.rkt",
+          "sha256": "cdf56fde30d52a438fdd8c3e8575e66c493f0deb5d33393c104d34bdc0aba492",
+          "nonblank_loc": "34"
+        },
+        {
+          "file": "19tz1yqbyjkf7--github_raw-part2.rkt",
+          "url": "https://raw.githubusercontent.com/tymscar/Advent-Of-Code/refs/heads/master/2026/racket/src/day11/part2.rkt",
+          "sha256": "a0803c82b071732f329e4ee836eb3f924c72b4fc3757506bcd06dd629d1ba87d",
+          "nonblank_loc": "57"
+        }
+      ],
+      "loc": 91,
+      "launches": 2,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "samples_ms": {
+        "puzzle": [
+          575.968125,
+          572.755,
+          573.9775,
+          574.684209,
+          580.9229580000001,
+          570.3762079999999,
+          575.580958
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          161382400,
+          161529856,
+          161726464
+        ]
+      },
+      "median_ms": {
+        "puzzle": 574.684209
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 161529856
+      },
+      "measurement_batch": "slow"
+    },
+    {
+      "comment_id": "19tz3hdxdpfky",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tz3hdxdpfky/",
+      "author": "azzal07",
+      "language": "awk",
+      "part_indication": "parts unlabeled",
+      "id": "19tz3hdxdpfky",
+      "status": "verified",
+      "notes": [],
+      "sources": [
+        {
+          "file": "19tz3hdxdpfky--inline-1.awk",
+          "url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tz3hdxdpfky/",
+          "sha256": "96b30f2eaaeb1c63e517d0ae44d12ca5046babf0941742f4cc0e35c906278f63",
+          "nonblank_loc": "5"
+        }
+      ],
+      "loc": 5,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          35.909959,
+          36.29275,
+          35.741833,
+          35.725166,
+          36.174791,
+          35.597291,
+          35.9475,
+          35.572458,
+          35.991542,
+          35.94825,
+          36.034583,
+          35.937417,
+          35.745125,
+          35.711667,
+          36.022125
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          1425408,
+          1425408,
+          1425408,
+          1425408,
+          1425408
+        ]
+      },
+      "median_ms": {
+        "puzzle": 35.937417
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 1425408
+      },
+      "measurement_batch": "main"
+    },
+    {
+      "comment_id": "19tz3v9w9b95w",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tz3v9w9b95w/",
+      "author": "xiety666",
+      "language": "C#",
+      "part_indication": "parts unlabeled",
+      "id": "19tz3v9w9b95w",
+      "status": "verified",
+      "notes": [
+        "Bind the posted generated regex to the original C# command record and call both methods"
+      ],
+      "sources": [
+        {
+          "file": "19tz3v9w9b95w--github_file-Problem11.cs",
+          "url": "https://raw.githubusercontent.com/xiety/AdventOfCode/main/2026/10/Problem11/Problem11.cs",
+          "sha256": "07bf928c0e56d3c51cf072e15d716bd6e6d7013bddaa7e370060e1faa2a31e86",
+          "nonblank_loc": "82"
+        }
+      ],
+      "loc": 82,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          238.586042,
+          239.628709,
+          240.857292,
+          243.25075,
+          237.61975
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          73220096,
+          64978944,
+          73154560
+        ]
+      },
+      "median_ms": {
+        "puzzle": 239.628709
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 73154560
+      },
+      "measurement_batch": "additional-recovery"
+    },
+    {
+      "comment_id": "19tz52zlpvrxc",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tz52zlpvrxc/",
+      "author": "koosman",
+      "language": "Python",
+      "part_indication": "parts unlabeled",
+      "id": "19tz52zlpvrxc",
+      "status": "verified part 2 only",
+      "notes": [],
+      "sources": [
+        {
+          "file": "19tz52zlpvrxc--paste-1.py",
+          "url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tz52zlpvrxc/",
+          "sha256": "555ec143263846e6986c90f802cd51679475db5906b28d56f229e5520d651da0",
+          "nonblank_loc": "63"
+        }
+      ],
+      "loc": 63,
+      "recovery_blocker": "Only Part 2 verified"
+    },
+    {
+      "comment_id": "19tz6w7jf7n6o",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tz6w7jf7n6o/",
+      "author": "RookBe",
+      "language": "Rust",
+      "part_indication": "both parts indicated",
+      "id": "19tz6w7jf7n6o",
+      "status": "verified",
+      "notes": [
+        "Connect the archived Rust functions to the shared fixture"
+      ],
+      "sources": [
+        {
+          "file": "19tz6w7jf7n6o--github_file-day_11.rs",
+          "url": "https://raw.githubusercontent.com/NickyMeuleman/scrapyard/main/advent_of_code/2026/solutions/src/day_11.rs",
+          "sha256": "9611de804c9024e3d3503502faeed34bb0bd44968f8b6aa653eb42d6c6a548af",
+          "nonblank_loc": "205"
+        }
+      ],
+      "loc": 205,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          9.474958,
+          9.22175,
+          9.196375,
+          9.205833,
+          9.16725,
+          9.875125,
+          9.645292,
+          9.513542,
+          9.182542,
+          9.659042,
+          9.471417,
+          10.146625,
+          9.478709,
+          9.132625,
+          9.656167
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          10698752,
+          10715136,
+          10698752,
+          10715136,
+          10731520
+        ]
+      },
+      "median_ms": {
+        "puzzle": 9.474958
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 10715136
+      },
+      "measurement_batch": "main"
+    },
+    {
+      "comment_id": "19tz92915lyqs",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tz92915lyqs/",
+      "author": "musifter",
+      "language": "dc",
+      "part_indication": "only part 1 indicated",
+      "id": "19tz92915lyqs",
+      "status": "answers differ",
+      "notes": [],
+      "sources": [],
+      "loc": null,
+      "recovery_blocker": "Answer check failed"
+    },
+    {
+      "comment_id": "19tz9y9nnmsde",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tz9y9nnmsde/",
+      "author": "biggy-smith",
+      "language": "C++",
+      "part_indication": "both parts indicated",
+      "id": "19tz9y9nnmsde",
+      "status": "verified",
+      "notes": [
+        "Use the posted C++ solvers once with portable field scanning"
+      ],
+      "sources": [
+        {
+          "file": "19tz9y9nnmsde--github_file-day11.cpp",
+          "url": "https://raw.githubusercontent.com/biggysmith/advent_of_code_2026/master/src/day11/day11.cpp",
+          "sha256": "057985c80f3eee47b844896fd3a129594dd10750c7b08be34c74160fe8b16046",
+          "nonblank_loc": "134"
+        }
+      ],
+      "loc": 134,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          4.094959,
+          4.122167,
+          3.878333,
+          4.199916,
+          4.414875,
+          4.427958,
+          3.934375,
+          4.444875,
+          4.436833,
+          4.043084,
+          4.078916,
+          4.369084,
+          4.21925,
+          3.945458,
+          4.015125
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          1818624,
+          1818624,
+          1818624,
+          1802240,
+          1802240
+        ]
+      },
+      "median_ms": {
+        "puzzle": 4.122167
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 1818624
+      },
+      "measurement_batch": "main"
+    },
+    {
+      "comment_id": "19tzawchsjztx",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tzawchsjztx/",
+      "author": "GrouchyWebDev",
+      "language": "Elixir",
+      "part_indication": "both parts indicated",
+      "id": "19tzawchsjztx",
+      "status": "verified",
+      "notes": [
+        "Use OTP and call the original Elixir methods with the local file"
+      ],
+      "sources": [
+        {
+          "file": "19tzawchsjztx--github_file-day11.ex",
+          "url": "https://raw.githubusercontent.com/Hyftar/Hyftar-AoC/main/lib/hyftar_aoc/solutions/y26/day11.ex",
+          "sha256": "3fae3502cc2aead574e4c32f44a2e09a288dfa8238ddae9891b11b7289baf226",
+          "nonblank_loc": "97"
+        }
+      ],
+      "loc": 97,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          264.083333,
+          265.079042,
+          265.645417,
+          263.798209,
+          264.144875
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          73252864,
+          72712192,
+          71991296
+        ]
+      },
+      "median_ms": {
+        "puzzle": 264.144875
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 72712192
+      },
+      "measurement_batch": "additional-recovery"
+    },
+    {
+      "comment_id": "19tzcqtntxzqb",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tzcqtntxzqb/",
+      "author": "CowImaginary3155",
+      "language": "Scheme",
+      "part_indication": "only part 2 indicated",
+      "id": "19tzcqtntxzqb",
+      "status": "runtime error",
+      "notes": [],
+      "sources": [],
+      "loc": null,
+      "recovery_blocker": "Runtime or input setup failed"
+    },
+    {
+      "comment_id": "19tzf8mq6ht7o",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tzf8mq6ht7o/",
+      "author": "WesternNicator",
+      "language": "Anathame",
+      "part_indication": "parts unlabeled",
+      "id": "19tzf8mq6ht7o",
+      "status": "no local runner",
+      "notes": [],
+      "sources": [],
+      "loc": null,
+      "recovery_blocker": "No working local runner"
+    },
+    {
+      "comment_id": "19tzhxps4wm5e",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tzhxps4wm5e/",
+      "author": "Morphon",
+      "language": "Odin",
+      "part_indication": "both parts indicated",
+      "id": "19tzhxps4wm5e",
+      "status": "verified",
+      "notes": [
+        "Use the original Odin solver with the local input driver"
+      ],
+      "sources": [
+        {
+          "file": "19tzhxps4wm5e--paste-1.odin",
+          "url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tzhxps4wm5e/",
+          "sha256": "9e2208fd9cc95e04d7c64521d8e26624e77f5c8471d48ca22ee0f30ab65dd3d9",
+          "nonblank_loc": "156"
+        }
+      ],
+      "loc": 156,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          10.999041,
+          10.935125,
+          10.520583,
+          10.829375,
+          11.05225,
+          11.159583,
+          11.078583,
+          11.256292,
+          10.5075,
+          11.024667,
+          11.035083,
+          11.360375,
+          11.166709,
+          11.320041,
+          10.977375
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          8650752,
+          8650752,
+          8650752,
+          8650752,
+          8634368
+        ]
+      },
+      "median_ms": {
+        "puzzle": 11.035083
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 8650752
+      },
+      "measurement_batch": "main"
+    },
+    {
+      "comment_id": "19tzimpwmfkmc",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tzimpwmfkmc/",
+      "author": "janek37",
+      "language": "Rust",
+      "part_indication": "parts unlabeled",
+      "id": "19tzimpwmfkmc",
+      "status": "verified",
+      "notes": [],
+      "sources": [
+        {
+          "file": "19tzimpwmfkmc--github_file-day11.rs",
+          "url": "https://raw.githubusercontent.com/janek37/advent-of-code/main/2026/day11.rs",
+          "sha256": "8dba5af93435fa76e7981fbb148e5a1baf4f423b4fd2c0e6790711155adcd132",
+          "nonblank_loc": "189"
+        }
+      ],
+      "loc": 189,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          3.466041,
+          3.471834,
+          3.494166,
+          3.493209,
+          3.526708,
+          3.501041,
+          3.528834,
+          3.508083,
+          3.476333,
+          3.477959,
+          3.47225,
+          3.461208,
+          3.693667,
+          3.477125,
+          3.436,
+          3.449875,
+          3.74875,
+          3.459875,
+          3.476416,
+          3.452833,
+          3.487291,
+          3.491584,
+          3.47025,
+          3.465292,
+          3.512083,
+          3.441584,
+          3.468292,
+          3.439083,
+          3.482458,
+          3.571625,
+          3.456167,
+          3.432167,
+          3.467125,
+          3.464875,
+          3.585083,
+          3.450625,
+          3.568292,
+          3.615,
+          3.466542,
+          3.410333,
+          3.447834,
+          3.480458,
+          3.458417,
+          3.470333,
+          3.470625,
+          3.4575,
+          3.467042,
+          3.455584,
+          3.470791,
+          3.501625,
+          3.4865,
+          3.416958,
+          3.486375,
+          3.470292,
+          3.493083,
+          3.442125,
+          3.469541,
+          3.432792,
+          3.4415,
+          3.54075,
+          3.427625,
+          3.420333,
+          3.457167,
+          3.459541,
+          3.42775,
+          3.460333,
+          3.464083,
+          3.486833,
+          3.4475,
+          3.432334,
+          3.503834,
+          3.465792,
+          3.415417,
+          3.431042,
+          3.527333,
+          3.477334,
+          3.433208,
+          3.737167,
+          3.468042,
+          3.548791,
+          3.439625,
+          3.46075,
+          3.433417,
+          3.490792,
+          3.457208,
+          3.459667,
+          3.471458,
+          3.41325,
+          3.894458,
+          4.213334,
+          3.488583,
+          3.507667,
+          3.483875,
+          3.480209,
+          3.475167,
+          3.507,
+          3.483125,
+          3.437083,
+          3.436083,
+          3.494625,
+          3.469458,
+          3.427959,
+          3.482708,
+          3.44475,
+          3.468334,
+          3.516,
+          3.517958,
+          3.460792,
+          3.480208,
+          3.463042,
+          3.472166,
+          3.694708,
+          3.508625,
+          3.4645,
+          3.42475,
+          3.442833,
+          3.53725,
+          3.460458,
+          3.44525,
+          3.424334,
+          3.402417,
+          3.461334,
+          3.462125,
+          3.516375,
+          3.521375,
+          3.475166,
+          3.451375,
+          3.45275,
+          3.449541,
+          3.748625,
+          3.464542,
+          3.424917,
+          3.497125,
+          3.752125,
+          3.477084,
+          3.508334,
+          3.454417,
+          3.471083,
+          3.424917,
+          3.477792,
+          3.476833,
+          3.427,
+          3.487292,
+          3.472958,
+          3.677667,
+          3.501125,
+          3.440208,
+          3.459709,
+          3.489708,
+          3.479625,
+          3.471375
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          3358720,
+          3358720,
+          3342336,
+          3358720,
+          3342336,
+          3358720,
+          3358720,
+          3358720,
+          3358720,
+          3342336,
+          3342336
+        ]
+      },
+      "median_ms": {
+        "puzzle": 3.470292
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 3358720
+      },
+      "measurement_batch": "finalists"
+    },
+    {
+      "comment_id": "19tzj3u162141",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tzj3u162141/",
+      "author": "olamberti",
+      "language": "Python",
+      "part_indication": "both parts indicated",
+      "id": "19tzj3u162141",
+      "status": "verified",
+      "notes": [],
+      "sources": [
+        {
+          "file": "19tzj3u162141--inline-1.py",
+          "url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tzj3u162141/",
+          "sha256": "fb94abb82ccfcbbfcf75f1d955cbf1dd8ebdf275156039ee57b6a039debdc660",
+          "nonblank_loc": "20"
+        }
+      ],
+      "loc": 20,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          30.921292,
+          30.147291,
+          30.444416,
+          30.784791,
+          30.744084,
+          30.802875,
+          32.172208,
+          30.877916,
+          30.921417,
+          31.811208,
+          30.844625,
+          31.375417,
+          30.313583,
+          30.840042,
+          31.0815
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          14680064,
+          14712832,
+          14499840,
+          14696448,
+          14532608
+        ]
+      },
+      "median_ms": {
+        "puzzle": 30.844625
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 14680064
+      },
+      "measurement_batch": "main"
+    },
+    {
+      "comment_id": "19tzjngnwqihs",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tzjngnwqihs/",
+      "author": "incertia",
+      "language": "Lean 4",
+      "part_indication": "parts unlabeled",
+      "id": "19tzjngnwqihs",
+      "status": "verified",
+      "notes": [
+        "Run both Lean functions with a local main"
+      ],
+      "sources": [
+        {
+          "file": "19tzjngnwqihs--github_file-P11.lean",
+          "url": "https://raw.githubusercontent.com/incertia/aoc-2026/main/AOC/P11.lean",
+          "sha256": "3b64904ea84830b36f1307d6f40599483e67c8be9ea9deab79639e47b9e15e4d",
+          "nonblank_loc": "176"
+        }
+      ],
+      "loc": 176,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          336.260958,
+          297.092583,
+          296.68
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          389464064,
+          389414912,
+          390299648
+        ]
+      },
+      "median_ms": {
+        "puzzle": 297.092583
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 389464064
+      },
+      "measurement_batch": "extended"
+    },
+    {
+      "comment_id": "19tzjoxva4lk5",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tzjoxva4lk5/",
+      "author": "rrutkows",
+      "language": "Python",
+      "part_indication": "parts unlabeled",
+      "id": "19tzjoxva4lk5",
+      "status": "verified",
+      "notes": [
+        "Bind the published Python solver to the shared input and two-answer output"
+      ],
+      "sources": [
+        {
+          "file": "19tzjoxva4lk5--github_file-d11.py",
+          "url": "https://raw.githubusercontent.com/rrutkows/aoc_py/main/2026/d11.py",
+          "sha256": "7604b5fe69d081a6ae6974eb291cbd85560309cc0a914c4b8a633a69222855a5",
+          "nonblank_loc": "59"
+        }
+      ],
+      "loc": 59,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          32.298584,
+          32.450958,
+          32.185125,
+          31.652708,
+          32.068625,
+          31.846875,
+          31.761125,
+          31.976625,
+          31.727459,
+          31.818875,
+          35.853958,
+          32.343833,
+          32.729875,
+          32.044166,
+          32.238125
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          15630336,
+          15646720,
+          15630336,
+          15581184,
+          15826944
+        ]
+      },
+      "median_ms": {
+        "puzzle": 32.068625
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 15630336
+      },
+      "measurement_batch": "main"
+    },
+    {
+      "comment_id": "19tzjtfmhx0yq",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tzjtfmhx0yq/",
+      "author": "Gabba333",
+      "language": "C#",
+      "part_indication": "parts unlabeled",
+      "id": "19tzjtfmhx0yq",
+      "status": "verified",
+      "notes": [
+        "Build as a .NET console program with standard global imports",
+        "Use a console entry point for the puzzle file"
+      ],
+      "sources": [
+        {
+          "file": "19tzjtfmhx0yq--github_file-Program.cs",
+          "url": "https://raw.githubusercontent.com/TrueNorthIT/AdventOfCode/christian-waters/2026/day11/Program.cs",
+          "sha256": "5c2d4a4a11da15bb4e16ba12238e8267dd66042c007c6c3b31f2308dfa9fea4f",
+          "nonblank_loc": "74"
+        }
+      ],
+      "loc": 74,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          176.66425,
+          178.727125,
+          181.783,
+          179.620541,
+          178.430375,
+          180.049792,
+          178.275083,
+          178.514458,
+          179.271208,
+          178.169875,
+          177.365458,
+          177.706291,
+          177.659292,
+          177.305875,
+          177.82125
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          65404928,
+          64520192,
+          65404928,
+          64880640,
+          65437696
+        ]
+      },
+      "median_ms": {
+        "puzzle": 178.275083
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 65404928
+      },
+      "measurement_batch": "day11-coverage-wavea",
+      "previous_status": "verified part 1 only",
+      "adaptation": "driver or build"
+    },
+    {
+      "comment_id": "19tzktpv7n1ut",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tzktpv7n1ut/",
+      "author": "pddshk",
+      "language": "Julia",
+      "part_indication": "both parts indicated",
+      "id": "19tzktpv7n1ut",
+      "status": "verified",
+      "notes": [
+        "Repair the strict less-than interval split to put the threshold in the unchanged range",
+        "Use the second Julia listing with its local input file"
+      ],
+      "sources": [
+        {
+          "file": "19tzktpv7n1ut--github_file-main-a98487db.jl",
+          "url": "https://raw.githubusercontent.com/pddshk/advent-of-code/bbe2508c593e92fb07d6f52eca141e0fce64ab30/2026/Day11/main.jl",
+          "sha256": "a98487db3b9b01e48b9c05746edd07fdb976dff4a69c7c89d9981b9f97c55381",
+          "nonblank_loc": "114"
+        }
+      ],
+      "loc": 114,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          830.910458,
+          834.651541,
+          832.471666
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          327090176,
+          327041024,
+          330334208
+        ]
+      },
+      "median_ms": {
+        "puzzle": 832.471666
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 327090176
+      },
+      "measurement_batch": "day11-coverage-waveb-r3",
+      "previous_status": "answers differ",
+      "adaptation": "logic repair"
+    },
+    {
+      "comment_id": "19tzl928pk17o",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tzl928pk17o/",
+      "author": "EverybodyLovesChaka",
+      "language": "Python",
+      "part_indication": "no source",
+      "id": "19tzl928pk17o",
+      "status": "source unavailable",
+      "notes": [],
+      "sources": [],
+      "loc": null,
+      "recovery_blocker": "Original source unavailable"
+    },
+    {
+      "comment_id": "19tzllbj1jb4z",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tzllbj1jb4z/",
+      "author": "onrustigescheikundig",
+      "language": "Scheme",
+      "part_indication": "both parts indicated",
+      "id": "19tzllbj1jb4z",
+      "status": "verified",
+      "notes": [
+        "Use the project’s Chez Scheme modules and run both parts"
+      ],
+      "sources": [
+        {
+          "file": "19tzllbj1jb4z--other_forge-day11.sls",
+          "url": "https://gitlab.com/erickalkman/aoc2026/-/raw/main/day11.sls",
+          "sha256": "a47888fd88601f660635a523ea15be3239c8ddd4966be0f49525c7d6aeeef730",
+          "nonblank_loc": "163"
+        }
+      ],
+      "loc": 163,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          240.530125,
+          239.924542,
+          242.310667,
+          251.668167,
+          240.982375,
+          240.1955,
+          240.462667,
+          240.259167,
+          239.731167,
+          240.049917,
+          240.642083,
+          240.566166,
+          239.703375,
+          239.61975,
+          240.737041
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          52264960,
+          52232192,
+          52215808,
+          52232192,
+          52264960
+        ]
+      },
+      "median_ms": {
+        "puzzle": 240.462667
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 52232192
+      },
+      "measurement_batch": "day11-coverage-wavea",
+      "previous_status": "runtime error",
+      "adaptation": "driver or build"
+    },
+    {
+      "comment_id": "19tzps2uf2ech",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tzps2uf2ech/",
+      "author": "jinschoi",
+      "language": "Rust",
+      "part_indication": "both parts indicated",
+      "id": "19tzps2uf2ech",
+      "status": "verified",
+      "notes": [
+        "Bind the published entry point to runtime input"
+      ],
+      "sources": [
+        {
+          "file": "19tzps2uf2ech--paste-1.rs",
+          "url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tzps2uf2ech/",
+          "sha256": "259e0e65c86b08f3c34afcda4551fbaa170a76bf42dd7be6b348dc700db649cf",
+          "nonblank_loc": "71"
+        },
+        {
+          "file": "19tzps2uf2ech--paste-2.rs",
+          "url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tzps2uf2ech/",
+          "sha256": "01a40f58f228881969638fa235fa4b9fcff6126d4ed94ec2bdea58c324daad5f",
+          "nonblank_loc": "119"
+        }
+      ],
+      "loc": 190,
+      "launches": 2,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "samples_ms": {
+        "puzzle": [
+          15.638042,
+          16.828083,
+          15.286125,
+          15.804708000000002,
+          15.437917,
+          15.363124000000001,
+          15.682208,
+          15.824582,
+          15.770833,
+          15.517457,
+          15.861000999999998,
+          16.432583,
+          15.773458999999999,
+          15.889416999999998,
+          16.179000000000002
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          11452416,
+          11354112,
+          11386880,
+          11370496,
+          11403264
+        ]
+      },
+      "median_ms": {
+        "puzzle": 15.773458999999999
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 11386880
+      },
+      "measurement_batch": "main"
+    },
+    {
+      "comment_id": "supplemental-elle",
+      "post_url": "https://github.com/acquitelol/aoc2026/blob/123974e565827e2759291fcc88072d82e5a345a6/solutions/day11/solution.le",
+      "author": "acquitelol",
+      "language": "Elle",
+      "part_indication": "both parts indicated",
+      "id": "supplemental-elle",
+      "status": "verified",
+      "notes": [
+        "Run the published Elle code with QBE and the runtime file input driver"
+      ],
+      "sources": [
+        {
+          "file": "supplemental-elle--solution.le",
+          "url": "https://github.com/acquitelol/aoc2026/blob/123974e565827e2759291fcc88072d82e5a345a6/solutions/day11/solution.le",
+          "sha256": "880db6589ed62f5e703a8bd3bcf3fd5038686ce04883cf123c410a78fdd61f08",
+          "nonblank_loc": "58"
+        }
+      ],
+      "loc": 58,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          6.895625,
+          6.922875,
+          6.687625,
+          6.6995,
+          7.011459,
+          6.386917,
+          6.854208,
+          6.348542,
+          6.533166,
+          6.303167,
+          6.862,
+          7.026292,
+          6.623792,
+          6.996584,
+          6.810042
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          3293184,
+          3293184,
+          3293184,
+          3293184,
+          3293184
+        ]
+      },
+      "median_ms": {
+        "puzzle": 6.810042
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 3293184
+      },
+      "supplemental": true,
+      "measurement_batch": "main"
+    },
+    {
+      "comment_id": "19tynmxz5tzxe",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tynmxz5tzxe/",
+      "author": "Lindi-CSO",
+      "language": "C#",
+      "part_indication": "both parts indicated",
+      "id": "19tynmxz5tzxe",
+      "status": "verified",
+      "notes": [
+        "Use a console entry point for the puzzle file"
+      ],
+      "sources": [
+        {
+          "file": "19tynmxz5tzxe--other_forge-Day11.cs",
+          "url": "https://git.creativesolutionsoffice.de/Buddhism8003/Advent-Of-Code/raw/branch/main/AoC_2026/Day11.cs",
+          "sha256": "9409f4c738770a9dbcaba09131cc8520828672e8910930400d0e72a5fefac1ce",
+          "nonblank_loc": "86"
+        }
+      ],
+      "loc": 86,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          257.673417,
+          258.424083,
+          257.5255,
+          303.337791,
+          250.516083,
+          297.452042,
+          297.771708
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          75776000,
+          80527360,
+          80429056
+        ]
+      },
+      "median_ms": {
+        "puzzle": 258.424083
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 80429056
+      },
+      "measurement_batch": "day11-coverage-waveb-r7",
+      "previous_status": "not timed",
+      "adaptation": "driver or build"
+    },
+    {
+      "comment_id": "19tzuwqc8igis",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tzuwqc8igis/",
+      "author": "ywgdana",
+      "language": "C",
+      "part_indication": "only part 1 indicated",
+      "id": "19tzuwqc8igis",
+      "status": "verified",
+      "notes": [
+        "Use the fixture path and fix the duplicate P1 output label"
+      ],
+      "sources": [
+        {
+          "file": "19tzuwqc8igis--github_file-day11.c",
+          "url": "https://raw.githubusercontent.com/DanaL/AdventOfCode/main/2026/day11.c",
+          "sha256": "904c508054b9bf6dd3c0465ee6c944da6464f82abeb98cbc4c21d9b63c9cd218",
+          "nonblank_loc": "219"
+        }
+      ],
+      "loc": 219,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          16.36725,
+          16.574416,
+          16.566375,
+          16.298333,
+          16.615833,
+          16.524584,
+          16.5375,
+          16.697833,
+          16.555083,
+          16.590083,
+          16.547916,
+          16.43075,
+          16.54075,
+          16.54525,
+          16.41
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          5881856,
+          5881856,
+          5881856,
+          5881856,
+          5881856
+        ]
+      },
+      "median_ms": {
+        "puzzle": 16.54525
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 5881856
+      },
+      "measurement_batch": "day11-coverage-wavea",
+      "previous_status": "not timed",
+      "adaptation": "driver or build"
+    },
+    {
+      "comment_id": "19u09bqr74sh0",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19u09bqr74sh0/",
+      "author": "tranjeroex",
+      "language": "Roc",
+      "part_indication": "both parts indicated",
+      "id": "19u09bqr74sh0",
+      "status": "verified",
+      "notes": [
+        "Call the posted functions with the local Roc stdin and stdout platform"
+      ],
+      "sources": [
+        {
+          "file": "19u09bqr74sh0--github_file-Day11.roc",
+          "url": "https://raw.githubusercontent.com/IgnacioGoldchluk/advent-of-code-2026/main/Solutions/Day11.roc",
+          "sha256": "dcf994e937e3fbe8e7001af54ed65fa7c3e77dca6a4b8aed282d8ec4c7dd0953",
+          "nonblank_loc": "128"
+        }
+      ],
+      "loc": 128,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          11.551625,
+          11.539167,
+          11.501667,
+          11.492875,
+          11.289542,
+          11.548667,
+          11.279917,
+          11.513583,
+          11.666,
+          11.443125,
+          11.5025,
+          11.625,
+          11.43475,
+          11.629458,
+          11.790708
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          17203200,
+          17055744,
+          17186816,
+          17055744,
+          17104896
+        ]
+      },
+      "median_ms": {
+        "puzzle": 11.513583
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 17104896
+      },
+      "measurement_batch": "day11-coverage-wavea",
+      "previous_status": "not timed",
+      "adaptation": "driver or build"
+    },
+    {
+      "author": "Andreasnl",
+      "language": "Uiua",
+      "part_indication": "parts unlabeled",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19u0d1s6jgf8g/",
+      "id": "19u0d1s6jgf8g",
+      "comment_id": "19u0d1s6jgf8g",
+      "sources": [],
+      "notes": [],
+      "status": "not timed",
+      "available_artifacts": [
+        "19u0d1s6jgf8g--inline-1.ua"
+      ],
+      "recovery_blocker": "Newly collected source awaits validation"
+    },
+    {
+      "comment_id": "19u0lmb77ogf9",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19u0lmb77ogf9/",
+      "author": "e_blake",
+      "language": "m4",
+      "part_indication": "both parts indicated",
+      "id": "19u0lmb77ogf9",
+      "status": "verified",
+      "notes": [
+        "Use the project m4 arithmetic and common includes"
+      ],
+      "sources": [
+        {
+          "file": "19u0lmb77ogf9--other_forge-day11.m4",
+          "url": "https://repo.or.cz/aoc_eblake.git/blob/152bac07c7fafa107bd73ff152b3e7cc2ae301ec:/2026/day11.m4",
+          "sha256": "02a1cba39158b0687d76002e6fb0c41cb64999a04f0fd56008edffa83b0fa19a",
+          "nonblank_loc": "80"
+        }
+      ],
+      "loc": 80,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          387.169375,
+          388.361459,
+          388.1115,
+          389.136958,
+          388.266542,
+          387.966709,
+          387.790875,
+          388.538834,
+          388.211833,
+          387.71575,
+          389.890167,
+          388.310959,
+          388.577167,
+          387.788666,
+          389.393
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          6717440,
+          6733824,
+          6733824,
+          6717440,
+          6733824
+        ]
+      },
+      "median_ms": {
+        "puzzle": 388.266542
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 6733824
+      },
+      "measurement_batch": "day11-coverage-wavea",
+      "previous_status": "not timed",
+      "adaptation": "driver or build"
+    },
+    {
+      "comment_id": "19u10o3xslu78",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19u10o3xslu78/",
+      "author": "cicadanator",
+      "language": "JavaScript",
+      "part_indication": "both parts indicated",
+      "id": "19u10o3xslu78",
+      "status": "verified",
+      "notes": [
+        "Call the exported runner on input lines"
+      ],
+      "sources": [
+        {
+          "file": "19u10o3xslu78--github_file-Day11.js",
+          "url": "https://raw.githubusercontent.com/BigBear0812/AdventOfCode/master/2026/Day11.js",
+          "sha256": "8fda4d90be11a3c636bf5d6b22946642640de571dba9ae2cbf49cf30d6e1fd4d",
+          "nonblank_loc": "236"
+        }
+      ],
+      "loc": 236,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          22742.123917,
+          22415.258083,
+          24247.369292,
+          24262.996125,
+          24164.114584,
+          22681.676083,
+          22438.277417,
+          24300.214958,
+          24018.13525,
+          24253.56,
+          24337.627958,
+          22561.954709,
+          22511.066875,
+          24090.235583,
+          24155.817375
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          173539328,
+          173768704,
+          171556864,
+          172064768,
+          173539328
+        ]
+      },
+      "median_ms": {
+        "puzzle": 24090.235583
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 173539328
+      },
+      "measurement_batch": "day11-coverage-wavea",
+      "previous_status": "not timed",
+      "adaptation": "driver or build"
+    },
+    {
+      "comment_id": "19u12qgs848io",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19u12qgs848io/",
+      "author": "LinAGKar",
+      "language": "Rust",
+      "part_indication": "both parts indicated",
+      "id": "19u12qgs848io",
+      "status": "verified",
+      "notes": [
+        "Invoke both functions with local input and omit internal clocks"
+      ],
+      "sources": [
+        {
+          "file": "19u12qgs848io--github_file-main.rs",
+          "url": "https://raw.githubusercontent.com/LinAGKar/advent-of-code-2026-rust/master/day11/src/main.rs",
+          "sha256": "463d1999ceae155cc95ca75a0d2d0907f1710ae300142c69e52afa8f6e81f4e2",
+          "nonblank_loc": "86"
+        }
+      ],
+      "loc": 86,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          12.659666,
+          12.520417,
+          12.479875,
+          12.870125,
+          12.972459,
+          12.7285,
+          12.762375,
+          13.045292,
+          12.874208,
+          12.785666,
+          12.787833,
+          12.774167,
+          12.228916,
+          12.761958,
+          12.721125
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          7471104,
+          7471104,
+          7454720,
+          7454720,
+          7471104
+        ]
+      },
+      "median_ms": {
+        "puzzle": 12.762375
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 7471104
+      },
+      "measurement_batch": "day11-coverage-wavea",
+      "previous_status": "not timed",
+      "adaptation": "driver or build"
+    },
+    {
+      "comment_id": "19u149flbmdcy",
+      "post_url": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19u149flbmdcy/",
+      "author": "Stano95",
+      "language": "Haskell",
+      "part_indication": "both parts indicated",
+      "id": "19u149flbmdcy",
+      "status": "verified",
+      "notes": [
+        "Supply a Haskell entry point and file path and unpack Sum",
+        "Omit the terminal newline"
+      ],
+      "sources": [
+        {
+          "file": "19u149flbmdcy--source_page-excerpt-5.txt",
+          "url": "https://stanosphere.github.io/aoc/2026/day-11/",
+          "sha256": "9241c2f862e2581002d2a02176ca35acc65fe2997aad402bc2eda4c046ed07c0",
+          "nonblank_loc": "124"
+        }
+      ],
+      "loc": 124,
+      "launches": 1,
+      "verified": {
+        "puzzle": [
+          19499804,
+          133737155209166
+        ],
+        "audit": [
+          3545,
+          40
+        ]
+      },
+      "reverse": false,
+      "samples_ms": {
+        "puzzle": [
+          229.878583,
+          230.010292,
+          230.207334,
+          230.131167,
+          229.731041,
+          230.098167,
+          230.032834,
+          229.8715,
+          229.7395,
+          230.121708,
+          229.953958,
+          229.992666,
+          230.013125,
+          230.084875,
+          230.051833
+        ]
+      },
+      "peak_rss_samples_bytes": {
+        "puzzle": [
+          64602112,
+          64602112,
+          64602112,
+          64602112,
+          64602112
+        ]
+      },
+      "median_ms": {
+        "puzzle": 230.013125
+      },
+      "median_peak_rss_bytes": {
+        "puzzle": 64602112
+      },
+      "measurement_batch": "day11-coverage-wavea",
+      "previous_status": "not timed",
+      "adaptation": "driver or build"
+    }
+  ],
+  "measurement_batches": {
+    "main": {
+      "rounds": 15,
+      "memory_rounds": 5,
+      "warmups": 2,
+      "time_ratio_method": "ratio_of_medians",
+      "samples_ms": [
+        3.263166,
+        3.305417,
+        3.280917,
+        3.1365,
+        3.116291,
+        3.136916,
+        3.271167,
+        3.560792,
+        3.422084,
+        2.7175,
+        3.097208,
+        3.17125,
+        3.217875,
+        3.24375,
+        3.383625
+      ],
+      "peak_rss_samples_bytes": [
+        1736704,
+        1736704,
+        1736704,
+        1736704,
+        1736704
+      ]
+    },
+    "slow": {
+      "rounds": 7,
+      "memory_rounds": 3,
+      "warmups": 1,
+      "time_ratio_method": "ratio_of_medians",
+      "samples_ms": [
+        3.272875,
+        3.496541,
+        3.124292,
+        3.212167,
+        3.216334,
+        3.16475,
+        3.429542
+      ],
+      "peak_rss_samples_bytes": [
+        1736704,
+        1736704,
+        1736704
+      ]
+    },
+    "extended": {
+      "rounds": 3,
+      "memory_rounds": 3,
+      "warmups": 0,
+      "time_ratio_method": "ratio_of_medians",
+      "samples_ms": [
+        3.239334,
+        3.231417,
+        3.278792
+      ],
+      "peak_rss_samples_bytes": [
+        1736704,
+        1736704,
+        1736704
+      ]
+    },
+    "last-recovery": {
+      "rounds": 15,
+      "memory_rounds": 5,
+      "warmups": 2,
+      "time_ratio_method": "ratio_of_medians",
+      "samples_ms": [
+        3.139459,
+        3.148959,
+        2.904917,
+        3.053042,
+        3.164375,
+        3.10675,
+        3.262125,
+        2.672958,
+        3.110084,
+        3.168833,
+        3.169416,
+        3.112041,
+        2.669292,
+        3.141125,
+        3.19225
+      ],
+      "peak_rss_samples_bytes": [
+        1736704,
+        1736704,
+        1736704,
+        1736704,
+        1736704
+      ]
+    },
+    "additional-recovery": {
+      "rounds": 5,
+      "memory_rounds": 3,
+      "warmups": 1,
+      "time_ratio_method": "ratio_of_medians",
+      "samples_ms": [
+        3.257792,
+        2.708,
+        3.196041,
+        3.197583,
+        3.18975
+      ],
+      "peak_rss_samples_bytes": [
+        1736704,
+        1736704,
+        1736704
+      ]
+    },
+    "finalists": {
+      "rounds": 151,
+      "memory_rounds": 11,
+      "warmups": 3,
+      "time_ratio_method": "ratio_of_medians",
+      "samples_ms": [
+        2.715667,
+        2.640792,
+        2.664584,
+        2.6425,
+        2.667875,
+        2.714375,
+        2.599375,
+        2.822,
+        2.642625,
+        2.643542,
+        2.615084,
+        2.65,
+        2.63625,
+        2.643041,
+        2.603792,
+        2.635167,
+        2.625833,
+        2.609791,
+        2.622792,
+        2.6245,
+        2.595625,
+        2.894209,
+        2.613625,
+        2.576,
+        2.651708,
+        2.601625,
+        2.688833,
+        2.618625,
+        2.63325,
+        2.6115,
+        2.568292,
+        2.66375,
+        2.580542,
+        2.644542,
+        2.707292,
+        2.695708,
+        2.654709,
+        2.570875,
+        2.623834,
+        2.604708,
+        2.6365,
+        2.617292,
+        2.646792,
+        2.722417,
+        2.597,
+        2.583417,
+        2.8415,
+        2.665042,
+        2.609917,
+        2.589959,
+        2.621083,
+        2.6155,
+        2.606833,
+        2.61275,
+        2.657417,
+        2.602709,
+        2.592666,
+        2.599166,
+        2.634833,
+        2.693417,
+        2.612791,
+        2.639333,
+        2.605792,
+        2.596458,
+        2.637167,
+        2.650416,
+        2.63175,
+        2.572084,
+        2.614416,
+        2.724208,
+        2.682167,
+        2.610125,
+        2.642333,
+        2.686708,
+        2.644166,
+        2.677625,
+        2.911875,
+        2.919125,
+        2.59025,
+        2.595958,
+        2.611833,
+        2.614542,
+        2.630375,
+        2.639541,
+        2.621833,
+        2.867,
+        2.646333,
+        2.538916,
+        3.20375,
+        3.176709,
+        2.779292,
+        2.653541,
+        2.605625,
+        2.647375,
+        2.917875,
+        2.691417,
+        2.609542,
+        2.675583,
+        2.629,
+        2.62675,
+        2.658792,
+        2.568958,
+        2.61825,
+        2.638125,
+        2.61975,
+        2.634167,
+        2.625959,
+        2.636417,
+        2.623167,
+        2.670708,
+        2.61525,
+        2.633708,
+        2.678084,
+        2.892666,
+        2.594417,
+        2.647167,
+        2.656458,
+        2.602416,
+        2.642833,
+        2.645708,
+        2.594333,
+        2.712791,
+        2.594459,
+        2.849042,
+        2.626541,
+        2.609708,
+        2.626167,
+        2.634417,
+        2.741458,
+        2.630625,
+        2.61225,
+        2.638917,
+        2.577583,
+        2.644333,
+        2.584042,
+        2.645667,
+        2.620292,
+        2.609875,
+        2.558667,
+        2.911083,
+        2.686791,
+        2.639834,
+        2.597041,
+        2.671125,
+        2.598208,
+        2.586292,
+        2.646708,
+        2.661,
+        2.591083,
+        2.577458,
+        2.652584
+      ],
+      "peak_rss_samples_bytes": [
+        1736704,
+        1736704,
+        1736704,
+        1736704,
+        1736704,
+        1736704,
+        1736704,
+        1736704,
+        1736704,
+        1736704,
+        1736704
+      ]
+    },
+    "day11-coverage-wavea": {
+      "rounds": 15,
+      "memory_rounds": 5,
+      "warmups": 2,
+      "time_ratio_method": "ratio_of_medians",
+      "samples_ms": [
+        3.162209,
+        2.924709,
+        3.107291,
+        3.432209,
+        3.245209,
+        3.135583,
+        2.95225,
+        3.092208,
+        2.928541,
+        2.982375,
+        3.185375,
+        3.184875,
+        3.073875,
+        3.325542,
+        3.210083
+      ],
+      "peak_rss_samples_bytes": [
+        1736704,
+        1736704,
+        1736704,
+        1736704,
+        1720320
+      ],
+      "binary_sha256": "b175f0c33e1bbc78cf90af0fbfac6eea25310b815e73a271e833203ee102af34"
+    },
+    "day11-coverage-waveb-r3": {
+      "rounds": 3,
+      "memory_rounds": 3,
+      "warmups": 0,
+      "time_ratio_method": "ratio_of_medians",
+      "samples_ms": [
+        2.990125,
+        2.557583,
+        3.045333
+      ],
+      "peak_rss_samples_bytes": [
+        1736704,
+        1736704,
+        1736704
+      ],
+      "binary_sha256": "b175f0c33e1bbc78cf90af0fbfac6eea25310b815e73a271e833203ee102af34"
+    },
+    "day11-coverage-waveb-r7": {
+      "rounds": 7,
+      "memory_rounds": 3,
+      "warmups": 1,
+      "time_ratio_method": "ratio_of_medians",
+      "samples_ms": [
+        2.986625,
+        2.969583,
+        2.956791,
+        2.9425,
+        3.164583,
+        2.991125,
+        3.008667
+      ],
+      "peak_rss_samples_bytes": [
+        1736704,
+        1736704,
+        1736704
+      ],
+      "binary_sha256": "b175f0c33e1bbc78cf90af0fbfac6eea25310b815e73a271e833203ee102af34"
+    },
+    "day11-coverage-waveb": {
+      "rounds": 15,
+      "memory_rounds": 5,
+      "warmups": 2,
+      "time_ratio_method": "ratio_of_medians",
+      "samples_ms": [
+        2.753208,
+        2.714875,
+        2.77575,
+        2.730417,
+        2.744375,
+        2.726209,
+        2.714125,
+        2.54725,
+        2.974666,
+        2.699958,
+        2.690875,
+        2.736083,
+        2.779625,
+        2.710958,
+        2.745917
+      ],
+      "peak_rss_samples_bytes": [
+        1736704,
+        1736704,
+        1736704,
+        1736704,
+        1736704
+      ],
+      "binary_sha256": "b175f0c33e1bbc78cf90af0fbfac6eea25310b815e73a271e833203ee102af34"
+    },
+    "day11-coverage-waved": {
+      "rounds": 15,
+      "memory_rounds": 5,
+      "warmups": 2,
+      "time_ratio_method": "ratio_of_medians",
+      "samples_ms": [
+        2.971417,
+        2.948042,
+        2.877541,
+        3.014083,
+        3.059125,
+        2.993208,
+        2.94375,
+        2.790208,
+        2.966042,
+        3.351417,
+        3.049125,
+        3.106916,
+        2.8725,
+        2.977458,
+        3.002917
+      ],
+      "peak_rss_samples_bytes": [
+        1736704,
+        1736704,
+        1736704,
+        1736704,
+        1736704
+      ],
+      "binary_sha256": "b175f0c33e1bbc78cf90af0fbfac6eea25310b815e73a271e833203ee102af34"
+    }
+  },
+  "machine": "Apple M1 Mac mini"
+}

@@ -1,0 +1,17 @@
++> text
++> sequence
++> @input := cli/stdin
++> @output := cli/stdout
+
+readings<[u64?]> := text/lines(@input/text)
+samples := [v | v<u64> <- readings]
+queries := 1u64..=4u64
+frequency := [sequence/length([s | s <- samples, s == q]) | q <- queries]
+part-1 := frequency[1]
+@output/line <- part-1<string>
+part-2 := frequency[2]
+@output/line <- part-2<string>
+part-3 := frequency[3]
+@output/line <- part-3<string>
+part-4 := frequency[4]
+@output/line <- part-4<string>

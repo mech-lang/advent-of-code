@@ -1,0 +1,15 @@
++> sequence
++> table
++> text
++> @input := cli/stdin
++> @output := cli/stdout
+
+-- Part 1
+
+keys<[u64?]> := text/lines(@input/text)
+ids := [id | id<u64> <- keys]
+unique<{u64}> := ids
+bins<[u64]> := unique
+counts := [sequence/length([id | id <- ids, id == bin]) | bin <- bins]
+result := counts[-1]
+@output/line <- result<string>

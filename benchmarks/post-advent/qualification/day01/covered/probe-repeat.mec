@@ -1,0 +1,20 @@
++> text
++> sequence
++> @input := cli/stdin
++> @output := cli/stdout
+
+raw<[u64?]> := text/lines(@input/text)
+values := [v | v<u64> <- raw]
+queries := values[1..=4]
+others := values[5..=8]
+stream := values[9..=-1]
+hits := [sequence/length([v | v <- stream, v == key]) | key <- queries]
+again := [sequence/length([v | v <- stream, v == key]) | key <- others]
+first := hits[1]
+second := hits[4]
+third := again[1]
+fourth := again[4]
+@output/line <- first<string>
+@output/line <- second<string>
+@output/line <- third<string>
+@output/line <- fourth<string>

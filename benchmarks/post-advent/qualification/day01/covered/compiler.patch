@@ -1,0 +1,279 @@
+--- a/hosts/gpu/src/native_artifact/program/thin/emit.rs
++++ b/hosts/gpu/src/native_artifact/program/thin/emit.rs
+@@ -20,6 +20,8 @@
+ pub(super) mod decimal_histogram;
+ #[path = "dense.rs"]
+ mod dense;
++#[path = "count_domain.rs"]
++mod count_domain;
+ #[path = "emit_flow.rs"]
+ mod flow;
+ #[path = "emit_mapped_adjacent.rs"]
+@@ -280,7 +282,7 @@
+         self.reject(invalid, self.failure);
+         Ok(ptr)
+     }
+-    fn counts(&mut self, keys: Value, probes: Value) -> Result<Value> {
++    fn counts(&mut self, keys: Value, probes: Value, covered: bool) -> Result<Value> {
+         let nk = self.raw(Helper::Length, &[keys])?;
+         let np = self.raw(Helper::Length, &[probes])?;
+         let out = self.handle(Helper::Zeroed, &[np])?;
+@@ -328,7 +330,11 @@
+         let base = b.block_params(count)[0];
+         let width = b.block_params(count)[1];
+         let counters = b.block_params(count)[2];
+-        dense::count_keys(b, keys, nk, base, width, counters);
++        if covered {
++            dense::count_covered(b, keys, nk, base, counters);
++        } else {
++            dense::count_keys(b, keys, nk, base, width, counters);
++        }
+         let direct = b.ins().icmp(IntCC::Equal, counters, dst);
+         b.ins().brif(direct, done, &[], gather, &[]);
+         b.switch_to_block(gather);
+@@ -378,6 +384,10 @@
+         Ok(out)
+     }
+     fn step(&mut self, step: &Step) -> Result<Value> {
++        self.emit_step(step, &[])
++    }
++
++    fn emit_step(&mut self, step: &Step, prior: &[Step]) -> Result<Value> {
+         match step {
+             Step::Call(helper, args) => {
+                 let args = args.iter().map(|&a| self.arg(a)).collect::<Vec<_>>();
+@@ -535,9 +545,10 @@
+                 Ok(self.b.ins().stack_load(types::I64, slot, 0))
+             }
+             Step::Counts { keys, probes } => {
++                let covered = count_domain::covers(prior, *keys, *probes);
+                 let keys = self.arg(*keys);
+                 let probes = self.arg(*probes);
+-                self.counts(keys, probes)
++                self.counts(keys, probes, covered)
+             }
+             Step::DecimalHistogram { text, ranks } => self.decimal_histogram(*text, *ranks),
+             Step::Alias(value) => Ok(self.arg(*value)),
+@@ -645,7 +656,8 @@
+     match program {
+         Program::Linear { steps, .. } => {
+             body.values.reserve_exact(steps.len());
+-            let mut steps = steps.iter().peekable();
++            let program = steps;
++            let mut steps = program.iter().peekable();
+             while let Some(step) = steps.next() {
+                 if let Step::JoinedFirstPosition { text, probes } = step
+                     && matches!(steps.peek(), Some(Step::Call(Helper::JoinedTextLength, args))
+@@ -657,7 +669,7 @@
+                     body.values.extend([position, length]);
+                     steps.next();
+                 } else {
+-                    let value = body.step(step)?;
++                    let value = body.emit_step(step, &program[..body.values.len()])?;
+                     body.values.push(value);
+                 }
+             }
+--- a/hosts/gpu/src/native_artifact/program/thin/dense.rs
++++ b/hosts/gpu/src/native_artifact/program/thin/dense.rs
+@@ -161,6 +161,70 @@
+     let next_key = b.ins().iadd_imm(index, 1);
+     b.ins().jump(count, &[next_key.into()]);
+     b.switch_to_block(finished);
++}
++
++/// The caller proved that every key occurs among the probes. The selected
++/// counter interval covers every probe. Batches load independent keys first,
++/// then perform ordered read-modify-writes so repeated keys keep every hit.
++pub(super) fn count_covered(
++    b: &mut FunctionBuilder<'_>,
++    keys: Value,
++    nk: Value,
++    base: Value,
++    counters: Value,
++) {
++    let batches = b.create_block();
++    let body = b.create_block();
++    let tail = b.create_block();
++    let one = b.create_block();
++    let finished = b.create_block();
++    b.append_block_param(batches, types::I64);
++    b.append_block_param(tail, types::I64);
++    let zero = b.ins().iconst(types::I64, 0);
++    let end = b.ins().band_imm(nk, -4);
++    b.ins().jump(batches, &[zero.into()]);
++
++    b.switch_to_block(batches);
++    let index = b.block_params(batches)[0];
++    let more = b.ins().icmp(IntCC::UnsignedLessThan, index, end);
++    b.ins().brif(more, body, &[], tail, &[index.into()]);
++
++    b.switch_to_block(body);
++    increment_batch(b, keys, index, base, counters, [0, 8, 16, 24]);
++    let next = b.ins().iadd_imm(index, 4);
++    b.ins().jump(batches, &[next.into()]);
++
++    b.switch_to_block(tail);
++    let index = b.block_params(tail)[0];
++    let more = b.ins().icmp(IntCC::UnsignedLessThan, index, nk);
++    b.ins().brif(more, one, &[], finished, &[]);
++
++    b.switch_to_block(one);
++    increment_batch(b, keys, index, base, counters, [0]);
++    let next = b.ins().iadd_imm(index, 1);
++    b.ins().jump(tail, &[next.into()]);
++    b.switch_to_block(finished);
++}
++
++fn increment_batch<const N: usize>(
++    b: &mut FunctionBuilder<'_>,
++    keys: Value,
++    index: Value,
++    base: Value,
++    counters: Value,
++    offsets: [i32; N],
++) {
++    let first = address(b, keys, index);
++    let slots = offsets.map(|offset| {
++        let key = b.ins().load(types::I64, MemFlags::new(), first, offset);
++        let bin = b.ins().isub(key, base);
++        address(b, counters, bin)
++    });
++    for slot in slots {
++        let value = b.ins().load(types::I64, MemFlags::new(), slot, 0);
++        let value = b.ins().iadd_imm(value, 1);
++        b.ins().store(MemFlags::new(), value, slot, 0);
++    }
+ }
+ 
+ /// Publish exactly the requested probes, preserving duplicates and order.
+--- /dev/null
++++ b/hosts/gpu/src/native_artifact/program/thin/count_domain.rs
+@@ -0,0 +1,68 @@
++//! Set inclusion for immutable word sequences in a linear program.
++//! A projection may remove values. A distinct operation only removes
++//! duplicates. Nothing here assumes a particular source or use of a count.
++use super::{Arg, Helper, Step};
++
++/// Prove values(keys) ⊆ values(probes). Strip aliases and distinct on
++/// either side, but only follow gathers on the subset side. All paths
++/// follow earlier registers, and an unknown operation ends the proof.
++pub(super) fn covers(steps: &[Step], keys: Arg, probes: Arg) -> bool {
++    let (Arg::Register(mut key), Arg::Register(mut probe)) = (keys, probes) else {
++        return false;
++    };
++    while let Some(step) = steps.get(probe) {
++        match source(step, false) {
++            Some(previous) if previous < probe => probe = previous,
++            _ => break,
++        }
++    }
++    while let Some(step) = steps.get(key) {
++        if key == probe {
++            return true;
++        }
++        match source(step, true) {
++            Some(previous) if previous < key => key = previous,
++            _ => break,
++        }
++    }
++    false
++}
++
++fn source(step: &Step, subset: bool) -> Option<usize> {
++    match step {
++        Step::Alias(Arg::Register(i)) => Some(*i),
++        Step::Call(helper, args) => match (helper, args.as_slice()) {
++            (Helper::Unique, [Arg::Register(i)]) => Some(*i),
++            (Helper::Gather, [Arg::Register(i), _]) if subset => Some(*i),
++            _ => None,
++        },
++        _ => None,
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use Arg::Register as R;
++
++    #[test]
++    fn inclusion_has_a_direction() {
++        let steps = [
++            Step::Call(Helper::Stdin, vec![]),
++            Step::Call(Helper::Present, vec![R(0)]),
++            Step::Call(Helper::Unique, vec![R(1)]),
++            Step::Alias(R(2)),
++            Step::Call(Helper::Range, vec![Arg::Literal(1), Arg::Literal(2)]),
++            Step::Call(Helper::Gather, vec![R(3), R(4)]),
++            Step::Call(Helper::Unique, vec![R(5)]),
++        ];
++        assert!(covers(&steps, R(1), R(3)));
++        assert!(covers(&steps, R(5), R(3)));
++        assert!(covers(&steps, R(6), R(1)));
++        assert!(covers(&steps, R(5), R(6)));
++        assert!(!covers(&steps, R(1), R(6)));
++        assert!(!covers(&steps, R(4), R(5)));
++        assert!(!covers(&steps, R(1), R(4)));
++        assert!(!covers(&steps, R(1), R(9)));
++    }
++}
+--- a/hosts/gpu/src/native_artifact/program/thin/dense_tests.rs
++++ b/hosts/gpu/src/native_artifact/program/thin/dense_tests.rs
+@@ -16,6 +16,15 @@
+ 
+ #[test]
+ fn native_sparse_counts_preserve_order_duplicates_and_full_width_bounds() {
++    check_loop(false);
++}
++
++#[test]
++fn native_covered_counts_preserve_duplicates_and_remainders() {
++    check_loop(true);
++}
++
++fn check_loop(covered: bool) {
+     let mut module = JITModule::new(JITBuilder::new(default_libcall_names()).unwrap());
+     let mut ctx = module.make_context();
+     ctx.func.signature.params = vec![AbiParam::new(types::I64); 6];
+@@ -55,7 +64,11 @@
+     );
+     b.switch_to_block(count);
+     let [base, width, counters] = *<&[Value; 3]>::try_from(b.block_params(count)).unwrap();
+-    count_keys(&mut b, keys, nk, base, width, counters);
++    if covered {
++        count_covered(&mut b, keys, nk, base, counters);
++    } else {
++        count_keys(&mut b, keys, nk, base, width, counters);
++    }
+     let is_direct = b.ins().icmp(IntCC::Equal, counters, out);
+     b.ins().brif(is_direct, direct, &[], publish, &[]);
+     b.switch_to_block(publish);
+@@ -81,6 +94,9 @@
+     // the module outlives every call and all buffers have their reported lengths.
+     let run: Entry = unsafe { std::mem::transmute(module.get_finalized_function(id)) };
+     let check = |keys: &[u64], probes: &[u64], allow_scratch: bool, expected: Path| {
++        if covered {
++            assert!(keys.iter().all(|k| probes.contains(k)));
++        }
+         let mut out = vec![0; probes.len()];
+         let mut scratch = if allow_scratch {
+             vec![0; MAX_COUNTERS as usize]
+@@ -114,6 +130,18 @@
+         }
+     };
+     let top = u64::MAX;
++    if covered {
++        check(&[], &[], false, Path::Empty);
++        for n in 1..=35 {
++            let values = [top, top, top, top, top - 1, top - 2, top, top - 2];
++            let keys = values.into_iter().cycle().take(n).collect::<Vec<_>>();
++            check(&keys, &[top - 2, top - 1, top], false, Path::Contiguous);
++            check(&keys, &[top, top - 2, top - 1, top], true, Path::Bounded);
++        }
++        check(&[0, top], &[0, top], true, Path::Fallback);
++        check(&[1, 4, 4, 1], &[4, 1], false, Path::Fallback);
++        return;
++    }
+     check(
+         &[top, 12, top - 1, top],
+         &[top - 1, top],

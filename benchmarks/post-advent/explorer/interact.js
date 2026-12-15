@@ -1,0 +1,454 @@
+let hovered=null;
+function clearHover(){
+  if(hovered){
+    hovered.classList.remove('lit');
+    if(hovered.classList.contains('mark'))hovered.setAttribute('r',hovered.dataset.radius);
+  }
+  hovered=null;
+  $('tooltip').hidden=true;
+  $('readout').textContent=baseHint;
+  $('readout').classList.remove('active');
+  highlight(null);lightPie(null);
+}
+function axisRatios(p){
+  return ratio(p.x)+' '+model.x.unit+' · '+ratio(p.y)+' '+model.y.unit;
+}
+function showInfo(el){
+  if(el===hovered)return;
+  clearHover();
+  if(!el)return;
+  hovered=el;
+  const r=model.byKey.get(el.dataset.key);
+  const lang=r?.lang??el.dataset.inspect??el.dataset.rail;
+  let title=colorName(lang),info='',note='',summary='';
+  if(r){
+    el.dataset.radius=el.getAttribute('r');el.setAttribute('r',5.8);
+    info=[lines(r.loc),model.timing.title+' '+time(r.ms),memory(r.rss),r.compileMs&&buildTime(r.compileMs)+' build',r.bytes&&fileSize(r.bytes)+' binary'].filter(Boolean).join(' · ');
+    title+=` · ${esc(r.author)} · Day ${r.day}`+(r.file?` · ${esc(r.file)}`:'');
+    note=axisRatios(r);
+    summary=`${r.lang} · ${r.author} · Day ${r.day} · ${info} · ${note}`;
+    if(r.golf) title+=' · Golfed';
+    highlight(lang);
+  }else if(el.dataset.rail){
+    el.classList.add('lit');highlight(lang);
+    const hits=model.all.get(lang);
+    $('readout').textContent=`${lang} · ${plural(hits.length,'submission')} · ${plural(new Set(hits.map(r=>r.day)).size,'day')}`;
+    return;
+  }else if(state.view==='scatter'){
+    const median=scatterState.summaryByLanguage.get(lang);
+    if(!median)return;
+    const s=median.details??=summarize(lang,median.rows);
+    highlight(lang);
+    title+=' · Median';
+    info=axisRatios(s);
+    note=`${lines(s.loc)} · ${time(s.ms)} · ${memory(s.rss)} ${s.compileMs?'· '+buildTime(s.compileMs)+' build ':''}${s.bytes?'· '+fileSize(s.bytes)+' binary ':''}· ${plural(s.points.length,'point')} · ${plural(s.days,'day')}`;
+    summary=lang+' · '+info+' · '+note;
+  }else if(countView()){
+    const pie=state.view==='pie';
+    if(pie)lightPie(lang);
+    const s=(pie?partition(model.counts,+$('top-n').value,state.other):model.counts).find(s=>s.lang===lang);
+    if(!s)return;
+    info=plural(s.n,'submission')+' · '+share(s.n,pie?pieTotal:model.rows.length);
+    note=s.remaining?`Select to explore ${s.remaining} languages`:'Select to view submissions';
+    summary=lang+' · '+info;
+  }else{
+    const stats=rankSummary.get(lang),v=n=>valueOf(state.view,n)+(state.view==='loc'?' LOC':'');
+    if(stats.dots){
+      info=`n = ${stats.n} · Median ${v(stats.mid)}`;
+      note=stats.dots.map(v).join(' · ');
+    }else{
+      info=`Median ${v(stats.mid)} · Q1 ${v(stats.q1)} · Q3 ${v(stats.q3)}`;
+      note=`Whiskers ${v(stats.low)} – ${v(stats.high)} · ${plural(stats.outliers.length,'outlier')}`;
+    }
+    summary=lang+' · '+info+' · '+note;
+  }
+  $('readout').textContent=summary;
+  $('readout').classList.add('active');
+  $('tooltip').innerHTML=`<b>${title}</b><div>${esc(info)}</div><small>${esc(note)}</small>`;
+}
+function placeTip(x,y){
+  const tip=$('tooltip');
+  if(!hovered||hovered.dataset.rail)return;
+  tip.hidden=false;
+  const w=tip.offsetWidth,h=tip.offsetHeight;
+  tip.style.left=Math.max(6,x+w+20>innerWidth?x-w-12:x+14)+'px';
+  tip.style.top=Math.max(6,y+h+22>innerHeight?y-h-12:y+15)+'px';
+}
+function dialog(title,html){
+  clearHover();
+  $('dialog-heading').textContent=title;
+  $('details').innerHTML=html;
+  if(!$('inspector').open)$('inspector').showModal();
+  $('inspector').scrollTop=0;
+  $('close').focus({preventScroll:true});
+}
+function infoStats(pairs){
+  return '<div class="stats">'+pairs.map(([key,value])=>`<div><small>${esc(key)}</small><b>${esc(value)}</b></div>`).join('')+'</div>';
+}
+function item(r){
+  const result=state.view==='compile'?buildTime(r.compileMs)+' · '+ratio(r.compile):
+    state.view==='binary'?fileSize(r.bytes)+' · '+ratio(r.binary):r.ms?time(r.ms)+' · '+ratio(r.speed):'View entry';
+  return `<button class="item" data-key="${esc(r.key)}"><span>${colorName(r.lang)} · ${esc(r.author)}<small>Day ${r.day} · ${r.ms?lines(r.loc):esc(r.scope)}${r.golf?' · Golfed':''}</small></span><span>${result} ›</span></button>`;
+}
+function inspectGolf(){
+  const items=model.flagged.map(r=>`<a class="item" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">
+    <span>${colorName(r.lang)} · ${esc(r.author)}<small>${esc(r.golf)}</small></span>
+    <span>Day ${r.day} ↗</span></a>`).join('');
+  dialog(plural(model.flagged.length,'golfed solution'),
+    '<p>These posts match the selected days, view and submission scope before language filters. Select a row to check the original post.</p>'+items);
+}
+function inspectRow(r,fromPlot){
+  const link=(url,title)=>url?`<a target="_blank" rel="noopener noreferrer" href="${esc(url)}">${title} ↗</a>`:'';
+  let html=`<div class="row"><span>${colorName(r.lang)} · ${esc(r.author)}</span>
+    <span>${link(r.url,'Reddit post')} &nbsp; ${link(r.source,'Source')}</span></div>`;
+  if(r.notes?.length)html+='<p class="case-note">'+esc(r.notes.join(' · '))+'</p>';
+  if(r.replay)html+='<p>Paired replay · Same executable in both windows</p><code class="build-hash">SHA-256 '+esc(r.replay.executable)+'</code>';
+  else if(r.ms)html+='<p class="case-note">Historical survey · Build identities can differ across measurements.</p>';
+  if(r.golf) html+=`<p><b>Golfed</b> · ${esc(r.golf)}</p>`;
+  html+=r.ms?infoStats([[model.timing.title,time(r.ms)],['Time / fastest',ratio(r.speed)],['Source lines',r.loc??'—'],
+    ['LOC / shortest',ratio(r.length)],['Peak RSS',memory(r.rss)],['RSS / smallest',ratio(r.memory)]])+
+    `<p>${r.file?`<b>${esc(r.file)}</b> · `:''}${r.replay?'Exact output checked':'Historical'} · ${plural(r.runs,'timing sample')}${r.peaks?' · '+plural(r.peaks,'memory sample'):''}. Ratios use Day ${r.day} baselines${model.golf==='only'?' for golfed solutions only':model.golf==='exclude'?' excluding golfed solutions':''}.</p>`
+    :`<p>${esc(r.scope)} · No measurement.</p>`;
+  if(r.runNote) html+='<p><b>Run details</b> · '+esc(r.runNote)+'</p>';
+  if(r.compileMs){
+    html+='<h3>Compile time</h3>'+infoStats([['Build time',buildTime(r.compileMs)],['Output',esc(r.compileTarget)],['Build / fastest',ratio(r.compile)]])+
+      '<p>'+plural(r.compileSteps,'compiler invocation')+' · One successful build with fresh output, timed before execution.</p>';
+  }
+  if(r.bytes){
+    html+='<h3>Binary size</h3>'+infoStats([['On disk',fileSize(r.bytes)],['Exact bytes',num(r.bytes)],['Bytes / smallest',ratio(r.binary)]])+
+      '<p>'+plural(r.executables,'file')+' · '+esc(r.compileTarget)+' · '+(r.build==='rebuilt'?'Rebuilt and answer-checked':r.build==='separate'?'Answer-checked in a separate build':'Archived benchmark build')+'. Shared libraries are excluded.</p>';
+  }
+  if(r.ms){
+    const raw=(r.replay?replayRows:entries).find(v=>v.key===r.key);
+    if(!r.replay)html+='<h3>Historical launch baselines</h3>'+infoStats([['Raw / day minimum',ratio(rawSurvey.find(v=>v.key===r.key).speed)],['Batch-adjusted',ratio(raw.speed)]])+
+      '<p>Both ratios use the full historical day before filters. The adjusted ratio uses the Mech control in each batch.</p>';
+    const times={launch:raw,...raw.windows};
+    html+='<h3>Speed measurements</h3><div class="stats">'+Object.entries(timings).map(([key,t])=>
+      '<div><small>'+t.title+'</small><b>'+(times[key]?time(times[key].ms):'Unmeasured')+'</b>'+
+      (times[key]?'<small>'+plural(times[key].runs,'sample')+'</small>':'')+'</div>').join('')+'</div>';
+    if(r.replay){
+      html+='<p>Both windows require exact complete stdout, empty stderr and a successful exit. Resident timing starts just before delivering the remaining input after one readiness byte.</p>';
+      if(r.replay[model.window].paired)html+=pairDetails(r.replay[model.window].paired);
+    }else if(raw.windows?.resident?.transport==='file')html+='<p>Resident input uses a seekable file. The program acknowledges the first byte, then timing covers writing and publishing the remaining input through receipt of all answers.</p>';
+    else if(raw.windows?.resident)html+='<p>After the first byte confirms the program is ready, we time delivery of the remaining input until a reader detects the expected patterns. The historical reader could accept wrong answers. We add the intervals for parts that run separately.</p>';
+  }
+  if(r.comparison){
+    html+=`<h3>Same puzzle, different implementations</h3>
+      <p>These builds ran together in a separate ${num(r.comparison.runs)}-round comparison. The charts count ${esc(r.file)} once.</p>
+      <div class="table-scroll"><table><thead><tr><th>File</th><th>LOC</th><th>Launch</th><th>Peak RSS</th></tr></thead><tbody>`+
+      r.comparison.builds.map(b=>`<tr><td>${esc(b.entry)}</td><td>${lines(b.loc)}</td><td>${time(b.ms)}</td><td>${memory(b.rss)}</td></tr>`).join('')+
+      '</tbody></table></div>';
+  }
+  html+=`<button class="bordered" data-inspect="${esc(r.lang)}">View ${esc(r.lang)} submissions</button>`;
+  if(fromPlot&&scatterState&&r.x){
+    const {marks,X,Y}=scatterState;
+    const near=marks.filter(m=>m.r!==r&&Math.hypot(X(r.x)-m.x,Y(r.y)-m.y)<=5.5);
+    if(near.length)html+='<h3>Nearby and overlapping points</h3>'+near.map(m=>item(m.r)).join('');
+  }
+  dialog('Day '+r.day+' · '+r.lang,html);
+}
+function inspectLanguage(lang,fromPlot){
+  const rows=model.all.get(lang);
+  if(!rows)return;
+  const s=summarize(lang,rows);
+  const extra=fromPlot&&state.view==='scatter'&&scatterState&&s.x;
+  let html=`<div class="row"><span>${colorName(lang)} · ${plural(rows.length,'submission')} · ${plural(s.days,'day')}</span>
+    <button class="bordered" data-only="${esc(lang)}">Show only ${esc(lang)}</button></div>`;
+  if(s.speed){
+    html+=model.paired?'<p>Paired replay · '+(lang==='Mech'?'Restricted compiler':'Retained executable')+' · Same binary across both windows</p>':
+      '<p class="case-note">Historical survey · '+(lang==='Mech'?'Tuned compiler campaign · ':'')+
+      (model.series==='adjusted'?'Batch-adjusted launch ratios':'Raw medians')+' · Historical output checks had known gaps.</p>';
+    if(boxView()&&rankSummary.has(lang)){
+      const b=rankSummary.get(lang);
+      html+='<h3>'+(state.view==='speed'?model.timing.title:namesByView[state.view])+' · '+($('aggregation').value==='day'?'Daily medians':'Individual submissions')+'</h3>';
+      const format=v=>valueOf(state.view,v);
+      html+=infoStats(b.dots
+        ? [['Observations',b.n],['Median',format(b.mid)],['Values',b.dots.map(format).join(' · ')]]
+        : [['Lower quartile',format(b.q1)],['Median',format(b.mid)],['Upper quartile',format(b.q3)]]);
+      html+='<h3>Across measured days</h3>';
+    }
+    html+=infoStats([['Time / fastest',ratio(s.speed)],[model.timing.title,time(s.ms)],['Median LOC',s.loc===null?'—':num(s.loc)],
+                     ['LOC / shortest',ratio(s.length)],['Median RSS',ratio(s.memory)],['Median binary',fileSize(s.bytes)],['Median build',buildTime(s.compileMs)]]);
+    html+='<small>Median of the daily medians for each measure. The LOC ratio uses each day’s shortest source.</small>';
+  }
+  if(extra){
+    const {X,Y}=scatterState;
+    const near=scatterState.marks.filter(m=>Math.hypot(m.x-X(s.x),m.y-Y(s.y))<=7);
+    if(near.length)html+=`<details><summary>${plural(near.length,'submission')} under this marker</summary>${near.map(m=>item(m.r)).join('')}</details>`;
+  }
+  html+='<h3>Submissions</h3>'+rows.slice().sort((a,b)=>a.day-b.day||a.author.localeCompare(b.author)).map(item).join('');
+  dialog(lang,html);
+}
+function methodology(){
+  dialog('How to read these charts',`<h3>What counts</h3>
+    <p>Every entry links to a solution shared in a daily megathread or a standalone post on r/adventofcode. A post sharing a whole season can cover several days. A repository link for one day counts only for that day.</p>
+    <p>One record per author, day and language. The full index has ${num(entries.length)} records. The eligible group excludes known single-part and incomplete entries. Day 12 has one numerical answer. The historical survey contains ${num(entries.filter(r=>r.ms).length)} timed submissions, including runnable adaptations. Legacy output matching allowed extra text, incorrect signs and reversed order. Historical samples lack a complete executable binding. The charts describe particular implementations on the inputs used to develop them.</p>
+    <h3>Paired replay · December 15, 2026</h3>
+    <p>We selected the top two historical results per day by raw launch, adjusted launch and resident median. Their union has 34 submissions. We excluded the Day 1 C finalist from the plot. It passed the puzzle input and failed the original example. Its historical run used a three-digit example. Compare builds retains the failed control. Each replay uses the same pinned native image across both windows on an Apple M1. We compare the restricted Mech profile to retained native peers. We do not have complete historical build recipes for those peers. The Day 4 Odin executable was first pinned in this replay.</p>
+    <p>The Mech compiler disables the audited algorithm substitutions, including fused histogram ranking, geometric square counting, periodicity search, graph shortcuts, equality joins and route reuse. Ordinary library operations and general compiler optimizations remain. This is a conservative comparison on known puzzles.</p>
+    <p>Each window has 40 rounds after two warmups. Random permutations and their reversals balance order. The collector checks the running path, input, image, complete ordered answers, exit status and stderr. The launch clock includes process checks and exit. Resident timing begins after one readiness byte and ends on the final stdout read. The axes show ratios of raw medians. Compare builds shows uncertainty for paired ratios.</p>
+    <h3>Survey timing windows</h3>
+    <p><b>Launch to exit</b> includes starting the program, reading and parsing the puzzle, computing, printing and exiting. Separate processes for the parts count together.</p>
+    <p><b>Resident execution</b> uses the same timer on all 12 days. Each trial starts a fresh process. Once it consumes the first input byte, a dedicated reader gets ready to receive the answers. The timer starts when we release the remaining input and stops at the read containing the last required answer. This includes data transfer and scheduling. A substring check was used in this survey. For separately run parts, we sum their intervals within each trial before taking the median.</p>
+    <p>Sabre needs a seekable file for memory mapping. Its adapter acknowledges the first byte, and the timed interval includes publishing the remaining input. Other programs receive input through a pipe. The CSV identifies the input method and timer. Earlier releases used polling, which could add substantial overhead to short runs.</p>
+    <p>Only directly measured submissions enter a timing view. No startup time is subtracted. A 1× result is relative to the available sample on that day, which can be a single entry. Missing timings never count as zero. Memory is the original whole-process peak in every view.</p>
+    <h3>Compile time</h3><p>Wall time for a fresh build of the selected program, including required linking and packaging. The clock covers compiler commands, excluding source staging, downloads, execution and answer checks. Separate part builds are summed. Preinstalled libraries and toolchain caches may be reused. Mech includes Cranelift compilation, retained project export and linking a prebuilt host. Export runs alongside linking, which also strips symbols. The host ships with the compiler. JVM and .NET builds emit managed code. The RISC-V build produces an ELF file that runs under an emulator. Standard builds include native, JVM, .NET, RISC-V and JavaScript output. TypeScript timing measures Node type stripping, without type checking. Choose All targets or an individual runtime to include optional bytecode compilation. These builds are measured separately from launching a script. Optional targets include Clojure JVM classes, PHP OPcache files and signed Node single executables with a V8 code cache. Julia package builds precompile the entry point and use strict module loading. Size includes the Julia module cache and shared library. These are separate builds of the submitted scripts. Uiua compiles to text assembly. JavaScript and Uiua text outputs have no binary size. Runtime JIT work is excluded. Compiled files can come from a separate answer-checked build of the same submission. The detail view identifies these files. Each entry has one answer-checked sample. Box plots and Scatter divide by the fastest measured build for each day.</p>
+    <h3>Binary size</h3><p>Native executables are selected by default. Choose a target to see the sizes of JVM JAR, CAR or class files, .NET entry assemblies, RISC-V ELF files or runtime-specific compiled files. Node executables include the runtime. PHP bytecode and Clojure classes require a separate runtime. All targets pools these formats, whose runtime dependencies and packaging differ. Separate executables for each part are added together. Repeated calls to the same file count once. Rebuilt programs were checked against the puzzle answers. Files retain their build settings, including any embedded input, symbols or statically linked runtime. Shared libraries, separate debug files, text scripts and interpreters are excluded. JavaScript output has no binary size. Build and size ratios use the daily minimum for the selected output group. Missing measurements are omitted. Box plots and Scatter divide by the smallest measured total for each day.</p>
+    <h3>Daily baselines</h3><p>The replay and raw survey divide by the lowest median for the day within the active dataset. Survey · adjusted divides launch medians by the Mech control from the same batch, then by the lowest adjusted value. Resident times use raw medians. The two survey windows, memory, build time and binary size can refer to different builds. Do not subtract windows to estimate startup time. Peak memory uses the day’s smallest median peak RSS. We collect RSS during launch trials or in dedicated runs, separately from resident timing. Source length uses nonblank solution lines. For the scatter, divide each length by that day’s shortest measured source. Only entries with both axis values appear in Scatter. Hiding languages leaves baselines unchanged.</p>
+    <p>The original and updated Mech builds ran alongside the finalists for 1,001 rounds on Day 2 and 501 rounds on Days 7 and 9. Earlier batches use the measured ratio between the two Mech builds to put them on the current scale. Their raw times are unchanged.</p>
+    <h3>Code golf</h3><p>We flag submissions whose authors describe golfing the solution or minimizing bytes, characters or keystrokes. A short line count alone does not qualify. The count beside the filter opens the reviewed posts. Some unmarked entries may also be golfed.</p>
+    <p>Choose <b>Golfed only</b> to compare flagged submissions or <b>No golf</b> to exclude them. Both modes recalculate the daily baselines for every metric before language filters. Raw measurements stay the same.</p>
+    <h3>Scatter and spread</h3><p>Choose any two distinct metrics. Picking the other axis’s metric swaps them. On each log₂ axis, doubling the ratio moves one tick at full scale. Lower and further left is better. Each language marker is the median of its daily medians, separately for the two axes. Raw values in the details are summarized independently. The global marker uses one vote per visible language. Axes zoom to the selected points or their language medians. During movement the plot shows the medians and a sample of up to 120 submissions. The full selection returns when the axes settle.</p>
+    <p>Colored contours show sample covariance in log₂ units around the coordinate median. Inner solid and outer dashed contours are 1σ and 2σ. Two observations can give a line. A single point has no spread. Hover or pin a language to see its contours. Density uses equal weights per submission.</p>
+    <h3>Distributions</h3><p>With one to four observations, each solid dot represents one value. Boxes start at five observations. By default each day contributes its median. The pooled option counts individual submissions. Boxes show the middle half using inclusive quartiles before log scaling. Whiskers reach the most extreme observations within 1.5 interquartile ranges of the box. Each language counts once in the dashed reference.</p>
+    <h3>Filters and counts</h3><p>The minimum uses the observations in the current chart. Daily medians count distinct days with measurements. All submissions counts each matching result. Scatter requires both axis values. The language list uses the same counts. All 12 days requires an entry on every day in that group before filtering by day. Click a day to toggle it or Shift-click to isolate it. Click a language count to inspect its entries. CSV exports include all pages matching the table search.</p>
+    <p>The histogram and pie share a population selector. Select Other to see its component languages. Percentages inside Other use its own total.</p>
+    <small>Adapted from <a target="_blank" rel="noopener" href="https://github.com/mech-lang/benchmarks/tree/main/site/src">Mech Benchmark Explorer</a>. Apache License 2.0. This file contains public metadata and no solution code.</small>`);
+}
+const pageSize=40;
+const fields={day:'Day',lang:'Language',author:'Author',loc:'LOC',length:'LOC ×',ms:'Time',speed:'Time ×',rss:'Peak RSS',memory:'RSS ×',bytes:'Binary size',binary:'Binary ×',compileMs:'Build',compile:'Build ×',scope:'Status'};
+function filtered(){
+  const q=$('find-row').value.trim().toLowerCase();
+  const subset=state.view==='pie'&&state.other
+    ? model.counts.slice(+$('top-n').value).flatMap(g=>g.rows)
+    : model.rows;
+  const list=subset.filter(r=>(r.author+' '+r.lang).toLowerCase().includes(q)),key=state.order;
+  return list.sort((a,b)=>{
+    if(a[key]==null||b[key]==null)return Number(a[key]==null)-Number(b[key]==null);
+    const delta=typeof a[key]==='string'?a[key].localeCompare(b[key]):a[key]-b[key];
+    return (state.asc?delta:-delta)||a.day-b.day||a.key.localeCompare(b.key);
+  });
+}
+function renderTable(){
+  const records=filtered(),count=records.length;
+  state.page=Math.max(0,Math.min(state.page,Math.ceil(count/pageSize)-1));
+  const start=state.page*pageSize;
+  $('index-title').textContent=plural(count,'submission');
+  fields.ms=model.timing.title;
+  $('table-head').innerHTML='<tr>'+Object.entries(fields).map(([key,label])=>`<th><button data-order="${key}">${label}${key===state.order?(state.asc?' ↑':' ↓'):''}</button></th>`).join('')+'</tr>';
+  $('table-body').innerHTML=records.slice(start,start+pageSize).map(r=>`<tr>
+    <td>${r.day}</td><td><button data-inspect="${esc(r.lang)}">${colorName(r.lang)}</button></td>
+    <td><button class="link" data-key="${esc(r.key)}">${esc(r.author)}</button>${r.notes?.length?'<small class="case-note"> · '+esc(r.notes.join(' · '))+'</small>':''}</td>
+    <td>${r.loc??'—'}</td><td>${ratio(r.length)}</td><td>${time(r.ms)}</td><td>${ratio(r.speed)}</td>
+    <td>${memory(r.rss)}</td><td>${ratio(r.memory)}</td>
+    <td title="${r.bytes?num(r.bytes)+' bytes':''}">${fileSize(r.bytes)}</td><td>${ratio(r.binary)}</td>
+    <td>${buildTime(r.compileMs)}</td><td>${ratio(r.compile)}</td><td>${esc(r.scope)}${r.golf?' · Golfed':''}</td></tr>`).join('');
+  $('page-count').textContent=count?`${num(start+1)}–${num(Math.min(start+pageSize,count))} of ${num(count)}`:'No matching submissions';
+  $('prev').disabled=start===0;$('next').disabled=start+pageSize>=count;
+}
+function download(){
+  const quote=value=>{
+    const v=String(value??'');
+    return '"'+(/^[=+@-]/.test(v)?"'":"")+v.replaceAll('"','""')+'"';
+  };
+  const cols=['key','day','lang','author','loc','length','ms','speed','rss','memory','scope','url','source','golf'];
+  const original=new Map((model.paired?replayRows:entries).map(r=>[r.key,r]));
+  const csv=['key,day,language,author,loc,loc_times_shortest,ms,time_times_fastest,rss_bytes,rss_times_smallest,scope,url,source,golf_reason,launch_ms,launch_samples,resident_ms,resident_samples,timing_window,timing_samples,binary_bytes,binary_times_smallest,executable_count,binary_build,compile_ms,compile_times_fastest,compile_target,compile_steps,build_population,resident_input,resident_timer,dataset,profile,executable_sha256,review_notes,survey_raw_launch_ratio,survey_adjusted_launch_ratio',
+    ...filtered().map(row=>{
+      const raw=original.get(row.key),{resident}=raw.windows??{};
+      return [...cols.map(k=>row[k]),raw.ms,raw.runs,resident?.ms,resident?.runs,
+        model.window,row.runs,row.bytes,row.binary,row.executables,row.build,row.compileMs,row.compile,row.compileTarget,row.compileSteps,model.target,resident?(resident.transport||'pipe'):'',resident?.timer,model.series,
+        row.replay?.profile,row.replay?.executable,row.notes?.join(' · '),row.replay?'':rawSurvey.find(r=>r.key===row.key).speed,row.replay?'':raw.speed].map(quote).join(',');
+    })].join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+  a.download='advent-2026-'+state.view+'-'+model.window+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+
+$('tabs').innerHTML=Object.entries(tabs).map(([k,[title,icon]])=>
+  `<button data-view="${k}">${icon}${title}</button>`).join('');
+$('days').innerHTML=DAYS.map(d=>`<button data-day="${d}" title="Day ${d} · Shift-click for this day only">${d}</button>`).join('');
+$('days').onclick=e=>{
+  const d=+e.target.dataset.day;if(!d)return;
+  if(e.shiftKey)state.days=new Set([d]);
+  else if(!state.days.delete(d))state.days.add(d);
+  render();
+};
+$('tabs').onclick=e=>{
+  const b=e.target.closest('[data-view]');if(!b)return;
+  state.view=b.dataset.view;render();
+};
+$('all-days').onclick=()=>{state.days=new Set(DAYS);render()};
+$('no-days').onclick=()=>{state.days.clear();render()};
+$('all-lang').onclick=()=>{state.langs=new Set(names);render()};
+$('no-lang').onclick=()=>{state.langs.clear();render()};
+$('mech-only').onclick=()=>selectLanguage('Mech','only');
+$('languages').onchange=e=>{
+  const lang=e.target.dataset.lang;
+  if(!lang)return;
+  selectLanguage(lang);
+  if(e.detail===0){
+    [...$('languages').querySelectorAll('input')].find(b=>b.dataset.lang===lang)?.focus({preventScroll:true});
+  }
+};
+$('search').oninput=()=>{clearHover();rail()};
+$('sort-lang').onclick=()=>{state.byCount=!state.byCount;rail()};
+$('minimum').oninput=e=>setMinimum(+e.target.value);
+$('min-value').onchange=e=>setMinimum(+e.target.value);
+$('min-value').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
+$('full-season').onchange=()=>render();
+$('golf-filter').onchange=()=>render();
+$('golf-count').onclick=inspectGolf;
+$('scope').onchange=()=>render();
+$('series').onchange=()=>{preferredSeries=$('series').value;render()};
+$('evidence').onclick=showEvidence;
+$('compile-target').onchange=$('timing').onchange=()=>render();
+function setAxes(x,y){
+  $('axis-x').value=x;$('axis-y').value=y;
+  // Swapping two axes preserves the population, table and filters.
+  if(x===previousAxes['axis-y']&&y===previousAxes['axis-x']){
+    for(const r of model.selectedDays)[r.x,r.y]=[r.y,r.x];
+    for(const s of model.summaries){
+      [s.x,s.y]=[s.y,s.x];
+      delete s.details;
+    }
+    [model.x,model.y]=[model.y,model.x];
+    draw();syncLocation();
+  }else render();
+}
+$('swap').onclick=()=>setAxes($('axis-y').value,$('axis-x').value);
+for(const [self,other] of [['axis-x','axis-y'],['axis-y','axis-x']]){
+  $(self).onchange=()=>{
+    if($(self).value===$(other).value)$(other).value=previousAxes[self];
+    setAxes($('axis-x').value,$('axis-y').value);
+  };
+}
+for(const id of ['scatter-tools','scale-tool'])$(id).onchange=()=>draw();
+$('box-tools').onchange=e=>e.target.id==='aggregation'?render():draw();
+$('top-n').oninput=e=>{state.top=+e.target.value;state.other=false;state.page=0;draw();renderTable()};
+$('find-row').oninput=()=>{state.page=0;renderTable()};
+$('prev').onclick=()=>{state.page--;renderTable()};
+$('next').onclick=()=>{state.page++;renderTable()};
+$('export').onclick=download;
+$('help').onclick=methodology;
+$('close').onclick=()=>$('inspector').close();
+$('inspector').addEventListener('click',e=>{
+  if(e.target!==$('inspector'))return;
+  const b=e.target.getBoundingClientRect();
+  if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)$('inspector').close();
+});
+$('reset').onclick=reset;
+$('filters-toggle').onclick=e=>e.currentTarget.setAttribute('aria-expanded',document.body.classList.toggle('open'));
+$('enlarge').onclick=()=>{
+  const on=document.body.classList.toggle('expanded');
+  $('enlarge').setAttribute('aria-pressed',on);
+  const msg=on?'Restore chart':'Expand chart';$('enlarge').title=msg;$('enlarge').setAttribute('aria-label',msg);
+};
+for(const parent of [$('chart-wrap'),$('languages')]){
+  parent.addEventListener('pointermove',e=>{
+    if(e.pointerType==='touch')return;
+    showInfo(e.target.closest('[data-inspect],[data-key],[data-rail]'));
+    placeTip(e.clientX,e.clientY);
+  });
+  parent.addEventListener('pointerleave',clearHover);
+  parent.addEventListener('scroll',clearHover,{passive:true});
+}
+window.addEventListener('scroll',clearHover,{passive:true});
+$('chart-wrap').addEventListener('focusin',e=>{
+  if(!e.target.matches(':focus-visible'))return;
+  const el=e.target.closest('[data-inspect],[data-key]');
+  if(!el)return;
+  const b=el.getBoundingClientRect();showInfo(el);placeTip(b.left+b.width/2,b.top+b.height/2);
+});
+$('chart-wrap').addEventListener('focusout',clearHover);
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!$('inspector').open&&document.body.classList.contains('expanded'))$('enlarge').click();
+  if(['Enter',' '].includes(e.key)&&e.target.matches('svg [role="button"]')){
+    e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}));
+  }
+});
+document.addEventListener('click',e=>{
+  const target=e.target.closest('[data-order],[data-inspect],[data-key],[data-only],[data-back],[data-pin]');
+  if(!target)return;
+  const {order,inspect,key,only,back,pin}=target.dataset;
+  const plot=!!target.closest('#chart-wrap');
+  if(order){
+    state.asc=order===state.order?!state.asc:true;state.order=order;state.page=0;renderTable();
+  }else if(key)inspectRow(model.byKey.get(key),plot);
+  else if(pin)selectLanguage(pin,'pin');
+  else if(only){$('inspector').close();selectLanguage(only,'only')}
+  else if(back!==undefined||inspect==='Other'){
+    state.other=inspect==='Other';state.page=0;draw();renderTable();
+  }else if(inspect)inspectLanguage(inspect,plot);
+});
+let resizeFrame;
+new ResizeObserver(()=>{
+  cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(()=>draw(true));
+}).observe($('chart-wrap'));
+const previousAxes={};
+function syncLocation(){
+  const url=new URL(location.href);
+  for(const [key,id,value,initial] of [
+    ['series',null,preferredSeries,'paired'],['view',null,state.view,'scatter'],['timing','timing',null,'launch'],
+    ['x','axis-x',null,'loc'],['y','axis-y',null,'speed'],
+    ['target','compile-target',null,'default'],
+    ['golf',null,golfMode(),'all']
+  ]){
+    const v=id?$(id).value:value;
+    if(id==='axis-x'||id==='axis-y')previousAxes[id]=v;
+    if(v===initial)url.searchParams.delete(key);else url.searchParams.set(key,v);
+  }
+  if(url.href!==location.href)try{history.replaceState(null,'',url)}catch{/* Local previews can disallow URL changes. */}
+}
+const targetNames={'Node SEA':'Node executable + runtime','Clojure JVM':'Clojure JVM classes',MoarVM:'Raku bytecode',native:'Native executables',RV64:'RISC-V ELF',CPython:'CPython bytecode',PyPy:'PyPy bytecode',Emacs:'Emacs Lisp',SBCL:'SBCL FASL'};
+const targets=new Set(entries.map(r=>r.compileTarget).filter(Boolean));
+const binaryTargets=new Set(entries.filter(r=>r.bytes>0).map(r=>r.compileTarget));
+for(const target of [...targets].sort((a,b)=>a.localeCompare(b))){
+  $('compile-target').add(new Option(targetNames[target]||target,target));
+}
+const initial=new URLSearchParams(location.search);
+if(['raw','adjusted'].includes(initial.get('series')))preferredSeries=initial.get('series');
+if([...$('compile-target').options].some(o=>o.value===initial.get('target')))$('compile-target').value=initial.get('target');
+if(Object.hasOwn(timings,initial.get('timing')))$('timing').value=initial.get('timing');
+for(const k of ['x','y'])if(Object.hasOwn(metrics,initial.get(k)))$('axis-'+k).value=initial.get(k);
+if($('axis-x').value===$('axis-y').value)$('axis-y').value=$('axis-x').value==='speed'?'loc':'speed';
+if(Object.hasOwn(tabs,initial.get('view')))state.view=initial.get('view');
+for(const radio of $('golf-filter').querySelectorAll('input')){
+  if(radio.value===initial.get('golf'))radio.checked=true;
+}
+render();
+if(initial.has('language'))inspectLanguage(initial.get('language'),false);
+
+const pairedRatio=x=>Number(x.toPrecision(5)).toLocaleString('en-US',{maximumSignificantDigits:5})+'×';
+function pairDetails([lo,mid,hi]){
+  return '<h3>Restricted Mech / this submission</h3>'+
+    infoStats([['Paired median',pairedRatio(mid)],['Lower bound',pairedRatio(lo)],['Upper bound',pairedRatio(hi)]])+
+    '<p>'+(lo<=1&&hi>=1?'The interval includes parity.':hi<1?'Restricted Mech took less time.':'This submission took less time.')+'</p>';
+}
+
+function showEvidence(){
+  const w=$('timing').value;
+  const title=timings[w].title;
+  const rows=replay.rows.filter(r=>r.profile!=='retained-tuned');
+  const builds=replay.compiler.rows;
+  const source=new Map(entries.map(r=>[r.key,r]));
+  const day=r=>source.get(r.key).day;
+  const interval=([lo,mid,hi])=>'<b>'+pairedRatio(mid)+'</b><small>'+pairedRatio(lo)+' – '+pairedRatio(hi)+'</small>';
+  const cell=r=>'<td>'+time(r[w].ns/1e6)+'</td>';
+  const table=(head,body)=>'<div class="table-scroll"><table class="compare"><thead><tr>'+
+    head.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+body.join('')+'</tbody></table></div>';
+  const days=DAYS.filter(d=>state.days.has(d));
+  const candidates=days.flatMap(d=>{
+    const mech=rows.find(r=>day(r)===d&&r.profile==='thin-general-v1');
+    return rows.filter(r=>day(r)===d&&r.profile==='retained-native').map(peer=>{
+      const {lang,author}=source.get(peer.key);
+      return '<tr><td>Day '+d+' · '+esc(lang)+'<small>'+esc(author)+'</small>'+(peer.excluded?'<small class="case-note">Excluded · '+esc(peer.excluded)+'</small>':'')+'</td>'+cell(mech)+cell(peer)+
+        '<td>'+interval(peer[w].paired)+'</td></tr>';
+    });
+  });
+  const trials=days.map(d=>{
+    const general=builds.find(r=>day(r)===d&&r.profile==='thin-general-v1');
+    const standard=builds.find(r=>day(r)===d&&r.profile==='retained-tuned');
+    return '<tr><td>Day '+d+(general.executable===standard.executable?'<small>Identical file</small>':'')+'</td>'+
+      cell(general)+cell(standard)+'<td>'+interval(standard[w].paired)+'</td></tr>';
+  });
+  dialog(title+' · Paired comparisons',
+    '<p>Apple M1 · December 15, 2026 · All finalists for the selected days. The Method panel lists the compiler restrictions.'+
+    (days.includes(1)?' One Day 1 C entry failed the original example. We show its puzzle timing here and exclude it from replay rankings.':'')+'</p>'+
+    '<p>Times are raw medians. Ratios are medians of round-by-round comparisons, with restricted Mech on top. Below 1× means less time for restricted Mech. An interval crossing 1× is inconclusive.</p>'+
+    '<h3>Selected submissions · '+replay.rounds+' rounds</h3>'+
+    table(['Day and peer','Mech','Peer','Mech / peer'],candidates)+
+    '<h3>Compiler settings · '+replay.compiler.rounds+' separate rounds</h3>'+
+    '<p>Both binaries were rebuilt from the same Mech source and configuration. Standard enables the original compiler passes.</p>'+
+    table(['Day','Restricted','Standard','Ratio'],trials)+
+    '<p>We used sign-test intervals with a 95% familywise target across both windows, corrected separately for 68 peer and control comparisons and 24 compiler comparisons. They assume independent rounds. Shared machine load, selection of finalists and tuning on the same inputs limit what these results can establish.</p>');
+}

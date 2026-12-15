@@ -1,0 +1,12 @@
++> text
++> sequence
++> @input := cli/stdin
++> @output := cli/stdout
+
+readings<[u64?]> := text/lines(@input/text)
+values := [v | v<u64> <- readings]
+hits := [sequence/length([x | x <- values, x == val]) | val <- values]
+left := hits[1]
+right := hits[-1]
+@output/line <- left<string>
+@output/line <- right<string>

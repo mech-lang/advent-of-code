@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Advent of Code 2026 · Mech Benchmark Explorer</title>
+<style>@@CSS@@</style>
+</head>
+<body>
+<header>
+  <div class="brand">MECH <span>/</span> <b>Benchmarks</b><small id="build-id" title="Explorer build">v@@REVISION@@</small></div>
+  <nav><button id="help">Method</button><button id="export" class="bordered"><svg viewBox="0 0 20 20"><path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/></svg>Export CSV</button></nav>
+</header>
+<main>
+  <div class="headline"><h1>Advent of Code <span>2026</span></h1><div id="summary" aria-live="polite"></div></div>
+  <div id="tabs" class="tabs" role="group" aria-label="Chart view"></div>
+  <button class="mobile bordered" id="filters-toggle" aria-expanded="false" aria-controls="filters">Filters</button>
+  <div class="workspace">
+    <aside id="filters" aria-label="Chart filters">
+      <div class="rail-head"><strong>Filters</strong><button id="reset" class="link">Reset all</button></div>
+      <section>
+        <div class="row"><h2>Days</h2><div><button class="link" id="all-days">All</button><button class="link" id="no-days">None</button></div></div>
+        <div id="days" role="group" aria-label="Puzzle days"></div>
+        <div class="row min"><label id="minimum-label" for="minimum">Minimum submissions</label><input type="number" id="min-value" min="1" max="50" step="1" value="1" aria-label="Minimum submissions value"></div>
+        <input type="range" id="minimum" min="1" max="50" step="1" value="1">
+        <label class="check"><input type="checkbox" id="full-season"> All 12 days represented</label>
+        <div class="row golf">
+          <h2 id="golf-label">Code golf</h2>
+          <button class="link" id="golf-count" title="Inspect flagged entries for these days and scope" aria-label="Inspect golfed solutions"></button>
+        </div>
+        <div id="golf-filter" role="radiogroup" aria-labelledby="golf-label">
+          <label><input type="radio" name="golf" id="all-golf" value="all" checked><span>All</span></label>
+          <label><input type="radio" name="golf" id="exclude-golf" value="exclude" aria-label="Exclude golfed solutions"><span>No golf</span></label>
+          <label><input type="radio" name="golf" id="only-golf" value="only"><span>Golfed only</span></label>
+        </div>
+      </section>
+      <section class="languages">
+        <div class="row"><h2>Languages <span id="language-count"></span></h2><div><button class="link" id="all-lang">All</button><button class="link" id="no-lang">None</button><button class="link" id="mech-only">Mech</button></div></div>
+        <div class="search"><svg viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="6"/><path d="m13 13 5 5"/></svg><input id="search" type="search" placeholder="Find a language" aria-label="Find a language"></div>
+        <div class="row list-head"><button id="sort-lang" title="Change language order">Name ↓</button><span id="list-hint">Entries · σ</span></div>
+        <div id="languages"></div>
+      </section>
+    </aside>
+    <article>
+      <section class="chart-card">
+        <div class="title"><div><h2 id="plot-title"></h2><div id="subtitle"></div></div><button id="enlarge" class="bordered" title="Expand chart" aria-label="Expand chart" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="M2 8V2h6m4 0h6v6m0 4v6h-6m-4 0H2v-6"/></svg></button></div>
+        <div id="study-note">
+          <span id="study-caption" aria-live="polite"></span>
+          <button type="button" id="evidence" class="link">Compare builds</button>
+        </div>
+        <div class="toolbar" id="measure-tools">
+          <div id="axis-tools">
+            <label>X axis<select id="axis-x"><option value="loc" selected>LOC</option><option value="speed">Speed</option><option value="memory">Memory</option><option value="binary">Binary size</option><option value="compile">Compile time</option></select></label>
+            <button type="button" class="bordered" id="swap" title="Swap axes" aria-label="Swap axes">⇄</button>
+            <label>Y axis<select id="axis-y"><option value="loc">LOC</option><option value="speed" selected>Speed</option><option value="memory">Memory</option><option value="binary">Binary size</option><option value="compile">Compile time</option></select></label>
+          </div>
+          <label id="target-tool">Build output<select id="compile-target"><option value="default" selected>Standard builds</option><option value="all">All targets</option></select></label>
+          <label id="series-tool">Dataset<select id="series">
+            <option value="paired" selected>Paired replay</option>
+            <option value="raw">Survey · raw</option>
+            <option value="adjusted">Survey · adjusted</option>
+          </select></label>
+          <label id="timing-tool">Timing<select id="timing"><option value="launch" selected>Launch to exit</option><option value="resident">Resident execution</option></select></label>
+          <small id="coverage" aria-live="polite"></small>
+        </div>
+        <div class="toolbar" id="scatter-tools">
+          <label>Frame<select id="chart-axes"><option value="samples">All points</option><option value="means">Medians</option></select></label>
+          <label>Points<select id="show-samples"><option value="off">Off</option><option value="dim" selected>Dim</option><option value="highlight">Highlight</option></select></label>
+          <label>Medians<select id="show-medians"><option value="off">Off</option><option value="dim">Dim</option><option value="highlight" selected>Highlight</option></select></label>
+          <label>Density<select id="show-density"><option value="off">Off</option><option value="dim">Dim</option><option value="highlight">Highlight</option></select></label>
+          <label>Ellipses<select id="sigma"><option value="both">1σ + 2σ</option><option value="1">1σ</option><option value="2">2σ</option><option value="off">Off</option></select></label>
+          <label><input id="labels" type="checkbox" checked>Labels</label>
+          <label><input id="show-global" type="checkbox">Global median &amp; SD</label>
+        </div>
+        <div class="toolbar" id="box-tools" hidden>
+          <label>Distribution<select id="aggregation"><option value="day">Daily medians</option><option value="submission">All submissions</option></select></label>
+          <label>Order<select id="box-order"><option value="low">Lowest median</option><option value="high">Highest median</option><option value="name">Language</option></select></label>
+          <label><input id="outliers" type="checkbox" checked>Outliers</label>
+        </div>
+        <div class="toolbar" id="count-tools" hidden>
+          <label>Include<select id="scope"><option value="eligible">Eligible submissions</option><option value="timed">Timed submissions</option><option value="all">Full index</option></select></label>
+          <label id="scale-tool">Scale<select id="scale"><option value="log">Logarithmic</option><option value="linear">Linear</option></select></label>
+          <label id="pie-tool">Top <output id="top-value">10</output><input id="top-n" type="range" min="1" max="98" step="1" value="10" aria-label="Top languages"></label>
+        </div>
+        <div id="readout" role="status"></div>
+        <div id="plot-area"><div id="chart-wrap"></div><div id="empty" hidden></div></div>
+        <div id="caption"></div>
+      </section>
+      <section class="index">
+        <div class="row"><h2 id="index-title">Submissions</h2><input type="search" id="find-row" aria-label="Find author or language in submissions" placeholder="Find author or language"></div>
+        <div class="table-scroll"><table><thead id="table-head"></thead><tbody id="table-body"></tbody></table></div>
+        <div class="row pager"><span id="page-count"></span><div><button id="prev" class="bordered">Previous</button> <button id="next" class="bordered">Next</button></div></div>
+      </section>
+    </article>
+  </div>
+</main>
+<div id="tooltip" hidden></div>
+<dialog id="inspector"><div class="dialog-title"><h2 id="dialog-heading"></h2><button id="close" aria-label="Close dialog">×</button></div><div id="details"></div></dialog>
+<script id="aoc-data" type="application/json">@@DATA@@</script>
+<script type="text/plain" id="benchmark-license">@@LICENSE@@</script>
+<script>
+'use strict';
+@@JS@@
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
++> sequence
++> table
++> text
++> @input := cli/stdin
++> @output := cli/stdout
+
+-- Part 1
+
+keys<[u64?]> := text/lines(@input/text)
+ids := [id | id<u64> <- keys]
+result := ids[-1]
+@output/line <- result<string>

@@ -1,0 +1,325 @@
+--- a/src/cli/commands/build_thin.rs
++++ b/src/cli/commands/build_thin.rs
+@@ -175,7 +175,7 @@
+             "entry":entry, "program_revision":revision(artifact), "resources":bindings,
+             "codegen": {
+                 "backend": "cranelift",
+-                "profile": if cfg!(feature = "thin-general") { "thin-general-v1" } else { "standard" },
++                "profile": if cfg!(feature = "thin-general") { "thin-general-indexed-v2" } else { "standard" },
+                 "object_sha256": format!("{:x}", Sha256::digest(&object.object)),
+             },
+             "memory_layout":{"value_slots":object.value_slots, "output_lines":object.output_lines},
+--- a/hosts/gpu/src/native_artifact/program/thin/emit.rs
++++ b/hosts/gpu/src/native_artifact/program/thin/emit.rs
+@@ -287,54 +287,55 @@
+         let keys = self.pointer(Helper::Data, keys, nk)?;
+         let probes = self.pointer(Helper::Data, probes, np)?;
+         let dst = self.pointer(Helper::DataMut, out, np)?;
+-        let done = self.b.create_block();
+-        // Preserve the two source loops in the restricted profile. This
+-        // also avoids allocating a dense table for the count operation.
+-        if !cfg!(feature = "thin-general") {
+-            let calloc = self.c_import("calloc", 2, Some(types::I64))?;
+-            let free = self.c_import("free", 1, None)?;
+-            let b = &mut self.b;
+-            let fallback = b.create_block();
+-            let count = b.create_block();
+-            let bounded = b.create_block();
+-            let gather = b.create_block();
+-            for _ in 0..3 {
+-                b.append_block_param(count, types::I64);
+-            }
+-            for _ in 0..2 {
+-                b.append_block_param(bounded, types::I64);
+-            }
+-            dense::select(b, probes, np, nk, dst, count, bounded, fallback, done);
+-
+-            b.switch_to_block(bounded);
+-            let base = b.block_params(bounded)[0];
+-            let width = b.block_params(bounded)[1];
+-            let word_bytes = b.ins().iconst(types::I64, 8);
+-            let scratch = b.ins().call(calloc, &[width, word_bytes]);
+-            let scratch = b.inst_results(scratch)[0];
+-            b.ins().brif(
+-                scratch,
+-                count,
+-                &[base.into(), width.into(), scratch.into()],
+-                fallback,
+-                &[],
+-            );
+-
+-            b.switch_to_block(count);
+-            let base = b.block_params(count)[0];
+-            let width = b.block_params(count)[1];
+-            let counters = b.block_params(count)[2];
+-            dense::count_keys(b, keys, nk, base, width, counters);
+-            let direct = b.ins().icmp(IntCC::Equal, counters, dst);
+-            b.ins().brif(direct, done, &[], gather, &[]);
+-            b.switch_to_block(gather);
+-            dense::gather(b, probes, np, dst, base, counters);
+-            b.ins().call(free, &[counters]);
+-            b.ins().jump(done, &[]);
+-
+-            b.switch_to_block(fallback);
+-        }
++        let context = self.host_context()?;
++        let scratch = self.c_import("mech_thin_scratch_bytes", 2, Some(types::I64))?;
++        let target = self.module.target_config();
+         let b = &mut self.b;
++        let fallback = b.create_block();
++        let done = b.create_block();
++        let count = b.create_block();
++        let bounded = b.create_block();
++        let gather = b.create_block();
++        for _ in 0..3 {
++            b.append_block_param(count, types::I64);
++        }
++        for _ in 0..2 {
++            b.append_block_param(bounded, types::I64);
++        }
++        dense::select(b, probes, np, nk, dst, count, bounded, fallback, done);
++
++        b.switch_to_block(bounded);
++        let base = b.block_params(bounded)[0];
++        let width = b.block_params(bounded)[1];
++        // The checked span from dense::select fits MAX_COUNTERS. Borrow
++        // aligned scratch only until gather, with no intervening host calls.
++        // A second count may reuse dirty bytes, so clear the entire live span.
++        let bytes = b.ins().ishl_imm(width, 3);
++        let padded = b.ins().iadd_imm(bytes, 7);
++        let borrow = b.ins().call(scratch, &[context, padded]);
++        let raw = b.inst_results(borrow)[0];
++        let initialize = b.create_block();
++        b.ins().brif(raw, initialize, &[], fallback, &[]);
++        b.switch_to_block(initialize);
++        let advanced = b.ins().iadd_imm(raw, 7);
++        let aligned = b.ins().band_imm(advanced, -8);
++        let zero = b.ins().iconst(types::I8, 0);
++        b.call_memset(target, aligned, zero, bytes);
++        b.ins()
++            .jump(count, &[base.into(), width.into(), aligned.into()]);
++
++        b.switch_to_block(count);
++        let base = b.block_params(count)[0];
++        let width = b.block_params(count)[1];
++        let counters = b.block_params(count)[2];
++        dense::count_keys(b, keys, nk, base, width, counters);
++        let direct = b.ins().icmp(IntCC::Equal, counters, dst);
++        b.ins().brif(direct, done, &[], gather, &[]);
++        b.switch_to_block(gather);
++        dense::gather(b, probes, np, dst, base, counters);
++        b.ins().jump(done, &[]);
++
++        b.switch_to_block(fallback);
+         let outer = b.create_block();
+         let read_probe = b.create_block();
+         let inner = b.create_block();
+--- a/src/cli/commands/templates/thin_main.rs.in
++++ b/src/cli/commands/templates/thin_main.rs.in
+@@ -464,18 +464,75 @@
+     Some(value)
+ }
+ 
++// Consume complete, equal-width decimal records. One to nine digits
++// fit in a u32. Validate every byte, including the separator, before
++// publishing a value. A mismatch leaves that whole line for the normal
++// parser, even if it is longer than the previous line.
++fn decimal_prefix<const STRIDE: usize>(text: &str, words: &mut Vec<u64>) -> usize {
++    debug_assert!((2..=10).contains(&STRIDE));
++    let mut used = 0;
++    for row in text.as_bytes().chunks_exact(STRIDE) {
++        let mut value = 0u32;
++        for &byte in &row[..STRIDE - 1] {
++            let digit = byte.wrapping_sub(b'0');
++            if digit > 9 {
++                return used;
++            }
++            value = value * 10 + u32::from(digit);
++        }
++        if row[STRIDE - 1] != b'\n' {
++            break;
++        }
++        words.push(u64::from(value));
++        used += STRIDE;
++    }
++    used
++}
++
+ fn decimal_words(text: &str) -> Vec<u64> {
+     // An ill-formed decimal contributes an absent element to the conversion.
+     // The typed comprehension only consumes present elements, so walking the
+     // borrowed line view can produce its word vector directly.
+-    let newlines = text.bytes().filter(|&byte| byte == b'\n').count();
+-    let line_count = newlines + usize::from(!text.is_empty() && !text.ends_with('\n'));
+-    let max_words = line_count.min(text.len() - newlines);
+     let mut words = Vec::new();
+-    // This is an upper bound. If reserving it fails, a sparse result may
+-    // still fit; let the vector grow with the actual number of present IDs.
+-    let _ = words.try_reserve_exact(max_words);
+-    words.extend(text.lines().filter_map(decimal_word));
++    // The first record suggests a stride and an initial reservation.
++    // Every record is checked and the vector grows on demand.
++    let width = text.bytes().take(21).position(|b| b == b'\n').map_or(21, |i| i + 1);
++    let _ = words.try_reserve_exact(text.len().div_ceil(width.max(2)).min(8192));
++    let used = match width {
++        2 => decimal_prefix::<2>(text, &mut words),
++        3 => decimal_prefix::<3>(text, &mut words),
++        4 => decimal_prefix::<4>(text, &mut words),
++        5 => decimal_prefix::<5>(text, &mut words),
++        6 => decimal_prefix::<6>(text, &mut words),
++        7 => decimal_prefix::<7>(text, &mut words),
++        8 => decimal_prefix::<8>(text, &mut words),
++        9 => decimal_prefix::<9>(text, &mut words),
++        10 => decimal_prefix::<10>(text, &mut words),
++        _ => 0,
++    };
++    let text = &text[used..];
++    let mut value = 0u64;
++    let mut start = 0usize;
++    for (i, &byte) in text.as_bytes().iter().enumerate() {
++        let digit = byte.wrapping_sub(b'0');
++        if digit < 10 && i - start < 19 {
++            value = value * 10 + u64::from(digit);
++        } else if byte == b'\n' {
++            if i != start {
++                words.push(value);
++            }
++            value = 0;
++            start = i + 1;
++        } else {
++            // CRLF, long integers (including leading zeroes), overflow and
++            // malformed lines retain the ordinary conversion semantics.
++            words.extend(text[start..].lines().filter_map(decimal_word));
++            return words;
++        }
++    }
++    if start != text.len() {
++        words.push(value);
++    }
+     words
+ }
+ 
+@@ -868,6 +925,43 @@
+     ctx.insert(Value::Words(words))
+ }
+ 
++// A bounded bitmap represents arbitrary unsigned domains by offset. Limit
++// the scratch to one bit per potential value and eight bits per input word.
++fn distinct_by_bits(input: &[u64], words: &mut Vec<u64>) -> bool {
++    let Some((lo, span)) = compact_domain(input, 8, 1 << 18) else {
++        return false;
++    };
++    let mut bits = Vec::new();
++    let length = span.div_ceil(64);
++    if bits.try_reserve_exact(length).is_err() {
++        return false;
++    }
++    bits.resize(length, 0u64);
++    for &value in input {
++        let i = (value - lo) as usize;
++        bits[i / 64] |= 1u64 << (i % 64);
++    }
++    if words.try_reserve_exact(span.min(input.len())).is_err() {
++        return false;
++    }
++    for (index, mut present) in bits.into_iter().enumerate() {
++        while present != 0 {
++            let bit = present.trailing_zeros() as u64;
++            words.push(lo + (index as u64 * 64 + bit));
++            present &= present - 1;
++        }
++    }
++    true
++}
++
++fn compact_domain(input: &[u64], density: usize, cap: usize) -> Option<(u64, usize)> {
++    let first = *input.first()?;
++    let (lo, hi) = input.iter().fold((first, first), |(lo, hi), &x| (lo.min(x), hi.max(x)));
++    let bound = cap.min(input.len().saturating_mul(density));
++    let delta = hi - lo;
++    (delta < bound as u64).then(|| (lo, delta as usize + 1))
++}
++
+ fn fill_unique_words(input: &[u64], words: &mut Vec<u64>) -> Result<(), &'static str> {
+     // Small unsigned keys can be emitted in canonical order from a bitmap.
+     let mut present = 0u64;
+@@ -887,6 +981,9 @@
+             present &= present - 1;
+         }
+     } else {
++        if input.len() >= 64 && words.is_empty() && distinct_by_bits(input, words) {
++            return Ok(());
++        }
+         words
+             .try_reserve_exact(input.len())
+             .map_err(|_| "thin set is too large")?;
+@@ -1149,6 +1246,57 @@
+     }
+     let indices = select_rank_indices(&order, rows, ends);
+     ctx.insert(Value::Words(indices))
++}
++
++// Stable counting passes from least to most significant sort key.
++// This produces the complete one-based permutation for any number of
++// unsigned columns, including mixed directions and equal key tuples.
++fn stable_column_order(order: &[(&[u64], bool)], rows: usize) -> Option<Vec<u64>> {
++    let mut indices: Vec<_> = (1..=rows as u64).collect();
++    let mut scratch = Vec::new();
++    let mut counts = Vec::new();
++    for &(column, reverse) in order.iter().rev() {
++        // A suffix that already agrees with the original row order
++        // contributes no permutation. Later stable passes preserve ties.
++        if scratch.is_empty() && if reverse {
++            column.windows(2).all(|w| w[0] >= w[1])
++        } else {
++            column.windows(2).all(|w| w[0] <= w[1])
++        } {
++            continue;
++        }
++        let (base, span) = compact_domain(column, 4, 1 << 14)?;
++        if span == 1 {
++            continue;
++        }
++        let bucket = |i: u64| {
++            let offset = (column[i as usize - 1] - base) as usize;
++            if reverse { span - 1 - offset } else { offset }
++        };
++        counts.clear();
++        counts.try_reserve_exact(span).ok()?;
++        counts.resize(span, 0usize);
++        for &i in &indices {
++            counts[bucket(i)] += 1;
++        }
++        let mut next = 0;
++        for n in &mut counts {
++            let size = *n;
++            *n = next;
++            next += size;
++        }
++        if scratch.is_empty() {
++            scratch.try_reserve_exact(rows).ok()?;
++            scratch.resize(rows, 0);
++        }
++        for &i in &indices {
++            let target = &mut counts[bucket(i)];
++            scratch[*target] = i;
++            *target += 1;
++        }
++        core::mem::swap(&mut indices, &mut scratch);
++    }
++    Some(indices)
+ }
+ 
+ fn select_rank_indices(
+@@ -1168,6 +1316,11 @@
+         return indices;
+     }
+ 
++    if ends.is_none() && rows >= 64
++        && let Some(indices) = stable_column_order(order, rows)
++    {
++        return indices;
++    }
+     let compare = |&left: &u64, &right: &u64| {
+         for &(words, descending) in order {
+             let cmp = words[left as usize - 1].cmp(&words[right as usize - 1]);

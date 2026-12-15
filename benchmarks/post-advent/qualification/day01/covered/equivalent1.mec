@@ -1,0 +1,26 @@
++> sequence
++> table
++> text
++> @input := cli/stdin
++> @output := cli/stdout
+
+-- Part 1
+
+keys<[u64?]> := text/lines(@input/text)
+ids := [id | id<u64> <- keys]
+distinct<{u64}> := ids
+bins<[u64]> := distinct
+counts := [sequence/length([id | id <- ids, bin == id]) | bin <- bins]
+inventory := | count<u64> id<u64> | counts bins |
+order := inventory_sort-indices([(.count, :desc), (.id, :asc)])
+ranked := bins[order]
+top := ranked[1..=3]
+most := top[1] * top[2] * top[3]                
+
+@output/line <- most<string>
+
+-- Part 2
+
+bottom := ranked[-1..=-3]
+least := bottom[1] * bottom[2] * bottom[3]  
+@output/line <- least<string>

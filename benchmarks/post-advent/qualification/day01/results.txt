@@ -1,0 +1,68 @@
+indexed 64 paired rounds
+launch   g01        2970.062 us  1.2260x Nim  paired 1.2340 [1.2171, 1.2430]  1.2979x C diagnostic  paired 1.3014 [1.2876, 1.3116]
+launch   p01        2288.375 us  0.9446x Nim  paired 0.9453 [0.9376, 0.9537]  1.0000x C diagnostic  paired 1.0000 [1.0000, 1.0000]
+launch   p02        2422.479 us  1.0000x Nim  paired 1.0000 [1.0000, 1.0000]  1.0586x C diagnostic  paired 1.0579 [1.0486, 1.0665]
+launch   v02        2349.312 us  0.9698x Nim  paired 0.9757 [0.9647, 0.9827]  1.0266x C diagnostic  paired 1.0288 [1.0160, 1.0378]
+resident g01         744.917 us  11.4236x Nim  paired 11.4364 [11.2491, 11.6188]  19.0392x C diagnostic  paired 19.1345 [18.2041, 24.0927]
+resident p01          39.126 us  0.6000x Nim  paired 0.5996 [0.4853, 0.6440]  1.0000x C diagnostic  paired 1.0000 [1.0000, 1.0000]
+resident p02          65.209 us  1.0000x Nim  paired 1.0000 [1.0000, 1.0000]  1.6666x C diagnostic  paired 1.6680 [1.5528, 2.0605]
+resident v02         114.230 us  1.7518x Nim  paired 1.7626 [1.7282, 1.7765]  2.9196x C diagnostic  paired 2.9629 [2.8232, 3.7177]
+optimized 128 paired rounds
+launch   g01        2993.438 us  1.2323x Nim  paired 1.2347 [1.2273, 1.2429]  1.3053x C diagnostic  paired 1.3064 [1.2946, 1.3155]
+launch   p01        2293.334 us  0.9441x Nim  paired 0.9462 [0.9398, 0.9538]  1.0000x C diagnostic  paired 1.0000 [1.0000, 1.0000]
+launch   p02        2429.062 us  1.0000x Nim  paired 1.0000 [1.0000, 1.0000]  1.0592x C diagnostic  paired 1.0569 [1.0484, 1.0641]
+launch   v02        2364.291 us  0.9733x Nim  paired 0.9773 [0.9714, 0.9855]  1.0309x C diagnostic  paired 1.0303 [1.0218, 1.0399]
+launch   v03        2320.001 us  0.9551x Nim  paired 0.9589 [0.9493, 0.9647]  1.0116x C diagnostic  paired 1.0115 [1.0026, 1.0225]
+resident g01         745.521 us  11.5622x Nim  paired 11.5852 [11.4664, 11.7133]  18.8941x C diagnostic  paired 18.9319 [18.6270, 19.4868]
+resident p01          39.458 us  0.6120x Nim  paired 0.6093 [0.5865, 0.6262]  1.0000x C diagnostic  paired 1.0000 [1.0000, 1.0000]
+resident p02          64.479 us  1.0000x Nim  paired 1.0000 [1.0000, 1.0000]  1.6341x C diagnostic  paired 1.6412 [1.5969, 1.7051]
+resident v02         113.875 us  1.7661x Nim  paired 1.7785 [1.7441, 1.8076]  2.8860x C diagnostic  paired 2.9351 [2.8478, 3.0370]
+resident v03          64.188 us  0.9955x Nim  paired 0.9910 [0.9817, 1.0119]  1.6267x C diagnostic  paired 1.6336 [1.5866, 1.6929]
+repo-compare 256 paired rounds
+launch   both       2294.209 us  0.9525x Nim  paired 0.9517 [0.9477, 0.9566]  1.0026x C diagnostic  paired 1.0026 [0.9974, 1.0082]
+launch   p01        2288.291 us  0.9500x Nim  paired 0.9500 [0.9444, 0.9541]  1.0000x C diagnostic  paired 1.0000 [1.0000, 1.0000]
+launch   p02        2408.729 us  1.0000x Nim  paired 1.0000 [1.0000, 1.0000]  1.0526x C diagnostic  paired 1.0526 [1.0481, 1.0589]
+launch   v05        2296.812 us  0.9535x Nim  paired 0.9542 [0.9480, 0.9578]  1.0037x C diagnostic  paired 1.0034 [0.9978, 1.0103]
+resident both         40.042 us  0.6184x Nim  paired 0.6212 [0.6141, 0.6305]  1.0213x C diagnostic  paired 1.0348 [1.0188, 1.0698]
+resident p01          39.209 us  0.6055x Nim  paired 0.6035 [0.5911, 0.6142]  1.0000x C diagnostic  paired 1.0000 [1.0000, 1.0000]
+resident p02          64.750 us  1.0000x Nim  paired 1.0000 [1.0000, 1.0000]  1.6514x C diagnostic  paired 1.6569 [1.6282, 1.6918]
+resident v05          40.020 us  0.6181x Nim  paired 0.6223 [0.6154, 0.6293]  1.0207x C diagnostic  paired 1.0280 [1.0134, 1.0458]
+scratch 500 paired rounds
+launch   g01        3000.833 us  1.2329x Nim  paired 1.2337 [1.2311, 1.2378]  1.2955x C diagnostic  paired 1.2972 [1.2931, 1.3017]
+launch   p01        2316.396 us  0.9517x Nim  paired 0.9502 [0.9471, 0.9536]  1.0000x C diagnostic  paired 1.0000 [1.0000, 1.0000]
+launch   p02        2434.042 us  1.0000x Nim  paired 1.0000 [1.0000, 1.0000]  1.0508x C diagnostic  paired 1.0524 [1.0486, 1.0559]
+launch   v02        2380.166 us  0.9779x Nim  paired 0.9790 [0.9756, 0.9830]  1.0275x C diagnostic  paired 1.0281 [1.0239, 1.0323]
+launch   v03        2330.479 us  0.9575x Nim  paired 0.9561 [0.9531, 0.9595]  1.0061x C diagnostic  paired 1.0050 [1.0021, 1.0097]
+launch   v04        2318.876 us  0.9527x Nim  paired 0.9531 [0.9480, 0.9557]  1.0011x C diagnostic  paired 1.0014 [0.9982, 1.0060]
+resident g01         746.229 us  11.5173x Nim  paired 11.5148 [11.4617, 11.5611]  18.8323x C diagnostic  paired 18.9067 [18.6910, 19.0969]
+resident p01          39.625 us  0.6116x Nim  paired 0.6117 [0.6046, 0.6213]  1.0000x C diagnostic  paired 1.0000 [1.0000, 1.0000]
+resident p02          64.792 us  1.0000x Nim  paired 1.0000 [1.0000, 1.0000]  1.6351x C diagnostic  paired 1.6347 [1.6095, 1.6539]
+resident v02         114.354 us  1.7649x Nim  paired 1.7652 [1.7529, 1.7755]  2.8859x C diagnostic  paired 2.8981 [2.8651, 2.9402]
+resident v03          64.708 us  0.9987x Nim  paired 0.9973 [0.9892, 1.0032]  1.6330x C diagnostic  paired 1.6335 [1.6121, 1.6571]
+resident v04          41.604 us  0.6421x Nim  paired 0.6514 [0.6411, 0.6651]  1.0499x C diagnostic  paired 1.0748 [1.0516, 1.1043]
+short 500 paired rounds
+launch   g01        3002.771 us  1.2300x Nim  paired 1.2308 [1.2272, 1.2347]  1.2967x C diagnostic  paired 1.2985 [1.2933, 1.3021]
+launch   p01        2315.750 us  0.9486x Nim  paired 0.9488 [0.9461, 0.9514]  1.0000x C diagnostic  paired 1.0000 [1.0000, 1.0000]
+launch   p02        2441.250 us  1.0000x Nim  paired 1.0000 [1.0000, 1.0000]  1.0542x C diagnostic  paired 1.0540 [1.0511, 1.0570]
+launch   v02        2383.188 us  0.9762x Nim  paired 0.9765 [0.9738, 0.9796]  1.0291x C diagnostic  paired 1.0290 [1.0256, 1.0332]
+launch   v03        2336.042 us  0.9569x Nim  paired 0.9560 [0.9526, 0.9592]  1.0088x C diagnostic  paired 1.0081 [1.0047, 1.0112]
+launch   v04        2317.396 us  0.9493x Nim  paired 0.9488 [0.9463, 0.9514]  1.0007x C diagnostic  paired 1.0009 [0.9985, 1.0041]
+launch   v05        2321.104 us  0.9508x Nim  paired 0.9501 [0.9473, 0.9529]  1.0023x C diagnostic  paired 1.0014 [0.9986, 1.0044]
+resident g01         745.333 us  11.5184x Nim  paired 11.5266 [11.4811, 11.5826]  18.8000x C diagnostic  paired 18.8521 [18.6938, 19.0427]
+resident p01          39.645 us  0.6127x Nim  paired 0.6084 [0.6005, 0.6155]  1.0000x C diagnostic  paired 1.0000 [1.0000, 1.0000]
+resident p02          64.708 us  1.0000x Nim  paired 1.0000 [1.0000, 1.0000]  1.6322x C diagnostic  paired 1.6436 [1.6246, 1.6652]
+resident v02         114.709 us  1.7727x Nim  paired 1.7685 [1.7595, 1.7854]  2.8934x C diagnostic  paired 2.9218 [2.8898, 2.9522]
+resident v03          64.709 us  1.0000x Nim  paired 0.9977 [0.9905, 1.0071]  1.6322x C diagnostic  paired 1.6430 [1.6210, 1.6732]
+resident v04          40.688 us  0.6288x Nim  paired 0.6338 [0.6279, 0.6404]  1.0263x C diagnostic  paired 1.0518 [1.0361, 1.0696]
+resident v05          40.333 us  0.6233x Nim  paired 0.6260 [0.6196, 0.6336]  1.0173x C diagnostic  paired 1.0305 [1.0179, 1.0559]
+stages 48 paired rounds
+launch   counts     2372.458 us
+launch   read       2321.834 us
+launch   set        2340.354 us
+launch   sort       2387.896 us
+launch   v02        2396.354 us
+resident counts      100.000 us
+resident read         56.292 us
+resident set         100.001 us
+resident sort        113.896 us
+resident v02         114.395 us

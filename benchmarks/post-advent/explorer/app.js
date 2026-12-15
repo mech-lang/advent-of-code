@@ -1,0 +1,256 @@
+const $=id=>document.getElementById(id);
+const {entries,colors,replay}=JSON.parse($('aoc-data').textContent);
+normalize(entries);
+const rawSurvey=rawRatios(entries);
+const replayRows=pairedRows(entries,replay.rows);
+let preferredSeries='paired';
+const names=Object.keys(colors).sort((a,b)=>a.localeCompare(b));
+const golfMode=()=>$('golf-filter').querySelector('input:checked').value;
+const nonGolf=filterGolf(entries,'exclude');
+const golfed=filterGolf(entries,'only').sort((a,b)=>a.day-b.day||a.lang.localeCompare(b.lang));
+const palette=Object.fromEntries(names.map(k=>[k,darkColor(colors[k])]));
+const col=k=>palette[k]??'#7e909e';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// Reuse formatters when replacing the visible table during a transition.
+const num=new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format;
+const milliseconds=new Intl.NumberFormat('en-US',{maximumFractionDigits:3}).format;
+const ratio=v=>!v?'—':(v>1&&v<1.005?v.toPrecision(5):v<100?v.toFixed(2):num(+v.toFixed(1)))+'×';
+const lines=n=>n?num(n)+' LOC':'LOC unavailable';
+const time=n=>!n?'—':n<.001?num(n*1e6)+' ns':n<1?num(n*1000)+' µs':milliseconds(n)+' ms';
+const memory=n=>n?num(n/1048576)+' MiB':'—';
+const buildTime=n=>!n?'—':n<1000?num(n)+' ms':num(n/1000)+' s';
+const fileSize=n=>!n?'—':n<1048576?num(n/1024)+' KiB':memory(n);
+const plural=(n,s)=>num(n)+' '+s+(n===1?'':'s');
+const dot=lang=>`<i class="swatch" style="--c:${col(lang)}"></i>`;
+const colorName=lang=>dot(lang)+' '+esc(lang);
+const dayName=d=>'Day '+d;
+const tabIcon=path=>`<svg viewBox="0 0 20 20" aria-hidden="true"><path d="${path}"/></svg>`;
+// Racing Car, Microsoft Fluent Emoji (High Contrast). Use the tab color and crop empty space.
+// https://github.com/microsoft/fluentui-emoji/tree/main/assets/Racing%20car
+/*
+MIT License
+
+Copyright (c) Microsoft Corporation.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE
+*/
+const raceCar=`<svg class="race-car" viewBox="1 18 30 13" aria-hidden="true">
+<path d="M30 19V23.6713C29.175 22.6518 27.9136 22 26.5 22C26.331 22 26.1642 22.0093 26 22.0275V19H30Z"/>
+<path d="M22.7578 29C22.2791 28.285 22 27.4251 22 26.5C22 26.331 22.0093 26.1642 22.0275 26H12.9725C12.9907 26.1642 13 26.331 13 26.5C13 27.4251 12.7209 28.285 12.2422 29H22.7578Z"/>
+<path d="M8.5 30C10.433 30 12 28.433 12 26.5C12 24.567 10.433 23 8.5 23C6.567 23 5 24.567 5 26.5C5 28.433 6.567 30 8.5 30ZM8.5 28C7.67157 28 7 27.3284 7 26.5C7 25.6716 7.67157 25 8.5 25C9.32843 25 10 25.6716 10 26.5C10 27.3284 9.32843 28 8.5 28Z"/>
+<path d="M26.5 30C28.433 30 30 28.433 30 26.5C30 24.567 28.433 23 26.5 23C24.567 23 23 24.567 23 26.5C23 28.433 24.567 30 26.5 30ZM26.5 28C25.6716 28 25 27.3284 25 26.5C25 25.6716 25.6716 25 26.5 25C27.3284 25 28 25.6716 28 26.5C28 27.3284 27.3284 28 26.5 28Z"/>
+<path d="M21 24H22.7578C22.5513 24.3085 22.3819 24.644 22.2561 25H12.7439C12.4953 24.2965 12.0766 23.6732 11.5373 23.1796C12.3503 23.0603 13.1732 23 14 23H16L17 24H19V22C19 21.45 19.45 21 20 21C21.1354 21 22.2429 21.2658 23.2397 21.7643L21 24Z"/>
+<path d="M4 26H4.02746C4.00932 26.1642 4 26.331 4 26.5C4 27.4251 4.27914 28.285 4.75777 29H2V27L4 26Z"/>
+</svg>`;
+const tabs={
+ scatter:['Scatter',tabIcon('M3 2v15h15M7 13h.01m4-6h.01m4 3h.01m2-6h.01M6 8h.01M12 14h.01')],
+ speed:['Speed',raceCar],
+ memory:['Memory',tabIcon('M5 5h10v10H5zM8 2v3m4-3v3M8 15v3m4-3v3M2 8h3m-3 4h3m10-4h3m-3 4h3M8 8h4v4H8z')],
+ compile:['Compile time',tabIcon('M6 2h8M10 2v3M15 6l2-2M10 8v4l3 1M17 11.5a7 7 0 1 1-14 0 7 7 0 1 1 14 0Z')],
+ binary:['Binary size',tabIcon('M4 2h8l4 4v12H4zM12 2v5h4M7 10h2v4H7zM12 10h1v4')],
+ loc:['LOC',tabIcon('M7 5l-5 5 5 5m6-10 5 5-5 5M11 3 9 17')],
+ histogram:['Histogram',tabIcon('M2 17h16M4 15V9h2v6m3 0V3h2v12m3 0V6h2v9')],
+ pie:['Pie',tabIcon('M8 2a8 8 0 1 0 10 10H8V2zm3 0v7h7a8 8 0 0 0-7-7z')]
+};
+const state={view:'scatter',days:new Set(DAYS),langs:new Set(names),pinned:new Set(),byCount:true,
+ other:false,top:10,page:0,order:'day',asc:true};
+let model,scatterState,baseHint='';
+const countView=()=>['histogram','pie'].includes(state.view);
+const boxView=()=>['speed','memory','compile','binary','loc'].includes(state.view);
+const metrics={
+  compile:{title:'Compile time',axis:'Build time / fastest build',base:'fastest build',better:'Faster builds',unit:'build time'},
+  binary:{title:'Binary size',axis:'Bytes / smallest binary',base:'smallest measured output',better:'Smaller binaries',unit:'binary size'},
+  loc:{title:'Source length',axis:'Lines / fewest lines',base:'shortest source',better:'Fewer lines',unit:'LOC'},
+  speed:{title:'Speed',axis:'Time / fastest median',better:'Faster',unit:'time'},
+  memory:{title:'Peak memory',axis:'Peak RSS / lowest RSS',base:'lowest peak RSS',better:'Less memory',unit:'RSS'}
+};
+const timings={
+  launch:{title:'Launch to exit',base:'fastest adjusted launch',description:'Process start through exit, including all input and output.'},
+  resident:{title:'Resident execution',base:'fastest resident time',description:'Ready process, from input delivery to complete answers.'}
+};
+// Preserve a submission threshold above 12 across visits to a daily plot.
+let requestedMinimum=1;
+function makeModel(){
+  const scope=countView()?$('scope').value:'timed';
+  const golf=golfMode();
+  const fullSurvey=golf==='only'?golfed:golf==='exclude'?nonGolf:entries;
+  const x=$('axis-x').value,y=$('axis-y').value;
+  const scatter=state.view==='scatter',speed=state.view==='speed'||(scatter&&[x,y].includes('speed'));
+  const compile=state.view==='compile'||(scatter&&[x,y].includes('compile'));
+  const binary=state.view==='binary'||(scatter&&[x,y].includes('binary'));
+  const builds=compile||binary;
+  const menu=$('compile-target');
+  if(binary&&targets.has(menu.value)&&!binaryTargets.has(menu.value))menu.value='default';
+  const choice=menu.value;
+  const target=!builds?'all':choice!=='default'?choice:binary?'native':'standard';
+  const window=speed?$('timing').value:'launch';
+  const canPair=speed&&(!scatter||[x,y].includes('loc'));
+  const canAdjust=speed&&window==='launch';
+  const series=preferredSeries==='paired'&&canPair?'paired':
+    preferredSeries==='adjusted'&&canAdjust?'adjusted':'raw';
+  const paired=series==='paired';
+  const population=paired?replayRows:rawSurvey;
+  const source=series==='adjusted'?fullSurvey:filterGolf(population,golf);
+  const reviewed=series==='adjusted'?golfed:filterGolf(population,'only');
+  const days=r=>state.days.has(r.day);
+  const base=eligibleRows(source,scope);
+  const measurements=group=>selectBuilds(timingRows(group,window),target);
+  const measured=measurements(base);
+  const required=boxView()?state.view:null;
+  const visible=group=>scatter?project(group,x,y):required?group.filter(r=>r[required]>0):group;
+  const pool=visible(measured);
+  const selectedDays=pool.filter(days);
+  const omitted=measured.filter(days).length-selectedDays.length;
+  const flagged=golf==='only'?selectedDays:visible(measurements(eligibleRows(reviewed,scope))).filter(days);
+  const daily=boxView()&&$('aggregation').value==='day';
+  const label=daily?'Minimum measured days':countView()?'Minimum submissions':'Minimum measured entries';
+  $('minimum-label').textContent=label;
+  $('minimum-label').title=daily?'Count distinct selected days with a measurement.':
+    scatter?'Count submissions with both selected measurements.':'Count submissions present in this view.';
+  $('min-value').setAttribute('aria-label',label+' value');
+  const maximum=daily?DAYS.length:50,minimum=Math.min(requestedMinimum,maximum);
+  for(const input of [$('minimum'),$('min-value')]){
+    input.max=maximum;
+    input.value=minimum;
+  }
+  const all=byLanguage(pool,state.days,minimum,$('full-season').checked,daily);
+  const active=new Map([...all].filter(([lang])=>state.langs.has(lang)));
+  const rows=[...active.values()].flat();
+  const summaries=[...active].map(([lang,bucket])=>summarize(lang,bucket,scatter));
+  const byKey=new Map(selectedDays.map(r=>[r.key,r]));
+  const timing={...timings[window]};
+  if(window==='launch'&&series!=='adjusted')timing.base='lowest raw launch median';
+  if(window==='resident'&&paired)timing.description='After the readiness byte, through the final stdout read.';
+  const axis=k=>({...metrics[k],...(k==='speed'?timing:{})});
+  return {scope,daily,all,active,rows,omitted,summaries,selectedDays,counts:countsByLanguage(active),byKey,flagged,golf,
+    speed,builds,binary,target,window,timing,series,paired,canPair,canAdjust,x:axis(x),y:axis(y),available:measured.filter(days).length,total:base.filter(days).length};
+}
+function rail(){
+  const q=$('search').value.toLowerCase().trim(),isPlot=state.view==='scatter';
+  const counts=new Map([...model.all].map(([lang,rows])=>[lang,sampleCount(rows,model.daily)]));
+  let langs=names.filter(l=>model.all.has(l)&&l.toLowerCase().includes(q));
+  if(state.byCount) langs.sort((a,b)=>counts.get(b)-counts.get(a)||a.localeCompare(b));
+  $('language-count').textContent=`${model.active.size}/${model.all.size}`;
+  $('sort-lang').textContent=state.byCount?'By entries ↓':'Name A–Z';
+  $('list-hint').textContent=model.daily?'Measured days':isPlot?'Entries · pin σ':'Entries';
+  const list=$('languages'),pos=list.scrollTop;
+  const html=langs.map(l=>{
+    const checked=state.langs.has(l),rs=model.all.get(l),a=esc(l);
+    return `<div class="lang ${checked?'':'off'}" data-rail="${a}" style="--c:${col(l)}">
+      <label title="${a}"><input type="checkbox" data-lang="${a}" ${checked?'checked':''}>${dot(l)}<span>${a}</span></label>
+      <button class="count" data-inspect="${a}" aria-label="Inspect ${a} submissions" title="View submissions">${counts.get(l)}</button>
+      ${isPlot?`<button class="oval" aria-pressed="${state.pinned.has(l)}" aria-label="Pin ${a} ellipses" title="${rs.filter(r=>r.x).length<2?'Needs two points':'Pin covariance ellipses'}" data-pin="${a}" ${rs.filter(r=>r.x).length<2?'disabled':''}><svg viewBox="0 0 22 18"><ellipse cx="11" cy="9" rx="9" ry="5"/></svg></button>`:''}</div>`;
+  }).join('')||'<p class="quiet">No languages match these filters.</p>';
+  if(html!==rail.last){
+    list.innerHTML=html;
+    rail.last=html;
+    if(pos)list.scrollTop=pos;
+  }
+}
+function render(resetPage=true){
+  if(resetPage){state.page=0;state.other=false}
+  clearHover();model=makeModel();
+  const {rows,active,all}=model;
+  $('golf-count').textContent=model.flagged.length;
+  $('golf-count').disabled=!model.flagged.length;
+  const langCount=new Set(rows.map(r=>r.lang)).size;
+  const represented=new Set(rows.map(r=>r.day)).size;
+  $('summary').innerHTML=`<b>${num(rows.length)}</b> ${countView()?'submissions':'measurements'}<i>·</i><b>${langCount}</b> language${langCount===1?'':'s'}<i>·</i><b>${represented}</b> of ${DAYS.length} days`;
+  $('filters-toggle').textContent=`Filters · ${state.days.size} days · ${active.size} languages`;
+  for(const button of $('days').children)button.setAttribute('aria-pressed',state.days.has(+button.dataset.day));
+  for(const button of $('tabs').children)button.setAttribute('aria-pressed',state.view===button.dataset.view);
+  $('measure-tools').hidden=state.view!=='scatter'&&!model.speed&&!model.builds;
+  $('target-tool').hidden=!model.builds;
+  if(model.builds){
+    const options=$('compile-target').options;
+    options[0].textContent=model.binary?'Native executables':'Standard builds';
+    for(const opt of options)opt.hidden=model.binary&&((targets.has(opt.value)&&!binaryTargets.has(opt.value))||(opt.value==='native'&&options.selectedIndex===0));
+  }
+  $('axis-tools').hidden=state.view!=='scatter';
+  $('timing-tool').hidden=!model.speed;
+  $('series-tool').hidden=!model.speed;
+  $('series').options[0].disabled=!model.canPair;
+  $('series').options[2].disabled=!model.canAdjust;
+  $('series').value=model.series;
+  $('study-note').classList.toggle('survey',!model.paired);
+  $('study-caption').innerHTML=model.paired
+    ? '<strong>Paired replay · '+esc(replay.cpu)+'</strong> &nbsp; '+replay.rounds+' rounds per window. Restricted Mech compiler. 33 of 34 finalists passed both inputs. Select Survey for all historical measurements.'
+    : '<strong>Historical survey</strong> &nbsp; Includes tuned Mech builds and unverified historical timings. '+
+      (model.series==='adjusted'?'Ratios use batch controls. Times are raw.':model.speed&&!model.canPair?
+        'The replay covers speed and LOC only. Build and runtime samples can come from different binaries.':
+        'Rankings can change with the timing batch.');
+  $('coverage').hidden=!model.builds&&model.window==='launch';
+  if(!$('coverage').hidden){
+    const langs=new Set(model.selectedDays.map(r=>r.lang)).size;
+    $('coverage').title='Measured for the selected days, metrics and target, before minimum and language filters';
+    $('coverage').textContent=num(model.selectedDays.length)+' of '+num(model.total)+' timed submissions · '+plural(langs,'language');
+  }
+  $('scatter-tools').hidden=state.view!=='scatter';
+  $('box-tools').hidden=!boxView();
+  $('count-tools').hidden=!countView();
+  $('scale-tool').hidden=state.view==='pie';
+  $('pie-tool').hidden=state.view!=='pie';
+  rail();draw();renderTable();syncLocation();
+}
+function hint(s){baseHint=s;$('readout').textContent=s}
+function empty(s){$('empty').textContent=s;$('empty').hidden=false}
+function draw(keep=false){
+  const previous=scatterState;
+  if(previous?.frame!=null)cancelAnimationFrame(previous.frame);
+  clearHover();scatterState=null;
+  const wrap=$('chart-wrap'),prev=wrap.scrollTop;
+  wrap.replaceChildren();$('empty').hidden=true;$('caption').replaceChildren();
+  const view=state.view;
+  if(view==='scatter') renderScatter(previous);
+  else if(boxView()) renderRanks(view);
+  else if(view==='pie') renderPie();
+  else renderRanks('histogram');
+  if(model.golf!=='all'){
+    const subset=model.golf==='only'?'Golfed only':'No golf';
+    $('subtitle').textContent=subset+' · '+$('subtitle').textContent;
+  }
+  if(!model.rows.length) empty(!state.days.size?'Select a day to begin.':model.window!=='launch'&&model.available===0?'No '+model.timing.title.toLowerCase()+' measurements for the selected days. Try a different day or timing.':'No matching submissions. Adjust the filters or reset all.');
+  if(prev)wrap.scrollTop=keep?prev:0;
+}
+function selectLanguage(lang,action){
+  if(action==='only') state.langs=new Set([lang]);
+  else if(action==='pin'){
+    if(state.pinned.has(lang))state.pinned.delete(lang);
+    else {state.pinned.add(lang);state.langs.add(lang);if($('sigma').value==='off')$('sigma').value='both'}
+  }else if(state.langs.has(lang)) state.langs.delete(lang);
+  else state.langs.add(lang);
+  render();
+}
+function setMinimum(n){
+  const slider=$('minimum');
+  requestedMinimum=Math.max(1,Math.min(+slider.max,Math.round(n)||1));
+  render();
+}
+function reset(){
+  requestedMinimum=1;
+  Object.assign(state,{days:new Set(DAYS),langs:new Set(names),pinned:new Set(),byCount:true,top:10,order:'day',asc:true});
+  for(const el of document.querySelectorAll('select,input')){
+    if(el.id==='series')continue; // Reset filters within the selected study.
+    if(el.tagName==='SELECT')el.selectedIndex=Math.max(0,[...el.options].findIndex(o=>o.defaultSelected));
+    else if(el.type==='checkbox'||el.type==='radio')el.checked=el.defaultChecked;
+    else el.value=el.defaultValue;
+  }
+  $('languages').scrollTop=0;
+  render();
+}

@@ -1,0 +1,178 @@
+// Each population has fixed full-day denominators, even for a single selected language.
+const DAYS=Array.from({length:12},(_,i)=>i+1);
+function group(rows, by) {
+  const groups=new Map();
+  for (const r of rows) {
+    const key=r[by];
+    if (!groups.has(key)) groups.set(key,[]);
+    groups.get(key).push(r);
+  }
+  return groups;
+}
+// The target selector defines the build population. Apply it before day,
+// language and minimum-count filters, leaving timing and LOC baselines intact.
+const standardTargets=new Set(['native','JVM','.NET','RV64','JavaScript']);
+function selectBuilds(rows,target){
+  if(target==='all')return rows;
+  const kept=rows.filter(r=>target==='standard'?standardTargets.has(r.compileTarget):r.compileTarget===target);
+  const result=kept.map(r=>({...r}));
+  normalize(result,true);
+  return result;
+}
+function normalize(rows,buildsOnly=false){
+  for(const day of group(rows,'day').values()){
+    const baseline=Math.min(...day.filter(r=>r.loc>0).map(r=>r.loc));
+    const quickest=Math.min(...day.filter(r=>r.compileMs>0).map(r=>r.compileMs));
+    const smallest=Math.min(...day.filter(r=>r.bytes>0).map(r=>r.bytes));
+    for(const r of day){
+      if(!buildsOnly&&r.loc>0)r.length=r.loc/baseline;
+      if(r.compileMs>0)r.compile=r.compileMs/quickest;
+      if(r.bytes>0)r.binary=r.bytes/smallest;
+    }
+  }
+}
+function filterGolf(rows,mode){
+  if(mode!=='exclude'&&mode!=='only')return rows;
+  const kept=rows.filter(r=>Boolean(r.golf)===(mode==='only')).map(r=>({...r}));
+  for(const day of group(kept.filter(r=>r.ms>0),'day').values()){
+    // Preserve adjustment across timing batches. Raw milliseconds aren't comparable across runs.
+    const fastest=Math.min(...day.map(r=>r.speed));
+    const smallest=Math.min(...day.map(r=>r.memory));
+    for(const r of day){
+      r.speed/=fastest;
+      if(r.memory>0)r.memory/=smallest;
+    }
+  }
+  normalize(kept);
+  return kept;
+}
+// Keep actual metrics separate from chart coordinates. The selected timing
+// never substitutes another window when an entry has no sample.
+function timingRows(rows,window){
+  if(window==='launch')return rows;
+  const result=[];
+  for(const day of group(rows.filter(r=>r.windows?.[window]),'day').values()){
+    const fastest=Math.min(...day.map(r=>r.windows[window].ms));
+    for(const r of day){
+      const {ms,runs}=r.windows[window];
+      result.push({...r,ms,runs,speed:ms/fastest});
+    }
+  }
+  return result;
+}
+function project(rows,x,y){
+  const field=axis=>axis==='loc'?'length':axis;
+  return rows.filter(r=>r[field(x)]>0&&r[field(y)]>0)
+    .map(r=>({...r,x:r[field(x)],y:r[field(y)]}));
+}
+function eligibleRows(rows,scope){
+  return rows.filter(r=>scope==='all'||(scope==='eligible'?r.eligible:r.ms>0));
+}
+function sampleCount(rows,daily){
+  return daily?new Set(rows.map(r=>r.day)).size:rows.length;
+}
+function byLanguage(rows,days,min,every,daily=false){
+  const groups=group(rows,'lang'),matching=new Map();
+  for(const [lang,all] of groups){
+    if(every && new Set(all.map(r=>r.day)).size!==DAYS.length) continue;
+    const hits=all.filter(r=>days.has(r.day));
+    if(sampleCount(hits,daily)>=min) matching.set(lang,hits);
+  }
+  return matching;
+}
+function observations(rows,field,mode='day'){
+  const values=rs=>rs.map(r=>r[field]).filter(v=>v>0);
+  return mode==='day'?[...group(rows,'day').values()].map(v=>median(values(v))).filter(v=>v!==null):values(rows);
+}
+function summarize(lang,rows,axesOnly=false){
+  const points=rows.filter(r=>r.x>0&&r.y>0);
+  const stats={lang,rows,days:new Set(rows.map(r=>r.day)).size,points};
+  for(const k of axesOnly?['x','y']:['x','y','speed','loc','length','ms','memory','rss','binary','bytes','compile','compileMs']){
+    stats[k]=median(observations(k==='x'||k==='y'?points:rows,k));
+  }
+  return stats;
+}
+const MIN_BOX_N=5;
+function boxStats(values){
+  const sorted=values.slice().sort((a,b)=>a-b);
+  if(sorted.length<MIN_BOX_N) return {n:sorted.length,mid:median(sorted),dots:sorted};
+  const quantile=p=>{
+    const i=(sorted.length-1)*p,lo=Math.floor(i);
+    return sorted[lo]+(i-lo)*(sorted[Math.ceil(i)]-sorted[lo]);
+  };
+  const q1=quantile(.25),q3=quantile(.75),mid=median(sorted),margin=1.5*(q3-q1);
+  const low=Math.min(q1,sorted.find(v=>v>=q1-margin));
+  const high=Math.max(q3,sorted.slice().reverse().find(v=>v<=q3+margin));
+  return {n:sorted.length,q1,mid,q3,low,high,outliers:sorted.filter(v=>v<low||v>high)};
+}
+// Separate coincident or nearly coincident observations vertically. Their
+// horizontal positions remain exact, even when all four values are equal.
+function dotPositions(values,position){
+  const xs=values.map(position),points=[];
+  for(let i=0;i<xs.length;){
+    let end=i+1;
+    while(end<xs.length&&xs[end]-xs[end-1]<8) end++;
+    const center=(i+end-1)/2;
+    for(;i<end;i++)points.push({cx:xs[i],cy:16+(i-center)*7.5,value:values[i]});
+  }
+  return points;
+}
+function countsByLanguage(groups){
+  return [...groups].map(([lang,rows])=>({lang,rows,n:rows.length}))
+    .sort((a,b)=>b.n-a.n||a.lang.localeCompare(b.lang));
+}
+function partition(counts,top,other){
+  const rest=counts.slice(top);
+  if(other&&rest.length) return rest;
+  const visible=counts.slice(0,top);
+  if(rest.length) visible.push({lang:'Other',n:rest.reduce((a,b)=>a+b.n,0),remaining:rest.length});
+  return visible;
+}
+function reference(points){
+  return {x:median(points.map(p=>p.x)),y:median(points.map(p=>p.y))};
+}
+// Filter changes can zoom the plot without changing the daily baselines.
+// Use the summaries already computed for the language markers.
+function domainFor(rows,focus,medians){
+  const members=focus?(medians??[...group(rows,'lang')].map(([lang,v])=>summarize(lang,v))):rows;
+  function span(axis,pad){
+    let lo=Infinity,hi=-Infinity;
+    for(const r of members)if(r[axis]>0){
+      const v=Math.log2(r[axis]);
+      lo=Math.min(lo,v);hi=Math.max(hi,v);
+    }
+    if(!Number.isFinite(lo))return [-pad,2];
+    const width=Math.max(2.3,hi-lo+pad+.25);
+    const min=Math.max(-pad,(lo+hi+.25-pad-width)/2);
+    return [min,min+width];
+  }
+  const [xMin,xMax]=span('x',.15),[yMin,yMax]=span('y',.18);
+  return {xMin,xMax,yMin,yMax};
+}
+
+// Preserve every archived ratio. The raw view divides only like windows.
+function rawRatios(rows){
+  const copies=rows.map(row=>({...row}));
+  for(const day of group(copies.filter(r=>r.ms>0),'day').values()){
+    const min=Math.min(...day.map(r=>r.ms));
+    for(const r of day)r.speed=r.ms/min;
+  }
+  return copies;
+}
+
+function pairedRows(entries,observations){
+  const source=new Map(entries.map(r=>[r.key,r]));
+  const rows=[];
+  for(const sample of observations){
+    if(sample.profile==='retained-tuned'||sample.excluded)continue;
+    const {key,day,author,lang,url,source:link,eligible,scope,loc,golf,file,notes}=source.get(sample.key);
+    // The survey memory, size, and build data can belong to other binaries.
+    const labels=notes.filter(label=>label!=='Tuned compiler campaign');
+    if(sample.profile==='thin-general-v1')labels.unshift('Restricted compiler');
+    rows.push({key,day,author,lang,url,source:link,eligible,scope,loc,golf,file,notes:labels,
+      replay:sample,ms:sample.launch.ns/1e6,runs:sample.launch.runs,
+      windows:{resident:{ms:sample.resident.ns/1e6,runs:sample.resident.runs,timer:'native-paired-v1'}}});
+  }
+  normalize(rows);
+  return rawRatios(rows);
+}

@@ -1,5 +1,13 @@
 # Advent of Code 2026 community solution study
 
+## Audit and replay · December 15, 2026
+
+[Open the live explorer](https://mech-lang.org/benchmarks/advent-of-code-2026/?v=2586bb1) · [Check the replay evidence](qualification/README.md) · [Inspect the compiler revisions](qualification/README.md#review-the-compiler-and-reproduce-the-tables) · [Day 1 follow-up](qualification/day01/covered/README.md)
+
+The default view compares 33 submissions with strict answer checks and paired timings. The broader [historical index](cumulative/submissions.csv) has 2,249 measured submissions out of 2,369 eligible. Those historical results came from different batches and include tuned implementations. See the [coverage table](coverage.csv) and [verification instructions](qualification/README.md#evidence-and-checks).
+
+## Earlier collection snapshot
+
 The collected days contain **2,318 tagged submissions across 101 languages**.
 
 ![Cumulative language frequency on a log scale](cumulative/language-frequency.png)

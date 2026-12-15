@@ -1,0 +1,287 @@
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -45,6 +45,8 @@
+ strip = "symbols"
+ 
+ [features]
++# Disable algorithm recognition in the thin host.
++thin-general = ["mech-gpu/thin-general", "mech-engine/thin-general"]
+ no_std = ["mech-core/no_std", "mech-engine/no_std", "mech-stdlib/no_std", "mech-syntax/no_std"]
+ 
+ standard_runtime = [
+--- a/hosts/gpu/Cargo.toml
++++ b/hosts/gpu/Cargo.toml
+@@ -11,6 +11,7 @@
+ rust-version = "1.92"
+ 
+ [features]
++thin-general = []
+ early-region-planning = ["canonical-native-program"]
+ early-region-emission = ["early-region-planning"]
+ construction-census = ["canonical-native-program", "cranelift-codegen/construction-census"]
+--- a/src/engine/Cargo.toml
++++ b/src/engine/Cargo.toml
+@@ -14,6 +14,7 @@
+ rust-version = "1.92"
+ 
+ [features]
++thin-general = []
+ native-sequence = ["std", "dep:mech-syntax", "mech-syntax/std", "mech-syntax/variable_define", "mech-syntax/functions", "mech-syntax/formulas", "mech-syntax/string", "mech-syntax/u8", "mech-syntax/u64", "mech-syntax/i64", "mech-syntax/f64", "mech-syntax/map", "mech-syntax/matrix"]
+ std = ["mech-core/std"]
+ no_std = ["mech-core/no_std", "mech-syntax?/no_std"]
+--- a/src/cli/commands/build_thin.rs
++++ b/src/cli/commands/build_thin.rs
+@@ -173,6 +173,11 @@
+         let binding_record = serde_json::to_vec_pretty(&json!({
+             "schema":"mech.canonical-thin-host-bindings.v1",
+             "entry":entry, "program_revision":revision(artifact), "resources":bindings,
++            "codegen": {
++                "backend": "cranelift",
++                "profile": if cfg!(feature = "thin-general") { "thin-general-v1" } else { "standard" },
++                "object_sha256": format!("{:x}", Sha256::digest(&object.object)),
++            },
+             "memory_layout":{"value_slots":object.value_slots, "output_lines":object.output_lines},
+         })).map_err(native_error)?;
+         let inputs = [
+--- a/src/engine/src/source_semantics/joined_text_consumers.rs
++++ b/src/engine/src/source_semantics/joined_text_consumers.rs
+@@ -86,7 +86,9 @@
+         self.replace_pending_nodes(candidates.into_keys().map(|index| (index, None)).collect());
+         #[cfg(all(feature = "convert", feature = "native-artifact"))]
+         if has_joined_set {
+-            self.fuse_joined_first_positions();
++            if !cfg!(feature = "thin-general") {
++                self.fuse_joined_first_positions();
++            }
+         }
+     }
+ 
+--- a/hosts/gpu/src/native_artifact/program/thin.rs
++++ b/hosts/gpu/src/native_artifact/program/thin.rs
+@@ -148,11 +148,17 @@
+     let mut captures_ranked_input = false;
+     let (emission, child_stack, child_code) = match lower::derive(plan) {
+         Ok(mut steps) => {
+-            optimize::linear(&mut steps);
++            // The restricted profile keeps ordinary text, arithmetic, range,
++            // table and collection operations. Never combine a whole chain
++            // into a different algorithm, even for a borrowed input.
++            if !cfg!(feature = "thin-general") {
++                optimize::linear(&mut steps);
++            }
+             inline_histogram = allow_inline_histogram
+                 && limits.max_stack_bytes >= u64::from(emit::decimal_histogram::COUNTER_BYTES)
+                 && steps.iter().any(|step| matches!(step, Step::DecimalHistogram { .. }));
+-            if allow_byte_entry
++            if !cfg!(feature = "thin-general")
++                && allow_byte_entry
+                 && let Some((entry, stack, code)) = emit::borrowed::define(&mut module, &steps)?
+             {
+                 if stack > limits.max_stack_bytes || code > limits.max_code_bytes {
+--- a/hosts/gpu/src/native_artifact/program/thin/lower.rs
++++ b/hosts/gpu/src/native_artifact/program/thin/lower.rs
+@@ -643,6 +643,9 @@
+     let mut rotated_counts = BTreeMap::new();
+     let mut elided_steps = vec![false; plan.blocks().len()];
+     for id in 0..plan.collections().len() as u32 {
++        if cfg!(feature = "thin-general") {
++            continue;
++        }
+         if let Some(count) = NativeSquareCount::prove(plan, &facts, id) {
+             if let Some(site) = count.elided_height() {
+                 elided_steps[site as usize] = true;
+--- a/hosts/gpu/src/native_artifact/program/thin/emit.rs
++++ b/hosts/gpu/src/native_artifact/program/thin/emit.rs
+@@ -287,49 +287,54 @@
+         let keys = self.pointer(Helper::Data, keys, nk)?;
+         let probes = self.pointer(Helper::Data, probes, np)?;
+         let dst = self.pointer(Helper::DataMut, out, np)?;
+-        let calloc = self.c_import("calloc", 2, Some(types::I64))?;
+-        let free = self.c_import("free", 1, None)?;
++        let done = self.b.create_block();
++        // Preserve the two source loops in the restricted profile. This
++        // also avoids allocating a dense table for the count operation.
++        if !cfg!(feature = "thin-general") {
++            let calloc = self.c_import("calloc", 2, Some(types::I64))?;
++            let free = self.c_import("free", 1, None)?;
++            let b = &mut self.b;
++            let fallback = b.create_block();
++            let count = b.create_block();
++            let bounded = b.create_block();
++            let gather = b.create_block();
++            for _ in 0..3 {
++                b.append_block_param(count, types::I64);
++            }
++            for _ in 0..2 {
++                b.append_block_param(bounded, types::I64);
++            }
++            dense::select(b, probes, np, nk, dst, count, bounded, fallback, done);
++
++            b.switch_to_block(bounded);
++            let base = b.block_params(bounded)[0];
++            let width = b.block_params(bounded)[1];
++            let word_bytes = b.ins().iconst(types::I64, 8);
++            let scratch = b.ins().call(calloc, &[width, word_bytes]);
++            let scratch = b.inst_results(scratch)[0];
++            b.ins().brif(
++                scratch,
++                count,
++                &[base.into(), width.into(), scratch.into()],
++                fallback,
++                &[],
++            );
++
++            b.switch_to_block(count);
++            let base = b.block_params(count)[0];
++            let width = b.block_params(count)[1];
++            let counters = b.block_params(count)[2];
++            dense::count_keys(b, keys, nk, base, width, counters);
++            let direct = b.ins().icmp(IntCC::Equal, counters, dst);
++            b.ins().brif(direct, done, &[], gather, &[]);
++            b.switch_to_block(gather);
++            dense::gather(b, probes, np, dst, base, counters);
++            b.ins().call(free, &[counters]);
++            b.ins().jump(done, &[]);
++
++            b.switch_to_block(fallback);
++        }
+         let b = &mut self.b;
+-        let fallback = b.create_block();
+-        let done = b.create_block();
+-        let count = b.create_block();
+-        let bounded = b.create_block();
+-        let gather = b.create_block();
+-        for _ in 0..3 {
+-            b.append_block_param(count, types::I64);
+-        }
+-        for _ in 0..2 {
+-            b.append_block_param(bounded, types::I64);
+-        }
+-        dense::select(b, probes, np, nk, dst, count, bounded, fallback, done);
+-
+-        b.switch_to_block(bounded);
+-        let base = b.block_params(bounded)[0];
+-        let width = b.block_params(bounded)[1];
+-        let word_bytes = b.ins().iconst(types::I64, 8);
+-        let scratch = b.ins().call(calloc, &[width, word_bytes]);
+-        let scratch = b.inst_results(scratch)[0];
+-        b.ins().brif(
+-            scratch,
+-            count,
+-            &[base.into(), width.into(), scratch.into()],
+-            fallback,
+-            &[],
+-        );
+-
+-        b.switch_to_block(count);
+-        let base = b.block_params(count)[0];
+-        let width = b.block_params(count)[1];
+-        let counters = b.block_params(count)[2];
+-        dense::count_keys(b, keys, nk, base, width, counters);
+-        let direct = b.ins().icmp(IntCC::Equal, counters, dst);
+-        b.ins().brif(direct, done, &[], gather, &[]);
+-        b.switch_to_block(gather);
+-        dense::gather(b, probes, np, dst, base, counters);
+-        b.ins().call(free, &[counters]);
+-        b.ins().jump(done, &[]);
+-
+-        b.switch_to_block(fallback);
+         let outer = b.create_block();
+         let read_probe = b.create_block();
+         let inner = b.create_block();
+--- a/hosts/gpu/src/native_artifact/program/thin/flow_pair_text.rs
++++ b/hosts/gpu/src/native_artifact/program/thin/flow_pair_text.rs
+@@ -36,6 +36,9 @@
+ pub(super) fn derive(facts: &NativeProgramFacts<'_>, splits: &split_words::Splits) -> Batches {
+     let plan = facts.plan();
+     let mut inputs = vec![None; plan.iterations().len()];
++    if cfg!(feature = "thin-general") {
++        return combine_batches(facts, inputs);
++    }
+     for (id, collection) in plan.collections().iter().enumerate() {
+         let generators = collection.generators();
+         let (outer_id, inner_id, filters) = match *generators {
+--- a/hosts/gpu/src/native_artifact/program/thin/flow_relaxation_codegen.rs
++++ b/hosts/gpu/src/native_artifact/program/thin/flow_relaxation_codegen.rs
+@@ -54,6 +54,9 @@
+         let plan = flow.plan;
+         let mut calls = vec![None; plan.iterations().len()];
+         let mut rewind = vec![Vec::new(); plan.blocks().len()];
++        if cfg!(feature = "thin-general") {
++            return Ok(Self { calls, rewind });
++        }
+         for (i, iteration) in plan.iterations().iter().enumerate() {
+             let Loop::Tail(tail) = iteration else {
+                 continue;
+--- a/hosts/gpu/src/native_artifact/program/thin/flow_residue.rs
++++ b/hosts/gpu/src/native_artifact/program/thin/flow_residue.rs
+@@ -450,6 +450,9 @@
+         facts,
+     };
+     let mut queries = vec![None; plan.blocks().len()];
++    if cfg!(feature = "thin-general") {
++        return queries;
++    }
+     for id in 0..plan.collections().len() as u32 {
+         if let Some(query) = matcher.query(id) {
+             queries[query.start as usize] = Some(Optimization(Kind::FirstPeriod(query)));
+--- a/hosts/gpu/src/native_artifact/program/thin/flow_csr.rs
++++ b/hosts/gpu/src/native_artifact/program/thin/flow_csr.rs
+@@ -432,6 +432,9 @@
+     let plan = facts.plan();
+     let pattern = Pattern { facts };
+     let mut graphs = vec![None; plan.blocks().len()];
++    if cfg!(feature = "thin-general") {
++        return graphs;
++    }
+     for collection in plan
+         .collections()
+         .iter()
+--- a/hosts/gpu/src/native_artifact/program/thin/flow_layer_search.rs
++++ b/hosts/gpu/src/native_artifact/program/thin/flow_layer_search.rs
+@@ -513,6 +513,9 @@
+     expansions: &[Option<pair_index::Expansion>],
+ ) -> Vec<Option<Search>> {
+     let plan = facts.plan();
++    if cfg!(feature = "thin-general") {
++        return vec![None; plan.iterations().len()];
++    }
+     plan.iterations()
+         .iter()
+         .map(|item| {
+--- a/hosts/gpu/src/native_artifact/program/thin/flow_pair_index.rs
++++ b/hosts/gpu/src/native_artifact/program/thin/flow_pair_index.rs
+@@ -275,6 +275,9 @@
+ ) -> Vec<Option<PackedIndex>> {
+     let plan = facts.plan();
+     let mut absorbed = vec![false; plan.values().len()];
++    if cfg!(feature = "thin-general") {
++        return vec![None; plan.values().len()];
++    }
+     for (outer, expansion) in expansions.iter().enumerate() {
+         let Some(expansion) = expansion else { continue };
+         let Loop::Collection(generator) = &plan.iterations()[outer] else { continue };
+--- a/hosts/gpu/src/native_artifact/program/thin/flow_scan.rs
++++ b/hosts/gpu/src/native_artifact/program/thin/flow_scan.rs
+@@ -296,6 +296,9 @@
+ 
+ pub(super) fn prepare(f: &Flow<'_, '_, '_>) -> Vec<Option<Positions>> {
+     let mut sites: Vec<_> = f.plan.blocks().iter().map(|_| None).collect();
++    if cfg!(feature = "thin-general") {
++        return sites;
++    }
+     for (ci, c) in f.plan.collections().iter().enumerate() {
+         sites[c.begin() as usize] = positions(f, ci as u32);
+     }
+--- a/hosts/gpu/src/native_artifact/program/thin/flow_indicator.rs
++++ b/hosts/gpu/src/native_artifact/program/thin/flow_indicator.rs
+@@ -45,6 +45,9 @@
+             skipped: vec![false; plan.blocks().len()],
+             collections: vec![false; plan.collections().len()],
+         };
++        if cfg!(feature = "thin-general") {
++            return regions;
++        }
+         for (id, outer) in plan.collections().iter().enumerate() {
+             if let Some((indicator, inner, sites)) = qualify(plan, facts, id as u32) {
+                 regions.roots[outer.begin() as usize] = Some(indicator);

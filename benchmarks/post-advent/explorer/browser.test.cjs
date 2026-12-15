@@ -1,0 +1,596 @@
+// Optional end-to-end checks. Only the test runner needs Playwright.
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const { join } = require("node:path");
+const { pathToFileURL } = require("node:url");
+const { chromium } = require("playwright");
+
+// The sample layer is visible during motion. Inspect the complete SVG
+// layer only after the transition, including any interrupted transition.
+const settled=page=>page.waitForSelector("#chart[data-moving]",{state:"detached"});
+
+test("interactive Advent report", async t => {
+  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 1440, height: 950 } });
+  page.setDefaultTimeout(5000);
+  const failures = [];
+  page.on("pageerror", e => failures.push(e.message));
+  await page.goto(pathToFileURL(join(__dirname, "../cumulative/explorer.html")).href);
+  const rows = await page.evaluate(() => JSON.parse(document.getElementById("aoc-data").textContent).entries);
+  await settled(page);
+  assert.equal(await page.inputValue("#series"),"paired");
+  assert.equal(await page.locator(".mark").count(),33);
+  assert.ok(await page.evaluate(()=>!model.byKey.has('01/ednl/c')));
+  assert.match(await page.innerText("#study-caption"),/Restricted Mech compiler/);
+  assert.ok(await page.evaluate(()=>model.rows.every(r=>r.replay&&r.replay.profile!=='retained-tuned'&&!r.rss&&!r.bytes)));
+  await page.click('#evidence');
+  assert.equal(await page.locator('#details .compare tbody tr').count(),34);
+  assert.ok(await page.locator('#details .table-scroll').evaluateAll(els=>els.every(e=>e.scrollWidth<=e.clientWidth)));
+  assert.match(await page.innerText('#details'),/Failed original example/);
+  await page.click('#close');
+  await page.selectOption('#timing','resident');
+  await page.click('#languages [data-inspect="Mech"]');
+  assert.equal(await page.locator('#details .item').count(),12);
+  await page.click('#details .item[data-key="03/cmontella/mech"]');
+  assert.match(await page.innerText('#details'),/424[.]12/);
+  assert.match(await page.innerText('#details'),/SHA-256/);
+  await page.click('#close');
+  await page.selectOption('#timing','launch');
+  await page.selectOption('#series','raw');
+  assert.ok(await page.evaluate(()=>model.rows.every(r=>Math.abs(r.speed-r.ms/Math.min(...model.rows.filter(v=>v.day===r.day).map(v=>v.ms)))<1e-10)));
+  await page.selectOption('#series','adjusted');
+  const timed = rows.filter(r => r.ms);
+  const points = timed.filter(r => r.loc);
+  const languages = rs => new Set(rs.map(r => r.lang)).size;
+  const view = name => page.click(`[data-view="${name}"]`);
+  const aligned = async () => {
+    const errors = await page.locator(".rank-head, .rank-row").evaluateAll(rows => {
+      const mid = el => {
+        const b = el.getBoundingClientRect();
+        return (b.top + b.bottom) / 2;
+      };
+      return rows.filter(row => [...row.children].some(child => Math.abs(mid(row)-mid(child)) > 1.1)).length;
+    });
+    assert.equal(errors, 0, "Ranked marks and their language labels should be aligned");
+  };
+  await settled(page);
+  assert.equal(await page.locator(".mark").count(), points.length);
+  assert.equal(await page.locator(".median-dot").count(), languages(points));
+  assert.match(await page.innerText("#build-id"), /^v[0-9a-f]{8}$/);
+  // One author shared the season on the subreddit. The discussion and
+  // the measured daily source must remain separate destinations.
+  await page.click('#languages [data-inspect="Elle"]');
+  assert.equal(await page.locator('#details .item').count(),12);
+  await page.click('#details .item[data-key="12/acquitelol/elle"]');
+  assert.match(await page.getByRole("link",{name:/Reddit post/}).getAttribute("href"),
+    /^https:\/\/www\.reddit\.com\/r\/adventofcode\/comments\/1yj2hce\//);
+  assert.match(await page.getByRole("link",{name:/Source/}).getAttribute("href"),
+    /\/solutions\/day12\/solution\.le$/);
+  await page.click("#close");
+  const flagged = timed.filter(r => r.golf);
+  await page.click("#golf-count");
+  assert.equal(await page.locator("#details a.item").count(), flagged.length);
+  assert.deepEqual((await page.locator("#details a.item").evaluateAll(links => links.map(a => a.href))).sort(),
+    flagged.map(r => r.url).sort());
+  await page.click("#close");
+  await page.check("#exclude-golf");
+  await settled(page);
+  assert.equal(await page.locator(".mark").count(), points.filter(r => !r.golf).length);
+  for(const [name,population] of [["speed",timed],["memory",timed],["loc",points],["histogram",rows.filter(r=>r.eligible)],["pie",rows.filter(r=>r.eligible)]]){
+    await view(name);
+    assert.equal(await page.innerText("#golf-count"), String(population.filter(r=>r.golf).length));
+    assert.equal(await page.innerText("#summary b:first-child"), population.filter(r=>!r.golf).length.toLocaleString('en-US'));
+  }
+  await page.selectOption("#scope","all");
+  assert.equal(await page.innerText("#golf-count"), String(rows.filter(r=>r.golf).length));
+  const [download]=await Promise.all([page.waitForEvent("download"), page.click("#export")]);
+  const csv=require("node:fs").readFileSync(await download.path(),"utf8").split("\r\n");
+  assert.deepEqual(csv.slice(1).map(line=>line.split('"')[1]).sort(), rows.filter(r=>!r.golf).map(r=>r.key).sort());
+  await page.click("#reset");
+  assert.equal(await page.isChecked("#exclude-golf"),false);
+  for (const metric of ["speed","memory","loc"]) {
+    await view(metric);
+    for (const aggregation of ["submission","day"]) {
+      await page.selectOption("#aggregation",aggregation);
+      const series=await page.locator(".rank-row").evaluateAll(items=>items.map(row=>({
+        n:Number(row.children[1].textContent),
+        dots:row.querySelectorAll("circle.observation").length,
+        boxes:row.querySelectorAll("rect").length
+      })));
+      assert.ok(series.some(s=>s.n===2)&&series.some(s=>s.n>=5));
+      for (const s of series) {
+        assert.equal(s.dots,s.n<5?s.n:0);
+        assert.equal(s.boxes,s.n<5?0:1);
+      }
+    }
+  }
+  await view("speed");
+  await page.click("#mech-only");
+  await page.click('[data-day="1"]',{modifiers:["Shift"]});
+  for (let n=1;n<=5;n++) {
+    if(n>1)await page.click('[data-day="'+n+'"]');
+    assert.equal(await page.locator(".rank-row circle.observation").count(),n<5?n:0);
+  }
+  await page.click('[data-day="5"]');
+  await page.uncheck("#outliers");
+  assert.equal(await page.locator(".rank-row circle.observation").count(),4);
+  await page.locator(".rank-row").hover();
+  assert.doesNotMatch(await page.innerText("#tooltip"),/Q1|whisker|outlier/i);
+  await page.locator(".rank-row").click();
+  assert.doesNotMatch(await page.innerText("#details"),/quartile/i);
+  assert.match(await page.innerText("#details"),/Observations/);
+  await page.click("#close");
+  await page.click("#reset");
+  await view("scatter");
+  await settled(page);
+  assert.equal(await page.locator(".mark").count(), points.length);
+  const mech = page.locator('.median-dot[data-inspect="Mech"]');
+  await mech.hover();
+  assert.equal(await page.locator(".sigma").count(), 2);
+  assert.equal(await page.locator('[data-layer="samples"] [data-series="Mech"]').getAttribute("opacity"), "1");
+  assert.ok(Number(await page.locator('[data-layer="samples"] [data-series="Nim"]').getAttribute("opacity")) < .1);
+  await mech.click();
+  assert.ok(await page.locator("#details .item").count() >= 12);
+  const dayFive = page.locator('#details .item[data-key^="05/"]');
+  await dayFive.click();
+  const builds = await page.locator("#details tbody tr").allTextContents();
+  assert.ok(builds.some(row => row.includes("both.mec") && row.includes("61 LOC")));
+  assert.ok(builds.some(row => row.includes("fast.mec") && row.includes("223 LOC")));
+  await page.click("#close");
+  await page.click("#full-season");
+  const complete = new Set(timed.map(r => r.lang));
+  for (const lang of complete) if (new Set(timed.filter(r => r.lang === lang).map(r => r.day)).size < 12) complete.delete(lang);
+  assert.equal(await page.locator(".median-dot").count(), languages(points.filter(r => complete.has(r.lang))));
+  await page.click('[data-day="1"]', {modifiers:["Shift"]});
+  await page.click("#full-season");
+  await page.fill("#min-value", "3");
+  await page.press("#min-value", "Enter");
+  const first = timed.filter(r => r.day === 1);
+  const matches = first.filter(r => r.loc && first.filter(s => s.lang === r.lang).length >= 3);
+  await settled(page);
+  assert.equal(await page.locator(".mark").count(), matches.length);
+  await page.click("#reset");
+  const checkMinimum = async value => {
+    for (const selector of ["#minimum", "#min-value"]) {
+      assert.equal(await page.getAttribute(selector, "min"), "1");
+      assert.equal(await page.getAttribute(selector, "max"), "50");
+      assert.equal(await page.inputValue(selector), String(value));
+    }
+  };
+  await checkMinimum(1);
+  await page.press("#minimum", "End");
+  await checkMinimum(50);
+  const counts = new Map();
+  for (const r of timed) counts.set(r.lang, (counts.get(r.lang) || 0) + 1);
+  await settled(page);
+  assert.equal(await page.locator(".mark").count(), points.filter(r => counts.get(r.lang) >= 50).length);
+  await view("histogram");
+  await page.selectOption("#scope", "all");
+  await checkMinimum(50);
+  for (const [input, expected] of [["51", 50], ["0", 1]]) {
+    await page.fill("#min-value", input);
+    await page.press("#min-value", "Enter");
+    await checkMinimum(expected);
+  }
+  await page.press("#minimum", "ArrowRight");
+  await checkMinimum(2);
+  await page.click("#reset");
+  await checkMinimum(1);
+  await view("scatter");
+  await page.selectOption("#show-medians", "off");
+  await page.click("#mech-only");
+  await settled(page);
+  await page.locator(".mark").last().click();
+  assert.ok(await page.locator("#details a").count());
+  await page.click("#close");
+  await page.click("#reset");
+  for (const [width, height] of [[1440, 950], [390, 844]]) {
+    await page.setViewportSize({width, height});
+    for (const name of ["speed","memory","binary","compile","loc","histogram"]) {
+      if (name === "speed") {
+        await page.locator('[data-view="speed"] svg.race-car').click();
+        assert.equal(await page.getByRole("button", {name: "Speed", exact: true}).getAttribute("aria-pressed"), "true");
+      } else await view(name);
+      const values = name === "histogram" ? rows.filter(r => r.eligible) : name === "loc" ? points : name === "compile" ? timed.filter(r=>r.compileMs&&['native','JVM','.NET','RV64','JavaScript'].includes(r.compileTarget)) : name === "binary" ? timed.filter(r=>r.bytes&&r.compileTarget==='native') : timed;
+      assert.equal(await page.locator(".rank-row").count(), languages(values));
+      await aligned();
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    }
+    await view("pie");
+    const labels = await page.locator(".pie>svg").evaluate(svg => {
+      const frame = svg.getBoundingClientRect();
+      const labels = [...svg.querySelectorAll(".pie-label")];
+      const boxes = labels.map(el => el.getBoundingClientRect());
+      return {
+        names: labels.map(el => [...el.children].map(t => t.textContent)),
+        clipped: boxes.some(b => b.left < frame.left || b.right > frame.right ||
+          b.top < frame.top || b.bottom > frame.bottom),
+        overlap: boxes.some((a,i) => boxes.slice(i+1).some(b =>
+          b.left < a.right && a.left < b.right && b.top < a.bottom && a.top < b.bottom))
+      };
+    });
+    const legend = await page.locator(".slice-row").evaluateAll(rows => rows.map(el =>
+      [el.classList.contains("other") ? "Other" : el.querySelector("b").textContent, el.querySelector("em").textContent]));
+    assert.equal(legend.length, 11);
+    assert.deepEqual(labels.names, legend);
+    assert.equal(labels.clipped, false);
+    assert.equal(labels.overlap, false);
+    const callout = page.locator(".pie-label.callout").first();
+    await callout.locator("text").first().click();
+    assert.ok(await page.locator("#inspector").isVisible());
+    await page.click("#close");
+    await page.click('[data-slice="Other"] .pie-label text:first-child');
+    assert.equal(await page.locator(".slice-row").count(), languages(rows.filter(r => r.eligible))-10);
+    await page.click("[data-back]");
+    await page.press("#top-n", "ArrowLeft");
+    assert.equal(await page.locator(".slice-row").count(), 10);
+    await page.press("#top-n", "ArrowRight");
+  }
+  const link = new URL(page.url());
+  link.searchParams.set("view", "speed");
+  await page.goto(link.href);
+  assert.equal(await page.locator('[data-view="speed"]').getAttribute("aria-pressed"), "true");
+  assert.ok(await page.locator(".rank-row circle.observation").count() > 0);
+  assert.deepEqual(failures, []);
+});
+
+test("timing windows, all scatter projections, and URL round trips", async t => {
+  const browser = await chromium.launch({executablePath:process.env.CHROMIUM_PATH || undefined});
+  t.after(() => browser.close());
+  const page = await browser.newPage({viewport:{width:1340,height:880}});
+  page.setDefaultTimeout(4500);
+  const errors = [];
+  page.on("pageerror", e=>errors.push(e.message));
+  const link = pathToFileURL(join(__dirname,"../cumulative/explorer.html"));
+  link.search="?x=speed&y=memory&timing=resident&series=adjusted";
+  await page.goto(link.href);
+  const timed = await page.evaluate(()=>JSON.parse(document.getElementById("aoc-data").textContent).entries.filter(r=>r.ms));
+  const button = v=>page.locator('[data-view="'+v+'"]');
+  const axes = ()=>Promise.all(["#axis-x","#axis-y"].map(id=>page.inputValue(id)));
+  const coords = locator=>page.locator(locator).evaluateAll(els=>els.map(e=>[e.dataset.key||e.dataset.inspect,+e.dataset.ratioX,+e.dataset.ratioY]));
+  // Check the execution context even for graphical entries without text LOC.
+  await settled(page);
+  const annotated = timed.filter(r=>r.runNote);
+  assert.ok(annotated.length);
+  for(const row of annotated){
+    await page.click('#languages [data-inspect="'+row.lang+'"]');
+    await page.click('#details .item[data-key="'+row.key+'"]');
+    assert.ok((await page.innerText("#details")).includes(row.runNote));
+    await page.click("#close");
+  }
+  assert.equal(await button("scatter").innerText(),"Scatter");
+  assert.deepEqual(await axes(),["speed","memory"]);
+  assert.equal(await page.inputValue("#timing"),"resident");
+  for(const mode of ["launch","resident"]){
+    const rows=timed.filter(r=>mode==="launch"||r.windows?.[mode]);
+    const samples=rows.filter(r=>r.loc);
+    await page.selectOption("#timing",mode);
+    assert.equal(await page.locator("#coverage").isVisible(),mode!=="launch");
+    await settled(page);
+    assert.equal(await page.locator(".mark").count(),rows.length);
+    const original=await coords(".mark"), medians=await coords(".median-dot");
+    assert.ok(original.length&&medians.length);
+    const best=new Map();
+    for(const r of rows)if(mode!=="launch")best.set(r.day,Math.min(best.get(r.day)??Infinity,r.windows[mode].ms));
+    const values=new Map(rows.map(r=>[r.key,[mode==="launch"?r.speed:r.windows[mode].ms/best.get(r.day),r.memory]]));
+    for(const [k,x,y] of original)assert.deepEqual([x,y],values.get(k));
+    await page.click("#swap");
+    assert.deepEqual(await axes(),["memory","speed"]);
+    const transpose=items=>items.map(([k,x,y])=>[k,y,x]);
+    await settled(page);
+    assert.deepEqual(await coords(".mark"),transpose(original));
+    assert.deepEqual(await coords(".median-dot"),transpose(medians));
+    await page.selectOption("#axis-x","loc");
+    await settled(page);
+    assert.equal(await page.locator(".mark").count(),samples.length);
+    await page.selectOption("#axis-x","speed");
+    assert.deepEqual(await axes(),["speed","loc"]);
+    await settled(page);
+    assert.equal(await page.locator(".mark").count(),samples.length);
+    await page.selectOption("#axis-x","memory");
+    assert.equal(await page.locator("#timing").isVisible(),false);
+    await settled(page);
+    assert.equal(await page.locator(".mark").count(),timed.filter(r=>r.loc).length);
+    await page.click("#swap");
+    assert.deepEqual(await axes(),["loc","memory"]);
+    await page.selectOption("#axis-x","speed");
+    assert.equal(await page.inputValue("#timing"),mode);
+    await button("speed").click();
+    assert.equal(await page.locator("#axis-tools").isVisible(),false);
+    assert.equal(await page.inputValue("#timing"),mode);
+    assert.equal(await page.innerText("#summary b:first-child"),rows.length.toLocaleString('en-US'));
+    if(mode==="resident"){
+      const [download]=await Promise.all([page.waitForEvent("download"),page.click("#export")]);
+      const csv=require("node:fs").readFileSync(await download.path(),"utf8").split("\r\n");
+      assert.equal(csv.length,rows.length+1);
+      const byKey=new Map(rows.map(r=>[r.key,r]));
+      const headers = csv[0].split(",");
+      assert.ok(headers.every(name=>!name.startsWith("compute_")));
+      for(const line of csv.slice(1)){
+        const fields=line.slice(1,-1).split('","');
+        const r=byKey.get(fields[0]);
+        const field=name=>fields[headers.indexOf(name)];
+        assert.equal(+field("ms"),r.windows.resident.ms);
+        assert.equal(field("timing_window"),"resident");
+        assert.equal(+field("timing_samples"),r.windows.resident.runs);
+        assert.equal(field("resident_timer"),"waiting-reader-v1");
+        assert.equal(field("resident_input"),r.windows.resident.transport||"pipe");
+        assert.equal(field("binary_bytes"),String(r.bytes??""));
+        assert.equal(field("binary_build"),r.build??"");
+        assert.equal(field("compile_ms"),String(r.compileMs??""));
+        assert.equal(field("compile_target"),r.compileTarget??"");
+      }
+    }
+    await button("scatter").click();
+    assert.deepEqual(await axes(),["speed","memory"]);
+  }
+  assert.deepEqual(await axes(),["speed","memory"]);
+  await page.reload();
+  assert.deepEqual(await page.locator("#timing option").evaluateAll(opts=>opts.map(o=>o.value)),["launch","resident"]);
+  assert.equal(await page.inputValue("#timing"),"resident");
+  await settled(page);
+  await page.locator(".mark").first().dispatchEvent("click");
+  assert.match(await page.innerText("#details"),/Launch to exit[\s\S]+Resident execution/);
+  assert.doesNotMatch(await page.innerText("#details"),/Computation only/);
+  await page.click("#close");
+  for(const width of [768,390,320]){
+    await page.setViewportSize({width,height:840});
+    assert.ok(await page.evaluate(()=>document.body.scrollWidth<=innerWidth));
+    assert.ok(await page.locator("#swap").isVisible());
+  }
+  await page.setViewportSize({width:1340,height:880});
+  await page.click("#reset");
+  assert.equal(await page.inputValue("#timing"),"launch");
+  assert.deepEqual(await axes(),["loc","speed"]);
+  assert.deepEqual(errors,[]);
+});
+
+async function checkBuildRatios(page, field) {
+  // Compute denominators from raw values, independently of the chart model.
+  const entries=await page.evaluate(()=>JSON.parse(document.getElementById("aoc-data").textContent).entries);
+  const targets=field==='bytes'?['native']:['native','JVM','.NET','RV64','JavaScript'];
+  const raw=entries.filter(r=>r[field]>0&&targets.includes(r.compileTarget)),mins=new Map();
+  for(const r of raw)mins.set(r.day,Math.min(mins.get(r.day)??Infinity,r[field]));
+  const ratios=raw.filter(r=>r.lang==="Mech").map(r=>r[field]/mins.get(r.day)).sort((a,b)=>a-b);
+  assert.equal(ratios.length,12);
+  const mid=(ratios[5]+ratios[6])/2;
+  assert.equal(await page.evaluate(()=>rankSummary.get("Mech").mid),mid);
+  assert.match(await page.textContent(".rank-row.highlight > span:last-child"),/×$/);
+  const ticks=await page.locator(".rank-head svg text").allTextContents();
+  assert.equal(ticks[0],"1×");
+  assert.ok(ticks.length>1&&ticks.every(t=>t.endsWith("×")));
+  assert.match(await page.textContent("#caption"),/×/);
+}
+
+test("binary chart, source drawer and scatter with measured bytes only", async t => {
+  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
+  t.after(() => browser.close());
+  const page = await browser.newPage({viewport:{width:1440,height:940}});
+  page.setDefaultTimeout(5000);
+  const errors = [];
+  page.on("pageerror", e => errors.push(e.message));
+  const link = pathToFileURL(join(__dirname, "../cumulative/explorer.html"));
+  link.search = "?view=binary";
+  await page.goto(link.href);
+  const sizes = await page.evaluate(()=>JSON.parse(document.getElementById("aoc-data").textContent).entries.filter(r=>r.bytes&&r.compileTarget==='native'));
+  assert.equal(await page.locator(".rank-row").count(),new Set(sizes.map(r=>r.lang)).size);
+  await checkBuildRatios(page,"bytes");
+  for(const format of ['JVM','.NET','CPython','all']){
+    await page.selectOption("#compile-target",format);
+    const result=await page.evaluate(()=>({count:model.rows.length,raw:entries.filter(r=>r.bytes&&(model.target==='all'||r.compileTarget===model.target)).length,
+      ratios:model.rows.every(r=>r.binary===r.bytes/Math.min(...model.rows.filter(v=>v.day===r.day).map(v=>v.bytes)))}));
+    assert.ok(result.count>0&&result.count===result.raw&&result.ratios,format);
+  }
+  await page.selectOption("#compile-target","default");
+  assert.doesNotMatch(await page.innerHTML("#chart-wrap"), /NaN|Infinity/);
+  await page.click(".rank-row.highlight");
+  assert.equal(await page.locator(".item[data-key]").count(),12);
+  await page.locator(".item[data-key]").first().click();
+  assert.ok(await page.getByText("Exact bytes").isVisible());
+  link.search="?x=binary&y=memory";
+  await page.goto(link.href);
+  assert.equal(await page.inputValue("#axis-x"),"binary");
+  assert.equal(await page.evaluate(()=>model.rows.length),sizes.length);
+  assert.equal(await page.evaluate(()=>Math.min(...model.rows.map(r=>r.x))),1);
+  assert.deepEqual(errors,[]);
+});
+
+test("compile times and target filter work in distributions and Scatter", async t => {
+  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined});
+  t.after(()=>browser.close());
+  const page=await browser.newPage({viewport:{width:1340,height:940}});
+  page.setDefaultTimeout(5000);
+  const errors=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const link=pathToFileURL(join(__dirname,"../cumulative/explorer.html"));
+  link.search="?view=compile";
+  await page.goto(link.href);
+  assert.ok(await page.locator("#compile-target").isVisible());
+  await checkBuildRatios(page,"compileMs");
+  await page.selectOption("#compile-target","RV64");
+  assert.ok(await page.evaluate(()=>model.rows.length>0&&model.rows.every(r=>r.compileTarget==="RV64"&&r.bytes>0)));
+  await page.selectOption("#compile-target","JVM");
+  assert.ok(await page.evaluate(()=>model.rows.length>0&&model.rows.every(r=>r.compileTarget==="JVM")));
+  await page.selectOption("#compile-target","native");
+  await page.click(".rank-row.highlight");
+  assert.equal(await page.locator(".item[data-key]").count(),12);
+  await page.locator(".item[data-key]").first().click();
+  assert.ok(await page.getByText("Build / fastest").isVisible());
+  link.search="?x=compile&y=binary&target=native";
+  await page.goto(link.href);
+  assert.equal(await page.inputValue("#compile-target"),"native");
+  assert.ok(await page.evaluate(()=>model.rows.length>0&&model.rows.every(r=>r.compileMs>0&&r.bytes>0)));
+  assert.doesNotMatch(await page.innerHTML("#chart-wrap"),/NaN|Infinity/);
+  await page.click("#reset");
+  assert.equal(await page.inputValue("#compile-target"),"default");
+  assert.deepEqual(errors,[]);
+});
+
+test("Code golf switches populations across views, deep links, days and CSV", async t => {
+  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined});
+  t.after(()=>browser.close());
+  const page=await browser.newPage({viewport:{width:1280,height:850}});
+  page.setDefaultTimeout(5000);
+  const errors=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const url=pathToFileURL(join(__dirname,"../cumulative/explorer.html"));
+  await page.goto(url.href+"?golf=exclude&series=raw");
+  assert.equal(await page.isChecked("#exclude-golf"),true);
+  await page.getByRole("radio",{name:"Golfed only"}).check();
+  assert.equal(new URL(page.url()).searchParams.get("golf"),"only");
+  await page.reload();
+  assert.equal(await page.isChecked("#only-golf"),true);
+  const all=await page.evaluate(()=>JSON.parse(document.getElementById("aoc-data").textContent).entries);
+  const flagged=all.filter(r=>r.golf);
+  const timed=flagged.filter(r=>r.ms);
+  assert.ok(timed.length>0);
+  for(const [view,group] of [
+    ["scatter",timed.filter(r=>r.loc)],["memory",timed],["speed",timed],
+    ["binary",timed.filter(r=>r.bytes&&r.compileTarget==='native')],["compile",timed.filter(r=>r.compileMs&&['native','JVM','.NET','RV64','JavaScript'].includes(r.compileTarget))],
+    ["loc",timed.filter(r=>r.loc)],["histogram",flagged.filter(r=>r.eligible)],["pie",flagged.filter(r=>r.eligible)]
+  ]){
+    await page.click('[data-view="'+view+'"]');
+    const keys=await page.evaluate(()=>model.rows.map(r=>r.key).sort());
+    assert.deepEqual(keys,group.map(r=>r.key).sort(),view);
+    assert.equal(await page.innerText("#summary b:last-child"),String(new Set(group.map(r=>r.day)).size));
+    assert.match(await page.innerText("#subtitle"),/^Golfed only · /);
+    assert.equal(await page.innerText("#golf-count"),String(group.length),view);
+    assert.doesNotMatch(await page.innerHTML("#chart-wrap"),/NaN|Infinity/);
+  }
+  await page.selectOption("#scope","all");
+  const [download]=await Promise.all([page.waitForEvent("download"),page.click("#export")]);
+  const csv=require("node:fs").readFileSync(await download.path(),"utf8").split("\r\n");
+  assert.deepEqual(csv.slice(1).map(line=>line.split('"')[1]).sort(),flagged.map(r=>r.key).sort());
+  await page.click('[data-day="1"]',{modifiers:["Shift"]});
+  assert.deepEqual(await page.evaluate(()=>model.rows.map(r=>r.key).sort()),flagged.filter(r=>r.day===1).map(r=>r.key).sort());
+  await page.click("#golf-count");
+  assert.equal(await page.locator("#details a.item").count(),flagged.filter(r=>r.day===1).length);
+  await page.click("#close");
+  await page.click("#reset");
+  assert.equal(await page.isChecked("#all-golf"),true);
+  assert.equal(new URL(page.url()).searchParams.has("golf"),false);
+  assert.deepEqual(errors,[]);
+});
+
+test("scatter motion follows submissions and medians through interruptions", async t => {
+  const browser = await chromium.launch({executablePath:process.env.CHROMIUM_PATH || undefined});
+  t.after(()=>browser.close());
+  const page = await browser.newPage({viewport:{width:1200,height:840},reducedMotion:"no-preference"});
+  page.setDefaultTimeout(5000);
+  const errors = [];
+  page.on("pageerror",e=>errors.push(e.message));
+  await page.goto(pathToFileURL(join(__dirname,"../cumulative/explorer.html")).href+"?series=raw");
+  const moved = await page.evaluate(async()=>{
+    const frame=()=>new Promise(resolve=>requestAnimationFrame(resolve));
+    await frame();await frame();
+    const change=()=>document.getElementById("swap").click();
+    const chosen=motionSample(scatterState.entries);
+    if(chosen.length>120||new Set(chosen).size!==chosen.length)throw Error('bad sample');
+    const keys=[chosen.find(k=>k.endsWith('/cmontella/mech')),'median:Mech'];
+    const pos=()=>keys.map(key=>{
+      const {x,y}=scatterState.points.get(key);
+      return [x,y];
+    });
+    const before=pos();
+    change();const start=pos();
+    if(document.querySelector("#chart .mark"))throw Error("sample preparation blocked the first frame");
+    await frame();await frame();
+    const middle=pos();
+    const layer=document.querySelector('canvas.moving-samples');
+    const context=layer.getContext('2d');
+    const [x,y]=middle[0].map((n,i)=>(n-(i?layer.offsetTop:layer.offsetLeft))*devicePixelRatio);
+    const painted=context.getImageData(x-1,y-1,3,3).data.some(n=>n>0);
+    change();const resumed=pos();
+    while(document.querySelector("#chart[data-moving]"))await frame();
+    return {before,start,middle,resumed,end:pos(),painted,finished:!layer.isConnected};
+  });
+  assert.ok(moved.painted&&moved.finished);
+  const distance=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+  for(const i of [0,1]){
+    assert.ok(distance(moved.before[i],moved.start[i])<.5);
+    assert.ok(distance(moved.start[i],moved.middle[i])>1);
+    assert.ok(distance(moved.middle[i],moved.resumed[i])<.5);
+    assert.ok(distance(moved.before[i],moved.end[i])<.5);
+  }
+  await page.selectOption("#timing","resident");
+  await page.waitForSelector("#chart[data-moving]",{state:"detached"});
+  assert.equal(await page.locator("#chart .mark[transform]").count(),0);
+  const zoom=await page.evaluate(async()=>{
+    const frame=()=>new Promise(resolve=>requestAnimationFrame(resolve));
+    const snapshot=()=>scatterState.axes.y.step;
+    const before=snapshot(),total=scatterState.marks.length;
+    const select=document.getElementById("chart-axes");
+    select.value="means";select.dispatchEvent(new Event("change",{bubbles:true}));
+    await frame();await frame();
+    const middle=snapshot();
+    while(document.querySelector("#chart[data-moving]"))await frame();
+    const end=snapshot();
+    return {before,middle,end,total,restored:document.querySelectorAll("#chart .mark").length};
+  });
+  assert.ok(zoom.end<zoom.middle&&zoom.middle<zoom.before,JSON.stringify(zoom));
+  assert.equal(zoom.total,zoom.restored);
+  await page.emulateMedia({reducedMotion:"reduce"});
+  assert.equal(await page.evaluate(()=>{
+    document.getElementById("swap").click();
+    return !!document.querySelector("#chart[data-moving], #chart .mark[transform], #chart .median-dot[transform]");
+  }),false);
+  assert.deepEqual(errors,[]);
+});
+
+test("minimum, language list and n agree across measures and distributions", async t=>{
+  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined});
+  t.after(()=>browser.close());
+  const page=await browser.newPage({viewport:{width:1440,height:930}});
+  await page.goto(pathToFileURL(join(__dirname,"../cumulative/explorer.html")).href+'?view=speed&timing=resident');
+  await page.fill('#min-value','6');
+  await page.press('#min-value','Enter');
+  for(const view of ['speed','memory','loc','compile','binary']){
+    await page.click('[data-view="'+view+'"]');
+    for(const mode of ['day','submission']){
+      await page.selectOption('#aggregation',mode);
+      const {actual,expected,rail}=await page.evaluate(mode=>{
+        const observed=new Map();
+        for(const r of model.selectedDays){
+          if(!observed.has(r.lang))observed.set(r.lang,new Set());
+          observed.get(r.lang).add(mode==='day'?r.day:r.key);
+        }
+        const expected=[...observed].map(([lang,s])=>[lang,s.size]).filter(([,n])=>n>=6).sort();
+        const actual=[...document.querySelectorAll('.rank-row')].map(el=>[el.dataset.inspect,+el.children[1].textContent]).sort();
+        const rail=[...document.querySelectorAll('[data-rail]')].map(el=>[el.dataset.rail,+el.querySelector('.count').textContent]).sort();
+        return {actual,expected,rail};
+      },mode);
+      assert.ok(expected.length);
+      assert.deepEqual(actual,expected,view+' '+mode);
+      assert.deepEqual(rail,expected,view+' '+mode);
+    }
+  }
+});
+
+test("available measurements drive thresholds, including both scatter axes and optional outputs", async t=>{
+  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined});
+  t.after(()=>browser.close());
+  const page=await browser.newPage({viewport:{width:1440,height:930}});
+  const url=pathToFileURL(join(__dirname,"../cumulative/explorer.html")).href;
+  await page.goto(url+'?x=compile&y=speed&timing=resident&target=all');
+  await page.fill('#min-value','6');
+  await page.press('#min-value','Enter');
+  const counts=await page.evaluate(()=>{
+    const data=JSON.parse(document.getElementById('aoc-data').textContent).entries;
+    const eligible=data.filter(r=>r.ms&&r.compileMs&&r.windows?.resident);
+    const byLang=new Map();
+    for(const r of eligible)byLang.set(r.lang,(byLang.get(r.lang)||0)+1);
+    const expected=[...byLang].filter(([,n])=>n>=6).sort();
+    const actual=[...document.querySelectorAll('[data-rail]')].map(el=>[el.dataset.rail,+el.querySelector('.count').textContent]).sort();
+    return {expected,actual};
+  });
+  assert.ok(counts.expected.length);
+  assert.deepEqual(counts.actual,counts.expected);
+  for(const name of ['JavaScript','Uiua assembly']){
+    await page.click('[data-view="compile"]');
+    await page.selectOption('#compile-target',name);
+    await page.click('[data-view="binary"]');
+    assert.equal(await page.inputValue('#compile-target'),'default');
+    assert.ok(await page.locator('.rank-row').count());
+  }
+});

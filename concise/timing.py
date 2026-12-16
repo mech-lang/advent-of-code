@@ -7,11 +7,13 @@ from statistics import median
 import subprocess as sp
 import sys
 
+from evidence import check_replay, verify_archive, verify_replay
 from check import ROOT, QUAL, REWRITTEN, source, describe
 
 sys.path.insert(0, str(QUAL))
 import protocol as pt
 
+ORIGINAL = "59ee72e2541e26dffd0a7bdf0ad0fc77b9307c942002e2331bfe71c444ed59b3"
 TOOLS = {"collect.py": QUAL / "seven-days/confirmation/collect.py",
          "protocol.py": QUAL / "protocol.py", "reader.c": QUAL / "reader.c"}
 
@@ -30,6 +32,7 @@ def stage(work, fixtures):
                 pt.require(all(current[k] == expected[k] for k in ("source", "dependencies", "config")),
                            f"audited files differ for {key}")
     path.mkdir(mode=0o700)
+    (path / "checks.txt").write_bytes(check_replay(work, builds))
     (path / "answers").mkdir()
     (path / "input").mkdir()
     for name, src in TOOLS.items():
@@ -52,7 +55,7 @@ def stage(work, fixtures):
                            input=pt.file_digest(path / "input" / str(day)),
                            stdout=pt.file_digest(path / "answers" / name))
     tools = {name: pt.file_digest(path / name) for name in [*TOOLS, "meter.dylib"]}
-    plan = dict(protocol=pt.PROTOCOL, compiler=builds["compiler"], python=pt.file_digest(sys.executable),
+    plan = dict(protocol=pt.PROTOCOL, checks=builds["checks"], compiler=builds["compiler"], python=pt.file_digest(sys.executable),
                 dyld_uuid=uuid, tools=tools, seed=2026121540, warmups=4, rounds=128, cases=cases)
     (path / "plan.json").write_text(json.dumps(plan, indent=2) + "\n")
     (path / "pin").write_text(pt.seal(plan) + "\n")
@@ -69,9 +72,14 @@ def stage(work, fixtures):
 
 def report(path):
     plan = json.loads((path / "plan.json").read_bytes())
-    if path.resolve() == ROOT / "concise/results":
-        pt.require(pt.seal(plan) == "59ee72e2541e26dffd0a7bdf0ad0fc77b9307c942002e2331bfe71c444ed59b3",
-                   "changed recorded plan")
+    if path.resolve() == ROOT / "concise/results" or pt.seal(plan) == ORIGINAL:
+        pt.require(pt.seal(plan) == ORIGINAL, "changed recorded plan")
+        pt.require(pt.file_digest(path / "samples.ndjson") ==
+                   "20297814afdfad3248ad86ea4297be79f50fe5531cf1504bba3a106f8809e6c1",
+                   "changed recorded sample stream")
+        verify_archive(path, "results", plan["cases"])
+    else:
+        verify_replay(path, plan)
     for name, src in TOOLS.items():
         pt.require(pt.file_digest(src) == plan["tools"][name], f"changed tool {name}")
     keys = {f"{day:02}-short" for day in range(1, 13)}

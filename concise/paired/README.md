@@ -1,10 +1,39 @@
 # Short Mech programs against individual submissions
 
-On December 16, 2026, the median for each of the twelve Mech programs was below the fastest retained peer median on that day in both timing windows. **19 of 24 windows had simultaneous upper bounds below 1 against every peer.** The remaining five include parity. They are Day 1, 2, 5 and 8 launch and Day 6 resident.
+## Graph search replay
+
+On December 16, 2026, a new 128-round comparison of all 12 days used a fresh randomized order and the [revised graph search](../order/README.md). Only the Day 10 executable changed. The Mech median was lower than the fastest retained individual median in all 24 windows on the original inputs. **18 of 24 windows showed a clear lead against every peer.** Grouping adjacent reversed rounds by their geometric mean gave 19, moving Day 6 after startup from unresolved to clear. Treat the small margins as uncertain.
+
+The table divides the Mech median by the lowest peer median. Unresolved means the upper bound reached 1 against at least one peer. The sign intervals adjust for the 44 comparisons in this run. [All comparisons and grouped intervals](graph/comparisons.csv) · [Plans and build identities](graph/plan.json) · [8,976 records](graph/samples.ndjson) · [Correctness checks](graph/checks.txt)
+
+| Day | Launch | After startup |
+|---:|---:|---:|
+| 1 | 0.9924× unresolved | 0.6760× |
+| 2 | 0.9889× unresolved | 0.9503× |
+| 3 | 0.8693× | 0.9409× |
+| 4 | 0.9341× | 0.9101× |
+| 5 | 0.9944× unresolved | 0.8948× |
+| 6 | 0.8951× | 0.9667× unresolved |
+| 7 | 0.8565× | 0.9672× |
+| 8 | 0.9868× unresolved | 0.9901× unresolved |
+| 9 | 0.9059× | 0.9403× |
+| 10 | 0.9362× | 0.9375× |
+| 11 | 0.8998× | 0.8219× |
+| 12 | 0.9544× | 0.9890× |
+
+The [separate Day 10 experiment](../order/README.md) held the solver fixed across 22 inputs. Mech led Nim on 18 permutations of the original puzzle. Nim led Mech on four fresh sets of rooms in both windows. These are results for specific programs, inputs and builds on one Apple M1. A language-wide ranking or a twelve-day sweep would overstate the evidence.
+
+## What held up across earlier runs
+
+The December 16 independent audit of the original build compared the published run below, two replays and one changed input per day. **16 of 24 leads held across all four comparisons**, or 15 when grouping reversed rounds. Those counts intersect four separate decisions. They do not give a joint confidence level across runs. They refer to the earlier build, which chose its search anchor by input order.
+
+## Original comparison
+
+In the original December 16 run, the median for each of the twelve Mech programs was below the fastest retained peer median on that day in both timing windows. **19 of 24 windows had simultaneous upper bounds below 1 against every peer.** The remaining five include parity. They are Day 1, 2, 5 and 8 launch and Day 6 resident.
 
 The comparison uses the 22 independent executables in the [retained cohort](../../benchmarks/post-advent/qualification/plan.json) and the 12 Mech sources below. It describes these specific builds on one Apple M1, macOS 26B131, with the puzzle inputs used for tuning. It does not rank languages or cover the full Reddit survey. The Day 1 C program returned the right puzzle answers but [failed the two-digit example](../../benchmarks/post-advent/qualification/seven-days/README.md#day-1-follow-up).
 
-## December 16 results
+### Original December 16 results
 
 Each row selects the individual peer with the lowest raw median for its day and window. The **median ratio** divides the Mech median by the peer median. The **paired ratio** takes the median of the ratios within corresponding rounds. Their values can differ. The intervals use paired ratios. A value below 1 favors Mech.
 
@@ -88,14 +117,18 @@ Each plan fixes four warmups per window, then randomized paired rounds with adja
 
 ## Reproduction
 
-From the Advent checkout, Python 3.11 or later can check all three runs offline. The original tool version was Python 3.14.6. The first command validates the recorded snapshots. The second also checks the current twelve sources and exercises the negative controls.
+From the Advent checkout, Python 3.11 or later can check all four full runs offline. The original tool version was Python 3.14.6. These checks verify the retained timing, source and log bytes. For the original archives, the verifier also checks executable hashes in the eight groups that recorded them. Five older groups provide only pass summaries. Rebuild and run the answer tests to check correctness independently. New runs bind the log and every executable hash to their timing plan. A binding establishes consistency with the recorded plan and cannot certify the original execution environment.
 
 ```sh
 python3 -B concise/parity.py concise/paired/second | cmp - concise/paired/second/comparisons.csv
+python3 -B concise/parity.py concise/paired/graph --blocks | cmp - concise/paired/graph/comparisons.csv
 python3 -B concise/audit_pairs.py | cmp - concise/paired/validation.txt
+python3 -B concise/order_study.py | cmp - concise/order/comparisons.csv
 ```
 
-For a fresh build, set `MECH_SOURCE` to a clean checkout of [3885b39b](https://github.com/mech-lang/mech/tree/3885b39bffdfe2a7afb8cb3dc32988e45916147b) with the Rust toolchain and locked dependencies available. This commit already includes the patch. The recorded compiler SHA-256 is `f3ba89977b7cc82eecdd45472488aa8dcf1385fdd8b779fa4f82daafec13ea7d`. Paths, toolchain and host details may change the bytes of a fresh build. The plan records each linked host and object hash separately.
+For the graph search replay use the [revised build instructions](../order/README.md#reproduction), then use the all-day timing commands below with `--seed 2026121611` on the staging command and `--blocks` on the report command. A fresh run receives a distinct identifier.
+
+For the original build, set `MECH_SOURCE` to a clean checkout of [3885b39b](https://github.com/mech-lang/mech/tree/3885b39bffdfe2a7afb8cb3dc32988e45916147b) with the Rust toolchain and locked dependencies available. This commit already includes the patch. The recorded compiler SHA-256 is `f3ba89977b7cc82eecdd45472488aa8dcf1385fdd8b779fa4f82daafec13ea7d`. Paths, toolchain and host details may change the bytes of a fresh build. The plan records each linked host and object hash separately.
 
 ```sh
 export RUSTUP_TOOLCHAIN=1.98.0 RUSTFLAGS="-D warnings -A unused-imports" CARGO_NET_OFFLINE=true

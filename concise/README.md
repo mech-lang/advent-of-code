@@ -1,17 +1,17 @@
 # Twelve short Mech solutions
 
 Each entry reads stdin and prints both answers, or one answer on Day 12.
-Together they use **424 nonblank lines**, down from 968 in the December 15 audit. The median went from 42 to 39. These are new program choices for comparison. The Reddit submission survey and its original timings are unchanged.
+Together they use **424 nonblank lines**, including all local dependencies. Counting the same way gives **1,201 lines** for the earlier programs. The median went from 51 to 39 lines. The original 968-line total and median of 42 counted only the entry files.
 
-The count includes imports, constraints, comments, headings and all other nonblank lines. The [build check](check.py) rejects local dependencies for every short entry. The Mech standard library is excluded. Day 9 deserves special mention. The previous 30-line entry used 153 lines of grid code and 80 lines of circuit search in two local files. The new 40-line program includes its search and backtracking.
+The [source inventory](footprint.csv) includes imports, constraints, comments and headings. The older [Day 9 entry](results/sources/day-09/compact.mec) used 30 lines plus 153 in [grid](results/sources/day-09/library/grid.mec) and 80 in [circuit search](results/sources/day-09/circuit.mec). The current [40-line program](../day-09/short.mec) includes its search and backtracking. The [build check](check.py) rejects local dependencies in the short programs. Both counts exclude the standard library. Source size fell from 61,874 to 26,262 bytes. Of 424 current lines, 74 exceed 100 characters, including 60 on Days 5, 9 and 12.
 
-## Latest comparison with independent submissions
+## Performance on the measured programs
 
-The [December 16 report](paired/README.md) links each current source, the compiler patch, all three runs and their verification steps. All twelve programs had lower launch and resident medians than the fastest retained peer in each window on the timed inputs. **Five of 24 comparisons remain statistically unresolved.** The current code uses the [v0.4 compiler patch](paired/compiler.patch), including infix word operations and population count.
+The [new all-day replay](paired/README.md#graph-search-replay) found lower Mech medians in both windows on the original inputs. **18 of 24 comparisons were clear** against all retained peers. The [Day 10 study](order/README.md) shows why performance on one input needs qualification. Revised Mech led Nim on all 18 arrangements of the original rooms. Nim led on all four sets of new rooms. The historical Reddit survey and its original timings are unchanged.
 
 ## Earlier comparison with longer Mech programs
 
-The December 15 table below preserves the original paired comparison. Links point to the measured sources. Later improvements on Days 3, 5, 9 and 12 are recorded separately in the [latest report](paired/README.md).
+The December 15 table preserves the original timings and includes local dependencies in the source counts. Links point to the measured sources. Later improvements on Days 3, 5, 9 and 12 are recorded separately in the [latest report](paired/README.md).
 
 Click a day for its Mech source. Times are medians in milliseconds. Each arrow goes from the audited source to the shorter self-contained selection, measured again together. One number means the same program serves both columns. The last column divides the short resident median by the audited resident median. A larger ratio means the short program took longer.
 
@@ -25,12 +25,12 @@ Click a day for its Mech source. Times are medians in milliseconds. Each arrow g
 | [6](../day-06/short.mec) | 41 → 38 | 2.5964 → 2.5856 | 0.1205 → 0.1191 | 0.99× |
 | [7](../day-07/short.mec) | 43 → 40 | 2.6676 → 2.6629 | 0.2286 → 0.2251 | 0.98× |
 | [8](../day-08/compact.mec) | 23 | 2.4180 | 0.0289 | same source |
-| [9](results/sources/day-09/short.mec) | 30 → 40 | 3.5002 → 14.7219 | 0.9994 → 12.2740 | 12.28× |
+| [9](results/sources/day-09/short.mec) | 263 → 40 | 3.5002 → 14.7219 | 0.9994 → 12.2740 | 12.28× |
 | [10](../day-10/fast.mec) | 36 | 7.0542 | 4.6211 | same source |
 | [11](../day-11/short.mec) | 59 → 36 | 2.4801 → 2.4545 | 0.0975 → 0.0977 | 1.00× |
 | [12](results/sources/day-12/short.mec) | 284 → 40 | 3.7134 → 11.0856 | 1.2200 → 8.7576 | 7.18× |
 
-Days 6 and 11 produced byte-identical executables for both versions. The small timing differences there illustrate run-to-run variation. For Day 1 the baseline is the audit’s 26-line follow-up. The Day 9 comparison uses the original local source with SHA-256 beginning `fa3c3f6c`. The 24-line version in commit `3d44d45` is different. [Build identities and dependencies](results/plan.json) record the exact comparison.
+Days 6 and 11 produced byte-identical executables for both versions. The small timing differences there illustrate run-to-run variation. For Day 1 the baseline is the audit’s 26-line follow-up. The archived Day 9 entry has SHA-256 beginning `fa3c3f6c`. The entry in commit `3d44d45` has 24 lines. [Build identities and dependencies](results/plan.json) record the exact comparison.
 
 ### How the earlier programs worked
 
@@ -57,5 +57,6 @@ Each of 20 builds ran in 128 measured rounds and four warmups per window. Adjace
 Recalculate medians without puzzle inputs or binaries using Python 3.11 or newer.
 
 ```sh
-python3 concise/timing.py concise/results
+python3 -B concise/footprint.py | cmp - concise/footprint.csv
+python3 -B concise/timing.py concise/results | cmp - concise/results/medians.csv
 ```

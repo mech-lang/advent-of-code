@@ -2,14 +2,21 @@
 import argparse
 from pathlib import Path
 import json
+from math import sqrt
+import secrets
 import shutil
 from statistics import median
 
+from evidence import verify_archive, verify_replay
 from check import ROOT, QUAL, describe, source
 from timing import TOOLS, pt, stage
 
 
 RECORDED = {
+    "graph": (
+        "a0d4ef39dd0461af52488e645adc16dab10513027337aae9e1d477ebbe7a4ab7",
+        "f17ffb3dde60f95714bdfcd85f495ad828a8be29c2ba68e4090ca99c2ed6611b",
+    ),
     "first": (
         "d00e5051f45eebedfd435c83e43a1d9f88cd25869b1d3bc7c32df481aae982d9",
         "59fc675304d7c0043a9d0d42eaa39595677e60290d6d4cec4324485d353d4910",
@@ -57,12 +64,13 @@ def verify_oracles(plan, fixtures=None):
             pt.require(case["stdout"] == canonical["stdout"], name)
 
 
-def prepare(work, fixtures, rounds):
+def prepare(work, fixtures, rounds, seed=2026121601):
     stage(work, fixtures)
     path = work / "trial"
     plan = json.loads((path / "plan.json").read_bytes())
     plan["rounds"] = rounds
-    plan["seed"] = 2026121601
+    plan["seed"] = seed
+    plan["run_id"] = secrets.token_hex(16)
     for name, case in retained().items():
         d = case["day"]
         solver = fixtures / name / "solver"
@@ -87,13 +95,19 @@ def prepare(work, fixtures, rounds):
     (path / "pin").write_text(pt.seal(plan) + "\n")
 
 
-def report(path):
+def report(path, blocks=False):
     plan = json.loads((path / "plan.json").read_bytes())
     pin = (path / "pin").read_text().strip()
-    if path.parent == ROOT / "concise/paired":
-        pt.require(path.name in RECORDED and
-                   RECORDED[path.name] == (pin, pt.file_digest(path / "samples.ndjson")),
-                   "unrecognized plan or changed sample stream")
+    # A copied archive retains its identity even outside the repository.
+    name = next((n for n, (seal, _) in RECORDED.items() if seal == pin), None)
+    if path.resolve().parent == ROOT / "concise/paired":
+        pt.require(name == path.resolve().name, "unrecognized recorded plan")
+    if name is not None:
+        pt.require(RECORDED[name][1] == pt.file_digest(path / "samples.ndjson"), "changed sample stream")
+        if name != "graph":
+            verify_archive(path, "paired/" + name, plan["cases"])
+    if name is None or name == "graph":
+        verify_replay(path, plan)
     peers = retained()
     for name, file in TOOLS.items():
         pt.require(plan["tools"][name] == pt.file_digest(file), f"tool changed: {name}")
@@ -122,13 +136,18 @@ def report(path):
                     pt.require(peer["stdout"] == case["stdout"], name)
     with (path / "samples.ndjson").open() as rows:
         obs = pt.verify_samples(plan, map(json.loads, rows), pin)
-    print("day,window,loc,peer,mech_ns,peer_ns,median_ratio,low,paired_ratio,high")
+    columns = "day,window,loc,peer,mech_ns,peer_ns,median_ratio,low,paired_ratio,high"
+    print(columns + (",block_low,block_paired,block_high" if blocks else ""))
     for name, c in sorted(peers.items()):
         d = c["day"]
         key = f"{d:02}-short"
         for w in pt.WINDOWS:
             a, b = obs[key, w], obs[name, w]
-            limits = pt.interval([x/y for x,y in zip(a,b)], 2 * len(peers))
+            ratios = [x/y for x, y in zip(a, b, strict=True)]
+            limits = pt.interval(ratios, 2 * len(peers))
+            if blocks:
+                combined = [sqrt(x*y) for x, y in zip(ratios[::2], ratios[1::2], strict=True)]
+                limits += pt.interval(combined, 2 * len(peers))
             print(d, w, cases[key]["build"]["loc"], c["key"], median(a), median(b),
                   median(a)/median(b), *limits, sep=",")
 
@@ -138,8 +157,10 @@ if __name__ == "__main__":
     parser.add_argument("path", type=lambda p: Path(p).resolve())
     parser.add_argument("--fixtures", type=lambda p: Path(p).resolve())
     parser.add_argument("--rounds", type=int, default=128)
+    parser.add_argument("--seed", type=int, default=2026121601)
+    parser.add_argument("--blocks", action="store_true", help="also group mirrored rounds")
     args = parser.parse_args()
     if args.fixtures:
-        prepare(args.path, args.fixtures, args.rounds)
+        prepare(args.path, args.fixtures, args.rounds, args.seed)
     else:
-        report(args.path)
+        report(args.path, args.blocks)

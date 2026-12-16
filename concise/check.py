@@ -1,5 +1,7 @@
 """Build the twelve entries, count their sources and run the independent examples."""
 import argparse
+import contextlib
+import io
 import hashlib
 import json
 from pathlib import Path
@@ -7,6 +9,8 @@ import runpy
 import subprocess as sp
 import sys
 from urllib.parse import unquote, urlparse
+
+from evidence import check_digest
 
 ROOT = Path(__file__).resolve().parents[1]
 QUAL = ROOT / "benchmarks/post-advent/qualification"
@@ -70,14 +74,18 @@ def exercises(work):
     for n, name in [(1, "inventory"), (1, "trials"), (2, "colors"), (5, "microwave"),
                     (6, "grid"), (7, "places"), (8, "password"), (10, "robots")]:
         seven["run"](work / f"{n:02}-short/solver", n, seven[name], 40)
+    summaries = []
     for n, count in [(3, 71), (4, 116), (12, 32)]:
         run = sp.run([sys.executable, QUAL / "source-review/check.py", str(n),
                       work / f"{n:02}-short/solver"], check=True, stdout=sp.PIPE)
         if len(run.stdout.splitlines()) != count:
             raise ValueError(f"missing tests on day {n}")
-        print(f"Day {n} passed {count} cases")
-    sp.run([sys.executable, ROOT / "day-09/verify-compact.py", work / "09-short/solver"], check=True)
-    sp.run([sys.executable, ROOT / "day-11/verify-both.py", work / "11-short/solver"], check=True)
+        summaries.append(f"Day {n} passed {count} cases")
+    for day, verifier in [("09", "verify-compact.py"), ("11", "verify-both.py")]:
+        result = sp.run([sys.executable, ROOT / f"day-{day}" / verifier, work / f"{day}-short/solver"],
+                        check=True, stdout=sp.PIPE, text=True)
+        print(result.stdout, end="")
+    print(*summaries, sep="\n")
 
 
 def main():
@@ -93,13 +101,19 @@ def main():
         versions = ["short", "audit"] if args.compare and day in REWRITTEN else ["short"]
         for variant in versions:
             cases[f"{day:02}-{variant}"] = build(day, variant, args)
-    exercises(args.work)
+    output = io.StringIO()
+    with contextlib.redirect_stdout(output):
+        exercises(args.work)
+    print(output.getvalue(), end="")
     if compiler != sha(args.mech.read_bytes()):
         raise ValueError("compiler changed during run")
     for key, case in cases.items():
         if sha((args.work / key / "solver").read_bytes()) != case["exe"]:
             raise ValueError(f"binary changed during checks for {key}")
-    report = dict(compiler=compiler, cases=cases)
+    headers = "".join(f"{key} {b['loc']} nonblank lines\n" for key, b in cases.items())
+    log = (headers + output.getvalue()).encode()
+    report = dict(compiler=compiler, cases=cases, checks=check_digest(log, cases))
+    (args.work / "checks.txt").write_bytes(log)
     (args.work / "builds.json").write_text(json.dumps(report, indent=2) + "\n")
 
 

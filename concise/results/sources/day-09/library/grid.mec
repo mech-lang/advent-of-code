@@ -1,0 +1,174 @@
+Trace grids
+=====================================
++> stats/sum
++> bits/*
++> ../circuit.mec/finish
+=====================================
+
+1. Local deductions
+-------------------------------------
+
+The four low bits tell us which ports can still be used. Bit 16 marks an
+undecided trace. A missing reciprocal port rules out a direction. Two
+confirmed ports force a trace.
+
+  <grid> := <[u64]:1,_>
+  cost<[u64]> := [0 0 0 11 0 2 5 0 0 13 3 0 7 0 0 0]
+  degree<[u64]> := [0 1 1 2 1 2 2 3 1 2 2 3 2 3 3 4]
+  flags<[u64]> := [0 17 18 3 20 5 6 23 24 9 10 27 12 29 30 31]
+
+A single port bit selects an offset of −stride, 1, stride or −1.
+
+  offsets(stride<u64>) => moves<grid> :=
+    moves := [wrapping-sub(0, stride) 1u64 0u64 stride 0u64 0u64 0u64 wrapping-sub(0, 1)].
+  step(p<u64>, d<u64>, moves<grid>) => <u64> := wrapping-add(p, moves[d]).
+  back(d<u64>) => <u64> := or(and(4 * d, 15), d / 4).
+  candidates(g<grid>, p<u64>, old<u64>, stride<u64>) => pair<(u64, u64)> :=
+    (n, e, s, w) := (g[p - stride], g[p + 1], g[p + stride], g[p - 1])
+    mutual := and(old, or(or(and(n / 4, 1), and(e / 4, 2)), or(and(s * 4, 4), and(w * 4, 8))))
+    unresolved := or(or(n / 16, and(e / 8, 2)), or(and(s / 4, 4), and(w / 2, 8)))
+    forced := and(mutual, 15 - unresolved)
+    pair := (mutual, forced).
+  keep-local(pair<(u64, u64)>) => <u64> :=
+    (degree[pair.2 + 1] == 2)? | true => pair.2 | * => flags[pair.1 + 1].
+
+Compact the unresolved positions into the scanned end of the agenda.
+Reverse each pass so updates can propagate in both directions.
+The local pass runs without consulting the path index. The second pass
+below uses the same traversal and also checks for short loops.
+
+  local(g<grid>, agenda<grid>, i<u64>, count<u64>, kept<u64>, dirty<bool>, forward<bool>, base<u64>, stride<u64>) => fixed<grid> :=
+    at := forward? | true => i | * => count - i + 1.
+    p := agenda[base + at]
+    old := g[p]
+    mask := keep-local(candidates(g, p, old, stride))
+    n := kept + mask / 16
+    progress := (mask != old) ∨ dirty
+    index := forward? | true => kept + 1 | * => count - kept.
+    ~pending := agenda
+    pending[base + index] = p
+    ~next := g
+    next[p] = mask
+    fixed := (i == count, n == 0 ∨ ¬progress)?
+      | (false, *) => local(next, pending, i + 1, count, n, progress, forward, base, stride)
+      | (true, true) => next
+      | * => local(next, pending, 1, n, 0, false, ¬forward, (forward? | true => base | * => base + count - n), stride).
+  scan-price(g<grid>, p<u64>, total<u64>, stride<u64>) => result<u64> :=
+    amount := cost[and(g[p], 15) + 1]
+    next := (amount == 0)? | true => total | * => total + amount * ((p - 1) / stride + 1000 * ((p - 1) % stride - 1)).
+    result := (p == g_length)? | true => next | * => scan-price(g, p + 1, next, stride).
+
+  deduce(board<grid>, stride<u64>, holes<grid>) => <grid> :=
+    (holes_length == 0)? | true => board | * => local(board, holes, 1, holes_length, 0, false, true, 0, stride).
+  price(board<grid>, stride<u64>) => <u64> := scan-price(board, 1, 0, stride).
+
+2. Path endpoints
+-------------------------------------
+
+Walk each fixed path once. Each endpoint stores the opposite position
+above two four-bit fields for the incoming and outgoing ports.
+
+  walk(g<grid>, p<u64>, incoming<u64>, moves<grid>) => tip<(u64, u64)> :=
+    mask := g[p]
+    go := (mask < 16) ∧ (and(mask, incoming) != 0)
+    leave := xor(and(mask, 15), incoming)
+    tip := go? | true => walk(g, step(p, leave, moves), back(leave), moves) | * => (p, incoming).
+
+  record(links<grid>, p<u64>, partial<grid>, moves<grid>) => next<grid> :=
+    forced := (candidates(partial, p, partial[p], moves[4])).2
+    fresh := (links[p] == 0) ∧ (degree[forced + 1] == 1)
+    (q, incoming) := fresh?
+      | true => walk(partial, step(p, forced, moves), back(forced), moves)
+      | * => (p, 0u64).
+    paired := fresh ∧ (partial[q] >= 16) ∧ (and(partial[q], incoming) != 0)
+    here := paired? | true => q * 256 + incoming * 16 + forced | * => links[p].
+    there := paired? | true => p * 256 + forced * 16 + incoming | * => links[q].
+    ~next := links
+    next[p] = here
+    next[q] = there.
+
+  advance(p<u64>, d<u64>, moves<grid>, jumps<grid>) => hop<(u64, u64)> :=
+    link := jumps[p]
+    hop := (d == link % 16)? | true => (link / 256, (link / 16) % 16) | * => (step(p, d, moves), back(d)).
+  follow(g<grid>, p<u64>, incoming<u64>, moves<grid>, jumps<grid>) => tip<u64> :=
+    mask := g[p]
+    go := (mask < 16) ∧ (and(mask, incoming) != 0)
+    (q, i) := go? | true => advance(p, xor(and(mask, 15), incoming), moves, jumps) | * => (p, incoming).
+    tip := go? | true => follow(g, q, i, moves, jumps) | * => p.
+
+Only a tile with one forced port and at least two other options can
+reach this check. Joining the far endpoint now would exclude at least
+one other undecided neighbor.
+
+  avoid-loop(g<grid>, p<u64>, d<u64>, mutual<u64>, moves<grid>, jumps<grid>) => filtered<u64> :=
+    stride := moves[4]
+    (q, i) := advance(p, d, moves, jumps)
+    tip := follow(g, q, i, moves, jumps)
+    side := (tip == p - stride, tip == p + 1, tip == p + stride, tip == p - 1)?
+      | (true, *, *, *) => 1u64 | (*, true, *, *) => 2 | (*, *, true, *) => 4 | (*, *, *, true) => 8 | * => 0.
+    filtered := and(mutual, 15 - side).
+  repair(g<grid>, p<u64>, old<u64>, moves<grid>, jumps<grid>) => mask<u64> :=
+    (mutual, forced) := candidates(g, p, old, moves[4])
+    count := degree[forced + 1]
+    mask := (count == 2, (count == 1) ∧ (degree[mutual + 1] > 2))?
+      | (true, *) => forced
+      | (*, true) => flags[avoid-loop(g, p, forced, mutual, moves, jumps) + 1]
+      | * => flags[mutual + 1].
+
+  settle(g<grid>, agenda<grid>, i<u64>, count<u64>, kept<u64>, dirty<bool>, forward<bool>, base<u64>, moves<grid>, jumps<grid>) => fixed<grid> :=
+    at := forward? | true => i | * => count - i + 1.
+    p := agenda[base + at]
+    old := g[p]
+    mask := repair(g, p, old, moves, jumps)
+    n := kept + mask / 16
+    progress := (mask != old) ∨ dirty
+    index := forward? | true => kept + 1 | * => count - kept.
+    ~pending := agenda
+    pending[base + index] = p
+    ~next := g
+    next[p] = mask
+    fixed := (i == count, n == 0 ∨ ¬progress)?
+      | (false, *) => settle(next, pending, i + 1, count, n, progress, forward, base, moves, jumps)
+      | (true, true) => next
+      | * => settle(next, pending, 1, n, 0, false, ¬forward, (forward? | true => base | * => base + count - n), moves, jumps).
+  repair-paths(partial<grid>, moves<grid>, open<grid>, jumps<grid>) => <grid> :=
+    (open_length == 0)? | true => partial | * => settle(partial, open, 1, open_length, 0, false, true, 0, moves, jumps).
+
+3. Check the circuit
+-------------------------------------
+
+Follow reciprocal ports back to the start. A complete circuit visits as
+many tiles as the original grid contained. Otherwise leave the remaining
+choices to the [circuit search](../circuit.mec).
+
+  closed(g<grid>, start<u64>, p<u64>, incoming<u64>, remaining<u64>, moves<grid>) => valid<bool> :=
+    mask := g[p]
+    good := (mask < 16) ∧ (degree[and(mask, 15) + 1] == 2) ∧ (and(mask, incoming) != 0)
+    exit := xor(and(mask, 15), incoming)
+    valid := (good, p == start, remaining == 0)?
+      | (false, *, *) => false
+      | (*, true, *) => remaining == 0
+      | (*, *, true) => false
+      | * => closed(g, start, step(p, exit, moves), back(exit), remaining - 1, moves).
+
+  first-trace(g<grid>, p<u64>) => found<u64> :=
+    found := (p > g_length)? | true => 0u64 | * => ((g[p] != 0)? | true => p | * => first-trace(g, p + 1)).
+  finish-grid(reduced<grid>, moves<grid>, open<grid>, trace-count<u64>, first<u64>) => second<u64> :=
+    stride := moves[4]
+    start := (open_length > 0)? | true => open[1] | * => first-trace(reduced, stride + 2).
+    shape := (start == 0)? | true => 0u64 | * => reduced[start].
+    first-port := and(shape, wrapping-sub(0, shape))
+    complete := ((shape < 16) ∧ (degree[and(shape, 15) + 1] == 2))?
+      | true => closed(reduced, start, step(start, first-port, moves), back(first-port), trace-count - 1, moves)
+      | * => false.
+    second := complete?
+      | true => first + sum([cost[reduced[p] + 1] * ((p - 1) / stride + 1000 * ((p - 1) % stride - 1)) | p <- open])
+      | * => finish([and(mask, 15) | mask <- reduced], stride, trace-count).
+
+  <+ grid
+  <+ offsets
+  <+ deduce
+  <+ price
+  <+ record
+  <+ repair-paths
+  <+ finish-grid

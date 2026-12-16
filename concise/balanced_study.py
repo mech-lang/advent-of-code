@@ -15,6 +15,12 @@ ROOT_DIR = ROOT/'concise/balanced'
 STUDIES = {'daily': (2026121641, 8, 256), 'mazes': (2026121642, 4, 32), 'extra': (2026121643, 4, 32)}
 FIXTURES = '476e1dadc46bb621cd4fc5b1b05d4faf3385c28169753fe8121d5fff05923829'
 REVISION = '097f77d577c2b1a92e3cd14e9a028cb6c023b95a'
+# Ordered visits from 39f6be2, normalized only by removing the run nonce.
+VISITS = {
+    'daily': '186252b38202da894062755affade0a79ffa64c7fff0ba4c71d0fd628a38f96b',
+    'mazes': 'e9430492ce59a643452dabb70a279bc69fac571ee0a9bb2bd741d55b8733e896',
+    'extra': 'e9b44aa411b7ff84c40d608c1fe5b34e291a2e4127182e0b257341125a5592b1',
+}
 
 
 def check_plan(folder):
@@ -34,6 +40,13 @@ def check_plan(folder):
 
 def visit_plans(base, fixtures, study):
     pt.require(pt.seal(fixtures) == FIXTURES, 'different input or expected answer')
+    visits = list(draws(base, fixtures, study))
+    pinned = [(name, pt.seal(dict(p, run_id=None))) for name, _, p in visits]
+    pt.require(pt.seal(pinned) == VISITS[study], 'changed visit order or parameters')
+    yield from visits
+
+
+def draws(base, fixtures, study):
     seed, passes, rounds = STUDIES[study]
     rng = Random(seed)
     keys = sorted(fixtures[study])

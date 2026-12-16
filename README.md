@@ -2,7 +2,7 @@
 
 The `2026` branch contains this year's solutions. Start future years from `main`.
 
-[Short solutions for all 12 days](concise/README.md) include the source, line counts and correctness checks. The [latest paired replay](concise/field/README.md) reports 24/24 clear leads on the original inputs, 19/24 on changed inputs and 99/100 in the separate Day 10 challenge against Nim. See the [frozen study plan](concise/field/PLAN.md), [reading copies](concise/field/reading/README.md) and [verification instructions](concise/field/REPLAY.md).
+[Short solutions for all 12 days](concise/README.md) include sources, line counts and correctness checks. In the [balanced replay](concise/balanced/README.md), Mech cleared 24/24 windows on each of four input sets against 22 retained programs on one Apple M1. Day 10 cleared 100/100 comparisons on the earlier layouts and 47/48 on the auditor’s additional layouts against Nim. [Order and sensitivity checks](concise/balanced/README.md#sensitivity-to-the-analysis) · [Study plan](concise/balanced/PLAN.md) · [Reading copies](concise/field/reading/README.md) · [Reproduction](concise/balanced/REPLAY.md)
 
 For the earlier programs, use the [pinned v0.4 compiler and standard library](https://github.com/mech-lang/mech/tree/8ed06da48bd24fc48f59160cb71000b6f9d68f2d) for Days 1–10. Day 11 also needs the v0.4 compiler changes for signed sequences, patterns, sums and tuple rows. Historical benchmark reports identify the revisions they measured.
 

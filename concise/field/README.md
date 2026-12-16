@@ -1,5 +1,13 @@
 # Advent 2026 after the graph search audit
 
+**Follow-up.** The independent replay reproduced 24/24 on the original set
+and gave 20/24 on the changed set. The open Day 10 case below became a
+Nim win after startup on seed `2111382367245354537`. Mech took 3.6372 ms
+and Nim 3.5228 ms, with a paired interval of 1.0095–1.0395. The
+[balanced study](../balanced/README.md) includes this loss, a subsequent
+library revision, two more daily inputs and the separate additional layouts.
+The figures below retain the preceding build and original measurements.
+
 The new build cleared **24/24 timing windows on the original inputs**
 and **19/24 on one changed input per day**. Its medians were lower
 in all 24 on both sets. On Day 10 it cleared **99/100** separate

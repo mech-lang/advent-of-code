@@ -7,6 +7,12 @@ The [source inventory](footprint.csv) includes imports, constraints, comments an
 
 ## Latest replay
 
+The [balanced replay](balanced/README.md) measured four sets with 2,048 rounds per window on each. Mech cleared 24/24 on each set against the retained programs on this M1. Launch order mattered on Days 1, 2, 5 and 8. Day 8 also lost statistical resolution under some longer block checks.
+
+[Day 10](balanced/README.md#day-10-against-p88hs-nim-submission) cleared 100/100 on the earlier layouts against Nim and 47/48 on the auditor’s additional layouts. The new [general search library](https://github.com/mech-lang/mech/commit/097f77d577c2b1a92e3cd14e9a028cb6c023b95a) preserves pending states instead of restarting when the two-tree queue fills. Only the Day 10 image changed. [Raw records and reproduction](balanced/REPLAY.md)
+
+## Previous field study
+
 The [December 16 follow-up](field/README.md) used one frozen build for both windows and all inputs. Mech cleared **24/24** windows against the 22 retained programs on the original inputs and **19/24** on the changed inputs. Five comparisons remained inconclusive. A separate Day 10 challenge cleared **99/100** windows against Nim, with one unresolved after-startup comparison on a fresh layout.
 
 See [all twelve days](field/README.md#all-twelve-days), [all 50 Day 10 layouts](field/mazes/comparisons.csv), [the graph and compiler changes](https://github.com/mech-lang/mech/commit/5425a1e623b12153bd51f38e2dcc961c63c92406) and [how to verify the measurements](field/REPLAY.md). The [reading copies](field/reading/README.md) of Days 5, 9 and 12 show the cost of formatting long lines. All three compiled to the same program objects as their timed sources.

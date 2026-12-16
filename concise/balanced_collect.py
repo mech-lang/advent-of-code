@@ -13,10 +13,11 @@ def schedules(folder):
     inputs = read(folder, 'inputs.json')
     for study in STUDIES:
         root = folder/study
+        visits = list(visit_plans(base, inputs, study))
         tasks = read(root, 'schedule.json')
-        expected = [(name, pt.seal(p)) for name, _, p in visit_plans(base, inputs, study)]
+        expected = [(name, pt.seal(p)) for name, _, p in visits]
         pt.require(list(tasks.items()) == expected, 'wrong schedule ' + study)
-        for name, label, p in visit_plans(base, inputs, study):
+        for _, label, p in visits:
             if study == 'daily' and p['block'] == 0:
                 preflight(root, p, label + '.preflight.ndjson')
     return base

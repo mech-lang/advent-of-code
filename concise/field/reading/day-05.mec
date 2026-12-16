@@ -1,0 +1,105 @@
++> text/*
++> stats/sum
++> bits/*
++> @input := cli/stdin
++> @output := cli/stdout
+
+keys := [b[2..=(b_length - 1)] | b <- split(replace(@input/text, "][", "] ["))]
+
+num(s<string>, cap<u64>) => value<u64> :=
+  valid! := (s<u64?>)? | _ => cap == 1 | * => true.
+  value := (s<u64?>)? | x<u64>, cap == 0 ∨ x < 10000 => x | * => 0u64.
+buttons := [button | (k, b) <- enumerate(keys),
+  button := (b[1]?
+    | "*" => (1u64, num(b[2..=b_length], 0), 0u64)
+    | "/" => (2u64, num(b[2..=b_length], 0), 0u64)
+    | "b", b == "bksp" => (2u64, 10u64, 0u64)
+    | "o", b == "oct" => (3u64, 8u64, 0u64)
+    | *, b_length == 1 => (1u64, 10u64, num(b, 0))
+    | *, b_length == 4 ∧ b[2] == "-" => (4u64, num(b[1], 0), num(b[4], 0))
+    | * => (5u64, k, 0u64))]
+
+digits(n<u64>, base<u64>, a<u64>, b<u64>, p<u64>, v<u64>) => out<u64> :=
+  t := v + p * (((n % base) == a)? | true => b | * => n % base)
+  out := (n < base)? | true => t | * => digits(n / base, base, a, b, p * 10, t).
+
+edit(n<u64>, k<u64>, b<u64>) => <u64> :=
+  split-once(keys[k],"->")?
+    | p<(string, string)> => num(replace(n<string>, p.1, p.2), b)
+    | * => num(n<string> + keys[k], b).
+
+advance(s<{u64}>) => <{u64}> :=
+  s ∪ {m | n <- s, (op, a, b) <- buttons, m := (op?
+    | 1 => n * a + b
+    | 2 => n / a
+    | 3 => digits(n, 8, 0, 0, 1, 0)
+    | 4 => digits(n, 10, a, b, 1, 0)
+    | * => edit(n, a, b))}.
+
+cache := [digits(n, 10, a, b, 1, 0) % 100 | (op, a, b) <- buttons, op == 4, n <- 0u64..=199u64]
+
+linear(n<u64>, a<u64>, b<u64>) => <u64> :=
+  wrapping-add(wrapping-mul(n, a), b)?
+    | x => wrapping-mul(x, shift-right-wrap(wrapping-sub(x, 10000), 63)).
+
+divide(n<u64>, a<u64>, b<u64>) => <u64> := shift-right-wrap(wrapping-mul(n, a), 32).
+
+oct(n<u64>, a<u64>, b<u64>) => <u64> :=
+  wrapping-mul(shift-right-wrap(wrapping-sub(n, 4096), 63),
+    n % 8 + 10 * (n / 8 % 8) + 100 * (n / 64 % 8) + 1000 * (n / 512 % 8)).
+
+swap(n<u64>, a<u64>, b<u64>) => <u64> :=
+  (n < 100)?
+    | true => cache[a + n]
+    | * => wrapping-add(cache[a + 100 + n % 100], wrapping-mul(100, cache[a + n / 100])).
+
+<queue> := <[u64]:1, 22005>
+
+small(g<queue>, i<u64>, last<u64>, k<u64>) => row<(queue, u64)> :=
+  ~next := g
+  next[k] = g[i]
+  row := ((g[i] < 2000)?
+    | true => k + 1
+    | * => k)?
+    | end, i == last => (next, end)
+    | end => small(next, i + 1, last, end).
+
+scan(g<queue>, i<u64>, last<u64>, tail<u64>, acc<u64>, a<u64>, b<u64>,
+  f<(u64, u64, u64)=>u64>) => result<(queue, u64, u64)> :=
+  ~next := g
+  m := f(g[i], a, b)
+  (end, total) := (g[wrapping-add(m, 1)] ⊕ 1)?
+    | fresh => (wrapping-add(tail, fresh), wrapping-add(acc, wrapping-mul(fresh, m))).
+  next[wrapping-add(m, 1)] = 1u64
+  next[tail] = m
+  result := (i < last)?
+    | true => scan(next, wrapping-add(i, 1), last, end, total, a, b, f)
+    | * => (next, end, total).
+
+walk(prev<queue>, stop<u64>, i<u64>, last<u64>, tail<u64>, acc<u64>,
+  k<u64>, j<u64>, level<u64>, one<u64>) => answer<(u64, u64)> :=
+  (op, a, b) := buttons[k]
+  (g, hi) := (k == 1)? | true => small(prev, i, last, 20003) | * => (prev, stop).
+  (next, end, total) := op?
+    | 1, a > 9999 ∨ (a >= 5 ∧ hi == 20003) => (g, tail, acc)
+    | 1, a >= 5 => scan(g, 20003, hi - 1, tail, acc, a, b, linear)
+    | 1 => scan(g, i, last, tail, acc, a, b, linear)
+    | 2 => scan(g, i, last, tail, acc, 4_294_967_295u64 / a + 1, b, divide)
+    | 3 => scan(g, i, last, tail, acc, a, b, oct)
+    | 4 => scan(g, i, last, tail, acc, j, b, swap)
+    | * => scan(g, i, last, tail, acc, a, 1, edit).
+  answer := (k < buttons_length, end == last + 1)?
+    | (true, *) => walk(next, hi, i, last, end, total, k + 1,
+        ((op == 4)? | true => j + 200 | * => j), level, one)
+    | (*, true) => (((level <= 3)? | true => total | * => one), total)
+    | * => walk(next, 0, last + 1, end - 1, end, total, 1, 1, level + 1,
+        ((level == 3)? | true => total | * => one)).
+
+
+(first, two) := (buttons_length == 0)?
+  | true => (0u64, 0u64)
+  | * => walk([0u64 | i <- 1u64..=22005u64], 0, 10001, 10001, 10002, 0, 1, 1, 1, 0).
+@output/line <- (([1 | (op, a, *) <- buttons, op == 5 ∨ (op == 1 ∧ a > 10)]_length == 0)?
+  | true => first<string>
+  | * => (sum((advance(advance(advance({0u64}))))<[u128]>))<string>)
+@output/line <- two<string>

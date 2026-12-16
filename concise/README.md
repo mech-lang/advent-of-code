@@ -5,7 +5,13 @@ Together they use **424 nonblank lines**, including all local dependencies. Coun
 
 The [source inventory](footprint.csv) includes imports, constraints, comments and headings. The older [Day 9 entry](results/sources/day-09/compact.mec) used 30 lines plus 153 in [grid](results/sources/day-09/library/grid.mec) and 80 in [circuit search](results/sources/day-09/circuit.mec). The current [40-line program](../day-09/short.mec) includes its search and backtracking. The [build check](check.py) rejects local dependencies in the short programs. Both counts exclude the standard library. Source size fell from 61,874 to 26,262 bytes. Of 424 current lines, 74 exceed 100 characters, including 60 on Days 5, 9 and 12.
 
-## Performance on the measured programs
+## Latest replay
+
+The [December 16 follow-up](field/README.md) used one frozen build for both windows and all inputs. Mech cleared **24/24** windows against the 22 retained programs on the original inputs and **19/24** on the changed inputs. Five comparisons remained inconclusive. A separate Day 10 challenge cleared **99/100** windows against Nim, with one unresolved after-startup comparison on a fresh layout.
+
+See [all twelve days](field/README.md#all-twelve-days), [all 50 Day 10 layouts](field/mazes/comparisons.csv), [the graph and compiler changes](https://github.com/mech-lang/mech/commit/5425a1e623b12153bd51f38e2dcc961c63c92406) and [how to verify the measurements](field/REPLAY.md). The [reading copies](field/reading/README.md) of Days 5, 9 and 12 show the cost of formatting long lines. All three compiled to the same program objects as their timed sources.
+
+## Earlier performance measurements
 
 The Mech median was lower than every retained peer in 24/24 windows. **24/24 cleared the simultaneous interval test** against all competitors for their day. Grouping adjacent reversed rounds gave 24/24. This is one run on the original inputs. Previous runs had unresolved margins. See the [2,048-round all-day report](paired/frontier/README.md) and the [52-window Day 10 challenge](frontier/README.md). The sources were tuned on known inputs. The results compare these programs and builds on one Apple M1.
 

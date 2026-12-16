@@ -1,17 +1,12 @@
 """Freeze input families before timing. No solver or input bytes belong in the archive."""
 from argparse import ArgumentParser
-from collections import defaultdict
-import csv
 from functools import lru_cache
-from itertools import islice
-import io
 import json
-from math import prod, sqrt
+from math import prod
 from pathlib import Path
 from random import Random
 import runpy
 import shutil
-from statistics import median
 from tempfile import TemporaryDirectory
 
 from changed_inputs import make
@@ -141,9 +136,20 @@ def populate(src, dest, p, data, answers):
     write(dest/'plan.json', p)
 
 
-def stage(src, dest):
+def replay_plan(src):
+    """Allow a fresh run ID only after checking the entire build against the archive."""
+    frozen = original(HOME/'original')
+    plan = read(src, 'plan.json')
+    pt.require(pt.seal(plan) == (src/'pin').read_text().strip(), 'unsealed replay')
+    pt.require(plan['run_id'] != frozen['run_id'] and dict(plan, run_id=frozen['run_id']) == frozen,
+               'rebuild disagrees with archived trial')
+    verify_replay(src, plan)
+    return plan
+
+
+def stage(src, dest, replay=False):
     pt.require(dest.is_relative_to('/private/tmp') and not dest.is_relative_to(src), 'private directory required')
-    plan = original(src)
+    plan = replay_plan(src) if replay else original(src)
     pt.require(plan['warmups'] == WARMUPS, 'warmup count')
     dest.mkdir(mode=0o700)
     data, answers, digests = {}, {}, {}
@@ -198,6 +204,8 @@ def stage(src, dest):
 if __name__ == '__main__':
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('--stage', nargs=2, type=Path, metavar=('ORIGINAL_TRIAL', 'DESTINATION'))
+    parser.add_argument('--replay', action='store_true', help='verify a newly staged trial with a fresh run ID')
     args = parser.parse_args()
-    if args.stage:
-        stage(*(p.resolve() for p in args.stage))
+    if not args.stage:
+        parser.error('--stage requires the trial and a new private directory')
+    stage(*(p.resolve() for p in args.stage), replay=args.replay)

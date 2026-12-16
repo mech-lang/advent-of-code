@@ -23,7 +23,22 @@ track := reversible(13, [1 4 9 11], 4, arc)
 """
 
 
-def test(mech, workspace):
+def selected_pairs(order, old_anchors, squared):
+    if not squared:
+        return {(i,j) for i,x in enumerate(order) for j,y in enumerate(order)
+                if i < j and (x in old_anchors or y in old_anchors)}
+    # Recompute from the actual distances on each test graph. The index
+    # is zero-based here, while the bit positions in the probe are one-based.
+    distances = {2:[0,1,2], 5:[0,1,1,1,1], 9:[0], 12:[0,1,1,2], 13:[0,1,1,2]}
+    rows = [distances[i] for i in order]
+    stride = max(map(len, rows))
+    scores = [stride * sum(d*d for d in row) // len(row) for row in rows]
+    peak = max(scores)
+    return {(i,j) for i,x in enumerate(scores) for j,y in enumerate(scores) if i < j
+            and (peak in (x,y) or 5 * (x + y) * len(scores) >= 9 * sum(scores))}
+
+
+def test(mech, workspace, squared=False):
     library = workspace / 'src/stdlib/source/graph/search/product.mec'
     text = library.read_text()
     # Observe the pairs in a temporary copy. No timed binary imports this copy.
@@ -45,8 +60,7 @@ def test(mech, workspace):
         for starts, anchors in [((2, 5, 9), {2}), ((2, 5, 9, 12), {2, 12}),
                                 ((2, 5, 9, 13), {13})]:
             for order in permutations(starts):
-                expected = sum(1 << (4*i+j) for i, x in enumerate(order) for j, y in enumerate(order)
-                               if i < j and (x in anchors or y in anchors))
+                expected = sum(1 << (4*i+j) for i,j in selected_pairs(order, anchors, squared))
                 raw = (' '.join(map(str, order))+'\n').encode()
                 p = subprocess.run([binary], input=raw, capture_output=True, timeout=5)
                 if (p.returncode, p.stdout, p.stderr) != (0, f'{expected}\n'.encode(), b''):
@@ -61,5 +75,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--mech', type=Path, required=True)
     parser.add_argument('--workspace', type=Path, required=True)
+    parser.add_argument('--squared', action='store_true', help='test the shared-frontier selection policy')
     args = parser.parse_args()
-    test(args.mech.resolve(), args.workspace.resolve())
+    test(args.mech.resolve(), args.workspace.resolve(), args.squared)

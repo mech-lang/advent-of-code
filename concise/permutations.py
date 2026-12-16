@@ -24,7 +24,7 @@ def maze(rng):
     return [''.join(cells[i:i+5]) for i in range(0, 25, 5)]
 
 
-def layouts():
+def layouts(challenge=False):
     identity = list(range(1, 13))
     orders = {}
     rng = Random(1612202663)
@@ -35,12 +35,16 @@ def layouts():
             orders[f'pair{i}-first{first}'] = order
     for seed in range(2026121602, 2026121606):
         orders[f'trees-{seed}'] = seed
+    if challenge:
+        # Set aside until the shared-frontier implementation was frozen.
+        for seed in range(2026121612, 2026121616):
+            orders[f'trees-{seed}'] = seed
     items = list(orders.items())
     Random(2026121610).shuffle(items)
     return dict(items)
 
 
-def fixtures(raw):
+def fixtures(raw, challenge=False):
     """Only region two changes. Recompute every new region with all-pairs A*."""
     ref = runpy.run_path(str(QUAL.parent / 'day-10/reference.py'))
     groups = raw.decode('ascii').rstrip('\n').split('\n\n')
@@ -50,7 +54,7 @@ def fixtures(raw):
     rooms = [[r[6*i+1:6*i+6] for r in rows[1:-1]] for i in range(12)]
     original = ref['details'](raw)
     seen = set()
-    for label, layout in layouts().items():
+    for label, layout in layouts(challenge).items():
         if isinstance(layout, int):
             rng = Random(layout)
             cells = [maze(rng) for _ in rooms]

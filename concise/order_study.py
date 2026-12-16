@@ -17,7 +17,17 @@ from timing import TOOLS, pt
 HERE = ROOT / 'concise/order'
 BEFORE = ROOT / 'concise/paired/second'
 AFTER, PRIOR, PEER = '10-short', 'published', 'p28'
+CHALLENGE = ROOT / 'concise/frontier'
 ROUNDS = 64
+CHALLENGE_ROUNDS = 128
+FRONTIER_SEAL = '3a398aa0464a940a41ae421725133e986d7a1456189e9b7de6efcc786eb71d36'
+FRONTIER_FILES = {
+    'plans.json': 'd0f0c72cb2b8c7cb451bec164bc65e5dd42a004203bd905d4ad9ab73e041d97e',
+    'builds.json': '90eb608ac6f371710e53fcbafd709f8ed7a5ac87ecf5109c9dfbb2eb2992537f',
+    'samples.ndjson': '9d0d41287c3db8bc4c36b809b0596ea3bff9887cde93371ac3f090cb8a7bd597',
+    'anchors.txt': 'fdc8c95290c4e321f9c85f03a196d060a65bdd61bda67818e56c030181bad4a7',
+    'checks.txt': '135cf7bb070b5e470db67cd6e8c9879a1b10718f2bd534e9842f0d07c2026c1e',
+}
 WARMUPS = 4
 
 
@@ -36,7 +46,7 @@ def recorded():
     return p
 
 
-def plans(build, sources):
+def plans(build, sources, challenge=False):
     prior = recorded()
     old = prior['cases'][AFTER]
     case = old['build']
@@ -55,7 +65,11 @@ def plans(build, sources):
                and new['exe'] != case['exe'] and new['source'] == pt.file_digest(source(10))
                and new['config'] == pt.file_digest(source(10).with_name('run.mcfg')), 'build mismatch')
     tools = dict(prior['tools'], **{'protocol.py': pt.digest(day_protocol())})
-    for j, (key, layout) in enumerate(layouts().items()):
+    if challenge:
+        previous = json.loads((HERE / 'plans.json').read_bytes())
+        pt.require(pt.seal(previous) == '9eac833a612c13016a3be417e11224c131c73d128ee9e8ca61e5ff8a227ec94b',
+                   'unexpected order study')
+    for j, (key, layout) in enumerate(layouts(challenge).items()):
         data, answer = sources[key]
         if isinstance(layout, list):
             pt.require(answer == old['stdout'], 'changed answer under permutation')
@@ -66,15 +80,21 @@ def plans(build, sources):
             PRIOR: dict(old, key=PRIOR),
             PEER: dict(prior['cases'][PEER]),
         }
+        if challenge:
+            del cases[PRIOR]
+            if key in previous:
+                fixed = previous[key]['cases'][PEER]
+                pt.require((data, answer) == (fixed['input'], fixed['stdout']), 'changed challenge input or answer')
         for c in cases.values():
             c.update(input=data, stdout=answer)
         evidence = {'checks': build['checks']} if 'checks' in build else {}
         yield key, dict(prior, **evidence, compiler=build['compiler'], previous_compiler=prior['compiler'],
-                        tools=tools, seed=2026121700+j, rounds=ROUNDS, warmups=WARMUPS,
+                        tools=tools, seed=(2026121900 if challenge else 2026121700)+j,
+                        rounds=CHALLENGE_ROUNDS if challenge else ROUNDS, warmups=WARMUPS,
                         cases=cases, layout=layout)
 
 
-def stage(folder, build_dir, original):
+def stage(folder, build_dir, original, challenge=False):
     pt.require(folder.is_relative_to('/private/tmp') and folder.parent.is_dir(), 'use private scratch space')
     folder.mkdir(mode=0o700)
     original_plan = recorded()
@@ -85,10 +105,10 @@ def stage(folder, build_dir, original):
     (folder / 'checks.txt').write_bytes(check_replay(build_dir, build))
     raw = (original / 'input/10').read_bytes()
     pt.require(pt.digest(raw) == original_plan['cases'][AFTER]['input'], 'wrong input')
-    inputs = {k:(data, ans) for k, data, ans in fixtures(raw)}
+    inputs = {k:(data, ans) for k, data, ans in fixtures(raw, challenge)}
     hashes = {k:(pt.digest(d), pt.digest(a)) for k, (d, a) in inputs.items()}
-    pt.require(len(set(d for d, a in hashes.values())) == len(layouts()), 'duplicate fixture')
-    manifest = dict(plans(build, hashes))
+    pt.require(len(set(d for d, a in hashes.values())) == len(layouts(challenge)), 'duplicate fixture')
+    manifest = dict(plans(build, hashes, challenge))
     for key, p in manifest.items():
         root = folder / key
         root.mkdir()
@@ -136,24 +156,37 @@ def report(folder):
 
     actual = json.loads((folder / 'plans.json').read_bytes())
     archived = folder.resolve() == HERE or pt.seal(actual) == '9eac833a612c13016a3be417e11224c131c73d128ee9e8ca61e5ff8a227ec94b'
+    challenge = len(actual) == len(layouts(True))
+    frontier = folder.resolve() == CHALLENGE or pt.seal(actual) == FRONTIER_SEAL
+    if frontier:
+        pt.require(challenge and pt.seal(actual) == FRONTIER_SEAL, 'changed challenge plan')
+        for file, expected in FRONTIER_FILES.items():
+            pt.require(pt.file_digest(folder / file) == expected, f'changed challenge {file}')
     if archived:
         verify_archive(folder)
-    pt.require(list(actual) == list(layouts()) and pt.seal(actual) == (folder / 'pin').read_text().strip(),
+    pt.require(list(actual) == list(layouts(challenge)) and pt.seal(actual) == (folder / 'pin').read_text().strip(),
                'plan mismatch')
     build = json.loads((folder / 'builds.json').read_bytes())
     if not archived:
         check_replay(folder, build)
+    if frontier:
+        product = build['cases'][AFTER]['dependencies']['mech:std/graph/search/product']
+        pt.require((folder / 'anchors.txt').read_text().splitlines()[0] == 'library ' + product['sha256'],
+                   'probe and timed code differ')
     hashes = {k: (p['cases'][AFTER]['input'], p['cases'][AFTER]['stdout']) for k, p in actual.items()}
-    pt.require(actual == dict(plans(build, hashes)), 'inconsistent cases')
+    pt.require(actual == dict(plans(build, hashes, challenge)), 'inconsistent cases')
     pt.require(len({d for d, _ in hashes.values()}) == len(hashes), 'repeated layout')
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / 'protocol.py'
         path.write_bytes(day_protocol())
         verify = runpy.run_path(str(path))['verify_samples']
-    # The 22 layouts, both windows and both baselines form a single family.
+    # The challenge keeps every old layout, adds four holdouts and
+    # directly pairs the frozen candidate with the same Nim executable.
+    peers = (PEER,) if challenge else (PRIOR, PEER)
+    rounds = CHALLENGE_ROUNDS if challenge else ROUNDS
     # Report a sensitivity check combining adjacent, oppositely ordered rounds.
-    family = len(actual) * len(pt.WINDOWS) * 2
-    size = (ROUNDS + WARMUPS) * len(pt.WINDOWS) * 3
+    family = len(actual) * len(pt.WINDOWS) * len(peers)
+    size = (rounds + WARMUPS) * len(pt.WINDOWS) * (1 + len(peers))
     output = io.StringIO()
     writer = csv.writer(output, lineterminator='\n')
     writer.writerow(['layout', 'window', 'baseline', 'mech_ns', 'baseline_ns', 'median_ratio',
@@ -163,7 +196,7 @@ def report(folder):
             samples = verify(p, map(json.loads, islice(stream, size)), pt.seal(p))
             for w in pt.WINDOWS:
                 a = samples[AFTER, w]
-                for k in (PRIOR, PEER):
+                for k in peers:
                     b = samples[k, w]
                     ratios = [x/y for x, y in zip(a, b, strict=True)]
                     blocks = [sqrt(x*y) for x, y in zip(ratios[::2], ratios[1::2], strict=True)]
@@ -171,7 +204,7 @@ def report(folder):
                                      *pt.interval(ratios, family), *pt.interval(blocks, family)])
         pt.require(not stream.read(1), 'trailing samples')
     table = output.getvalue()
-    if folder.resolve() == HERE:
+    if folder.resolve() in (HERE, CHALLENGE):
         pt.require((folder / 'comparisons.csv').read_text() == table, 'changed summary')
     return table
 
@@ -198,13 +231,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--stage', nargs=3, type=Path, metavar=('DESTINATION', 'BUILD', 'PUBLISHED_TRIAL'))
     parser.add_argument('--report', type=Path, help='summarize a new trial')
+    parser.add_argument('--challenge', action='store_true', help='include the four holdouts and run only against Nim')
     args = parser.parse_args()
     if args.stage:
-        stage(*(f.resolve() for f in args.stage))
+        stage(*(f.resolve() for f in args.stage), challenge=args.challenge)
     elif args.report:
         print(report(args.report), end='')
     else:
-        print(report(HERE), end='')
+        print(report(CHALLENGE if args.challenge else HERE), end='')
 
 
 if __name__ == '__main__':

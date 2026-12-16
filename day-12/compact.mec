@@ -1,0 +1,135 @@
+Advent of Code 2026: Day 12
+===========================
++> text/*
++> graph/search/undirected-distances/*
++> @input := cli/stdin
++> @output := cli/stdout
+===========================
+
+Read the templates and number the case-sensitive room names.
+
+  <words> := <[u64]:1,_>
+  <ports> := <[(u64,u64)]:1,_>
+  <edges> := <[(u64,u64,u64)]:1,_>
+  <summaries> := <[(u64,u64,u64,u64)]:1,_>
+  <network> := <(edges,ports,u64)>
+  faces<words> := [0 1 2 3]
+
+  rows := [line | line <- lines(@input/text), line != ""]
+  headers := [(i, room-name[2]) | (i, line) <- enumerate(rows), fields := line_split,
+    fields_length == 2, fields[1] == "Room", room-name := fields[2]]
+  names<{string:u64}> := {name: i | (i, (*, name)) <- enumerate(headers)}
+  side := (rows[headers[1].1 + 1])_length
+  mundane := (rows[headers[1].1 + side + 1])_length
+  area := side ^ 2
+  tiles<words> := [names{mark} | (start, *) <- headers, i <- (start + 1)..=(start + side), mark <- rows[i]]
+
+Weighted doorway graphs
+-----------------------
+
+Each edge is an undirected path with a recorded length. Assign dense
+indices to the nodes so the distance row stays proportional to the
+number of nodes. A port pairs a boundary address with a graph node.
+
+  index-network(links<edges>, outside<ports>) => graph<network> :=
+    distinct<{u64}> := {a | (a, *, *) <- links} ∪ {b | (*, b, *) <- links} ∪ {v | (*, v) <- outside}
+    nodes<words> := distinct
+    indices<{u64:u64}> := {v: i | (i, v) <- enumerate(nodes)}
+    indexed<edges> := [(indices{a}, indices{b}, w) | (a, b, w) <- links]
+    boundary<ports> := [(p, indices{v}) | (p, v) <- outside]
+    graph := (indexed, boundary, nodes_length).
+
+  smaller(a<u64>, b<u64>) => <u64> := (a < b)? | true => a | * => b.
+
+  summarize(graph<network>) => routes<edges> :=
+    (links, outside, count) := graph
+    routes := [(a, b, length) | (a, from) <- outside, costs := distances(links, count, from),
+      (b, to) <- outside, b > a, length := costs[to], length < infinity].
+
+Room boundaries
+---------------
+
+Number the faces north, east, south, and west. The index along a face
+increases from left to right or from top to bottom.
+
+  outside(face<u64>, y<u64>, x<u64>, n<u64>) => <bool> :=
+    face? | 0 => y == 1 | 1 => x == n | 2 => y == n | * => x == 1.
+
+  offset(face<u64>, y<u64>, x<u64>) => <u64> :=
+    (face % 2 == 0)? | true => x | * => y.
+
+  floor(start<u64>, n<u64>) => routes<edges> :=
+    cells<{u64}> := {(i - 1) * n + x | (i, row) <- enumerate(rows[start..=(start + n - 1)]),
+      (x, glyph) <- enumerate(row), glyph == "."}
+    horizontal<edges> := [(a, a + 1, 1u64) | a <- cells, a % n != 0, (a + 1) ∈ cells]
+    vertical<edges> := [(a, a + n, 1u64) | a <- cells, (a + n) ∈ cells]
+    boundary<ports> := [(face * n + offset(face, y, x), a) | a <- cells,
+      y := (a - 1) / n + 1, x := (a - 1) % n + 1, face <- faces, outside(face, y, x, n)]
+    routes := summarize(index-network([horizontal vertical], boundary)).
+
+  doorway(p<u64>, width<u64>) => address<(u64,u64,u64)> :=
+    cell := (p - 1) / (4 * width)
+    address := (cell / side + 1, cell % side + 1, ((p - 1) / width) % 4).
+
+  next-door(p<u64>, face<u64>, width<u64>) => <u64> :=
+    (face == 1)? | true => p + 6 * width | * => p + (4 * side - 2) * width.
+
+Combine the paths inside each child with unit steps across each shared
+wall. Only doors at the same offset connect. A parent summary keeps
+all finite paths between its outer doors, including pairs on one face.
+
+  compose(room<u64>, width<u64>, lower<summaries>, first-route<words>) => graph<network> :=
+    base := (room - 1) * area
+    internal<edges> := [(first + entry.2, first + entry.3, entry.4) | cell <- 1..=area,
+      kind := tiles[base + cell], first := (cell - 1) * 4 * width,
+      start := first-route[kind], stop := first-route[kind + 1], start < stop,
+      k <- start..=(stop - 1), entry := lower[k]]
+    doors<{u64}> := {a | (a, *, *) <- internal} ∪ {b | (*, b, *) <- internal}
+    seams<edges> := [(a, b, 1u64) | a <- doors, place := doorway(a, width), face := place.3,
+      (face == 1) ∨ (face == 2), ¬outside(face, place.1, place.2, side),
+      b := next-door(a, face, width), b ∈ doors]
+    boundary<ports> := [(face * side * width + (line - 1) * width + (a - 1) % width + 1, a) |
+      a <- doors, place := doorway(a, width), face := place.3,
+      outside(face, place.1, place.2, side), line := offset(face, place.1, place.2)]
+    graph := index-network([internal seams], boundary).
+
+  expand(lower<summaries>, width<u64>, first-route<words>) => upper<summaries> :=
+    upper := [(room, a, b, length) | room <- 1..=headers_length,
+      (a, b, length) <- summarize(compose(room, width, lower, first-route))].
+
+Start at every west door of the root with distance zero. Read the
+minimum distance to any east door. The root itself supplies the
+initial recursive deployment.
+
+A new vertex with zero-cost edges to every entrance gives a single
+shortest-path search the same starting choices as the traveler.
+
+  distance-to-exit(links<edges>, count<u64>, starts<{u64}>, exits<words>) => total<u64> :=
+    entrances<edges> := [(count + 1, v, 0u64) | v <- starts]
+    distance := distances([links entrances], count + 1, count + 1)
+    answers<words> := [distance[v] | v <- exits]
+    total := answers_fold(infinity, smaller).
+
+  cross(graph<network>, width<u64>) => total<u64> :=
+    (links, boundary, count) := graph
+    starts := {v | (a, v) <- boundary, a > 3 * width}
+    exits<words> := [v | (a, v) <- boundary, a > width, a <= 2 * width]
+    total := (starts_size == 0 ∨ exits_length == 0)?
+      | true => infinity
+      | * => distance-to-exit(links, count, starts, exits).
+
+Each level emits its paths in room order. Build one table of offsets
+per level so each child reads only the paths for its own room type.
+Two consecutive equal offsets indicate a room with no through path.
+
+  solve(depth<u64>, width<u64>, lower<summaries>) => distance<u64> :=
+    first-route<words> := [1 + [1 | (kind, *, *, *) <- lower, kind < room]_length | room <- 1..=(headers_length + 1)]
+    distance := (depth == 0)?
+      | true => cross(compose(names{"T"}, width, lower, first-route), side * width)
+      | * => solve(depth - 1, side * width, expand(lower, width, first-route)).
+
+  leaves<summaries> := [(room, a, b, length) | (room, (header, *)) <- enumerate(headers),
+    (a, b, length) <- floor(header + side + 1, mundane)]
+  answer := solve(8, mundane, leaves)
+  output := (answer == infinity)? | true => "unreachable" | * => answer<string>.
+  @output/line <- output

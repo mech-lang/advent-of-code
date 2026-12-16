@@ -15,6 +15,13 @@ We selected the union of the two lowest historical medians per day for raw launc
 
 The paired chart has 33 submissions in six languages. In the historical survey, 2,249 of 2,369 eligible entries had measurements. The historical reader could accept a negated number, answers in the wrong order or answers embedded in diagnostics. Their old durations have no reliable binding to an executing image. The frozen hashes guard against subsequent swaps and preserve the original survey. They cannot restore missing evidence. Cross-batch adjustments can change rankings. The survey flags known repairs, adaptations and example overrides. Its launch, resident and build measurements may describe distinct binaries.
 
+## Later source comparison
+
+A [separate replay of Days 3, 4 and 12](source-review/README.md) holds
+the compiler and host fixed while changing the Mech source. It includes
+the earlier versions, the same six retained peers, both compiler profiles
+and the unadjusted process measurements.
+
 ## Review the compiler and reproduce the tables
 
 The [live explorer](https://mech-lang.org/benchmarks/advent-of-code-2026/?v=2586bb1) uses the frozen 12-day replay. Its restricted Mech participant is **[v01](https://github.com/mech-lang/mech/commit/83512c1fb51388ed5a143eb02bf4b11bdf886f25)**. The later Day 1 experiments have separate plans and never replace those 12-day observations.

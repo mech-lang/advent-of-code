@@ -8,8 +8,8 @@ Use the [pinned v0.4 compiler and standard library](https://github.com/mech-lang
 | --- | --- | --- |
 | 1 | [Raw Mech](day-01/both.mec) · [Library Mech](day-01/library-both.mec) · [Thin histogram](day-01/library-thin.mec) | [Day 1](day-01/benchmarks) |
 | 2 | [Part 1](day-02/part1.mec) · [Part 2](day-02/part2.mec) | [Day 2](day-02/benchmarks) |
-| 3 | [Part 1](day-03/part1.mec) · [Part 2](day-03/part2.mec) | [Day 3](day-03/benchmarks) |
-| 4 | [Both parts](day-04/compact.mec) · [Part 1](day-04/part1.mec) · [Part 2](day-04/part2.mec) | [Day 4](day-04/benchmarks) |
+| 3 | [Fast](day-03/fast.mec) · [Both parts](day-03/both.mec) · [Part 1](day-03/part1.mec) · [Part 2](day-03/part2.mec) | [Day 3](day-03/benchmarks) |
+| 4 | [Fast](day-04/fast.mec) · [Both parts](day-04/compact.mec) · [Part 1](day-04/part1.mec) · [Part 2](day-04/part2.mec) | [Day 4](day-04/benchmarks) |
 | 5 | [Both parts](day-05/both.mec) · [Thin AOT entry](day-05/fast.mec) | [Day 5](day-05/benchmarks) |
 | 6 | [Part 1](day-06/part1.mec) · [Part 2](day-06/part2.mec) · [Thin AOT entry](day-06/fast.mec) · [Both parts](day-06/wiring.mec) | [Day 6](day-06/benchmarks) |
 | 7 | [Part 1](day-07/part1.mec) · [Compact Part 1](day-07/compact.mec) · [Both parts](day-07/part2.mec) | [Day 7](day-07/benchmarks) |
@@ -17,8 +17,9 @@ Use the [pinned v0.4 compiler and standard library](https://github.com/mech-lang
 | 9 | [Both parts](day-09/compact.mec) · [Grid](day-09/grid.mec) · [Map](day-09/map.mec) · [Circuit search](day-09/circuit.mec) | [Verification](day-09/README.md) |
 | 10 | [Both parts](day-10/compact.mec) · [Generic A*](day-10/generic.mec) · [Library guide](day-10/library) | [Execution and compile times](day-10/benchmarks) |
 | 11 | [Both parts](day-11/both.mec) · [Fast](day-11/fast.mec) · [Part 1](day-11/part1.mec) · [Example](day-11/example.txt) | [Both parts](day-11/verify-both.py) · [Accumulator checks](day-11/verify.py) · [Timings](day-11/benchmarks/README.md) |
+| 12 | [Fast](day-12/fast.mec) · [Indexed solver](day-12/compact.mec) · [Reference](day-12/part1.mec) · [Example](day-12/example.txt) | [Build and verification](day-12/README.md) |
 
-[All timing reports and raw samples](benchmarks/README.md) · [Posted solution comparisons for Days 1–4](benchmarks/reddit-frontier.md) · [Post-Advent community solution study](benchmarks/post-advent/)
+[Source-only replay for Days 3, 4 and 12](benchmarks/post-advent/qualification/source-review/README.md) · [All timing reports and raw samples](benchmarks/README.md) · [Posted solution comparisons for Days 1–4](benchmarks/reddit-frontier.md) · [Post-Advent community solution study](benchmarks/post-advent/)
 
 ## Day 1
 
@@ -1046,6 +1047,9 @@ Inline `_length` after a matrix comprehension is tracked in the Mech compiler.
 [Part 1](day-03/examples/part1.mec) counts grid-aligned squares.
 [Part 2](day-03/examples/part2.mec) also counts rotated squares.
 Both declare the function's result directly after `=>`.
+[The combined program](day-03/both.mec) checks each candidate edge once
+and looks up the other two corners in a flat row-major grid.
+The [bit-parallel version](day-03/fast.mec) checks up to 64 side lengths at once.
 The measured puzzle answers are **349** and **1,862**. [Timing records](day-03/benchmarks)
 
 ```mech
@@ -1063,12 +1067,14 @@ known colors must occupy different positions within a period. The puzzle answers
 **1,999**.
 
 The [compact program](day-04/compact.mec) prints both answers. Its shared search
-checks each printer slot in strides of the candidate period. A slot with two
-known colors rules out that period. Part 1 runs the search on each line and
+checks each printer slot in strides of the candidate period. Two different known colors in the
+same slot immediately rule out that period. Part 1 runs the search on each line and
 sums the results with `stats/sum`. Part 2 joins the lines before running the search once.
 [Earlier timing samples on the puzzle input](day-04/benchmarks/compact-puzzle.json)
 
-Both programs express the period search in Mech. From the Advent of Code
+The [windowed solution](day-04/fast.mec) scans the input once to price each row and build windows for the joined search. It checks eight slots at a time.
+
+All versions express the period search in Mech. From the Advent of Code
 repository, set `MECH_SOURCE` to the v0.4 checkout with the release Mech CLI
 and `DAY4_INPUT` to your local puzzle input.
 

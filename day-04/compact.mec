@@ -6,13 +6,20 @@ Advent of Code 2026: Day 4
 +> @output := cli/stdout
 ==========================
 
-  shortest(codes<[u64]>, period<u64>, slot<u64>) => cost<u64> :=
-    colors := [color | i <- slot..period..=codes_length, color := codes[i], color != 0]
-    conflict := [1 | color <- colors, color != colors[1]]_length > 0
-    cost := (conflict, slot == period)?
-      | (true, *) => shortest(codes, period + 1, 1)
-      | (false, true) => period
-      | (false, false) => shortest(codes, period, slot + 1).
+Scan one residue class at a time. A zero leaves its color undecided.
+Restart immediately at the next period when two known colors disagree.
+Singleton slots cannot conflict.
+
+  search(codes<[u64]>, period<u64>, slot<u64>, i<u64>, seen<u64>) => cost<u64> :=
+    n := codes_length
+    color := codes[i]
+    conflict := (color != 0) ∧ (seen != 0) ∧ (seen != color)
+    next := (seen == 0)? | true => color | * => seen.
+    cost := (conflict, i + period <= n, slot < period ∧ slot + period < n)?
+      | (true, *, *) => search(codes, period + 1, 1, 1, 0)
+      | (false, true, *) => search(codes, period, slot, i + period, next)
+      | (false, false, true) => search(codes, period, slot + 1, slot + 1, 0)
+      | * => period.
 
   palette := {"?": 0, "r": 1, "o": 2, "y": 3, "g": 4, "b": 5, "v": 6}
   rows := lines(@input/text)
@@ -20,9 +27,9 @@ Advent of Code 2026: Day 4
 Part 1
 --------------------------
 
-For each candidate period, read down each printer slot.
+Search each nonempty barcode independently.
 
-  costs := [shortest([palette{color} | color <- row], 1, 1) | row <- rows, row_length > 0]
+  costs := [search([palette{color} | color <- row], 1, 1, 1, 0) | row <- rows, row_length > 0]
   part-one := sum(costs)
   @output/line <- part-one<string>
 
@@ -33,7 +40,7 @@ Join the lines and find the shortest period of the resulting barcode.
 
   whole-barcode(codes<[u64]>) => cost<u64> :=
     non-empty! := codes_length > 0
-    cost := shortest(codes, 1, 1).
+    cost := search(codes, 1, 1, 1, 0).
 
   joined := [palette{color} | color <- join(rows, "")]
   part-two := whole-barcode(joined)

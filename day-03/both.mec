@@ -1,0 +1,45 @@
+Advent of Code 2026: Day 3
+==========================
++> text/*
++> @input := cli/stdin
++> @output := cli/stdout
+==========================
+
+Store one cell per position and list the trees in row order. A rectangular
+map needs a single scan of the joined text. Pad shorter rows with ground
+so an index has the same stride in every row.
+
+  rows := lines(@input/text)
+  height := rows_length
+  wider(a<u64>, b<u64>) => <u64> := (a > b)? | true => a | * => b.
+  widths := [row_length | row <- rows]
+  width := widths_fold(0u64, wider)
+  pixels := {"#": 1, ".": 0}
+  flat := [pixels{pixel} | pixel <- join(rows, "")]
+  cells := (flat_length == width * height)?
+    | true => flat
+    | * => [((x <= row_length)? | true => pixels{row[x]} | * => 0u64) |
+        row <- rows, x <- 1..=(width + 1), x <= width].
+  trees := [((i - 1) % width + 1,(i - 1) / width + 1) | (i, full) <- enumerate(cells), full == 1]
+
+A square has exactly one clockwise edge that runs right and either
+horizontally or down. Rotate it a quarter turn to find the other two
+corners. Record the vertical displacement of each matching edge.
+
+The left corner must stay on the map, so the second tree can be at
+most x − 1 rows lower. The last tree on or above each row gives the
+loop bound. A square also needs at least one more row below that edge.
+
+  ends := [[1 | (*,v) <- trees, v <= row]_length | row <- 1..=height]
+  squares := [dy | (i,(x,y)) <- enumerate(trees), y < height, x < width,
+    bound := ((y + x <= height)? | true => y + x - 1 | * => height - 1),
+    last := ends[bound], i < last,
+    j <- (i + 1)..=last, b := trees[j], u := b.1, u > x, v := b.2,
+    dx := u - x, dy := v - y, v + dx <= height,
+    cells[(y + dx - 1) * width + (x - dy)] == 1, cells[(v + dx - 1) * width + (u - dy)] == 1]
+Each zero displacement contributes to Part 1. All matches count for Part 2.
+
+  aligned := [1 | dy <- squares, dy == 0]_length
+  total := squares_length
+  @output/line <- aligned<string>
+  @output/line <- total<string>

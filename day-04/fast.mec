@@ -1,0 +1,113 @@
+Advent of Code 2026: Day 4
+==========================
++> text/*
++> bits/*
++> @input := cli/stdin
++> @output := cli/stdout
+==========================
+
+Read both barcodes in one pass
+-------------------------------
+
+Zero denotes a wildcard. Each color has bit 3 set and a different low
+three-bit index. A newline ends the current row and contributes no color.
+
+  palette := {"?": 0, "r": 9, "o": 10, "y": 11, "g": 12, "b": 13, "v": 14, "\n": 7, "\r\n": 7}
+  raw := [palette{color} | color <- @input/text]
+
+Short rows
+----------
+
+Bit d - 1 marks a conflict between two known colors at distance d.
+A period fails when it divides any such distance. In an eight-letter
+window the multiples of 2 are 2, 4 and 6. Those of 3 are 3 and 6.
+From 4 onwards only the distance itself matters.
+
+  shortest(mask<u64>) => result<u64> :=
+    even := and(mask, 42) != 0
+    third := and(mask, 36) != 0
+    result := (mask == 0, even, third)?
+      | (true, *, *) => 1
+      | (*, false, *) => 2
+      | (*, *, false) => 3
+      | * => 4 + trailing-zeros(not(shift-right-wrap(mask, 3))).
+  costs := [shortest(mask) | mask <- 0u64..=127u64]
+
+For longer rows scan one slot at a time. A mismatch rejects the period
+immediately, and slots containing a single letter need no check.
+
+  line(first<u64>, n<u64>, period<u64>, slot<u64>, i<u64>, seen<u64>) => cost<u64> :=
+    color := raw[first + i]
+    conflict := (color != 0) ∧ (seen != 0) ∧ (seen != color)
+    next := (seen == 0)? | true => color | * => seen.
+    cost := (conflict, i + period <= n, slot < period ∧ slot + period < n)?
+      | (true, *, *) => line(first, n, period + 1, 1, 1, 0)
+      | (false, true, *) => line(first, n, period, slot, i + period, next)
+      | (false, false, true) => line(first, n, period, slot + 1, slot + 1, 0)
+      | * => period.
+
+  price(first<u64>, n<u64>, blocked<u64>) => <u64> :=
+    (n == 0, n <= 8)?
+      | (true, *) => 0
+      | (*, true) => costs[blocked + 1]
+      | * => line(first - 1, n, 1, 1, 1, 0).
+
+Build the line costs and the joined barcode
+-------------------------------------------
+
+The first history byte marks known positions. The other bytes mark
+positions of each color. XOR gives all earlier positions of a different
+known color. A wildcard selects the first byte and therefore adds no
+conflicts. Separately, each joined word holds eight consecutive colors,
+one bit per color in each byte. Keep this window across line breaks.
+
+  ones := not(0u64) / 255
+  clear := not(ones)
+  high := shift-left-wrap(ones, 7)
+
+  process(data<[u64]>, pos<u64>, row<u64>, first<u64>, i<u64>, count<u64>, history<u64>, blocked<u64>) => value<([u64],u64,u64)> :=
+    code := raw[i]
+    n := i - first
+    offset := shift-left-wrap(and(code, 7), 3)
+    here := and(xor(history, shift-right-wrap(history, offset)), 127)
+    more := or(blocked, here)
+    active := shift-right-wrap(code, 3)
+    mark := or(active, shift-left-wrap(active, offset))
+    moved := or(and(shift-left-wrap(history, 1), clear), mark)
+    end := code == 7
+    finish := i == raw_length
+    bit := shift-left-wrap(active, and(code, 7))
+    bits := or(shift-left-wrap(row, 8), bit)
+    ~next := data
+    next[pos] = bits
+    value := (end, finish)?
+      | (true, true) => (next, pos - 1, count + price(first, n, blocked))
+      | (false, true) => (next, pos, count + price(first, n + 1, more))
+      | (true, false) => process(next, pos, row, i + 1, i + 1, count + price(first, n, blocked), 0, 0)
+      | * => process(next, pos + 1, bits, first, i + 1, count, moved, more).
+
+  (joined, length, part-one) := process([0u64 | i <- 1..=raw_length], 1, 0, 1, 1, 0, 0, 0)
+  @output/line <- part-one<string>
+
+Check eight slots together
+---------------------------
+
+Walk backwards by the period. OR collects the colors seen in each slot.
+Set a guard bit before subtracting one per byte to prevent borrowing.
+A nonzero intersection means at least two colors occupy the same slot.
+Once the last period is covered, all slots have been checked.
+
+  search(period<u64>, last<u64>, i<u64>, seen<u64>) => cost<u64> :=
+    bits := or(joined[i], seen)
+    other := wrapping-sub(or(bits, high), ones)
+    conflict := and(bits, other) != 0
+    more := wrapping-sub(last, 8)
+    cost := (conflict, i > period, last > 8 ∧ more > length - period)?
+      | (true, *, *) => search(period + 1, length, length, 0)
+      | (false, true, *) => search(period, last, i - period, bits)
+      | (false, false, true) => search(period, more, more, 0)
+      | * => period.
+
+  non-empty! := length > 0
+  part-two := search(1, length, length, 0)
+  @output/line <- part-two<string>

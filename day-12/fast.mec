@@ -1,0 +1,338 @@
+Advent of Code 2026: Day 12
+===========================
++> text/*
++> bits/*
++> graph/search/undirected-distances/*
++> @input := cli/stdin
++> @output := cli/stdout
+===========================
+
+Read the templates and number the case-sensitive room names.
+
+  <words> := <[u64]:1, _>
+  <ports> := <[(u64, u64)]:1, _>
+  <edges> := <[(u64, u64, u64)]:1, _>
+  <summaries> := <[(u64, u64, u64, u64)]:1, _>
+  <network> := <(edges, ports, u64)>
+  faces<words> := [0 1 2 3]
+
+  rows := [line | line <- lines(@input/text), line != ""]
+  headers := [(i, room-name[2]) | (i, line) <- enumerate(rows), fields := line_split,
+    fields_length == 2, fields[1] == "Room", room-name := fields[2]]
+  names<{string:u64}> := {name: i | (i, (*, name)) <- enumerate(headers)}
+  side := (rows[headers[1].1 + 1])_length
+  mundane := (rows[headers[1].1 + side + 1])_length
+  area := side ^ 2
+  tiles<words> := [names{mark} | (start, *) <- headers, i <- (start + 1)..=(start + side), mark <- rows[i]]
+
+Reusable paths
+--------------
+
+A floor and its template can have the same reachable door pairs even
+though their distances differ. Check this property on the actual graphs.
+If a check fails, build full weighted doorway graphs below.
+
+Use the four low bits for north, east, south and west. Number the six
+unordered door pairs in lexicographic order. A pair of direction bits
+indexes which. Store length plus one so each tile pays for its exit step
+and zero denotes an unreachable pair. A valid table has six entries
+per type, so a single zero can flag a missing tree.
+
+  types := headers_length
+  directions<words> := [1 2 4 8]
+  pairs<[(u64, u64)]:1, _> := [(1, 2) (1, 3) (1, 4) (2, 3) (2, 4) (3, 4)]
+  which<words> := [0 0 1 0 2 4 0 0 3 5 0 6]
+  invalid := not(0u64)
+  no-tree := [0u64 | i <- 1..=types, i == 1]
+  expansions := 8u64
+
+  moves(n<u64>) => offsets<words> :=
+    offsets := [wrapping-sub(0, n) 1u64 0u64 n 0u64 0u64 0u64 wrapping-sub(0u64, 1) 0u64 0u64 0u64 0u64 0u64 0u64 0u64 0u64].
+
+A reusable grid has at most one common opening offset on each axis.
+The two axes can differ. No opening on an axis means the coordinate
+is unused. A corner or a disagreement requests the full graph.
+
+  one-offset(indices<words>, n<u64>) => index<u64> :=
+    pick := (indices_length == 0)? | true => 2 | * => indices[1].
+    others := [i | i <- indices, i != pick]
+    index := (others_length == 0 ∧ pick > 1 ∧ pick < n)? | true => pick | * => 0.
+
+  ports(g<words>, n<u64>) => points<words> :=
+    columns := [i | k <- 0..=(types - 1), start := k * n * n, i <- 1..=n,
+      and(g[start + i], 1) + and(g[start + n * (n - 1) + i], 4) > 0]
+    levels := [i | k <- 0..=(types - 1), start := k * n * n, i <- 1..=n,
+      and(g[start + i * n], 2) + and(g[start + (i - 1) * n + 1], 8) > 0]
+    x := one-offset(columns, n)
+    y := one-offset(levels, n)
+    west := (y == 0)? | true => 0 | * => (y - 1) * n + 1.
+    points := [x (y * n) ((n - 1) * n + x) west].
+  usable(holes<words>) => <bool> := holes[1] > 0 ∧ holes[2] > 0.
+  opposite(d<u64>) => <u64> := or(and(shift-left-wrap(d, 2), 15), d / 4).
+
+Keep an edge only if the neighboring cell opens toward us. A guard
+row at either end makes the lookups safe. Clear all outward-facing
+bits before traversing the individual rooms.
+
+  adj(board<words>, n<u64>, p<u64>, v<u64>, j<u64>, holes<words>) => links<u64> :=
+    up := and(board[p - n], 4) / 4
+    right := and(board[p + 1], 8) / 4
+    down := and(board[p + n], 1) * 4
+    left := and(board[p - 1], 2) * 4
+    edges := or(or(up, right), or(down, left))
+    cell := j % (n * n)
+    open<u64> := (cell == holes[1], cell == holes[2], cell == holes[3], cell == holes[4])?
+      | (true, *, *, *) => 14u64
+      | (*, true, *, *) => 13
+      | (*, *, true, *) => 11
+      | (*, *, *, true) => 7
+      | * => 15.
+    links := and(open, and(v, edges)).
+  connections(g<words>, n<u64>, holes<words>) => links<words> :=
+    guard := [0u64 | i <- 1..=n]
+    board := [guard g guard]
+    links := [adj(board, n, i + n, v, i, holes) | (i, v) <- enumerate(g)].
+
+Trace each doorway component
+-----------------------------
+
+A depth-first walk consumes each edge in both directions. Store pending
+directions in the low four bits, the parent direction above them and
+depth in units of 512. Direction 16 ends a walk. Encountering an already
+visited child signals a cycle. Mark that failure in the first cell and
+stop before any of the tree distances are used.
+
+  visit(state<words>, steps<words>, p<u64>, size<u64>, start<u64>) => forest<words> :=
+    old := state[p]
+    todo := and(old, 15)
+    up := todo == 0
+    edge := (up, old < 512)?
+      | (true, true) => 16
+      | (true, *) => and(old / 16, 31)
+      | * => and(todo, wrapping-sub(0, todo)).
+    q := wrapping-add(p, steps[edge])
+    found := state[q]
+    subset := up? | true => old | * => xor(old, edge).
+    child := up?
+      | true => found
+      | * => or(and(old, not(511u64)) + 512, or(16 * opposite(edge), xor(found, opposite(edge)))).
+    bad := ¬up ∧ found >= 16
+    at := bad? | true => 1 | * => q.
+    write := bad? | true => invalid | * => child.
+    ~next := state
+    next[p] = subset
+    next[at] = write
+    stop := edge == 16
+    root := q + size
+    next-p := stop? | true => root | * => q.
+    forest := (bad ∨ (stop ∧ root > start))?
+      | true => next
+      | * => visit(next, steps, next-p, size, start).
+
+  plant(edges<words>, steps<words>, first<u64>, size<u64>, last<u64>, face<u64>) => forest<words> :=
+    ~next := edges
+    next[first] = edges[first] + 16 * face
+    forest := (first == last)? | true => visit(next, steps, last % size, size, last)
+      | * => plant(next, steps, first + size, size, last, face).
+  trace(links<words>, n<u64>, steps<words>, root<u64>, face<u64>) => forest<words> :=
+    forest := plant(links, steps, root, n * n, (types - 1) * n * n + root, face).
+
+Follow parents from the second door back to the first. Charge one for
+each visited floor cell. On higher levels use the child's current cost
+for the entry and exit directions instead.
+
+  path(tree<words>, steps<words>, p<u64>, offset<u64>, from<u64>, below<words>, dist<u64>) => length<u64> :=
+    back := and(tree[p] / 16, 31)
+    index := which[or(from, back)]
+    weight := (below_length == 1)? | true => 1 | * => below[(tiles[p - offset] - 1) * 6 + index].
+    length := (tree[p] < 512)?
+      | true => dist + weight
+      | * => path(tree, steps, wrapping-add(p, steps[back]), offset, opposite(back), below, dist + weight).
+
+  routes(g<words>, trees<words>, holes<words>, steps<words>, size<u64>, below<words>) => costs<words> :=
+    costs := [((tree < 16 ∨ and(g[p], directions[b]) == 0 ∨ and(g[first], directions[a]) == 0)?
+      | true => 0
+      | * => path(trees, steps, p + offset, offset, directions[b], below, 0)) |
+        k <- 0..=(types - 1), (a, b) <- pairs, first := k * size + holes[a], p := k * size + holes[b],
+        offset := (a - 1) * g_length, tree := trees[p + offset]].
+
+  forests(g<words>, n<u64>, holes<words>, steps<words>) => result<(words, words, words)> :=
+    links := connections(g, n, holes)
+    a := trace(links, n, steps, holes[1], 1)
+    b := trace(links, n, steps, holes[2], 2)
+    c := trace(links, n, steps, holes[3], 4)
+    result := (a, b, c).
+
+  measure-floor(g<words>, holes<words>, steps<words>) => lengths<words> :=
+    (a, b, c) := forests(g, mundane, holes, steps)
+    lengths := (a[1] == invalid ∨ b[1] == invalid ∨ c[1] == invalid)?
+      | true => no-tree
+      | * => routes(g, [a b c], holes, steps, mundane * mundane, no-tree).
+
+  floor-masks := {"#": 0, ".": 15}
+  floor-lines := [rows[i] | (h, *) <- headers, i <- (h + side + 1)..=(h + side + mundane)]
+  floor-data := [floor-masks{pixel} | pixel <- join(floor-lines, "")]
+  floor-doors := ports(floor-data, mundane)
+  floor-costs := usable(floor-doors)?
+    | true => measure-floor(floor-data, floor-doors, moves(mundane))
+    | * => no-tree.
+
+Reuse the topology only while all door pairs agree
+--------------------------------------------------
+
+A single junction represents a tile with one connected group of doors.
+Two disconnected pairs require the full graph. In a tree the unique path
+between doors stays shortest for every set of positive edge weights.
+Recompute its cost at each level. Pair five connects east and west.
+
+  flag(v<u64>, mask<u64>) => <u64> := (v == 0)? | true => 0 | * => mask.
+  group(c<words>, base<u64>) => mask<u64> :=
+    north := or(or(flag(c[base + 1], 3), flag(c[base + 2], 5)), flag(c[base + 3], 9))
+    other := or(or(flag(c[base + 4], 6), flag(c[base + 5], 10)), flag(c[base + 6], 12))
+    bits := or(north, other)
+    split := (bits == 15) ∧ (c[base + 1] == 0 ∨ c[base + 2] == 0 ∨ c[base + 3] == 0)
+    mask := split? | true => invalid | * => bits.
+
+  iterate(trees<words>, g<words>, holes<words>, steps<words>, costs<words>, level<u64>) => total<u64> :=
+    new := routes(g, trees, holes, steps, area, costs)
+    changes := [1 | (i, v) <- enumerate(new), (v == 0) != (costs[i] == 0)]
+    final := new[(names{"T"} - 1) * 6 + 5]
+    total := (changes_length > 0, level == 1, final == 0)?
+      | (true, *, *) => invalid
+      | (*, true, true) => infinity
+      | (*, true, *) => final - 1
+      | * => iterate(trees, g, holes, steps, new, level - 1).
+
+  lift(g<words>, holes<words>, steps<words>, costs<words>) => result<u64> :=
+    (a, b, c) := forests(g, side, holes, steps)
+    result := (a[1] == invalid ∨ b[1] == invalid ∨ c[1] == invalid)?
+      | true => invalid
+      | * => iterate([a b c], g, holes, steps, costs, expansions + 1).
+
+  compose-trees(costs<words>) => total<u64> :=
+    masks := [group(costs, k * 6) | k <- 0..=(types - 1)]
+    g := [masks[kind] | kind <- tiles]
+    holes := ports(g, side)
+    bad := [1 | mask <- masks, mask == invalid]
+    total := (bad_length == 0 ∧ usable(holes))?
+      | true => lift(g, holes, moves(side), costs)
+      | * => invalid.
+
+  fast := (floor-costs_length == 1)? | true => invalid | * => compose-trees(floor-costs).
+
+General weighted doorway graphs
+-------------------------------
+
+For arbitrary arrangements preserve every individual boundary offset,
+including multiple exits per face. Recompute shortest paths after each
+expansion so that cycles and changing connectivity are handled.
+
+Each edge is an undirected path with a recorded length. Assign dense
+indices to the nodes so the distance row stays proportional to the
+number of nodes. A port pairs a boundary address with a graph node.
+
+  index-network(links<edges>, outside<ports>) => graph<network> :=
+    distinct<{u64}> := {a | (a, *, *) <- links} ∪ {b | (*, b, *) <- links} ∪ {v | (*, v) <- outside}
+    nodes<words> := distinct
+    indices<{u64:u64}> := {v: i | (i, v) <- enumerate(nodes)}
+    indexed<edges> := [(indices{a}, indices{b}, w) | (a, b, w) <- links]
+    boundary<ports> := [(p, indices{v}) | (p, v) <- outside]
+    graph := (indexed, boundary, nodes_length).
+
+  smaller(a<u64>, b<u64>) => <u64> := (a < b)? | true => a | * => b.
+
+  summarize(graph<network>) => routes<edges> :=
+    (links, outside, count) := graph
+    routes := [(a, b, length) | (a, from) <- outside, costs := distances(links, count, from),
+      (b, to) <- outside, b > a, length := costs[to], length < infinity].
+
+Room boundaries
+---------------
+
+Number the faces north, east, south, and west. The index along a face
+increases from left to right or from top to bottom.
+
+  outside(face<u64>, y<u64>, x<u64>, n<u64>) => <bool> :=
+    face? | 0 => y == 1 | 1 => x == n | 2 => y == n | * => x == 1.
+
+  offset(face<u64>, y<u64>, x<u64>) => <u64> :=
+    (face % 2 == 0)? | true => x | * => y.
+
+  floor(room<u64>, n<u64>) => routes<edges> :=
+    start := (room - 1) * n * n
+    cells<{u64}> := {i | i <- 1..=(n * n), floor-data[start + i] != 0}
+    horizontal<edges> := [(a, a + 1, 1u64) | a <- cells, a % n != 0, (a + 1) ∈ cells]
+    vertical<edges> := [(a, a + n, 1u64) | a <- cells, (a + n) ∈ cells]
+    boundary<ports> := [(face * n + offset(face, y, x), a) | a <- cells,
+      y := (a - 1) / n + 1, x := (a - 1) % n + 1, face <- faces, outside(face, y, x, n)]
+    routes := summarize(index-network([horizontal vertical], boundary)).
+
+  doorway(p<u64>, width<u64>) => address<(u64, u64, u64)> :=
+    cell := (p - 1) / (4 * width)
+    address := (cell / side + 1, cell % side + 1, ((p - 1) / width) % 4).
+
+  next-door(p<u64>, face<u64>, width<u64>) => <u64> :=
+    (face == 1)? | true => p + 6 * width | * => p + (4 * side - 2) * width.
+
+Combine the paths inside each child with unit steps across each shared
+wall. Only doors at the same offset connect. A parent summary keeps
+all finite paths between its outer doors, including pairs on one face.
+
+  compose(room<u64>, width<u64>, lower<summaries>, first-route<words>) => graph<network> :=
+    base := (room - 1) * area
+    internal<edges> := [(first + entry.2, first + entry.3, entry.4) | cell <- 1..=area,
+      kind := tiles[base + cell], first := (cell - 1) * 4 * width,
+      start := first-route[kind], stop := first-route[kind + 1], start < stop,
+      k <- start..=(stop - 1), entry := lower[k]]
+    doors<{u64}> := {a | (a, *, *) <- internal} ∪ {b | (*, b, *) <- internal}
+    seams<edges> := [(a, b, 1u64) | a <- doors, place := doorway(a, width), face := place.3,
+      (face == 1) ∨ (face == 2), ¬outside(face, place.1, place.2, side),
+      b := next-door(a, face, width), b ∈ doors]
+    boundary<ports> := [(face * side * width + (line - 1) * width + (a - 1) % width + 1, a) |
+      a <- doors, place := doorway(a, width), face := place.3,
+      outside(face, place.1, place.2, side), line := offset(face, place.1, place.2)]
+    graph := index-network([internal seams], boundary).
+
+  expand(lower<summaries>, width<u64>, first-route<words>) => upper<summaries> :=
+    upper := [(room, a, b, length) | room <- 1..=headers_length,
+      (a, b, length) <- summarize(compose(room, width, lower, first-route))].
+
+Start at every west door of the root with distance zero. Read the
+minimum distance to any east door. The root itself supplies the
+initial recursive deployment.
+
+A new vertex with zero-cost edges to every entrance gives a single
+shortest-path search the same starting choices as the traveler.
+
+  distance-to-exit(links<edges>, count<u64>, starts<{u64}>, exits<words>) => total<u64> :=
+    entrances<edges> := [(count + 1, v, 0u64) | v <- starts]
+    distance := distances([links entrances], count + 1, count + 1)
+    answers<words> := [distance[v] | v <- exits]
+    total := answers_fold(infinity, smaller).
+
+  cross(graph<network>, width<u64>) => total<u64> :=
+    (links, boundary, count) := graph
+    starts := {v | (a, v) <- boundary, a > 3 * width}
+    exits<words> := [v | (a, v) <- boundary, a > width, a <= 2 * width]
+    total := (starts_size == 0 ∨ exits_length == 0)?
+      | true => infinity
+      | * => distance-to-exit(links, count, starts, exits).
+
+Each level emits its paths in room order. Build one table of offsets
+per level so each child reads only the paths for its own room type.
+Two consecutive equal offsets indicate a room with no through path.
+
+  solve(depth<u64>, width<u64>, lower<summaries>) => distance<u64> :=
+    first-route<words> := [1 + [1 | (kind, *, *, *) <- lower, kind < room]_length | room <- 1..=(headers_length + 1)]
+    distance := (depth == 0)?
+      | true => cross(compose(names{"T"}, width, lower, first-route), side * width)
+      | * => solve(depth - 1, side * width, expand(lower, width, first-route)).
+
+  unrestricted(depth<u64>) => value<u64> :=
+    leaves<summaries> := [(room, a, b, length) | room <- 1..=types,
+      (a, b, length) <- floor(room, mundane)]
+    value := solve(depth, mundane, leaves).
+
+  answer := (fast == invalid)? | true => unrestricted(expansions) | * => fast.
+  output := (answer == infinity)? | true => "unreachable" | * => answer<string>.
+  @output/line <- output

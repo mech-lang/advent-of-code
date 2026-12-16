@@ -96,14 +96,44 @@ timing adjustments.
 
 ## Check the evidence
 
-From the Advent checkout, run the offline verifier. It checks the original
-peer identities, compiler, source and host digests, scheduled records, paired
-estimates, intervals and both sets of answer checks.
+Use Python 3.11 or later and a trusted copy of the updated verifier. From
+the Advent checkout, run the offline verification and its negative controls.
 
 ```sh
 D=benchmarks/post-advent/qualification/source-review
-python3 -B "$D/verify.py"
+python3 -I -B "$D/verify.py"
+python3 -I -B "$D/test_verify.py" -v
 ```
+
+The original verifier accepted two deliberate edits in disposable copies.
+Matching false answers could be substituted in both profiles, and someone
+could change a warmup and recompute its row hash. The timing and answer
+files in this study are unchanged. The new checks address both issues.
+
+- The [release manifest](release.sha256) pins 28 files from
+  [the original study at 252a594](https://github.com/mech-lang/advent-of-code/commit/252a594a751aa672e3ae93e31f471d4c6fdff286).
+  The [verifier](verify.py) checks the manifest's SHA-256 before reading
+  its paths. It checks the complete timing stream, including warmups,
+  before recomputing the paired estimates and intervals.
+- The verifier regenerates the 219 inputs and reference answers using
+  the pinned [generators](check.py), [oracles](../oracles.py) and
+  [workshop example](../../../../day-12/example.txt). It compares each
+  profile's 219 records with the expected cases in order, including the
+  executable, input, expected answer and stdout digests.
+- The [regression tests](test_verify.py) recreate both substitutions.
+  They also check the regenerated answers independently of the file hashes.
+
+A checkout containing the original commit can additionally compare every
+manifest entry directly with its Git blob.
+
+```sh
+python3 -I -B "$D/verify.py" --check-revision
+```
+
+The offline checks establish correspondence with the published evidence.
+They assume a trusted verifier and Python environment. They cannot establish
+what ran historically or repeat a timing experiment without the executables
+and inputs. To audit the original verifier itself, use the original revision.
 
 For a new correctness run, use an absolute path to the Mech compiler and
 its v0.4 checkout. The standard build uses Cargo feature `cranelift_build`.

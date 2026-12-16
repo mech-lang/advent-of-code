@@ -41,9 +41,19 @@ def selected_pairs(order, old_anchors, squared):
 def test(mech, workspace, squared=False):
     library = workspace / 'src/stdlib/source/graph/search/product.mec'
     text = library.read_text()
+    budget = 'pair-count <= 16 ∨ '
+    if budget in text:
+        if not squared:
+            raise ValueError('use --squared for the current graph library')
+        # Also exercise the ranking rule with a zero table budget.
+        run_probe(mech, workspace, text.replace(budget, ''), sha(text.encode()), squared, False)
+    run_probe(mech, workspace, text, sha(text.encode()), squared, budget in text)
+
+
+def run_probe(mech, workspace, text, library_hash, squared, all_pairs):
     # Observe the pairs in a temporary copy. No timed binary imports this copy.
     start = text.index('    widths := [', text.index('  guide-search('))
-    end = text.index('(5.2) Projecting', start)
+    end = text.index('(5.2) ', start)
     probe = text[:start] + '''    score := 1 + sum([bits/shift-left-wrap(1u64, 4 * (a - 1) + b - 1)
       | (a, b) <- pairs]).
 
@@ -60,13 +70,16 @@ def test(mech, workspace, squared=False):
         for starts, anchors in [((2, 5, 9), {2}), ((2, 5, 9, 12), {2, 12}),
                                 ((2, 5, 9, 13), {13})]:
             for order in permutations(starts):
-                expected = sum(1 << (4*i+j) for i,j in selected_pairs(order, anchors, squared))
+                pairs = selected_pairs(order, anchors, squared)
+                if all_pairs:
+                    pairs = {(i,j) for i in range(len(order)) for j in range(i+1, len(order))}
+                expected = sum(1 << (4*i+j) for i,j in pairs)
                 raw = (' '.join(map(str, order))+'\n').encode()
                 p = subprocess.run([binary], input=raw, capture_output=True, timeout=5)
                 if (p.returncode, p.stdout, p.stderr) != (0, f'{expected}\n'.encode(), b''):
                     raise ValueError((order, expected, p.stdout, p.stderr))
                 count += 1
-        print('library', sha(text.encode()))
+        print('library', library_hash)
         print('test-only source', sha(probe.encode()))
         print(count, 'ordered factor selections passed')
 

@@ -34,8 +34,8 @@ def quantiles(values, family):
     return bounds
 
 
-def preflight(directory, plan):
-    path = directory/'preflight.ndjson'
+def preflight(directory, plan, filename='preflight.ndjson'):
+    path = directory/filename
     pending = {(key, w) for key in plan['cases'] for w in pt.WINDOWS}
     with path.open() as lines:
         for raw in lines:

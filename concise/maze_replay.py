@@ -17,7 +17,7 @@ from tempfile import TemporaryDirectory
 from order_study import AFTER, CHALLENGE, FRONTIER_SEAL, PEER, WARMUPS, day_protocol, pt
 
 HERE = CHALLENGE / 'replay'
-BLOCKS, ROUNDS, SEED = 32, 16, 2026121622
+BLOCKS, ROUNDS, SEED = 32, 32, 2026121622
 FAMILY = 52 + 44 + 16
 
 
@@ -43,6 +43,13 @@ def stage(folder, inputs):
     pt.require(folder.is_relative_to('/private/tmp') and folder.parent.is_dir(), 'private directory required')
     folder.mkdir(mode=0o700)
     pins = manifest()
+    # Check admission under the real collector rules before staging a single block.
+    with TemporaryDirectory() as tmp:
+        path = Path(tmp) / 'protocol.py'
+        path.write_bytes(day_protocol())
+        admitted = runpy.run_path(str(path))['schedule']
+        for _, _, plan in schedule():
+            next(admitted(plan))
     pt.require(len(set(pins.values())) == 8 * BLOCKS, 'repeated plan')
     for key, layout, plan in schedule():
         root = folder / key

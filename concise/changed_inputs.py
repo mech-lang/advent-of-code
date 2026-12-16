@@ -21,12 +21,16 @@ def half_turn(rows):
     out = rows[:]
     for i, row in enumerate(rows):
         if row.startswith('Room "'):
-            side = len(rows[i + 1])
-            for start in (i + 1, i + side + 2):
+            start = i + 1
+            for _ in range(2):
+                while start < len(rows) and not rows[start]:
+                    start += 1
+                side = len(rows[start])
                 tile = rows[start:start+side]
                 if len(tile) != side or any(len(r) != side for r in tile):
                     raise ValueError('non-square diagram')
                 out[start:start+side] = [r[::-1] for r in reversed(tile)]
+                start += side
     return out
 
 

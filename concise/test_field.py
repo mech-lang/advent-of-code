@@ -93,10 +93,15 @@ class FieldTests(unittest.TestCase):
         self.assertEqual(len(rows), 68)
         with TemporaryDirectory() as tmp:
             path = Path(tmp)/'preflight.ndjson'
-            for trial in (rows[:-1], rows[:-1] + [json.dumps(dict(json.loads(rows[-1]), ok=False))]):
-                path.write_text('\n'.join(trial)+'\n')
-                with self.assertRaises(ValueError):
-                    preflight(path.parent, self.alternate)
+            path.write_text('\n'.join(rows[:-1])+'\n')
+            with self.assertRaises(ValueError):
+                preflight(path.parent, self.alternate)
+            for value in (False, 1, 1.0, 'true', None):
+                with self.subTest(value=value):
+                    trial = rows[:-1] + [json.dumps(dict(json.loads(rows[-1]), ok=value))]
+                    path.write_text('\n'.join(trial)+'\n')
+                    with self.assertRaisesRegex(ValueError, 'failed preflight'):
+                        preflight(path.parent, self.alternate)
 
 
 if __name__ == '__main__':

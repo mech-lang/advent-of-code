@@ -42,6 +42,7 @@ def preflight(directory, plan, filename='preflight.ndjson'):
             row = json.loads(raw)
             key, window = row['key'], row['window']
             case = plan['cases'][key]
+            pt.require(row.get('ok') is True, f'failed preflight {key}')
             pt.require(row == dict(key=key, window=window, plan=pt.seal(plan), case=pt.seal(case),
                                    output=case['stdout'], ok=True), f'failed preflight {key}')
             pending.remove((key, window))

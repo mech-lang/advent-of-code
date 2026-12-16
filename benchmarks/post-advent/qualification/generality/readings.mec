@@ -1,0 +1,15 @@
+Sensor readings
+===============
++> text/*
++> @input := cli/stdin
++> @output := cli/stdout
+===============
+
+Read successive groups of sensor flags and count changes at
+every third observation. The number of groups is arbitrary.
+
+  flags := {"a": 0, "b": 1, "c": 2, "d": 3}
+  changes(row<string>) => total<u64> :=
+    values := [flags{ch} | ch <- row]
+    total := [1 | i <- 4..3..=values_length, values[i] != values[i - 3]]_length.
+  @output/line <- join([n<string> | row <- lines(@input/text), n := changes(row)], ",")

@@ -1,0 +1,53 @@
+Advent of Code 2026: Day 7
+==========================
++> text/*
++> number/format
++> map/*
++> @input := cli/stdin
++> @output := cli/stdout
+==========================
+
+  <rule-table> := <|subject<string> left<string> right<string> coefficient<f64> x<f64> y<f64>|>
+
+Each instruction names a location, up to two references, and an offset. An empty reference slot contributes zero.
+
+  pair(word<string>) => xy<(f64,f64)> :=
+    fields<[f64?]> := word_replace(",", " ")_split
+    values := [n | n<f64> <- fields]
+    valid! := (fields_length == 2) ∧ (values_length == 2)
+    xy := (values[1], values[2]).
+
+  equation(row<string>) => rule<(string,string,string,f64,f64,f64)> :=
+    w := row_split
+    parsed := w[3]?
+      | "at" => (w[1], "", "", 1, pair(w[4]))
+      | "between" => (w[1], w[4], w[6], 2, (0,0))
+      | d => (w[1], w[5], "", 1, pair(d)).
+    rule := (parsed.1, parsed.2, parsed.3, parsed.4, parsed.5.1, parsed.5.2).
+
+Give every location a column, even if it only occurs as a reference.
+
+  rules<rule-table> := equation(lines(@input/text))
+  names := [name | name <- keys(histogram((rules.subject,left,right)<[string]>)), name != ""]
+  targets := ["SHOVEL" "X"]
+
+Build one coefficient row per instruction. A midpoint weights the subject by 2 and each reference by −1.
+
+  present<[f64]> := rules.subject == names
+  subjects := present * rules.coefficient
+  left<[f64]> := rules.left == names
+  right<[f64]> := rules.right == names
+  a := subjects - (left + right)
+
+Each target must select one name. Find a combination of equations
+for each selection, then check both targets and both residuals.
+Apply the same weights to the x and y offsets.
+
+  unit<[f64]> := names' == targets
+  transposed := a'
+  weights := (a ** transposed) \ (a ** unit)
+  residual := transposed ** weights - unit
+  located! := (unit · unit == 2) ∧ (residual · residual < 0.000000000001)
+  points := [rules.x'; rules.y'] ** weights
+  @output/line <- replace(format(points[1, 1], 0) + "," + format(points[2, 1], 0), "-0", "0")
+  @output/line <- replace(format(points[1, 2], 0) + "," + format(points[2, 2], 0), "-0", "0")

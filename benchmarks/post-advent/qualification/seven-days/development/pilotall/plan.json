@@ -1,0 +1,1155 @@
+{
+  "protocol": "native-paired-v1",
+  "dyld_uuid": "c208f2eb29b03d9eba5645fd90e37b16",
+  "python": "4d4c42c0ebf9bf42e9aa2c0e56843632347a1f1c22d4a9f680b4f87fb241d0e6",
+  "system": "26B131",
+  "cpu": "Apple M1",
+  "rounds": 148,
+  "warmups": 4,
+  "tools": {
+    "reader.c": "48d3a02e99e5fa3ab3ead4585f9b1420746c4ed6e0ba376052de0da7606278ab",
+    "meter.dylib": "50e10bf6048ca628d1fc276ec6d0397bee01dfd161689e720b2c4d14202e1aa9",
+    "collect.py": "35b16872f30e136b4ec487b2616bd8a1958352eca423a91bb9c78a7649405303",
+    "protocol.py": "9453c4da1b43974ea5471a50018a50d084bc4d07ed427360348ed8e09690c2f2",
+    "case.sb": "fa33b71739fb4d2f55e9f68b1e948b9d27ff983a3786dba788f071d9c645f8f7"
+  },
+  "cases": {
+    "s01": {
+      "key": "01/cmontella/mech",
+      "day": 1,
+      "lang": "Mech",
+      "id": "19tjwtveu1j44",
+      "variant": 372,
+      "adapter": "lines",
+      "profile": "standard",
+      "backend": "native",
+      "exe": "ccc5bcc7df55e12e99857c2620732f10781bfaf2d8daca506f7abd4182d352e6",
+      "origin": "diagnostic-relink",
+      "build": {
+        "compiler": "842a8ceaedef241ef29abb7125d3c07ec895c3c20f1c1e1cd6f0b0194a1e1a56",
+        "config": "7e4cfa663a1ec0811e6872ad56d1ad2cc80c7e30d3e4bae906fa406d2df095c4",
+        "source": "5a023df37dd2de567d733ff952c39e3f39882fd38e8ebbf43847ec6b5badc0c1",
+        "provenance": "b73d6b8e8b607f1fef3599a2bf24b63e0b249c6495d6921d6d1328323987214e",
+        "obj": "3f089a144b6482dff04b55433088cf79ad7870ced26d4d5bbaeccc4a855e0dc0",
+        "flags": "build --backend cranelift --host thin --keep-project --offline",
+        "exe": "ccc5bcc7df55e12e99857c2620732f10781bfaf2d8daca506f7abd4182d352e6",
+        "entry": "mech_standalone_entry",
+        "imports": [
+          "_mech_thin_at",
+          "_mech_thin_data",
+          "_mech_thin_data_mut",
+          "_mech_thin_gather",
+          "_mech_thin_len",
+          "_mech_thin_present_u64",
+          "_mech_thin_range",
+          "_mech_thin_scratch_bytes",
+          "_mech_thin_selector_range",
+          "_mech_thin_sort_indices",
+          "_mech_thin_stdin_text",
+          "_mech_thin_stdout_word",
+          "_mech_thin_table_u64",
+          "_mech_thin_unique_u64",
+          "_mech_thin_zeroed",
+          "_memset"
+        ],
+        "host": "6b06f06e9c565e196f9f178fb1b6fc771a400172970e304f46ac92accbffb93d",
+        "bindings": "ff5867e6d14b97d3e0c04810f57f71ad1956e95d67ae1a6b39aa5c6e1082262a",
+        "backend": "cranelift",
+        "object_sha256": "3f089a144b6482dff04b55433088cf79ad7870ced26d4d5bbaeccc4a855e0dc0",
+        "prebuilt_host_sha256": "b05b6e0009c4911de38b19469f4f971bccc6a7d60b237155c8265f763f3ef392",
+        "profile": "standard",
+        "original_host": "dfe4adfff72ba7b6de5024bec44eff57d1a9b96ad2b1f1808fd8cb3eea5582e7",
+        "diagnostic": true
+      },
+      "source": "5a023df37dd2de567d733ff952c39e3f39882fd38e8ebbf43847ec6b5badc0c1",
+      "input": "c24382050a95dd63e524aaaf757d259a528fab68e9a6265071a478d1b00fa312",
+      "stdout": "9d25a3336dd338c3bccc3900ca62364295be6979b33dbe8ea65c0d53cb576bd6",
+      "command": [
+        "./solver"
+      ],
+      "env": {
+        "PATH": "/usr/bin:/bin",
+        "LC_ALL": "C",
+        "HOME": ".",
+        "TMPDIR": "."
+      },
+      "dylibs": [
+        "/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)"
+      ],
+      "stdin_aliases": []
+    },
+    "s02": {
+      "key": "02/cmontella/mech",
+      "day": 2,
+      "lang": "Mech",
+      "id": "local-mech",
+      "variant": 0,
+      "adapter": "lines",
+      "profile": "standard",
+      "backend": "native",
+      "exe": "1adb0b63f54d0614462b8c56acb37acb22124fee8f12ff07894aaa0d1155fbd9",
+      "origin": "diagnostic-relink",
+      "build": {
+        "compiler": "842a8ceaedef241ef29abb7125d3c07ec895c3c20f1c1e1cd6f0b0194a1e1a56",
+        "config": "7e4cfa663a1ec0811e6872ad56d1ad2cc80c7e30d3e4bae906fa406d2df095c4",
+        "source": "d029c155709c7d7384e566405321fb284e855a37b2acce18b6ed4ee53bb4c54e",
+        "provenance": "1077640346d0fd126de7a5c406c0ad165a9bb9b116ccaff3d9f113f978cdf108",
+        "obj": "c206030f705a22f43fb58c2cee40a045d5f8aafa4ca807c266d927c04d962b06",
+        "flags": "build --backend cranelift --host thin --keep-project --offline",
+        "exe": "1adb0b63f54d0614462b8c56acb37acb22124fee8f12ff07894aaa0d1155fbd9",
+        "entry": "mech_standalone_entry",
+        "imports": [
+          "_mech_thin_data",
+          "_mech_thin_joined_byte_bits",
+          "_mech_thin_len",
+          "_mech_thin_map_ascii_lines",
+          "_mech_thin_stdin_text",
+          "_mech_thin_stdout_word",
+          "_mech_thin_text_bytes"
+        ],
+        "host": "43e33aa2d9f6d0495769fddd2eea6cb314963144f3d8e418a3ce2a3a8d47191f",
+        "bindings": "26b0362f097959d22068d333c1f9746abe0e45f925d4ccfef7fcda01903b9c7d",
+        "backend": "cranelift",
+        "object_sha256": "c206030f705a22f43fb58c2cee40a045d5f8aafa4ca807c266d927c04d962b06",
+        "prebuilt_host_sha256": "b05b6e0009c4911de38b19469f4f971bccc6a7d60b237155c8265f763f3ef392",
+        "profile": "standard",
+        "original_host": "dfe4adfff72ba7b6de5024bec44eff57d1a9b96ad2b1f1808fd8cb3eea5582e7",
+        "diagnostic": true
+      },
+      "source": "d029c155709c7d7384e566405321fb284e855a37b2acce18b6ed4ee53bb4c54e",
+      "input": "1d13cc1eac0cc074a7c91ad51ac2fc09e7c2d0598e45a29aac3e14b735272070",
+      "stdout": "452a3d9a4e40e010995b241fc406ef7599e9f0de92a586d874cf0acc84155193",
+      "command": [
+        "./solver"
+      ],
+      "env": {
+        "PATH": "/usr/bin:/bin",
+        "LC_ALL": "C",
+        "HOME": ".",
+        "TMPDIR": "."
+      },
+      "dylibs": [
+        "/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)"
+      ],
+      "stdin_aliases": []
+    },
+    "s05": {
+      "key": "05/cmontella/mech",
+      "day": 5,
+      "lang": "Mech",
+      "id": "local-mech",
+      "variant": 0,
+      "adapter": "lines",
+      "profile": "standard",
+      "backend": "native",
+      "exe": "04f2f7aa4c6686c2506efb1813b24fb559d6e9dbab73974a523c42cf3d7202ca",
+      "origin": "diagnostic-relink",
+      "build": {
+        "compiler": "842a8ceaedef241ef29abb7125d3c07ec895c3c20f1c1e1cd6f0b0194a1e1a56",
+        "config": "7e4cfa663a1ec0811e6872ad56d1ad2cc80c7e30d3e4bae906fa406d2df095c4",
+        "source": "fb5f41005620b40fd8ccc2be5b720d81c4f617edb232bc36920c41277f539b23",
+        "provenance": "bfb2001800da8a850d0c9ed662d2a2bf64d2fa8f31d3adb61d691357a613bb2a",
+        "obj": "2ffb5f6b387f5d1a566f9535f4e9985af9ac35027a4e74a547d0e2412b640b51",
+        "flags": "build --backend cranelift --host thin --keep-project --offline",
+        "exe": "04f2f7aa4c6686c2506efb1813b24fb559d6e9dbab73974a523c42cf3d7202ca",
+        "entry": "mech_standalone_entry",
+        "imports": [
+          "_mech_thin_data",
+          "_mech_thin_data_mut",
+          "_mech_thin_flow_copy_words",
+          "_mech_thin_flow_deduplicate_words",
+          "_mech_thin_flow_empty_text",
+          "_mech_thin_flow_equal_short_text",
+          "_mech_thin_flow_fill_words",
+          "_mech_thin_flow_format_radix",
+          "_mech_thin_flow_format_u64",
+          "_mech_thin_flow_merge_sets",
+          "_mech_thin_flow_parse_u64",
+          "_mech_thin_flow_push",
+          "_mech_thin_flow_push_lanes",
+          "_mech_thin_flow_replace",
+          "_mech_thin_flow_resize_words",
+          "_mech_thin_flow_split_once",
+          "_mech_thin_flow_split_words",
+          "_mech_thin_flow_stdin_span",
+          "_mech_thin_flow_stdout",
+          "_mech_thin_flow_string_concat_into",
+          "_mech_thin_flow_string_slice",
+          "_mech_thin_flow_text_bytes",
+          "_mech_thin_flow_text_element",
+          "_mech_thin_flow_text_len",
+          "_mech_thin_flow_text_u128",
+          "_mech_thin_flow_unique_words",
+          "_mech_thin_flow_widen_u64",
+          "_mech_thin_len",
+          "_mech_thin_literal_text",
+          "_mech_thin_text_u64",
+          "_mech_thin_truncate",
+          "_mech_thin_zeroed"
+        ],
+        "host": "b5fd693758a07cb24849c5fd6515c4bb03d84eacda824d6f4d443bca6c577f7d",
+        "bindings": "f61d74fabcaf40bf910bbced816455488d1f2b00417343ae39ef10a07846d1eb",
+        "backend": "cranelift",
+        "object_sha256": "2ffb5f6b387f5d1a566f9535f4e9985af9ac35027a4e74a547d0e2412b640b51",
+        "prebuilt_host_sha256": "9a34c6f32515ca0b7b2d600eb4292ff9585d91c34b9ec612c5fbfe62f45c1ae8",
+        "profile": "standard",
+        "original_host": "6e2f638758c74f388f0d0a0e352768a7d131b99d9ace3dbb423c6c48ef63b4fd",
+        "diagnostic": true
+      },
+      "source": "fb5f41005620b40fd8ccc2be5b720d81c4f617edb232bc36920c41277f539b23",
+      "input": "089d5176997902e609684f12a0ea7c38fbdf10f24c0a95f61de309202b1fae92",
+      "stdout": "b23db01b12b237ed31f4eaf9311677cf93dd9a3bc4dc35edcb73403f7ac743e5",
+      "command": [
+        "./solver"
+      ],
+      "env": {
+        "PATH": "/usr/bin:/bin",
+        "LC_ALL": "C",
+        "HOME": ".",
+        "TMPDIR": "."
+      },
+      "dylibs": [
+        "/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)"
+      ],
+      "stdin_aliases": []
+    },
+    "s06": {
+      "key": "06/cmontella/mech",
+      "day": 6,
+      "lang": "Mech",
+      "id": "local-mech",
+      "variant": 0,
+      "adapter": "lines",
+      "profile": "standard",
+      "backend": "native",
+      "exe": "21c21989be38b6f434be3f4d0208b455ac50bce745811864ec7692826538fff0",
+      "origin": "diagnostic-relink",
+      "build": {
+        "compiler": "842a8ceaedef241ef29abb7125d3c07ec895c3c20f1c1e1cd6f0b0194a1e1a56",
+        "config": "7e4cfa663a1ec0811e6872ad56d1ad2cc80c7e30d3e4bae906fa406d2df095c4",
+        "source": "641ef676692190fd7051349e92fac600905dffdda51d33e8b5d33586a3a5d029",
+        "provenance": "10d84261d2e9420012a62adb1671b9de3efb96f4a9a8238c612f2dfb21d2b0ba",
+        "obj": "13b2f42a6cae1816c7721678960a650a0583b3a3e0b724a62e7796aef9cfb000",
+        "flags": "build --backend cranelift --host thin --keep-project --offline",
+        "exe": "21c21989be38b6f434be3f4d0208b455ac50bce745811864ec7692826538fff0",
+        "entry": "mech_standalone_entry",
+        "imports": [
+          "_mech_thin_data",
+          "_mech_thin_data_mut",
+          "_mech_thin_flow_copy_words",
+          "_mech_thin_flow_deduplicate_pairs",
+          "_mech_thin_flow_deduplicate_words",
+          "_mech_thin_flow_empty_text",
+          "_mech_thin_flow_first_word",
+          "_mech_thin_flow_format_i64",
+          "_mech_thin_flow_intersect_words",
+          "_mech_thin_flow_merge_pair_sets",
+          "_mech_thin_flow_merge_sets",
+          "_mech_thin_flow_merge_tagged_pairs",
+          "_mech_thin_flow_parse_flat_pairs",
+          "_mech_thin_flow_parse_pair_rows",
+          "_mech_thin_flow_push",
+          "_mech_thin_flow_push_lanes",
+          "_mech_thin_flow_range",
+          "_mech_thin_flow_resize_words",
+          "_mech_thin_flow_span_data",
+          "_mech_thin_flow_split_once",
+          "_mech_thin_flow_split_pair_lines",
+          "_mech_thin_flow_stdout",
+          "_mech_thin_flow_string_concat_separated",
+          "_mech_thin_flow_text_bytes",
+          "_mech_thin_flow_text_element",
+          "_mech_thin_len",
+          "_mech_thin_literal_text",
+          "_mech_thin_stdin_text_with_capacity",
+          "_mech_thin_stdout_word",
+          "_mech_thin_text_row_clear",
+          "_mech_thin_text_row_length",
+          "_mech_thin_text_row_new",
+          "_mech_thin_text_row_push",
+          "_mech_thin_text_row_u64",
+          "_mech_thin_truncate",
+          "_mech_thin_zeroed"
+        ],
+        "host": "7dec2259cae482a9328aa773d478a5a35c4a9392bcddfbe43afc86f81a293956",
+        "bindings": "35d554f3ed046ae9e915eb062b00e3cc36ee6ceafc10d60826206b1a00847eb2",
+        "backend": "cranelift",
+        "object_sha256": "13b2f42a6cae1816c7721678960a650a0583b3a3e0b724a62e7796aef9cfb000",
+        "prebuilt_host_sha256": "9a34c6f32515ca0b7b2d600eb4292ff9585d91c34b9ec612c5fbfe62f45c1ae8",
+        "profile": "standard",
+        "original_host": "6e2f638758c74f388f0d0a0e352768a7d131b99d9ace3dbb423c6c48ef63b4fd",
+        "diagnostic": true
+      },
+      "source": "641ef676692190fd7051349e92fac600905dffdda51d33e8b5d33586a3a5d029",
+      "input": "b72679fb47a3309c1009f645dd483496af2c10b83ef1fdb594ecfdf4c2601148",
+      "stdout": "cc9c85ea766fc21b4df71aee40cc5572867b2d293aa33489390ae1d47fdb3e49",
+      "command": [
+        "./solver"
+      ],
+      "env": {
+        "PATH": "/usr/bin:/bin",
+        "LC_ALL": "C",
+        "HOME": ".",
+        "TMPDIR": "."
+      },
+      "dylibs": [
+        "/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)"
+      ],
+      "stdin_aliases": []
+    },
+    "s07": {
+      "key": "07/cmontella/mech",
+      "day": 7,
+      "lang": "Mech",
+      "id": "local-mech",
+      "variant": 0,
+      "adapter": "lines",
+      "profile": "standard",
+      "backend": "native",
+      "exe": "fb19c5dcae24179ea10ea3c5a81c95f0533c7561e98de4e426a9b3444efc6e65",
+      "origin": "diagnostic-relink",
+      "build": {
+        "compiler": "842a8ceaedef241ef29abb7125d3c07ec895c3c20f1c1e1cd6f0b0194a1e1a56",
+        "config": "7e4cfa663a1ec0811e6872ad56d1ad2cc80c7e30d3e4bae906fa406d2df095c4",
+        "source": "204f97f39f4d2619ea197fd8c88832e3a4ae7fdd7238d9e02f3d1466a144f984",
+        "provenance": "9bad346220c49af8abbade51438c2dcfaa85c5d5e01b12e2c9caa48dcafaf311",
+        "obj": "4319b8284a8955199bc1fe846d056d3ddb63a5e870d63cb5863b9ba0a9f2ee77",
+        "flags": "build --backend cranelift --host thin --keep-project --offline",
+        "exe": "fb19c5dcae24179ea10ea3c5a81c95f0533c7561e98de4e426a9b3444efc6e65",
+        "entry": "mech_standalone_entry",
+        "imports": [
+          "_mech_thin_cache_line_words",
+          "_mech_thin_data",
+          "_mech_thin_flow_empty_text",
+          "_mech_thin_flow_equal_short_text",
+          "_mech_thin_flow_format_decimal",
+          "_mech_thin_flow_push_lanes",
+          "_mech_thin_flow_replace",
+          "_mech_thin_flow_stdin_span",
+          "_mech_thin_flow_stdout",
+          "_mech_thin_flow_string_concat_separated",
+          "_mech_thin_flow_string_distinct_matrix",
+          "_mech_thin_flow_text_bytes",
+          "_mech_thin_flow_word_column",
+          "_mech_thin_len",
+          "_mech_thin_literal_text",
+          "_mech_thin_matrix_add",
+          "_mech_thin_matrix_bool_to_f64",
+          "_mech_thin_matrix_broadcast_indicator",
+          "_mech_thin_matrix_concatenate",
+          "_mech_thin_matrix_dot",
+          "_mech_thin_matrix_equal_text",
+          "_mech_thin_matrix_geometry",
+          "_mech_thin_matrix_multiply",
+          "_mech_thin_matrix_multiply_elements",
+          "_mech_thin_matrix_multiply_for_solve",
+          "_mech_thin_matrix_solve",
+          "_mech_thin_matrix_subtract",
+          "_mech_thin_matrix_transpose",
+          "_mech_thin_project_words",
+          "_mech_thin_text_row_clear",
+          "_mech_thin_text_row_column",
+          "_mech_thin_text_row_count",
+          "_mech_thin_text_row_length",
+          "_mech_thin_text_row_new",
+          "_mech_thin_text_row_nonempty",
+          "_mech_thin_text_row_push",
+          "_mech_thin_truncate",
+          "_mech_thin_zeroed"
+        ],
+        "host": "03255d11d72e0d2b283d7f814b5899cfd6c22f02a3bec6a5cb218155cd4f14e6",
+        "bindings": "6a1d1c262974cd99fe98c0adf0b438d9fd04a1f6bc9c3c3759f2b77727f79519",
+        "backend": "cranelift",
+        "object_sha256": "4319b8284a8955199bc1fe846d056d3ddb63a5e870d63cb5863b9ba0a9f2ee77",
+        "prebuilt_host_sha256": "1d57fd6d0ae46edf14b27c7c0e48d203fb389cd11e7a9038e33a3ba4f74c132b",
+        "profile": "standard",
+        "original_host": "188fc1050be93a81181d6b77ea21076e774a2bac525da7e30259dfa34280fef7",
+        "diagnostic": true
+      },
+      "source": "204f97f39f4d2619ea197fd8c88832e3a4ae7fdd7238d9e02f3d1466a144f984",
+      "input": "cc040668377cab818e1c070b0e96ea43e73a925eb56296f62444b7a6df258ab0",
+      "stdout": "03b70e98c9b749d65e644d9a54379c0ba45c18dd9d1cc54420c2ceecbc3845fa",
+      "command": [
+        "./solver"
+      ],
+      "env": {
+        "PATH": "/usr/bin:/bin",
+        "LC_ALL": "C",
+        "HOME": ".",
+        "TMPDIR": "."
+      },
+      "dylibs": [
+        "/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)"
+      ],
+      "stdin_aliases": []
+    },
+    "s08": {
+      "key": "08/cmontella/mech",
+      "day": 8,
+      "lang": "Mech",
+      "id": "local-mech",
+      "variant": 0,
+      "adapter": "lines",
+      "profile": "standard",
+      "backend": "native",
+      "exe": "983355e8756757a9a5bd0fde48158563763970c1bf1f74d72051c38de448a3ef",
+      "origin": "diagnostic-relink",
+      "build": {
+        "compiler": "842a8ceaedef241ef29abb7125d3c07ec895c3c20f1c1e1cd6f0b0194a1e1a56",
+        "config": "7e4cfa663a1ec0811e6872ad56d1ad2cc80c7e30d3e4bae906fa406d2df095c4",
+        "source": "72a080c077a7082f88d2299c762820b395c57d315861dce944cfc5494d25b497",
+        "provenance": "bb1c92ad39d32e54bc924032c038638a5031f11398252785c9f23e8e41ae91f6",
+        "obj": "d5d268e1e9cf60aee163c473aa412561078aff890121e51af7b95fcdbaa3de00",
+        "flags": "build --backend cranelift --host thin --keep-project --offline",
+        "exe": "983355e8756757a9a5bd0fde48158563763970c1bf1f74d72051c38de448a3ef",
+        "entry": "mech_standalone_line_entry",
+        "imports": [
+          "_mech_thin_cache_stdin_lines",
+          "_mech_thin_flow_ascii_graphemes",
+          "_mech_thin_flow_empty_text",
+          "_mech_thin_flow_finish_ascii_join",
+          "_mech_thin_flow_grow_ascii_join",
+          "_mech_thin_flow_string_concat_separated",
+          "_mech_thin_flow_text_bytes",
+          "_mech_thin_flow_text_join_indexed",
+          "_mech_thin_flow_text_len",
+          "_mech_thin_literal_text",
+          "_mech_thin_project_unsigned_row"
+        ],
+        "host": "dfe1ccd74caf148b2d333d12b122d59c3ef5c2db406604f8fe64b87525abe9d5",
+        "bindings": "34691f30a8683dc0daaf051553bec6e1c31ace91f7c7074227805c475e582056",
+        "backend": "cranelift",
+        "object_sha256": "d5d268e1e9cf60aee163c473aa412561078aff890121e51af7b95fcdbaa3de00",
+        "prebuilt_host_sha256": "2e9ff0bcc02de7856cc4018f35065baaa1e6e9eceabca3f0cb011685fddeaa6e",
+        "profile": "standard",
+        "original_host": "f7ed3e718b3424ddcc97e196d2f67c3857d599fadb738f90380c09d853a40440",
+        "diagnostic": true
+      },
+      "source": "72a080c077a7082f88d2299c762820b395c57d315861dce944cfc5494d25b497",
+      "input": "3da91329dc67d84274d24a5838f72341b4de10be2028b263795406ad5ead5ea5",
+      "stdout": "6f2bf2c61339c7306c19cbbc24a02460464513364063afcffccbd284427de544",
+      "command": [
+        "./solver"
+      ],
+      "env": {
+        "PATH": "/usr/bin:/bin",
+        "LC_ALL": "C",
+        "HOME": ".",
+        "TMPDIR": "."
+      },
+      "dylibs": [
+        "/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)"
+      ],
+      "stdin_aliases": []
+    },
+    "s10": {
+      "key": "10/cmontella/mech",
+      "day": 10,
+      "lang": "Mech",
+      "id": "local-mech",
+      "variant": 0,
+      "adapter": "lines",
+      "profile": "standard",
+      "backend": "native",
+      "exe": "7cbc1a1dcf0510ea8b60f13b566da6c25cba5342f9bc64166c8bb189e298b7d5",
+      "origin": "diagnostic-relink",
+      "build": {
+        "compiler": "175f9c05f649a834a84c2eceecb127f08f83a03c22cdd125587df40f6dfa67a5",
+        "config": "7e4cfa663a1ec0811e6872ad56d1ad2cc80c7e30d3e4bae906fa406d2df095c4",
+        "source": "587f843e62344ac2f6b12f1107bcbe9b685351f2ce040392d77cc8edcf206d0b",
+        "provenance": "b0492ed3e90ae8d095a01b5f32271d5bcf684510a458ec22234b0bb0c9fd3da1",
+        "obj": "1b9b5c73845124a7b5651dfda051126e3eb234a0a292f7a4480ade89d874caf2",
+        "flags": "build --backend cranelift --host thin --keep-project --offline",
+        "exe": "7cbc1a1dcf0510ea8b60f13b566da6c25cba5342f9bc64166c8bb189e298b7d5",
+        "entry": "mech_standalone_entry",
+        "imports": [
+          "_mech_thin_data",
+          "_mech_thin_data_mut",
+          "_mech_thin_flow_ascii_key",
+          "_mech_thin_flow_copy_words",
+          "_mech_thin_flow_deduplicate_words",
+          "_mech_thin_flow_equal_short_text",
+          "_mech_thin_flow_fill_words",
+          "_mech_thin_flow_finish_row_set",
+          "_mech_thin_flow_index_word_entries",
+          "_mech_thin_flow_line_at",
+          "_mech_thin_flow_line_count",
+          "_mech_thin_flow_merge_row_sets",
+          "_mech_thin_flow_pair_word_address",
+          "_mech_thin_flow_push",
+          "_mech_thin_flow_push_lanes",
+          "_mech_thin_flow_push_row_key",
+          "_mech_thin_flow_range",
+          "_mech_thin_flow_read_row_key",
+          "_mech_thin_flow_resize_words",
+          "_mech_thin_flow_row_set_contains",
+          "_mech_thin_flow_row_set_len",
+          "_mech_thin_flow_stdin_span",
+          "_mech_thin_flow_text_element",
+          "_mech_thin_flow_text_len",
+          "_mech_thin_len",
+          "_mech_thin_literal_text",
+          "_mech_thin_stdout_word",
+          "_mech_thin_text_row_clear",
+          "_mech_thin_text_row_length",
+          "_mech_thin_text_row_new",
+          "_mech_thin_text_row_push",
+          "_mech_thin_truncate",
+          "_mech_thin_zeroed"
+        ],
+        "host": "9729cbbf6ed4def88e094dd45e79e46a3c0c868b643fa9105ac70b64b6d175a2",
+        "bindings": "43ecf2f1e86b8b64b48edb0a3c9d6b222b23e14e7b0161d82637dded1a5f8013",
+        "backend": "cranelift",
+        "object_sha256": "1b9b5c73845124a7b5651dfda051126e3eb234a0a292f7a4480ade89d874caf2",
+        "prebuilt_host_sha256": "9a34c6f32515ca0b7b2d600eb4292ff9585d91c34b9ec612c5fbfe62f45c1ae8",
+        "profile": "standard",
+        "original_host": "6e2f638758c74f388f0d0a0e352768a7d131b99d9ace3dbb423c6c48ef63b4fd",
+        "diagnostic": true
+      },
+      "source": "587f843e62344ac2f6b12f1107bcbe9b685351f2ce040392d77cc8edcf206d0b",
+      "input": "a70ab2b19ba68d3888327792d5f441180c06bea31d1b8fbc53d9d62c8307eb06",
+      "stdout": "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d",
+      "command": [
+        "./solver"
+      ],
+      "env": {
+        "PATH": "/usr/bin:/bin",
+        "LC_ALL": "C",
+        "HOME": ".",
+        "TMPDIR": "."
+      },
+      "dylibs": [
+        "/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)"
+      ],
+      "stdin_aliases": []
+    },
+    "p01": {
+      "key": "01/ednl/c",
+      "day": 1,
+      "lang": "C",
+      "id": "19tgh8tznzp4y",
+      "variant": 389,
+      "adapter": "lines",
+      "profile": "retained-native",
+      "backend": "native",
+      "exe": "1e792cc366694c10919e1f7dfdf3fc80f0ae0f50ee1e3159635db6195693f23e",
+      "origin": "resident-plan",
+      "build": null,
+      "source": [
+        "9c02372e89185e543d1938106b69048d4fa56db3881e7c9d16d14f885eaeffb4"
+      ],
+      "input": "c24382050a95dd63e524aaaf757d259a528fab68e9a6265071a478d1b00fa312",
+      "stdout": "9d25a3336dd338c3bccc3900ca62364295be6979b33dbe8ea65c0d53cb576bd6",
+      "command": [
+        "./solver"
+      ],
+      "env": {
+        "PATH": "/usr/bin:/bin",
+        "LC_ALL": "C",
+        "HOME": ".",
+        "TMPDIR": "."
+      },
+      "dylibs": [
+        "/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)"
+      ],
+      "stdin_aliases": [
+        "input.txt"
+      ]
+    },
+    "p02": {
+      "key": "01/p88h/nim",
+      "day": 1,
+      "lang": "Nim",
+      "id": "19tgq5cfmdkw5",
+      "variant": 172,
+      "adapter": "lines",
+      "profile": "retained-native",
+      "backend": "native",
+      "exe": "5e9a1bad6ef379b13b506f11677b1ea0b48f5fdafa971d07c0bb59f3e0a765f8",
+      "origin": "resident-plan",
+      "build": null,
+      "source": [
+        "c137e5bb7c60c85cea8f56b0dc51d0b0f7891a397ae78bb639951cbf5493be60"
+      ],
+      "input": "c24382050a95dd63e524aaaf757d259a528fab68e9a6265071a478d1b00fa312",
+      "stdout": "9d25a3336dd338c3bccc3900ca62364295be6979b33dbe8ea65c0d53cb576bd6",
+      "command": [
+        "./solver"
+      ],
+      "env": {
+        "PATH": "/usr/bin:/bin",
+        "LC_ALL": "C",
+        "HOME": ".",
+        "TMPDIR": "."
+      },
+      "dylibs": [
+        "/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)"
+      ],
+      "stdin_aliases": []
+    },
+    "p04": {
+      "key": "02/extractedtarball/c",
+      "day": 2,
+      "lang": "C",
+      "id": "19tixpk7x0d9e",
+      "variant": 267,
+      "adapter": "unlabelled-no-lf",
+      "profile": "retained-native",
+      "backend": "native",
+      "exe": "d4ca18f2d32d39022b043c5c636a1e6978ca8252d931c07b83030cf3b21e26aa",
+      "origin": "launch-archive",
+      "build": null,
+      "source": [
+        "d65a9559ecd2b3e6b41212fef9e4f76a8a5aa4af3ef899cc3b1425b65fda9789"
+      ],
+      "input": "1d13cc1eac0cc074a7c91ad51ac2fc09e7c2d0598e45a29aac3e14b735272070",
+      "stdout": "6df11570011138366381ff366e885712da0cfc8246b079be54c01a8e8db3096d",
+      "command": [
+        "./solver"
+      ],
+      "env": {
+        "PATH": "/usr/bin:/bin",
+        "LC_ALL": "C",
+        "HOME": ".",
+        "TMPDIR": "."
+      },
+      "dylibs": [
+        "/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)"
+      ],
+      "stdin_aliases": [
+        "02.in",
+        "02.input",
+        "02.txt",
+        "2.in",
+        "2.txt",
+        "2026_02.txt",
+        "data",
+        "data.txt",
+        "day02.in",
+        "day02.input",
+        "day02.txt",
+        "day2.in",
+        "day2.input",
+        "day2.txt",
+        "day_02.txt",
+        "day_2.txt",
+        "in",
+        "in.txt",
+        "infile",
+        "input",
+        "input.txt"
+      ]
+    },
+    "p05": {
+      "key": "02/ednl/c",
+      "day": 2,
+      "lang": "C",
+      "id": "19tieucoevpcy",
+      "variant": 175,
+      "adapter": "lines",
+      "profile": "retained-native",
+      "backend": "native",
+      "exe": "02adf18a10233115f864d3321310b07ba1b96ae962717afd7698a105d65b709f",
+      "origin": "resident-plan",
+      "build": null,
+      "source": [
+        "f8220cb8305fe802b042b2f1e562a283ed572cf316ec178a30c14a8342f25222"
+      ],
+      "input": "1d13cc1eac0cc074a7c91ad51ac2fc09e7c2d0598e45a29aac3e14b735272070",
+      "stdout": "452a3d9a4e40e010995b241fc406ef7599e9f0de92a586d874cf0acc84155193",
+      "command": [
+        "./solver"
+      ],
+      "env": {
+        "PATH": "/usr/bin:/bin",
+        "LC_ALL": "C",
+        "HOME": ".",
+        "TMPDIR": "."
+      },
+      "dylibs": [
+        "/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)"
+      ],
+      "stdin_aliases": [
+        "02.in",
+        "02.input",
+        "02.txt",
+        "2.in",
+        "2.txt",
+        "2026_02.txt",
+        "data",
+        "data.txt",
+        "day02.in",
+        "day02.input",
+        "day02.txt",
+        "day2.in",
+        "day2.input",
+        "day2.txt",
+        "day_02.txt",
+        "day_2.txt",
+        "in",
+        "in.txt",
+        "infile",
+        "input",
+        "input.txt"
+      ]
+    },
+    "p14": {
+      "key": "05/ednl/c",
+      "day": 5,
+      "lang": "C",
+      "id": "19tnz9llwsf1f",
+      "variant": 148,
+      "adapter": "lines",
+      "profile": "retained-native",
+      "backend": "native",
+      "exe": "2ed84f28913c21891680312a6aea62eada76a5d7d6ad17f8a8cd5e48872cac3a",
+      "origin": "resident-plan",
+      "build": null,
+      "source": [
+        "3af02b85617728605eba67e4d34cbb20b23cb1d949c4c7cded9b5cb3c6e4c76d"
+      ],
+      "input": "089d5176997902e609684f12a0ea7c38fbdf10f24c0a95f61de309202b1fae92",
+      "stdout": "b23db01b12b237ed31f4eaf9311677cf93dd9a3bc4dc35edcb73403f7ac743e5",
+      "command": [
+        "./solver"
+      ],
+      "env": {
+        "PATH": "/usr/bin:/bin",
+        "LC_ALL": "C",
+        "HOME": ".",
+        "TMPDIR": "."
+      },
+      "dylibs": [
+        "/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)"
+      ],
+      "stdin_aliases": [
+        "05.in",
+        "05.txt",
+        "05input.txt",
+        "2026_05.txt",
+        "5",
+        "5.in",
+        "5.txt",
+        "data",
+        "data.txt",
+        "day05.txt",
+        "day5.txt",
+        "day_05.txt",
+        "day_5.txt",
+        "in",
+        "in.txt",
+        "in5",
+        "infile",
+        "input",
+        "input.txt"
+      ]
+    },
+    "p15": {
+      "key": "05/maneatingape/rust",
+      "day": 5,
+      "lang": "Rust",
+      "id": "19tnh8dnhbfa9",
+      "variant": 39,
+      "adapter": "lines",
+      "profile": "retained-native",
+      "backend": "native",
+      "exe": "2eb372dd18bf0c49804396fd4167726177e1c8da02c037ae3fefe87f6fcaca39",
+      "origin": "resident-plan",
+      "build": null,
+      "source": [
+        "6d4774e3443699b1c02d44f693a88118c9b7c1c37986aabaa9eaafdaec58b3ec"
+      ],
+      "input": "089d5176997902e609684f12a0ea7c38fbdf10f24c0a95f61de309202b1fae92",
+      "stdout": "b23db01b12b237ed31f4eaf9311677cf93dd9a3bc4dc35edcb73403f7ac743e5",
+      "command": [
+        "./solver"
+      ],
+      "env": {
+        "PATH": "/usr/bin:/bin",
+        "LC_ALL": "C",
+        "HOME": ".",
+        "TMPDIR": "."
+      },
+      "dylibs": [
+        "/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)"
+      ],
+      "stdin_aliases": [
+        "05.in",
+        "05.txt",
+        "05input.txt",
+        "2026_05.txt",
+        "5",
+        "5.in",
+        "5.txt",
+        "data",
+        "data.txt",
+        "day05.txt",
+        "day5.txt",
+        "day_05.txt",
+        "day_5.txt",
+        "in",
+        "in.txt",
+        "in5",
+        "infile",
+        "input",
+        "input.txt"
+      ]
+    },
+    "p17": {
+      "key": "06/ywgdana/c",
+      "day": 6,
+      "lang": "C",
+      "id": "19tqpje9eebvn",
+      "variant": 213,
+      "adapter": "labelled",
+      "profile": "retained-native",
+      "backend": "native",
+      "exe": "4f4426bdb683ac529f71791371e876198a871f61121de594c35a0c328ed02754",
+      "origin": "size-archive",
+      "build": null,
+      "source": [
+        "938fe5f6ccef190ac9ee27f7bb9ebc9140e51d5d531eae7fd989ad81b0589f25"
+      ],
+      "input": "b72679fb47a3309c1009f645dd483496af2c10b83ef1fdb594ecfdf4c2601148",
+      "stdout": "1a78efa0e070bbe40034f2ecde32120c016c649467ee04421787cbd1d2606a4f",
+      "command": [
+        "./solver"
+      ],
+      "env": {
+        "PATH": "/usr/bin:/bin",
+        "LC_ALL": "C",
+        "HOME": ".",
+        "TMPDIR": "."
+      },
+      "dylibs": [
+        "/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)"
+      ],
+      "stdin_aliases": [
+        "06.in",
+        "06.txt",
+        "06input.txt",
+        "2026_06.txt",
+        "6",
+        "6.in",
+        "6.txt",
+        "data.txt",
+        "data/day06.txt",
+        "day06.txt",
+        "day6.txt",
+        "day_06.txt",
+        "day_6.txt",
+        "in",
+        "in.txt",
+        "in6",
+        "infile",
+        "input",
+        "input.txt"
+      ]
+    },
+    "p18": {
+      "key": "06/maneatingape/rust",
+      "day": 6,
+      "lang": "Rust",
+      "id": "19tpaun19jvz7",
+      "variant": 29,
+      "adapter": "lines",
+      "profile": "retained-native",
+      "backend": "native",
+      "exe": "aa089df23fa2ba2e46a6699d88e7eb4cdbcf04f081e9101dcfe70f044605b5d1",
+      "origin": "resident-plan",
+      "build": null,
+      "source": [
+        "05ae83fa7eccf9d8cdc230540c9ecfa6e77af57cdda700dd5750a856d8cc003d"
+      ],
+      "input": "b72679fb47a3309c1009f645dd483496af2c10b83ef1fdb594ecfdf4c2601148",
+      "stdout": "cc9c85ea766fc21b4df71aee40cc5572867b2d293aa33489390ae1d47fdb3e49",
+      "command": [
+        "./solver"
+      ],
+      "env": {
+        "PATH": "/usr/bin:/bin",
+        "LC_ALL": "C",
+        "HOME": ".",
+        "TMPDIR": "."
+      },
+      "dylibs": [
+        "/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)"
+      ],
+      "stdin_aliases": [
+        "input.txt"
+      ]
+    },
+    "p19": {
+      "key": "06/erikade/go",
+      "day": 6,
+      "lang": "Go",
+      "id": "19tpafkq2eq3k",
+      "variant": 23,
+      "adapter": "lines",
+      "profile": "retained-native",
+      "backend": "native",
+      "exe": "eaa68a4bcb4be5ba6b19d41a6b79d28948f1ca8cfe3058b8f930b20700a3d3f6",
+      "origin": "resident-plan",
+      "build": null,
+      "source": [
+        "ae1bc003a01f48e6abf0c0a436d335626d94b62677680eaab79ed3392ce20c77"
+      ],
+      "input": "b72679fb47a3309c1009f645dd483496af2c10b83ef1fdb594ecfdf4c2601148",
+      "stdout": "cc9c85ea766fc21b4df71aee40cc5572867b2d293aa33489390ae1d47fdb3e49",
+      "command": [
+        "./solver"
+      ],
+      "env": {
+        "PATH": "/usr/bin:/bin",
+        "LC_ALL": "C",
+        "HOME": ".",
+        "TMPDIR": "."
+      },
+      "dylibs": [
+        "/usr/lib/libSystem.B.dylib (compatibility version 0.0.0, current version 0.0.0)",
+        "/usr/lib/libresolv.9.dylib (compatibility version 0.0.0, current version 0.0.0)"
+      ],
+      "stdin_aliases": [
+        "06.in",
+        "06.txt",
+        "06input.txt",
+        "2026_06.txt",
+        "6",
+        "6.in",
+        "6.txt",
+        "data",
+        "data.txt",
+        "day06.txt",
+        "day6.txt",
+        "day_06.txt",
+        "day_6.txt",
+        "in",
+        "in.txt",
+        "in6",
+        "infile",
+        "input",
+        "input.txt"
+      ]
+    },
+    "p21": {
+      "key": "07/p88h/nim",
+      "day": 7,
+      "lang": "Nim",
+      "id": "19tr1thgywp6o",
+      "variant": 9,
+      "adapter": "lines",
+      "profile": "retained-native",
+      "backend": "native",
+      "exe": "355a914a336048457ba6c885dd973d4c1e0663ca1b9d0cf0c2998b9cf7e29bba",
+      "origin": "resident-plan",
+      "build": null,
+      "source": [
+        "99bfa44e321a0969f6705d7011ad4c8fa07c128da2e45e67f5644cee59ca2ef3"
+      ],
+      "input": "cc040668377cab818e1c070b0e96ea43e73a925eb56296f62444b7a6df258ab0",
+      "stdout": "03b70e98c9b749d65e644d9a54379c0ba45c18dd9d1cc54420c2ceecbc3845fa",
+      "command": [
+        "./solver"
+      ],
+      "env": {
+        "PATH": "/usr/bin:/bin",
+        "LC_ALL": "C",
+        "HOME": ".",
+        "TMPDIR": "."
+      },
+      "dylibs": [
+        "/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)"
+      ],
+      "stdin_aliases": [
+        "07.in",
+        "07.txt",
+        "07input.txt",
+        "2026_07.txt",
+        "7",
+        "7.in",
+        "7.txt",
+        "data",
+        "data.txt",
+        "day07.txt",
+        "day7.txt",
+        "day_07.txt",
+        "day_7.txt",
+        "in",
+        "in.txt",
+        "in7",
+        "infile",
+        "input",
+        "input.txt"
+      ]
+    },
+    "p22": {
+      "key": "07/erikade/go",
+      "day": 7,
+      "lang": "Go",
+      "id": "19tr8slfm0nls",
+      "variant": 22,
+      "adapter": "space",
+      "profile": "retained-native",
+      "backend": "native",
+      "exe": "f77dc22f3e70d815ac20bde7dcd5d89b5a15d0a07292e1d1f3c378840c15fc14",
+      "origin": "resident-plan",
+      "build": null,
+      "source": [
+        "27977de3e6a6575fa3d17f40e292358e1eea5627e4d39891b2b18f9b622c4b62"
+      ],
+      "input": "cc040668377cab818e1c070b0e96ea43e73a925eb56296f62444b7a6df258ab0",
+      "stdout": "e9f1e9b98e85834c216134f5489309ad0581dd1e017bd4b57e39ccd7c409d36d",
+      "command": [
+        "./solver"
+      ],
+      "env": {
+        "PATH": "/usr/bin:/bin",
+        "LC_ALL": "C",
+        "HOME": ".",
+        "TMPDIR": "."
+      },
+      "dylibs": [
+        "/usr/lib/libSystem.B.dylib (compatibility version 0.0.0, current version 0.0.0)",
+        "/usr/lib/libresolv.9.dylib (compatibility version 0.0.0, current version 0.0.0)"
+      ],
+      "stdin_aliases": [
+        "07.in",
+        "07.txt",
+        "07input.txt",
+        "2026_07.txt",
+        "7",
+        "7.in",
+        "7.txt",
+        "data",
+        "data.txt",
+        "day07.txt",
+        "day7.txt",
+        "day_07.txt",
+        "day_7.txt",
+        "in",
+        "in.txt",
+        "in7",
+        "infile",
+        "input",
+        "input.txt"
+      ]
+    },
+    "p24": {
+      "key": "08/ednl/c",
+      "day": 8,
+      "lang": "C",
+      "id": "19ttzkffhe58k",
+      "variant": 168,
+      "adapter": "lines",
+      "profile": "retained-native",
+      "backend": "native",
+      "exe": "7e4e38a4146dd1f0ec7a87955b07597f8bba9022ddc432124e09fd56515330b3",
+      "origin": "resident-plan",
+      "build": null,
+      "source": [
+        "2ca0b73143156c68959c6a5d7a4fc9d05470968455c5d880baab0f2a5e3ddafa"
+      ],
+      "input": "3da91329dc67d84274d24a5838f72341b4de10be2028b263795406ad5ead5ea5",
+      "stdout": "6f2bf2c61339c7306c19cbbc24a02460464513364063afcffccbd284427de544",
+      "command": [
+        "./solver"
+      ],
+      "env": {
+        "PATH": "/usr/bin:/bin",
+        "LC_ALL": "C",
+        "HOME": ".",
+        "TMPDIR": "."
+      },
+      "dylibs": [
+        "/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)"
+      ],
+      "stdin_aliases": [
+        "02.in",
+        "02.input",
+        "02.txt",
+        "02input.txt",
+        "08.in",
+        "08.txt",
+        "08input.txt",
+        "2",
+        "2.in",
+        "2.txt",
+        "2026_02.txt",
+        "2026_08.txt",
+        "8",
+        "8.in",
+        "8.txt",
+        "data",
+        "data.txt",
+        "day02.in",
+        "day02.input",
+        "day02.txt",
+        "day08.txt",
+        "day2",
+        "day2.in",
+        "day2.input",
+        "day2.txt",
+        "day8.txt",
+        "day_02.txt",
+        "day_08.txt",
+        "day_2.txt",
+        "day_8.txt",
+        "in",
+        "in.txt",
+        "in2",
+        "in8",
+        "infile",
+        "input",
+        "input.txt"
+      ]
+    },
+    "p28": {
+      "key": "10/p88h/nim",
+      "day": 10,
+      "lang": "Nim",
+      "id": "19twghtxo84f5",
+      "variant": 21,
+      "adapter": "lines",
+      "profile": "retained-native",
+      "backend": "native",
+      "exe": "1483bb6855aa645f4c3a432b43fb6b75959b24f88a0a9bc086536d240d74c454",
+      "origin": "resident-plan",
+      "build": null,
+      "source": [
+        "79072cbcce583570ce32c4e963763b33dbe76b67c5684f83a4d2f84bc0aafded"
+      ],
+      "input": "a70ab2b19ba68d3888327792d5f441180c06bea31d1b8fbc53d9d62c8307eb06",
+      "stdout": "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d",
+      "command": [
+        "./solver"
+      ],
+      "env": {
+        "PATH": "/usr/bin:/bin",
+        "LC_ALL": "C",
+        "HOME": ".",
+        "TMPDIR": "."
+      },
+      "dylibs": [
+        "/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)"
+      ],
+      "stdin_aliases": [
+        "10",
+        "10.in",
+        "10.txt",
+        "10input.txt",
+        "2026_10.txt",
+        "data",
+        "data.txt",
+        "day10.txt",
+        "day_10.txt",
+        "in",
+        "in.txt",
+        "in10",
+        "infile",
+        "input",
+        "input.txt"
+      ]
+    }
+  },
+  "seed": 813501
+}

@@ -1,0 +1,6 @@
+(version 1)
+(allow default)
+(deny network*)
+(deny file-write* (require-not (literal "/dev/null")))
+(deny file-read* (subpath "/Users"))
+(deny file-read-data (require-all (subpath "/private/tmp") (require-not (subpath "/private/tmp/aoc-seven-12015/slice01"))))

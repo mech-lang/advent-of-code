@@ -1,0 +1,28 @@
+Flow balance
+============
++> text/*
++> map/*
++> number/format
++> @input := cli/stdin
++> @output := cli/stdout
+============
+
+Fit one potential per internal node, relative to ground. Each observation
+is the drop between two terminals. Parallel edges provide repeated readings.
+
+  <drops> := <|source<string> sink<string> drop<f64>|>
+  measure(line<string>) => result<(string,string,f64)> :=
+    fields := line_split
+    parsed<f64?> := fields[3]
+    amount := parsed? | _ => 0 | x => x.
+    result := (fields[1], fields[2], amount).
+
+  edges<drops> := measure(lines(@input/text))
+  nodes := [key | key <- keys(histogram((edges.source,sink)<[string]>)), key != "gnd"]
+  outgoing<[f64]> := nodes == edges.source
+  incoming<[f64]> := edges.sink == nodes
+  signed := outgoing - incoming
+  tr := signed'
+  potentials := (tr ** signed) \ (tr ** edges.drop)
+  predictions := signed ** potentials
+  @output/line <- join([format(v, 5) | v <- predictions], ",")

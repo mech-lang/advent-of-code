@@ -1,0 +1,12 @@
+Pairs of readings
+=================
++> text/*
++> @input := cli/stdin
++> @output := cli/stdout
+=================
+
+  pairs := [(a,b) | row <- lines(@input/text), w := row_split, a<u64> <- [w[1]], b<u64> <- [w[2]]]
+  unique<{(u64,u64)}> := pairs
+  count := unique_size
+  @output/line <- count<string>
+  @output/line <- join([a<string> + "," + b<string> | (a,b) <- pairs, (b,a) ∈ unique], " ")

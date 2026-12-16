@@ -1,0 +1,736 @@
+diff --git a/hosts/gpu/src/native_artifact/program/thin/flow_csr_codegen.rs b/hosts/gpu/src/native_artifact/program/thin/flow_csr_codegen.rs
+--- a/hosts/gpu/src/native_artifact/program/thin/flow_csr_codegen.rs
++++ b/hosts/gpu/src/native_artifact/program/thin/flow_csr_codegen.rs
+@@ -15,7 +15,7 @@
+ 
+ #[derive(Clone, Copy)]
+ enum Adjacency {
+-    /// Each row stores four one-based 32-bit neighbor slots.
++    /// Each row stores four one-based 16-bit neighbor slots in one word.
+     Packed(Words),
+     Rows {
+         labels: Words,
+@@ -227,73 +227,34 @@
+         Ok([labels, starts, neighbors])
+     }
+ 
+-    fn packed_groups(&mut self, handle: Value) -> Result<Words> {
+-        let words = self.graph_words(handle)?;
+-        let len = self.body.b.ins().ushr_imm(words.len, 1);
+-        Ok(Words { data: words.data, len })
+-    }
+-
+-    fn allocate_groups(&mut self, capacity: Value) -> Result<(Value, Value)> {
+-        let words = self.body.b.ins().ishl_imm(capacity, 1);
+-        self.graph_alloc(words)
+-    }
+-
+-    fn group_address(&mut self, groups: Value, index: Value) -> Value {
+-        let offset = self.body.b.ins().ishl_imm(index, 4);
+-        self.body.b.ins().iadd(groups, offset)
+-    }
+-
+-    fn packed_group(&mut self, groups: Value, index: Value) -> [Value; 2] {
+-        let address = self.group_address(groups, index);
+-        [0, 8].map(|offset| {
+-            self.body.b.ins().load(types::I64, MemFlags::trusted(), address, offset)
+-        })
+-    }
+-
+-    fn packed_lane(&mut self, group: [Value; 2], lane: usize) -> Value {
+-        let word = group[lane / 2];
+-        if lane % 2 == 0 {
+-            self.body.b.ins().band_imm(word, u32::MAX as i64)
+-        } else {
+-            self.body.b.ins().ushr_imm(word, 32)
+-        }
+-    }
+-
+-    fn packed_has_neighbor(&mut self, group: [Value; 2], slot: Value) -> Value {
+-        let lane_ones = self.iconst(0x0000_0001_0000_0001);
+-        let broadcast = self.body.b.ins().imul(slot, lane_ones);
+-        let zeros = group.map(|word| {
+-            let difference = self.body.b.ins().bxor(word, broadcast);
+-            let zero_bits = self.body.b.ins().isub(difference, lane_ones);
+-            self.body.b.ins().band_not(zero_bits, difference)
+-        });
+-        let present = self.body.b.ins().bor(zeros[0], zeros[1]);
+-        let present = self.body.b.ins().band_imm(present, 0x8000_0000_8000_0000_u64 as i64);
+-        self.body.b.ins().icmp_imm(IntCC::NotEqual, present, 0)
+-    }
+-
+-    fn insert_packed_neighbor(
+-        &mut self,
+-        groups: Value,
+-        index: Value,
+-        [low, high]: [Value; 2],
+-        slot: Value,
+-    ) {
+-        let carry = self.body.b.ins().ushr_imm(low, 32);
+-        let low = self.body.b.ins().ishl_imm(low, 32);
+-        let high = self.body.b.ins().ishl_imm(high, 32);
+-        let words = [
+-            self.body.b.ins().bor(low, slot),
+-            self.body.b.ins().bor(high, carry),
+-        ];
+-        let address = self.group_address(groups, index);
+-        for (offset, word) in [0, 8].into_iter().zip(words) {
+-            self.body.b.ins().store(MemFlags::trusted(), word, address, offset);
+-        }
++    // Keep this private layout only while labels plus one fit in u16.
++    // Zero denotes a vacant lane, including at label zero. A fifth
++    // distinct edge or a wider label replays via full-width CSR.
++    fn packed_lane(&mut self, group: Value, lane: usize) -> Value {
++        let word = self.body.b.ins().ushr_imm(group, (lane * 16) as i64);
++        self.body.b.ins().band_imm(word, u16::MAX as i64)
++    }
++
++    fn packed_has_neighbor(&mut self, group: Value, slot: Value) -> Value {
++        // The subtraction may borrow across lanes after a match. Only
++        // existence matters, so that cannot introduce a false positive.
++        let ones = self.iconst(0x0001_0001_0001_0001);
++        let broadcast = self.body.b.ins().imul(slot, ones);
++        let difference = self.body.b.ins().bxor(group, broadcast);
++        let zeros = self.body.b.ins().isub(difference, ones);
++        let bits = self.body.b.ins().band_not(zeros, difference);
++        let hit = self.body.b.ins().band_imm(bits, 0x8000_8000_8000_8000_u64 as i64);
++        self.body.b.ins().icmp_imm(IntCC::NotEqual, hit, 0)
++    }
++
++    fn insert_packed_neighbor(&mut self, groups: Value, index: Value, group: Value, slot: Value) {
++        let shifted = self.body.b.ins().ishl_imm(group, 16);
++        let row = self.body.b.ins().bor(shifted, slot);
++        self.graph_store(groups, index, row);
+     }
+ 
+     fn add_packed_pair(&mut self, groups: Value, a: Value, b: Value, fallback: Block) {
+-        let forward = self.packed_group(groups, a);
++        let forward = self.native_word_at(groups, a);
+         let to = self.body.b.ins().iadd_imm(b, 1);
+         let present = self.packed_has_neighbor(forward, to);
+         // Each previous insertion added both directions. One membership
+@@ -302,9 +263,9 @@
+         let absent = self.graph_block(0);
+         self.body.b.ins().brif(present, done, &[], absent, &[]);
+         self.body.b.switch_to_block(absent);
+-        let reverse = self.packed_group(groups, b);
+-        let filled = self.body.b.ins().bor(forward[1], reverse[1]);
+-        let high_lane = self.body.b.ins().ushr_imm(filled, 32);
++        let reverse = self.native_word_at(groups, b);
++        let filled = self.body.b.ins().bor(forward, reverse);
++        let high_lane = self.body.b.ins().ushr_imm(filled, 48);
+         let full = self.body.b.ins().icmp_imm(IntCC::NotEqual, high_lane, 0);
+         let room = self.graph_block(0);
+         self.body.b.ins().brif(full, fallback, &[], room, &[]);
+@@ -332,7 +293,7 @@
+             .body
+             .b
+             .ins()
+-            .icmp_imm(IntCC::UnsignedLessThan, maximum, u32::MAX as i64);
++            .icmp_imm(IntCC::UnsignedLessThan, maximum, u16::MAX as i64);
+         let dense = self
+             .body
+             .b
+@@ -347,7 +308,7 @@
+             .ins()
+             .brif(use_packed, compact, &[], fallback, &[]);
+         self.body.b.switch_to_block(compact);
+-        let (packed, groups) = self.allocate_groups(extent)?;
++        let (packed, groups) = self.graph_alloc(extent)?;
+         self.graph_scan(zero, pairs, [], |emitter, p, []| {
+             let (a, b) = emitter.edge_pair(edges, p);
+             emitter.add_packed_pair(groups, a, b, fallback);
+@@ -470,7 +431,7 @@
+             self.graph_if(
+                 packed,
+                 |emitter| {
+-                    let view = Adjacency::Packed(emitter.packed_groups(index)?);
++                    let view = Adjacency::Packed(emitter.graph_words(index)?);
+                     use_view(emitter, view)
+                 },
+                 |emitter| {
+@@ -532,7 +493,7 @@
+                 self.graph_if(
+                     within,
+                     |emitter| {
+-                        let [first, _] = emitter.packed_group(groups.data, label);
++                        let first = emitter.native_word_at(groups.data, label);
+                         let present = emitter.body.b.ins().icmp_imm(IntCC::NotEqual, first, 0);
+                         let position = emitter.body.b.ins().iadd_imm(label, 1);
+                         Ok([emitter.body.b.ins().select(present, position, zero)])
+@@ -575,12 +536,12 @@
+ 
+     fn vertex_at(&mut self, data: Value, index: Value, narrow: bool) -> Value {
+         if narrow {
+-            let offset = self.body.b.ins().ishl_imm(index, 2);
++            let offset = self.body.b.ins().ishl_imm(index, 1);
+             let address = self.body.b.ins().iadd(data, offset);
+             self.body
+                 .b
+                 .ins()
+-                .uload32(MemFlags::trusted(), address, 0)
++                .uload16(types::I64, MemFlags::trusted(), address, 0)
+         } else {
+             self.native_word_at(data, index)
+         }
+@@ -588,12 +549,12 @@
+ 
+     fn write_vertex(&mut self, data: Value, index: Value, value: Value, narrow: bool) {
+         if narrow {
+-            let offset = self.body.b.ins().ishl_imm(index, 2);
++            let offset = self.body.b.ins().ishl_imm(index, 1);
+             let address = self.body.b.ins().iadd(data, offset);
+             self.body
+                 .b
+                 .ins()
+-                .istore32(MemFlags::trusted(), value, address, 0);
++                .istore16(MemFlags::trusted(), value, address, 0);
+         } else {
+             self.graph_store(data, index, value);
+         }
+@@ -629,10 +590,10 @@
+         let narrow = matches!(view, Adjacency::Packed(_));
+         let slots = self.body.b.ins().iadd_imm(view.count(), 1);
+         let words = if narrow {
+-            // Packed adjacency guarantees that the largest one-based slot
+-            // and every finite distance plus one fit in 32 bits.
+-            let rounded = self.body.b.ins().iadd_imm(slots, 1);
+-            self.body.b.ins().ushr_imm(rounded, 1)
++            // Every finite BFS distance plus one is at most the number of
++            // vertices. Four 16-bit slots share each aligned word.
++            let rounded = self.body.b.ins().iadd_imm(slots, 3);
++            self.body.b.ins().ushr_imm(rounded, 2)
+         } else {
+             slots
+         };
+@@ -667,7 +628,7 @@
+             let index = emitter.body.b.ins().iadd_imm(slot, -1);
+             let tail = match view {
+                 Adjacency::Packed(groups) => {
+-                    let group = emitter.packed_group(groups.data, index);
++                    let group = emitter.native_word_at(groups.data, index);
+                     let mut tail = tail;
+                     for lane in 0..4 {
+                         let neighbor = emitter.packed_lane(group, lane);
+@@ -836,16 +797,12 @@
+         Ok(())
+     }
+ 
+-    fn packed_degree(&mut self, [low, high]: [Value; 2]) -> Value {
+-        // Insertion fills the least significant lanes first.
+-        let second_word = self.body.b.ins().icmp_imm(IntCC::NotEqual, high, 0);
+-        let last = self.body.b.ins().select(second_word, high, low);
+-        let leading = self.body.b.ins().clz(last);
+-        let used = self.body.b.ins().irsub_imm(leading, 95);
+-        let used = self.body.b.ins().ushr_imm(used, 5);
+-        let offset = self.body.b.ins().uextend(types::I64, second_word);
+-        let offset = self.body.b.ins().ishl_imm(offset, 1);
+-        self.body.b.ins().iadd(used, offset)
++    fn packed_degree(&mut self, group: Value) -> Value {
++        // Occupied lanes are contiguous from the low end. Round the bit
++        // length up to a whole number of lanes, with zero for an empty row.
++        let leading = self.body.b.ins().clz(group);
++        let used = self.body.b.ins().irsub_imm(leading, 64 + 15);
++        self.body.b.ins().ushr_imm(used, 4)
+     }
+ 
+     fn project_degrees(&mut self, view: Adjacency, target: Value) -> Result<()> {
+@@ -856,7 +813,7 @@
+         let [count] = self.graph_scan(zero, limit, [zero], |emitter, index, [count]| {
+             let (label, degree) = match view {
+                 Adjacency::Packed(groups) => {
+-                    let group = emitter.packed_group(groups.data, index);
++                    let group = emitter.native_word_at(groups.data, index);
+                     (index, emitter.packed_degree(group))
+                 }
+                 Adjacency::Rows { starts, .. } => {
+diff --git a/hosts/gpu/src/native_artifact/program/thin/flow_csr_text_codegen.rs b/hosts/gpu/src/native_artifact/program/thin/flow_csr_text_codegen.rs
+--- a/hosts/gpu/src/native_artifact/program/thin/flow_csr_text_codegen.rs
++++ b/hosts/gpu/src/native_artifact/program/thin/flow_csr_text_codegen.rs
+@@ -117,9 +117,13 @@
+         // The general builder can replay the original text if a guard fails.
+         let estimate = self.body.b.ins().ushr_imm(length, 3);
+         let estimate = self.body.b.ins().iadd_imm(estimate, 16);
+-        let narrow_extent = self.iconst(10_000);
++        // A decimal field with at most four digits also leaves room for
++        // the one-based sentinel encoding in a 16-bit neighbor lane.
++        const DECIMAL_EXTENT: u64 = 10_000;
++        const _: () = assert!(DECIMAL_EXTENT <= u16::MAX as u64);
++        let narrow_extent = self.iconst(DECIMAL_EXTENT);
+         let capacity = self.body.b.ins().umin(estimate, narrow_extent);
+-        let (packed, groups) = self.allocate_groups(capacity)?;
++        let (packed, groups) = self.graph_alloc(capacity)?;
+         let input_end = self.body.b.ins().iadd(data, length);
+         // Share the decimal constants across both scanning loops.
+         let constants = [0x4646_4646_u32, 0x5050_5050, 2_561, 6_553_601];
+@@ -262,8 +266,7 @@
+ 
+         self.body.b.switch_to_block(done);
+         let [extent] = self.graph_params(done);
+-        let words = self.body.b.ins().ishl_imm(extent, 1);
+-        self.graph_truncate(packed, words)?;
++        self.graph_truncate(packed, extent)?;
+         Ok(packed)
+     }
+ }
+diff --git a/hosts/gpu/src/native_artifact/program/thin/lower.rs b/hosts/gpu/src/native_artifact/program/thin/lower.rs
+--- a/hosts/gpu/src/native_artifact/program/thin/lower.rs
++++ b/hosts/gpu/src/native_artifact/program/thin/lower.rs
+@@ -33,6 +33,9 @@
+ enum Value {
+     Constant(usize),
+     Scalar(Arg),
++    // One-based position extracted from a typed index vector. It may
++    // select another row without becoming a general arithmetic operand.
++    Position(Arg),
+     Text(Arg),
+     DecimalOutput(Arg),
+     Lines(Arg),
+@@ -529,8 +532,9 @@
+             {
+                 Value::Scalar(self.step(Step::SelectedFirst(*summary)))
+             }
+-            (P::MatrixScalarAccess, [Value::Vector(words, Element::U64, _), index], body)
+-                if *body == u64_body()
++            (P::MatrixScalarAccess, [Value::Vector(words, element, _), index], body)
++                if ((*element == Element::U64 && *body == u64_body())
++                    || (*element == Element::Index && *body == S::Index))
+                     && mech_core::is_positional_selector_schema(
+                         self.plan.values()[operands[1].get() as usize]
+                             .definition()
+@@ -542,10 +546,19 @@
+                         n if n < 0 => self.step(Step::FromEnd(*words, n.unsigned_abs())),
+                         n => Arg::Literal(n as u64),
+                     }
++                } else if let Value::Position(position) = index {
++                    *position
+                 } else {
+                     self.unsigned(index).ok_or_else(unsupported)?
+                 };
+-                Value::Scalar(self.step(Step::At(*words, index)))
++                // Both accesses use the checked scalar helper. In particular
++                // the selected column need not have the permutation's length.
++                let result = self.step(Step::At(*words, index));
++                if *element == Element::Index {
++                    Value::Position(result)
++                } else {
++                    Value::Scalar(result)
++                }
+             }
+             (P::ScalarTextConversion, [v], S::String) => {
+                 let word = self.unsigned(v).ok_or_else(unsupported)?;
+diff --git a/src/cli/commands/templates/thin_decimal_lines.rs.in b/src/cli/commands/templates/thin_decimal_lines.rs.in
+--- a/src/cli/commands/templates/thin_decimal_lines.rs.in
++++ b/src/cli/commands/templates/thin_decimal_lines.rs.in
+@@ -168,7 +168,7 @@
+         } else {
+             // CRLF, long integers (including leading zeroes), overflow and
+             // malformed lines retain the ordinary conversion semantics.
+-            words.extend(text[start..].lines().filter_map(decimal_word));
++            words.extend(super::text::lines(&text[start..]).filter_map(decimal_word));
+             return words;
+         }
+     }
+diff --git a/src/cli/commands/templates/thin_flow.rs.in b/src/cli/commands/templates/thin_flow.rs.in
+--- a/src/cli/commands/templates/thin_flow.rs.in
++++ b/src/cli/commands/templates/thin_flow.rs.in
+@@ -660,7 +660,7 @@
+     let word_mask = (flags >> 8) as u8;
+     let decimal_mask = (flags >> 16) as u8;
+     let stride = if word_mask == 0 { 2 } else { 6 };
+-    let mut lines = text.lines();
++    let mut lines = super::text::lines(text);
+     let mut ascii = text.as_bytes();
+     let mut count = 0;
+     if flags & 2 != 0 {
+@@ -856,7 +856,7 @@
+         }
+         start.checked_add(offset as u64).map(|at| [owner, at, size as u64])
+     } else {
+-        let mut lines = text.lines();
++        let mut lines = super::text::lines(text);
+         positional::relative_positional_index(ordinal, lines.clone().count()).ok()
+             .and_then(|position| lines.nth(position))
+             .and_then(|line| {
+@@ -2633,7 +2633,7 @@
+         let separator = u8::try_from(separator).map(char::from)
+             .map_err(|_| "invalid thin line delimiter")?;
+         let base = text.as_ptr().addr();
+-        for line in text.lines() {
++        for line in super::text::lines(text) {
+             let Some(split) = line.find(separator) else { continue };
+             let offset = line.as_ptr().addr() - base;
+             let first = start + offset as u64;
+@@ -2722,7 +2722,7 @@
+         if keep_labels {
+             let _ = keys.try_reserve(text.len() / 4);
+         }
+-        for line in text.lines() {
++        for line in super::text::lines(text) {
+             let Some((key, right)) = parse_decimal_prefix(line, line_separator, ascii, skip_invalid)?
+             else { continue };
+             if keep_labels {
+diff --git a/src/cli/commands/templates/thin_main.rs.in b/src/cli/commands/templates/thin_main.rs.in
+--- a/src/cli/commands/templates/thin_main.rs.in
++++ b/src/cli/commands/templates/thin_main.rs.in
+@@ -712,6 +712,59 @@
+     ctx.insert(Value::Words(indices))
+ }
+ 
++// Dense counting sort for packed data. Disjoint stripes break up long
++// dependency chains on frequently repeated values. Prefix sums visit
++// stripes in input order within each key, so scattering remains stable.
++// One invocation handles a single column, regardless of its direction.
++fn stripe_order(column: &[u64], reverse: bool) -> Option<Vec<u64>> {
++    const LANES: usize = 4;
++    const BUCKETS: usize = 32;
++    let n = column.len();
++    if n < LANES * BUCKETS || n > u32::MAX as usize {
++        return None;
++    }
++    // A window aligned on the first key handles arbitrary unsigned ranges.
++    // Stop on the first key outside it. The general pass permits larger spans.
++    let base = column[0] & !(BUCKETS as u64 - 1);
++    let lane_size = n / LANES;
++    let mut cursor = [[0u32; BUCKETS]; LANES];
++    for j in 0..lane_size {
++        for lane in 0..LANES {
++            let offset = column[lane * lane_size + j].wrapping_sub(base);
++            *cursor[lane].get_mut(usize::try_from(offset).ok()?)? += 1;
++        }
++    }
++    for &key in &column[LANES * lane_size..] {
++        *cursor[LANES - 1].get_mut(usize::try_from(key.wrapping_sub(base)).ok()?)? += 1;
++    }
++    let mut prefix = 0;
++    for i in 0..BUCKETS {
++        let k = if reverse { BUCKETS - 1 - i } else { i };
++        for lane in &mut cursor {
++            let count = lane[k];
++            lane[k] = prefix;
++            prefix += count;
++        }
++    }
++    let mut order = Vec::new();
++    order.try_reserve_exact(n).ok()?;
++    order.resize(n, 0);
++    let mut put = |i: usize, pos: &mut [u32; BUCKETS]| {
++        let target = &mut pos[(column[i] as usize) & (BUCKETS - 1)];
++        order[*target as usize] = i as u64 + 1;
++        *target += 1;
++    };
++    for j in 0..lane_size {
++        for lane in 0..LANES {
++            put(lane * lane_size + j, &mut cursor[lane]);
++        }
++    }
++    for i in LANES * lane_size..n {
++        put(i, &mut cursor[LANES - 1]);
++    }
++    Some(order)
++}
++
+ // Stable counting passes from least to most significant sort key.
+ // This produces the complete one-based permutation for any number of
+ // unsigned columns, including mixed directions and equal key tuples.
+@@ -728,6 +781,10 @@
+                 column.windows(2).all(|w| w[0] <= w[1])
+             }
+         {
++            continue;
++        }
++        if indices.is_empty() && let Some(ordered) = stripe_order(column, reverse) {
++            indices = ordered;
+             continue;
+         }
+         let (base, span) = compact_domain(column, 4, 1 << 14)?;
+diff --git a/src/cli/commands/templates/thin_process.rs.in b/src/cli/commands/templates/thin_process.rs.in
+--- a/src/cli/commands/templates/thin_process.rs.in
++++ b/src/cli/commands/templates/thin_process.rs.in
+@@ -74,7 +74,11 @@
+     // Start with a small working set. Only larger streams justify
+     // retaining more temporary allocations for the life of the process.
+     // The additional zero-filled pages are virtual until first written.
+-    const INITIAL_ARENA: usize = 64 * 1024;
++    const INITIAL_ARENA: usize = if cfg!(mech_thin_inline_input) {
++        64 * 1024
++    } else {
++        512 * 1024
++    };
+     const SMALL_ARENA_SIZE: usize = if cfg!(mech_thin_inline_input) {
+         INITIAL_ARENA
+     } else {
+@@ -382,7 +386,11 @@
+         ];
+         loop {
+             // Both slices remain valid until the write returns.
+-            let size = unsafe { libc::writev(fd, parts.as_ptr(), 2) };
++            #[cfg(target_arch = "aarch64")]
++            use deferred::writev;
++            #[cfg(not(target_arch = "aarch64"))]
++            use libc::writev;
++            let size = unsafe { writev(fd, parts.as_ptr(), 2) };
+             if size < 0 {
+                 let error = errno();
+                 if error == libc::EINTR {
+@@ -401,9 +409,9 @@
+         }
+     }
+ 
+-    #[cfg(any(mech_thin_inline_input, all(target_arch = "aarch64", mech_thin_byte_entry)))]
++    #[cfg(all(target_arch = "aarch64", any(mech_thin_inline_input, mech_thin_pair, mech_thin_byte_entry)))]
+     use deferred as allocator_api;
+-    #[cfg(not(any(mech_thin_inline_input, all(target_arch = "aarch64", mech_thin_byte_entry))))]
++    #[cfg(not(all(target_arch = "aarch64", any(mech_thin_inline_input, mech_thin_pair, mech_thin_byte_entry))))]
+     use libc as allocator_api;
+ 
+     #[cfg(target_arch = "aarch64")]
+@@ -451,6 +459,7 @@
+             unsafe { exit(status) }
+         }
+ 
++        deferred_function!(writev, c"writev", (fd: libc::c_int, parts: *const libc::iovec, count: libc::c_int) -> libc::ssize_t);
+         deferred_function!(malloc, c"malloc", (size: usize) -> *mut c_void);
+         deferred_function!(calloc, c"calloc", (count: usize, size: usize) -> *mut c_void);
+         deferred_function!(realloc, c"realloc", (address: *mut c_void, size: usize) -> *mut c_void);
+diff --git a/src/cli/commands/templates/thin_sparse_matrix.rs.in b/src/cli/commands/templates/thin_sparse_matrix.rs.in
+--- a/src/cli/commands/templates/thin_sparse_matrix.rs.in
++++ b/src/cli/commands/templates/thin_sparse_matrix.rs.in
+@@ -299,6 +299,27 @@
+             let j = (pos >> 2) as usize;
+             let row = &self.rows[j];
+             let v = row[(pos & 3) as usize].value();
++            // A zero RHS has an exact zero quotient in every lane. The
++            // result was zero-filled. Still retire every incidence, since
++            // its degree determines which column becomes a singleton.
++            if amount == [0; K] {
++                if v == 0 {
++                    return None;
++                }
++                solved += 1;
++                for (k, &edge) in row.iter().enumerate() {
++                    if edge.0 == 0 {
++                        continue;
++                    }
++                    let (degree, xor, _) = &mut rhs[edge.index()];
++                    *degree -= 1;
++                    *xor ^= (j as u32) << 2 | k as u32;
++                    if *degree == 1 {
++                        queue.push(edge.index());
++                    }
++                }
++                continue;
++            }
+             let mut quot = [0i64; K];
+             for c in 0..K {
+                 let q = amount[c].checked_div(v)?;
+diff --git a/src/cli/commands/templates/thin_string_map.rs.in b/src/cli/commands/templates/thin_string_map.rs.in
+--- a/src/cli/commands/templates/thin_string_map.rs.in
++++ b/src/cli/commands/templates/thin_string_map.rs.in
+@@ -408,6 +408,10 @@
+         let mut packed = Vec::new();
+         let mut wide = !parts.iter().all(|part| part[1] == text_row::MATERIALIZED);
+         if !wide {
++            // Discard repeated short keys before sorting. A collision only
++            // evicts the prior key. The final sort still sees every unique
++            // key, and still coalesces all duplicates missed by the cache.
++            let mut cache = [u64::MAX; 1024];
+             visit_extents(parts, expected, sum_extents, |[owner, ..]| {
+                 let source = text_row::get(ctx, owner).ok_or("invalid thin text row")?;
+                 if !wide {
+@@ -417,7 +421,12 @@
+                             wide = true;
+                             break;
+                         };
+-                        packed.push(key.swap_bytes());
++                        // The length tag is at most seven, so u64::MAX is not a key.
++                        let slot = &mut cache[(key.wrapping_mul(0x9e3779b97f4a7c15) >> 54) as usize];
++                        if *slot != key {
++                            *slot = key;
++                            packed.push(key.swap_bytes());
++                        }
+                     }
+                 }
+                 Ok(source.len() as u64)
+diff --git a/src/cli/commands/templates/thin_text.rs.in b/src/cli/commands/templates/thin_text.rs.in
+--- a/src/cli/commands/templates/thin_text.rs.in
++++ b/src/cli/commands/templates/thin_text.rs.in
+@@ -3,6 +3,34 @@
+ use super::{Context, Handle, Value, stack_words};
+ use alloc::{string::String, vec::Vec};
+ use unicode_segmentation::UnicodeSegmentation;
++
++// A newline cannot occur inside a UTF-8 code point. Search for that byte
++// directly and strip CR only when it precedes LF. A final unterminated
++// line remains intact, including any trailing CR.
++#[derive(Clone, Copy)]
++pub(super) struct Lines<'a>(&'a str);
++
++pub(super) fn lines(text: &str) -> Lines<'_> {
++    Lines(text)
++}
++
++impl<'a> Iterator for Lines<'a> {
++    type Item = &'a str;
++
++    fn next(&mut self) -> Option<Self::Item> {
++        let text = self.0;
++        if text.is_empty() {
++            return None;
++        }
++        if let Some(at) = memchr::memchr(b'\n', text.as_bytes()) {
++            self.0 = &text[at + 1..];
++            Some(text[..at].strip_suffix('\r').unwrap_or(&text[..at]))
++        } else {
++            self.0 = "";
++            Some(text)
++        }
++    }
++}
+ 
+ /// The generated call supplies a pointer into the linked object's data.
+ unsafe fn constant_bytes(data: *const u8, len: u64) -> Option<&'static [u8]> {
+@@ -136,14 +164,14 @@
+     let extent = if separator.is_empty() {
+         source.len()
+     } else {
+-        source.lines().enumerate().try_fold(0usize, |total, (i, line)| {
++        lines(source).enumerate().try_fold(0usize, |total, (i, line)| {
+             let separator_bytes = if i == 0 { 0 } else { separator.len() };
+             total.checked_add(separator_bytes)?.checked_add(line.len())
+         })?
+     };
+     let mut joined = String::new();
+     joined.try_reserve_exact(extent).ok()?;
+-    for (i, line) in source.lines().enumerate() {
++    for (i, line) in lines(source).enumerate() {
+         if i != 0 {
+             joined.push_str(separator);
+         }
+@@ -515,7 +543,7 @@
+ fn joined_ascii_metrics(text: &str, probes: &[u8]) -> JoinedMetrics {
+     JoinedMetrics {
+         first: first_present_byte(text.as_bytes(), probes),
+-        count: text.lines().map(str::len).sum::<usize>() as u64,
++        count: lines(text).map(str::len).sum::<usize>() as u64,
+     }
+ }
+ 
+@@ -886,7 +914,7 @@
+         return ctx.fail("joined length requires lines");
+     };
+     if ascii {
+-        text.lines().map(|line| line.len() as u64).sum()
++        self::lines(text).map(|line| line.len() as u64).sum()
+     } else if let Some(joined) = join_lines(text, "") {
+         joined.graphemes(true).count() as u64
+     } else {
+@@ -909,7 +937,7 @@
+ #[unsafe(no_mangle)]
+ extern "C" fn mech_thin_line_len(ctx: &mut Context, handle: Handle) -> u64 {
+     if let Some(text) = ctx.text(handle) {
+-        text.lines().count() as u64
++        self::lines(text).count() as u64
+     } else {
+         ctx.fail("sequence length requires lines")
+     }
+@@ -977,7 +1005,7 @@
+     let after = (append != 0).then_some(affix);
+     let slices = before
+         .into_iter()
+-        .chain(text.lines().map(str::as_bytes))
++        .chain(lines(text).map(str::as_bytes))
+         .chain(after);
+     let keys = [low_keys, high_keys];
+     for bytes in slices {
+diff --git a/src/cli/commands/templates/thin_text_row.rs.in b/src/cli/commands/templates/thin_text_row.rs.in
+--- a/src/cli/commands/templates/thin_text_row.rs.in
++++ b/src/cli/commands/templates/thin_text_row.rs.in
+@@ -233,7 +233,7 @@
+     }
+     let text = flow::span(ctx, owner, start, length).ok_or("invalid thin text row")?;
+     if mode == 0 {
+-        for line in text.lines() {
++        for line in super::text::lines(text) {
+             consume(line)?;
+         }
+     } else {
+diff --git a/tests/mech_build.rs b/tests/mech_build.rs
+--- a/tests/mech_build.rs
++++ b/tests/mech_build.rs
+@@ -762,6 +762,58 @@
+ ))]
+ #[test]
+ #[ignore = "explicit public CLI thin build and standalone execution"]
++fn public_thin_host_selects_scalar_sorted_positions() {
++    let run = signed_thin_runner(
++        r#"+> text
+++> @input := cli/stdin
+++> @output := cli/stdout
++
++samples<[u64?]> := text/lines(@input/text)
++readings := [n | n<u64> <- samples]
++records := | reading<u64> | readings |
++permutation := records_sort-indices([(.reading, :asc)])
++second := readings[permutation[2]]
++largest := readings[permutation[-1]]
++@output/line <- second<string>
++@output/line <- largest<string>
++"#,
++    );
++    for (input, expected) in [
++        ("45\n3\n12\n8\n", "8\n45\n"),
++        ("9\n9\n4\n", "9\n9\n"),
++        ("18446744073709551615\n0\n7", "7\n18446744073709551615\n"),
++    ] {
++        let output = run(input);
++        assert!(output.status.success() && output.stderr.is_empty());
++        assert_eq!(output.stdout, expected.as_bytes());
++    }
++    // Exercise an incomplete final stripe, both ends of u64, and a
++    // wider span requiring the general sort. Check CRLF and no final LF.
++    for (base, span) in [(0u64, 32), (u64::MAX - 31, 32), (63, 67)] {
++        for n in [127, 128, 129, 130, 131, 1003] {
++            let mut values: Vec<u64> = (0..n).map(|i| base + (i * 13) % span).collect();
++            let input = values.iter().map(u64::to_string).collect::<Vec<_>>().join("\r\n");
++            let output = run(&input);
++            values.sort();
++            let expected = format!("{}\n{}\n", values[1], values.last().unwrap());
++            assert!(output.status.success() && output.stderr.is_empty());
++            assert_eq!(output.stdout, expected.as_bytes());
++        }
++    }
++    for short in ["", "5\n"] {
++        let output = run(short);
++        assert!(!output.status.success() && output.stdout.is_empty());
++    }
++}
++
++#[cfg(all(
++    feature = "cranelift_build",
++    feature = "standard_source",
++    any(target_os = "linux", target_os = "macos"),
++    any(target_arch = "x86_64", target_arch = "aarch64"),
++))]
++#[test]
++#[ignore = "explicit public CLI thin build and standalone execution"]
+ fn public_thin_host_folds_signed_rows_and_binds_signed_array_patterns() {
+     let run = signed_thin_runner(
+         r#"+> text/*
+diff --git a/tests/thin_decimal_lines.rs b/tests/thin_decimal_lines.rs
+--- a/tests/thin_decimal_lines.rs
++++ b/tests/thin_decimal_lines.rs
+@@ -1,5 +1,13 @@
+ //! Differential tests of the exact module shipped in the thin host.
+ extern crate alloc;
++
++// Standalone parser tests use the standard LF/CRLF iterator as the
++// fallback dependency. Thin-host tests exercise the linked text iterator.
++mod text {
++    pub(super) fn lines(text: &str) -> core::str::Lines<'_> {
++        text.lines()
++    }
++}
+ 
+ #[path = "../src/cli/commands/templates/thin_decimal_lines.rs.in"]
+ mod decimal_lines;

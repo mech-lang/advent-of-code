@@ -1,0 +1,17 @@
+Distances on a weighted road network
+====================================
++> text/*
++> graph/search/undirected-distances/*
++> @input := cli/stdin
++> @output := cli/stdout
+====================================
+
+The first record gives the number of vertices. Each subsequent
+record is an undirected edge and its nonnegative cost.
+
+  rows := lines(@input/text)
+  sizes := [n | n<u64> <- [rows[1]]]
+  roads<weighted-edges> := [(a,b,w) | line <- rows, words := line_split, words_length == 3,
+    a<u64> <- [words[1]], b<u64> <- [words[2]], w<u64> <- [words[3]]]
+  costs := distances(roads, sizes[1], 1)
+  @output/line <- join([d<string> | d <- costs], ",")

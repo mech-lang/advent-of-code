@@ -1,0 +1,30 @@
+Advent of Code 2026: Day 2
+==========================
++> text/*
++> @input := cli/stdin
++> @output := cli/stdout
+==========================
+
+  input := join(lines(@input/text), "")
+
+Part 1
+------
+
+  offsets := {"r": 0, "o": 1, "y": 2, "g": 3, "b": 4, "v": 5}
+  program := "r" + input
+  waypoints := [offsets{color} | color <- program]
+  n := waypoints_length
+  wrap-count := [i | i <- 1..=n, i > 1, waypoints[i] <= waypoints[i - 1]]_length
+  part-one := 6 * wrap-count + waypoints[-1]
+  @output/line <- part-one<string>
+
+Part 2
+------
+
+  order := "oygbvr"
+  cycle := order_length
+  used<{string}> := [color | color <- input]
+  present := [i | i <- 1..=cycle, (i == cycle) ∨ (order[i] ∈ used)]
+  last-offset := present[1]
+  part-two := cycle * input_length - (cycle - last-offset)
+  @output/line <- part-two<string>

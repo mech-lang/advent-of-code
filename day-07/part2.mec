@@ -25,12 +25,11 @@ Each instruction names a location, up to two references, and an offset. An empty
       | d => (w[1], w[5], "", 1, pair(d)).
     rule := (parsed.1, parsed.2, parsed.3, parsed.4, parsed.5.1, parsed.5.2).
 
-The table names the tuple fields in order. Collect every location name, including references, to assign the columns of the coefficient matrix.
+Give every location a column, even if it only occurs as a reference.
 
   rules<rule-table> := equation(lines(@input/text))
   names := [name | name <- keys(histogram((rules.subject,left,right)<[string]>)), name != ""]
-  columns := {names[i]: i | i <- 1..=names_length}
-  targets := [columns{"SHOVEL"} columns{"X"}]
+  targets := ["SHOVEL" "X"]
 
 Build one coefficient row per instruction. A midpoint weights the subject by 2 and each reference by −1.
 
@@ -40,12 +39,15 @@ Build one coefficient row per instruction. A midpoint weights the subject by 2 a
   right<[f64]> := rules.right == names
   a := subjects - (left + right)
 
-Solve for the two target locations and check the residual. The resulting weights combine the input offsets into the coordinates to print.
+Each target must select one name. Find a combination of equations
+for each selection, then check both targets and both residuals.
+Apply the same weights to the x and y offsets.
 
-  unit<[f64]> := (1..=names_length)' == targets
-  weights := (a ** a') \ a[:, targets]
-  residual := a' ** weights - unit
-  located! := residual · residual < 0.000000000001
+  unit<[f64]> := names' == targets
+  transposed := a'
+  weights := (a ** transposed) \ (a ** unit)
+  residual := transposed ** weights - unit
+  located! := (unit · unit == 2) ∧ (residual · residual < 0.000000000001)
   points := [rules.x'; rules.y'] ** weights
   @output/line <- replace(format(points[1, 1], 0) + "," + format(points[2, 1], 0), "-0", "0")
   @output/line <- replace(format(points[1, 2], 0) + "," + format(points[2, 2], 0), "-0", "0")

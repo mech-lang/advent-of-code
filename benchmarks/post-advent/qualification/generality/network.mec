@@ -1,0 +1,14 @@
+Hops in a communication network
+================================
++> graph
++> text/*
++> @input := cli/stdin
++> @output := cli/stdout
+================================
+
+  records := [pair | line <- lines(@input/text), pair<(string,string)> <- [split-once(line, "-")]]
+  links := [(u, v) | (sender, peers) <- records, u<u64> <- [sender], item <- split(replace(peers, ",", " ")), v<u64> <- [item]]
+  network := graph/edge-index/undirected(links)
+  nodes := network_degrees
+  distances := network_distances(1, {node | (node, degree) <- nodes})
+  @output/line <- join([key<string> + "=" + hops<string> | (key,hops) <- distances], ",")

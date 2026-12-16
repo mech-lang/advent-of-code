@@ -22,6 +22,21 @@ the compiler and host fixed while changing the Mech source. It includes
 the earlier versions, the same six retained peers, both compiler profiles
 and the unadjusted process measurements.
 
+## Seven-day timing study
+
+[Results and reproduction instructions](seven-days/README.md) cover Days 1, 2, 5, 6, 7, 8 and 10.
+The study retains the initial Day 1 result, the follow-up with a different
+Mech program and the [development measurements](seven-days/development/).
+The [compiler source](https://github.com/mech-lang/mech/tree/1a317d47ea116b64145ec6d41f3cbbd189f85188) is pinned to the measured revision.
+
+## Later compiler checks
+
+The tables above describe the earlier restricted build. The
+[generality checks](generality/README.md) exercise the updated compiler on
+seven unrelated workloads and verify the current Day 12 solver on both
+off-center and blocked doorways. Historical measurements stay with their
+original programs.
+
 ## Review the compiler and reproduce the tables
 
 The [live explorer](https://mech-lang.org/benchmarks/advent-of-code-2026/?v=2586bb1) uses the frozen 12-day replay. Its restricted Mech participant is **[v01](https://github.com/mech-lang/mech/commit/83512c1fb51388ed5a143eb02bf4b11bdf886f25)**. The later Day 1 experiments have separate plans and never replace those 12-day observations.
@@ -66,7 +81,7 @@ The v1 build used Rust 1.98.0 and a v0.4 integration checkout with local edits. 
 ```sh
 RUSTFLAGS="-D warnings -A unused-imports" cargo +1.98.0 build --release --locked --offline --features cranelift_build,thin-general --bin mech
 mech build --backend cranelift --host thin --keep-project --offline --workspace-root "$MECH_ROOT" --config "$CONFIG" --out "$OUT" "$SOURCE"
-python3 -m qualification.check_build "$DAY" "$COMPILER" "$CONFIG" "$SOURCE" "$OUT"
+python3 -m qualification.check_build "$DAY" "$1a317d47ea116b64145ec6d41f3cbbd189f85188" "$CONFIG" "$SOURCE" "$OUT"
 ```
 
 The exact-project check fails if a new compiler, artifact, path-dependent source provenance, helper list or backend differs. The checker intentionally rejects ordinary builds. A new build needs a new manifest. This procedure does not guarantee bitwise reproduction from a clean checkout.

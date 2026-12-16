@@ -1,0 +1,26 @@
+Categorical means
+=================
++> text/*
++> map/*
++> number/format
++> @input := cli/stdin
++> @output := cli/stdout
+=================
+
+A one-hot design matrix fits one mean for each observed category.
+Print every fitted value in observation order.
+
+  <observations> := <|label<string> value<f64>|>
+  observe(line<string>) => result<(string,f64)> :=
+    fields := line_split
+    parsed<f64?> := fields[2]
+    amount := parsed? | _ => 0 | n => n.
+    result := (fields[1], amount).
+
+  samples<observations> := observe(lines(@input/text))
+  levels := keys(histogram(samples.label))
+  design<[f64]> := samples.label == levels
+  transposed := design'
+  means := (transposed ** design) \ (transposed ** samples.value)
+  fitted := design ** means
+  @output/line <- join([format(value, 6) | value <- fitted], ",")

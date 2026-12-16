@@ -1,0 +1,13 @@
+Record selection
+================
++> text/*
++> @input := cli/stdin
++> @output := cli/stdout
+================
+
+Select any group of enabled records in the requested order.
+
+  rows := lines(@input/text)
+  enabled := [state == "on" | state <- rows[1]_split]
+  indices := [i | i<u64> <- rows[2]_split]
+  @output/line <- join([i<string> | i <- indices, enabled[i]], ",")

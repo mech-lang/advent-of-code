@@ -1,0 +1,48 @@
++> text/*
++> stats/sum
++> @input := cli/stdin
++> @output := cli/stdout
+
+tiles := {"#":0, ".":15, "|":5, "-":10, "F":6, "7":12, "L":3, "J":9}
+cost<[u64]> := [0 0 0 11 0 2 5 0 0 13 3 0 7 0 0 0]
+directions<[u64]> := [1 2 4 8]
+rows := lines(@input/text)
+w := rows[1]_length + 2
+wall := join(["#" | i <- 1..=w], "")
+board := [tiles{c} | c <- wall + "#" + join(rows, "##") + "#" + wall]
+sites := [p | (p, m) <- enumerate(board), m != 0]
+
+step(p<u64>, d<u64>) => <u64> := d? | 1 => p - w | 2 => p + 1 | 4 => p + w | * => p - 1.
+has(m<u64>, d<u64>) => <bool> := (m / d) % 2 == 1.
+
+walk(g<[u64]>, start<u64>, p<u64>, d<u64>, n<u64>) => end<(u64, u64)> :=
+  (q, back) := (step(p, d), (4 * d) % 15)
+  end := (cost[g[q] + 1] > 0 ∧ has(g[q], back) ∧ q != start ∧ n < sites_length)?
+    | true => walk(g, start, q, g[q] - back, n + 1) | * => (q, (has(g[q], back)? | true => n | * => 0)).
+
+narrow(g<[u64]>, p<u64>, loop<bool>) => mask<u64> :=
+  exits := [d | d <- directions, has(g[p], d), has(g[step(p, d)], (4 * d) % 15)]
+  forced := [d | d <- exits, cost[g[step(p, d)] + 1] > 0]
+  tip := (loop ∧ forced_length == 1 ∧ exits_length > 2)? | true => walk(g, p, p, forced[1], 1) | * => (0u64, 0u64).
+  mask := forced? | [a, b] => a + b | * => sum([d | d <- exits, tip.2 + 1 >= sites_length ∨ step(p, d) != tip.1]).
+
+settle(g<[u64]>, loop<bool>) => fixed<[u64]> :=
+  next := [((m == 0 ∨ cost[m + 1] > 0)? | true => m | * => narrow(g, p, loop)) | (p, m) <- enumerate(g)]
+  fixed := ([p | p <- sites, g[p] != next[p]]_length == 0)? | true => next | * => settle(next, loop).
+
+price(g<[u64]>) => <u64> := sum([cost[g[p] + 1] * ((p - 1) / w + 1000 * ((p - 1) % w - 1)) | p <- sites]).
+
+solve(fixed<[u64]>, pending<[u64]:1,_>) => answer<u64> :=
+  open := [p | p <- sites, cost[fixed[p] + 1] == 0]
+  todo := [[value | open_length > 0, p := open[1], a <- directions, has(fixed[p], a),
+    b <- directions, a < b, has(fixed[p], b), (i, m) <- enumerate(fixed), value := ((i == p)? | true => a + b | * => m)] pending]
+  answer := (open_length == 0, todo_length == 0)?
+    | (true, *), fixed[sites[1]] == 6 ∧ walk(fixed, sites[1], sites[1], 2, 1).2 == sites_length => price(fixed)
+    | (*, true) => 0
+    | * => solve(settle([todo[i] | i <- 1..=board_length], true), [v | (i, v) <- enumerate(todo), i > board_length]).
+
+partial := settle(board, false)
+second := solve(settle(partial, true), [p | p <- sites, false])
+valid! := (second > 0) ∧ [1 | row <- rows, row_length + 2 != w]_length == 0
+@output/line <- (price(partial))<string>
+@output/line <- second<string>

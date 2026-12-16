@@ -2,7 +2,9 @@
 
 The `2026` branch contains this year's solutions. Start future years from `main`.
 
-Use the [pinned v0.4 compiler and standard library](https://github.com/mech-lang/mech/tree/8ed06da48bd24fc48f59160cb71000b6f9d68f2d) for Days 1–10. Day 11 also needs the v0.4 compiler changes for signed sequences, patterns, sums and tuple rows. Historical benchmark reports identify the revisions they measured.
+[Short solutions for all 12 days](concise/README.md) include the source, line counts, paired launch and resident timings, and checks for each program. The [latest comparison](concise/paired/README.md) includes the [compiler patch](concise/paired/compiler.patch), raw measurements and uncertainty intervals.
+
+For the earlier programs, use the [pinned v0.4 compiler and standard library](https://github.com/mech-lang/mech/tree/8ed06da48bd24fc48f59160cb71000b6f9d68f2d) for Days 1–10. Day 11 also needs the v0.4 compiler changes for signed sequences, patterns, sums and tuple rows. Historical benchmark reports identify the revisions they measured.
 
 | Day | Solutions | Timings and checks |
 | --- | --- | --- |

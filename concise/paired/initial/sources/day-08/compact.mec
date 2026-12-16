@@ -1,0 +1,27 @@
+Advent of Code 2026: Day 8
+==========================
++> text/*
++> math/sqrt
++> @input := cli/stdin
++> @output := cli/stdout
+==========================
+
+  seed-index(i<u64>, size<u64>) => at<u64> :=
+    d := (i <= size)? | true => 0 | * => i - size.
+    n<u64> := sqrt(2 * d<f64>)
+    t := (n / 2) * (n + 1) + (n % 2) * ((n + 1) / 2)
+    j := (d <= t)? | true => n + (t - d) | * => 2 * (n + 1) - (d - t).
+    at := ((d == 0) ∨ (j >= i))? | true => i | * => seed-index(j, size).
+
+  fields := [row_split[-1] | row <- lines(@input/text), row_length > 0]
+  parsed := [x | x<u64> <- [fields[2] fields[3]]]
+  fields-valid! := (fields_length == 3) ∧ (parsed_length == 2)
+  seed := fields[1]
+  start := parsed[1]
+  length := parsed[2]
+  valid! := (start > 0) ∧ ((seed_length >= 2) ∨ (length == 0))
+
+  password(first<u64>) => word<string> :=
+    word := (length == 0)? | true => "" | * => join([seed[seed-index(first + i, seed_length)] | i <- 0..length], "").
+
+  @output/line <- password(start) + "\n" + password(start + 100_000_000_000_000)

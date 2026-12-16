@@ -1,0 +1,48 @@
++> text/*
++> stats/sum
++> @input := cli/stdin
++> @output := cli/stdout
+
+<display> := <u64:0..=9999>
+<button> := :linear<(u64, u64)> | :divide<u64> | :digits<(u64, u64, u64)> | :append<string> | :replace<(string, string)>
+
+decimal(s<string>, cap<bool>) => value<u64> :=
+  parsed<u64?> := s
+  valid! := parsed? | _ => cap | * => true.
+  value := parsed? | n<u64> => n | * => 10000.
+
+parse(b<string>) => <button> := b[1]?
+  | "*" => :linear((decimal(b[2..=b_length], false), 0))
+  | "/" => :divide(decimal(b[2..=b_length], false))
+  | "o", b == "oct" => :digits((8, 0, 0))
+  | "b", b == "bksp" => :divide(10)
+  | *, b_length == 1 => :linear((10, decimal(b, false)))
+  | * => (split-once(b, "->")?
+    | p<(string, string)>, b_length == 4 => :digits((10, decimal(p.1, false), decimal(p.2, false)))
+    | p<(string, string)> => :replace(p) | _ => :append(b)).
+
+digits(n<u64>, base<u64>, a<u64>, b<u64>, place<u64>, acc<u64>) => result<u64> :=
+  d := n % base
+  next := acc + place * ((d == a)? | true => b | * => d)
+  result := (n < base)? | true => next | * => digits(n / base, base, a, b, place * 10, next).
+
+press(n<u64>, key<button>, cap<bool>) => <u64> := key?
+  | :linear((m, a)), cap ∧ m > 9999 => n
+  | :linear((m, a)) => n * m + a
+  | :divide(d) => n / d
+  | :digits((base, a, b)) => digits(n, base, a, b, 1, 0)
+  | :append(s) => decimal(n<string> + s, cap)
+  | :replace((a, b)) => decimal(replace(n<string>, a, b), cap).
+
+buttons := [parse(b[2..=(b_length - 1)]) | b <- split(replace(@input/text, "][", "] ["))]
+
+reach(seen<{u64}>, frontier<{u64}>, capped<bool>, presses<u64>) => total<u128> :=
+  fresh := {m | b <- buttons, n <- frontier, m := press(n, b, capped), m != n, ¬capped ∨ (m ∈ <display>)} ∖ seen
+  all := seen ∪ fresh
+  total := (fresh_size == 0 ∨ (capped ∧ all_size == 10000) ∨ (¬capped ∧ presses == 2))?
+  | true => sum(all<[u128]>)
+  | false => reach(all, fresh, capped, presses + 1).
+
+start<{u64}> := [0u64]
+@output/line <- (reach(start, start, false, 0))<string>
+@output/line <- (reach(start, start, true, 0))<string>

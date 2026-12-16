@@ -1,0 +1,61 @@
+# Twelve short Mech solutions
+
+Each entry reads stdin and prints both answers, or one answer on Day 12.
+Together they use **424 nonblank lines**, down from 968 in the December 15 audit. The median went from 42 to 39. These are new program choices for comparison. The Reddit submission survey and its original timings are unchanged.
+
+The count includes imports, constraints, comments, headings and all other nonblank lines. The [build check](check.py) rejects local dependencies for every short entry. The Mech standard library is excluded. Day 9 deserves special mention. The previous 30-line entry used 153 lines of grid code and 80 lines of circuit search in two local files. The new 40-line program includes its search and backtracking.
+
+## Latest comparison with independent submissions
+
+The [December 16 report](paired/README.md) links each current source, the compiler patch, all three runs and their verification steps. All twelve programs had lower launch and resident medians than the fastest retained peer in each window on the timed inputs. **Five of 24 comparisons remain statistically unresolved.** The current code uses the [v0.4 compiler patch](paired/compiler.patch), including infix word operations and population count.
+
+## Earlier comparison with longer Mech programs
+
+The December 15 table below preserves the original paired comparison. Links point to the measured sources. Later improvements on Days 3, 5, 9 and 12 are recorded separately in the [latest report](paired/README.md).
+
+Click a day for its Mech source. Times are medians in milliseconds. Each arrow goes from the audited source to the shorter self-contained selection, measured again together. One number means the same program serves both columns. The last column divides the short resident median by the audited resident median. A larger ratio means the short program took longer.
+
+| Day | Nonblank lines | Launch to exit (ms) | Resident (ms) | Resident ratio |
+|---:|---:|---:|---:|---:|
+| [1](../day-01/fast.mec) | 26 | 2.4516 | 0.0299 | same source |
+| [2](../day-02/both.mec) | 25 | 2.4114 | 0.0233 | same source |
+| [3](results/sources/day-03/short.mec) | 83 → 40 | 2.8218 → 2.9550 | 0.3779 → 0.5096 | 1.35× |
+| [4](../day-04/short.mec) | 95 → 40 | 2.5783 → 2.5753 | 0.1863 → 0.2040 | 1.09× |
+| [5](results/sources/day-05/short.mec) | 223 → 40 | 2.5702 → 3.3858 | 0.1613 → 0.9588 | 5.94× |
+| [6](../day-06/short.mec) | 41 → 38 | 2.5964 → 2.5856 | 0.1205 → 0.1191 | 0.99× |
+| [7](../day-07/short.mec) | 43 → 40 | 2.6676 → 2.6629 | 0.2286 → 0.2251 | 0.98× |
+| [8](../day-08/compact.mec) | 23 | 2.4180 | 0.0289 | same source |
+| [9](results/sources/day-09/short.mec) | 30 → 40 | 3.5002 → 14.7219 | 0.9994 → 12.2740 | 12.28× |
+| [10](../day-10/fast.mec) | 36 | 7.0542 | 4.6211 | same source |
+| [11](../day-11/short.mec) | 59 → 36 | 2.4801 → 2.4545 | 0.0975 → 0.0977 | 1.00× |
+| [12](results/sources/day-12/short.mec) | 284 → 40 | 3.7134 → 11.0856 | 1.2200 → 8.7576 | 7.18× |
+
+Days 6 and 11 produced byte-identical executables for both versions. The small timing differences there illustrate run-to-run variation. For Day 1 the baseline is the audit’s 26-line follow-up. The Day 9 comparison uses the original local source with SHA-256 beginning `fa3c3f6c`. The 24-line version in commit `3d44d45` is different. [Build identities and dependencies](results/plan.json) record the exact comparison.
+
+### How the earlier programs worked
+
+- **[Day 3](results/sources/day-03/short.mec#L19)** packs three rays from each cell into unsigned words. For a fixed tree and vertical displacement, each bit represents a different horizontal displacement. The [word intersection](results/sources/day-03/short.mec#L35) checks the other three corners at once. The [range step](results/sources/day-03/short.mec#L42) advances by 64, so longer sides use additional blocks. The compiler only needs ordinary integer shifts and bitwise operations for this optimization. Reading the three rays before updating the array also lets it reuse the storage.
+- **[Day 4](../day-04/short.mec)** tracks disagreements between known colors. For a line of at most eight symbols, the seven possible distances fit in seven bits. The masks 42 and 36 represent multiples of two and three. Longer lines and the joined barcode use the same period search over eight slots at a time.
+- **[Day 5](results/sources/day-05/short.mec)** parses each button once. Octal display and single-digit replacement share a radix conversion loop. Every round visits only newly reached values. The four-digit limit applies to Part 2. The [longer source](../day-05/fast.mec) has a much faster specialized queue for common buttons.
+- **[Days 6](../day-06/short.mec) and [7](../day-07/short.mec)** keep the graph traversal and the matrix solve. Day 7 multiplies the subject indicators by the coefficients directly and retains the residual checks.
+- **[Day 9](results/sources/day-09/short.mec)** keeps reciprocal directions, forces pairs, and rejects early cycles. It stacks alternative boards when a guess is necessary. The first occupied tile in row order can only connect east and south. The final walk must cover every tile. The library version avoids many repeated walks by caching path endpoints.
+- **[Day 11](../day-11/short.mec)** keeps the forward fold and the inverse count using jumps. [The longer explanation](../day-11/both.mec) derives the reflection and split rules.
+- **[Day 12](results/sources/day-12/short.mec)** represents a floor cell as six pairs of faces at unit cost. Adjacent faces share a vertex only when the openings line up. Each level keeps the shortest paths between outer doors and compresses matching offsets consistently across room types. At the root all west entrances share one vertex and all east exits another. The weights count cells visited, so the answer subtracts one for the starting cell. The program recomputes paths at each level. The [longer version](../day-12/fast.mec) can reuse paths after checking the topology. The size of the boundary graph can grow rapidly when many doors stay connected.
+
+### Verification of the earlier comparison
+
+[All 736 checks](results/checks.txt) passed on the short programs, including 68 circuit cases and 32 workshop cases. Additional [source variants](variants.py) rebuilt Day 3 using 1, 17 and 31 bits per block. Each passed the same 71 tests as the 64-bit version. For Day 12, 300 generated maps at smaller depths were expanded completely and checked by breadth-first search. They included 90 unreachable maps. [Variant results](results/variants.txt)
+
+The [earlier Day 3 source](results/sources/day-03/short.mec) uses explicit `and` and `or` calls and builds with the [recorded v0.4 snapshot](https://github.com/mech-lang/mech/tree/1a317d47ea116b64145ec6d41f3cbbd189f85188). The [first infix rewrite](paired/initial/sources/day-03/short.mec) reproduced its object and executable byte for byte. The current program uses population count and has its own measurements. The [build and replay instructions](paired/README.md#reproduction) apply to the current sources.
+
+### Timing evidence
+
+The December 15, 2026 run used one Apple M1, macOS build 26B131, Cranelift thin AOT, and the same compiler binary for all entries. Launch timing includes process creation, input, output and exit. Resident timing starts when the rest of the input is sent after the process consumes one readiness byte. It ends with the last answer byte. Both windows include pipe and scheduling costs. Each program uses one executable for both windows. The [collector](../benchmarks/post-advent/qualification/seven-days/confirmation/collect.py) checks the running image, the complete ordered stdout, empty stderr and successful exit.
+
+Each of 20 builds ran in 128 measured rounds and four warmups per window. Adjacent rounds reverse the randomized order. The [5,280 observations](results/samples.ndjson) include warmups. The [medians](results/medians.csv) exclude them. No batch adjustment is applied. The numbers describe these builds on these inputs, which also informed development. They do not establish a language ranking.
+
+Recalculate medians without puzzle inputs or binaries using Python 3.11 or newer.
+
+```sh
+python3 concise/timing.py concise/results
+```

@@ -1,0 +1,46 @@
++> text/*
++> stats/sum
++> graph/search/undirected-distances/*
++> @input := cli/stdin
++> @output := cli/stdout
+
+<paths> := <[(u64,u64,u64,u64)]:1,_>
+
+rows := [line | line <- lines(@input/text), line != ""]
+(side, floor, walls) := (rows[2]_length, rows[-1]_length, {".":1u64,"#":2u64})
+rooms := [(i, w[2][2]) | i <- 1..(1 + side + floor)..=rows_length, w := rows[i]_split]
+names<{string:u64}> := {key: i | (i,(*,key)) <- enumerate(rooms)}
+(tiles,cells) := ([names{c} | c <- join([rows[h + i] | (h,*) <- rooms, i <- 1..=side], "")], [walls{c} | c <- join([rows[h + side + i] | (h,*) <- rooms, i <- 1..=floor], "")])
+
+add(a<u64>, b<u64>) => <u64> := (a + b < infinity)? | true => a + b | * => infinity.
+apply(p<paths>, s<[u64]:1,_>, d<[u64]:1,_>, level<u64>, goal<u64>) => cost<u64> :=
+  next := [[d[p[j].4] | j <- (s[i] + 1)..=(s[i + 1] - 1)]_fold(0u64, add) | i <- 1..=(s_length - 1)]
+  cost := (level == 9)? | true => next[goal] | * => apply(p, s, next, level + 1, goal).
+
+min(a<u64>, b<u64>) => <u64> := (a < b)? | true => a | * => b.
+
+expand(level<u64>, span<u64>, prev<paths>, try<bool>) => cost<u64> :=
+  (n, grid, target) := (level == 0)? | true => (floor, cells, names{"T"}) | * => (side, tiles, names{"T"}).
+  offsets<[u64]> := {a % span | (*,a,*,*) <- prev} ∪ {b % span | (*,*,b,*) <- prev}
+  (w, rank, size) := (offsets_length, {v: i - 1 | (i,v) <- enumerate(offsets)}, n ^ 2)
+  lower := [(c, a / span * w + rank{a % span}, b / span * w + rank{b % span}, d) | (c,a,b,d) <- prev]
+  (first, width, count) := ([1 + [1 | (k,*,*,*) <- lower, k < i]_length | i <- 1..=(rooms_length + 2)], n * w, 2 * (n + 1) * n * w)
+  (prove, share) := (try ∧ level == 1 ∧ level < 9 ∧ w == 1, [((first[c + 1] - first[c])? | 1 => 6u64 | 3 => 4 | 6 => 3 | * => 7) | (c,*,*,*) <- lower])
+  seam := [(2 * wall + f % 2) * width + ((level == 9 ∧ wall < 2 ∧ f % 2 == 1)? | true => 1 | * => pos * w + p) | k <- 0..size, f <- 0u64..=3u64, p <- 1..=w,
+    (row,pos) <- [((f % 2 == 0)? | true => (k / n,k % n) | * => (k % n,k / n))], wall := (n + 1 - row - f / 2) % (n + 1)]
+  upper<paths> := [(c,i - 1,j - 1,value) | c <- 1..=rooms_length, level < 9 ∨ c == target,
+    edges := [(seam[b + r.2],seam[b + r.3],(prove? | true => t | * => r.4)) | k <- 0..size, z := grid[(c - 1) * size + k + 1],
+      b := 4 * w * k + 1, first[z] < first[z + 1], t <- first[z]..=(first[z + 1] - 1), r := lower[t]],
+    links := (prove? | true => [(a,b,1u64) | (a,b,*) <- edges] | * => edges), ports<[u64]> := {a | (a,*,*) <- links, a <= 4 * width} ∪ {b | (*,b,*) <- links, b <= 4 * width},
+    (start,*) <- enumerate(ports), start < ports_length, ¬prove ∨ start == 1, d := [v | (q,p) <- enumerate(ports), prove ∨ q == start, v <- distances(links,count,p)],
+    (x,i) <- enumerate(ports), prove ∨ x == start, f := (x - start) * count, (y,j) <- enumerate(ports), j > i, g := (y - 1) * count, h := d[f + j], h < infinity,
+    ok := (prove? | false => true | * => sum([share[k] | (a,*,k) <- edges, d[f + a] < infinity]) == 6 * ([1 | v <- 1..=count, d[f + v] < infinity]_length - 1)),
+    t <- 0..=(prove? | false => 0u64 | * => edges_length), e := ((t == 0)? | true => (i,j,0u64) | * => edges[t]),
+    ((t == 0)? | true => true | * => d[f + e.1] + d[g + e.2] == h - 1 ∨ d[f + e.2] + d[g + e.1] == h - 1), value := (prove? | false => h | *, ok => e.3 | * => infinity)]
+  (heads,goals) := ([i | (i,(*,*,*,v)) <- enumerate(upper), v == 0 ∨ v == infinity], [i | (i,(c,1u64,3u64,*)) <- enumerate(lower), c == target])
+  same := [1 | (i,r) <- enumerate(lower), i <= heads_length, u := upper[heads[i]], o := upper[1].2 % n, u.4 == 0, u.1 == r.1, u.2 == r.2 * n + o, u.3 == r.3 * n + o]
+  cost := prove? | true, goals_length == 1 ∧ same_length == lower_length ∧ heads_length == lower_length =>
+      apply(upper,[heads (upper_length + 1)],[d | (*,*,*,d) <- lower],level,goals[1]) | true => expand(level,span,prev,false)
+    | *, level == 9 ∨ upper_length == 0 => [d | (*,a,b,d) <- upper, a / width == 1, b / width == 3]_fold(infinity,min) | * => expand(level + 1,width,upper,try).
+
+@output/line <- (expand(0,1,[(1u64,a,b,1u64) | a <- 0u64..=3u64, b <- 0u64..=3u64, a < b],true)? | d, d == infinity => "unreachable" | d => (d - 1)<string>)

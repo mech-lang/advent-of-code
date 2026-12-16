@@ -1,0 +1,46 @@
++> text/*
++> graph/search/undirected-distances/*
++> @input := cli/stdin
++> @output := cli/stdout
+
+<routes> := <[(u64, u64, u64, u64)]:1,_>
+rows := [line | line <- lines(@input/text), line != ""]
+headers := [(i, w[2][2]) | (i, row) <- enumerate(rows), w := row_split, w_length == 2, w[1] == "Room"]
+names<{string:u64}> := {name: i | (i, (*, name)) <- enumerate(headers)}
+side := (rows[2])_length
+floor := (rows[2 + side])_length
+tiles := [names{c} | (h, *) <- headers, i <- 1..=side, c <- rows[h + i]]
+cells := [((c == ".")? | true => 1u64 | * => 2u64) | (h, *) <- headers, i <- 1..=floor, c <- rows[h + side + i]]
+
+seam(p<u64>, k<u64>, n<u64>, w<u64>, root<bool>) => id<u64> :=
+  face := p / w
+  (row, along) := (face % 2 == 0)? | true => (k / n, k % n) | * => (k % n, k / n).
+  wall := (n + 1 - row - face / 2) % (n + 1)
+  offset := (root ∧ wall < 2 ∧ face % 2 == 1)? | true => 0 | * => along * w + p % w.
+  id := (2 * wall + face % 2) * n * w + offset + 1.
+
+connect(links<weighted-edges>, n<u64>, width<u64>) => paths<weighted-edges> :=
+  ports := {a | (a, *, *) <- links, a <= 4 * width} ∪ {b | (*, b, *) <- links, b <= 4 * width}
+  paths := [(i - 1, j - 1, d[j]) | i <- ports, d := distances(links, 2 * (n + 1) * width, i),
+    j <- ports, i < j, d[j] < infinity].
+
+smaller(a<u64>, b<u64>) => <u64> := (a < b)? | true => a | * => b.
+
+expand(level<u64>, span<u64>, previous<routes>) => cost<u64> :=
+  (n, grid) := (level == 0)? | true => (floor, cells) | * => (side, tiles).
+  offsets<[u64]> := {a % span | (*, a, *, *) <- previous} ∪ {b % span | (*, *, b, *) <- previous}
+  ranks<{u64:u64}> := {v: i - 1 | (i, v) <- enumerate(offsets)}
+  w := offsets_length
+  lower := [(c, a / span * w + ranks{a % span}, b / span * w + ranks{b % span}, d) | (c, a, b, d) <- previous]
+  first := [1 + [1 | (k, *, *, *) <- lower, k < i]_length | i <- 1..=(headers_length + 2)]
+  upper<routes> := [(room, a, b, length) | room <- 1..=headers_length, level < 9 ∨ room == names{"T"},
+    links := [(seam(r.2, k, n, w, level == 9), seam(r.3, k, n, w, level == 9), r.4) | k <- 0..=((n ^ 2) - 1),
+      c := grid[(room - 1) * n * n + k + 1], first[c] < first[c + 1], j <- first[c]..=(first[c + 1] - 1), r := lower[j]],
+    (a, b, length) <- connect(links, n, w * n)]
+  cost := (level == 9)?
+    | true => [d | (*, a, b, d) <- upper, a / (n * w) == 1, b / (n * w) == 3]_fold(infinity, smaller)
+    | * => expand(level + 1, n * w, upper).
+
+cell<routes> := [(1u64, a, b, 1u64) | a <- 0u64..=3u64, b <- 0u64..=3u64, a < b]
+answer := expand(0, 1, cell)
+@output/line <- ((answer == infinity)? | true => "unreachable" | * => (answer - 1)<string>)

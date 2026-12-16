@@ -25,6 +25,9 @@ AUDIT = 'ee345ce63a8842a5804e9ec788443860e77d18d235f056a2fef02bda10440301'
 ORACLE = '3fcc26a6bdc6e4b251e9cf835e0db7a99bd7e1529dc9c7a0e96e159c55bfa5d7'
 BLOCKS, ROUNDS = 4, 32
 CHANGED_ROUNDS = 192
+# Canonical {case: {input, stdout}} digests exclude run IDs and measurements.
+CHANGED_FIXTURES = '6b8326fe114b69d41fef9bd784597973b443bd4c85ecad874858fc8436547aa9'
+MAZE_FIXTURES = '100d707390c870ad958916f17d058c7281a5e0954a9804f24fca675d29c0f320'
 AUDIT_SEEDS = range(69121600, 69121608)
 
 
@@ -73,6 +76,7 @@ def schedule(plan, inputs):
     pt.require(len({v['input'] for v in inputs.values()}) == len(keys), 'duplicate layout')
     pt.require(pt.seal({k: inputs[k] for k in keys if not k.startswith('new-')}) == AUDIT,
                'audit fixture or answer mismatch')
+    pt.require(pt.seal(inputs) == MAZE_FIXTURES, 'changed maze input or answer')
     for k, order in layouts(True).items():
         if isinstance(order, list):
             pt.require(inputs[k]['stdout'] == plan['cases'][AFTER]['stdout'], 'changed answer on permutation')
@@ -97,6 +101,7 @@ def with_changes(plan, digests):
         if c.get('adapter', 'lines') == 'lines':
             pt.require(changed['stdout'] == canonical['stdout'], 'inconsistent answer')
         cases[name] = dict(c, **changed)
+    pt.require(pt.seal(digests) == CHANGED_FIXTURES, 'changed alternate input or answer')
     return dict(plan, cases=cases, seed=2026121629, rounds=CHANGED_ROUNDS, revision=REVISION)
 
 

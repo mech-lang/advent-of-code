@@ -54,7 +54,10 @@ ln -s "$work/build/trial" "$work/run/original"
 
 The replay command admits a different run identifier only. It checks
 every other plan field against the original before preparing the
-perturbations. This yields fresh sample identities. Each new layout
+perturbations. Staging and reporting independently check the frozen
+input and expected output hashes for all 34 changed cases and all 50
+maze layouts, including the eight derived from the compiler revision.
+A different input or answer requires a separate study. Each new layout
 uses the locked image of the same Nim submission. A separate check
 of the Day 10 oracle is available using the auditor's independent
 single-region C++ executable. Its SHA-256 and source digest appear in

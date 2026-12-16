@@ -57,6 +57,37 @@ class FieldTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'different input'):
             with_changes(self.plan, wrong)
 
+    def test_replay_fixtures(self):
+        base = dict(self.plan, run_id='1' * 32)
+        pairs = {k: dict(input=c['input'], stdout=c['stdout']) for k,c in self.alternate['cases'].items()}
+        self.assertEqual(with_changes(base, pairs), dict(self.alternate, run_id=base['run_id']))
+        self.assertEqual(len(list(schedule(base, self.inputs))), 200)
+        cases = base['cases']
+        for field in ('input', 'stdout'):
+            for day in range(1, 13):
+                with self.subTest(day=day, field=field):
+                    wrong = deepcopy(pairs)
+                    for key, case in cases.items():
+                        if case['day'] == day:
+                            wrong[key][field] = '0' * 64
+                    with self.assertRaisesRegex(ValueError, 'alternate input or answer'):
+                        with_changes(base, wrong)
+            for key in self.inputs:
+                with self.subTest(layout=key, field=field):
+                    wrong = deepcopy(self.inputs)
+                    wrong[key][field] = '0' * 64
+                    reason = 'maze input or answer' if key.startswith('new-') else 'audit fixture'
+                    with self.assertRaisesRegex(ValueError, reason):
+                        next(schedule(base, wrong))
+        adapters = [k for k, c in cases.items() if c.get('adapter', 'lines') != 'lines']
+        self.assertEqual(len(adapters), 4)
+        for key in adapters:
+            with self.subTest(adapter=key):
+                wrong = deepcopy(pairs)
+                wrong[key]['stdout'] = '0' * 64
+                with self.assertRaisesRegex(ValueError, 'alternate input or answer'):
+                    with_changes(base, wrong)
+
     def test_missing_or_failing_preflight(self):
         rows = (HOME/'changed/preflight.ndjson').read_text().splitlines()
         self.assertEqual(len(rows), 68)

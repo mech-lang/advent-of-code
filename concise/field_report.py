@@ -14,19 +14,14 @@ from field_study import (AFTER, BLOCKS, HOME, PEER, ROUNDS, WARMUPS,
 
 FAMILY = 44 + 44 + 100
 PINS = {
-    'original': '7227c386ac02599fc3f19547fc4848a7832320f83bb75262c7357693e66a07f3',
-    'alternate-plan': 'd5734b8a6bcb372e71c3af7f751a57da09ece9c30a2b960d43016ca1127986b9',
-    'preflight': '66fad447c1420dceaead9d5c4ffb7d822a19d54c8e3e75db9fe46a8da6c7bb53',
-    'changed': '63d68fac60f56c300282f7931b71badd2962d08a406092f18cf574787b8004be',
+    'original/samples.ndjson': '7227c386ac02599fc3f19547fc4848a7832320f83bb75262c7357693e66a07f3',
+    'changed/plan.json': 'd5734b8a6bcb372e71c3af7f751a57da09ece9c30a2b960d43016ca1127986b9',
+    'changed/preflight.ndjson': '66fad447c1420dceaead9d5c4ffb7d822a19d54c8e3e75db9fe46a8da6c7bb53',
+    'changed/samples.ndjson': '63d68fac60f56c300282f7931b71badd2962d08a406092f18cf574787b8004be',
     'mazes/inputs.json': 'bb76017c746a2f110278942a3cd06d0189d2acb23ec43d27d2bbc67fb82e82e7',
     'mazes/schedule.json': '551689a9e44c206004cbe63d65b8e6ef4d7b96f8c38c3c4e90f0c83a0ff68610',
     'mazes/samples.ndjson': '6de62d76433a50a2b8a1bee63b9ca1b1bf4af76866c40cb32e079886a95cacd8',
 }
-
-
-def sealed(path, name):
-    if PINS:
-        pt.require(pt.file_digest(path) == PINS[name], 'changed ' + name)
 
 
 def quantiles(values, family):
@@ -55,17 +50,13 @@ def preflight(directory, plan):
 
 def full_days(directory, base, changed):
     plan = read(directory, 'plan.json')
-    name = 'changed' if changed else 'original'
     pin = (directory/'pin').read_text().strip()
     pt.require(pt.seal(plan) == pin, 'plan changed')
     if changed:
         digests = {k: {f: c[f] for f in ('input', 'stdout')} for k, c in plan['cases'].items()}
         pt.require(plan == with_changes(base, digests), 'another program, order or parameter')
-        sealed(directory/'plan.json', 'alternate-plan')
         preflight(directory, plan)
-        sealed(directory/'preflight.ndjson', 'preflight')
     path = directory/'samples.ndjson'
-    sealed(path, name)
     with path.open() as stream:
         measured = pt.verify_samples(plan, map(json.loads, stream), pin)
     for code, c in sorted(plan['cases'].items()):
@@ -79,8 +70,6 @@ def full_days(directory, base, changed):
 def mazes(directory, base):
     inputs = read(directory, 'inputs.json')
     tasks = read(directory, 'schedule.json')
-    for k in ('inputs.json', 'schedule.json', 'samples.ndjson'):
-        sealed(directory/k, 'mazes/' + k)
     expected = list(schedule(base, inputs))
     pt.require(list(tasks.items()) == [(k, pt.seal(p)) for k, _, p in expected], 'schedule mismatch')
     verify = protocol()['verify_samples']
@@ -147,6 +136,8 @@ def verify(root, save=False, new=False):
         base = replay_plan(root/'original')
     else:
         base = original(root/'original')
+        for path, digest in PINS.items():
+            pt.require(pt.file_digest(root/path) == digest, 'changed ' + path)
     studies = {'original': full_days(root/'original', base, False),
                'changed': full_days(root/'changed', base, True),
                'mazes': mazes(root/'mazes', base)}
@@ -167,6 +158,4 @@ if __name__ == '__main__':
     parser.add_argument('--save', action='store_true')
     parser.add_argument('--replay', action='store_true', help='process a separate run with a new run ID')
     args = parser.parse_args()
-    if args.replay:
-        PINS = {}
     verify(args.root, args.save, args.replay)

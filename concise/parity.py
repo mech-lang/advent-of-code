@@ -13,6 +13,10 @@ from timing import TOOLS, pt, stage
 
 
 RECORDED = {
+    "frontier": (
+        "b4c842e7cadcd39e1439b98e8fd588ccf9e6c3c23efe4ff8ada7ed56091188b9",
+        "439ad8b58884d8c4307c10cd4078fd858a70e49bd99aec5957c9876f00f48c79",
+    ),
     "graph": (
         "a0d4ef39dd0461af52488e645adc16dab10513027337aae9e1d477ebbe7a4ab7",
         "f17ffb3dde60f95714bdfcd85f495ad828a8be29c2ba68e4090ca99c2ed6611b",
@@ -104,9 +108,9 @@ def report(path, blocks=False):
         pt.require(name == path.resolve().name, "unrecognized recorded plan")
     if name is not None:
         pt.require(RECORDED[name][1] == pt.file_digest(path / "samples.ndjson"), "changed sample stream")
-        if name != "graph":
+        if name not in ("graph", "frontier"):
             verify_archive(path, "paired/" + name, plan["cases"])
-    if name is None or name == "graph":
+    if name is None or name in ("graph", "frontier"):
         verify_replay(path, plan)
     peers = retained()
     for name, file in TOOLS.items():

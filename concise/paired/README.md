@@ -1,5 +1,9 @@
 # Short Mech programs against individual submissions
 
+## Shared-frontier replay
+
+The Mech median was lower than every retained peer in 24/24 windows. **24/24 cleared the simultaneous interval test** against all competitors for their day. Grouping adjacent reversed rounds gave 24/24. This is one run on the original inputs. Previous runs had unresolved margins. The [full 2,048-round report](frontier/README.md) includes all 24 windows, all [44 peer comparisons](frontier/comparisons.csv) and the [interrupted attempt](frontier/interruption.md). The [additional Day 10 layouts](../frontier/README.md) are separate from this count.
+
 ## Graph search replay
 
 On December 16, 2026, a new 128-round comparison of all 12 days used a fresh randomized order and the [revised graph search](../order/README.md). Only the Day 10 executable changed. The Mech median was lower than the fastest retained individual median in all 24 windows on the original inputs. **18 of 24 windows showed a clear lead against every peer.** Grouping adjacent reversed rounds by their geometric mean gave 19, moving Day 6 after startup from unresolved to clear. Treat the small margins as uncertain.
@@ -117,16 +121,19 @@ Each plan fixes four warmups per window, then randomized paired rounds with adja
 
 ## Reproduction
 
-From the Advent checkout, Python 3.11 or later can check all four full runs offline. The original tool version was Python 3.14.6. These checks verify the retained timing, source and log bytes. For the original archives, the verifier also checks executable hashes in the eight groups that recorded them. Five older groups provide only pass summaries. Rebuild and run the answer tests to check correctness independently. New runs bind the log and every executable hash to their timing plan. A binding establishes consistency with the recorded plan and cannot certify the original execution environment.
+From the Advent checkout, Python 3.11 or later can check all five full runs offline. The original tool version was Python 3.14.6. These checks verify the retained timing, source and log bytes. For the original archives, the verifier also checks executable hashes in the eight groups that recorded them. Five older groups provide only pass summaries. Rebuild and run the answer tests to check correctness independently. New runs bind the log and every executable hash to their timing plan. A binding establishes consistency with the recorded plan and cannot certify the original execution environment.
 
 ```sh
 python3 -B concise/parity.py concise/paired/second | cmp - concise/paired/second/comparisons.csv
 python3 -B concise/parity.py concise/paired/graph --blocks | cmp - concise/paired/graph/comparisons.csv
+python3 -B concise/parity.py concise/paired/frontier --blocks | cmp - concise/paired/frontier/comparisons.csv
 python3 -B concise/audit_pairs.py | cmp - concise/paired/validation.txt
 python3 -B concise/order_study.py | cmp - concise/order/comparisons.csv
 ```
 
-For the graph search replay use the [revised build instructions](../order/README.md#reproduction), then use the all-day timing commands below with `--seed 2026121611` on the staging command and `--blocks` on the report command. A fresh run receives a distinct identifier.
+For the shared-frontier run, follow the [2,048-round instructions](frontier/README.md#reproduction).
+
+For the earlier graph search replay use the [revised build instructions](../order/README.md#reproduction), then use the all-day timing commands below with `--seed 2026121611` on the staging command and `--blocks` on the report command. A fresh run receives a distinct identifier.
 
 For the original build, set `MECH_SOURCE` to a clean checkout of [3885b39b](https://github.com/mech-lang/mech/tree/3885b39bffdfe2a7afb8cb3dc32988e45916147b) with the Rust toolchain and locked dependencies available. This commit already includes the patch. The recorded compiler SHA-256 is `f3ba89977b7cc82eecdd45472488aa8dcf1385fdd8b779fa4f82daafec13ea7d`. Paths, toolchain and host details may change the bytes of a fresh build. The plan records each linked host and object hash separately.
 

@@ -73,6 +73,9 @@ def stage(folder, inputs):
 
 
 def report(folder):
+    if folder.resolve() == HERE:
+        checksum = '8ba9f19cac823aa453dcbd20080106eeceaa6594a61f340c248bd9a22b257d0d'
+        pt.require(pt.file_digest(folder / 'samples.ndjson') == checksum, 'changed replay sample stream')
     pins = json.loads((folder / 'schedule.json').read_bytes())
     pt.require(list(pins.items()) == list(manifest().items()), 'different schedule')
     with TemporaryDirectory() as tmp:
@@ -104,7 +107,10 @@ def report(folder):
         writer.writerow([layout, w, median(a), median(b), median(a) / median(b),
                          *pt.interval(ratios, FAMILY), *pt.interval(mirrored, FAMILY),
                          *pt.interval(blocks[layout, w], FAMILY)])
-    return buf.getvalue()
+    table = buf.getvalue()
+    if folder.resolve() == HERE:
+        pt.require((folder / 'comparisons.csv').read_text() == table, 'changed replay summary')
+    return table
 
 
 if __name__ == '__main__':

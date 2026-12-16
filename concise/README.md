@@ -7,7 +7,9 @@ The [source inventory](footprint.csv) includes imports, constraints, comments an
 
 ## Performance on the measured programs
 
-The [new all-day replay](paired/README.md#graph-search-replay) found lower Mech medians in both windows on the original inputs. **18 of 24 comparisons were clear** against all retained peers. The [Day 10 study](order/README.md) shows why performance on one input needs qualification. Revised Mech led Nim on all 18 arrangements of the original rooms. Nim led on all four sets of new rooms. The historical Reddit survey and its original timings are unchanged.
+The Mech median was lower than every retained peer in 24/24 windows. **24/24 cleared the simultaneous interval test** against all competitors for their day. Grouping adjacent reversed rounds gave 24/24. This is one run on the original inputs. Previous runs had unresolved margins. See the [2,048-round all-day report](paired/frontier/README.md) and the [52-window Day 10 challenge](frontier/README.md). The sources were tuned on known inputs. The results compare these programs and builds on one Apple M1.
+
+The [earlier all-day replay](paired/README.md#graph-search-replay) found lower Mech medians in both windows on the original inputs. **18 of 24 comparisons were clear** against all retained peers. The [Day 10 study](order/README.md) shows why performance on one input needs qualification. In that earlier build Mech led Nim on all 18 arrangements of the original rooms. Nim led on all four sets of new rooms, which prompted the [shared queue and revised pair selection](frontier/README.md#where-the-speedup-came-from). The new build cleared 51/52 comparisons in the first study. A [blocked confirmation](frontier/replay/README.md) on all eight generated sets cleared 16/16 with the same binaries. The historical Reddit survey and its timings are unchanged.
 
 ## Earlier comparison with longer Mech programs
 

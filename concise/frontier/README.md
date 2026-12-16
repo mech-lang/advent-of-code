@@ -1,6 +1,8 @@
 # Day 10 against Nim on 26 layouts
 
-Mech had a lower median in both timing windows on all 26 layouts. **51 of the 52 simultaneous intervals excluded parity.** On the last of the four development sets, the upper bound after startup reached 1.0003×. Grouping mirrored rounds brought that endpoint below one. The primary result remains unresolved.
+Mech had a lower median in both timing windows on all 26 layouts. **51 of the 52 simultaneous intervals excluded parity.** On the last of the four development sets, the upper bound after startup reached 1.0003×. Grouping mirrored rounds brought that endpoint below one. The primary result for that run remains unresolved.
+
+In the separate [blocked confirmation](replay/README.md), the same binaries cleared 8/8 windows on the four development inputs and 8/8 on the other four. On seed 2026121605 after startup the ratio of medians was 0.9721× with a paired upper bound of 0.9852×. The results below describe the first run.
 
 | Inputs | Lower Mech median | Upper bound below 1 | Grouped upper bound below 1 |
 |---|---:|---:|---:|
@@ -9,6 +11,8 @@ Mech had a lower median in both timing windows on all 26 layouts. **51 of the 52
 | Four additional sets held out from optimization | 8/8 | 8/8 | 8/8 |
 
 Each of the first 18 inputs uses the same rooms. They test sensitivity to order. The eight generated inputs each replace all 12 rooms in region two and keep the other four regions intact. All eight use randomized Kruskal trees on a 3 × 3 lattice. The second four seeds were set aside when tuning the search. After generating those inputs, a separate interpreter stress test prompted a memory allocation cap for products with many small factors. It leaves the allocation on these 12-factor, 17-vertex inputs unchanged. The final executable was frozen before timing any of the four held-out sets. These checks cover one generator family.
+
+The [12-day results](../paired/frontier/README.md) measure the original inputs separately. Day 10 uses the same binary in both studies.
 
 ## Where the speedup came from
 
@@ -59,7 +63,7 @@ The [generator](../permutations.py) and [independent solver](../../benchmarks/po
 
 We used the two-sided 95% sign interval with Bonferroni adjustment over the 52 comparisons in this study. The grouped sensitivity analysis takes the geometric mean of the two ratios in each pair of mirrored rounds first. Shared machine load, dependence between rounds and tuning can all affect these results. Each interval describes these measurements on this machine. It cannot establish a universal ranking.
 
-The [suite log](checks.txt) covers 736 checks. The [pair-selection probe](anchors.txt) checked all 54 permutations on separate test graphs. The public CLI regression test exercises the thin binary and interpreter, including products that cross the bit-field width boundary. The two large interpreter cases use a 20-second turn timeout with the original output limit. The test harness still has a 30-second process timeout. Neither test program supplies a measured executable.
+The [suite log](checks.txt) covers 736 checks. The [pair-selection probe](anchors.txt) checked all 54 permutations on separate test graphs. A [separate exhaustive check](../graph_cases.py) generated 80 reversible automata products and repeated each in reverse factor order. The [160 cases](graph_cases.txt) include 24 unreachable outcomes. Both the production library and a test copy starting with a single queue entry agreed with breadth-first search. The public CLI regression test exercises the thin binary and interpreter, including products that cross the bit-field width boundary. The two large interpreter cases use a 20-second turn timeout with the original output limit. The test harness still has a 30-second process timeout. Neither test program supplies a measured executable.
 
 From the Advent checkout, verify the saved runs offline with Python 3.11 or later.
 
@@ -78,6 +82,7 @@ work=$(mktemp -d /private/tmp/mech-frontier.XXXXXX)
 python3 -B concise/check.py --mech "$MECH" --workspace "$MECH_SOURCE" --work "$work/build"
 python3 -B concise/check_anchors.py --mech "$MECH" --workspace "$MECH_SOURCE" --squared
 python3 -B day-10/verify-compact.py "$work/build/10-short/solver"
+python3 -B concise/graph_cases.py --mech "$MECH" --workspace "$MECH_SOURCE" | cmp - concise/frontier/graph_cases.txt
 ```
 
 Fresh timings need the private input and retained binaries in the [original second trial](../paired/second/plan.json) under `PUBLISHED_TRIAL`. The verifier requires the exact original peer and collector. The private inputs and third-party code are excluded from this repository.

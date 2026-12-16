@@ -22,13 +22,13 @@ def expect_failure(label, callback):
 
 def audit():
     paired = ROOT / "concise/paired"
-    sequence = ("initial", "first", "second", "graph")
+    sequence = ("initial", "first", "second", "graph", "frontier")
     pt.require(set(RECORDED) == set(sequence), "missing series")
     for name in sequence:
         folder = paired / name
         text = io.StringIO()
         with contextlib.redirect_stdout(text):
-            report(folder, blocks=(name == "graph"))
+            report(folder, blocks=(name in ("graph", "frontier")))
         pt.require(text.getvalue() == (folder / "comparisons.csv").read_text(), "changed CSV")
         rows = list(csv.DictReader(io.StringIO(text.getvalue())))
         pt.require(len(rows) == 44, "missing pairs")
@@ -41,8 +41,33 @@ def audit():
                 resolved += all(float(r["high"]) < 1 for r in group)
         print(name, len(rows), "comparisons,", wins, "lower medians,", resolved, "upper bounds below 1")
 
+    full = json.loads((paired / "frontier/plan.json").read_bytes())
+    prefix = paired / "frontier/interrupted.ndjson"
+    pt.require(pt.file_digest(prefix) == "06c649d4a550ecd1d6d25f46239092b8bae433c317326389019f675ac876eb20",
+               "changed interrupted stream")
+    with prefix.open() as rows:
+        try:
+            pt.verify_samples(full, map(json.loads, rows), RECORDED["frontier"][0])
+        except ValueError as exc:
+            pt.require(str(exc).startswith("missing sample "), "unexpected prefix rejection")
+            print("rejected interrupted all-day run for missing samples")
+        else:
+            raise ValueError("accepted partial all-day run")
+    maze = json.loads((ROOT / "concise/frontier/builds.json").read_bytes())
+    pt.require(full["compiler"] == maze["compiler"] and full["checks"] == maze["checks"]
+               and len(maze["cases"]) == 12
+               and all(full["cases"][key]["build"] == case for key, case in maze["cases"].items()),
+               "wrong build cohort in the Day 10 and all-day comparison")
+
     graph = paired / "graph"
     recent = json.loads((graph / "plan.json").read_bytes())
+    changes = {k for k in set(full["cases"]) | set(recent["cases"])
+               if full["cases"].get(k) != recent["cases"].get(k)}
+    pt.require(changes == {"10-short"}, "unrelated case changed between graph replays")
+    product = maze["cases"]["10-short"]["dependencies"]["mech:std/graph/search/product"]
+    probes = (ROOT / "concise/frontier/graph_cases.txt").read_text().splitlines()
+    pt.require(probes[0] == "library " + product["sha256"], "different product library in BFS checks")
+    print("verified the shared Day 10 build and the 33 unchanged entries")
     images = {k: c["build"] for k, c in recent["cases"].items() if c["lang"] == "Mech"}
     images["04-short"]["exe"] = images["05-short"]["exe"]
     expect_failure("reassigned summary-only checks",

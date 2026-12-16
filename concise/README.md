@@ -5,7 +5,11 @@ Together they use **424 nonblank lines**, including all local dependencies. Coun
 
 The [source inventory](footprint.csv) includes imports, constraints, comments and headings. The older [Day 9 entry](results/sources/day-09/compact.mec) used 30 lines plus 153 in [grid](results/sources/day-09/library/grid.mec) and 80 in [circuit search](results/sources/day-09/circuit.mec). The current [40-line program](../day-09/short.mec) includes its search and backtracking. The [build check](check.py) rejects local dependencies in the short programs. Both counts exclude the standard library. Source size fell from 61,874 to 26,262 bytes. Of 424 current lines, 74 exceed 100 characters, including 60 on Days 5, 9 and 12.
 
-## Latest replay
+## Day 8 and Day 10 follow-up
+
+The [two-day study](focus/README.md) keeps all 12 solver objects unchanged and measures the new host on Days 8 and 10. Day 10 cleared **48/48** on each auditor panel against Nim, including the Wilson loss below, and **100/100** on the earlier layouts. The old map representation slowed down graph construction when all regions shared one index. Day 8 cleared **8/8** against C, including 8/8 with 64-round grouping. Its launch lead depended on execution order. [Checks and replay](focus/REPLAY.md)
+
+## Earlier independent replay
 
 The [independent replay](replication/README.md) reproduced the [balanced study](balanced/README.md) on the same M1 with the same images. Mech cleared all 96 daily windows against 22 retained programs under the planned rule. Grouping 64 rounds at a time left 91 wins clear in both sessions. Day 8 accounts for all five exceptions. The launch result depended on execution order on Days 1, 2, 5 and 8. Day 8 after startup also changed direction with order.
 

@@ -2,6 +2,8 @@
 
 The `2026` branch contains this year's solutions. Start future years from `main`.
 
+The [Day 8 and Day 10 follow-up](concise/focus/README.md) compares the same program objects against the retained C and Nim entries on one M1. Day 10 cleared 48/48 on each audit panel and 100/100 on the earlier 50 layouts. Day 8 cleared 8/8 against C under the balanced rule and with 64-round grouping. The launch result still changed direction with order. [Raw observations and replay instructions](concise/focus/REPLAY.md)
+
 [Short solutions for all 12 days](concise/README.md) include sources, line counts and correctness checks. The [independent replay](concise/replication/README.md) reproduced 96/96 daily wins under the planned rule against 22 retained programs on one Apple M1. With 64-round grouping, 91 wins were clear in both sessions. All five exceptions were on Day 8. Execution order mattered on Days 1, 2, 5 and 8. On Day 10, Nim won one layout after startup in both sessions.
 
 [Balanced study](concise/balanced/README.md) · [Study plan](concise/balanced/PLAN.md) · [Reading copies](concise/field/reading/README.md) · [Verify the measurements](concise/replication/README.md#verify-the-evidence)

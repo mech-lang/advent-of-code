@@ -8,6 +8,11 @@ on one Apple M1 running macOS 26B131. It does not establish a language ranking.
 
 [Study plan](PLAN.md) · [Exact build and input checks](REPLAY.md) · [Every visit](passes.csv) · [Day 10 search work](capacity.csv)
 
+The [independent replay](../replication/README.md) reproduced these decisions
+and the same Nim win. With 64-round grouping, 91 of the 96 daily wins held
+in both sessions. All five exceptions were on Day 8. The replay report
+also covers 24 new layouts and a direct test against the previous Mech build.
+
 ## What changed
 
 The [only change to the Mech tree](https://github.com/mech-lang/mech/commit/097f77d577c2b1a92e3cd14e9a028cb6c023b95a)

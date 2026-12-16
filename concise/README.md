@@ -7,9 +7,9 @@ The [source inventory](footprint.csv) includes imports, constraints, comments an
 
 ## Latest replay
 
-The [balanced replay](balanced/README.md) measured four sets with 2,048 rounds per window on each. Mech cleared 24/24 on each set against the retained programs on this M1. Launch order mattered on Days 1, 2, 5 and 8. Day 8 also lost statistical resolution under some longer block checks.
+The [independent replay](replication/README.md) reproduced the [balanced study](balanced/README.md) on the same M1 with the same images. Mech cleared all 96 daily windows against 22 retained programs under the planned rule. Grouping 64 rounds at a time left 91 wins clear in both sessions. Day 8 accounts for all five exceptions. The launch result depended on execution order on Days 1, 2, 5 and 8. Day 8 after startup also changed direction with order.
 
-[Day 10](balanced/README.md#day-10-against-p88hs-nim-submission) cleared 100/100 on the earlier layouts against Nim and 47/48 on the auditor’s additional layouts. The new [general search library](https://github.com/mech-lang/mech/commit/097f77d577c2b1a92e3cd14e9a028cb6c023b95a) preserves pending states instead of restarting when the two-tree queue fills. Only the Day 10 image changed. [Raw records and reproduction](balanced/REPLAY.md)
+[Day 10](replication/README.md#where-the-graph-library-helped) cleared 100/100 on the earlier layouts and 47/48 on the first auditor layouts against Nim in each run. Nim won the same Wilson layout after startup. A separate set of 24 new layouts gave Mech 48/48. The [graph library revision](https://github.com/mech-lang/mech/commit/097f77d577c2b1a92e3cd14e9a028cb6c023b95a) preserves pending states when the two-tree queue fills. Only the Day 10 image changed from the field study. [Raw records and verification](replication/README.md#verify-the-evidence)
 
 ## Previous field study
 

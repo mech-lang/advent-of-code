@@ -47,15 +47,21 @@ def layout(side, rng, method):
 
 
 def extensions(source):
+    shapes = [(len(region.splitlines()) // 2, region.count(b'@'))
+              for region in source.rstrip(b'\n').split(b'\n\n')]
+    yield from layouts(shapes, f'advent-review-v2/{AUDITED}')
+
+
+def layouts(shapes, prefix):
+    """Regenerate an audit panel from its grid sizes, robot counts and seed rule."""
     for method in ('wilson', 'kruskal', 'dfs'):
         for i in range(8):
-            label = f'advent-review-v2/{AUDITED}/{method}/{i}'
+            label = f'{prefix}/{method}/{i}'
             seed = int.from_bytes(sha256(label.encode()).digest()[:8], 'big')
             regions = []
-            for j, block in enumerate(source.rstrip(b'\n').split(b'\n\n'), 1):
+            for j, (side, count) in enumerate(shapes, 1):
                 rng = Random(seed if j == 2 else seed*100+j)
-                side = len(block.splitlines()) // 2
-                rooms = [layout(side, rng, method) for _ in range(block.count(b'@'))]
+                rooms = [layout(side, rng, method) for _ in range(count)]
                 wall = '#' * (2*side*len(rooms)+1)
                 rows = ['#'+'#'.join(line)+'#' for line in zip(*rooms, strict=True)]
                 regions.append('\n'.join([wall, *rows, wall]))

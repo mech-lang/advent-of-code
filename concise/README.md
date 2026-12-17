@@ -5,7 +5,11 @@ Together they use **424 nonblank lines**, including all local dependencies. Coun
 
 The [source inventory](footprint.csv) includes imports, constraints, comments and headings. The older [Day 9 entry](results/sources/day-09/compact.mec) used 30 lines plus 153 in [grid](results/sources/day-09/library/grid.mec) and 80 in [circuit search](results/sources/day-09/circuit.mec). The current [40-line program](../day-09/short.mec) includes its search and backtracking. The [build check](check.py) rejects local dependencies in the short programs. Both counts exclude the standard library. Source size fell from 61,874 to 26,262 bytes. Of 424 current lines, 74 exceed 100 characters, including 60 on Days 5, 9 and 12.
 
-## Day 8 by launch order
+## Day 8 timing windows
+
+In the [matched timing study](windows/README.md), Mech won **4/8** launch comparisons under the original schedule and **8/8** when launches ran together. Both host revisions showed that split. Identical C copies differed by about 60 µs in the original schedule, more than the 17–21 µs Mech deficit when C went first. The revised host won **8/8** resident comparisons under each schedule.
+
+## Earlier Day 8 launch order study
 
 In the [matched replay against ednl's C submission](launch/README.md), the program that ran first was faster on all four inputs. The new Mech executable is 16% smaller. The host change did not produce a statistically clear speedup over its predecessor. [Separate controls](launch/joint/summary.csv) show that even identical copies can be sensitive to launch position.
 

@@ -5,6 +5,10 @@ Together they use **424 nonblank lines**, including all local dependencies. Coun
 
 The [source inventory](footprint.csv) includes imports, constraints, comments and headings. The older [Day 9 entry](results/sources/day-09/compact.mec) used 30 lines plus 153 in [grid](results/sources/day-09/library/grid.mec) and 80 in [circuit search](results/sources/day-09/circuit.mec). The current [40-line program](../day-09/short.mec) includes its search and backtracking. The [build check](check.py) rejects local dependencies in the short programs. Both counts exclude the standard library. Source size fell from 61,874 to 26,262 bytes. Of 424 current lines, 74 exceed 100 characters, including 60 on Days 5, 9 and 12.
 
+## Day 8 by launch order
+
+In the [matched replay against ednl's C submission](launch/README.md), the program that ran first was faster on all four inputs. The new Mech executable is 16% smaller. The host change did not produce a statistically clear speedup over its predecessor. [Separate controls](launch/joint/summary.csv) show that even identical copies can be sensitive to launch position.
+
 ## Day 8 and Day 10 follow-up
 
 The [two-day study](focus/README.md) keeps all 12 solver objects unchanged and measures the new host on Days 8 and 10. Day 10 cleared **48/48** on each auditor panel against Nim, including the Wilson loss below, and **100/100** on the earlier layouts. The old map representation slowed down graph construction when all regions shared one index. Day 8 cleared **8/8** against C, including 8/8 with 64-round grouping. Its launch lead depended on execution order. [Checks and replay](focus/REPLAY.md)

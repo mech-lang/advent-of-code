@@ -5,6 +5,9 @@ from io import BytesIO
 from itertools import islice
 import json
 import unittest
+from pathlib import Path
+from shutil import copyfile
+from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 from launch_report import visit
@@ -17,6 +20,43 @@ class WindowControls(unittest.TestCase):
     def setUpClass(cls):
         cls.visits = plans(ARCHIVE)
         cls.runners = schedules()
+
+    def test_archive_copy_is_not_a_fresh_replay(self):
+        from window_report import report
+        with TemporaryDirectory() as tmp:
+            replay = Path(tmp)
+            copyfile(ARCHIVE/'run_id', replay/'run_id')
+            for save in (True, False):
+                with self.subTest(save=save):
+                    with self.assertRaisesRegex(ValueError, 'reused published run ID'):
+                        report(replay, save)
+        with self.assertRaisesRegex(ValueError, 'separate replay folder'):
+            report(ARCHIVE/'copy', True)
+
+    def test_collection_rejects_publication_id_and_path_aliases(self):
+        from window_study import separate_folder
+        with TemporaryDirectory() as tmp:
+            replay = Path(tmp)
+            copyfile(ARCHIVE/'run_id', replay/'run_id')
+            with self.assertRaisesRegex(ValueError, 'reused published run ID'):
+                plans(replay)
+            alias = replay/'alias'
+            alias.symlink_to(ARCHIVE, target_is_directory=True)
+            for path in (ARCHIVE, alias, alias/'child'):
+                with self.assertRaisesRegex(ValueError, 'separate replay folder'):
+                    separate_folder(path)
+
+    def test_relabelling_preflight_does_not_make_a_replay(self):
+        from launch_report import check_preflight
+        with TemporaryDirectory() as tmp:
+            replay = Path(tmp)
+            for name in ('checks.txt', 'builds.json'):
+                copyfile(ARCHIVE/name, replay/name)
+            (replay/'run_id').write_text('e'*32 + '\n')
+            _, plan = plans(replay)[0]
+            with (ARCHIVE/'preflight.ndjson').open('rb') as preflight:
+                with self.assertRaisesRegex(ValueError, 'unexpected preflight'):
+                    check_preflight(preflight, plan, pt.seal(plan))
 
     def test_original_schedule_and_counterbalance(self):
         legacy = previous.plans(previous.ARCHIVE)

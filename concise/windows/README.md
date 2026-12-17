@@ -1,6 +1,6 @@
 # Day 8 timing windows and launch order
 
-**Mech won 4 of 8 launch comparisons under the original schedule. C won the four where C went first.** Grouping launches together put Mech ahead on 8 of 8, including all four C-first comparisons. The previous build did just as well under that schedule. The host changes alone have no statistically clear speed advantage in this test.
+**Mech won 4 of 8 launch comparisons under the original schedule. C won the four where C went first. The observed mixed-schedule difference with C first was 17–21 µs across these four inputs.** Grouping launches together put Mech ahead on 8 of 8, including all four C-first comparisons. The previous build did just as well under that schedule. The host changes alone have no statistically clear speed advantage in this test.
 
 The [plan](https://github.com/mech-lang/advent-of-code/blob/6200257e3574da75511bdbbb5a19e7eb3b81f05f/concise/windows/PLAN.md) fixed the original schedule as the primary test. Both schedules ran in the same session on an Apple M1 with macOS build 26B131. This is a comparison of [one Mech source](../../day-08/compact.mec) and ednl's retained C implementation on four previously studied inputs. The study gives no general language ranking.
 

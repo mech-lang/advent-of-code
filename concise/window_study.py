@@ -8,6 +8,7 @@ import launch_study as previous
 from launch_study import KEY, PEER, ROOT, pt, read
 
 ARCHIVE = ROOT / 'concise/windows'
+PUBLISHED_ID = 'fb10f639f2371af5be696066ea553d4e'
 REVISION = '2b73aed8c4cba55a3af56f956302f53f8154f8b1'
 BUILD = '0fbc4e6ed30a453204f5f8538afe111bfecd38f1173ddbf1c0455efe45788fb7'
 SCHEDULE = "f1fcf6b602c82910f293199856d354e2b90cebdc7b11cba7818f055819b5dc22"
@@ -31,7 +32,23 @@ def protocol(plan):
     return previous.script(8) + (GROUP_WINDOWS if plan['mode'] == 'grouped' else b'')
 
 
+def separate_folder(root, archive=ARCHIVE):
+    pt.require(not root.resolve().is_relative_to(archive.resolve()), 'separate replay folder required')
+
+
+def run_id(root):
+    if root != ARCHIVE:
+        separate_folder(root)
+    nonce = (root/'run_id').read_text().strip()
+    if root == ARCHIVE:
+        pt.require(nonce == PUBLISHED_ID, 'changed publication ID')
+    else:
+        pt.require(nonce != PUBLISHED_ID, 'reused published run ID')
+    return nonce
+
+
 def make_visits(root):
+    nonce = run_id(root)
     old = previous.plans(previous.ARCHIVE)
     report = read(root, 'builds.json')
     pt.require(pt.seal(report) == BUILD, 'unexpected compiler or solver')
@@ -42,7 +59,6 @@ def make_visits(root):
         pt.require(dict(case, exe=prior['exe'],
                         prebuilt_host_sha256=prior['prebuilt_host_sha256']) == prior,
                    'changed solver, configuration, or object')
-    nonce = (root/'run_id').read_text().strip()
     pt.require(re.fullmatch('[a-f0-9]{32}', nonce) and nonce != old[0][1]['run_id'], 'invalid run ID')
     build = report['cases'][KEY]
     visits = []
@@ -86,6 +102,7 @@ if __name__ == '__main__':
     parser.add_argument('root', type=lambda p: Path(p).resolve())
     parser.add_argument('--stage', nargs=4, type=Path, metavar=('BASE_TRIAL', 'BEFORE', 'AFTER', 'INPUTS'))
     args = parser.parse_args()
+    separate_folder(args.root)
     if args.stage:
         previous.stage(args.root, *args.stage, visits=plans, protocol=protocol)
     else:

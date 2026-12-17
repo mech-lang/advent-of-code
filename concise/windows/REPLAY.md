@@ -52,4 +52,8 @@ python3 -B concise/window_study.py "$WORK/trial"
 python3 -B concise/window_report.py --replay "$WORK/trial" --save
 ```
 
+Run the reporter without `--replay` to verify the archive. Staging and collection require a separate directory, and the reporter rejects the archive and its subdirectories as replay destinations. The published run identifier is reserved. Giving a copied stream a different identifier also fails because the preflight and timing records bind the original identifier.
+
+These checks catch accidental reuse. A locally generated identifier alone cannot prove fresh execution to an outside party. For that assurance, have an independent observer issue a one-time challenge before collection and retain the resulting stream digest.
+
 The schedule digest pins the two build identities, workloads, expected answers, worker, protocols and seeds. Only the run identifier and the new measurements may vary. Staging checks every private input, expected output, solver and tool. The collector runs each visit in a read-only macOS sandbox with networking disabled. Each event requires the live process path, matching executable before and after, exact stdout, no stderr and a clean exit. Any discrepancy stops the trial. A fresh replay remains in the private directory.

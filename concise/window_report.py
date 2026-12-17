@@ -4,10 +4,11 @@ from collections import Counter, defaultdict
 from hashlib import sha256
 from pathlib import Path
 from statistics import median
+from tempfile import NamedTemporaryFile
 
 from balanced_report import csv_bytes
 from launch_report import check_preflight, limits, visit
-from window_study import ARCHIVE, CONTROLS, KEY, MODES, PEER, plans, previous, protocol, pt
+from window_study import ARCHIVE, CONTROLS, KEY, MODES, PEER, plans, previous, protocol, pt, run_id, separate_folder
 
 RAW = tuple(f'samples-{i}.ndjson' for i in range(4))
 PIN = 'ae88be89c926bc2bd3f59aaee6a104a7ebd029c9039eb95dadface4fed536bfe'
@@ -127,6 +128,7 @@ def check(root):
 
 
 def report(root, save):
+    run_id(root)  # Reject a copied publication before opening the timing stream.
     pin = seal(root)
     if root == ARCHIVE:
         pt.require(not save and pin == PIN, 'changed archive or attempt to overwrite')
@@ -136,7 +138,11 @@ def report(root, save):
         if root == ARCHIVE:
             pt.require((root/name).read_bytes() == raw, 'stale ' + name)
         elif save:
-            (root/name).write_bytes(raw)
+            # A linked CSV in a replay directory must never redirect a
+            # write into the published evidence.
+            with NamedTemporaryFile(dir=root, delete=False) as tmp:
+                tmp.write(raw)
+            Path(tmp.name).replace(root/name)
     print('Verified', pin)
     for mode in MODES:
         for arm in previous.ARMS:
@@ -149,7 +155,9 @@ def report(root, save):
 
 if __name__ == '__main__':
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument('--replay', type=lambda p: Path(p).resolve(), default=ARCHIVE)
+    parser.add_argument('--replay', type=lambda p: Path(p).resolve())
     parser.add_argument('--save', action='store_true', help='Write tables to a fresh private replay directory')
     args = parser.parse_args()
-    report(args.replay, args.save)
+    if args.replay is not None:
+        separate_folder(args.replay)
+    report(args.replay or ARCHIVE, args.save)

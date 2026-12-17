@@ -7,7 +7,7 @@ The [source inventory](footprint.csv) includes imports, constraints, comments an
 
 ## Day 8 timing windows
 
-In the [matched timing study](windows/README.md), Mech won **4/8** launch comparisons under the original schedule and **8/8** when launches ran together. Both host revisions showed that split. Identical C copies differed by about 60 µs in the original schedule, more than the 17–21 µs Mech deficit when C went first. The revised host won **8/8** resident comparisons under each schedule.
+In the [matched timing study](windows/README.md), Mech won **4/8** launch comparisons under the original schedule and **8/8** when launches ran together. Both host revisions showed that split. Identical C copies differed by about 60 µs in the original schedule, more than the observed 17–21 µs mixed-schedule difference when C went first. The revised host won **8/8** resident comparisons under each schedule.
 
 ## Earlier Day 8 launch order study
 

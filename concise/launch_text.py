@@ -8,8 +8,8 @@ from focus_text import examples
 from launch_study import KEY, plans, pt
 
 
-def check(root, before, after):
-    pins = {p['study']: p['cases'][KEY]['exe'] for _, p in plans(root)}
+def check(root, before, after, visits=plans):
+    pins = {p['study']: p['cases'][KEY]['exe'] for _, p in visits(root)}
     for name, solver in [('before', before), ('after', after)]:
         pt.require(pt.file_digest(solver) == pins[name], 'unexpected binary')
         digest = sha256()

@@ -59,7 +59,7 @@ def plans(root):
     return visits
 
 
-def stage(root, trial, before, after, inputs):
+def stage(root, trial, before, after, inputs, *, visits=plans, protocol=None):
     pt.require(root.is_relative_to('/private/tmp'), 'private scratch required')
     check_plan(trial)
     root.mkdir(mode=0o700)
@@ -70,7 +70,7 @@ def stage(root, trial, before, after, inputs):
     preflight = (ROOT/'concise/field_preflight.py').read_bytes()
     pt.require(preflight.count(b'== 34') == 1, 'unexpected preflight')
     images = {}
-    for visit, plan in plans(root):
+    for visit, plan in visits(root):
         folder = root/visit
         (folder/'input').mkdir(parents=True)
         (folder/'answers').mkdir()
@@ -82,21 +82,22 @@ def stage(root, trial, before, after, inputs):
             pt.require(pt.digest(data) == case['input'] and pt.digest(expected) == case['stdout'],
                        'changed input or expected answer')
             (folder/'answers'/key).write_bytes(expected)
-            image = case['exe']
+            # Self comparisons require distinct executable paths, too.
+            image = (case['exe'], key)
             if image in images:
                 shutil.copytree(images[image], folder/key, symlinks=True, copy_function=os.link)
-            elif key == PEER:
-                shutil.copytree(trial/key, folder/key, symlinks=True)
+            elif case['lang'] == 'C':
+                shutil.copytree(trial/PEER, folder/key, symlinks=True)
             else:
                 (folder/key).mkdir()
                 source = before if plan['study'] == 'before' else after
-                shutil.copy(source/key/'solver', folder/key/'solver')
+                shutil.copy(source/KEY/'solver', folder/key/'solver')
             images.setdefault(image, folder/key)
-            pt.require(pt.file_digest(folder/key/'solver') == image, 'image mismatch')
+            pt.require(pt.file_digest(folder/key/'solver') == case['exe'], 'image mismatch')
         for tool, sha in plan['tools'].items():
             target = folder/tool
             if tool == 'protocol.py':
-                target.write_bytes(script(8))
+                target.write_bytes(protocol(plan) if protocol else script(8))
             else:
                 shutil.copyfile(trial/tool, target)
             pt.require(pt.file_digest(target) == sha, 'tool mismatch')
@@ -105,8 +106,8 @@ def stage(root, trial, before, after, inputs):
         write(folder/'plan.json', plan)
 
 
-def collect(root):
-    visits = plans(root)
+def collect(root, *, schedule=plans):
+    visits = schedule(root)
     for phase, runner in [('preflight', 'preflight.py'), ('samples', 'collect.py')]:
         with (root/f'{phase}.ndjson').open('xb') as out:
             for visit, plan in visits:

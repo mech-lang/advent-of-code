@@ -15,7 +15,7 @@ from host_variants import VARIANTS
 from window_study import ARCHIVE as WINDOWS, KEY, PEER, plans as prior_plans, previous, pt, read, separate_folder
 
 ARCHIVE = Path(__file__).resolve().parent/'host-effects'
-PUBLIC_ID = None  # Reserved once the first archive is published.
+PUBLIC_ID = 'b4ddbd9992e851824549e53eac13605b'
 PRIMARY = 'b8e7df62f9f58a50b8e252bf786fcc74f5ffede931936126aacf3a5adcf2f976'
 BUILD = 'f30cb9397b91e2bec9a07cab009e0c22e24e2495b95cc40e3c5eea0cf7e7b029'
 SCHEDULE = '8087f3f8e21ad42c3527b4fce981aa3301411fed8caedc28a5264cda3c367fe1'

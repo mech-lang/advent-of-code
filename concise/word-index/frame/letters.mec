@@ -1,0 +1,18 @@
++> text/*
++> @input := cli/stdin
++> @output := cli/stdout
+
+a0 := @input/text
+a1 := replace(a0, "a", "A")
+a2 := replace(a1, "b", "B")
+a3 := replace(a2, "c", "C")
+a4 := replace(a3, "d", "D")
+a5 := replace(a4, "e", "E")
+a6 := replace(a5, "f", "F")
+a7 := replace(a6, "g", "G")
+a8 := replace(a7, "h", "H")
+a9 := replace(a8, "i", "I")
+a10 := replace(a9, "j", "J")
+@output/line <- a10
+size := a10_length
+@output/line <- size<string>

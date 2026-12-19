@@ -1,0 +1,9 @@
+# Does a smaller initial input buffer reduce peak memory?
+
+December 19, 2026 on the same shared Apple M1. This is a host-only development experiment. Keep the [scanned](../records/builds.json) application objects and compiler options fixed. Require the baseline link to reproduce the original executable bytes. The one-line candidate uses the existing size of an inline text slot, also the capacity of the first growable read, in every runtime that embeds an input array. The growable path still reads to EOF. No change to the word allocator, measured program or output protocol.
+
+* Check both builds on all 14 [signal programs](../records/programs.py) with 200 valid and invalid inputs and three separate descriptor faults each. Preserve any failed checks. Require all retained Advent outputs from the candidate. Use each original executable for a host kind that has no input array.
+* Use the [original 9 signal workloads](../records/measure.py) plus a single line at exactly 8,192 and 16,384 bytes, one byte either side of those limits and halfway between. Sizes in the CSV count **letters**. For single lines add one LF byte. Run four warmup and 128 measured pairs per combination, with balanced order. Use regular files and the same launch-to-exit and RSS measurements. Keep all raw data. Check that no compiler is active before timing.
+* Use sign intervals with correction over 32 comparisons. An upper endpoint below 1 establishes an improvement and a lower endpoint above 1 establishes a regression. Any clear time or RSS regression prevents promoting the reduced prefix alone. Test timing against the Mech control on Advent only after this transfer test admits the candidate. The previous [lifetime experiment](../lifetime) remains separate.
+
+The proposal was selected after observing a 16 KiB change for a 1,024-symbol input on an earlier compiler. All boundary and signal inputs here are development cases.

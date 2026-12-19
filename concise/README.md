@@ -12,6 +12,10 @@ The [latest full replay](word-index/field/README.md) gave **339 clear wins, 13 i
 [Results by day and every open comparison](word-index/field/TABLES.md) · [Changes from the startup study](word-index/field/changes.csv) · [Raw measurements](word-index/field/samples.ndjson.gz) · [Reproduction](word-index/field/REPLAY.md)
 
 Day 5 reached 32/32. Day 1 reached 30/32, including 6/8 launch and 8/8 resident comparisons against C. Day 8 rose to 10/16. Day 2 fell from 30/32 to 27/32. The other eight days kept all 240 wins. All 13 open comparisons were against C. The inputs were already known. This result covers these submissions on this M1.
+The [process profile and storage comparison](word-index/stages/README.md) show a roughly 64 KiB reduction in stack reservation for the new Day 2 executable. All eight timing intervals against the previous Mech release included parity. These comparisons leave the peer results above unchanged.
+
+**Resident timing correction.** The collector sends one untimed readiness byte, waits for consumption, then times the remaining input through the read that completes the answer. The original plan described the start as the first input byte. The same code ran on both sides.
+
 ## December 19 startup results on the M1
 
 The [startup study](word-index/startup/README.md) measured 12 Mech programs against 22 retained competitors on four inputs, in two timing windows and both launch orders. Requiring both the individual and grouped bounds to favor Mech gave **334 wins, 18 inconclusive comparisons and zero confirmed losses**. Each entry below counts comparisons against a specific C program by ednl. [All 352 comparisons](word-index/startup/by-order.csv) · [Changes since the previous host](word-index/startup/changes.csv)

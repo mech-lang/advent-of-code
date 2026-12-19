@@ -1,0 +1,7 @@
+# Host size and process launch
+
+These are local development measurements, separate from the daily and position studies. Use the same objects, compiler toolchain and link recipe as the candidate. Determine the host class by comparing the prebuilt host digests. Include every daily program using any of the small, line_small and stack host classes. Try the stock release settings and each of Cargo's s, z and 3 optimization levels across those classes. The line_small default already uses s and supplies a same-image control. Reject any build whose default relink differs from the release executable. Keep the variants separate.
+
+Use the original inputs. Collect the same number of launch-only rounds and order balancing as the linker experiment, verifying every answer. Use one family across all nonbaseline variant comparisons, including the identical control. Report all outcomes. This is a screening test among Mech builds and cannot award a win over a peer. It does not change the compiler or the scored release.
+
+Separately, estimate the time between entry to and return from main in an instrumented copy of the default host. Check outputs on every invocation. Report the clock delta on stderr only after the return time has been read. Include stdin and publication in that delta. It omits startup before main, termination after main, and the caller. Do not subtract it from an independently measured launch time or use it to adjust any score.

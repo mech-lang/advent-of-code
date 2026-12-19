@@ -5,6 +5,12 @@ Together they use **424 nonblank lines**, including all local dependencies. Coun
 
 The [source inventory](footprint.csv) includes imports, constraints, comments and headings. The older [Day 9 entry](results/sources/day-09/compact.mec) used 30 lines plus 153 in [grid](results/sources/day-09/library/grid.mec) and 80 in [circuit search](results/sources/day-09/circuit.mec). The current [40-line program](../day-09/short.mec) includes its search and backtracking. The [build check](check.py) rejects local dependencies in the short programs. Both counts exclude the standard library. Source size fell from 61,874 to 26,262 bytes. Of 424 current lines, 74 exceed 100 characters, including 60 on Days 5, 9 and 12.
 
+## December 19 M1 replay
+
+[Day 10 cleared 28/28 comparisons against Nim](coordinate-maps/WIDTH.md) across 14 width variants, plus [202/202 on the earlier 101 layouts](coordinate-maps/README.md#earlier-layouts-on-the-final-build). The general runtime changes kept all twelve sources, dependencies and generated program objects unchanged.
+
+The [new daily replay](host-replay/README.md) cleared all 96 balanced windows across 22 retained competitors. Requiring a win in both orders left 80 wins, 14 inconclusive results and two Day 1 launch losses. [Runtime costs and direct controls](host-replay/CHANGES.md) · [Verification and replay](host-replay/REPLAY.md)
+
 ## Day 8 host edits and position bias
 
 The [four-build M1 study](host-effects/README.md) reproduced the 4/8 mixed launch split with each combination of the two runtime edits. All 128 intervals for their effects included parity. For the current host, four of eight grouped launch comparisons favored Mech and cleared the prespecified 0.5% control checks. None of the mixed launch or after-startup comparisons cleared those checks. [Verification and second-machine replay](host-effects/REPLAY.md)

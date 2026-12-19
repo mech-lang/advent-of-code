@@ -1,0 +1,5 @@
+# M1 follow-up
+
+The fixed daily study uses all 12 submissions and all 22 retained peers from December 17. The original and subsequent reports remain distinct. Preserve the four declared fixture sets, answers, 32 visits of 256 mirrored rounds, four unscored warmups per visit and both timing windows. The primary comparisons are per dataset over all 44 peer/window cells. Record robustness across 64-round medians, 352 per-order cells and the same order cells grouped into 32. An unresolved interval stays unresolved. Do not pool repeats, swap in better results from a separate panel, change a solver, or change the timer.
+
+The ASCII and scheduling comparisons are separate diagnostics, with the older compiler also in the permutation. They can attribute a difference to the change in an executable but cannot replace the daily order results. The ASCII diagnostic had been collected before writing this note. For the worker scheduling comparison use 4 blocks of 64 rounds for all four datasets. Distinguish the two orders, use at least a 352-comparison correction for individual intervals, and retain every outcome. No input or timing on this machine is an independent holdout.

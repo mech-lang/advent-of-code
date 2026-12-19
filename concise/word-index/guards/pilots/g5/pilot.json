@@ -1,0 +1,806 @@
+{
+  "original": {
+    "protocol": "native-paired-v1",
+    "checks": null,
+    "compiler": null,
+    "python": "4d4c42c0ebf9bf42e9aa2c0e56843632347a1f1c22d4a9f680b4f87fb241d0e6",
+    "dyld_uuid": "c208f2eb29b03d9eba5645fd90e37b16",
+    "tools": {
+      "collect.py": "35b16872f30e136b4ec487b2616bd8a1958352eca423a91bb9c78a7649405303",
+      "protocol.py": "2354afc046010f12601c7ac7e78dc91f24302c9a584e9b722caf0f13d05ac55b",
+      "reader.c": "48d3a02e99e5fa3ab3ead4585f9b1420746c4ed6e0ba376052de0da7606278ab",
+      "meter.dylib": "74128d429f3d2ad932e32331e265f64d40bd8ec52c3113e3d7b03d78dca90cf7"
+    },
+    "seed": 6068738107610481862,
+    "warmups": 4,
+    "rounds": 1024,
+    "cases": {
+      "base": {
+        "day": 5,
+        "key": "base",
+        "profile": "standard",
+        "build": {
+          "day": 5,
+          "variant": "short",
+          "path": "day-05/short.mec",
+          "loc": 40,
+          "source": "1e4d883acb518d0468d8fbdb160dfd887a431cb3bedf273df8bc0eeeee4968cf",
+          "dependencies": {},
+          "config": "7e4cfa663a1ec0811e6872ad56d1ad2cc80c7e30d3e4bae906fa406d2df095c4",
+          "flags": [
+            "build",
+            "--backend",
+            "cranelift",
+            "--host",
+            "thin",
+            "--keep-project",
+            "--offline"
+          ],
+          "obj": "492e677b613c80618cce74a58f38bb334bb5fd490a70e4df7f7c6c0711543638",
+          "exe": "9929d8a20805c5bb1104b63f2abb70b3038a87693b63fcbe008da25aa77b41a3",
+          "backend": "cranelift",
+          "object_sha256": "492e677b613c80618cce74a58f38bb334bb5fd490a70e4df7f7c6c0711543638",
+          "prebuilt_host_sha256": "853e8864c776815a519b138b02e904469bbd1e4afaa4e83fb4fa27f890563926",
+          "profile": "standard"
+        },
+        "lang": "Mech",
+        "command": [
+          "./solver"
+        ],
+        "env": {
+          "PATH": "/usr/bin:/bin",
+          "LC_ALL": "C",
+          "HOME": ".",
+          "TMPDIR": "."
+        },
+        "backend": "native",
+        "stdin_aliases": [],
+        "exe": "9929d8a20805c5bb1104b63f2abb70b3038a87693b63fcbe008da25aa77b41a3",
+        "source": "1e4d883acb518d0468d8fbdb160dfd887a431cb3bedf273df8bc0eeeee4968cf",
+        "input": "089d5176997902e609684f12a0ea7c38fbdf10f24c0a95f61de309202b1fae92",
+        "stdout": "b23db01b12b237ed31f4eaf9311677cf93dd9a3bc4dc35edcb73403f7ac743e5"
+      },
+      "checks": {
+        "day": 5,
+        "key": "checks",
+        "profile": "standard",
+        "build": {
+          "day": 5,
+          "variant": "short",
+          "path": "day-05/short.mec",
+          "loc": 40,
+          "source": "1e4d883acb518d0468d8fbdb160dfd887a431cb3bedf273df8bc0eeeee4968cf",
+          "dependencies": {},
+          "config": "7e4cfa663a1ec0811e6872ad56d1ad2cc80c7e30d3e4bae906fa406d2df095c4",
+          "flags": [
+            "build",
+            "--backend",
+            "cranelift",
+            "--host",
+            "thin",
+            "--keep-project",
+            "--offline"
+          ],
+          "obj": "a347273fc2afd06f6d3fc91cad69ecaa4da2d95f86e063f64c915c78cad5d618",
+          "exe": "817e8eddb3203c3d60db721c57eb8042036e0edfaded62777a87de082b5eed56",
+          "backend": "cranelift",
+          "object_sha256": "a347273fc2afd06f6d3fc91cad69ecaa4da2d95f86e063f64c915c78cad5d618",
+          "prebuilt_host_sha256": "853e8864c776815a519b138b02e904469bbd1e4afaa4e83fb4fa27f890563926",
+          "profile": "standard"
+        },
+        "lang": "Mech",
+        "command": [
+          "./solver"
+        ],
+        "env": {
+          "PATH": "/usr/bin:/bin",
+          "LC_ALL": "C",
+          "HOME": ".",
+          "TMPDIR": "."
+        },
+        "backend": "native",
+        "stdin_aliases": [],
+        "exe": "817e8eddb3203c3d60db721c57eb8042036e0edfaded62777a87de082b5eed56",
+        "source": "1e4d883acb518d0468d8fbdb160dfd887a431cb3bedf273df8bc0eeeee4968cf",
+        "input": "089d5176997902e609684f12a0ea7c38fbdf10f24c0a95f61de309202b1fae92",
+        "stdout": "b23db01b12b237ed31f4eaf9311677cf93dd9a3bc4dc35edcb73403f7ac743e5"
+      },
+      "local": {
+        "day": 5,
+        "key": "local",
+        "profile": "standard",
+        "build": {
+          "day": 5,
+          "variant": "short",
+          "path": "day-05/short.mec",
+          "loc": 40,
+          "source": "1e4d883acb518d0468d8fbdb160dfd887a431cb3bedf273df8bc0eeeee4968cf",
+          "dependencies": {},
+          "config": "7e4cfa663a1ec0811e6872ad56d1ad2cc80c7e30d3e4bae906fa406d2df095c4",
+          "flags": [
+            "build",
+            "--backend",
+            "cranelift",
+            "--host",
+            "thin",
+            "--keep-project",
+            "--offline"
+          ],
+          "obj": "492e677b613c80618cce74a58f38bb334bb5fd490a70e4df7f7c6c0711543638",
+          "exe": "3506054476fd7cf25ae1091abca47dec2eba9a649aef0ed61f5c7c963db195cb",
+          "backend": "cranelift",
+          "object_sha256": "492e677b613c80618cce74a58f38bb334bb5fd490a70e4df7f7c6c0711543638",
+          "prebuilt_host_sha256": "526f09d30736cfab768eb8ac17bd5cf83f19c35b49d89585218e7123be2cc6be",
+          "profile": "standard"
+        },
+        "lang": "Mech",
+        "command": [
+          "./solver"
+        ],
+        "env": {
+          "PATH": "/usr/bin:/bin",
+          "LC_ALL": "C",
+          "HOME": ".",
+          "TMPDIR": "."
+        },
+        "backend": "native",
+        "stdin_aliases": [],
+        "exe": "3506054476fd7cf25ae1091abca47dec2eba9a649aef0ed61f5c7c963db195cb",
+        "source": "1e4d883acb518d0468d8fbdb160dfd887a431cb3bedf273df8bc0eeeee4968cf",
+        "input": "089d5176997902e609684f12a0ea7c38fbdf10f24c0a95f61de309202b1fae92",
+        "stdout": "b23db01b12b237ed31f4eaf9311677cf93dd9a3bc4dc35edcb73403f7ac743e5"
+      },
+      "pool": {
+        "day": 5,
+        "key": "pool",
+        "profile": "standard",
+        "build": {
+          "day": 5,
+          "variant": "short",
+          "path": "day-05/short.mec",
+          "loc": 40,
+          "source": "1e4d883acb518d0468d8fbdb160dfd887a431cb3bedf273df8bc0eeeee4968cf",
+          "dependencies": {},
+          "config": "7e4cfa663a1ec0811e6872ad56d1ad2cc80c7e30d3e4bae906fa406d2df095c4",
+          "flags": [
+            "build",
+            "--backend",
+            "cranelift",
+            "--host",
+            "thin",
+            "--keep-project",
+            "--offline"
+          ],
+          "obj": "a347273fc2afd06f6d3fc91cad69ecaa4da2d95f86e063f64c915c78cad5d618",
+          "exe": "28086d6c85f5496707f984ca20ecc06aae79c89ea46e606c890fe4341debf0b7",
+          "backend": "cranelift",
+          "object_sha256": "a347273fc2afd06f6d3fc91cad69ecaa4da2d95f86e063f64c915c78cad5d618",
+          "prebuilt_host_sha256": "526f09d30736cfab768eb8ac17bd5cf83f19c35b49d89585218e7123be2cc6be",
+          "profile": "standard"
+        },
+        "lang": "Mech",
+        "command": [
+          "./solver"
+        ],
+        "env": {
+          "PATH": "/usr/bin:/bin",
+          "LC_ALL": "C",
+          "HOME": ".",
+          "TMPDIR": "."
+        },
+        "backend": "native",
+        "stdin_aliases": [],
+        "exe": "28086d6c85f5496707f984ca20ecc06aae79c89ea46e606c890fe4341debf0b7",
+        "source": "1e4d883acb518d0468d8fbdb160dfd887a431cb3bedf273df8bc0eeeee4968cf",
+        "input": "089d5176997902e609684f12a0ea7c38fbdf10f24c0a95f61de309202b1fae92",
+        "stdout": "b23db01b12b237ed31f4eaf9311677cf93dd9a3bc4dc35edcb73403f7ac743e5"
+      }
+    },
+    "run_id": "afd9e9f75263ffab53eadc63b9324e53",
+    "study": "development",
+    "dataset": "original"
+  },
+  "changed": {
+    "protocol": "native-paired-v1",
+    "checks": null,
+    "compiler": null,
+    "python": "4d4c42c0ebf9bf42e9aa2c0e56843632347a1f1c22d4a9f680b4f87fb241d0e6",
+    "dyld_uuid": "c208f2eb29b03d9eba5645fd90e37b16",
+    "tools": {
+      "collect.py": "35b16872f30e136b4ec487b2616bd8a1958352eca423a91bb9c78a7649405303",
+      "protocol.py": "2354afc046010f12601c7ac7e78dc91f24302c9a584e9b722caf0f13d05ac55b",
+      "reader.c": "48d3a02e99e5fa3ab3ead4585f9b1420746c4ed6e0ba376052de0da7606278ab",
+      "meter.dylib": "74128d429f3d2ad932e32331e265f64d40bd8ec52c3113e3d7b03d78dca90cf7"
+    },
+    "seed": 1314437584566348812,
+    "warmups": 4,
+    "rounds": 1024,
+    "cases": {
+      "base": {
+        "day": 5,
+        "key": "base",
+        "profile": "standard",
+        "build": {
+          "day": 5,
+          "variant": "short",
+          "path": "day-05/short.mec",
+          "loc": 40,
+          "source": "1e4d883acb518d0468d8fbdb160dfd887a431cb3bedf273df8bc0eeeee4968cf",
+          "dependencies": {},
+          "config": "7e4cfa663a1ec0811e6872ad56d1ad2cc80c7e30d3e4bae906fa406d2df095c4",
+          "flags": [
+            "build",
+            "--backend",
+            "cranelift",
+            "--host",
+            "thin",
+            "--keep-project",
+            "--offline"
+          ],
+          "obj": "492e677b613c80618cce74a58f38bb334bb5fd490a70e4df7f7c6c0711543638",
+          "exe": "9929d8a20805c5bb1104b63f2abb70b3038a87693b63fcbe008da25aa77b41a3",
+          "backend": "cranelift",
+          "object_sha256": "492e677b613c80618cce74a58f38bb334bb5fd490a70e4df7f7c6c0711543638",
+          "prebuilt_host_sha256": "853e8864c776815a519b138b02e904469bbd1e4afaa4e83fb4fa27f890563926",
+          "profile": "standard"
+        },
+        "lang": "Mech",
+        "command": [
+          "./solver"
+        ],
+        "env": {
+          "PATH": "/usr/bin:/bin",
+          "LC_ALL": "C",
+          "HOME": ".",
+          "TMPDIR": "."
+        },
+        "backend": "native",
+        "stdin_aliases": [],
+        "exe": "9929d8a20805c5bb1104b63f2abb70b3038a87693b63fcbe008da25aa77b41a3",
+        "source": "1e4d883acb518d0468d8fbdb160dfd887a431cb3bedf273df8bc0eeeee4968cf",
+        "input": "06be77e3eb56f35817841443088ab2fba9cf30e2d5f72e02e87616596046bcb4",
+        "stdout": "6f44ed01875d53327c99e24ffff797e04b6a610cbb79f691cf04ff5c740be2e6"
+      },
+      "checks": {
+        "day": 5,
+        "key": "checks",
+        "profile": "standard",
+        "build": {
+          "day": 5,
+          "variant": "short",
+          "path": "day-05/short.mec",
+          "loc": 40,
+          "source": "1e4d883acb518d0468d8fbdb160dfd887a431cb3bedf273df8bc0eeeee4968cf",
+          "dependencies": {},
+          "config": "7e4cfa663a1ec0811e6872ad56d1ad2cc80c7e30d3e4bae906fa406d2df095c4",
+          "flags": [
+            "build",
+            "--backend",
+            "cranelift",
+            "--host",
+            "thin",
+            "--keep-project",
+            "--offline"
+          ],
+          "obj": "a347273fc2afd06f6d3fc91cad69ecaa4da2d95f86e063f64c915c78cad5d618",
+          "exe": "817e8eddb3203c3d60db721c57eb8042036e0edfaded62777a87de082b5eed56",
+          "backend": "cranelift",
+          "object_sha256": "a347273fc2afd06f6d3fc91cad69ecaa4da2d95f86e063f64c915c78cad5d618",
+          "prebuilt_host_sha256": "853e8864c776815a519b138b02e904469bbd1e4afaa4e83fb4fa27f890563926",
+          "profile": "standard"
+        },
+        "lang": "Mech",
+        "command": [
+          "./solver"
+        ],
+        "env": {
+          "PATH": "/usr/bin:/bin",
+          "LC_ALL": "C",
+          "HOME": ".",
+          "TMPDIR": "."
+        },
+        "backend": "native",
+        "stdin_aliases": [],
+        "exe": "817e8eddb3203c3d60db721c57eb8042036e0edfaded62777a87de082b5eed56",
+        "source": "1e4d883acb518d0468d8fbdb160dfd887a431cb3bedf273df8bc0eeeee4968cf",
+        "input": "06be77e3eb56f35817841443088ab2fba9cf30e2d5f72e02e87616596046bcb4",
+        "stdout": "6f44ed01875d53327c99e24ffff797e04b6a610cbb79f691cf04ff5c740be2e6"
+      },
+      "local": {
+        "day": 5,
+        "key": "local",
+        "profile": "standard",
+        "build": {
+          "day": 5,
+          "variant": "short",
+          "path": "day-05/short.mec",
+          "loc": 40,
+          "source": "1e4d883acb518d0468d8fbdb160dfd887a431cb3bedf273df8bc0eeeee4968cf",
+          "dependencies": {},
+          "config": "7e4cfa663a1ec0811e6872ad56d1ad2cc80c7e30d3e4bae906fa406d2df095c4",
+          "flags": [
+            "build",
+            "--backend",
+            "cranelift",
+            "--host",
+            "thin",
+            "--keep-project",
+            "--offline"
+          ],
+          "obj": "492e677b613c80618cce74a58f38bb334bb5fd490a70e4df7f7c6c0711543638",
+          "exe": "3506054476fd7cf25ae1091abca47dec2eba9a649aef0ed61f5c7c963db195cb",
+          "backend": "cranelift",
+          "object_sha256": "492e677b613c80618cce74a58f38bb334bb5fd490a70e4df7f7c6c0711543638",
+          "prebuilt_host_sha256": "526f09d30736cfab768eb8ac17bd5cf83f19c35b49d89585218e7123be2cc6be",
+          "profile": "standard"
+        },
+        "lang": "Mech",
+        "command": [
+          "./solver"
+        ],
+        "env": {
+          "PATH": "/usr/bin:/bin",
+          "LC_ALL": "C",
+          "HOME": ".",
+          "TMPDIR": "."
+        },
+        "backend": "native",
+        "stdin_aliases": [],
+        "exe": "3506054476fd7cf25ae1091abca47dec2eba9a649aef0ed61f5c7c963db195cb",
+        "source": "1e4d883acb518d0468d8fbdb160dfd887a431cb3bedf273df8bc0eeeee4968cf",
+        "input": "06be77e3eb56f35817841443088ab2fba9cf30e2d5f72e02e87616596046bcb4",
+        "stdout": "6f44ed01875d53327c99e24ffff797e04b6a610cbb79f691cf04ff5c740be2e6"
+      },
+      "pool": {
+        "day": 5,
+        "key": "pool",
+        "profile": "standard",
+        "build": {
+          "day": 5,
+          "variant": "short",
+          "path": "day-05/short.mec",
+          "loc": 40,
+          "source": "1e4d883acb518d0468d8fbdb160dfd887a431cb3bedf273df8bc0eeeee4968cf",
+          "dependencies": {},
+          "config": "7e4cfa663a1ec0811e6872ad56d1ad2cc80c7e30d3e4bae906fa406d2df095c4",
+          "flags": [
+            "build",
+            "--backend",
+            "cranelift",
+            "--host",
+            "thin",
+            "--keep-project",
+            "--offline"
+          ],
+          "obj": "a347273fc2afd06f6d3fc91cad69ecaa4da2d95f86e063f64c915c78cad5d618",
+          "exe": "28086d6c85f5496707f984ca20ecc06aae79c89ea46e606c890fe4341debf0b7",
+          "backend": "cranelift",
+          "object_sha256": "a347273fc2afd06f6d3fc91cad69ecaa4da2d95f86e063f64c915c78cad5d618",
+          "prebuilt_host_sha256": "526f09d30736cfab768eb8ac17bd5cf83f19c35b49d89585218e7123be2cc6be",
+          "profile": "standard"
+        },
+        "lang": "Mech",
+        "command": [
+          "./solver"
+        ],
+        "env": {
+          "PATH": "/usr/bin:/bin",
+          "LC_ALL": "C",
+          "HOME": ".",
+          "TMPDIR": "."
+        },
+        "backend": "native",
+        "stdin_aliases": [],
+        "exe": "28086d6c85f5496707f984ca20ecc06aae79c89ea46e606c890fe4341debf0b7",
+        "source": "1e4d883acb518d0468d8fbdb160dfd887a431cb3bedf273df8bc0eeeee4968cf",
+        "input": "06be77e3eb56f35817841443088ab2fba9cf30e2d5f72e02e87616596046bcb4",
+        "stdout": "6f44ed01875d53327c99e24ffff797e04b6a610cbb79f691cf04ff5c740be2e6"
+      }
+    },
+    "run_id": "afd9e9f75263ffab53eadc63b9324e53",
+    "study": "development",
+    "dataset": "changed"
+  },
+  "blind-a": {
+    "protocol": "native-paired-v1",
+    "checks": null,
+    "compiler": null,
+    "python": "4d4c42c0ebf9bf42e9aa2c0e56843632347a1f1c22d4a9f680b4f87fb241d0e6",
+    "dyld_uuid": "c208f2eb29b03d9eba5645fd90e37b16",
+    "tools": {
+      "collect.py": "35b16872f30e136b4ec487b2616bd8a1958352eca423a91bb9c78a7649405303",
+      "protocol.py": "2354afc046010f12601c7ac7e78dc91f24302c9a584e9b722caf0f13d05ac55b",
+      "reader.c": "48d3a02e99e5fa3ab3ead4585f9b1420746c4ed6e0ba376052de0da7606278ab",
+      "meter.dylib": "74128d429f3d2ad932e32331e265f64d40bd8ec52c3113e3d7b03d78dca90cf7"
+    },
+    "seed": 3058266367141610747,
+    "warmups": 4,
+    "rounds": 1024,
+    "cases": {
+      "base": {
+        "day": 5,
+        "key": "base",
+        "profile": "standard",
+        "build": {
+          "day": 5,
+          "variant": "short",
+          "path": "day-05/short.mec",
+          "loc": 40,
+          "source": "1e4d883acb518d0468d8fbdb160dfd887a431cb3bedf273df8bc0eeeee4968cf",
+          "dependencies": {},
+          "config": "7e4cfa663a1ec0811e6872ad56d1ad2cc80c7e30d3e4bae906fa406d2df095c4",
+          "flags": [
+            "build",
+            "--backend",
+            "cranelift",
+            "--host",
+            "thin",
+            "--keep-project",
+            "--offline"
+          ],
+          "obj": "492e677b613c80618cce74a58f38bb334bb5fd490a70e4df7f7c6c0711543638",
+          "exe": "9929d8a20805c5bb1104b63f2abb70b3038a87693b63fcbe008da25aa77b41a3",
+          "backend": "cranelift",
+          "object_sha256": "492e677b613c80618cce74a58f38bb334bb5fd490a70e4df7f7c6c0711543638",
+          "prebuilt_host_sha256": "853e8864c776815a519b138b02e904469bbd1e4afaa4e83fb4fa27f890563926",
+          "profile": "standard"
+        },
+        "lang": "Mech",
+        "command": [
+          "./solver"
+        ],
+        "env": {
+          "PATH": "/usr/bin:/bin",
+          "LC_ALL": "C",
+          "HOME": ".",
+          "TMPDIR": "."
+        },
+        "backend": "native",
+        "stdin_aliases": [],
+        "exe": "9929d8a20805c5bb1104b63f2abb70b3038a87693b63fcbe008da25aa77b41a3",
+        "source": "1e4d883acb518d0468d8fbdb160dfd887a431cb3bedf273df8bc0eeeee4968cf",
+        "input": "fb31ba1d90d102e3797572ed5ada701f638e71aceb0e0ae404ac3be87c5c6f64",
+        "stdout": "57ecdaf6cedcc19f01e4a0398d8405ad3eceddaa32f72e75d3079c045078b328"
+      },
+      "checks": {
+        "day": 5,
+        "key": "checks",
+        "profile": "standard",
+        "build": {
+          "day": 5,
+          "variant": "short",
+          "path": "day-05/short.mec",
+          "loc": 40,
+          "source": "1e4d883acb518d0468d8fbdb160dfd887a431cb3bedf273df8bc0eeeee4968cf",
+          "dependencies": {},
+          "config": "7e4cfa663a1ec0811e6872ad56d1ad2cc80c7e30d3e4bae906fa406d2df095c4",
+          "flags": [
+            "build",
+            "--backend",
+            "cranelift",
+            "--host",
+            "thin",
+            "--keep-project",
+            "--offline"
+          ],
+          "obj": "a347273fc2afd06f6d3fc91cad69ecaa4da2d95f86e063f64c915c78cad5d618",
+          "exe": "817e8eddb3203c3d60db721c57eb8042036e0edfaded62777a87de082b5eed56",
+          "backend": "cranelift",
+          "object_sha256": "a347273fc2afd06f6d3fc91cad69ecaa4da2d95f86e063f64c915c78cad5d618",
+          "prebuilt_host_sha256": "853e8864c776815a519b138b02e904469bbd1e4afaa4e83fb4fa27f890563926",
+          "profile": "standard"
+        },
+        "lang": "Mech",
+        "command": [
+          "./solver"
+        ],
+        "env": {
+          "PATH": "/usr/bin:/bin",
+          "LC_ALL": "C",
+          "HOME": ".",
+          "TMPDIR": "."
+        },
+        "backend": "native",
+        "stdin_aliases": [],
+        "exe": "817e8eddb3203c3d60db721c57eb8042036e0edfaded62777a87de082b5eed56",
+        "source": "1e4d883acb518d0468d8fbdb160dfd887a431cb3bedf273df8bc0eeeee4968cf",
+        "input": "fb31ba1d90d102e3797572ed5ada701f638e71aceb0e0ae404ac3be87c5c6f64",
+        "stdout": "57ecdaf6cedcc19f01e4a0398d8405ad3eceddaa32f72e75d3079c045078b328"
+      },
+      "local": {
+        "day": 5,
+        "key": "local",
+        "profile": "standard",
+        "build": {
+          "day": 5,
+          "variant": "short",
+          "path": "day-05/short.mec",
+          "loc": 40,
+          "source": "1e4d883acb518d0468d8fbdb160dfd887a431cb3bedf273df8bc0eeeee4968cf",
+          "dependencies": {},
+          "config": "7e4cfa663a1ec0811e6872ad56d1ad2cc80c7e30d3e4bae906fa406d2df095c4",
+          "flags": [
+            "build",
+            "--backend",
+            "cranelift",
+            "--host",
+            "thin",
+            "--keep-project",
+            "--offline"
+          ],
+          "obj": "492e677b613c80618cce74a58f38bb334bb5fd490a70e4df7f7c6c0711543638",
+          "exe": "3506054476fd7cf25ae1091abca47dec2eba9a649aef0ed61f5c7c963db195cb",
+          "backend": "cranelift",
+          "object_sha256": "492e677b613c80618cce74a58f38bb334bb5fd490a70e4df7f7c6c0711543638",
+          "prebuilt_host_sha256": "526f09d30736cfab768eb8ac17bd5cf83f19c35b49d89585218e7123be2cc6be",
+          "profile": "standard"
+        },
+        "lang": "Mech",
+        "command": [
+          "./solver"
+        ],
+        "env": {
+          "PATH": "/usr/bin:/bin",
+          "LC_ALL": "C",
+          "HOME": ".",
+          "TMPDIR": "."
+        },
+        "backend": "native",
+        "stdin_aliases": [],
+        "exe": "3506054476fd7cf25ae1091abca47dec2eba9a649aef0ed61f5c7c963db195cb",
+        "source": "1e4d883acb518d0468d8fbdb160dfd887a431cb3bedf273df8bc0eeeee4968cf",
+        "input": "fb31ba1d90d102e3797572ed5ada701f638e71aceb0e0ae404ac3be87c5c6f64",
+        "stdout": "57ecdaf6cedcc19f01e4a0398d8405ad3eceddaa32f72e75d3079c045078b328"
+      },
+      "pool": {
+        "day": 5,
+        "key": "pool",
+        "profile": "standard",
+        "build": {
+          "day": 5,
+          "variant": "short",
+          "path": "day-05/short.mec",
+          "loc": 40,
+          "source": "1e4d883acb518d0468d8fbdb160dfd887a431cb3bedf273df8bc0eeeee4968cf",
+          "dependencies": {},
+          "config": "7e4cfa663a1ec0811e6872ad56d1ad2cc80c7e30d3e4bae906fa406d2df095c4",
+          "flags": [
+            "build",
+            "--backend",
+            "cranelift",
+            "--host",
+            "thin",
+            "--keep-project",
+            "--offline"
+          ],
+          "obj": "a347273fc2afd06f6d3fc91cad69ecaa4da2d95f86e063f64c915c78cad5d618",
+          "exe": "28086d6c85f5496707f984ca20ecc06aae79c89ea46e606c890fe4341debf0b7",
+          "backend": "cranelift",
+          "object_sha256": "a347273fc2afd06f6d3fc91cad69ecaa4da2d95f86e063f64c915c78cad5d618",
+          "prebuilt_host_sha256": "526f09d30736cfab768eb8ac17bd5cf83f19c35b49d89585218e7123be2cc6be",
+          "profile": "standard"
+        },
+        "lang": "Mech",
+        "command": [
+          "./solver"
+        ],
+        "env": {
+          "PATH": "/usr/bin:/bin",
+          "LC_ALL": "C",
+          "HOME": ".",
+          "TMPDIR": "."
+        },
+        "backend": "native",
+        "stdin_aliases": [],
+        "exe": "28086d6c85f5496707f984ca20ecc06aae79c89ea46e606c890fe4341debf0b7",
+        "source": "1e4d883acb518d0468d8fbdb160dfd887a431cb3bedf273df8bc0eeeee4968cf",
+        "input": "fb31ba1d90d102e3797572ed5ada701f638e71aceb0e0ae404ac3be87c5c6f64",
+        "stdout": "57ecdaf6cedcc19f01e4a0398d8405ad3eceddaa32f72e75d3079c045078b328"
+      }
+    },
+    "run_id": "afd9e9f75263ffab53eadc63b9324e53",
+    "study": "development",
+    "dataset": "blind-a"
+  },
+  "blind-b": {
+    "protocol": "native-paired-v1",
+    "checks": null,
+    "compiler": null,
+    "python": "4d4c42c0ebf9bf42e9aa2c0e56843632347a1f1c22d4a9f680b4f87fb241d0e6",
+    "dyld_uuid": "c208f2eb29b03d9eba5645fd90e37b16",
+    "tools": {
+      "collect.py": "35b16872f30e136b4ec487b2616bd8a1958352eca423a91bb9c78a7649405303",
+      "protocol.py": "2354afc046010f12601c7ac7e78dc91f24302c9a584e9b722caf0f13d05ac55b",
+      "reader.c": "48d3a02e99e5fa3ab3ead4585f9b1420746c4ed6e0ba376052de0da7606278ab",
+      "meter.dylib": "74128d429f3d2ad932e32331e265f64d40bd8ec52c3113e3d7b03d78dca90cf7"
+    },
+    "seed": 4975144812124455896,
+    "warmups": 4,
+    "rounds": 1024,
+    "cases": {
+      "base": {
+        "day": 5,
+        "key": "base",
+        "profile": "standard",
+        "build": {
+          "day": 5,
+          "variant": "short",
+          "path": "day-05/short.mec",
+          "loc": 40,
+          "source": "1e4d883acb518d0468d8fbdb160dfd887a431cb3bedf273df8bc0eeeee4968cf",
+          "dependencies": {},
+          "config": "7e4cfa663a1ec0811e6872ad56d1ad2cc80c7e30d3e4bae906fa406d2df095c4",
+          "flags": [
+            "build",
+            "--backend",
+            "cranelift",
+            "--host",
+            "thin",
+            "--keep-project",
+            "--offline"
+          ],
+          "obj": "492e677b613c80618cce74a58f38bb334bb5fd490a70e4df7f7c6c0711543638",
+          "exe": "9929d8a20805c5bb1104b63f2abb70b3038a87693b63fcbe008da25aa77b41a3",
+          "backend": "cranelift",
+          "object_sha256": "492e677b613c80618cce74a58f38bb334bb5fd490a70e4df7f7c6c0711543638",
+          "prebuilt_host_sha256": "853e8864c776815a519b138b02e904469bbd1e4afaa4e83fb4fa27f890563926",
+          "profile": "standard"
+        },
+        "lang": "Mech",
+        "command": [
+          "./solver"
+        ],
+        "env": {
+          "PATH": "/usr/bin:/bin",
+          "LC_ALL": "C",
+          "HOME": ".",
+          "TMPDIR": "."
+        },
+        "backend": "native",
+        "stdin_aliases": [],
+        "exe": "9929d8a20805c5bb1104b63f2abb70b3038a87693b63fcbe008da25aa77b41a3",
+        "source": "1e4d883acb518d0468d8fbdb160dfd887a431cb3bedf273df8bc0eeeee4968cf",
+        "input": "56691fc4f40479030a60cb50c8b65ab10957c370b4528b467de5eeb48f4d3bed",
+        "stdout": "d383187c1ae90a4e0f546ffb8b4e1b1649ef66c7413e30d053ec26dcf567e271"
+      },
+      "checks": {
+        "day": 5,
+        "key": "checks",
+        "profile": "standard",
+        "build": {
+          "day": 5,
+          "variant": "short",
+          "path": "day-05/short.mec",
+          "loc": 40,
+          "source": "1e4d883acb518d0468d8fbdb160dfd887a431cb3bedf273df8bc0eeeee4968cf",
+          "dependencies": {},
+          "config": "7e4cfa663a1ec0811e6872ad56d1ad2cc80c7e30d3e4bae906fa406d2df095c4",
+          "flags": [
+            "build",
+            "--backend",
+            "cranelift",
+            "--host",
+            "thin",
+            "--keep-project",
+            "--offline"
+          ],
+          "obj": "a347273fc2afd06f6d3fc91cad69ecaa4da2d95f86e063f64c915c78cad5d618",
+          "exe": "817e8eddb3203c3d60db721c57eb8042036e0edfaded62777a87de082b5eed56",
+          "backend": "cranelift",
+          "object_sha256": "a347273fc2afd06f6d3fc91cad69ecaa4da2d95f86e063f64c915c78cad5d618",
+          "prebuilt_host_sha256": "853e8864c776815a519b138b02e904469bbd1e4afaa4e83fb4fa27f890563926",
+          "profile": "standard"
+        },
+        "lang": "Mech",
+        "command": [
+          "./solver"
+        ],
+        "env": {
+          "PATH": "/usr/bin:/bin",
+          "LC_ALL": "C",
+          "HOME": ".",
+          "TMPDIR": "."
+        },
+        "backend": "native",
+        "stdin_aliases": [],
+        "exe": "817e8eddb3203c3d60db721c57eb8042036e0edfaded62777a87de082b5eed56",
+        "source": "1e4d883acb518d0468d8fbdb160dfd887a431cb3bedf273df8bc0eeeee4968cf",
+        "input": "56691fc4f40479030a60cb50c8b65ab10957c370b4528b467de5eeb48f4d3bed",
+        "stdout": "d383187c1ae90a4e0f546ffb8b4e1b1649ef66c7413e30d053ec26dcf567e271"
+      },
+      "local": {
+        "day": 5,
+        "key": "local",
+        "profile": "standard",
+        "build": {
+          "day": 5,
+          "variant": "short",
+          "path": "day-05/short.mec",
+          "loc": 40,
+          "source": "1e4d883acb518d0468d8fbdb160dfd887a431cb3bedf273df8bc0eeeee4968cf",
+          "dependencies": {},
+          "config": "7e4cfa663a1ec0811e6872ad56d1ad2cc80c7e30d3e4bae906fa406d2df095c4",
+          "flags": [
+            "build",
+            "--backend",
+            "cranelift",
+            "--host",
+            "thin",
+            "--keep-project",
+            "--offline"
+          ],
+          "obj": "492e677b613c80618cce74a58f38bb334bb5fd490a70e4df7f7c6c0711543638",
+          "exe": "3506054476fd7cf25ae1091abca47dec2eba9a649aef0ed61f5c7c963db195cb",
+          "backend": "cranelift",
+          "object_sha256": "492e677b613c80618cce74a58f38bb334bb5fd490a70e4df7f7c6c0711543638",
+          "prebuilt_host_sha256": "526f09d30736cfab768eb8ac17bd5cf83f19c35b49d89585218e7123be2cc6be",
+          "profile": "standard"
+        },
+        "lang": "Mech",
+        "command": [
+          "./solver"
+        ],
+        "env": {
+          "PATH": "/usr/bin:/bin",
+          "LC_ALL": "C",
+          "HOME": ".",
+          "TMPDIR": "."
+        },
+        "backend": "native",
+        "stdin_aliases": [],
+        "exe": "3506054476fd7cf25ae1091abca47dec2eba9a649aef0ed61f5c7c963db195cb",
+        "source": "1e4d883acb518d0468d8fbdb160dfd887a431cb3bedf273df8bc0eeeee4968cf",
+        "input": "56691fc4f40479030a60cb50c8b65ab10957c370b4528b467de5eeb48f4d3bed",
+        "stdout": "d383187c1ae90a4e0f546ffb8b4e1b1649ef66c7413e30d053ec26dcf567e271"
+      },
+      "pool": {
+        "day": 5,
+        "key": "pool",
+        "profile": "standard",
+        "build": {
+          "day": 5,
+          "variant": "short",
+          "path": "day-05/short.mec",
+          "loc": 40,
+          "source": "1e4d883acb518d0468d8fbdb160dfd887a431cb3bedf273df8bc0eeeee4968cf",
+          "dependencies": {},
+          "config": "7e4cfa663a1ec0811e6872ad56d1ad2cc80c7e30d3e4bae906fa406d2df095c4",
+          "flags": [
+            "build",
+            "--backend",
+            "cranelift",
+            "--host",
+            "thin",
+            "--keep-project",
+            "--offline"
+          ],
+          "obj": "a347273fc2afd06f6d3fc91cad69ecaa4da2d95f86e063f64c915c78cad5d618",
+          "exe": "28086d6c85f5496707f984ca20ecc06aae79c89ea46e606c890fe4341debf0b7",
+          "backend": "cranelift",
+          "object_sha256": "a347273fc2afd06f6d3fc91cad69ecaa4da2d95f86e063f64c915c78cad5d618",
+          "prebuilt_host_sha256": "526f09d30736cfab768eb8ac17bd5cf83f19c35b49d89585218e7123be2cc6be",
+          "profile": "standard"
+        },
+        "lang": "Mech",
+        "command": [
+          "./solver"
+        ],
+        "env": {
+          "PATH": "/usr/bin:/bin",
+          "LC_ALL": "C",
+          "HOME": ".",
+          "TMPDIR": "."
+        },
+        "backend": "native",
+        "stdin_aliases": [],
+        "exe": "28086d6c85f5496707f984ca20ecc06aae79c89ea46e606c890fe4341debf0b7",
+        "source": "1e4d883acb518d0468d8fbdb160dfd887a431cb3bedf273df8bc0eeeee4968cf",
+        "input": "56691fc4f40479030a60cb50c8b65ab10957c370b4528b467de5eeb48f4d3bed",
+        "stdout": "d383187c1ae90a4e0f546ffb8b4e1b1649ef66c7413e30d053ec26dcf567e271"
+      }
+    },
+    "run_id": "afd9e9f75263ffab53eadc63b9324e53",
+    "study": "development",
+    "dataset": "blind-b"
+  }
+}

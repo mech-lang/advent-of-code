@@ -5,11 +5,25 @@ Together they use **424 nonblank lines**, including all local dependencies. Coun
 
 The [source inventory](footprint.csv) includes imports, constraints, comments and headings. The older [Day 9 entry](results/sources/day-09/compact.mec) used 30 lines plus 153 in [grid](results/sources/day-09/library/grid.mec) and 80 in [circuit search](results/sources/day-09/circuit.mec). The current [40-line program](../day-09/short.mec) includes its search and backtracking. The [build check](check.py) rejects local dependencies in the short programs. Both counts exclude the standard library. Source size fell from 61,874 to 26,262 bytes. Of 424 current lines, 74 exceed 100 characters, including 60 on Days 5, 9 and 12.
 
-## December 19 M1 replay
+## December 19 startup results on the M1
+
+The [startup study](word-index/startup/README.md) measured 12 Mech programs against 22 retained competitors on four inputs, in two timing windows and both launch orders. Requiring both the individual and grouped bounds to favor Mech gave **334 wins, 18 inconclusive comparisons and zero confirmed losses**. Each entry below counts comparisons against a specific C program by ednl. [All 352 comparisons](word-index/startup/by-order.csv) · [Changes since the previous host](word-index/startup/changes.csv)
+
+| Day | Window | Who ran first | Unresolved inputs |
+|---|---|---|---|
+| 1 | Launch | Mech | All four |
+| 2 | Resident | C | Reserved A and B |
+| 5 | Launch | Mech | All four |
+| 8 | Launch | Mech | All four |
+| 8 | Resident | C | All four |
+
+Day 1 cleared 4/8 launches and 8/8 resident comparisons against C. The [follow-up on widely spaced keys](word-index/ordered/README.md) uses a separate compiler build. Its stress tests do not change these scores.
+
+## Earlier December 19 M1 replay
 
 [Day 10 cleared 28/28 comparisons against Nim](coordinate-maps/WIDTH.md) across 14 width variants, plus [202/202 on the earlier 101 layouts](coordinate-maps/README.md#earlier-layouts-on-the-final-build). The general runtime changes kept all twelve sources, dependencies and generated program objects unchanged.
 
-The [new daily replay](host-replay/README.md) cleared all 96 balanced windows across 22 retained competitors. Requiring a win in both orders left 80 wins, 14 inconclusive results and two Day 1 launch losses. [Runtime costs and direct controls](host-replay/CHANGES.md) · [Verification and replay](host-replay/REPLAY.md)
+The [daily replay](host-replay/README.md) cleared all 96 balanced windows across 22 retained competitors. Requiring a win in both orders left 80 wins, 14 inconclusive results and two Day 1 launch losses. [Runtime costs and direct controls](host-replay/CHANGES.md) · [Verification and replay](host-replay/REPLAY.md)
 
 ## Day 8 host edits and position bias
 

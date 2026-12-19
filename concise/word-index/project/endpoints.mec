@@ -1,0 +1,23 @@
+Observed readings
+==========================
++> text
++> @input := cli/stdin
++> @output := cli/stdout
+==========================
+
+Report the range of observed levels, then count readings at the two endpoints.
+
+  parsed<[u64?]> := text/lines(@input/text)
+  readings := [x | x<u64> <- parsed]
+  levels<{u64}> := readings
+  observed<[u64]> := levels
+  endpoints := [observed[1] observed[-1]]
+  hits := [sequence/length([x | x <- readings, x == level]) | level <- endpoints]
+  low := observed[1]
+  high := observed[-1]
+  cold := hits[1]
+  hot := hits[2]
+  @output/line <- low<string>
+  @output/line <- high<string>
+  @output/line <- cold<string>
+  @output/line <- hot<string>

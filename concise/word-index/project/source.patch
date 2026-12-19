@@ -1,0 +1,157 @@
+diff --git a/hosts/gpu/src/native_artifact/program/thin/emit.rs b/hosts/gpu/src/native_artifact/program/thin/emit.rs
+index 084d3fd600..f0675ee541 100644
+--- a/hosts/gpu/src/native_artifact/program/thin/emit.rs
++++ b/hosts/gpu/src/native_artifact/program/thin/emit.rs
+@@ -375,0 +376 @@ impl Body<'_, '_> {
++        projection: &mut Option<Value>,
+@@ -386,0 +388,5 @@ impl Body<'_, '_> {
++        // Materialize this constant once, before the hit/miss split so
++        // it dominates all later projections in the linear program.
++        if matches!(step, Step::Call(Helper::Unique, _)) && projection.is_none() {
++            *projection = Some(self.static_data(word_index::projection_table(), 8)?);
++        }
+@@ -399 +405,2 @@ impl Body<'_, '_> {
+-                word_index::distinct(&mut self.b, index, ptr);
++                let table = projection.ok_or_else(|| backend("missing distinct projection table"))?;
++                word_index::distinct(&mut self.b, index, ptr, table);
+@@ -664,0 +672 @@ pub(super) fn define(
++            let mut projection = None;
+@@ -683 +691 @@ pub(super) fn define(
+-                        body.indexed_step(step, prior, column, &mut index)?
++                        body.indexed_step(step, prior, column, &mut index, &mut projection)?
+diff --git a/hosts/gpu/src/native_artifact/program/thin/word_index.rs b/hosts/gpu/src/native_artifact/program/thin/word_index.rs
+index e2426c9bd7..4a0e5d36b5 100644
+--- a/hosts/gpu/src/native_artifact/program/thin/word_index.rs
++++ b/hosts/gpu/src/native_artifact/program/thin/word_index.rs
+@@ -227,4 +227,63 @@ pub(super) fn build(b: &mut FunctionBuilder<'_>, data: Value, n: Value) -> Index
+-/// Project the canonical, ascending set. Each iteration consumes the lowest
+-/// occupied lane of the group, hence emits exactly one key per nonzero
+-/// counter. The caller supplied exactly 'cardinality' output slots.
+-pub(super) fn distinct(b: &mut FunctionBuilder<'_>, index: Index, out: Value) {
++// An eight-bit empty-lane mask describes eight consecutive counters.
++// Each entry packs the occupied lane numbers in ascending order, one
++// byte per result. The high nibble of the last byte stores the count.
++// The table depends only on the vector width and occupies 2 KiB.
++pub(super) fn projection_table() -> Vec<u8> {
++    let mut bytes = Vec::with_capacity(256 * 8);
++    for empty in 0..=u8::MAX {
++        let mut lanes = [0; 8];
++        let mut count = 0;
++        for lane in 0..8 {
++            if empty & (1 << lane) == 0 {
++                lanes[count] = lane;
++                count += 1;
++            }
++        }
++        lanes[7] |= (count as u8) << 4;
++        bytes.extend_from_slice(&lanes);
++    }
++    bytes
++}
++
++// Emit a full packet only when all 32 stores fit, including padding.
++// Each vector advances the cursor by its actual population. Subsequent
++// stores replace every padding word before publication: exactly
++// index.cardinality counters in this immutable page are nonzero.
++fn expand_packet(
++    b: &mut FunctionBuilder<'_>,
++    table: Value,
++    empty: [Value; 4],
++    base: Value,
++    out: Value,
++    mut cursor: Value,
++) -> Value {
++    let little = MemFlags::new().with_endianness(cranelift_codegen::ir::Endianness::Little);
++    for (group, mask) in empty.into_iter().enumerate() {
++        let entry = addr(b, table, mask, 3);
++        let encoded = b.ins().load(types::I64, little, entry, 0);
++        let count = b.ins().ushr_imm(encoded, 60);
++        let lanes = b.ins().band_imm(encoded, 0x0707_0707_0707_0707);
++        let lanes = b.ins().splat(types::I64X2, lanes);
++        let lanes = b.ins().bitcast(types::I8X16, little, lanes);
++        let shorts = b.ins().uwiden_low(lanes);
++        let low = b.ins().uwiden_low(shorts);
++        let high = b.ins().uwiden_high(shorts);
++        let first = b.ins().iadd_imm(base, group as i64 * 8);
++        let first = b.ins().splat(types::I64X2, first);
++        let target = addr(b, out, cursor, 3);
++        for (i, part) in [low, high].into_iter().enumerate() {
++            let x = b.ins().uwiden_low(part);
++            let y = b.ins().uwiden_high(part);
++            let x = b.ins().iadd(x, first);
++            let y = b.ins().iadd(y, first);
++            b.ins().store(MemFlags::new(), x, target, i as i32 * 32);
++            b.ins()
++                .store(MemFlags::new(), y, target, i as i32 * 32 + 16);
++        }
++        cursor = b.ins().iadd(cursor, count);
++    }
++    cursor
++}
++
++/// Project the canonical ascending set into exactly 'cardinality' slots.
++pub(super) fn distinct(b: &mut FunctionBuilder<'_>, index: Index, out: Value, table: Value) {
+@@ -253,2 +312,5 @@ pub(super) fn distinct(b: &mut FunctionBuilder<'_>, index: Index, out: Value) {
+-    for part in 0..4 {
+-        let counts = b.ins().load(types::I16X8, MemFlags::new(), ptr, part * 16);
++    let mut masks = [zero; 4];
++    for (part, entry) in masks.iter_mut().enumerate() {
++        let counts = b
++            .ins()
++            .load(types::I16X8, MemFlags::new(), ptr, part as i32 * 16);
+@@ -257 +319,2 @@ pub(super) fn distinct(b: &mut FunctionBuilder<'_>, index: Index, out: Value) {
+-        let shifted = b.ins().ishl_imm(mask, i64::from(part) * 8);
++        *entry = mask;
++        let shifted = b.ins().ishl_imm(mask, part as i64 * 8);
+@@ -262 +325,17 @@ pub(super) fn distinct(b: &mut FunctionBuilder<'_>, index: Index, out: Value) {
+-    b.ins().jump(group, &[packed.into(), written.into()]);
++    // Below one vector of occupied lanes it costs less to visit the
++    // set bits individually. Keep this path for the final short output.
++    let packet = b.create_block();
++    let left = b.ins().isub(index.cardinality, written);
++    let fits = b
++        .ins()
++        .icmp_imm(IntCC::UnsignedGreaterThanOrEqual, left, 32);
++    let pop = b.ins().popcnt(packed);
++    let dense = b.ins().icmp_imm(IntCC::UnsignedGreaterThanOrEqual, pop, 8);
++    let expand = b.ins().band(fits, dense);
++    b.ins()
++        .brif(expand, packet, &[], group, &[packed.into(), written.into()]);
++
++    b.switch_to_block(packet);
++    let base = b.ins().iadd(index.base, offset);
++    let cursor = expand_packet(b, table, masks, base, out, written);
++    b.ins().jump(next, &[cursor.into()]);
+diff --git a/hosts/gpu/src/native_artifact/program/thin/word_index_tests.rs b/hosts/gpu/src/native_artifact/program/thin/word_index_tests.rs
+index a9b3a49f31..9ba85dc616 100644
+--- a/hosts/gpu/src/native_artifact/program/thin/word_index_tests.rs
++++ b/hosts/gpu/src/native_artifact/program/thin/word_index_tests.rs
+@@ -60 +60,8 @@ fn generated_index_preserves_ordinals_and_multiplicities() {
+-    distinct(&mut b, index, unique);
++    let mut data = cranelift_module::DataDescription::new();
++    data.set_align(8);
++    data.define(projection_table().into_boxed_slice());
++    let id = module.declare_anonymous_data(false, false).unwrap();
++    module.define_data(id, &data).unwrap();
++    let global = module.declare_data_in_func(id, b.func);
++    let table = b.ins().global_value(types::I64, global);
++    distinct(&mut b, index, unique, table);
+@@ -139,0 +147,18 @@ fn generated_index_preserves_ordinals_and_multiplicities() {
++        // Exercise every mask at an unaligned destination, including
++        // zero and eight live lanes. Adjacent groups supply enough rows
++        // for expansion. The remaining slots finish in the scalar path.
++        for mask in 0..=u8::MAX {
++            let mut keys = vec![base; 256];
++            keys.extend(
++                (32..64)
++                    .filter(|j| j / 8 != 5 || mask & (1 << (j % 8)) != 0)
++                    .map(|j| base | j),
++            );
++            keys.extend((64..96).map(|j| base | j));
++            verify(&keys, &probes, true);
++        }
++        for n in [7, 8, 9, 31, 32, 33, 63, 64, 65] {
++            let mut keys = vec![base; 256];
++            keys.extend((1..n).map(|i| base | (width - i)));
++            verify(&keys, &probes, true);
++        }

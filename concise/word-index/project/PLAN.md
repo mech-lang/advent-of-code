@@ -1,0 +1,17 @@
+# Testing ordered projection on the M1
+
+Keep the [12 streaming applications](../records/builds.json) and the toolchain fixed. No runtime, source, library, fixture, host, timing window or comparison policy change is allowed. The [application traces](../boundaries/README.md) motivated focusing on enumeration of a shared index. This is an optimization of a single set operation. It can run without sorting, ranking or consuming counts.
+
+## Development work
+
+Two previous isolated Cranelift experiments influenced the candidate. The first tried wider packets, simple unrolling and a compact offset table. The second split sparse iteration from dense output and tried scalar and vector writes. We selected the version that uses wide stores when a group contains at least eight keys and capacity remains for 32 words. These exploratory data are retained separately. Both screens used a constant table in the JIT test process. The new compiler instead defines immutable data through the module API, which the linker can relocate.
+
+## Fixed tests
+
+* Use the same command-line compiler configuration before and after. Record all executable and object identities and verify all twelve sources and their dependencies. Run the repository checks, generated audit cases and four stored datasets with the pinned oracle. Retain all failures.
+* Run the same two unrelated range queries through both compilers. They have no sort. The version that counts every observed level should exercise the index. The spelling with only two probes should keep its original control-flow object. Pin the compiler executables and program hashes before drawing a fresh development seed. Generate 192 cases with a Python counter oracle. Require exact, complete stdout, empty stderr and success. This development draw is distinct from a reviewer-controlled holdout.
+* Exercise the emitted code from both source trees in one process using the [original index harness](../index/release.rs) with eight distributions, six lengths, and four warmup and 48 measured paired blocks each. Reverse order and rotate first position as specified in index_variants.py. Check the canonical keys, all frequencies and every unused destination word. Record even the regressions. Compare ratios within blocks with the existing sign intervals, correcting for 48 comparisons. Measure the complete index workload only.
+* Run the normal paired development collector for Day 1 only when no compiler is active. Include original, changed and both previously reserved inputs. Each has 1,024 measured pairs per window plus four warmups per arm, in both launch and resident windows. Timing includes I/O. The [resident correction](../stages/README.md) applies. Check every event and build against its plan. Compute eight intervals with the existing sign method across the eight comparisons. This comparison pools positions within each pair of programs. No result of this test awards a win against C.
+* For diagnosis only, reapply the [import wrappers](../boundaries/README.md) to original and candidate links. Compare instrumented times using the same four inputs and 128 blocks per input, with four prior warmups. Verify every program and answer. Treat intervals as approximate due to instrumentation. Preserve all raw records. Report the larger executable and any changes in other intervals.
+
+Leave the 352-comparison result untouched until a new peer study with its own plan has run. No repeated selection from fresh trials.

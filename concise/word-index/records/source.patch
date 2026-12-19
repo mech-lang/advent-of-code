@@ -1,0 +1,192 @@
+diff --git a/hosts/gpu/src/native_artifact/program/thin.rs b/hosts/gpu/src/native_artifact/program/thin.rs
+index 618db116eb..b47c783c83 100644
+--- a/hosts/gpu/src/native_artifact/program/thin.rs
++++ b/hosts/gpu/src/native_artifact/program/thin.rs
+@@ -194,0 +195 @@ enum Helper {
++    MissingMapKey,
+@@ -234,0 +236 @@ impl Helper {
++            MissingMapKey => ("mech_thin_missing_map_key", 1),
+@@ -275 +276,0 @@ enum Step {
+-        joined: JoinedLines,
+diff --git a/hosts/gpu/src/native_artifact/program/thin/emit.rs b/hosts/gpu/src/native_artifact/program/thin/emit.rs
+index 958323ed48..084d3fd600 100644
+--- a/hosts/gpu/src/native_artifact/program/thin/emit.rs
++++ b/hosts/gpu/src/native_artifact/program/thin/emit.rs
+@@ -133,0 +134 @@ impl Body<'_, '_> {
++            | Helper::MissingMapKey
+@@ -492,2 +493,2 @@ impl Body<'_, '_> {
+-            Step::MappedAdjacent { text, map, joined, table, comparison } => {
+-                self.mapped_adjacent(*text, map, joined, table, *comparison)
++            Step::MappedAdjacent { text, map, table, comparison } => {
++                self.mapped_adjacent(*text, map, table, *comparison)
+diff --git a/hosts/gpu/src/native_artifact/program/thin/emit_borrowed.rs b/hosts/gpu/src/native_artifact/program/thin/emit_borrowed.rs
+index 2f1d2ac766..68e279d4b9 100644
+--- a/hosts/gpu/src/native_artifact/program/thin/emit_borrowed.rs
++++ b/hosts/gpu/src/native_artifact/program/thin/emit_borrowed.rs
+@@ -7 +7 @@ use cranelift_codegen::{
+-    ir::{AbiParam, InstBuilder, StackSlotData, StackSlotKind, condcodes::IntCC, types},
++    ir::{AbiParam, InstBuilder, StackSlotData, StackSlotKind, types},
+@@ -270 +270 @@ impl<'a> WordProgram<'a> {
+-                    let fields = body.scan_joined_adjacent(
++                    body.scan_joined_adjacent(
+@@ -276,8 +276 @@ impl<'a> WordProgram<'a> {
+-                    )?;
+-                    let outside = body.b.ins().icmp_imm(
+-                        IntCC::UnsignedGreaterThan,
+-                        fields[0],
+-                        ADJACENT_POSITION_LIMIT as i64,
+-                    );
+-                    body.reject(outside, failure);
+-                    fields
++                    )?
+diff --git a/hosts/gpu/src/native_artifact/program/thin/emit_mapped_adjacent.rs b/hosts/gpu/src/native_artifact/program/thin/emit_mapped_adjacent.rs
+index 59b8337e3d..41b17537df 100644
+--- a/hosts/gpu/src/native_artifact/program/thin/emit_mapped_adjacent.rs
++++ b/hosts/gpu/src/native_artifact/program/thin/emit_mapped_adjacent.rs
+@@ -4 +4 @@ use crate::native_artifact::program::thin::{
+-    AdjacentByteLookup, AdjacentByteTable, Arg, Helper, JoinedLines,
++    AdjacentByteLookup, AdjacentByteTable, Arg, Helper,
+@@ -22 +21,0 @@ impl Body<'_, '_> {
+-        joined: &JoinedLines,
+@@ -45,3 +44,3 @@ impl Body<'_, '_> {
+-        // Internal line breaks, non-ASCII and missing keys retain the original
+-        // projection and count. In particular a malformed byte cannot be
+-        // silently ignored even when the result only uses count and last.
++        // The checked map has a single mapped prefix and excludes CR and
++        // LF as keys. Carry its previous value across line endings, just
++        // as in the borrowed entry, without allocating an intermediate row.
+@@ -49 +48,4 @@ impl Body<'_, '_> {
+-        let [length, count, last] = self.checked_adjacent_projection(text, map, joined, comparison)?;
++        let missing = self.b.create_block();
++        self.b.set_cold_block(missing);
++        let [length, count, last] =
++            self.scan_joined_adjacent([bytes, len], map, table, comparison, missing)?;
+@@ -53,0 +56,4 @@ impl Body<'_, '_> {
++        self.b.switch_to_block(missing);
++        self.raw(Helper::MissingMapKey, &[handle])?;
++        self.b.ins().jump(self.failure, &[]);
++
+@@ -59,13 +64,0 @@ impl Body<'_, '_> {
+-    fn checked_adjacent_projection(
+-        &mut self,
+-        text: Arg,
+-        map: &[(Box<str>, u64)],
+-        joined: &JoinedLines,
+-        comparison: WordComparison,
+-    ) -> Result<[Value; 3]> {
+-        let row = self.map_graphemes(text, map, Some(joined))?;
+-        let length = self.raw(Helper::Length, &[row])?;
+-        let (count, last) = self.adjacent_words(row, length, comparison)?;
+-        Ok([length, count, last])
+-    }
+-
+@@ -212,0 +206,8 @@ impl Body<'_, '_> {
++        // Validate the entire projection before checking its index bound.
++        // A missing key takes precedence over an oversized result.
++        let outside = b.ins().icmp_imm(
++            IntCC::UnsignedGreaterThan,
++            extent,
++            ADJACENT_POSITION_LIMIT as i64,
++        );
++        self.reject(outside, self.failure);
+diff --git a/hosts/gpu/src/native_artifact/program/thin/optimize.rs b/hosts/gpu/src/native_artifact/program/thin/optimize.rs
+index 91bf277b1d..388103abfb 100644
+--- a/hosts/gpu/src/native_artifact/program/thin/optimize.rs
++++ b/hosts/gpu/src/native_artifact/program/thin/optimize.rs
+@@ -268 +267,0 @@ fn fuse_mapped_adjacent(steps: &mut [Step], users: &[Vec<usize>], projection: us
+-        joined: joined.clone(),
+diff --git a/src/cli/commands/templates/thin_text.rs.in b/src/cli/commands/templates/thin_text.rs.in
+index 6b7ab0cf40..7c717631df 100644
+--- a/src/cli/commands/templates/thin_text.rs.in
++++ b/src/cli/commands/templates/thin_text.rs.in
+@@ -989,0 +990,8 @@ unsafe extern "C" fn mech_thin_map_ascii(
++// A rejected byte may belong to a malformed input. Preserve the earlier
++// decoding error, including when it occurs after the first missing key.
++#[unsafe(no_mangle)]
++extern "C" fn mech_thin_missing_map_key(ctx: &mut Context, source: Handle) -> Handle {
++    let reason = ctx.decoded_input(source).err().unwrap_or("map lookup did not find a key");
++    ctx.fail(reason)
++}
++
+diff --git a/tests/canonical_native_build.rs b/tests/canonical_native_build.rs
+index 6078aa364d..92c223e357 100644
+--- a/tests/canonical_native_build.rs
++++ b/tests/canonical_native_build.rs
+@@ -3578,0 +3579,77 @@ distance := 5 * crossings + waypoints[-1]
++#[test]
++#[ignore = "multiple outputs from checked reductions over mapped lines"]
++fn public_thin_host_streams_joined_adjacent_results() {
++    use std::process::Command;
++
++    let directory = case_directory("thin-joined-comparisons-");
++    let root = directory.path();
++    let config = thin_text_config(root);
++    for (name, levels) in [("window", [4u8, 7, 1]), ("wide", [235u8, 123, 255])] {
++        let [x, y, z] = levels;
++        let source = root.join(format!("{name}.mec"));
++        fs::write(
++            &source,
++            format!(
++                r#"+> text/*
+++> @input := cli/stdin
+++> @output := cli/stdout
++
++levels := {{"X": {x}, "Y": {y}, "Z": {z}}}
++signal := "X" + join(lines(@input/text), "")
++samples := [levels{{k}} | k <- signal]
++n := samples_length
++rises := [i | i <- 1..=n, i > 1, samples[i] > samples[i - 1]]_length
++last := samples[-1]
++@output/line <- rises<string>
++@output/line <- last<string>
++"#
++            ),
++        )
++        .unwrap();
++        let output = root.join(name);
++        success(
++            &bounded(&mut thin_text_build(root, &config, &source, &output), root, name, 300),
++            "build joined comparisons",
++        );
++        let object = fs::read(project(&output).join("program.o")).unwrap();
++        let imports = |s: &[u8]| object.windows(s.len()).any(|w| w == s);
++        assert!(imports(b"mech_thin_missing_map_key"));
++        assert!(!imports(b"mech_thin_map_ascii_lines"));
++        for (case, input, error) in [
++            ("empty", b"\r\n\n".to_vec(), None),
++            ("interior", b"X\r\n\nY\nZY\nX".to_vec(), None),
++            ("large", b"ZY\r\nX\n".repeat(4097), None),
++            ("carriage", b"X\nY\r".to_vec(), Some("key")),
++            ("unknown", "Y\n猫".as_bytes().to_vec(), Some("key")),
++            ("bad-encoding", b"?\nZ\xff".to_vec(), Some("UTF-8")),
++        ] {
++            let stdin = root.join("stdin");
++            fs::write(&stdin, &input).unwrap();
++            let run = bounded(
++                Command::new(&output)
++                    .current_dir(root)
++                    .env_clear()
++                    .stdin(fs::File::open(&stdin).unwrap()),
++                root,
++                &format!("{name}-{case}"),
++                30,
++            );
++            if let Some(reason) = error {
++                assert!(!run.status.success() && run.stdout.is_empty());
++                assert!(String::from_utf8_lossy(&run.stderr).contains(reason));
++            } else {
++                success(&run, case);
++                let mut last = x;
++                let mut rises = 0;
++                for key in std::str::from_utf8(&input).unwrap().lines().flat_map(str::bytes) {
++                    let current = levels[usize::from(key - b'X')];
++                    rises += u64::from(current > last);
++                    last = current;
++                }
++                assert_eq!(run.stdout, format!("{rises}\n{last}\n").as_bytes());
++            }
++        }
++    }
++    complete(root);
++}
++

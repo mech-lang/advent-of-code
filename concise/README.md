@@ -5,6 +5,13 @@ Together they use **424 nonblank lines**, including all local dependencies. Coun
 
 The [source inventory](footprint.csv) includes imports, constraints, comments and headings. The older [Day 9 entry](results/sources/day-09/compact.mec) used 30 lines plus 153 in [grid](results/sources/day-09/library/grid.mec) and 80 in [circuit search](results/sources/day-09/circuit.mec). The current [40-line program](../day-09/short.mec) includes its search and backtracking. The [build check](check.py) rejects local dependencies in the short programs. Both counts exclude the standard library. Source size fell from 61,874 to 26,262 bytes. Of 424 current lines, 74 exceed 100 characters, including 60 on Days 5, 9 and 12.
 
+## December 19 M1 follow-up
+
+The [latest full replay](word-index/field/README.md) gave **339 clear wins, 13 inconclusive comparisons and zero clear losses** against 22 retained programs. Both launch orders together gave 96/96 winning windows. Requiring both uncertainty checks in each order gave 169/176 launch and 170/176 resident wins. All 12 Mech sources stayed unchanged.
+
+[Results by day and every open comparison](word-index/field/TABLES.md) · [Changes from the startup study](word-index/field/changes.csv) · [Raw measurements](word-index/field/samples.ndjson.gz) · [Reproduction](word-index/field/REPLAY.md)
+
+Day 5 reached 32/32. Day 1 reached 30/32, including 6/8 launch and 8/8 resident comparisons against C. Day 8 rose to 10/16. Day 2 fell from 30/32 to 27/32. The other eight days kept all 240 wins. All 13 open comparisons were against C. The inputs were already known. This result covers these submissions on this M1.
 ## December 19 startup results on the M1
 
 The [startup study](word-index/startup/README.md) measured 12 Mech programs against 22 retained competitors on four inputs, in two timing windows and both launch orders. Requiring both the individual and grouped bounds to favor Mech gave **334 wins, 18 inconclusive comparisons and zero confirmed losses**. Each entry below counts comparisons against a specific C program by ednl. [All 352 comparisons](word-index/startup/by-order.csv) · [Changes since the previous host](word-index/startup/changes.csv)

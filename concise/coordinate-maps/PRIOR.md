@@ -1,0 +1,3 @@
+# Regression check before measuring the other Day 10 layouts
+
+Keep all four Day 10 versus Nim panels from the December 16 focused study, with its original schedule, answers, oracle checks, trial counts, simultaneous intervals and independent grouping sensitivity. Change only the Mech host build, the corresponding revision and the run ID. Score all 202 comparisons and report every failure or open interval, even if all 28 width comparisons passed. Do not combine these panels with the width results. Two layouts also occur without changes in the width panel. These are regression tests on known data.

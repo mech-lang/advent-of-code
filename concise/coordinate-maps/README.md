@@ -1,8 +1,32 @@
 # Day 10 width replay on Apple M1
 
-On the M1 running macOS 26B131, [Mech 1dac9891ed](https://github.com/mech-lang/mech/commit/1dac9891edc6ac4b930c1857298bdd291c7eef2e) cleared **28 of 28** comparisons against p88h's retained Nim program. This covers 14 fixed width variants of two graphs in two timing windows. The second check combining adjacent rounds with reversed order also cleared 28 of 28. The layouts are development inputs. They share graphs and are not 14 independent puzzles.
+On the M1 running macOS 26B131, Mech `1dac9891ed` cleared **28 of 28** comparisons against p88h's retained Nim program. This covers 14 fixed width variants of two graphs in two timing windows. The second check combining adjacent rounds with reversed order also cleared 28 of 28. The layouts are development inputs. They share graphs and are not 14 independent puzzles.
 
-[Fresh baseline](before/results.csv) · [Candidate](after/results.csv) · [Pre-measurement plan](PLAN.md) · [Direct controls](controls-summary.csv) · [Map costs](maps-summary.csv)
+[All 14 final layouts](WIDTH.md) · [Fresh baseline](before/results.csv) · [Candidate](after/results.csv) · [Pre-measurement plan](PLAN.md) · [Direct controls](controls-summary.csv) · [Map costs](maps-summary.csv)
+
+## Recheck after the scheduler change
+
+Compiler `e7a33a7b` changed the linked binary again. A [new full replay](release/results.csv) also cleared 28/28 with both calculations. Its worst median paired ratios were 0.93347 at launch and 0.92665 resident. The largest upper bounds were 0.94112 and 0.93871. These are separate runs on known layouts. The direct Mech controls, map profiles and fresh oracle results below concern the initial map change. To replay the later image use its matching compiler build and pass `--run release` in a new work folder.
+
+## Earlier layouts on the final build
+
+The final build also cleared **202/202** against the same Nim image on the 101 previously tested layouts. The [regression plan](PRIOR.md) preserves the four earlier panels, with the original random seeds, fixture and answer pins. These panels overlap the unpadded graphs and the four daily inputs. Keep them separate from the width score.
+
+| Panel | Primary | Mirrored | 220-way adjustment | Largest primary upper bound |
+|---|---:|---:|---:|---:|
+| [First audit](prior-mazes/extra/comparisons.csv) | 48/48 | 48/48 | 48/48 | 0.9170 |
+| [Second audit](prior-mazes/holdout/comparisons.csv) | 48/48 | 48/48 | 48/48 | 0.8777 |
+| [Original maze collection](prior-mazes/mazes/comparisons.csv) | 100/100 | 100/100 | 100/100 | 0.8570 |
+| [Other daily inputs](prior-mazes/variants/comparisons.csv) | 6/6 | 6/6 | 6/6 | 0.7116 |
+
+The reference solver recomputed all expected answers. The collector verified 404 preflight results and recorded 58,176 launches, including 6,464 warmups. Each time window has 128 matched pairs. These are known tests. The original study's wider 220-comparison correction is retained for sensitivity. The holdout directory name is historical.
+
+```sh
+python3 -B concise/coordinate-maps/prior_mazes.py
+python3 -B concise/coordinate-maps/test_panel.py
+```
+
+[Full private replay commands](../host-replay/REPLAY.md) · [Build and test notes](VERIFYING.md) · [All twelve days](../host-replay/README.md)
 
 ## Three previous resident losses
 

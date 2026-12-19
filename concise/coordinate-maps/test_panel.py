@@ -6,7 +6,7 @@ from panel import HERE, report
 
 class PanelTest(unittest.TestCase):
     def test_arms(self):
-        for arm in ['before','after']:
+        for arm in ['before','after','release']:
             with contextlib.redirect_stdout(io.StringIO()):
                 rows = report(arm,HERE/arm)
             self.assertEqual(len(rows),28)

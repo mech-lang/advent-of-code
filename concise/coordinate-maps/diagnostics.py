@@ -3,7 +3,10 @@ from collections import defaultdict
 import csv
 import json
 from statistics import median
-from panel import HERE, MECH, REV, csv_bytes, shapes, pt, interval, verdict
+from panel import HERE, MECH, csv_bytes, shapes, pt, interval, verdict
+
+
+REV = ('before', 'after')
 
 
 def load(path):
@@ -68,13 +71,17 @@ def audit(write=False):
     extra = load('extra.csv')
     pt.require(len(extra)==len({x['input'] for x in extra})==24 and
                all(r['output']==r['before']==r['after'] for r in extra),'fresh checks')
+    pt.require(load('release/extra.csv') == extra, 'different candidate replay')
+    additional = load('release/additional-layouts.csv')
+    pt.require(len(additional)==24 and len({x['input'] for x in extra+additional})==48 and
+               all(r['output']==r['before']==r['after'] for r in additional), 'new candidate layouts')
     for name, fn in [('controls',controls),('maps',maps)]:
         data = csv_bytes(list(fn()))
         table = HERE/(name+'-summary.csv')
         if write:
             table.write_bytes(data)
         pt.require(table.read_bytes()==data, 'bad summary')
-    print('24 fresh dual checks, 1904 launch/RSS records, 1584 map records')
+    print('48 distinct generated layouts and 24 repeats, 1904 launch/RSS records, 1584 map records')
 
 
 if __name__=='__main__':

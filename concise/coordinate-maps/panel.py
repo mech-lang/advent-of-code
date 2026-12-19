@@ -23,9 +23,11 @@ from field_study import policy, day_protocol, write
 from launch_report import check_preflight
 
 REV = dict(before='2b73aed8c4cba55a3af56f956302f53f8154f8b1',
-           after='1dac9891edc6ac4b930c1857298bdd291c7eef2e')
+           after='1dac9891edc6ac4b930c1857298bdd291c7eef2e',
+           release='e7a33a7b7629dab32670621339d19597a1ddd274')
 PINS = dict(before='1abf6c8d5f4be5b4bb89f640e50c0b9dcdba0d247aac970c145d31c0494089a5',
-            after='aa3f34fb58cea84e12dadf4860eb4842f1d8ee7d6fdfaa151dd0bb66ee79114e')
+            after='aa3f34fb58cea84e12dadf4860eb4842f1d8ee7d6fdfaa151dd0bb66ee79114e',
+            release='8a90d76c08603c9a43a54179e854d7ac0bf29335b56bdeedaf11d73e5e84cc26')
 LAYOUTS = '17cabcefe2bd6df587f2aa3e7f7c3b89706ca6b8e3237f8e37c9c3fa5c8a5b1d'
 MECH, NIM = '10-short', 'p28'
 

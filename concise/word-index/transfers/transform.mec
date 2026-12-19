@@ -1,0 +1,6 @@
++> text/*
++> @input := cli/stdin
++> @output := cli/stdout
+
+  body := replace(@input/text, "x", "XY")
+  @output/line <- "(" + body + ")"

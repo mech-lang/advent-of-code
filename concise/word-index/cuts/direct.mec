@@ -1,0 +1,21 @@
+Symbol tiers
+============
++> text/*
++> math/sqrt
++> @input := cli/stdin
++> @output := cli/stdout
+============
+
+  tier(rank<u64>, cap<u64>) => slot<u64> :=
+    root<u64> := sqrt(rank<f64>)
+    parent := (root > 4)? | true => root - 3 | * => root + 1.
+    slot := (rank <= cap)? | true => rank | * => tier(parent, cap).
+
+  rows := lines(@input/text)
+  labels := rows[1]
+  settings := [x | x<u64> <- [rows[2] rows[3]]]
+  start := settings[1]
+  count := settings[2]
+  valid! := (labels_length >= 3) ∧ (start > 0) ∧ (count > 0)
+  result := join([labels[tier(start + i, labels_length)] | i <- 0..count], "")
+  @output/line <- result + "\n" + labels

@@ -15,7 +15,7 @@ python3 -B "$P/verify.py" > "$V/comparisons.csv"
 cmp "$P/comparisons.csv" "$V/comparisons.csv"
 ~~~
 
-This checks the private input and answer digests, previous and current builds, generated classifier answers, the instrumented development schedule, link order experiment and uninstrumented timing records. It recomputes intervals. Replaying a record cannot identify a historical process beyond the evidence it carries.
+This checks the private input and answer digests, previous and current builds, generated classifier answers, two instrumented classifier schedules, link order experiment and uninstrumented timing records. It recomputes intervals. Replaying a record cannot identify a historical process beyond the evidence it carries.
 
 ## Public checks
 
@@ -42,8 +42,7 @@ The prior compiler has four known wrong error messages on the alias form. The `o
 For the classifier probes, use the project directories produced by [the diagnostic compiler experiment](../cuts/REPLAY.md) in a separate directory CUTS with direct and tiers subdirectories. HOST is the baseline build's `release/build/mech-*/out/thin-runtime` directory. CANDIDATE_HOST is its counterpart in the corrected build. The instrumented adapter copies a classifier to a directory called `08-short` for compatibility with the previous link tool. Both the untouched linked classifier and application object must match the classifier digest before the clock probe can run. The workload is generated in `transfer.py`.
 
 ~~~sh
-# The release timing is a separate follow-up.
-for stage in screen
+for stage in screen release
 do
   python3 -B "$P/transfer.py" "$stage" pin "$V/$stage" "$CUTS" "$HOST" "$CANDIDATE_HOST"
   python3 -B "$P/transfer.py" "$stage" run "$V/$stage" > "$V/$stage/profile.csv"

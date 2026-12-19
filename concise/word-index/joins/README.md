@@ -18,6 +18,7 @@ The [first candidate](attempt/controls/errors.json) then reported a missing dest
 
 We corrected the runtime to reject an impossible position before it accesses a destination handle. Local storage uses no handle. A valid grapheme position cannot exceed the byte count, and zero is invalid. The [regression test on the first candidate](attempt/error-regression.txt) failed as expected.
 
+
 ## Corrected build
 
 Both source spellings passed all 331 cases including checked overflow, Unicode, the empty range, invalid positions, buffer boundaries and 65,537 output bytes. The [four remaining mismatches](controls/errors.json) belong to the baseline only. The [verifier](verify.py) records the exact earlier failures separately and rejects any discrepancy in the corrected compiler. [Negative tests](test_evidence.py) reintroduce a wrong error, change an answer, substitute an executable hash and drop an observation.
@@ -26,13 +27,19 @@ Both source spellings passed all 331 cases including checked overflow, Unicode, 
 * [736 repository checks](checks.txt), [811 independent checks](additional.txt) and [48 private-input comparisons](private.csv) passed. These collections can overlap.
 * The [prebuilt hosts](hosts.json) changed with the runtime correction. Comparing the [linked images](builds.json) to the [previous version](../first/builds.json) shows byte changes only for Day 8. The corrected and [rejected](attempt/builds.json) application objects match for all 12 days. Only the corrected candidate entered timing.
 
+## Performance on an independent program
+
+Against the old direct spelling, the corrected compiler reduced the [time from EOF to first write](release/profile-summary.csv) to 0.188×, 0.250× and 0.192× on the three short ASCII cases. Against the equivalent named spelling, none of those three gains cleared the adjusted test. This is primarily a fix for sensitivity to naming.
+
+The 65-byte case improved to 0.985× the old direct time. **The 512-byte case regressed** to 1.058× the prior direct build and 1.053× the prior named build. The median paired differences were +771 ns and +709 ns. Unicode was inconclusive. No part of this diagnostic changes the peer score.
+
 ## Measurement boundaries
 
 All eight intervals include parity. The launch ratios range from 0.99575 to 0.99929 and resident ratios from 1.00000 to 1.00636. These differences do not establish an end-to-end change.
 
 The [release comparison](comparisons.csv) measures Day 8 on four known inputs. It uses 1,024 pairs per input and window, plus four warmup pairs. Launch covers startup through exit. Resident starts with the rest of the input after a single untimed readiness byte and stops at the read completing the exact result. The paired intervals account for these eight development comparisons with orders combined. They do not establish performance against other languages or resolve any order-specific comparison.
 
-The independent classifier uses 384 scored observations and four warmups per build and input. Each round compares the same generated inputs, alternating order inside adjacent pairs. The [development probe](screen/profile.csv) instruments the time from end of input to the first write. The panel accounts for 18 paired comparisons. The corrected compiler's independent speed test remains separate. The machine was busy compiling other work when we prepared this record. This interval excludes any computation before EOF, process launch and output delivery.
+The independent classifier uses 384 scored observations and four warmups per build and input. Each round compares the same generated inputs, alternating order inside adjacent pairs. The [first](screen/profile.csv) and [second](release/profile.csv) studies instrument the time from end of input to the first write. Each panel accounts for 18 paired comparisons. This interval excludes any computation before EOF, process launch and output delivery.
 
 We also [relinked six applications](layout/summary.csv) using three alternative section orders and a control. In 6,240 process observations including warmups, no alternative produced a clear improvement across the 18 comparisons after adjustment. The order that placed the entry first left the Day 8 executable byte-identical. We made no linker change.
 

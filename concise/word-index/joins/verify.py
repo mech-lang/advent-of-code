@@ -61,8 +61,10 @@ def programs(root, rejected=False):
 
 def profiles():
     transfer.use_screen()
-    for panel in ['screen']:
+    for panel in ['screen','release']:
         root=HERE/panel
+        if panel=='release':
+            transfer.use_release()
         images=read(root/'ids.json')
         require(list(images)==list(transfer.SOURCES),'profile roster')
         for arm,item in images.items():

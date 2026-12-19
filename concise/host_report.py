@@ -142,7 +142,8 @@ def check(root, worker_pin=PRIMARY, challenge=None):
     return seal, tables
 
 
-def report(root, worker_pin=PRIMARY, challenge=None, save=False):
+def report(root, worker_pin=PRIMARY, challenge=None, save=False, raw=False):
+    pt.require(not raw or (root != ARCHIVE and not save), 'raw mode only for replay data')
     if save:
         separate_folder(root, ARCHIVE)
     seal, tables = check(root, worker_pin, challenge)
@@ -150,13 +151,17 @@ def report(root, worker_pin=PRIMARY, challenge=None, save=False):
         data = csv_bytes(rows)
         if root == ARCHIVE or (not save and (root/name).exists()):
             pt.require((root/name).read_bytes() == data, 'stale ' + name)
-        elif save:
+        elif not save:
+            pt.require(raw, 'missing '+name)
+        else:
             with NamedTemporaryFile(dir=root, delete=False) as out:
                 out.write(data)
             Path(out.name).replace(root/name)
     if root != ARCHIVE and (root/'seal').exists():
         pt.require((root/'seal').read_text() == seal+'\n', 'different exported seal')
-    print('Verified', seal)
+    elif root != ARCHIVE and not save:
+        pt.require(raw, 'missing exported seal')
+    print('Raw records only' if raw else 'Verified', seal)
     for name, field in [('controls.csv', 'bias'), ('comparisons.csv', 'decision'),
                         ('effects.csv', 'outcome'), ('effects.csv', 'decision')]:
         print(name, field, dict(Counter(r[field] for r in tables[name])))
@@ -168,8 +173,10 @@ if __name__ == '__main__':
     parser.add_argument('--replay', type=lambda p: Path(p).resolve())
     parser.add_argument('--challenge')
     parser.add_argument('--worker-pin', default=PRIMARY)
-    parser.add_argument('--save', action='store_true')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--save', action='store_true')
+    mode.add_argument('--raw', action='store_true', help='check raw records without requiring a full return')
     args = parser.parse_args()
     if args.replay:
         separate_folder(args.replay, ARCHIVE)
-    report(args.replay or ARCHIVE, args.worker_pin, args.challenge, args.save)
+    report(args.replay or ARCHIVE, args.worker_pin, args.challenge, args.save, args.raw)

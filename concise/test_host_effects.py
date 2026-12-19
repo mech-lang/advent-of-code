@@ -76,6 +76,15 @@ class Design(TestCase):
             with self.assertRaisesRegex(ValueError, 'separate replay folder'):
                 study.identity(path)
 
+    def test_primary_replay_also_requires_an_independent_challenge(self):
+        root = self.fresh()
+        token = 'e'*32
+        (root/'run_id').write_text(token+'\n')
+        for value in (None, ''):
+            with self.assertRaisesRegex(ValueError, 'independent challenge'):
+                study.schedule(root, study.PRIMARY, value)
+        self.assertEqual(study.schedule(root, study.PRIMARY, token)[0][2]['run_id'], token)
+
     def test_challenge_and_worker_are_bound_to_events(self):
         root = self.fresh()
         token = 'b'*32

@@ -8,7 +8,6 @@ import sys
 from pathlib import Path
 from random import Random
 import re
-import secrets
 import shutil
 
 from host_variants import VARIANTS
@@ -85,7 +84,7 @@ def schedule(root, worker_pin=PRIMARY, challenge=None):
     meta = read(root, 'worker.json')
     pt.require(pt.seal(meta) == worker_pin, 'worker identity mismatch')
     pt.require(root != ARCHIVE or worker_pin == PRIMARY, 'unexpected publication worker')
-    pt.require(worker_pin == PRIMARY or challenge, 'independent challenge required on a second machine')
+    pt.require(root == ARCHIVE or challenge, 'independent challenge required for every replay')
     pt.require(not challenge or challenge == identity(root), 'different challenge')
     for _, _, plan in visits:
         # The baseline schedule above is immutable. A replay binds each
@@ -161,8 +160,8 @@ if __name__ == '__main__':
     else:
         separate_folder(args.root, ARCHIVE)
         separate_folder(args.root, WINDOWS)
-        pt.require(args.worker_pin == PRIMARY or args.challenge, 'independent challenge required')
+        pt.require(args.challenge, 'independent challenge required')
         if args.stage:
-            stage(args.root, *args.stage, args.challenge or secrets.token_hex(16), args.worker_pin)
+            stage(args.root, *args.stage, args.challenge, args.worker_pin)
         else:
             collect(args.root, args.worker_pin, args.challenge)

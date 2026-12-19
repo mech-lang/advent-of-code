@@ -8,6 +8,7 @@ In the full Advent checkout, run these commands from the repository root. They c
 
 ```sh
 python3 -B concise/test_host_effects.py
+python3 -B concise/test_host_return.py
 python3 -B concise/host_report.py
 ```
 
@@ -55,17 +56,18 @@ Keep failed sessions and report the reason. Never repeat a run because of the me
 
 Save the final `Verified` digest and the `Evidence` ZIP digest separately with the reviewer. Only `$WORK/trial/evidence.zip` is intended for return. It contains the two manifests, run ID, preflights, raw samples, five tables and verification digest. It omits all private fixtures, expected output text, binaries and solver directories.
 
-In a trusted copy of the kit or public checkout, use a fresh directory for the returned evidence. Compare the ZIP digest with the one recorded at collection before extracting. Use the same approved worker and challenge as above.
+Use a trusted public checkout for verification. Obtain the ZIP and seal digests separately from the reviewer, together with the original worker pin and unused challenge. Use one persistent ledger per review team, outside the returned data. Keep this ledger across sessions. Use this check even when testing on a Mac with the original worker profile.
 
 ```sh
-shasum -a 256 evidence.zip
-CHECK=$(mktemp -d /private/tmp/day8-review.XXXXXXXX)
-unzip -q evidence.zip -d "$CHECK"
-python3 -B concise/host_report.py --replay "$CHECK" \
-  --worker-pin "$WORKER" --challenge "$CHALLENGE"
+python3 -B concise/host_return.py evidence.zip \
+  --worker-pin "$WORKER" --challenge "$CHALLENGE" \
+  --zip-sha256 "$ZIP_DIGEST" --seal "$SEAL" \
+  --ledger "$HOME/.local/share/mech/day8-reviewed"
 ```
 
-Compare the printed verification digest with the reviewer's record. Report every control and matched effect for this machine separately. The 0.5% control criterion and simultaneous intervals were chosen before measurement. Keep inconclusive and unqualified results in the report.
+The checker verifies the ZIP digest before unpacking its fixed list of 11 data files. It recalculates every event and all five tables, verifies both copies of the seal and records a single acceptance for this challenge. A failed check leaves the challenge available for inspection. A ledger detects reuse only within its own history. The reviewer still needs to confirm challenge issuance and physical machine identity.
+
+The lower-level `host_report.py --replay DIR --worker-pin "$WORKER" --challenge "$CHALLENGE"` requires all tables and the seal. Use `--raw` explicitly when diagnosing incomplete exports. That mode cannot accept a returned session. Keep results by worker and session separate.
 
 ## Rebuild the private payload
 

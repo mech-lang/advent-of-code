@@ -1,0 +1,18 @@
+running 1 test
+test public_thin_host_copies_short_indexed_joins_before_return ... FAILED
+
+failures:
+
+---- public_thin_host_copies_short_indexed_joins_before_return stdout ----
+
+thread 'public_thin_host_copies_short_indexed_joins_before_return' (51387628) panicked at tests/canonical_native_build.rs:6634:13:
+assertion `left == right` failed: zero-index
+  left: [109, 105, 115, 115, 105, 110, 103, 32, 116, 104, 105, 110, 32, 116, 101, 120, 116, 32, 98, 117, 102, 102, 101, 114, 10]
+ right: [116, 104, 105, 110, 32, 116, 101, 120, 116, 32, 112, 111, 115, 105, 116, 105, 111, 110, 32, 105, 115, 32, 111, 117, 116, 32, 111, 102, 32, 114, 97, 110, 103, 101, 10]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    public_thin_host_copies_short_indexed_joins_before_return
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 102 filtered out; finished in 0.87s

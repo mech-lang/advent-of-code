@@ -1,0 +1,59 @@
+diff --git a/src/cli/commands/templates/thin_main.rs.in b/src/cli/commands/templates/thin_main.rs.in
+index 856d0c9980..a0b4f1f10f 100644
+--- a/src/cli/commands/templates/thin_main.rs.in
++++ b/src/cli/commands/templates/thin_main.rs.in
+@@ -1119,0 +1120,11 @@ fn execute_context(input: Option<Vec<u8>>) -> Result<(), String> {
++    // Only this one-shot process exits after reporting the outcome. The
++    // entry and any synchronous workers have returned, and errors own their
++    // message. Keep the same process lifetime for buffers on both paths.
++    let result = run_entry(&mut ctx);
++    core::mem::forget(ctx);
++    result
++}
++
++#[cfg(not(any(mech_thin_byte_entry, mech_thin_jit)))]
++#[inline(always)]
++fn run_entry(ctx: &mut Context) -> Result<(), String> {
+@@ -1124 +1135 @@ fn execute_context(input: Option<Vec<u8>>) -> Result<(), String> {
+-    let status = unsafe { mech_standalone_line_entry((&raw mut ctx).cast(), line.as_mut_ptr()) };
++    let status = unsafe { mech_standalone_line_entry((&raw mut *ctx).cast(), line.as_mut_ptr()) };
+@@ -1126 +1137 @@ fn execute_context(input: Option<Vec<u8>>) -> Result<(), String> {
+-    let status = unsafe { mech_standalone_entry((&raw mut ctx).cast()) };
++    let status = unsafe { mech_standalone_entry((&raw mut *ctx).cast()) };
+@@ -1143 +1154 @@ fn execute_context(input: Option<Vec<u8>>) -> Result<(), String> {
+-            let text = flow::span(&ctx, owner, start, length)
++            let text = flow::span(ctx, owner, start, length)
+@@ -1149,4 +1160 @@ fn execute_context(input: Option<Vec<u8>>) -> Result<(), String> {
+-    let result = publish_context(&ctx);
+-    // The one-shot host exits after publication. Its operating system
+-    // reclaims the invocation's buffers together with the address space.
+-    core::mem::forget(ctx);
++    let result = publish_context(ctx);
+diff --git a/tests/canonical_native_build.rs b/tests/canonical_native_build.rs
+index 92c223e357..d3fcecb814 100644
+--- a/tests/canonical_native_build.rs
++++ b/tests/canonical_native_build.rs
+@@ -4100,0 +4101,5 @@ largest := 18446744073709551615u64
++        ("invalid-utf8-after-growth", {
++            let mut bytes = vec![b'a'; 65_536];
++            bytes.push(0xff);
++            bytes
++        }),
+@@ -4112 +4117 @@ largest := 18446744073709551615u64
+-        if case == "invalid-utf8" {
++        if case.starts_with("invalid-utf8") {
+@@ -4129,0 +4135,14 @@ largest := 18446744073709551615u64
++
++    // The one-shot entry must own its diagnostic after returning an error.
++    let failed = bounded(
++        Command::new(&executable)
++            .env_clear()
++            .current_dir(root)
++            .stdin(fs::File::create(&input).unwrap()),
++        root,
++        "write-only-stdin",
++        30,
++    );
++    assert_eq!(failed.status.code(), Some(1));
++    assert!(failed.stdout.is_empty());
++    assert!(String::from_utf8_lossy(&failed.stderr).contains("Bad file descriptor"));

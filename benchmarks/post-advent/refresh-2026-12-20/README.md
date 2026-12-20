@@ -4,8 +4,8 @@ The twelve community megathreads were refreshed from the Arctic Shift comment tr
 
 - 25 new tagged top-level posts were found, eight on Day 8, nine on Day 9 and eight on Day 10.
 - One existing Day 8 comment was edited to identify Python and mathematics. Its source requires review before it can enter the timing roster.
-- Source was recovered for all 26 candidate records. Two authors explicitly submitted only one part. The remaining 23 new entries need two-part validation.
-- Four source-bearing replies require review as potential additions to existing submissions. Replies from other authors do not automatically count as independent entries.
+- Source was recovered for all 26 top-level candidate records. Two authors explicitly submitted only one part. The 23 remaining new complete-program candidates need two-part validation.
+- Four source-bearing replies were reviewed. The Day 9 C# reply by damnian supplies both parts from a previously unindexed author. The Day 10 Python reply by johnpeters42 completes an existing untimed entry. Add both to the validation queue. The other two replies duplicate an existing entry or provide a discussion snippet. The combined intake contains 28 records, including 25 pending validation, two single-part entries and one review-required entry.
 - The Day 11 C# entry by Withered_Flower__ was already reviewed and excluded because it executes Python for Part 1. That exclusion remains in the original scope ledger.
 - The Day 12 archive had the same 132 comment IDs as the earlier collection. A separate Arctic Shift search returned 100 comments, all present in the tree. Reddit's live JSON endpoint returned HTTP 403 on both the www and old hosts. Thus the refresh cannot establish live-thread completeness. The latest archived Day 12 comment was dated December 14, 03:11 UTC.
 

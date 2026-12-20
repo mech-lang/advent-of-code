@@ -1,0 +1,79 @@
+test_all_reservations_before_first_process (__main__.Fresh.test_all_reservations_before_first_process) ... ERROR
+test_archive_with_saved_bytes (__main__.Fresh.test_archive_with_saved_bytes) ... ERROR
+test_extra_worker_keeps_sample (__main__.Fresh.test_extra_worker_keeps_sample) ... ok
+test_failures_keep_partial_bytes (__main__.Fresh.test_failures_keep_partial_bytes) ... ERROR
+test_modified_schedule_or_image (__main__.Fresh.test_modified_schedule_or_image) ... ok
+test_no_repeat (__main__.Fresh.test_no_repeat) ... ok
+test_quiet_gap_and_recheck (__main__.Fresh.test_quiet_gap_and_recheck) ... ok
+test_reject_any_earlier_panel (__main__.Fresh.test_reject_any_earlier_panel) ... ok
+test_unique_draws_and_unchanged_controls (__main__.Fresh.test_unique_draws_and_unchanged_controls) ... ok
+test_wait_on_low_disk (__main__.Fresh.test_wait_on_low_disk) ... ok
+
+======================================================================
+ERROR: test_all_reservations_before_first_process (__main__.Fresh.test_all_reservations_before_first_process)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<ADVENT>/concise/word-index/preallocated/test_study.py", line 114, in test_all_reservations_before_first_process
+    study.collect(work,self.visits[:1])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "<ADVENT>/concise/word-index/preallocated/study.py", line 113, in collect
+    require(n==565760,'incomplete panel')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<ADVENT>/benchmarks/post-advent/qualification/protocol.py", line 29, in require
+    raise ValueError(message)
+ValueError: incomplete panel
+
+======================================================================
+ERROR: test_archive_with_saved_bytes (__main__.Fresh.test_archive_with_saved_bytes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<ADVENT>/concise/word-index/preallocated/test_study.py", line 130, in test_archive_with_saved_bytes
+    precision.configure()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "<ADVENT>/concise/word-index/precision/precision.py", line 35, in configure
+    base.configure()
+    ~~~~~~~~~~~~~~^^
+  File "<ADVENT>/concise/word-index/bounds/release_panel.py", line 42, in configure
+    previous.configure()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "<ADVENT>/concise/word-index/renewal/release_panel.py", line 37, in configure
+    previous.configure()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "<ADVENT>/concise/word-index/field/panel.py", line 34, in configure
+    startup.use_startup_build()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "<ADVENT>/concise/word-index/startup/startup_replay.py", line 35, in use_startup_build
+    previous.use_host_build()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "<ADVENT>/concise/word-index/host/host_replay.py", line 46, in use_host_build
+    original = replay.schedule(replay.HERE / "daily")
+  File "<ADVENT>/concise/word-index/replay.py", line 77, in schedule
+    trials=list(plans(out))
+  File "<ADVENT>/concise/word-index/preallocated/study.py", line 53, in plans
+    for label, plan in reference(folder):
+                       ~~~~~~~~~^^^^^^^^
+  File "<ADVENT>/concise/word-index/precision/precision.py", line 45, in plans
+    require(folder.name == 'results' and number in PANELS, 'invalid panel folder')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<ADVENT>/benchmarks/post-advent/qualification/protocol.py", line 29, in require
+    raise ValueError(message)
+ValueError: invalid panel folder
+
+======================================================================
+ERROR: test_failures_keep_partial_bytes (__main__.Fresh.test_failures_keep_partial_bytes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<ADVENT>/concise/word-index/preallocated/test_study.py", line 148, in test_failures_keep_partial_bytes
+    study.collect(self.panel,self.visits[:1])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<ADVENT>/concise/word-index/preallocated/study.py", line 113, in collect
+    require(n==565760,'incomplete panel')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<ADVENT>/benchmarks/post-advent/qualification/protocol.py", line 29, in require
+    raise ValueError(message)
+ValueError: incomplete panel
+
+----------------------------------------------------------------------
+Ran 10 tests in 1.659s
+
+FAILED (errors=3)

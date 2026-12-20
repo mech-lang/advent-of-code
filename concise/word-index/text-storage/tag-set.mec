@@ -1,0 +1,9 @@
++> text/*
++> map/*
++> @input := cli/stdin
++> @output := cli/stdout
+
+  rows := lines(@input/text)
+  words<|name<string> marker<string>|> := [(word, "") | word <- rows]
+  tags := keys(histogram((words.name,marker)<[string]>))
+  @output/line <- join(tags, "|")

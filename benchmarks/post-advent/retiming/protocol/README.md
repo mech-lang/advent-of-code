@@ -1,0 +1,5 @@
+# Survey output verification
+
+The answer parser recognizes typed output formats without receiving expected values. The collection process checks the resulting ordered values against independently frozen puzzle and alternate-input answers. Full output, execution status and error output are checked before a timing vector is admitted. The native meter hash is pinned in the private collector. Each recent timing plan also includes the collector, parser, interpreter and meter hashes. The first cohorts predate explicit binding of the collector hash in the plan and are identified that way in the published metadata.
+
+The versioned `answers-<sha256>.py` snapshots correspond to recorded parser hashes. `exact_answers.py` contains the current parser, with `test_answers.py` covering wrong answers, reversed order, omitted or extra values, and diagnostic text. The explorer verifies the public cohort descriptions, sample medians and observation seals. The private collection snapshots and third-party submission adapters are retained locally for replay. This repository does not contain contestant source code or private puzzle inputs.

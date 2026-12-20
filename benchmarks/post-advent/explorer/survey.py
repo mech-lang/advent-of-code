@@ -86,6 +86,7 @@ def retiming_rows(root, entries, current=None):
         for field in build_fields:row.pop(field,None)
         row['scope']='retimed'
         row['notes']=['Fresh survey · validated puzzle and alternate input']
+        if r.get('source_revision'):row['notes'].append('Current posted revision; historical source unavailable')
         launch=r['measurements'].get('launch')
         if launch:
             window=measured_window(launch,key,'launch',cohorts)

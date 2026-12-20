@@ -1,0 +1,108 @@
+diff --git a/hosts/gpu/src/native_artifact/program/thin/flow_join_pairs.rs b/hosts/gpu/src/native_artifact/program/thin/flow_join_pairs.rs
+index 4985def681..34a0f6ca3b 100644
+--- a/hosts/gpu/src/native_artifact/program/thin/flow_join_pairs.rs
++++ b/hosts/gpu/src/native_artifact/program/thin/flow_join_pairs.rs
+@@ -4,0 +5 @@
++use super::super::super::numeric_bounds::Scale;
+@@ -77 +78,16 @@ impl Pair {
+-            U64Mul => f.body.b.ins().imul(x, y),
++            U64Mul => {
++                if let Some((side, scale)) = f.scalar_proofs[at as usize].scale {
++                    let (factor, value) = if side == 0 { (x, y) } else { (y, x) };
++                    match scale {
++                        Scale::Shift(0) => value,
++                        Scale::Shift(bits) => f.body.b.ins().ishl_imm(value, i64::from(bits)),
++                        Scale::Bit => {
++                            // Unsigned zero or one expands to all-zero or all-one bits.
++                            let mask = f.body.b.ins().ineg(factor);
++                            f.body.b.ins().band(value, mask)
++                        }
++                    }
++                } else {
++                    f.body.b.ins().imul(x, y)
++                }
++            }
+diff --git a/hosts/gpu/src/native_artifact/program/thin/flow_numeric_bounds.rs b/hosts/gpu/src/native_artifact/program/thin/flow_numeric_bounds.rs
+index 47c7e095db..daf1d8272f 100644
+--- a/hosts/gpu/src/native_artifact/program/thin/flow_numeric_bounds.rs
++++ b/hosts/gpu/src/native_artifact/program/thin/flow_numeric_bounds.rs
+@@ -461,0 +462,24 @@ impl Inference<'_, '_> {
++// AArch64 has no vector multiply on two 64-bit integer lanes. Use only
++// facts proved for the operands of this instruction, in either order.
++#[derive(Clone, Copy)]
++pub(super) enum Scale {
++    Shift(u8),
++    Bit,
++}
++
++fn product_scale(operands: [Option<Bounds>; 2]) -> Option<(u8, Scale)> {
++    let mut bit = None;
++    for (i, operand) in operands.into_iter().enumerate() {
++        let Some(Bounds::Unsigned(lo, hi)) = operand else {
++            continue;
++        };
++        if lo == hi && hi.is_power_of_two() {
++            return Some((i as u8, Scale::Shift(hi.trailing_zeros() as u8)));
++        }
++        if hi <= 1 {
++            bit = Some((i as u8, Scale::Bit));
++        }
++    }
++    bit
++}
++
+@@ -463,0 +488 @@ pub(super) struct Proof {
++    pub(super) scale: Option<(u8, Scale)>,
+@@ -514,0 +540,6 @@ pub(super) fn proven_operations(
++            if *op == U64Mul && proof.arithmetic {
++                proof.scale = product_scale([
++                    inference.value(operands[0], 31),
++                    inference.value(operands[1], 31),
++                ]);
++            }
+@@ -995,0 +1027,45 @@ pub(super) fn checked_signed_offset(
++
++#[cfg(test)]
++mod product_scale_tests {
++    use super::{Bounds, Scale, product_scale};
++
++    #[test]
++    fn exact_binary_scale_in_either_position() {
++        for bits in 0..64 {
++            let n = 1u64 << bits;
++            for side in 0..2 {
++                let mut operands = [Some(Bounds::Unsigned(0, 1)); 2];
++                operands[side] = Some(Bounds::Unsigned(n, n));
++                assert!(matches!(
++                    product_scale(operands),
++                    Some((i, Scale::Shift(b))) if i as usize == side && b == bits
++                ));
++            }
++        }
++    }
++
++    #[test]
++    fn mask_requires_an_unsigned_bit() {
++        for side in 0..2 {
++            let mut operands = [Some(Bounds::Unsigned(0, u64::MAX)); 2];
++            for top in [0, 1] {
++                operands[side] = Some(Bounds::Unsigned(0, top));
++                assert!(matches!(
++                    product_scale(operands),
++                    Some((i, Scale::Bit)) if i as usize == side
++                ));
++            }
++            for other in [
++                None,
++                Some(Bounds::Float(0.0, 1.0)),
++                Some(Bounds::Signed(0, 1)),
++                Some(Bounds::Unsigned(0, 2)),
++                Some(Bounds::Unsigned(2, 4)),
++                Some(Bounds::Unsigned(3, 3)),
++            ] {
++                operands[side] = other;
++                assert!(product_scale(operands).is_none());
++            }
++        }
++    }
++}

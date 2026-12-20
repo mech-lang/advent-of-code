@@ -1,0 +1,24 @@
+Radial bins
+===========
++> text/*
++> math/sqrt
++> @input := cli/stdin
++> @output := cli/stdout
+===========
+
+  group(index<u64>, width<u64>) => bucket<u64> :=
+    radius<u64> := sqrt(index<f64>)
+    part := radius / 8
+    prefix := part * 4
+    bonus := (radius % 2) * part
+    parent := prefix + bonus + 1
+    bucket := (index <= width)? | true => index | * => group(parent, width).
+
+  fields := lines(@input/text)
+  classes := fields[1]
+  bounds := [x | x<u64> <- [fields[2] fields[3]]]
+  first := bounds[1]
+  n := bounds[2]
+  valid! := (classes_length >= 1) ∧ (first > 0) ∧ (n > 0)
+  result := join([classes[group(first + i, classes_length)] | i <- 0..n], "")
+  @output/line <- result + "\n" + classes

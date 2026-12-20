@@ -1,0 +1,523 @@
+diff --git a/hosts/gpu/src/native_artifact/program/thin/emit.rs b/hosts/gpu/src/native_artifact/program/thin/emit.rs
+index 084d3fd600..8e0fb95c51 100644
+--- a/hosts/gpu/src/native_artifact/program/thin/emit.rs
++++ b/hosts/gpu/src/native_artifact/program/thin/emit.rs
+@@ -16,0 +17,3 @@ use std::collections::BTreeMap;
++#[path = "emit_bounds.rs"]
++mod bounds;
++use bounds::Bounds;
+@@ -419 +422 @@ impl Body<'_, '_> {
+-        let ordinary = self.emit_step(step, prior)?;
++        let ordinary = self.emit_step(step, prior, &[])?;
+@@ -427 +430 @@ impl Body<'_, '_> {
+-        self.emit_step(step, &[])
++        self.emit_step(step, &[], &[])
+@@ -430 +433 @@ impl Body<'_, '_> {
+-    fn emit_step(&mut self, step: &Step, prior: &[Step]) -> Result<Value> {
++    fn emit_step(&mut self, step: &Step, prior: &[Step], bounds: &[Bounds]) -> Result<Value> {
+@@ -496 +499 @@ impl Body<'_, '_> {
+-            Step::FilterRange(range) => self.word_range(range),
++            Step::FilterRange(range) => self.word_range(range, bounds),
+@@ -665,0 +669 @@ pub(super) fn define(
++            let mut bounds = Vec::with_capacity(steps.len());
+@@ -676,0 +681 @@ pub(super) fn define(
++                    bounds.extend([Bounds::FULL; 2]);
+@@ -680 +685,3 @@ pub(super) fn define(
+-                    let value = if let Some(column) = index_column
++                    let (value, bound) = if let Step::Arithmetic(op, left, right) = *step {
++                        body.word_arithmetic(op, left, right, &bounds)?
++                    } else if let Some(column) = index_column
+@@ -683 +690 @@ pub(super) fn define(
+-                        body.indexed_step(step, prior, column, &mut index)?
++                        (body.indexed_step(step, prior, column, &mut index)?, Bounds::FULL)
+@@ -685 +692 @@ pub(super) fn define(
+-                        body.emit_step(step, prior)?
++                        (body.emit_step(step, prior, &bounds)?, Bounds::result(step, prior, &bounds))
+@@ -687,0 +695 @@ pub(super) fn define(
++                    bounds.push(bound);
+diff --git a/hosts/gpu/src/native_artifact/program/thin/emit_borrowed.rs b/hosts/gpu/src/native_artifact/program/thin/emit_borrowed.rs
+index 68e279d4b9..e4a5eaaf48 100644
+--- a/hosts/gpu/src/native_artifact/program/thin/emit_borrowed.rs
++++ b/hosts/gpu/src/native_artifact/program/thin/emit_borrowed.rs
+@@ -2 +2 @@
+-use super::range::ADJACENT_POSITION_LIMIT;
++use super::bounds::Bounds;
+@@ -13 +12,0 @@ use cranelift_object::ObjectModule;
+-use mech_engine::native_artifact::NativeScalarOp;
+@@ -27,44 +25,0 @@ enum Projection<'a> {
+-#[derive(Clone, Copy)]
+-struct Bounds {
+-    low: u64,
+-    high: u64,
+-}
+-
+-impl Bounds {
+-    const FULL: Self = Self {
+-        low: 0,
+-        high: u64::MAX,
+-    };
+-
+-    fn of(argument: Arg, words: &[Self]) -> Self {
+-        match argument {
+-            Arg::Literal(n) => Self { low: n, high: n },
+-            Arg::Register(index) => words[index],
+-        }
+-    }
+-
+-    fn arithmetic(self, op: NativeScalarOp, right: Self) -> Option<Self> {
+-        match op {
+-            NativeScalarOp::U64Add => {
+-                let high = self.high.checked_add(right.high)?;
+-                Some(Self {
+-                    low: self.low + right.low,
+-                    high,
+-                })
+-            }
+-            NativeScalarOp::U64Sub if self.low >= right.high => Some(Self {
+-                low: self.low - right.high,
+-                high: self.high - right.low,
+-            }),
+-            NativeScalarOp::U64Mul => {
+-                let high = self.high.checked_mul(right.high)?;
+-                Some(Self {
+-                    low: self.low * right.low,
+-                    high,
+-                })
+-            }
+-            _ => None,
+-        }
+-    }
+-}
+-
+@@ -282,25 +237 @@ impl<'a> WordProgram<'a> {
+-                // Both scans bound the extent. Each mapped byte contributes
+-                // at most one adjacent comparison.
+-                adjacent_fields = Some([
+-                    (
+-                        extent,
+-                        Bounds {
+-                            low: 1,
+-                            high: ADJACENT_POSITION_LIMIT,
+-                        },
+-                    ),
+-                    (
+-                        count,
+-                        Bounds {
+-                            low: 0,
+-                            high: ADJACENT_POSITION_LIMIT - 1,
+-                        },
+-                    ),
+-                    (
+-                        last,
+-                        Bounds {
+-                            low: 0,
+-                            high: u64::from(u8::MAX),
+-                        },
+-                    ),
+-                ]);
++                adjacent_fields = Some([extent, count, last]);
+@@ -388 +319,2 @@ impl<'a> WordProgram<'a> {
+-                    adjacent_fields.expect("checked adjacent field")[(byte_offset / 8) as usize]
++                    let field = (byte_offset / 8) as usize;
++                    (adjacent_fields.expect("checked adjacent field")[field], Bounds::ADJACENT[field])
+@@ -396,14 +328 @@ impl<'a> WordProgram<'a> {
+-                    let range =
+-                        Bounds::of(left, &bounds).arithmetic(op, Bounds::of(right, &bounds));
+-                    if let Some(range) = range {
+-                        let (left, right) = (body.arg(left), body.arg(right));
+-                        let word = match op {
+-                            NativeScalarOp::U64Add => body.b.ins().iadd(left, right),
+-                            NativeScalarOp::U64Sub => body.b.ins().isub(left, right),
+-                            NativeScalarOp::U64Mul => body.b.ins().imul(left, right),
+-                            _ => return Err(backend("unsupported thin byte arithmetic")),
+-                        };
+-                        (word, range)
+-                    } else {
+-                        (body.step(step)?, Bounds::FULL)
+-                    }
++                    body.word_arithmetic(op, left, right, &bounds)?
+diff --git a/hosts/gpu/src/native_artifact/program/thin/emit_bounds.rs b/hosts/gpu/src/native_artifact/program/thin/emit_bounds.rs
+new file mode 100644
+index 0000000000..5183003522
+--- /dev/null
++++ b/hosts/gpu/src/native_artifact/program/thin/emit_bounds.rs
+@@ -0,0 +1,138 @@
++//! Facts about values on the successful continuation of a linear operation.
++//! A full interval represents unknown data. No proof can remove a producer.
++use super::{Arg, Body, Result, Step, range::ADJACENT_POSITION_LIMIT};
++use crate::native_artifact::program::thin::{LoopArg, RangeResult, WordRange};
++use cranelift_codegen::ir::{InstBuilder, Value};
++use cranelift_frontend::FunctionBuilder;
++use mech_engine::native_artifact::NativeScalarOp;
++
++#[derive(Clone, Copy)]
++pub(super) struct Bounds {
++    pub(super) low: u64,
++    pub(super) high: u64,
++}
++
++impl Bounds {
++    pub(super) const FULL: Self = Self {
++        low: 0,
++        high: u64::MAX,
++    };
++
++    pub(super) fn of(argument: Arg, words: &[Self]) -> Self {
++        match argument {
++            Arg::Literal(n) => Self { low: n, high: n },
++            Arg::Register(index) => words[index],
++        }
++    }
++
++    fn arithmetic(self, op: NativeScalarOp, right: Self) -> Option<Self> {
++        match op {
++            NativeScalarOp::U64Add => {
++                let high = self.high.checked_add(right.high)?;
++                Some(Self {
++                    low: self.low + right.low,
++                    high,
++                })
++            }
++            NativeScalarOp::U64Sub if self.low >= right.high => Some(Self {
++                low: self.low - right.high,
++                high: self.high - right.low,
++            }),
++            NativeScalarOp::U64Mul => {
++                let high = self.high.checked_mul(right.high)?;
++                Some(Self {
++                    low: self.low * right.low,
++                    high,
++                })
++            }
++            _ => None,
++        }
++    }
++
++    // Both the vector projection and the joined-line fallback guard extent.
++    // The seed contributes one mapped byte but no adjacent comparison.
++    pub(super) const ADJACENT: [Self; 3] = [
++        Self {
++            low: 1,
++            high: ADJACENT_POSITION_LIMIT,
++        },
++        Self {
++            low: 0,
++            high: ADJACENT_POSITION_LIMIT - 1,
++        },
++        Self {
++            low: 0,
++            high: u8::MAX as u64,
++        },
++    ];
++
++    pub(super) fn ordinal(range: &WordRange, words: &[Self]) -> Self {
++        let low = Self::of(range.first, words).low;
++        let high = Self::of(range.last, words).high;
++        let high = high.saturating_sub(u64::from(!range.inclusive));
++        if high < low {
++            Self::FULL
++        } else {
++            Self { low, high }
++        }
++    }
++
++    pub(super) fn result(step: &Step, prior: &[Step], words: &[Self]) -> Self {
++        match *step {
++            Step::Alias(arg) => Self::of(arg, words),
++            Step::AdjacentCount { .. } => Self::ADJACENT[1],
++            Step::LoadWord {
++                slice: Arg::Register(i),
++                byte_offset: offset @ (0 | 8 | 16),
++            } if matches!(prior[i], Step::MappedAdjacent { .. }) => {
++                Self::ADJACENT[(offset / 8) as usize]
++            }
++            Step::SelectedFirst(Arg::Register(i)) => {
++                // Selection has already checked nonemptiness. An arbitrary
++                // yield expression need not be in the generator's domain.
++                if let Step::FilterRange(range) = &prior[i]
++                    && range.result == RangeResult::First
++                    && matches!(range.yielded, LoopArg::Ordinal)
++                {
++                    return Self::ordinal(range, words);
++                }
++                Self::FULL
++            }
++            _ => Self::FULL,
++        }
++    }
++
++    pub(super) fn proven(
++        b: &mut FunctionBuilder<'_>,
++        op: NativeScalarOp,
++        (a, x): (Value, Self),
++        (c, y): (Value, Self),
++    ) -> Option<(Value, Self)> {
++        let interval = x.arithmetic(op, y)?;
++        let word = match op {
++            NativeScalarOp::U64Add => b.ins().iadd(a, c),
++            NativeScalarOp::U64Sub => b.ins().isub(a, c),
++            NativeScalarOp::U64Mul => b.ins().imul(a, c),
++            _ => return None,
++        };
++        Some((word, interval))
++    }
++}
++
++impl Body<'_, '_> {
++    pub(super) fn word_arithmetic(
++        &mut self,
++        op: NativeScalarOp,
++        left: Arg,
++        right: Arg,
++        words: &[Bounds],
++    ) -> Result<(Value, Bounds)> {
++        let a = (self.arg(left), Bounds::of(left, words));
++        let c = (self.arg(right), Bounds::of(right, words));
++        if let Some(result) = Bounds::proven(&mut self.b, op, a, c) {
++            Ok(result)
++        } else {
++            Ok((self.step(&Step::Arithmetic(op, left, right))?, Bounds::FULL))
++        }
++    }
++}
+diff --git a/hosts/gpu/src/native_artifact/program/thin/emit_range.rs b/hosts/gpu/src/native_artifact/program/thin/emit_range.rs
+index eee42c19a7..fbbb8b81c8 100644
+--- a/hosts/gpu/src/native_artifact/program/thin/emit_range.rs
++++ b/hosts/gpu/src/native_artifact/program/thin/emit_range.rs
+@@ -3 +3 @@
+-use super::{Body, Result};
++use super::{Body, Result, bounds::Bounds};
+@@ -39,0 +40,10 @@ pub(super) const ADJACENT_POSITION_LIMIT: u64 =
++// Fold the count only when all canonical range checks succeed. In
++// particular, the inclusive case must also admit the final position.
++fn static_count(range: &WordRange) -> Option<u64> {
++    let (Arg::Literal(first), Arg::Literal(last)) = (range.first, range.last) else {
++        return None;
++    };
++    let count = last.checked_sub(first)?.checked_add(u64::from(range.inclusive))?;
++    (1..=MAX_COUNT as u64).contains(&count).then_some(count)
++}
++
+@@ -162 +172,3 @@ impl Body<'_, '_> {
+-    pub(super) fn word_range(&mut self, range: &WordRange) -> Result<Value> {
++    pub(super) fn word_range(
++        &mut self, range: &WordRange, bounds: &[Bounds],
++    ) -> Result<Value> {
+@@ -165,12 +177,2 @@ impl Body<'_, '_> {
+-        let (distance, underflow) = self.b.ins().usub_overflow(last, first);
+-        self.reject(underflow, self.failure);
+-        // The canonical range admits a nonempty result whose full draft
+-        // buffer and endpoint storage fit, even when lowered as a cursor.
+-        let bound = MAX_COUNT as i64 - i64::from(range.inclusive);
+-        let too_wide = self
+-            .b
+-            .ins()
+-            .icmp_imm(IntCC::UnsignedGreaterThan, distance, bound);
+-        self.reject(too_wide, self.failure);
+-        let count = if range.inclusive {
+-            self.b.ins().iadd_imm(distance, 1)
++        let count = if let Some(count) = static_count(range) {
++            self.arg(Arg::Literal(count))
+@@ -178,3 +180,17 @@ impl Body<'_, '_> {
+-            let empty = self.b.ins().icmp_imm(IntCC::Equal, distance, 0);
+-            self.reject(empty, self.failure);
+-            distance
++            let (distance, underflow) = self.b.ins().usub_overflow(last, first);
++            self.reject(underflow, self.failure);
++            // The canonical range admits a nonempty result whose full draft
++            // buffer and endpoint storage fit, even when lowered as a cursor.
++            let bound = MAX_COUNT as i64 - i64::from(range.inclusive);
++            let too_wide = self
++                .b
++                .ins()
++                .icmp_imm(IntCC::UnsignedGreaterThan, distance, bound);
++            self.reject(too_wide, self.failure);
++            if range.inclusive {
++                self.b.ins().iadd_imm(distance, 1)
++            } else {
++                let empty = self.b.ins().icmp_imm(IntCC::Equal, distance, 0);
++                self.reject(empty, self.failure);
++                distance
++            }
+@@ -254,0 +271,2 @@ impl Body<'_, '_> {
++        let position_bounds = Bounds::ordinal(range, bounds);
++        let mut local_bounds = Vec::with_capacity(range.steps.len());
+@@ -255,0 +274 @@ impl Body<'_, '_> {
++            let mut bound = Bounds::FULL;
+@@ -257,2 +276,2 @@ impl Body<'_, '_> {
+-                LoopStep::Scalar(op, operands) => {
+-                    let operands = operands
++                LoopStep::Scalar(op, args) => {
++                    let operands = args
+@@ -262 +281,18 @@ impl Body<'_, '_> {
+-                    primitive(&mut self.b, *op, &operands, arithmetic_error)
++                    let fact = |arg: LoopArg| match arg {
++                        LoopArg::Ordinal => position_bounds,
++                        LoopArg::Capture(arg) => Bounds::of(arg, bounds),
++                        LoopArg::Local(i) => local_bounds[i],
++                    };
++                    if let [a, c] = args.as_slice()
++                        && let Some((word, proven)) = Bounds::proven(
++                            &mut self.b,
++                            *op,
++                            (operands[0], fact(*a)),
++                            (operands[1], fact(*c)),
++                        )
++                    {
++                        bound = proven;
++                        word
++                    } else {
++                        primitive(&mut self.b, *op, &operands, arithmetic_error)
++                    }
+@@ -264,0 +301 @@ impl Body<'_, '_> {
++                    let in_bounds = range.proves_read(*row, *index);
+@@ -268,6 +304,0 @@ impl Body<'_, '_> {
+-                    let too_large = self.b.ins().icmp_imm(
+-                        IntCC::UnsignedGreaterThan,
+-                        position,
+-                        mech_core::PORTABLE_SELECTOR_INDEX_MAX as i64,
+-                    );
+-                    self.reject(too_large, self.failure);
+@@ -275,5 +306,11 @@ impl Body<'_, '_> {
+-                    let outside =
+-                        self.b
+-                            .ins()
+-                            .icmp(IntCC::UnsignedGreaterThanOrEqual, offset, length);
+-                    self.reject(outside, self.failure);
++                    if !in_bounds {
++                        let too_large = self.b.ins().icmp_imm(
++                            IntCC::UnsignedGreaterThan, position,
++                            mech_core::PORTABLE_SELECTOR_INDEX_MAX as i64,
++                        );
++                        self.reject(too_large, self.failure);
++                        let outside = self.b.ins().icmp(
++                            IntCC::UnsignedGreaterThanOrEqual, offset, length,
++                        );
++                        self.reject(outside, self.failure);
++                    }
+@@ -337,0 +375 @@ impl Body<'_, '_> {
++            local_bounds.push(bound);
+diff --git a/hosts/gpu/src/native_artifact/program/thin/optimize.rs b/hosts/gpu/src/native_artifact/program/thin/optimize.rs
+index 38a3e471ef..b80a4a51d4 100644
+--- a/hosts/gpu/src/native_artifact/program/thin/optimize.rs
++++ b/hosts/gpu/src/native_artifact/program/thin/optimize.rs
+@@ -12,0 +13,19 @@ impl super::WordRange {
++    /// An ordinal is safe only when every visit selects a portable
++    /// one-based position in this specific immutable capture.
++    pub(super) fn proves_read(&self, row: usize, index: LoopArg) -> bool {
++        if !matches!(index, LoopArg::Ordinal) {
++            return false;
++        }
++        let (Arg::Literal(first), Arg::Literal(last)) = (self.first, self.last) else {
++            return false;
++        };
++        let Some(RangeRow::JoinedAsciiBits { probes, .. }) = self.rows.get(row) else {
++            return false;
++        };
++        // A packed row has one bit per ordinal and fits in the
++        // portable selector domain. Reads are one-based.
++        first > 0 && first <= last && probes.len() < u64::BITS as usize
++            && last.checked_sub(u64::from(!self.inclusive))
++                .is_some_and(|end| end <= probes.len() as u64)
++    }
++
+@@ -28,14 +47 @@ impl super::WordRange {
+-            LoopStep::Read { row, index: LoopArg::Ordinal } => {
+-                let (Arg::Literal(first), Arg::Literal(last)) = (self.first, self.last) else {
+-                    return false;
+-                };
+-                let Some(RangeRow::JoinedAsciiBits { probes, .. }) = self.rows.get(*row) else {
+-                    return false;
+-                };
+-                // A packed row has one bit per ordinal and fits in the
+-                // portable selector domain. Reads are one-based.
+-                first > 0 && probes.len() < u64::BITS as usize
+-                    && last.checked_sub(u64::from(!self.inclusive))
+-                        .is_some_and(|end| end <= probes.len() as u64)
+-            }
+-            LoopStep::Read { .. } => false,
++            LoopStep::Read { row, index } => self.proves_read(*row, *index),
+diff --git a/tests/canonical_native_build.rs b/tests/canonical_native_build.rs
+index 75e8fd5012..d1271e73fa 100644
+--- a/tests/canonical_native_build.rs
++++ b/tests/canonical_native_build.rs
+@@ -3578,0 +3579,79 @@ distance := 5 * crossings + waypoints[-1]
++#[test]
++#[ignore = "public CLI with checked words in and after a filtered range"]
++fn public_thin_host_respects_linear_word_bounds() {
++    use std::process::Command;
++    let directory = case_directory("thin-range-bounds-");
++    let root = directory.path();
++    let config = thin_text_config(root);
++    let shared = r#"+> text/*
+++> @input := cli/stdin
+++> @output := cli/stdout
++
++levels := {"X": 4, "Y": 7, "Z": 1}
++signal := "X" + join(lines(@input/text), "")
++samples := [levels{k} | k <- signal]
++n := samples_length
++rises := [i | i <- 1..=n, i > 1, samples[i] > samples[i - 1]]_length
++last := samples[-1]
++"#;
++    for (name, predicate, result, expected) in [
++        (
++            "safe",
++            "3u64 * i + 11 > rises * 9 + last",
++            "matches_length",
++            "4\n1\n",
++        ),
++        ("empty", "i > n", "matches[1]", "thin native entry failed\n"),
++        (
++            "late",
++            "i * 18446744073709551615u64 > rises",
++            "matches[1]",
++            "arithmetic overflow\n",
++        ),
++        (
++            "underflow",
++            "i > rises",
++            "2u64 - matches[1]",
++            "arithmetic overflow\n",
++        ),
++    ] {
++        let source = root.join(format!("{name}.mec"));
++        let text = format!(
++            "{shared}matches := [i | i <- 1..=n, {predicate}]\nvalue := {result}\n\
++             @output/line <- value<string>\n@output/line <- last<string>\n"
++        );
++        fs::write(&source, text).unwrap();
++        let output = root.join(name);
++        success(
++            &bounded(
++                &mut thin_text_build(root, &config, &source, &output),
++                root,
++                name,
++                300,
++            ),
++            "build checked ranges",
++        );
++        let stdin = root.join("stdin");
++        fs::write(&stdin, b"XYXYZ\n").unwrap();
++        let run = bounded(
++            Command::new(&output)
++                .current_dir(root)
++                .env_clear()
++                .stdin(fs::File::open(stdin).unwrap()),
++            root,
++            &format!("run-{name}"),
++            30,
++        );
++        if name == "safe" {
++            success(&run, name);
++            assert_eq!(run.stdout, expected.as_bytes());
++            assert!(run.stderr.is_empty());
++        } else {
++            assert_eq!(run.status.code(), Some(1));
++            assert!(run.stdout.is_empty());
++            assert_eq!(run.stderr, expected.as_bytes());
++        }
++    }
++    complete(root);
++}
++

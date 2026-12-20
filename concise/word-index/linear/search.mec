@@ -1,0 +1,20 @@
++> text/*
++> @input := cli/stdin
++> @output := cli/stdout
+
+  levels := {"X": 42, "Y": 19, "Z": 7}
+  signal := join(lines(@input/text), "")
+  feed := "X" + signal
+  samples := [levels{k} | k <- feed]
+  n := samples_length
+  rises := [i | i <- 1..=n, i > 1, samples[i] > samples[i - 1]]_length
+  total := rises + samples[-1]
+  @output/line <- total<string>
+
+  seen<{string}> := [k | k <- signal]
+  markers := "ZYX"
+  limit := markers_length
+  present := [i | i <- 1..=limit, (markers[i] ∈ seen)]
+  preferred := present[1]
+  coverage := preferred + signal_length
+  @output/line <- coverage<string>

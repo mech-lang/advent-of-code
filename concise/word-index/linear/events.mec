@@ -1,0 +1,12 @@
++> text/*
++> @input := cli/stdin
++> @output := cli/stdout
+
+
+  keys<[u64?]> := lines(@input/text)
+  values := [v | v<u64> <- keys]
+  n := values_length
+  width := values[1]
+  matches := [i | i <- 1u64..=1000000u64, i * 3u64 + 11 > width]
+  count := matches_length
+  @output/line <- count<string>

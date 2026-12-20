@@ -1,0 +1,14 @@
++> text/*
++> @input := cli/stdin
++> @output := cli/stdout
+
+  levels := {"X": 4, "Y": 7, "Z": 1}
+  signal := "X" + join(lines(@input/text), "")
+  samples := [levels{k} | k <- signal]
+  n := samples_length
+  changes := [i | i <- 1..=n, i > 1, samples[i] > samples[i - 1]]_length
+  last := samples[-1]
+  matches := [i | i <- 1..=n, i > n]
+  price := n - matches[1]
+  @output/line <- price<string>
+  @output/line <- last<string>

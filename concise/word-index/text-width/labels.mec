@@ -1,0 +1,10 @@
++> text/*
++> number/format
++> @input := cli/stdin
++> @output := cli/stdout
+
+  fields := lines(@input/text)
+  names := [name | name <- fields, name != "?"]
+  mask<[f64]> := fields' == names
+  pairs := mask' ** mask
+  @output/line <- format(pairs · pairs, 0)

@@ -1,0 +1,13 @@
++> text/*
++> map/*
++> number/format
++> @input := cli/stdin
++> @output := cli/stdout
+
+  rows := lines(@input/text)
+  items<|value<string> unit<string>|> := [(name, "unit") | name <- rows]
+  names := keys(histogram((items.value,unit)<[string]>))
+  present<[f64]> := items.value == names
+  counts := present' ** present
+  @output/line <- format(counts · counts, 0)
+  @output/line <- join(names, "|")

@@ -9,6 +9,8 @@ The [source inventory](footprint.csv) includes imports, constraints, comments an
 
 The [full 352-row timing table](word-index/bounds/TIMINGS.md) and [CSV](word-index/bounds/timings.csv) compare the 12 short programs with 22 specific submissions on four familiar inputs per day. All 352 median ratios favored Mech. Requiring both uncertainty checks separately in each order gave **345 clear wins, seven inconclusive comparisons and zero clear losses**. Launch cleared 170/176 and resident cleared 175/176. [Daily totals and margins](word-index/bounds/TABLES.md) identify the seven open comparisons on Days 1, 7 and 8.
 
+[All timing tables by panel, including the 22 original-input pairs](word-index/timing-list/README.md) · [Download 2,816 labeled rows](word-index/timing-list/timings.csv)
+
 The [December 20 replication](word-index/precision/README.md) stopped on a disk write in its eighth panel. All seven completed panels and the partial eighth panel are retained. The fixed plan requires the complete sample, so the replication has no combined score. The tables below describe previous runs.
 
 ## December 19 release replay on the M1

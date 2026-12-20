@@ -59,6 +59,31 @@ def parse(text, day):
             seen_clocks.add(key)
             continue
         label=LABEL.fullmatch(line) or BRACKET_LABEL.fullmatch(line)
+        if not label:
+            named=re.fullmatch(r"(?i)(?:answer for|solution for)\s+part\s*([12])\s*:\s*(.+)",line)
+            if named:label=named
+            word=re.fullmatch(r"(?i)part\s+(one|two)\s*:\s*(.+)",line)
+            if word:label=(None,1 if word[1].lower()=='one' else 2,word[2])
+            dated=re.fullmatch(r"(?i)day\s+(\d+)\s+part\s*([12])\s*:\s*(.+)",line)
+            if dated and int(dated[1])==day:label=(None,int(dated[2]),dated[3])
+            elapsed=re.fullmatch(r"(?i)part\s*([12])\s*\(\s*"+TIME+r"\s*\)\s*:\s*(.+)",line)
+            if elapsed:label=elapsed
+            if day==3:
+                squares=re.fullmatch(r"(?i)total squares part\s*([12])\s*:\s*(.+)",line)
+                if squares:label=squares
+            if day==5:
+                limited=re.fullmatch(r"(?i)sum of unique numbers after 3 button presses:\s*(.+)",line)
+                all_reachable=re.fullmatch(r"(?i)sum of every possible number:\s*(.+)",line)
+                if limited:label=(None,1,limited[1])
+                if all_reachable:label=(None,2,all_reachable[1])
+            if day==11:
+                forward=re.fullmatch(r"(?i)output for 2026:\s*(.+)",line)
+                inverse=re.fullmatch(r"(?i)reverse lookup count for 2026:\s*(.+)",line)
+                if forward:label=(None,1,forward[1])
+                if inverse:label=(None,2,inverse[1])
+        if not label:
+            result=re.fullmatch(r"(?i)result:\s*(.+)",line)
+            if result:line=result[1]
         if day==6 and not label:
             grid=re.fullmatch(r'(?i)grid: \d+x\d+ \(\d+ lights\), center eccentricity \d+',line)
             if grid:continue
@@ -88,7 +113,8 @@ def parse(text, day):
             values.append(line)
             continue
         if day in (6,7):
-            xy=coordinate(line)
+            quoted=re.fullmatch(r'"(-?\d+\s*,\s*-?\d+)"',line)
+            xy=coordinate(quoted[1] if quoted else line)
             if xy is not None:
                 values.append(xy)
                 continue

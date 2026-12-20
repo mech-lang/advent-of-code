@@ -5,9 +5,17 @@ Together they use **424 nonblank lines**, including all local dependencies. Coun
 
 The [source inventory](footprint.csv) includes imports, constraints, comments and headings. The older [Day 9 entry](results/sources/day-09/compact.mec) used 30 lines plus 153 in [grid](results/sources/day-09/library/grid.mec) and 80 in [circuit search](results/sources/day-09/circuit.mec). The current [40-line program](../day-09/short.mec) includes its search and backtracking. The [build check](check.py) rejects local dependencies in the short programs. Both counts exclude the standard library. Source size fell from 61,874 to 26,262 bytes. Of 424 current lines, 74 exceed 100 characters, including 60 on Days 5, 9 and 12.
 
+## December 19 release replay on the M1
+
+The [full comparison on compiler 1608ba0ed3](word-index/renewal/README.md) gave **341 clear wins, 11 inconclusive comparisons and zero clear losses**. Launch cleared 169/176 and resident cleared 172/176. Keeping both launch orders separate, Day 1 reached 28/32, Day 2 reached 27/32 and Day 8 reached 14/16. The other nine days cleared 272/272. All eleven unresolved comparisons were against C. The 12 Mech programs, 22 competing builds and four familiar inputs per day are unchanged.
+
+Seven comparisons became clear wins and five earlier wins became inconclusive. Pooling the two orders gave 96/96 wins. The separate orders determine the score. The [compiler comparison](word-index/vector/README.md) found faster inner work on Day 8 and inconclusive end-to-end differences against the prior compiler. This field result cannot attribute the change in wins to one optimization.
+
+[All days and timing margins](word-index/renewal/TABLES.md) · [Decision changes](word-index/renewal/changes.csv) · [First rejected preflight](word-index/renewal/initial/preflight.ndjson) · [Raw data](word-index/renewal/samples.ndjson.gz) · [Verification and replay](word-index/renewal/REPLAY.md)
+
 ## December 19 M1 follow-up
 
-The [latest full replay](word-index/field/README.md) gave **339 clear wins, 13 inconclusive comparisons and zero clear losses** against 22 retained programs. Both launch orders together gave 96/96 winning windows. Requiring both uncertainty checks in each order gave 169/176 launch and 170/176 resident wins. All 12 Mech sources stayed unchanged.
+The [preceding full replay](word-index/field/README.md) gave **339 clear wins, 13 inconclusive comparisons and zero clear losses** against 22 retained programs. Both launch orders together gave 96/96 winning windows. Requiring both uncertainty checks in each order gave 169/176 launch and 170/176 resident wins. All 12 Mech sources stayed unchanged.
 
 [Results by day and every open comparison](word-index/field/TABLES.md) · [Changes from the startup study](word-index/field/changes.csv) · [Raw measurements](word-index/field/samples.ndjson.gz) · [Reproduction](word-index/field/REPLAY.md)
 

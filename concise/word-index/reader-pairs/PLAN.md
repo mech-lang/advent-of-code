@@ -1,0 +1,21 @@
+# M1 focused comparison of the bounded stdin reader
+
+This is a development comparison for Days 1 and 8. It does not replace the [12-day release](../bounds/README.md). All four input sets were familiar before this work, including the two historically named blind-a and blind-b. The C peer is ednl's retained native entry on each day, p01 and p24. The Day 1 peer failed a historical example. It remains a comparator here subject to the same exact-output rules on all timed inputs. This comparison selects no language medians.
+
+## Executables
+
+Keep the existing Mech sources, the [29094f7dee compiler's](https://github.com/mech-lang/mech/commit/29094f7deecd7af8b98452b38b82bd245be01aba) Cranelift objects, minimum OS version, link flags and CLI permissions. Relink with the prebuilt hosts from [a4147a7153](https://github.com/mech-lang/mech/commit/a4147a71539bcce19f9554db243ea6b8fefa9bee). The two release images must reproduce byte for byte before substitution of the host. The runtime reads no benchmark identifiers. When a text input fits the existing bounded prefix, an OR reduction determines whether any byte has a high bit. Non-ASCII still requires UTF-8 validation. Also share the inline host failure path and keep the rare system error routine out of line. No post-link editing.
+
+The [build identities](images.json), four [input and answer sets](../../balanced/inputs.json), both C identities from the balanced baseline and [all visit seals](pins.json) are fixed before the comparison. Fresh private replays can use a new run ID. The SHA-256 of the input and answer manifest must be `3b532ff6627803c0d4aea9c62fc6dbb5fa0da23648bb4976407086e5caaf4861`.
+
+## Measurements
+
+Use the existing meter and collector on Apple M1, macOS 26B131. Launch measures the parent's start of process creation through exit. Resident starts with the remaining input after a consumed readiness byte and ends when the parent reads the last stdout byte. Check complete output in order, stderr, status and image identities in both windows. Compare each version with its own fresh execution of the same C binary. In each block of four rounds, each version runs first against C twice and second twice. Each such pairing comes before its counterpart once and after once. Randomize the starting permutation and shuffle the four day/window combinations. See the [schedule](pair_order.py). There is no pooling across days, inputs, orders or timing windows.
+
+Make eight visits to each input set. Check for competing compilers and benchmark workers at each visit. Require 64 preflight passes, 2,048 warmup records and 131,072 scored records. Keep every sample, including slow samples. No optional stopping or reruns for a preferred outcome. The [report](focused_pair.py) must verify the entire sequence including timing bindings before emitting results.
+
+For every cell, publish the raw medians, the median within-pair difference and the median of 1,024 paired ratios. Reuse the release's two-sided exact rank bounds with family size 352 and the corresponding bounds on 32 consecutive medians of 32 ratios. Both upper bounds must be below 1 for faster, both lower bounds above 1 for slower. All other results are open. Test before/C, after/C, after/before and the two executions of C as a control. A favorable point estimate alone is insufficient. This is a focused comparison with adjacent peers, which changes the process mix relative to the full release.
+
+## Earlier screens and correctness
+
+[Screen 1](screen-1/comparisons.csv) covers splitting large routines, machine outlining, their combination and optimizing the host for size. [Screen 2](screen-2/comparisons.csv) covers diagnostic paths, specializing storage only under the checked zero-slot condition, and their combination. [Screen 3](screen-3/comparisons.csv) measures the error change, the ASCII reduction, then both together. The final images must equal the combined third-screen images. The screens used only the original inputs and combined launch orders. They are selection data. Keep them separate and retain negative results. The [validation run](checks.csv.gz) checks both linked images against 192 generated Advent cases, 630 independent text cases and 870 UTF-8 rejections per version. This does not constitute an unseen performance evaluation.

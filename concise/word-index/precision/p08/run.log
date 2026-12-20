@@ -1,0 +1,52 @@
+preflight 00-blind-b
+preflight 00-blind-a
+preflight 00-original
+preflight 00-changed
+samples 00-blind-b
+samples 00-blind-a
+samples 00-original
+samples 00-changed
+samples 01-changed
+samples 01-original
+samples 01-blind-a
+samples 01-blind-b
+samples 02-original
+samples 02-blind-a
+samples 02-changed
+samples 02-blind-b
+samples 03-blind-a
+samples 03-blind-b
+samples 03-changed
+samples 03-original
+samples 04-blind-a
+samples 04-original
+samples 04-blind-b
+Traceback (most recent call last):
+  File "<PRIVATE>/04-blind-b/collect.py", line 155, in <module>
+    collect(sys.argv[1])
+    ~~~~~~~^^^^^^^^^^^^^
+  File "<PRIVATE>/04-blind-b/collect.py", line 151, in collect
+    print(json.dumps(record(pin, event, seal(case), ns, output), separators=(',', ':')), flush=True)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 28] No space left on device
+Exception ignored while flushing sys.stdout:
+OSError: [Errno 28] No space left on device
+Traceback (most recent call last):
+  File "<ADVENT>/concise/word-index/precision/precision.py", line 190, in <module>
+    main()
+    ~~~~^^
+  File "<ADVENT>/concise/word-index/precision/precision.py", line 184, in main
+    run(args.work,args.archive,args.panel)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<ADVENT>/concise/word-index/precision/precision.py", line 103, in run
+    replay.collect(root/name)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "<ADVENT>/concise/word-index/replay.py", line 134, in collect
+    subprocess.run(['/usr/bin/sandbox-exec','-f','../case.sb',sys.executable,'-B',tool,pt.seal(p)],
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   check=True,cwd=work/'private'/label,stdout=f)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<HOMEBREW>/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/usr/bin/sandbox-exec', '-f', '../case.sb', '<HOMEBREW>/opt/python@3.14/bin/python3.14', '-B', 'collect.py', '6f90e8f716c99de02603726e2a2cea80f66c78baca31ae3b415e338d25735915']' returned non-zero exit status 120.

@@ -1,0 +1,57 @@
+preflight 00-blind-b
+preflight 00-blind-a
+preflight 00-original
+preflight 00-changed
+samples 00-blind-b
+samples 00-blind-a
+samples 00-original
+samples 00-changed
+samples 01-changed
+samples 01-original
+samples 01-blind-a
+samples 01-blind-b
+samples 02-original
+samples 02-blind-a
+samples 02-changed
+samples 02-blind-b
+samples 03-blind-a
+samples 03-blind-b
+samples 03-changed
+samples 03-original
+samples 04-blind-a
+samples 04-original
+samples 04-blind-b
+samples 04-changed
+samples 05-changed
+samples 05-original
+samples 05-blind-a
+samples 05-blind-b
+samples 06-original
+samples 06-changed
+samples 06-blind-a
+samples 06-blind-b
+samples 07-blind-a
+samples 07-blind-b
+samples 07-changed
+samples 07-original
+verified 565760 processes
+balanced Counter({'win': 96})
+daily Counter({'win': 96})
+both_orders Counter({'win': 88, 'open': 8})
+both_grouped Counter({'win': 81, 'open': 15})
+blind-a launch mech_first 0.99484 open open
+blind-a launch peer_first 0.96374 win win
+blind-a resident mech_first 0.87948 win win
+blind-a resident peer_first 0.69293 win win
+blind-b launch mech_first 0.99584 open open
+blind-b launch peer_first 0.96399 win win
+blind-b resident mech_first 0.80714 win win
+blind-b resident peer_first 0.63005 win win
+changed launch mech_first 0.99591 open open
+changed launch peer_first 0.9663 win win
+changed resident mech_first 0.90121 win win
+changed resident peer_first 0.79216 win win
+original launch mech_first 0.99783 open open
+original launch peer_first 0.96346 win win
+original resident mech_first 0.83139 win win
+original resident peer_first 0.66943 win win

@@ -1,0 +1,6 @@
+2026-12-20 06:17:22 UTC p01 06-blind-b. A spot check during collection found one process named paired at 99.7% CPU with 57 seconds elapsed. No such worker or compiler had been detected on the pre-panel check at 05:35:27 UTC. This is a point observation. The overlap duration and effect are unknown. All measurements retained.
+2026-12-20 06:36:40 UTC p02 pre-collection wait expired after 200 busy checks. No preflight or timing began. Continue waiting before the same precommitted panel.
+After the first panel, checks for competing compilers and paired workers required seven quiet polls spaced ten seconds apart before a new panel. This affected only between-panel waiting.
+2026-12-20 08:48:13 UTC, between p03 and p04, removed obsolete Cargo intermediates from the private Advent scratch build to recover 779 MiB.
+2026-12-20 10:13:59 UTC, during p05 visit 04-blind-a, removed 924 MiB of additional redundant Cargo intermediates from the private Advent scratch build after free space reached 527 MiB. No solver, executable or measurement was changed or excluded. Impact on concurrent timing is unknown.
+2026-12-20 10:59:30–10:59:31 UTC, during p06 visit 04-original, cleared 1,286 MiB of regenerable Cargo rlib and rmeta files in the same inactive scratch build after a free space check returned 365 MiB. Retained every process. Effect on concurrent timing is unknown.

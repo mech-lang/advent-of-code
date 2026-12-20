@@ -5,6 +5,12 @@ Together they use **424 nonblank lines**, including all local dependencies. Coun
 
 The [source inventory](footprint.csv) includes imports, constraints, comments and headings. The older [Day 9 entry](results/sources/day-09/compact.mec) used 30 lines plus 153 in [grid](results/sources/day-09/library/grid.mec) and 80 in [circuit search](results/sources/day-09/circuit.mec). The current [40-line program](../day-09/short.mec) includes its search and backtracking. The [build check](check.py) rejects local dependencies in the short programs. Both counts exclude the standard library. Source size fell from 61,874 to 26,262 bytes. Of 424 current lines, 74 exceed 100 characters, including 60 on Days 5, 9 and 12.
 
+## Latest complete Advent timings on the M1
+
+The [full 352-row timing table](word-index/bounds/TIMINGS.md) and [CSV](word-index/bounds/timings.csv) compare the 12 short programs with 22 specific submissions on four familiar inputs per day. All 352 median ratios favored Mech. Requiring both uncertainty checks separately in each order gave **345 clear wins, seven inconclusive comparisons and zero clear losses**. Launch cleared 170/176 and resident cleared 175/176. [Daily totals and margins](word-index/bounds/TABLES.md) identify the seven open comparisons on Days 1, 7 and 8.
+
+The [December 20 replication](word-index/precision/README.md) stopped on a disk write in its eighth panel. All seven completed panels and the partial eighth panel are retained. The fixed plan requires the complete sample, so the replication has no combined score. The tables below describe previous runs.
+
 ## December 19 release replay on the M1
 
 The [full comparison on compiler 1608ba0ed3](word-index/renewal/README.md) gave **341 clear wins, 11 inconclusive comparisons and zero clear losses**. Launch cleared 169/176 and resident cleared 172/176. Keeping both launch orders separate, Day 1 reached 28/32, Day 2 reached 27/32 and Day 8 reached 14/16. The other nine days cleared 272/272. All eleven unresolved comparisons were against C. The 12 Mech programs, 22 competing builds and four familiar inputs per day are unchanged.

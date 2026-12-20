@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from explorer.survey import retiming_rows
+from explorer.survey import checksum, retiming_rows
 
 
 class SurveyTest(unittest.TestCase):
@@ -39,6 +39,15 @@ class SurveyTest(unittest.TestCase):
         self.assertNotIn('ms', b)
         self.assertEqual(b['scope'], 'pending validation')
         self.assertEqual([a['key'], b['key']], ['01/a/c', '01/b/python'])
+
+    def test_seal_rejects_changed_sample_even_with_same_median(self):
+        window=self.window | dict(input_sha256='d'*64)
+        window['sample_seals']=[checksum(dict(key=self.sample['key'],window='launch',round=i,ns=n,
+          identity=window['identity'],plan=window['plan'],input_sha256=window['input_sha256'],
+          stdout=window['output_sha256'][i],peak_rss_bytes=window['peak_rss_bytes'][i])) for i,n in enumerate(window['samples_ns'])]
+        self.read([self.sample | dict(measurements=dict(launch=window))])
+        changed=window | dict(samples_ns=[11,20,30,40])
+        with self.assertRaises(ValueError):self.read([self.sample | dict(measurements=dict(launch=changed))])
 
     def test_reject_swap_duplicate_and_invalid_median(self):
         with self.assertRaises(ValueError): self.read([self.sample, self.sample])

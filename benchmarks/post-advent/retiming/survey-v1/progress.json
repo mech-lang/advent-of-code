@@ -18,10 +18,10 @@
   },
   "build_metric_applicability_estimate": {
     "binary": 2009,
-    "binary_coverage_percent": 95.22,
+    "binary_coverage_percent": 95.27,
     "compile": 2100,
     "compile_coverage_percent": 94.57,
-    "missing_binary": 96,
+    "missing_binary": 95,
     "missing_compile": 114
   },
   "cohorts": [
@@ -64,20 +64,28 @@
       "elapsed_seconds": 232.0818703174591,
       "measured_seconds": 211.605028477,
       "sample_count": 1484
+    },
+    {
+      "admitted": 37,
+      "batch": "survey-v1",
+      "day": 5,
+      "elapsed_seconds": 107.20476627349854,
+      "measured_seconds": 92.995381208,
+      "sample_count": 832
     }
   ],
   "completion_percent": {
     "attempted": 96.03,
-    "launch": 17.8,
+    "launch": 19.35,
     "loc": 93.94,
-    "memory": 17.8,
-    "preflight_checked": 19.64,
-    "preflight_passed": 19.01,
+    "memory": 19.35,
+    "preflight_checked": 20.02,
+    "preflight_passed": 19.39,
     "prepared": 24.36,
-    "resident": 15.71
+    "resident": 17.18
   },
-  "fully_retimed": 375,
-  "fully_retimed_percent": 15.67,
+  "fully_retimed": 410,
+  "fully_retimed_percent": 17.13,
   "historical": {
     "binary": 1920,
     "compile": 1998,
@@ -169,20 +177,20 @@
     },
     "5": {
       "attempted": 243,
-      "binary": 0,
-      "compile": 0,
+      "binary": 8,
+      "compile": 4,
       "eligible": 267,
-      "fully_retimed": 0,
-      "fully_retimed_percent": 0.0,
-      "launch": 0,
+      "fully_retimed": 35,
+      "fully_retimed_percent": 13.11,
+      "launch": 37,
       "loc": 243,
-      "memory": 0,
-      "preflight_checked": 28,
-      "preflight_passed": 28,
+      "memory": 37,
+      "preflight_checked": 37,
+      "preflight_passed": 37,
       "prepared": 37,
-      "ready_execution_seconds_estimate": 95.1,
-      "remaining_execution_seconds_estimate": 637.7,
-      "resident": 0
+      "ready_execution_seconds_estimate": 0.3,
+      "remaining_execution_seconds_estimate": 542.8,
+      "resident": 35
     },
     "6": {
       "attempted": 184,
@@ -427,11 +435,11 @@
     },
     "C": {
       "binary_coverage": 48,
-      "launch": 14,
+      "launch": 15,
       "loc": 48,
-      "memory": 14,
+      "memory": 15,
       "prepared": 19,
-      "resident": 14,
+      "resident": 15,
       "retained_compile": 48,
       "total": 48
     },
@@ -447,11 +455,11 @@
     },
     "C++": {
       "binary_coverage": 113,
-      "launch": 17,
+      "launch": 18,
       "loc": 113,
-      "memory": 17,
+      "memory": 18,
       "prepared": 21,
-      "resident": 14,
+      "resident": 15,
       "retained_compile": 113,
       "total": 121
     },
@@ -577,9 +585,9 @@
     },
     "Elle": {
       "binary_coverage": 12,
-      "launch": 5,
+      "launch": 6,
       "loc": 12,
-      "memory": 5,
+      "memory": 6,
       "prepared": 12,
       "resident": 1,
       "retained_compile": 12,
@@ -767,11 +775,11 @@
     },
     "JavaScript": {
       "binary_coverage": 57,
-      "launch": 13,
+      "launch": 15,
       "loc": 57,
-      "memory": 13,
+      "memory": 15,
       "prepared": 18,
-      "resident": 13,
+      "resident": 15,
       "retained_compile": 57,
       "total": 58
     },
@@ -787,11 +795,11 @@
     },
     "Julia": {
       "binary_coverage": 25,
-      "launch": 5,
+      "launch": 7,
       "loc": 25,
-      "memory": 5,
+      "memory": 7,
       "prepared": 8,
-      "resident": 5,
+      "resident": 7,
       "retained_compile": 25,
       "total": 26
     },
@@ -866,12 +874,12 @@
       "total": 16
     },
     "Mech": {
-      "binary_coverage": 5,
-      "launch": 5,
+      "binary_coverage": 6,
+      "launch": 6,
       "loc": 12,
-      "memory": 5,
+      "memory": 6,
       "prepared": 12,
-      "resident": 5,
+      "resident": 6,
       "retained_compile": 0,
       "total": 12
     },
@@ -967,11 +975,11 @@
     },
     "Perl": {
       "binary_coverage": 0,
-      "launch": 3,
+      "launch": 4,
       "loc": 34,
-      "memory": 3,
+      "memory": 4,
       "prepared": 4,
-      "resident": 3,
+      "resident": 4,
       "retained_compile": 0,
       "total": 37
     },
@@ -1007,11 +1015,11 @@
     },
     "Python": {
       "binary_coverage": 555,
-      "launch": 177,
+      "launch": 199,
       "loc": 567,
-      "memory": 177,
+      "memory": 199,
       "prepared": 266,
-      "resident": 170,
+      "resident": 191,
       "retained_compile": 555,
       "total": 584
     },
@@ -1087,11 +1095,11 @@
     },
     "Rust": {
       "binary_coverage": 267,
-      "launch": 43,
+      "launch": 47,
       "loc": 267,
-      "memory": 43,
+      "memory": 47,
       "prepared": 58,
-      "resident": 41,
+      "resident": 45,
       "retained_compile": 267,
       "total": 273
     },
@@ -1187,11 +1195,11 @@
     },
     "TypeScript": {
       "binary_coverage": 0,
-      "launch": 10,
+      "launch": 11,
       "loc": 43,
-      "memory": 10,
+      "memory": 11,
       "prepared": 12,
-      "resident": 10,
+      "resident": 11,
       "retained_compile": 43,
       "total": 44
     },
@@ -1247,11 +1255,11 @@
     },
     "awk": {
       "binary_coverage": 0,
-      "launch": 3,
+      "launch": 4,
       "loc": 13,
-      "memory": 3,
+      "memory": 4,
       "prepared": 5,
-      "resident": 3,
+      "resident": 4,
       "retained_compile": 0,
       "total": 14
     },
@@ -1286,7 +1294,7 @@
       "total": 9
     }
   },
-  "preflight_seconds_estimate": 4807.5,
+  "preflight_seconds_estimate": 4785.0,
   "preparation_history": {
     "elle-prepared.ndjson": {
       "attempts": 12,
@@ -1329,25 +1337,25 @@
       "successes": 34
     }
   },
-  "ready_seconds_from_historical_cost": 641.154741898,
-  "remaining_seconds_from_historical_cost": 16679.802557913,
+  "ready_seconds_from_historical_cost": 546.310646734,
+  "remaining_seconds_from_historical_cost": 16584.958462749,
   "retained_independent_build_metrics": {
     "binary": 1908,
     "compile": 1986,
     "paired_hashes": 1623
   },
-  "time": "2026-12-20T21:01:04.226680+00:00",
+  "time": "2026-12-20T21:03:59.629752+00:00",
   "total": {
     "attempted": 2298,
-    "binary": 187,
-    "compile": 42,
+    "binary": 195,
+    "compile": 46,
     "eligible": 2393,
-    "launch": 426,
+    "launch": 463,
     "loc": 2248,
-    "memory": 426,
-    "preflight_checked": 470,
-    "preflight_passed": 455,
+    "memory": 463,
+    "preflight_checked": 479,
+    "preflight_passed": 464,
     "prepared": 583,
-    "resident": 376
+    "resident": 411
   }
 }

@@ -1,5 +1,6 @@
 """Join the independent retiming checkpoint and the eligible submission roster."""
 import csv
+import hashlib
 import json
 import re
 from statistics import median
@@ -14,7 +15,11 @@ def valid_digest(value):
     return isinstance(value,str) and re.fullmatch('[0-9a-f]{64}',value)
 
 
-def measured_window(value):
+def checksum(value):
+    return hashlib.sha256(json.dumps(value,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+
+
+def measured_window(value,key,window,cohorts):
     ns=value['samples_ns']
     if len(ns) not in (4,6,10) or any(type(n) is not int or n<=0 for n in ns):
         raise ValueError('Invalid retiming vector')
@@ -22,6 +27,18 @@ def measured_window(value):
         raise ValueError('Retiming sample identity or median mismatch')
     if len(value['output_sha256'])!=len(ns) or any(not all(valid_digest(h) for h in outputs) or not outputs for outputs in value['output_sha256']):
         raise ValueError('Retiming output identity mismatch')
+    cohort=cohorts.get(value['plan'],{})
+    public_plan=cohort.get('public_plan')
+    if public_plan:
+        case=next((c for c in public_plan['cases'] if c['key']==key),None)
+        if (not case or key in public_plan['controls'] or case['identity']!=value['identity'] or case['rounds']!=len(ns)
+                or window not in case['windows'] or public_plan['input_sha256']!=value['input_sha256']):
+            raise ValueError('Retiming observation does not belong to its frozen roster')
+    if public_plan or 'sample_seals' in value:
+        rss=value.get('peak_rss_bytes',[None]*len(ns)) if window=='launch' else [None]*len(ns)
+        seals=[checksum(dict(key=key,window=window,round=i,ns=n,identity=value['identity'],plan=value['plan'],input_sha256=value['input_sha256'],
+                             stdout=value['output_sha256'][i],peak_rss_bytes=rss[i])) for i,n in enumerate(ns)]
+        if seals!=value.get('sample_seals'):raise ValueError('Measurement seal mismatch')
     return dict(ms=median(ns)/1_000_000,runs=len(ns),timer='survey-v1',transport='file' if 'file' in value['transport'] else 'pipe')
 
 
@@ -49,6 +66,10 @@ def retiming_rows(root, entries, current=None):
             base[r['key']]=dict(key=r['key'],day=int(r['day']),author=r['author'],lang=r['language'],url=https(r['post_url']),
                 source=next((https(u) for u in r['source_urls'].split(' | ') if https(u) and u!=r['post_url']),None),eligible=True,scope='pending validation')
     data=json.loads((directory/'measurements.json').read_text())
+    cohorts=data.get('cohorts',{})
+    for record in cohorts.values():
+        if record.get('public_plan') and checksum(record['public_plan'])!=record['public_plan_sha256']:
+            raise ValueError('Public retiming plan checksum mismatch')
     for metric in data.get('source_metrics',[]):
         if metric['key'] not in base or type(metric['loc']) is not int or metric['loc']<=0 or not all(valid_digest(x) for x in metric['source_sha256']):
             raise ValueError('Invalid archived source metric')
@@ -67,7 +88,7 @@ def retiming_rows(root, entries, current=None):
         row['notes']=['Fresh survey · validated puzzle and alternate input']
         launch=r['measurements'].get('launch')
         if launch:
-            window=measured_window(launch)
+            window=measured_window(launch,key,'launch',cohorts)
             row.update(ms=window['ms'],runs=window['runs'],runtimeIdentity=launch['identity'])
             rss=launch.get('peak_rss_bytes')
             if rss:
@@ -76,7 +97,7 @@ def retiming_rows(root, entries, current=None):
                 row.update(rss=median(rss),peaks=len(rss))
         resident=r['measurements'].get('resident')
         if resident:
-            row['windows']={'resident':measured_window(resident)|dict(identity=resident['identity'])}
+            row['windows']={'resident':measured_window(resident,key,'resident',cohorts)|dict(identity=resident['identity'])}
         if r.get('loc') is not None:
             if type(r['loc']) is not int or r['loc']<=0:raise ValueError('Invalid source length')
             row['loc']=r['loc']

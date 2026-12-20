@@ -1,4 +1,5 @@
 """Build the offline Advent explorer from the public index, never from solution files."""
+import csv
 import hashlib
 import json
 import re
@@ -104,6 +105,9 @@ def payload(groups):
     compiles = {v["key"]: v for v in builds}
     if len(compiles) != len(builds):
         raise ValueError("Duplicate compile measurements")
+    exclusions_path=HERE.parent/"refresh-2026-12-20/excluded-incomplete.csv"
+    with exclusions_path.open() as stream:
+        incomplete={row["key"]:row for row in csv.DictReader(stream)}
     entries = []
     for lang, rows in groups.items():
         for r in rows:
@@ -115,6 +119,9 @@ def payload(groups):
             source = next((u for u in links if u != post and safe_link(u)), None)
             entry = dict(key=r["key"], day=r["day"], author=r["author"], lang=lang,
                          url=post, source=source, eligible=r["eligible"], scope=r["scope"])
+            if r["key"] in incomplete:
+                if m or not r["eligible"]:raise ValueError("Incomplete-source review conflicts with historical record")
+                entry.update(eligible=False,scope="incomplete source",notes=[incomplete[r["key"]]["reason"]])
             if r["key"] in windows:
                 entry["windows"] = timing_windows(windows.pop(r["key"]), m)
             if r["key"] in compiles:

@@ -73,7 +73,9 @@ def retiming_rows(root, entries, current=None):
     for metric in data.get('source_metrics',[]):
         if metric['key'] not in base or type(metric['loc']) is not int or metric['loc']<=0 or not all(valid_digest(x) for x in metric['source_sha256']):
             raise ValueError('Invalid archived source metric')
-        if base[metric['key']]['lang']!='Mech':base[metric['key']]['loc']=metric['loc']
+        if base[metric['key']]['lang']!='Mech':
+            base[metric['key']]['loc']=metric['loc']
+            if metric.get('provenance'):base[metric['key']].setdefault('notes',[]).append(metric['provenance'])
     seen=set()
     for r in data['rows']:
 

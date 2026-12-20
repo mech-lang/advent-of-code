@@ -1,0 +1,27 @@
+Station log
+===========
++> text
++> @input := cli/stdin
++> @output := cli/stdout
+===========
+
+  parsed<[u64?]> := text/lines(@input/text)
+  readings := [n | n<u64> <- parsed]
+  stations<{u64}> := readings
+  labels<[u64]> := stations
+  log := | station<u64> observed<u64> | labels readings |
+  by-id := log_sort-indices([(.station, :asc), (.observed, :desc)])
+  by-reading := log_sort-indices([(.observed, :desc), (.station, :asc)])
+  latest := log_sort-indices([(.station, :desc), (.observed, :asc)])
+  station-first := readings[by-id[1]]
+  @output/line <- station-first<string>
+  station-last := readings[by-id[-1]]
+  @output/line <- station-last<string>
+  readout-first := readings[by-reading[1]]
+  @output/line <- readout-first<string>
+  readout-last := readings[by-reading[-1]]
+  @output/line <- readout-last<string>
+  back-first := readings[latest[1]]
+  @output/line <- back-first<string>
+  back-last := readings[latest[-1]]
+  @output/line <- back-last<string>

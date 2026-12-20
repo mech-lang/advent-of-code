@@ -1,0 +1,23 @@
++> text
++> @input := cli/stdin
++> @output := cli/stdout
+
+parsed<[u64?]> := text/lines(@input/text)
+values := [x | x<u64> <- parsed]
+groups := values[1..=4]
+badges := values[5..=8]
+labels<{u64}> := badges
+serials<[u64]> := labels
+events := | serial<u64> group<u64> badge<u64> | serials groups badges |
+by-group := events_sort-indices([(.group, :desc), (.serial, :asc), (.badge, :desc)])
+by-serial := events_sort-indices([(.serial, :asc), (.badge, :asc)])
+back := events_sort-indices([(.serial, :desc), (.group, :asc)])
+ordered := badges[by-group]
+one := ordered[1]
+two := ordered[2]
+first := badges[by-serial[1]]
+last := badges[back[1]]
+@output/line <- one<string>
+@output/line <- two<string>
+@output/line <- first<string>
+@output/line <- last<string>

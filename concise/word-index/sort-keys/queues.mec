@@ -1,0 +1,24 @@
+Work queues
+===========
++> text
++> @input := cli/stdin
++> @output := cli/stdout
+===========
+
+  parsed<[u64?]> := text/lines(@input/text)
+  values := [item | item<u64> <- parsed]
+  teams := values[1..=4]
+  badges := values[5..=8]
+  tags<{u64}> := badges
+  serials<[u64]> := tags
+  jobs := | serial<u64> team<u64> badge<u64> | serials teams badges |
+  sequence := jobs_sort-indices([(.team, :desc), (.serial, :asc), (.badge, :desc)])
+  ranked := badges[sequence]
+  one := ranked[1]
+  two := ranked[2]
+  three := ranked[3]
+  four := ranked[4]
+  @output/line <- one<string>
+  @output/line <- two<string>
+  @output/line <- three<string>
+  @output/line <- four<string>

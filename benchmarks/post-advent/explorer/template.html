@@ -59,9 +59,16 @@
           </div>
           <label id="target-tool">Build output<select id="compile-target"><option value="default" selected>Standard builds</option><option value="all">All targets</option></select></label>
           <label id="series-tool">Dataset<select id="series">
-            <option value="paired" selected>Paired replay</option>
+            <option value="release" selected>M1 · Dec 19</option>
+            <option value="paired">Replay · Dec 15</option>
             <option value="raw">Survey · raw</option>
             <option value="adjusted">Survey · adjusted</option>
+          </select></label>
+          <label id="input-tool">Input<select id="dataset-input">
+            <option value="original" selected>Original</option>
+            <option value="changed">Changed</option>
+            <option value="blind-a">Set A</option>
+            <option value="blind-b">Set B</option>
           </select></label>
           <label id="timing-tool">Timing<select id="timing"><option value="launch" selected>Launch to exit</option><option value="resident">Resident execution</option></select></label>
           <small id="coverage" aria-live="polite"></small>

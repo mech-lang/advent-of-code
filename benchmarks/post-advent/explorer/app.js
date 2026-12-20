@@ -1,9 +1,10 @@
 const $=id=>document.getElementById(id);
-const {entries,colors,replay}=JSON.parse($('aoc-data').textContent);
+const {entries,colors,replay,release}=JSON.parse($('aoc-data').textContent);
 normalize(entries);
 const rawSurvey=rawRatios(entries);
 const replayRows=pairedRows(entries,replay.rows);
-let preferredSeries='paired';
+const releaseRows=Object.fromEntries(Object.entries(release.inputs).map(([key,rows])=>[key,pairedRows(entries,rows)]));
+let preferredSeries='release';
 const names=Object.keys(colors).sort((a,b)=>a.localeCompare(b));
 const golfMode=()=>$('golf-filter').querySelector('input:checked').value;
 const nonGolf=filterGolf(entries,'exclude');
@@ -102,10 +103,12 @@ function makeModel(){
   const window=speed?$('timing').value:'launch';
   const canPair=speed&&(!scatter||[x,y].includes('loc'));
   const canAdjust=speed&&window==='launch';
-  const series=preferredSeries==='paired'&&canPair?'paired':
+  const canRelease=canPair||state.view==='loc';
+  const series=preferredSeries==='release'&&canRelease?'release':preferredSeries==='paired'&&canPair?'paired':
     preferredSeries==='adjusted'&&canAdjust?'adjusted':'raw';
-  const paired=series==='paired';
-  const population=paired?replayRows:rawSurvey;
+  const current=series==='release',paired=current||series==='paired';
+  const dataset=$('dataset-input').value;
+  const population=current?releaseRows[dataset]:paired?replayRows:rawSurvey;
   const source=series==='adjusted'?fullSurvey:filterGolf(population,golf);
   const reviewed=series==='adjusted'?golfed:filterGolf(population,'only');
   const days=r=>state.days.has(r.day);
@@ -139,7 +142,7 @@ function makeModel(){
   if(window==='resident'&&paired)timing.description='After the readiness byte, through the final stdout read.';
   const axis=k=>({...metrics[k],...(k==='speed'?timing:{})});
   return {scope,daily,all,active,rows,omitted,summaries,selectedDays,counts:countsByLanguage(active),byKey,flagged,golf,
-    speed,builds,binary,target,window,timing,series,paired,canPair,canAdjust,x:axis(x),y:axis(y),available:measured.filter(days).length,total:base.filter(days).length};
+    speed,builds,binary,target,window,timing,series,paired,current,dataset,population,canRelease,canPair,canAdjust,x:axis(x),y:axis(y),available:measured.filter(days).length,total:base.filter(days).length};
 }
 function rail(){
   const q=$('search').value.toLowerCase().trim(),isPlot=state.view==='scatter';
@@ -184,13 +187,16 @@ function render(resetPage=true){
   }
   $('axis-tools').hidden=state.view!=='scatter';
   $('timing-tool').hidden=!model.speed;
-  $('series-tool').hidden=!model.speed;
-  $('series').options[0].disabled=!model.canPair;
-  $('series').options[2].disabled=!model.canAdjust;
+  $('series-tool').hidden=!(model.speed||model.canRelease);
+  $('input-tool').hidden=!model.current;
+  $('series').querySelector('[value="release"]').disabled=!model.canRelease;
+  $('series').querySelector('[value="paired"]').disabled=!model.canPair;
+  $('series').querySelector('[value="adjusted"]').disabled=!model.canAdjust;
+  $('evidence').textContent=model.current?'Compare timings':'Compare builds';
   $('series').value=model.series;
   $('study-note').classList.toggle('survey',!model.paired);
-  $('study-caption').innerHTML=model.paired
-    ? '<strong>Paired replay · '+esc(replay.cpu)+'</strong> &nbsp; '+replay.rounds+' rounds per window. Restricted Mech compiler. 33 of 34 finalists passed both inputs. Select Survey for all historical measurements.'
+  $('study-caption').innerHTML=model.current?releaseCaption():model.paired
+    ? '<strong>Dec 15 replay · '+esc(replay.cpu)+'</strong> &nbsp; '+replay.rounds+' rounds per window. Restricted Mech compiler. 33 of 34 finalists passed both inputs. Select Survey for all historical measurements.'
     : '<strong>Historical survey</strong> &nbsp; Includes tuned Mech builds and unverified historical timings. '+
       (model.series==='adjusted'?'Ratios use batch controls. Times are raw.':model.speed&&!model.canPair?
         'The replay covers speed and LOC only. Build and runtime samples can come from different binaries.':

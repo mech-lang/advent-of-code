@@ -13,6 +13,7 @@ if __package__ in (None, ""):
 
 from qualification.historical import check_inventory, frozen_join, labels
 from qualification.admit import replay
+from explorer.release import release
 
 HERE = Path(__file__).resolve().parent
 BINARY_TARGETS = {"native", "JVM", ".NET", "RV64", "CPython", "PyPy", "Ruby VM",
@@ -147,7 +148,9 @@ def payload(groups):
         raise ValueError(f"Unknown submissions in speed measurements {sorted(windows)}")
     if golf:
         raise ValueError(f'Unmatched golf reviews {sorted(golf)}')
-    return dict(replay=replay(HERE.parent, groups), colors={lang: colors.get(lang, "#6a8192") for lang in groups}, entries=entries)
+    archive = replay(HERE.parent, groups)
+    current = release(HERE.parents[2] / "concise/word-index", archive)
+    return dict(replay=archive, release=current, colors={lang: colors.get(lang, "#6a8192") for lang in groups}, entries=entries)
 
 
 def write_explorer(root, groups):
@@ -157,7 +160,7 @@ def write_explorer(root, groups):
     assets = {"DATA": inline, "LICENSE": (HERE / "LICENSE").read_text(),
               "CSS": "\n".join((HERE / f).read_text() for f in ["mech-palette.css", "style.css"]),
               "JS": "\n".join((HERE / f).read_text() for f in
-                              ["benchmark.js", "model.js", "app.js", "scatter.js", "distributions.js", "interact.js"])}
+                              ["benchmark.js", "model.js", "release.js", "app.js", "scatter.js", "distributions.js", "interact.js"])}
     assets["REVISION"] = hashlib.sha256((page + "".join(assets.values())).encode()).hexdigest()[:8]
     html = re.sub(r"@@([A-Z]+)@@", lambda m: assets[m[1]], page)
     target = root / "cumulative/explorer.html"

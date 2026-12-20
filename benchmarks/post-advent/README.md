@@ -1,10 +1,16 @@
 # Advent of Code 2026 community solution study
 
-## Audit and replay · December 15, 2026
+## Apple M1 · December 19, 2026
 
-[Open the live explorer](https://mech-lang.org/benchmarks/advent-of-code-2026/?v=2586bb1) · [Check the replay evidence](qualification/README.md) · [Inspect the compiler revisions](qualification/README.md#review-the-compiler-and-reproduce-the-tables) · [Day 1 follow-up](qualification/day01/covered/README.md)
+[Open the live explorer](https://mech-lang.org/benchmarks/advent-of-code-2026/?v=2e2d3253) · [12-day results](../../concise/word-index/bounds/README.md) · [All timings](../../concise/word-index/bounds/TIMINGS.md) · [Reproduce the measurements](../../concise/word-index/bounds/REPLAY.md)
 
-The default view compares 33 submissions with strict answer checks and paired timings. The broader [historical index](cumulative/submissions.csv) has 2,249 measured submissions out of 2,369 eligible. Those historical results came from different batches and include tuned implementations. See the [coverage table](coverage.csv) and [verification instructions](qualification/README.md#evidence-and-checks).
+The default compares 12 short Mech solutions and 22 retained programs across four familiar input sets. The charts show raw medians across both orders. **Compare timings** shows each order separately. Mech cleared both bounds in 170 of 176 launch and 175 of 176 resident comparisons. The remaining seven were inconclusive. The [December 20 test on Days 1 and 8](../../concise/word-index/reader-pairs/README.md) appears separately.
+
+## Archived replay · December 15, 2026
+
+[Open the archived replay](https://mech-lang.org/benchmarks/advent-of-code-2026/?series=paired) · [Check the replay evidence](qualification/README.md) · [Inspect the compiler revisions](qualification/README.md#review-the-compiler-and-reproduce-the-tables) · [Day 1 follow-up](qualification/day01/covered/README.md)
+
+The December 15 replay compares 33 submissions with strict answer checks and paired timings. The broader [historical index](cumulative/submissions.csv) has 2,249 measured submissions out of 2,369 eligible. Those historical results came from different batches and include tuned implementations. See the [coverage table](coverage.csv) and [verification instructions](qualification/README.md#evidence-and-checks).
 
 ## Earlier collection snapshot
 

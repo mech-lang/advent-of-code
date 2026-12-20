@@ -39,7 +39,7 @@ original programs.
 
 ## Review the compiler and reproduce the tables
 
-The [live explorer](https://mech-lang.org/benchmarks/advent-of-code-2026/?v=2586bb1) uses the frozen 12-day replay. Its restricted Mech participant is **[v01](https://github.com/mech-lang/mech/commit/83512c1fb51388ed5a143eb02bf4b11bdf886f25)**. The later Day 1 experiments have separate plans and never replace those 12-day observations.
+The [December 15 view](https://mech-lang.org/benchmarks/advent-of-code-2026/?series=paired) preserves the original 12-day replay. Its restricted Mech participant is **[v01](https://github.com/mech-lang/mech/commit/83512c1fb51388ed5a143eb02bf4b11bdf886f25)**. The later Day 1 experiments have separate plans and never replace those 12-day observations.
 
 | Compiler source | Role |
 | --- | --- |

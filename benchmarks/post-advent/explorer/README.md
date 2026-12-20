@@ -4,7 +4,11 @@ Download [explorer.html](../cumulative/explorer.html) and open it in a browser. 
 
 ## Reading the datasets
 
-Speed and LOC versus speed open on the [paired replay](../qualification/README.md). It includes 33 of the 34 finalists. One fixed-width C entry failed the original Day 1 example. **Compare builds** shows all finalists, paired uncertainty and an independent comparison of compiler settings. The replay keeps both windows on a single executable and has no separate memory or build measurements.
+**M1 · Dec 19** opens on the [12-day study](../../../concise/word-index/bounds/README.md). Scatter with speed and LOC, Speed and LOC use the 12 short Mech builds and 22 retained competitors. The input selector chooses one of four familiar sets (`?input=original`, `changed`, `blind-a`, `blind-b`). The charts show the raw median of 2,048 runs per program, input and window. The CSV identifies the input, evidence revision and executable. The same executable ran in both windows.
+
+**Compare timings** separates the two orders. Each decision uses 1,024 paired ratios and the grouped intervals. The panel lists all seven inconclusive results and shows the [December 20 reader comparison](../../../concise/word-index/reader-pairs/README.md) separately for Days 1 and 8. It never substitutes those timings for the full study. The builder checks the pinned exports and the 22 peer executable identities. [Recount the raw records](../../../concise/word-index/bounds/REPLAY.md) before changing the pins.
+
+**Replay · Dec 15** (`?series=paired`) retains the [restricted compiler comparison](../qualification/README.md) and **Compare builds**. Its chart excludes the Day 1 C entry that failed the original example. The December 19 study includes it because it passed all four timed inputs. Both replays keep memory, compilation and size separate.
 
 **Survey · raw** displays the original measurements with daily ratios calculated from raw medians. **Survey · adjusted** restores the old launch ratios. The survey includes tuned Mech binaries and legacy answer matching. A survey record can combine multiple builds. Times from its two windows cannot be subtracted to estimate startup costs. Memory, compilation, size, histograms and pie charts are survey views. Reset clears filters within the selected study.
 
@@ -85,7 +89,7 @@ Flag only the selected submission when its author explicitly describes code golf
 
 ## Maintenance
 
-From the parent study directory, run `python3 coverage.py --charts` and `python3 verify-coverage.py` to rebuild and check the index, SVG charts and explorer. Use `python3 explorer/build.py` to refresh only the HTML from the current index. The builder uses Python’s standard library and projects a fixed list of fields from the sanitized public index.
+From the parent study directory, run `python3 -B -m explorer.build` to rebuild the offline page from the public index and pinned timing reports. Run `python3 -B -m unittest explorer.test_release` to compare all chart medians to the per-program export and `python3 -B verify-coverage.py` to check the historical coverage.
 
 `node --test explorer/test.cjs` checks the data model and the static box plot CSV. For optional browser tests, make Playwright and its Chromium browser available and run `node --test explorer/browser.test.cjs`. Set `CHROMIUM_PATH` to use an existing browser executable.
 

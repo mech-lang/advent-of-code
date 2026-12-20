@@ -167,11 +167,14 @@ function pairedRows(entries,observations){
     if(sample.profile==='retained-tuned'||sample.excluded)continue;
     const {key,day,author,lang,url,source:link,eligible,scope,loc,golf,file,notes}=source.get(sample.key);
     // The survey memory, size, and build data can belong to other binaries.
-    const labels=notes.filter(label=>label!=='Tuned compiler campaign');
+    const labels=notes.filter(label=>label!=='Tuned compiler campaign'&&!(sample.caveat&&label==='Example override'));
     if(sample.profile==='thin-general-v1')labels.unshift('Restricted compiler');
-    rows.push({key,day,author,lang,url,source:link,eligible,scope,loc,golf,file,notes:labels,
+    if(sample.profile==='short-standard')labels.unshift('Short Mech source · Standard compiler');
+    if(sample.caveat)labels.unshift(sample.caveat);
+    rows.push({key,day,author,lang,url,source:sample.source??link,eligible,scope,loc:sample.loc??loc,
+      golf,file:sample.file??file,notes:labels,
       replay:sample,ms:sample.launch.ns/1e6,runs:sample.launch.runs,
-      windows:{resident:{ms:sample.resident.ns/1e6,runs:sample.resident.runs,timer:'native-paired-v1'}}});
+      windows:{resident:{ms:sample.resident.ns/1e6,runs:sample.resident.runs,timer:sample.timer??'native-paired-v1'}}});
   }
   normalize(rows);
   return rawRatios(rows);

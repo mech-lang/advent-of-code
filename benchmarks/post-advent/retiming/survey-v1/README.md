@@ -1,0 +1,9 @@
+# All-language retiming checkpoint
+
+This is a partial, independently identifiable survey dated December 20, 2026. The prior historical survey and controlled finalist replays remain available. Coverage uses the current candidate roster of one submission per author, language and day; confirmed single-part submissions are excluded. Day 12 has one computational part. Pending intake and eligibility reviews may change the denominator.
+
+Each recorded timing uses the pinned puzzle input and passes the strict answer parser on the original and a separate frozen input during admission. The record includes the observation identity and plan digest, input hashes, each duration, and the output hashes. Launch includes process startup, input delivery and exit. Resident times begin after input readiness and end with output completion. File-based and pipe-based transport are identified, and every recorded observation uses positive wall-clock time. Peak RSS is the operating system's per-process high-water mark during launch. The first cohort contains ten measured rounds and two warmups per admitted program. The remaining cohorts use four, six or ten measured rounds based on the historical costs, with two warmups and seeded order reversal in each pair.
+
+Compile and binary metrics in the new data apply to identified executable artifacts. Where an earlier compile observation is reused it must have the same artifact digest. A missing metric remains missing. The LOC provenance identifies the archived source measurement or earlier survey. Third-party source code, local commands and puzzle inputs are held privately.
+
+The coverage checkpoint includes preparation attempts, successful preparation, and completed timing windows. Failed builds, runtime failures and unresolved source records are retained in the working ledger. The report is ongoing and does not establish rankings for the complete field.

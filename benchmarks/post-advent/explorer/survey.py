@@ -1,0 +1,113 @@
+"""Join the independent retiming checkpoint and the eligible submission roster."""
+import csv
+import json
+import re
+from statistics import median
+from urllib.parse import urlsplit
+
+
+def https(url):
+    return url if url and urlsplit(url).scheme == 'https' else None
+
+
+def valid_digest(value):
+    return isinstance(value,str) and re.fullmatch('[0-9a-f]{64}',value)
+
+
+def measured_window(value):
+    ns=value['samples_ns']
+    if len(ns) not in (4,6,10) or any(type(n) is not int or n<=0 for n in ns):
+        raise ValueError('Invalid retiming vector')
+    if median(ns)!=value['median_ns'] or not valid_digest(value['identity']) or not valid_digest(value['plan']):
+        raise ValueError('Retiming sample identity or median mismatch')
+    if len(value['output_sha256'])!=len(ns) or any(not all(valid_digest(h) for h in outputs) or not outputs for outputs in value['output_sha256']):
+        raise ValueError('Retiming output identity mismatch')
+    return dict(ms=median(ns)/1_000_000,runs=len(ns),timer='survey-v1',transport='file' if 'file' in value['transport'] else 'pipe')
+
+
+def retiming_rows(root, entries, current=None):
+    directory=root/'retiming/survey-v1'
+    if not (directory/'measurements.json').exists():
+        return []
+    base={r['key']:{k:r[k] for k in ('key','day','author','lang','url','source','eligible','scope','golf','loc') if k in r} for r in entries if r['eligible']}
+    build_fields=('compileMs','compileSteps','compileTarget','bytes','executables','build')
+    for original in entries:
+        row=base.get(original['key'])
+        if row and original['lang']!='Mech':
+            row.update({k:original[k] for k in build_fields if k in original})
+            if 'compileMs' in row or 'bytes' in row:
+                row['notes']=['Earlier independent build for this submission variant']
+    if current:
+        for sample in current['inputs']['original']:
+            if sample.get('profile')=='short-standard' and sample['key'] in base:
+                base[sample['key']]['loc']=sample['loc']
+    with (root/'refresh-2026-12-20/new-submissions.csv').open() as stream:
+        intake=list(csv.DictReader(stream))
+    for r in intake:
+        if r['status']!='pending validation':continue
+        if r['key'] not in base:
+            base[r['key']]=dict(key=r['key'],day=int(r['day']),author=r['author'],lang=r['language'],url=https(r['post_url']),
+                source=next((https(u) for u in r['source_urls'].split(' | ') if https(u) and u!=r['post_url']),None),eligible=True,scope='pending validation')
+    data=json.loads((directory/'measurements.json').read_text())
+    for metric in data.get('source_metrics',[]):
+        if metric['key'] not in base or type(metric['loc']) is not int or metric['loc']<=0 or not all(valid_digest(x) for x in metric['source_sha256']):
+            raise ValueError('Invalid archived source metric')
+        if base[metric['key']]['lang']!='Mech':base[metric['key']]['loc']=metric['loc']
+    seen=set()
+    for r in data['rows']:
+
+        key=r['key']
+        if key in seen or key not in base:raise ValueError('Unexpected retimed submission '+key)
+        seen.add(key)
+        row=base[key]
+        if (row['day'],row['author'].casefold(),row['lang'])!=(r['day'],r['author'].casefold(),r['language']):raise ValueError('Retimed submission metadata mismatch '+key)
+        # A freshly measured variant may use different build artifacts.
+        for field in build_fields:row.pop(field,None)
+        row['scope']='retimed'
+        row['notes']=['Fresh survey · validated puzzle and alternate input']
+        launch=r['measurements'].get('launch')
+        if launch:
+            window=measured_window(launch)
+            row.update(ms=window['ms'],runs=window['runs'],runtimeIdentity=launch['identity'])
+            rss=launch.get('peak_rss_bytes')
+            if rss:
+                if len(rss)!=window['runs'] or any(type(n) is not int or n<=0 for n in rss) or median(rss)!=launch['median_peak_rss_bytes']:
+                    raise ValueError('Invalid peak RSS samples')
+                row.update(rss=median(rss),peaks=len(rss))
+        resident=r['measurements'].get('resident')
+        if resident:
+            row['windows']={'resident':measured_window(resident)|dict(identity=resident['identity'])}
+        if r.get('loc') is not None:
+            if type(r['loc']) is not int or r['loc']<=0:raise ValueError('Invalid source length')
+            row['loc']=r['loc']
+        retained=r.get('retained_build_metrics',{})
+        compile=retained.get('compile')
+        binary=retained.get('binary')
+        if compile:
+            if type(compile['ns']) is not int or compile['ns']<=0:raise ValueError('Invalid retained compile time')
+            row.update(compileMs=compile['ns']/1_000_000,compileSteps=compile['steps'],compileTarget=compile['target'])
+            row['notes'].append('Compile time from separately measured historical build')
+        if binary:
+            files=binary['files']
+            if not files or any(type(f['bytes']) is not int or f['bytes']<=0 or not valid_digest(f['sha256']) for f in files):raise ValueError('Invalid retained build output')
+            row.update(bytes=sum(f['bytes'] for f in files),executables=len(files),build='separate')
+            row.setdefault('compileTarget',binary.get('target','native'))
+            row['notes'].append('Binary size from separately measured historical build')
+        elif launch and launch.get('artifacts'):
+            files=launch['artifacts']
+            if any(type(f['bytes']) is not int or f['bytes']<=0 or not valid_digest(f['sha256']) for f in files):raise ValueError('Invalid measured build output')
+            row.update(bytes=sum(f['bytes'] for f in files),executables=len(files),build='rebuilt')
+            row.setdefault('compileTarget',files[0]['target'])
+        # A concurrent preparation time is not comparable with a separate build measurement.
+        if launch and 'compileMs' not in row and launch.get('compile_provenance') in ('historical matching artifact','fresh isolated build matching artifact'):
+            row.update(compileMs=launch['compile_ns']/1_000_000,compileSteps=1,compileTarget=launch['artifacts'][0]['target'])
+            row['notes'].append('Compile time with matching artifact digest · '+launch['compile_provenance'])
+    result=list(base.values())
+    for day in range(1,13):
+        rows=[r for r in result if r['day']==day]
+        minimum=min((r['ms'] for r in rows if r.get('ms',0)>0),default=None)
+        smallest=min((r['rss'] for r in rows if r.get('rss',0)>0),default=None)
+        for r in rows:
+            if r.get('ms'):r['speed']=r['ms']/minimum
+            if r.get('rss'):r['memory']=r['rss']/smallest
+    return result

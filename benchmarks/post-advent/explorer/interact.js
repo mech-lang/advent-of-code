@@ -103,12 +103,13 @@ function inspectRow(r,fromPlot){
     <span>${link(r.url,'Reddit post')} &nbsp; ${link(r.source,'Source')}</span></div>`;
   if(r.notes?.length)html+='<p class="case-note">'+esc(r.notes.join(' · '))+'</p>';
   if(r.replay)html+='<p>'+(model.current?releaseLabel():'Dec 15 replay')+' · Same executable in both windows</p><code class="build-hash">SHA-256 '+esc(r.replay.executable)+'</code>';
+  else if(r.ms&&model.retimed)html+='<p class="case-note">Fresh survey · strict puzzle and alternate-input checks.</p><code class="build-hash">Observation identity '+esc(r.runtimeIdentity)+'</code>';
   else if(r.ms)html+='<p class="case-note">Historical survey · Build identities can differ across measurements.</p>';
   if(r.golf) html+=`<p><b>Golfed</b> · ${esc(r.golf)}</p>`;
   html+=r.ms?infoStats([[model.timing.title,time(r.ms)],['Time / fastest',ratio(r.speed)],['Source lines',r.loc??'—'],
     ['LOC / shortest',ratio(r.length)],['Peak RSS',memory(r.rss)],['RSS / smallest',ratio(r.memory)]])+
-    `<p>${r.file?`<b>${esc(r.file)}</b> · `:''}${r.replay?'Exact output checked':'Historical'} · ${plural(r.runs,'timing sample')}${r.peaks?' · '+plural(r.peaks,'memory sample'):''}. Ratios use Day ${r.day} baselines${model.golf==='only'?' for golfed solutions only':model.golf==='exclude'?' excluding golfed solutions':''}.</p>`
-    :`<p>${esc(r.scope)} · No measurement.</p>`;
+    `<p>${r.file?`<b>${esc(r.file)}</b> · `:''}${r.replay||model.retimed?'Exact output checked':'Historical'} · ${plural(r.runs,'timing sample')}${r.peaks?' · '+plural(r.peaks,'memory sample'):''}. Ratios use Day ${r.day} baselines${model.golf==='only'?' for golfed solutions only':model.golf==='exclude'?' excluding golfed solutions':''}.</p>`
+    :`<p>${esc(r.scope)} · ${model.retimed?'Fresh speed unavailable':'No measurement'}.</p>`;
   if(r.runNote) html+='<p><b>Run details</b> · '+esc(r.runNote)+'</p>';
   if(r.compileMs){
     html+='<h3>Compile time</h3>'+infoStats([['Build time',buildTime(r.compileMs)],['Output',esc(r.compileTarget)],['Build / fastest',ratio(r.compile)]])+
@@ -119,8 +120,8 @@ function inspectRow(r,fromPlot){
       '<p>'+plural(r.executables,'file')+' · '+esc(r.compileTarget)+' · '+(r.build==='rebuilt'?'Rebuilt and answer-checked':r.build==='separate'?'Answer-checked in a separate build':'Archived benchmark build')+'. Shared libraries are excluded.</p>';
   }
   if(r.ms){
-    const raw=(r.replay?model.population:entries).find(v=>v.key===r.key);
-    if(!r.replay)html+='<h3>Historical launch baselines</h3>'+infoStats([['Raw / day minimum',ratio(rawSurvey.find(v=>v.key===r.key).speed)],['Batch-adjusted',ratio(raw.speed)]])+
+    const raw=(r.replay||model.retimed?model.population:entries).find(v=>v.key===r.key);
+    if(!r.replay&&!model.retimed)html+='<h3>Historical launch baselines</h3>'+infoStats([['Raw / day minimum',ratio(rawSurvey.find(v=>v.key===r.key).speed)],['Batch-adjusted',ratio(raw.speed)]])+
       '<p>Both ratios use the full historical day before filters. The adjusted ratio uses the Mech control in each batch.</p>';
     const times={launch:raw,...raw.windows};
     html+='<h3>Speed measurements</h3><div class="stats">'+Object.entries(timings).map(([key,t])=>
@@ -156,7 +157,7 @@ function inspectLanguage(lang,fromPlot){
   let html=`<div class="row"><span>${colorName(lang)} · ${plural(rows.length,'submission')} · ${plural(s.days,'day')}</span>
     <button class="bordered" data-only="${esc(lang)}">Show only ${esc(lang)}</button></div>`;
   if(s.speed){
-    html+=model.current?'<p>'+releaseLabel()+' · '+(lang==='Mech'?'Short sources · Standard compiler':'Retained executables')+' · Both orders combined</p>':
+    html+=model.retimed?'<p class="case-note">Fresh verified survey · field incomplete · raw medians.</p>':model.current?'<p>'+releaseLabel()+' · '+(lang==='Mech'?'Short sources · Standard compiler':'Retained executables')+' · Both orders combined</p>':
       model.paired?'<p>Dec 15 replay · '+(lang==='Mech'?'Restricted compiler':'Retained executable')+' · Same binary across both windows</p>':
       '<p class="case-note">Historical survey · '+(lang==='Mech'?'Tuned compiler campaign · ':'')+
       (model.series==='adjusted'?'Batch-adjusted launch ratios':'Raw medians')+' · Historical output checks had known gaps.</p>';
@@ -246,13 +247,13 @@ function download(){
     return '"'+(/^[=+@-]/.test(v)?"'":"")+v.replaceAll('"','""')+'"';
   };
   const cols=['key','day','lang','author','loc','length','ms','speed','rss','memory','scope','url','source','golf'];
-  const original=new Map((model.paired?model.population:entries).map(r=>[r.key,r]));
-  const csv=['key,day,language,author,loc,loc_times_shortest,ms,time_times_fastest,rss_bytes,rss_times_smallest,scope,url,source,golf_reason,launch_ms,launch_samples,resident_ms,resident_samples,timing_window,timing_samples,binary_bytes,binary_times_smallest,executable_count,binary_build,compile_ms,compile_times_fastest,compile_target,compile_steps,build_population,resident_input,resident_timer,dataset,profile,executable_sha256,review_notes,survey_raw_launch_ratio,survey_adjusted_launch_ratio,input_set,evidence_revision',
+  const original=new Map((model.paired||model.retimed?model.population:entries).map(r=>[r.key,r]));
+  const csv=['key,day,language,author,loc,loc_times_shortest,ms,time_times_fastest,rss_bytes,rss_times_smallest,scope,url,source,golf_reason,launch_ms,launch_samples,resident_ms,resident_samples,timing_window,timing_samples,binary_bytes,binary_times_smallest,executable_count,binary_build,compile_ms,compile_times_fastest,compile_target,compile_steps,build_population,resident_input,resident_timer,dataset,profile,executable_sha256,review_notes,survey_raw_launch_ratio,survey_adjusted_launch_ratio,input_set,evidence_revision,observation_identity',
     ...filtered().map(row=>{
       const raw=original.get(row.key),{resident}=raw.windows??{};
       return [...cols.map(k=>row[k]),raw.ms,raw.runs,resident?.ms,resident?.runs,
         model.window,row.runs,row.bytes,row.binary,row.executables,row.build,row.compileMs,row.compile,row.compileTarget,row.compileSteps,model.target,resident?(resident.transport||'pipe'):'',resident?.timer,model.series,
-        row.replay?.profile,row.replay?.executable,row.notes?.join(' · '),row.replay?'':rawSurvey.find(r=>r.key===row.key).speed,row.replay?'':raw.speed,model.current?model.dataset:'',model.current?release.revision:''].map(quote).join(',');
+        row.replay?.profile,row.replay?.executable,row.notes?.join(' · '),row.replay||model.retimed?'':rawSurvey.find(r=>r.key===row.key)?.speed,row.replay||model.retimed?'':raw.speed,model.current?model.dataset:model.retimed?'original':'',model.current?release.revision:'',model.retimed?(model.window==='resident'?resident?.identity:raw.runtimeIdentity):''].map(quote).join(',');
     })].join('\r\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
   a.download='advent-2026-'+state.view+'-'+model.window+(model.current?'-'+model.dataset:'')+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
@@ -402,7 +403,7 @@ for(const target of [...targets].sort((a,b)=>a.localeCompare(b))){
 }
 const initial=new URLSearchParams(location.search);
 if(Object.hasOwn(release.inputs,initial.get('input')))$('dataset-input').value=initial.get('input');
-if(['paired','raw','adjusted'].includes(initial.get('series')))preferredSeries=initial.get('series');
+if(['paired','raw','adjusted','retiming'].includes(initial.get('series')))preferredSeries=initial.get('series');
 if([...$('compile-target').options].some(o=>o.value===initial.get('target')))$('compile-target').value=initial.get('target');
 if(Object.hasOwn(timings,initial.get('timing')))$('timing').value=initial.get('timing');
 for(const k of ['x','y'])if(Object.hasOwn(metrics,initial.get(k)))$('axis-'+k).value=initial.get(k);

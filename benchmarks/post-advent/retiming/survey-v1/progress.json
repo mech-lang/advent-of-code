@@ -16,6 +16,14 @@
     "verified part 1 only": 22,
     "verified part 2 only": 13
   },
+  "build_metric_applicability_estimate": {
+    "binary": 2009,
+    "binary_coverage_percent": 95.17,
+    "compile": 2100,
+    "compile_coverage_percent": 94.57,
+    "missing_binary": 97,
+    "missing_compile": 114
+  },
   "cohorts": [
     {
       "admitted": 17,
@@ -40,26 +48,47 @@
       "elapsed_seconds": 76.12977385520935,
       "measured_seconds": 38.22566731,
       "sample_count": 2404
+    },
+    {
+      "admitted": 91,
+      "batch": "survey-v1",
+      "day": 3,
+      "elapsed_seconds": 804.6559393405914,
+      "measured_seconds": 775.871805439,
+      "sample_count": 1515
     }
   ],
   "completion_percent": {
     "attempted": 96.03,
-    "launch": 11.03,
+    "launch": 14.79,
     "loc": 93.94,
-    "memory": 11.03,
-    "preflight_checked": 11.24,
-    "preflight_passed": 11.16,
+    "memory": 14.79,
+    "preflight_checked": 18.01,
+    "preflight_passed": 17.38,
     "prepared": 24.36,
-    "resident": 9.95
+    "resident": 12.95
   },
-  "fully_retimed": 238,
-  "fully_retimed_percent": 9.95,
+  "fully_retimed": 309,
+  "fully_retimed_percent": 12.91,
   "historical": {
     "binary": 1920,
     "compile": 1998,
+    "eligible_languages": 98,
+    "language_categories": 101,
     "launch": 2249,
     "loc": 2245,
-    "resident": 2249
+    "resident": 2249,
+    "timed_languages": 96
+  },
+  "languages": {
+    "eligible": 98,
+    "launch": 27,
+    "prepared": 28,
+    "resident": 24
+  },
+  "new_or_untimed_cases_estimate": {
+    "count": 144,
+    "seconds": 1637.622641193
   },
   "per_day": {
     "1": {
@@ -75,8 +104,8 @@
       "preflight_checked": 145,
       "preflight_passed": 143,
       "prepared": 145,
-      "ready_execution_seconds_estimate": 7.0,
-      "remaining_execution_seconds_estimate": 225.6,
+      "ready_execution_seconds_estimate": 1.9,
+      "remaining_execution_seconds_estimate": 220.6,
       "resident": 125
     },
     "2": {
@@ -92,26 +121,26 @@
       "preflight_checked": 104,
       "preflight_passed": 104,
       "prepared": 104,
-      "ready_execution_seconds_estimate": 3.2,
-      "remaining_execution_seconds_estimate": 407.1,
+      "ready_execution_seconds_estimate": 1.0,
+      "remaining_execution_seconds_estimate": 404.9,
       "resident": 97
     },
     "3": {
       "attempted": 267,
-      "binary": 0,
-      "compile": 0,
+      "binary": 41,
+      "compile": 11,
       "eligible": 273,
-      "fully_retimed": 0,
-      "fully_retimed_percent": 0.0,
-      "launch": 0,
+      "fully_retimed": 71,
+      "fully_retimed_percent": 26.01,
+      "launch": 90,
       "loc": 267,
-      "memory": 0,
-      "preflight_checked": 3,
-      "preflight_passed": 3,
+      "memory": 90,
+      "preflight_checked": 101,
+      "preflight_passed": 91,
       "prepared": 101,
-      "ready_execution_seconds_estimate": 942.4,
-      "remaining_execution_seconds_estimate": 6069.7,
-      "resident": 0
+      "ready_execution_seconds_estimate": 170.7,
+      "remaining_execution_seconds_estimate": 5298.0,
+      "resident": 72
     },
     "4": {
       "attempted": 288,
@@ -123,8 +152,8 @@
       "launch": 0,
       "loc": 275,
       "memory": 0,
-      "preflight_checked": 0,
-      "preflight_passed": 0,
+      "preflight_checked": 64,
+      "preflight_passed": 61,
       "prepared": 75,
       "ready_execution_seconds_estimate": 259.4,
       "remaining_execution_seconds_estimate": 3146.5,
@@ -194,7 +223,7 @@
       "preflight_checked": 0,
       "preflight_passed": 0,
       "prepared": 34,
-      "ready_execution_seconds_estimate": 106.0,
+      "ready_execution_seconds_estimate": 107.0,
       "remaining_execution_seconds_estimate": 406.5,
       "resident": 0
     },
@@ -262,26 +291,1055 @@
       "preflight_checked": 17,
       "preflight_passed": 17,
       "prepared": 17,
-      "ready_execution_seconds_estimate": 2.3,
-      "remaining_execution_seconds_estimate": 866.5,
+      "ready_execution_seconds_estimate": 1.1,
+      "remaining_execution_seconds_estimate": 865.3,
       "resident": 16
     }
   },
-  "preflight_seconds_estimate": 5310.0,
-  "ready_seconds_from_historical_cost": 1631.420104944,
-  "remaining_seconds_from_historical_cost": 17671.087506911,
-  "time": "2026-12-20T20:32:24.371952+00:00",
+  "per_language": {
+    "APL": {
+      "binary_coverage": 0,
+      "launch": 0,
+      "loc": 12,
+      "memory": 0,
+      "prepared": 0,
+      "resident": 0,
+      "retained_compile": 0,
+      "total": 20
+    },
+    "Ada": {
+      "binary_coverage": 3,
+      "launch": 0,
+      "loc": 3,
+      "memory": 0,
+      "prepared": 0,
+      "resident": 0,
+      "retained_compile": 3,
+      "total": 3
+    },
+    "Admiran": {
+      "binary_coverage": 5,
+      "launch": 0,
+      "loc": 5,
+      "memory": 0,
+      "prepared": 0,
+      "resident": 0,
+      "retained_compile": 5,
+      "total": 5
+    },
+    "Amber": {
+      "binary_coverage": 0,
+      "launch": 0,
+      "loc": 1,
+      "memory": 0,
+      "prepared": 0,
+      "resident": 0,
+      "retained_compile": 0,
+      "total": 1
+    },
+    "Anathame": {
+      "binary_coverage": 0,
+      "launch": 0,
+      "loc": 4,
+      "memory": 0,
+      "prepared": 0,
+      "resident": 0,
+      "retained_compile": 0,
+      "total": 7
+    },
+    "Andy C++": {
+      "binary_coverage": 0,
+      "launch": 0,
+      "loc": 5,
+      "memory": 0,
+      "prepared": 0,
+      "resident": 0,
+      "retained_compile": 0,
+      "total": 5
+    },
+    "Assembly": {
+      "binary_coverage": 6,
+      "launch": 0,
+      "loc": 6,
+      "memory": 0,
+      "prepared": 0,
+      "resident": 0,
+      "retained_compile": 6,
+      "total": 8
+    },
+    "BQN": {
+      "binary_coverage": 0,
+      "launch": 0,
+      "loc": 2,
+      "memory": 0,
+      "prepared": 0,
+      "resident": 0,
+      "retained_compile": 0,
+      "total": 2
+    },
+    "Bash": {
+      "binary_coverage": 0,
+      "launch": 5,
+      "loc": 11,
+      "memory": 5,
+      "prepared": 6,
+      "resident": 3,
+      "retained_compile": 0,
+      "total": 12
+    },
+    "Batchfile": {
+      "binary_coverage": 0,
+      "launch": 0,
+      "loc": 2,
+      "memory": 0,
+      "prepared": 0,
+      "resident": 0,
+      "retained_compile": 0,
+      "total": 7
+    },
+    "Befunge": {
+      "binary_coverage": 0,
+      "launch": 0,
+      "loc": 1,
+      "memory": 0,
+      "prepared": 0,
+      "resident": 0,
+      "retained_compile": 0,
+      "total": 1
+    },
+    "Blender Geometry Nodes": {
+      "binary_coverage": 0,
+      "launch": 0,
+      "loc": 0,
+      "memory": 0,
+      "prepared": 0,
+      "resident": 0,
+      "retained_compile": 0,
+      "total": 2
+    },
+    "C": {
+      "binary_coverage": 48,
+      "launch": 12,
+      "loc": 48,
+      "memory": 12,
+      "prepared": 19,
+      "resident": 12,
+      "retained_compile": 48,
+      "total": 48
+    },
+    "C#": {
+      "binary_coverage": 120,
+      "launch": 18,
+      "loc": 120,
+      "memory": 18,
+      "prepared": 23,
+      "resident": 10,
+      "retained_compile": 120,
+      "total": 123
+    },
+    "C++": {
+      "binary_coverage": 113,
+      "launch": 17,
+      "loc": 113,
+      "memory": 17,
+      "prepared": 21,
+      "resident": 14,
+      "retained_compile": 113,
+      "total": 121
+    },
+    "COBOL": {
+      "binary_coverage": 2,
+      "launch": 0,
+      "loc": 2,
+      "memory": 0,
+      "prepared": 0,
+      "resident": 0,
+      "retained_compile": 2,
+      "total": 2
+    },
+    "Ceylon": {
+      "binary_coverage": 1,
+      "launch": 0,
+      "loc": 1,
+      "memory": 0,
+      "prepared": 0,
+      "resident": 0,
+      "retained_compile": 1,
+      "total": 1
+    },
+    "Chatter": {
+      "binary_coverage": 0,
+      "launch": 0,
+      "loc": 3,
+      "memory": 0,
+      "prepared": 0,
+      "resident": 0,
+      "retained_compile": 0,
+      "total": 3
+    },
+    "Clojure": {
+      "binary_coverage": 21,
+      "launch": 0,
+      "loc": 21,
+      "memory": 0,
+      "prepared": 0,
+      "resident": 0,
+      "retained_compile": 21,
+      "total": 21
+    },
+    "Common Lisp": {
+      "binary_coverage": 7,
+      "launch": 2,
+      "loc": 9,
+      "memory": 2,
+      "prepared": 3,
+      "resident": 0,
+      "retained_compile": 7,
+      "total": 9
+    },
+    "Crystal": {
+      "binary_coverage": 7,
+      "launch": 0,
+      "loc": 7,
+      "memory": 0,
+      "prepared": 0,
+      "resident": 0,
+      "retained_compile": 7,
+      "total": 7
+    },
+    "D": {
+      "binary_coverage": 6,
+      "launch": 0,
+      "loc": 6,
+      "memory": 0,
+      "prepared": 0,
+      "resident": 0,
+      "retained_compile": 6,
+      "total": 6
+    },
+    "Dart": {
+      "binary_coverage": 6,
+      "launch": 0,
+      "loc": 6,
+      "memory": 0,
+      "prepared": 0,
+      "resident": 0,
+      "retained_compile": 6,
+      "total": 6
+    },
+    "Desmos": {
+      "binary_coverage": 0,
+      "launch": 0,
+      "loc": 0,
+      "memory": 0,
+      "prepared": 0,
+      "resident": 0,
+      "retained_compile": 0,
+      "total": 1
+    },
+    "Easylang": {
+      "binary_coverage": 0,
+      "launch": 0,
+      "loc": 6,
+      "memory": 0,
+      "prepared": 0,
+      "resident": 0,
+      "retained_compile": 0,
+      "total": 6
+    },
+    "Eiffel": {
+      "binary_coverage": 1,
+      "launch": 0,
+      "loc": 1,
+      "memory": 0,
+      "prepared": 0,
+      "resident": 0,
+      "retained_compile": 1,
+      "total": 1
+    },
+    "Elixir": {
+      "binary_coverage": 13,
+      "launch": 0,
+      "loc": 13,
+      "memory": 0,
+      "prepared": 0,
+      "resident": 0,
+      "retained_compile": 13,
+      "total": 13
+    },
+    "Elle": {
+      "binary_coverage": 12,
+      "launch": 4,
+      "loc": 12,
+      "memory": 4,
+      "prepared": 12,
+      "resident": 1,
+      "retained_compile": 12,
+      "total": 12
+    },
+    "Emacs Lisp": {
+      "binary_coverage": 4,
+      "launch": 0,
+      "loc": 4,
+      "memory": 0,
+      "prepared": 0,
+      "resident": 0,
+      "retained_compile": 4,
+      "total": 6
+    },
+    "Excel": {
+      "binary_coverage": 0,
+      "launch": 0,
+      "loc": 8,
+      "memory": 0,
+      "prepared": 0,
+      "resident": 0,
+      "retained_compile": 0,
+      "total": 19
+    },
+    "F#": {
+      "binary_coverage": 53,
+      "launch": 11,
+      "loc": 53,
+      "memory": 11,
+      "prepared": 13,
+      "resident": 6,
+      "retained_compile": 53,
+      "total": 55
+    },
+    "Factor": {
+      "binary_coverage": 0,
+      "launch": 0,
+      "loc": 13,
+      "memory": 0,
+      "prepared": 0,
+      "resident": 0,
+      "retained_compile": 0,
+      "total": 13
+    },
+    "Forth": {
+      "binary_coverage": 0,
+      "launch": 0,
+      "loc": 3,
+      "memory": 0,
+      "prepared": 0,
+      "resident": 0,
+      "retained_compile": 0,
+      "total": 3
+    },
+    "Futhark": {
+      "binary_coverage": 1,
+      "launch": 0,
+      "loc": 1,
+      "memory": 0,
+      "prepared": 0,
+      "resident": 0,
+      "retained_compile": 1,
+      "total": 1
+    },
+    "Fuzion": {
+      "binary_coverage": 7,
+      "launch": 0,
+      "loc": 7,
+      "memory": 0,
+      "prepared": 0,
+      "resident": 0,
+      "retained_compile": 7,
+      "total": 9
+    },
+    "Gleam": {
+      "binary_coverage": 0,
+      "launch": 0,
+      "loc": 9,
+      "memory": 0,
+      "prepared": 0,
+      "resident": 0,
+      "retained_compile": 9,
+      "total": 9
+    },
+    "Go": {
+      "binary_coverage": 40,
+      "launch": 14,
+      "loc": 40,
+      "memory": 14,
+      "prepared": 22,
+      "resident": 12,
+      "retained_compile": 40,
+      "total": 40
+    },
+    "Goal": {
+      "binary_coverage": 0,
+      "launch": 0,
+      "loc": 14,
+      "memory": 0,
+      "prepared": 0,
+      "resident": 0,
+      "retained_compile": 0,
+      "total": 15
+    },
+    "Goose": {
+      "binary_coverage": 2,
+      "launch": 0,
+      "loc": 2,
+      "memory": 0,
+      "prepared": 0,
+      "resident": 0,
+      "retained_compile": 2,
+      "total": 2
+    },
+    "Hack": {
+      "binary_coverage": 0,
+      "launch": 0,
+      "loc": 0,
+      "memory": 0,
+      "prepared": 0,
+      "resident": 0,
+      "retained_compile": 0,
+      "total": 1
+    },
+    "Haskell": {
+      "binary_coverage": 82,
+      "launch": 23,
+      "loc": 82,
+      "memory": 23,
+      "prepared": 24,
+      "resident": 19,
+      "retained_compile": 82,
+      "total": 82
+    },
+    "IBM RPG IV": {
+      "binary_coverage": 0,
+      "launch": 0,
+      "loc": 0,
+      "memory": 0,
+      "prepared": 0,
+      "resident": 0,
+      "retained_compile": 0,
+      "total": 1
+    },
+    "Intcode": {
+      "binary_coverage": 0,
+      "launch": 0,
+      "loc": 3,
+      "memory": 0,
+      "prepared": 0,
+      "resident": 0,
+      "retained_compile": 0,
+      "total": 5
+    },
+    "Ivy": {
+      "binary_coverage": 0,
+      "launch": 0,
+      "loc": 2,
+      "memory": 0,
+      "prepared": 0,
+      "resident": 0,
+      "retained_compile": 0,
+      "total": 2
+    },
+    "J": {
+      "binary_coverage": 0,
+      "launch": 0,
+      "loc": 4,
+      "memory": 0,
+      "prepared": 0,
+      "resident": 0,
+      "retained_compile": 0,
+      "total": 5
+    },
+    "Java": {
+      "binary_coverage": 31,
+      "launch": 8,
+      "loc": 31,
+      "memory": 8,
+      "prepared": 10,
+      "resident": 6,
+      "retained_compile": 31,
+      "total": 31
+    },
+    "JavaScript": {
+      "binary_coverage": 57,
+      "launch": 12,
+      "loc": 57,
+      "memory": 12,
+      "prepared": 18,
+      "resident": 12,
+      "retained_compile": 57,
+      "total": 58
+    },
+    "Jou": {
+      "binary_coverage": 1,
+      "launch": 0,
+      "loc": 1,
+      "memory": 0,
+      "prepared": 0,
+      "resident": 0,
+      "retained_compile": 1,
+      "total": 1
+    },
+    "Julia": {
+      "binary_coverage": 25,
+      "launch": 5,
+      "loc": 25,
+      "memory": 5,
+      "prepared": 8,
+      "resident": 5,
+      "retained_compile": 25,
+      "total": 26
+    },
+    "K": {
+      "binary_coverage": 0,
+      "launch": 0,
+      "loc": 6,
+      "memory": 0,
+      "prepared": 0,
+      "resident": 0,
+      "retained_compile": 0,
+      "total": 6
+    },
+    "Kotlin": {
+      "binary_coverage": 48,
+      "launch": 0,
+      "loc": 48,
+      "memory": 0,
+      "prepared": 0,
+      "resident": 0,
+      "retained_compile": 48,
+      "total": 51
+    },
+    "LaTeX": {
+      "binary_coverage": 0,
+      "launch": 0,
+      "loc": 1,
+      "memory": 0,
+      "prepared": 0,
+      "resident": 0,
+      "retained_compile": 0,
+      "total": 1
+    },
+    "Lean 4": {
+      "binary_coverage": 13,
+      "launch": 0,
+      "loc": 13,
+      "memory": 0,
+      "prepared": 0,
+      "resident": 0,
+      "retained_compile": 13,
+      "total": 23
+    },
+    "Lisp": {
+      "binary_coverage": 3,
+      "launch": 0,
+      "loc": 3,
+      "memory": 0,
+      "prepared": 0,
+      "resident": 0,
+      "retained_compile": 3,
+      "total": 3
+    },
+    "Lobster": {
+      "binary_coverage": 10,
+      "launch": 0,
+      "loc": 10,
+      "memory": 0,
+      "prepared": 0,
+      "resident": 0,
+      "retained_compile": 10,
+      "total": 10
+    },
+    "Lua": {
+      "binary_coverage": 16,
+      "launch": 4,
+      "loc": 16,
+      "memory": 4,
+      "prepared": 4,
+      "resident": 4,
+      "retained_compile": 16,
+      "total": 16
+    },
+    "Mech": {
+      "binary_coverage": 4,
+      "launch": 4,
+      "loc": 12,
+      "memory": 4,
+      "prepared": 12,
+      "resident": 4,
+      "retained_compile": 0,
+      "total": 12
+    },
+    "Mojo": {
+      "binary_coverage": 9,
+      "launch": 0,
+      "loc": 9,
+      "memory": 0,
+      "prepared": 0,
+      "resident": 0,
+      "retained_compile": 9,
+      "total": 9
+    },
+    "Nilang": {
+      "binary_coverage": 0,
+      "launch": 0,
+      "loc": 1,
+      "memory": 0,
+      "prepared": 0,
+      "resident": 0,
+      "retained_compile": 0,
+      "total": 1
+    },
+    "Nim": {
+      "binary_coverage": 22,
+      "launch": 8,
+      "loc": 22,
+      "memory": 8,
+      "prepared": 12,
+      "resident": 8,
+      "retained_compile": 22,
+      "total": 22
+    },
+    "Nix": {
+      "binary_coverage": 0,
+      "launch": 0,
+      "loc": 4,
+      "memory": 0,
+      "prepared": 0,
+      "resident": 0,
+      "retained_compile": 0,
+      "total": 6
+    },
+    "OCaml": {
+      "binary_coverage": 20,
+      "launch": 4,
+      "loc": 20,
+      "memory": 4,
+      "prepared": 6,
+      "resident": 3,
+      "retained_compile": 20,
+      "total": 21
+    },
+    "Odin": {
+      "binary_coverage": 45,
+      "launch": 0,
+      "loc": 45,
+      "memory": 0,
+      "prepared": 1,
+      "resident": 0,
+      "retained_compile": 45,
+      "total": 46
+    },
+    "PFCL": {
+      "binary_coverage": 0,
+      "launch": 0,
+      "loc": 4,
+      "memory": 0,
+      "prepared": 0,
+      "resident": 0,
+      "retained_compile": 0,
+      "total": 7
+    },
+    "PHP": {
+      "binary_coverage": 17,
+      "launch": 3,
+      "loc": 17,
+      "memory": 3,
+      "prepared": 3,
+      "resident": 3,
+      "retained_compile": 17,
+      "total": 17
+    },
+    "Pascal": {
+      "binary_coverage": 30,
+      "launch": 0,
+      "loc": 30,
+      "memory": 0,
+      "prepared": 0,
+      "resident": 0,
+      "retained_compile": 30,
+      "total": 30
+    },
+    "Perl": {
+      "binary_coverage": 0,
+      "launch": 3,
+      "loc": 34,
+      "memory": 3,
+      "prepared": 4,
+      "resident": 3,
+      "retained_compile": 0,
+      "total": 37
+    },
+    "PonieScript": {
+      "binary_coverage": 6,
+      "launch": 0,
+      "loc": 6,
+      "memory": 0,
+      "prepared": 0,
+      "resident": 0,
+      "retained_compile": 6,
+      "total": 6
+    },
+    "PowerShell": {
+      "binary_coverage": 0,
+      "launch": 0,
+      "loc": 9,
+      "memory": 0,
+      "prepared": 0,
+      "resident": 0,
+      "retained_compile": 0,
+      "total": 9
+    },
+    "Prolog": {
+      "binary_coverage": 9,
+      "launch": 0,
+      "loc": 10,
+      "memory": 0,
+      "prepared": 0,
+      "resident": 0,
+      "retained_compile": 9,
+      "total": 10
+    },
+    "Python": {
+      "binary_coverage": 555,
+      "launch": 131,
+      "loc": 567,
+      "memory": 131,
+      "prepared": 266,
+      "resident": 125,
+      "retained_compile": 555,
+      "total": 584
+    },
+    "Quest": {
+      "binary_coverage": 2,
+      "launch": 0,
+      "loc": 2,
+      "memory": 0,
+      "prepared": 0,
+      "resident": 0,
+      "retained_compile": 2,
+      "total": 3
+    },
+    "R": {
+      "binary_coverage": 20,
+      "launch": 0,
+      "loc": 20,
+      "memory": 0,
+      "prepared": 0,
+      "resident": 0,
+      "retained_compile": 20,
+      "total": 20
+    },
+    "Racket": {
+      "binary_coverage": 21,
+      "launch": 0,
+      "loc": 21,
+      "memory": 0,
+      "prepared": 0,
+      "resident": 0,
+      "retained_compile": 21,
+      "total": 21
+    },
+    "Raku": {
+      "binary_coverage": 11,
+      "launch": 0,
+      "loc": 11,
+      "memory": 0,
+      "prepared": 0,
+      "resident": 0,
+      "retained_compile": 11,
+      "total": 12
+    },
+    "Roc": {
+      "binary_coverage": 16,
+      "launch": 0,
+      "loc": 16,
+      "memory": 0,
+      "prepared": 0,
+      "resident": 0,
+      "retained_compile": 16,
+      "total": 18
+    },
+    "Rockstar": {
+      "binary_coverage": 0,
+      "launch": 0,
+      "loc": 6,
+      "memory": 0,
+      "prepared": 0,
+      "resident": 0,
+      "retained_compile": 0,
+      "total": 7
+    },
+    "Ruby": {
+      "binary_coverage": 29,
+      "launch": 8,
+      "loc": 30,
+      "memory": 8,
+      "prepared": 9,
+      "resident": 6,
+      "retained_compile": 29,
+      "total": 31
+    },
+    "Rust": {
+      "binary_coverage": 267,
+      "launch": 36,
+      "loc": 267,
+      "memory": 36,
+      "prepared": 58,
+      "resident": 35,
+      "retained_compile": 267,
+      "total": 273
+    },
+    "SQL": {
+      "binary_coverage": 0,
+      "launch": 5,
+      "loc": 21,
+      "memory": 5,
+      "prepared": 6,
+      "resident": 5,
+      "retained_compile": 0,
+      "total": 27
+    },
+    "Sabre": {
+      "binary_coverage": 0,
+      "launch": 0,
+      "loc": 3,
+      "memory": 0,
+      "prepared": 0,
+      "resident": 0,
+      "retained_compile": 0,
+      "total": 3
+    },
+    "Scala": {
+      "binary_coverage": 30,
+      "launch": 0,
+      "loc": 30,
+      "memory": 0,
+      "prepared": 0,
+      "resident": 0,
+      "retained_compile": 30,
+      "total": 30
+    },
+    "Scheme": {
+      "binary_coverage": 12,
+      "launch": 0,
+      "loc": 18,
+      "memory": 0,
+      "prepared": 0,
+      "resident": 0,
+      "retained_compile": 12,
+      "total": 21
+    },
+    "Scratch": {
+      "binary_coverage": 0,
+      "launch": 0,
+      "loc": 1,
+      "memory": 0,
+      "prepared": 0,
+      "resident": 0,
+      "retained_compile": 0,
+      "total": 1
+    },
+    "Shell": {
+      "binary_coverage": 0,
+      "launch": 1,
+      "loc": 3,
+      "memory": 1,
+      "prepared": 1,
+      "resident": 0,
+      "retained_compile": 0,
+      "total": 4
+    },
+    "Smalltalk": {
+      "binary_coverage": 0,
+      "launch": 0,
+      "loc": 8,
+      "memory": 0,
+      "prepared": 0,
+      "resident": 0,
+      "retained_compile": 0,
+      "total": 8
+    },
+    "Swift": {
+      "binary_coverage": 11,
+      "launch": 2,
+      "loc": 11,
+      "memory": 2,
+      "prepared": 3,
+      "resident": 0,
+      "retained_compile": 11,
+      "total": 11
+    },
+    "Tinsel": {
+      "binary_coverage": 0,
+      "launch": 0,
+      "loc": 3,
+      "memory": 0,
+      "prepared": 0,
+      "resident": 0,
+      "retained_compile": 0,
+      "total": 3
+    },
+    "TypeScript": {
+      "binary_coverage": 0,
+      "launch": 9,
+      "loc": 43,
+      "memory": 9,
+      "prepared": 12,
+      "resident": 9,
+      "retained_compile": 43,
+      "total": 44
+    },
+    "Uiua": {
+      "binary_coverage": 0,
+      "launch": 0,
+      "loc": 26,
+      "memory": 0,
+      "prepared": 0,
+      "resident": 0,
+      "retained_compile": 26,
+      "total": 38
+    },
+    "Vim": {
+      "binary_coverage": 0,
+      "launch": 0,
+      "loc": 2,
+      "memory": 0,
+      "prepared": 0,
+      "resident": 0,
+      "retained_compile": 0,
+      "total": 4
+    },
+    "Wolfram Language": {
+      "binary_coverage": 0,
+      "launch": 0,
+      "loc": 2,
+      "memory": 0,
+      "prepared": 0,
+      "resident": 0,
+      "retained_compile": 0,
+      "total": 8
+    },
+    "Zig": {
+      "binary_coverage": 12,
+      "launch": 2,
+      "loc": 12,
+      "memory": 2,
+      "prepared": 2,
+      "resident": 2,
+      "retained_compile": 12,
+      "total": 12
+    },
+    "almac": {
+      "binary_coverage": 0,
+      "launch": 0,
+      "loc": 1,
+      "memory": 0,
+      "prepared": 0,
+      "resident": 0,
+      "retained_compile": 0,
+      "total": 1
+    },
+    "awk": {
+      "binary_coverage": 0,
+      "launch": 3,
+      "loc": 13,
+      "memory": 3,
+      "prepared": 5,
+      "resident": 3,
+      "retained_compile": 0,
+      "total": 14
+    },
+    "dc": {
+      "binary_coverage": 0,
+      "launch": 0,
+      "loc": 3,
+      "memory": 0,
+      "prepared": 0,
+      "resident": 0,
+      "retained_compile": 0,
+      "total": 4
+    },
+    "jq": {
+      "binary_coverage": 0,
+      "launch": 0,
+      "loc": 2,
+      "memory": 0,
+      "prepared": 0,
+      "resident": 0,
+      "retained_compile": 0,
+      "total": 2
+    },
+    "m4": {
+      "binary_coverage": 0,
+      "launch": 0,
+      "loc": 7,
+      "memory": 0,
+      "prepared": 0,
+      "resident": 0,
+      "retained_compile": 0,
+      "total": 9
+    }
+  },
+  "preflight_seconds_estimate": 4905.0,
+  "preparation_history": {
+    "elle-prepared.ndjson": {
+      "attempts": 12,
+      "span_seconds": 72.5,
+      "successes": 12
+    },
+    "exact-recovery-prepared.ndjson": {
+      "attempts": 61,
+      "span_seconds": 46.9,
+      "successes": 2
+    },
+    "final-recovery-prepared.ndjson": {
+      "attempts": 565,
+      "span_seconds": 237.5,
+      "successes": 52
+    },
+    "full-v1-prepared.ndjson": {
+      "attempts": 2272,
+      "span_seconds": 1370.0,
+      "successes": 327
+    },
+    "full-v2-prepared.ndjson": {
+      "attempts": 338,
+      "span_seconds": 104.9,
+      "successes": 83
+    },
+    "prepared.ndjson": {
+      "attempts": 12,
+      "span_seconds": 4.3,
+      "successes": 1
+    },
+    "recovered-runtimes-prepared.ndjson": {
+      "attempts": 969,
+      "span_seconds": 900.4,
+      "successes": 91
+    },
+    "retained-prepared.ndjson": {
+      "attempts": 34,
+      "span_seconds": 0.0,
+      "successes": 34
+    }
+  },
+  "ready_seconds_from_historical_cost": 852.410360332,
+  "remaining_seconds_from_historical_cost": 16891.058176347,
+  "retained_independent_build_metrics": {
+    "binary": 1908,
+    "compile": 1986,
+    "paired_hashes": 1623
+  },
+  "time": "2026-12-20T20:56:05.830603+00:00",
   "total": {
     "attempted": 2298,
-    "binary": 123,
-    "compile": 26,
+    "binary": 164,
+    "compile": 37,
     "eligible": 2393,
-    "launch": 264,
+    "launch": 354,
     "loc": 2248,
-    "memory": 264,
-    "preflight_checked": 269,
-    "preflight_passed": 267,
+    "memory": 354,
+    "preflight_checked": 431,
+    "preflight_passed": 416,
     "prepared": 583,
-    "resident": 238
+    "resident": 310
   }
 }

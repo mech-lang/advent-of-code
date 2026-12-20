@@ -14,6 +14,7 @@ if __package__ in (None, ""):
 from qualification.historical import check_inventory, frozen_join, labels
 from qualification.admit import replay
 from explorer.release import release
+from explorer.survey import retiming_rows
 
 HERE = Path(__file__).resolve().parent
 BINARY_TARGETS = {"native", "JVM", ".NET", "RV64", "CPython", "PyPy", "Ruby VM",
@@ -150,7 +151,9 @@ def payload(groups):
         raise ValueError(f'Unmatched golf reviews {sorted(golf)}')
     archive = replay(HERE.parent, groups)
     current = release(HERE.parents[2] / "concise/word-index", archive)
-    return dict(replay=archive, release=current, colors={lang: colors.get(lang, "#6a8192") for lang in groups}, entries=entries)
+    retiming=retiming_rows(HERE.parent,entries,current)
+    all_languages=set(groups)|{e["lang"] for e in retiming}
+    return dict(replay=archive, release=current, retiming=retiming, colors={lang: colors.get(lang, "#6a8192") for lang in sorted(all_languages)}, entries=entries)
 
 
 def write_explorer(root, groups):

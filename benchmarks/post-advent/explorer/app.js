@@ -1,7 +1,9 @@
 const $=id=>document.getElementById(id);
-const {entries,colors,replay,release}=JSON.parse($('aoc-data').textContent);
+const {entries,colors,replay,release,retiming=[]}=JSON.parse($('aoc-data').textContent);
 normalize(entries);
 const rawSurvey=rawRatios(entries);
+normalize(retiming);
+const retimeSurvey=rawRatios(retiming);
 const replayRows=pairedRows(entries,replay.rows);
 const releaseRows=Object.fromEntries(Object.entries(release.inputs).map(([key,rows])=>[key,pairedRows(entries,rows)]));
 let preferredSeries='release';
@@ -104,15 +106,16 @@ function makeModel(){
   const canPair=speed&&(!scatter||[x,y].includes('loc'));
   const canAdjust=speed&&window==='launch';
   const canRelease=canPair||state.view==='loc';
-  const series=preferredSeries==='release'&&canRelease?'release':preferredSeries==='paired'&&canPair?'paired':
+  const series=preferredSeries==='retiming'&&retimeSurvey.length?'retiming':preferredSeries==='release'&&canRelease?'release':preferredSeries==='paired'&&canPair?'paired':
     preferredSeries==='adjusted'&&canAdjust?'adjusted':'raw';
-  const current=series==='release',paired=current||series==='paired';
+  const current=series==='release',paired=current||series==='paired',retimed=series==='retiming';
   const dataset=$('dataset-input').value;
-  const population=current?releaseRows[dataset]:paired?replayRows:rawSurvey;
+  const population=retimed?retimeSurvey:current?releaseRows[dataset]:paired?replayRows:rawSurvey;
   const source=series==='adjusted'?fullSurvey:filterGolf(population,golf);
   const reviewed=series==='adjusted'?golfed:filterGolf(population,'only');
   const days=r=>state.days.has(r.day);
-  const base=eligibleRows(source,scope);
+  const metricScope=retimed&&!countView()?'eligible':scope;
+  const base=eligibleRows(source,metricScope);
   const measurements=group=>selectBuilds(timingRows(group,window),target);
   const measured=measurements(base);
   const required=boxView()?state.view:null;
@@ -120,7 +123,7 @@ function makeModel(){
   const pool=visible(measured);
   const selectedDays=pool.filter(days);
   const omitted=measured.filter(days).length-selectedDays.length;
-  const flagged=golf==='only'?selectedDays:visible(measurements(eligibleRows(reviewed,scope))).filter(days);
+  const flagged=golf==='only'?selectedDays:visible(measurements(eligibleRows(reviewed,metricScope))).filter(days);
   const daily=boxView()&&$('aggregation').value==='day';
   const label=daily?'Minimum measured days':countView()?'Minimum submissions':'Minimum measured entries';
   $('minimum-label').textContent=label;
@@ -142,7 +145,7 @@ function makeModel(){
   if(window==='resident'&&paired)timing.description='After the readiness byte, through the final stdout read.';
   const axis=k=>({...metrics[k],...(k==='speed'?timing:{})});
   return {scope,daily,all,active,rows,omitted,summaries,selectedDays,counts:countsByLanguage(active),byKey,flagged,golf,
-    speed,builds,binary,target,window,timing,series,paired,current,dataset,population,canRelease,canPair,canAdjust,x:axis(x),y:axis(y),available:measured.filter(days).length,total:base.filter(days).length};
+    speed,builds,binary,target,window,timing,series,paired,current,retimed,dataset,population,canRelease,canPair,canAdjust,x:axis(x),y:axis(y),available:measured.filter(days).length,total:(retimed?source.filter(r=>r.eligible):base).filter(days).length};
 }
 function rail(){
   const q=$('search').value.toLowerCase().trim(),isPlot=state.view==='scatter';
@@ -187,7 +190,8 @@ function render(resetPage=true){
   }
   $('axis-tools').hidden=state.view!=='scatter';
   $('timing-tool').hidden=!model.speed;
-  $('series-tool').hidden=!(model.speed||model.canRelease);
+  $('series-tool').hidden=!(model.speed||model.canRelease||retimeSurvey.length);
+  $('series').querySelector('[value="retiming"]').disabled=!retimeSurvey.length;
   $('input-tool').hidden=!model.current;
   $('series').querySelector('[value="release"]').disabled=!model.canRelease;
   $('series').querySelector('[value="paired"]').disabled=!model.canPair;
@@ -195,17 +199,17 @@ function render(resetPage=true){
   $('evidence').textContent=model.current?'Compare timings':'Compare builds';
   $('series').value=model.series;
   $('study-note').classList.toggle('survey',!model.paired);
-  $('study-caption').innerHTML=model.current?releaseCaption():model.paired
+  $('study-caption').innerHTML=model.retimed?'<strong>Fresh survey · in progress</strong> &nbsp; Strict answers on two inputs. Timing ratios use the currently measured field. Earlier independent compile and binary-size observations retain their provenance.':model.current?releaseCaption():model.paired
     ? '<strong>Dec 15 replay · '+esc(replay.cpu)+'</strong> &nbsp; '+replay.rounds+' rounds per window. Restricted Mech compiler. 33 of 34 finalists passed both inputs. Select Survey for all historical measurements.'
     : '<strong>Historical survey</strong> &nbsp; Includes tuned Mech builds and unverified historical timings. '+
       (model.series==='adjusted'?'Ratios use batch controls. Times are raw.':model.speed&&!model.canPair?
         'The replay covers speed and LOC only. Build and runtime samples can come from different binaries.':
         'Rankings can change with the timing batch.');
-  $('coverage').hidden=!model.builds&&model.window==='launch';
+  $('coverage').hidden=!model.retimed&&!model.builds&&model.window==='launch';
   if(!$('coverage').hidden){
     const langs=new Set(model.selectedDays.map(r=>r.lang)).size;
     $('coverage').title='Measured for the selected days, metrics and target, before minimum and language filters';
-    $('coverage').textContent=num(model.selectedDays.length)+' of '+num(model.total)+' timed submissions · '+plural(langs,'language');
+    $('coverage').textContent=num(model.selectedDays.length)+' of '+num(model.total)+(model.retimed?' eligible submissions · ':' timed submissions · ')+plural(langs,'language');
   }
   $('scatter-tools').hidden=state.view!=='scatter';
   $('box-tools').hidden=!boxView();

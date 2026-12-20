@@ -7,3 +7,5 @@ Each recorded timing uses the pinned puzzle input and passes the strict answer p
 Compile and binary metrics in the new data apply to identified executable artifacts. Where an earlier compile observation is reused it must have the same artifact digest. A missing metric remains missing. The LOC provenance identifies the archived source measurement or earlier survey. Third-party source code, local commands and puzzle inputs are held privately.
 
 The coverage checkpoint includes preparation attempts, successful preparation, and completed timing windows. Failed builds, runtime failures and unresolved source records are retained in the working ledger. The report is ongoing and does not establish rankings for the complete field.
+
+The fresh explorer dataset displays measurements from this checkpoint. Historical build observations for the same selected submission variant can be retained as independent measurements, with their artifact hashes and original target labels. Concurrent preparation build durations are retained as diagnostic values. Later cohorts use stable reference controls to record batch drift, preserving original measured samples and raw ratios.

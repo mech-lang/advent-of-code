@@ -1,0 +1,7 @@
+# Group programs with the host code they call
+
+Use the [release](../vector/builds.json) on the same Apple M1. Compare all six commands that link the small, stream or line_small prebuilt host. Keep the base linker options, object order, deployment target, signature checks, imports, segment permissions and host and application bytes. Require exact control executable reproduction.
+
+The alternative puts main and the generated entry first. It then places the thin host helpers in order of their first static call reference in the emitted object. No traces, program names, profile data or example inputs participate in the order. The first build check encountered unused imports in one object. Sorting only the names referenced by relocations handles dead declarations. No timing took place before this correction.
+
+Use the [previous collector](../loader/trial.py) with the pinned seed 2026121922 and the original input for each application. Measure launch and resident times for both orders in a balanced schedule. Use four warmups and 512 scored rounds, retaining all 12,384 records. Compare medians of the within-round ratios with adjusted sign intervals for the 12 cells. Require at least one clear gain on a currently unresolved program and no clear regression to consider the link order for further testing. A clear gain needs an upper bound below one and a clear regression a lower bound above one. This one experiment cannot replace any scored comparison with another implementation.

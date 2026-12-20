@@ -86,7 +86,9 @@ def retiming_rows(root, entries, current=None):
         for field in build_fields:row.pop(field,None)
         row['scope']='retimed'
         row['notes']=['Fresh survey · validated puzzle and alternate input']
-        if r.get('source_revision'):row['notes'].append('Current posted revision; historical source unavailable')
+        if r.get('source_revision'):row['notes'].append(r['source_revision']['status'])
+        if r.get('adapter_provenance'):row['notes'].append('Recovered original submission adapter')
+        if r.get('historical_variant_adaptation'):row['notes'].append('Historical variant adaptation: '+r['historical_variant_adaptation'])
         launch=r['measurements'].get('launch')
         if launch:
             window=measured_window(launch,key,'launch',cohorts)

@@ -12,14 +12,20 @@ Evaluate 22 pairs × four datasets × two windows × two relative launch orders.
 
 The inputs are familiar, including sets A and B. This run cannot qualify new inputs or rank languages. Other work on this machine may affect the result.
 
+## Rejected preflight
+
+The [initial plan](https://github.com/mech-lang/advent-of-code/blob/36b3e6b48029d0b6fd40134a70d6cca60a197c9e/concise/word-index/renewal/PLAN.md) stopped in the first preflight. Five programs (p08, p15, p17, p18 and p26) failed in both windows. The recovered copies had the expected executable hashes but lacked the filenames mapped to stdin. The first run collected zero timing rounds. Keep its [ID](initial/id.json), [schedule](initial/schedule.json) and [all 68 preflight records](initial/preflight.ndjson) separately.
+
+Start a fresh run only after [restoring the private trial](restore_trial.py) from the existing schedule. Recreate all 315 previously declared links to /dev/stdin for the 22 competitors. Require all 32 visits to match in every field except the run ID. No changes to programs, input data, expected answers, timing or scoring are permitted.
+
 ## Frozen identities
 
 | Item | Identifier |
 |---|---|
-| Run | `ea474cbf53b3113f9716b4087365481d` |
+| Run | `f4f6bced5d8251afa140a5d366ad5bba` |
 | CLI | `f3de976b6cb70e8385ab2886f09a12de6565b9114322f30a56cde65462713510` |
 | [Build inventory](builds.json) | `c9d0c3befc61e3d638c7d5ad5c67e3c92fd77d724046aa56ba9cb60c4633e291` |
-| [Schedule](schedule.json) | `edf22383460a3f37dded6a7a2b5b21600e43baae3c8591be6ce1008e2cfb9d59` |
+| [Schedule](schedule.json) | `90f4f137aa74778e8eab3f1cd022b3d600b8d792368b80302fe4dc5fc3d4c891` |
 | [Inputs and expected answers](../../balanced/inputs.json) | `3b532ff6627803c0d4aea9c62fc6dbb5fa0da23648bb4976407086e5caaf4861` |
 
 [Source accounting](lines.tsv) from 4ffdf7f55c through 1608ba0ed3 includes compiler and linker +524/−124, host templates +99/−21 and regression tests +438/−1, including whitespace. Program sources and standard library changed by zero lines. See [release validation](../vector/README.md) for the isolated two-lane change.

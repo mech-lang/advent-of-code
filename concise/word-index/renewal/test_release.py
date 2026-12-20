@@ -21,6 +21,34 @@ class Panel(unittest.TestCase):
             shutil.copy(panel.HERE / name, self.work / name)
         panel.configure()
 
+    def test_rejected_preflight_and_same_experiment(self):
+        import json
+        initial = panel.HERE / 'initial'
+        current = replay.schedule(self.work)
+        for f in ('id.json', 'schedule.json'):
+            shutil.copy(initial/f, self.work/f)
+        rejected = replay.schedule(self.work)
+        self.assertNotEqual(rejected[0][1]['run_id'], current[0][1]['run_id'])
+        for (a, p), (b, q) in zip(rejected, current, strict=True):
+            self.assertEqual((a,dict(p,run_id=q['run_id'])), (b,q))
+        failed = {'p08','p15','p17','p18','p26'}
+        records = [json.loads(s) for s in (initial/'preflight.ndjson').read_text().splitlines()]
+        plan = rejected[0][1]
+        self.assertEqual(len(records), 68)
+        self.assertEqual({(r['key'],r['window']) for r in records},
+                         {(k,w) for k in plan['cases'] for w in ('launch','resident')})
+        for r in records:
+            case = plan['cases'][r['key']]
+            self.assertEqual(r['plan'],panel.pt.seal(plan))
+            self.assertEqual(r['case'],panel.pt.seal(case))
+            self.assertEqual(r['ok'],r['key'] not in failed)
+            if r['ok']:
+                self.assertEqual(r['output'],case['stdout'])
+            else:
+                self.assertTrue(case['stdin_aliases'])
+                self.assertEqual(r['error'], {'launch':'incomplete reader trace',
+                                              'resident':'exited before consuming the readiness byte'}[r['window']])
+
     def test_all_older_conditions_preserved(self):
         after = replay.schedule(self.work)
         replay.plans = self.original

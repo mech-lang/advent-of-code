@@ -424,9 +424,11 @@ function syncLocation(){
   }
   if(url.href!==location.href)try{history.replaceState(null,'',url)}catch{/* Local previews can disallow URL changes. */}
 }
-const targetNames={'Node SEA':'Node executable + runtime','Clojure JVM':'Clojure JVM classes',MoarVM:'Raku bytecode',native:'Native executables',RV64:'RISC-V ELF',CPython:'CPython bytecode',PyPy:'PyPy bytecode',Emacs:'Emacs Lisp',SBCL:'SBCL FASL'};
-const targets=new Set(entries.map(r=>r.compileTarget).filter(Boolean));
-const binaryTargets=new Set(entries.filter(r=>r.bytes>0).map(r=>r.compileTarget));
+const targetNames={native:'Native executables',Emacs:'Emacs Lisp bytecode'};
+const buildRows=[...entries,...retiming];
+const compileTargets=sharedBuildTargets(buildRows,'compileMs');
+const binaryTargets=sharedBuildTargets(buildRows,'bytes');
+const targets=new Set([...compileTargets,...binaryTargets]);
 for(const target of [...targets].sort((a,b)=>a.localeCompare(b))){
   $('compile-target').add(new Option(targetNames[target]||target,target));
 }

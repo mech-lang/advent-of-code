@@ -103,7 +103,7 @@ function makeModel(){
   const binary=state.view==='binary'||(scatter&&[x,y].includes('binary'));
   const builds=ranking||compile||binary;
   const menu=$('compile-target');
-  if(binary&&targets.has(menu.value)&&!binaryTargets.has(menu.value))menu.value='default';
+  if(targets.has(menu.value)&&((binary&&!binaryTargets.has(menu.value))||(compile&&!compileTargets.has(menu.value))))menu.value='default';
   const choice=menu.value;
   const target=ranking||!builds?'all':choice!=='default'?choice:binary?'native':'standard';
   const fastest=!ranking&&!countView()&&$('comparison').value==='fastest';
@@ -155,7 +155,7 @@ function makeModel(){
   if(window==='resident'&&paired)timing.description='After the readiness byte, through the final stdout read.';
   const axis=k=>({...metrics[k],...(k==='speed'?timing:{})});
   return {scope,daily,fastest,coverageRows,all,ungrouped,active,rows,ranks,omitted,summaries,selectedDays,counts:countsByLanguage(active),byKey,flagged,golf,
-    speed,builds,binary,target,window,timing,series,paired,current,retimed,dataset,population,canRelease,canPair,canAdjust,x:axis(x),y:axis(y),available:measured.filter(days).length,total:(retimed?source.filter(r=>r.eligible):base).filter(days).length};
+    speed,builds,compile,binary,target,window,timing,series,paired,current,retimed,dataset,population,canRelease,canPair,canAdjust,x:axis(x),y:axis(y),available:measured.filter(days).length,total:(retimed?source.filter(r=>r.eligible):base).filter(days).length};
 }
 function rail(){
   const q=$('search').value.toLowerCase().trim(),isPlot=state.view==='scatter';
@@ -216,7 +216,7 @@ function render(resetPage=true){
   if(model.builds){
     const options=$('compile-target').options;
     options[0].textContent=rankingView()?'Default build targets':model.binary?'Native executables':'Standard builds';
-    for(const opt of options)opt.hidden=model.binary&&((targets.has(opt.value)&&!binaryTargets.has(opt.value))||(opt.value==='native'&&options.selectedIndex===0));
+    for(const opt of options)opt.hidden=(targets.has(opt.value)&&((model.binary&&!binaryTargets.has(opt.value))||(model.compile&&!compileTargets.has(opt.value))))||(model.binary&&opt.value==='native'&&options.selectedIndex===0);
   }
   $('axis-tools').hidden=state.view!=='scatter';
   $('timing-tool').hidden=rankingView()||(!model.speed&&!model.fastest);

@@ -454,7 +454,7 @@ test("binary chart, source drawer and scatter with measured bytes only", async t
   const sizes = await page.evaluate(()=>JSON.parse(document.getElementById("aoc-data").textContent).entries.filter(r=>r.bytes&&r.compileTarget==='native'));
   assert.equal(await page.locator(".rank-row").count(),new Set(sizes.map(r=>r.lang)).size);
   await checkBuildRatios(page,"bytes");
-  for(const format of ['JVM','.NET','CPython','all']){
+  for(const format of ['JVM','.NET','all']){
     await page.selectOption("#compile-target",format);
     const result=await page.evaluate(()=>({count:model.rows.length,raw:entries.filter(r=>r.bytes&&(model.target==='all'||r.compileTarget===model.target)).length,
       ratios:model.rows.every(r=>r.binary===r.bytes/Math.min(...model.rows.filter(v=>v.day===r.day).map(v=>v.bytes)))}));
@@ -486,8 +486,11 @@ test("compile times and target filter work in distributions and Scatter", async 
   await page.goto(link.href);
   assert.ok(await page.locator("#compile-target").isVisible());
   await checkBuildRatios(page,"compileMs");
-  await page.selectOption("#compile-target","RV64");
-  assert.ok(await page.evaluate(()=>model.rows.length>0&&model.rows.every(r=>r.compileTarget==="RV64"&&r.bytes>0)));
+  const menu=await page.locator('#compile-target option').evaluateAll(options=>options.map(o=>o.value));
+  assert.ok(menu.includes('native')&&menu.includes('JVM')&&menu.includes('.NET'));
+  for(const singleton of ['RV64','CPython','Julia image','MoarVM','Uiua assembly'])assert.ok(!menu.includes(singleton),singleton);
+  await page.selectOption('#compile-target','all');
+  assert.ok(await page.evaluate(()=>model.rows.some(r=>r.compileTarget==='RV64')&&model.rows.some(r=>r.compileTarget==='Julia image')));
   await page.selectOption("#compile-target","JVM");
   assert.ok(await page.evaluate(()=>model.rows.length>0&&model.rows.every(r=>r.compileTarget==="JVM")));
   await page.selectOption("#compile-target","native");
@@ -664,7 +667,7 @@ test("available measurements drive thresholds, including both scatter axes and o
   });
   assert.ok(counts.expected.length);
   assert.deepEqual(counts.actual,counts.expected);
-  for(const name of ['JavaScript','Uiua assembly']){
+  for(const name of ['JavaScript']){
     await page.click('[data-view="compile"]');
     await page.selectOption('#compile-target',name);
     await page.click('[data-view="binary"]');

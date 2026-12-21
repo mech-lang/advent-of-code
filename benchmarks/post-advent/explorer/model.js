@@ -12,6 +12,15 @@ function group(rows, by) {
 // The target selector defines the build population. Apply it before day,
 // language and minimum-count filters, leaving timing and LOC baselines intact.
 const standardTargets=new Set(['native','JVM','.NET','RV64','JavaScript']);
+function sharedBuildTargets(rows,metric){
+  const languages=new Map();
+  for(const row of rows){
+    if(!row.compileTarget||!row.lang||!(row[metric]>0))continue;
+    if(!languages.has(row.compileTarget))languages.set(row.compileTarget,new Set());
+    languages.get(row.compileTarget).add(row.lang);
+  }
+  return new Set([...languages].filter(([,langs])=>langs.size>1).map(([target])=>target));
+}
 function selectBuilds(rows,target){
   if(target==='all')return rows;
   const kept=rows.filter(r=>target==='standard'?standardTargets.has(r.compileTarget):r.compileTarget===target);

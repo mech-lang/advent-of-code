@@ -21,6 +21,20 @@ const historical = Object.values(JSON.parse(read('../cumulative/submissions.json
   .filter(r=>r.timed).map(r=>({day:r.day,lang:r.language,speed:r.measurement.time_times_fastest}));
 const historicalByLanguage = byLanguage(historical,days,1,false);
 
+test('build target menu includes only distinct multi-language measured targets',()=>{
+  const rows=[{compileTarget:'native',lang:'C',compileMs:1,bytes:3},
+    {compileTarget:'native',lang:'Rust',compileMs:2,bytes:5},
+    {compileTarget:'Julia image',lang:'Julia',compileMs:2,bytes:4},
+    {compileTarget:'Julia image',lang:'Julia',compileMs:3,bytes:6},
+    {compileTarget:'JavaScript',lang:'Gleam',compileMs:1},
+    {compileTarget:'JavaScript',lang:'TypeScript',compileMs:2},
+    {compileTarget:'Raku bytecode',lang:'Raku',compileMs:1},
+    {compileTarget:'Raku bytecode',lang:'Other'}];
+  assert.deepEqual([...context.sharedBuildTargets(rows,'compileMs')],['native','JavaScript']);
+  assert.deepEqual([...context.sharedBuildTargets(rows,'bytes')],['native']);
+  assert.equal(context.selectBuilds(rows,'all').length,rows.length);
+});
+
 test('reviewed incomplete submissions remain outside all chart populations',()=>{
   for(const r of entries.filter(r=>r.scope==='incomplete source')){
     assert.equal(r.eligible,false);

@@ -101,3 +101,5 @@ The export contains 1,731 complete launch/resident timing pairs for 2,382 eligib
 ## December 21 at 07:36 Eastern
 
 The verified survey contains 1,778 of 2,382 eligible launch/resident timing pairs (74.6%), across 77 languages, with 1,793 launch and peak RSS measurements. All 466 sub-millisecond timing windows have 256 measured rounds. The new grouping and rankings controls preserve the independent study populations and metric coverage. The published dataset contains submission metadata, measurements and source digests only.
+
+Checkpoint 2026-12-21T13:08:26.405277+00:00. The survey contains 1,834 of 2,382 eligible submissions with both validated timing windows and peak RSS (76.99%). Sub-millisecond windows retain 256 observations.

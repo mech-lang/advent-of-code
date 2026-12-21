@@ -13,7 +13,7 @@ const golfMode=()=>$('golf-filter').querySelector('input:checked').value;
 const nonGolf=filterGolf(entries,'exclude');
 const golfed=filterGolf(entries,'only').sort((a,b)=>a.day-b.day||a.lang.localeCompare(b.lang));
 const palette=Object.fromEntries(names.map(k=>[k,darkColor(colors[k])]));
-const col=k=>palette[k]??'#7e909e';
+const col=k=>k==='Other'?'#7e909e':state.colorMode==='language'?palette[k]??'#7e909e':languageGroupColor(k,state.colorMode)??'#7e909e';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Reuse formatters when replacing the visible table during a transition.
 const num=new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format;
@@ -64,6 +64,7 @@ const raceCar=`<svg class="race-car" viewBox="1 18 30 13" aria-hidden="true">
 </svg>`;
 const tabs={
  scatter:['Scatter',tabIcon('M3 2v15h15M7 13h.01m4-6h.01m4 3h.01m2-6h.01M6 8h.01M12 14h.01')],
+ rankings:['Rankings',tabIcon('M2 10h16M5 7v6m5-8v10m5-8v6M3 5h.01m4 7h.01m8-7h.01')],
  speed:['Speed',raceCar],
  memory:['Memory',tabIcon('M5 5h10v10H5zM8 2v3m4-3v3M8 15v3m4-3v3M2 8h3m-3 4h3m10-4h3m-3 4h3M8 8h4v4H8z')],
  compile:['Compile time',tabIcon('M6 2h8M10 2v3M15 6l2-2M10 8v4l3 1M17 11.5a7 7 0 1 1-14 0 7 7 0 1 1 14 0Z')],
@@ -73,10 +74,11 @@ const tabs={
  pie:['Pie',tabIcon('M8 2a8 8 0 1 0 10 10H8V2zm3 0v7h7a8 8 0 0 0-7-7z')]
 };
 const state={view:'scatter',days:new Set(DAYS),langs:new Set(names),pinned:new Set(),byCount:true,
- other:false,top:10,page:0,order:'day',asc:true};
+ other:false,top:10,page:0,order:'day',asc:true,colorMode:'language',groupFilters:defaultLanguageGroups(),rankingReference:''};
 let model,scatterState,baseHint='';
 const countView=()=>['histogram','pie'].includes(state.view);
 const boxView=()=>['speed','memory','compile','binary','loc'].includes(state.view);
+const rankingView=()=>state.view==='rankings';
 const metrics={
   compile:{title:'Compile time',axis:'Build time / fastest build',base:'fastest build',better:'Faster builds',unit:'build time'},
   binary:{title:'Binary size',axis:'Bytes / smallest binary',base:'smallest measured output',better:'Smaller binaries',unit:'binary size'},
@@ -95,16 +97,17 @@ function makeModel(){
   const golf=golfMode();
   const fullSurvey=golf==='only'?golfed:golf==='exclude'?nonGolf:entries;
   const x=$('axis-x').value,y=$('axis-y').value;
-  const scatter=state.view==='scatter',speed=state.view==='speed'||(scatter&&[x,y].includes('speed'));
+  const ranking=rankingView();
+  const scatter=state.view==='scatter',speed=ranking||state.view==='speed'||(scatter&&[x,y].includes('speed'));
   const compile=state.view==='compile'||(scatter&&[x,y].includes('compile'));
   const binary=state.view==='binary'||(scatter&&[x,y].includes('binary'));
-  const builds=compile||binary;
+  const builds=ranking||compile||binary;
   const menu=$('compile-target');
   if(binary&&targets.has(menu.value)&&!binaryTargets.has(menu.value))menu.value='default';
   const choice=menu.value;
-  const target=!builds?'all':choice!=='default'?choice:binary?'native':'standard';
-  const fastest=!countView()&&$('comparison').value==='fastest';
-  const window=speed||fastest?$('timing').value:'launch';
+  const target=ranking||!builds?'all':choice!=='default'?choice:binary?'native':'standard';
+  const fastest=!ranking&&!countView()&&$('comparison').value==='fastest';
+  const window=!ranking&&(speed||fastest)?$('timing').value:'launch';
   const canPair=speed&&(!scatter||[x,y].includes('loc'));
   const canAdjust=(speed||fastest)&&window==='launch';
   const canRelease=canPair||state.view==='loc';
@@ -129,7 +132,7 @@ function makeModel(){
   const coverageRows=fastest?visible(measured).filter(days):selectedDays;
   const omitted=chosen.filter(days).length-selectedDays.length;
   const flagged=golf==='only'?selectedDays:visible(select(measurements(eligibleRows(reviewed,metricScope)))).filter(days);
-  const daily=fastest||boxView()&&$('aggregation').value==='day';
+  const daily=ranking||fastest||boxView()&&$('aggregation').value==='day';
   const label=daily?'Minimum measured days':countView()?'Minimum submissions':'Minimum measured entries';
   $('minimum-label').textContent=label;
   $('minimum-label').title=daily?'Count distinct selected days with a measurement.':
@@ -140,7 +143,9 @@ function makeModel(){
     input.max=maximum;
     input.value=minimum;
   }
-  const all=byLanguage(pool,state.days,minimum,$('full-season').checked,daily);
+  const ranks=ranking?rankingSeries(base,state.days,minimum,$('full-season').checked,choice,$('ranking-statistic').value):null;
+  const ungrouped=ranking?rankingLanguages(ranks,base,state.days):byLanguage(pool,state.days,minimum,$('full-season').checked,daily);
+  const all=new Map([...ungrouped].filter(([lang])=>matchesLanguageGroups(lang,state.groupFilters,$('paradigm-tag').value)));
   const active=new Map([...all].filter(([lang])=>state.langs.has(lang)));
   const rows=[...active.values()].flat();
   const summaries=[...active].map(([lang,bucket])=>summarize(lang,bucket,scatter));
@@ -149,7 +154,7 @@ function makeModel(){
   if(window==='launch'&&series!=='adjusted')timing.base='lowest raw launch median';
   if(window==='resident'&&paired)timing.description='After the readiness byte, through the final stdout read.';
   const axis=k=>({...metrics[k],...(k==='speed'?timing:{})});
-  return {scope,daily,fastest,coverageRows,all,active,rows,omitted,summaries,selectedDays,counts:countsByLanguage(active),byKey,flagged,golf,
+  return {scope,daily,fastest,coverageRows,all,ungrouped,active,rows,ranks,omitted,summaries,selectedDays,counts:countsByLanguage(active),byKey,flagged,golf,
     speed,builds,binary,target,window,timing,series,paired,current,retimed,dataset,population,canRelease,canPair,canAdjust,x:axis(x),y:axis(y),available:measured.filter(days).length,total:(retimed?source.filter(r=>r.eligible):base).filter(days).length};
 }
 function rail(){
@@ -164,7 +169,7 @@ function rail(){
   const html=langs.map(l=>{
     const checked=state.langs.has(l),rs=model.all.get(l),a=esc(l);
     return `<div class="lang ${checked?'':'off'}" data-rail="${a}" style="--c:${col(l)}">
-      <label title="${a}"><input type="checkbox" data-lang="${a}" ${checked?'checked':''}>${dot(l)}<span>${a}</span></label>
+      <label title="${esc(l+' · '+groupLabel(l,'paradigm')+' · '+groupLabel(l,'execution'))}"><input type="checkbox" data-lang="${a}" ${checked?'checked':''}>${dot(l)}<span>${a}</span></label>
       <button class="count" data-inspect="${a}" aria-label="Inspect ${a} submissions" title="View submissions">${counts.get(l)}</button>
       ${isPlot?`<button class="oval" aria-pressed="${state.pinned.has(l)}" aria-label="Pin ${a} ellipses" title="${rs.filter(r=>r.x).length<2?'Needs two points':'Pin covariance ellipses'}" data-pin="${a}" ${rs.filter(r=>r.x).length<2?'disabled':''}><svg viewBox="0 0 22 18"><ellipse cx="11" cy="9" rx="9" ry="5"/></svg></button>`:''}</div>`;
   }).join('')||'<p class="quiet">No languages match these filters.</p>';
@@ -174,6 +179,24 @@ function rail(){
     if(pos)list.scrollTop=pos;
   }
 }
+function renderGroups(){
+  for(const [dimension,groups] of Object.entries(languageGroups)){
+    const enabled=state.groupFilters[dimension];
+    $(dimension+'-selection').textContent=`${enabled.size}/${Object.keys(groups).length}`;
+    const counts=Object.fromEntries(Object.keys(groups).map(id=>[id,0]));
+    for(const lang of model.ungrouped.keys())counts[languageGroup(lang,dimension)]++;
+    const options=Object.entries(groups).map(([id,g])=>`<label class="group-option" title="${esc(g.label)}"><input type="checkbox" data-group="${dimension}" data-category="${id}" ${enabled.has(id)?'checked':''}><i class="swatch" style="--c:${g.color}"></i><span>${esc(g.label)}</span><small>${counts[id]}</small></label>`).join('');
+    const html=`<div class="row group-actions"><span>Primary groups</span><div><button class="link" data-group-action="all" data-dimension="${dimension}">All</button><button class="link" data-group-action="none" data-dimension="${dimension}">None</button></div></div>${options}`;
+    const elem=$(dimension+'-groups');if(elem.innerHTML!==html)elem.innerHTML=html;
+  }
+  const mode=state.colorMode,legend=$('group-legend');
+  legend.hidden=mode==='language';
+  if(mode==='language'){legend.replaceChildren();return;}
+  const counts=new Map();for(const lang of model.ungrouped.keys()){
+    const group=languageGroup(lang,mode);counts.set(group,(counts.get(group)??0)+1);
+  }
+  legend.innerHTML=Object.entries(languageGroups[mode]).filter(([id])=>counts.has(id)).map(([id,g])=>`<button type="button" class="group-chip" data-toggle-group="${mode}" data-category="${id}" aria-pressed="${state.groupFilters[mode].has(id)}" title="Toggle ${esc(g.label)} · Shift-click to isolate"><i class="swatch" style="--c:${g.color}"></i>${esc(g.label)} <small>${counts.get(id)}</small></button>`).join('');
+}
 function render(resetPage=true){
   if(resetPage){state.page=0;state.other=false}
   clearHover();model=makeModel();
@@ -182,20 +205,21 @@ function render(resetPage=true){
   $('golf-count').disabled=!model.flagged.length;
   const langCount=new Set(rows.map(r=>r.lang)).size;
   const represented=new Set(rows.map(r=>r.day)).size;
-  $('summary').innerHTML=`<b>${num(rows.length)}</b> ${countView()?'submissions':'measurements'}<i>·</i><b>${langCount}</b> language${langCount===1?'':'s'}<i>·</i><b>${represented}</b> of ${DAYS.length} days`;
+  $('summary').innerHTML=`<b>${num(rows.length)}</b> ${countView()||rankingView()?'submissions':'measurements'}<i>·</i><b>${langCount}</b> language${langCount===1?'':'s'}<i>·</i><b>${represented}</b> of ${DAYS.length} days`;
   $('filters-toggle').textContent=`Filters · ${state.days.size} days · ${active.size} languages`;
   for(const button of $('days').children)button.setAttribute('aria-pressed',state.days.has(+button.dataset.day));
   for(const button of $('tabs').children)button.setAttribute('aria-pressed',state.view===button.dataset.view);
   $('measure-tools').hidden=countView();
-  $('comparison-tool').hidden=countView();
+  $('comparison-tool').hidden=countView()||rankingView();
+  $('rankings-tools').hidden=!rankingView();
   $('target-tool').hidden=!model.builds;
   if(model.builds){
     const options=$('compile-target').options;
-    options[0].textContent=model.binary?'Native executables':'Standard builds';
+    options[0].textContent=rankingView()?'Default build targets':model.binary?'Native executables':'Standard builds';
     for(const opt of options)opt.hidden=model.binary&&((targets.has(opt.value)&&!binaryTargets.has(opt.value))||(opt.value==='native'&&options.selectedIndex===0));
   }
   $('axis-tools').hidden=state.view!=='scatter';
-  $('timing-tool').hidden=!model.speed&&!model.fastest;
+  $('timing-tool').hidden=rankingView()||(!model.speed&&!model.fastest);
   $('series-tool').hidden=!(model.speed||model.fastest||model.canRelease||retimeSurvey.length);
   $('series').querySelector('[value="retiming"]').disabled=!retimeSurvey.length;
   $('input-tool').hidden=!model.current;
@@ -211,7 +235,7 @@ function render(resetPage=true){
       (model.series==='adjusted'?'Ratios use batch controls. Times are raw.':model.speed&&!model.canPair?
         'The replay covers speed and LOC only. Build and runtime samples can come from different binaries.':
         'Rankings can change with the timing batch.');
-  $('coverage').hidden=!model.retimed&&!model.builds&&model.window==='launch';
+  $('coverage').hidden=rankingView()||(!model.retimed&&!model.builds&&model.window==='launch');
   if(!$('coverage').hidden){
     const langs=new Set(model.coverageRows.map(r=>r.lang)).size;
     $('coverage').title='Measured for the selected days, metrics and target, before comparison, minimum and language filters';
@@ -224,7 +248,7 @@ function render(resetPage=true){
   $('count-tools').hidden=!countView();
   $('scale-tool').hidden=state.view==='pie';
   $('pie-tool').hidden=state.view!=='pie';
-  rail();draw();renderTable();syncLocation();
+  renderGroups();rail();draw();renderTable();syncLocation();
 }
 function hint(s){baseHint=s;$('readout').textContent=s}
 function empty(s){$('empty').textContent=s;$('empty').hidden=false}
@@ -236,6 +260,7 @@ function draw(keep=false){
   wrap.replaceChildren();$('empty').hidden=true;$('caption').replaceChildren();
   const view=state.view;
   if(view==='scatter') renderScatter(previous);
+  else if(rankingView()) renderRankings();
   else if(boxView()) renderRanks(view);
   else if(view==='pie') renderPie();
   else renderRanks('histogram');
@@ -263,7 +288,7 @@ function setMinimum(n){
 }
 function reset(){
   requestedMinimum=1;
-  Object.assign(state,{days:new Set(DAYS),langs:new Set(names),pinned:new Set(),byCount:true,top:10,order:'day',asc:true});
+  Object.assign(state,{days:new Set(DAYS),langs:new Set(names),pinned:new Set(),byCount:true,top:10,order:'day',asc:true,colorMode:'language',groupFilters:defaultLanguageGroups(),rankingReference:''});
   for(const el of document.querySelectorAll('select,input')){
     if(el.id==='series')continue; // Reset filters within the selected study.
     if(el.tagName==='SELECT')el.selectedIndex=Math.max(0,[...el.options].findIndex(o=>o.defaultSelected));

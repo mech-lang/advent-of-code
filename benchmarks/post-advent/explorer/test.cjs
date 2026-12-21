@@ -6,7 +6,7 @@ const {join} = require('node:path');
 const vm = require('node:vm');
 const read = p => readFileSync(join(__dirname, p), 'utf8');
 const context = vm.createContext({});
-vm.runInContext(read('benchmark.js')+'\n'+read('model.js'), context);
+vm.runInContext(read('benchmark.js')+'\n'+read('model.js')+'\n'+read('language-groups.js')+'\n'+read('rankings.js')+'\nthis.languageGroups=languageGroups;this.rankingMetrics=rankingMetrics;', context);
 const {normalize, project, timingRows, fastestPerDay, filterGolf, byLanguage, eligibleRows, summarize, observations, boxStats, partition,
        domainFor, countsByLanguage, spread, darkColor, dotPositions} = context;
 const html = read('../cumulative/explorer.html');
@@ -306,4 +306,45 @@ test('fastest mode keeps one real submission per language and day, ranked by the
   const season=fastestPerDay(timingRows(timed,'resident'));
   assert.equal(new Set(season.map(r=>`${r.lang}/${r.day}`)).size,season.length);
   assert.ok([...byLanguage(season,days,1,false)].every(([,v])=>v.length<=12));
+});
+
+
+test('language groups cover every language once per dimension and preserve multi-paradigm membership',()=>{
+  const {languageGroups,languageGroup,paradigmTags,matchesLanguageGroups,defaultLanguageGroups}=context;
+  for(const [dimension,groups] of Object.entries(languageGroups)){
+    const names=Object.values(groups).flatMap(g=>g.languages);
+    assert.equal(new Set(names).size,names.length);
+    for(const lang of Object.keys(colors))assert.ok(names.includes(lang),`${lang}: missing ${dimension}`);
+  }
+  assert.equal(languageGroup('Mech','paradigm'),'dataflow');
+  assert.equal(languageGroup('Mech','execution'),'native');
+  assert.ok(paradigmTags('Mech').includes('array'));
+  const filters=defaultLanguageGroups();filters.paradigm=new Set(['array']);filters.execution=new Set(['interpreted']);
+  assert.ok(matchesLanguageGroups('APL',filters));assert.ok(!matchesLanguageGroups('Futhark',filters));
+  assert.ok(!matchesLanguageGroups('Mech',filters));
+  assert.ok(matchesLanguageGroups('Mech',defaultLanguageGroups(),'array'));
+});
+
+test('rankings include all six metrics independently with equal day weights and log distances',()=>{
+  const {rankingSeries,rankingStats,rankingLayout,rankingLanguages}=context;
+  const base=[{key:'a1',day:1,lang:'A',ms:1,speed:1,length:3,memory:2,compile:2,compileMs:2,bytes:20,binary:2,compileTarget:'native',windows:{resident:{ms:3,runs:2}}},
+    {key:'a2',day:1,lang:'A',ms:9,speed:9,length:1,memory:4,compile:1,compileMs:1,bytes:10,binary:1,compileTarget:'native'},
+    {key:'a3',day:2,lang:'A',ms:4,speed:4,length:6,memory:5,windows:{resident:{ms:4,runs:2}}},
+    {key:'b1',day:1,lang:'B',ms:2,speed:2,length:9,memory:1,windows:{resident:{ms:1,runs:2}}},
+    {key:'c1',day:2,lang:'C',length:1}];
+  const selected=new Set([1,2]);
+  const series=rankingSeries(base,selected,1,false,'default','median');
+  assert.equal(series.length,6);const get=(metric,lang)=>series.find(r=>r.key===metric).entries.find(r=>r.lang===lang);
+  assert.equal(get('launch','A').value,4.5);assert.equal(get('launch','A').days,2);
+  assert.equal(get('resident','A').value,2);assert.equal(get('memory','B').value,1);
+  assert.equal(get('loc','C').value,1);assert.equal(get('compile','A').value,1.5);assert.equal(get('binary','B'),undefined);
+  const best=rankingSeries(base,selected,1,false,'default','best');
+  assert.equal(best.find(r=>r.key==='launch').entries.find(r=>r.lang==='A').value,2.5);
+  assert.ok(rankingLanguages(series,base,selected).has('C'));
+  assert.equal(rankingSeries(base,selected,2,false,'default','median').find(x=>x.key==='compile').entries.length,0);
+  const stats=rankingStats([{lang:'A',value:1},{lang:'B',value:4},{lang:'C',value:16}]);
+  assert.equal(stats.midpoint,4);assert.equal(stats.sd,2);assert.deepEqual([...stats.rows.map(r=>r.distance)],[-1,0,1]);
+  assert.equal(rankingStats([{lang:'A',value:1}],'B').reference,null);
+  const layout=rankingLayout([{lang:'A',distance:0},{lang:'B',distance:0}],3,100,(_r,x)=>[x-10,x+10]);
+  assert.equal(layout.lanes,2);assert.equal(layout.points[0].x,50);
 });

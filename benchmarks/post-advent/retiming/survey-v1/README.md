@@ -97,3 +97,7 @@ The validated retiming export holds 1,690 complete launch/resident pairs of 2,38
 ## December 21 at 07:01 Eastern
 
 The export contains 1,731 complete launch/resident timing pairs for 2,382 eligible submissions (72.7%), across 76 languages. All 455 sub-millisecond windows have 256 measured rounds. The new results include Clojure, Fuzion, Mojo, Zig, Julia, C++ and PonieScript recoveries. One additional archived Python entry contains only Part 2 and is excluded with a source permalink. A fresh Day 12 archive check found the same 132 comment records and no changed bodies, with the newest archived timestamp on December 14 at 03:11:42 UTC. Live-feed completeness remains unverified.
+
+## December 21 at 07:36 Eastern
+
+The verified survey contains 1,778 of 2,382 eligible launch/resident timing pairs (74.6%), across 77 languages, with 1,793 launch and peak RSS measurements. All 466 sub-millisecond timing windows have 256 measured rounds. The new grouping and rankings controls preserve the independent study populations and metric coverage. The published dataset contains submission metadata, measurements and source digests only.

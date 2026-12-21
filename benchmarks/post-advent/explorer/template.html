@@ -37,6 +37,12 @@
           <label><input type="radio" name="golf" id="only-golf" value="only"><span>Golfed only</span></label>
         </div>
       </section>
+      <section class="language-groups" aria-label="Language groups">
+        <div class="row"><h2>Language groups</h2><button id="reset-groups" class="link">Clear filters</button></div>
+        <details id="paradigm-filter"><summary>Paradigm <span id="paradigm-selection"></span></summary><div id="paradigm-groups" class="group-options"></div></details>
+        <details id="execution-filter"><summary>Execution strategy <span id="execution-selection"></span></summary><div id="execution-groups" class="group-options"></div></details>
+        <label class="tag-filter">Paradigm membership<select id="paradigm-tag"><option value="all" selected>Any paradigm</option></select></label>
+      </section>
       <section class="languages">
         <div class="row"><h2>Languages <span id="language-count"></span></h2><div><button class="link" id="all-lang">All</button><button class="link" id="no-lang">None</button><button class="link" id="mech-only">Mech</button></div></div>
         <div class="search"><svg viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="6"/><path d="m13 13 5 5"/></svg><input id="search" type="search" placeholder="Find a language" aria-label="Find a language"></div>
@@ -74,6 +80,14 @@
           <label id="comparison-tool">Comparison<select id="comparison"><option value="all" selected>All submissions</option><option value="fastest">Fastest per language/day</option></select></label>
           <label id="timing-tool">Timing<select id="timing"><option value="launch" selected>Launch to exit</option><option value="resident">Resident execution</option></select></label>
           <small id="coverage" aria-live="polite"></small>
+        </div>
+        <div class="toolbar color-tools">
+          <label>Color by<select id="color-mode"><option value="language" selected>Language</option><option value="paradigm">Primary paradigm</option><option value="execution">Execution strategy</option></select></label>
+          <div id="group-legend" role="group" aria-label="Color groups" hidden></div>
+        </div>
+        <div class="toolbar" id="rankings-tools" hidden>
+          <label>Daily statistic<select id="ranking-statistic"><option value="median" selected>Median per day</option><option value="best">Best per metric/day</option></select></label>
+          <label>Zero reference<select id="ranking-reference"><option value="" selected>Language median</option></select></label>
         </div>
         <div class="toolbar" id="scatter-tools">
           <label>Frame<select id="chart-axes"><option value="samples">All points</option><option value="means">Medians</option></select></label>

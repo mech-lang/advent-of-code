@@ -175,7 +175,7 @@ def write_explorer(root, groups):
     assets = {"DATA": inline, "LICENSE": (HERE / "LICENSE").read_text(),
               "CSS": "\n".join((HERE / f).read_text() for f in ["mech-palette.css", "style.css"]),
               "JS": "\n".join((HERE / f).read_text() for f in
-                              ["benchmark.js", "model.js", "release.js", "app.js", "scatter.js", "distributions.js", "interact.js"])}
+                              ["benchmark.js", "model.js", "language-groups.js", "release.js", "app.js", "scatter.js", "distributions.js", "rankings.js", "interact.js"])}
     assets["REVISION"] = hashlib.sha256((page + "".join(assets.values())).encode()).hexdigest()[:8]
     html = re.sub(r"@@([A-Z]+)@@", lambda m: assets[m[1]], page)
     target = root / "cumulative/explorer.html"

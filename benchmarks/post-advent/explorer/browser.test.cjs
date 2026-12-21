@@ -19,6 +19,15 @@ test("interactive Advent report", async t => {
   await page.goto(pathToFileURL(join(__dirname, "../cumulative/explorer.html")).href);
   const rows = await page.evaluate(() => JSON.parse(document.getElementById("aoc-data").textContent).entries);
   await settled(page);
+  assert.equal(await page.inputValue("#series"),"retiming");
+  assert.ok(await page.evaluate(()=>model.retimed&&model.rows.length>34));
+  assert.equal(await page.locator(".mark").count(),await page.evaluate(()=>model.rows.length));
+  assert.equal(new URL(page.url()).searchParams.get('series'),null);
+  await page.selectOption('#series','release');
+  await settled(page);
+  assert.equal(new URL(page.url()).searchParams.get('series'),'release');
+  await page.reload();
+  await settled(page);
   assert.equal(await page.inputValue("#series"),"release");
   assert.equal(await page.locator(".mark").count(),34);
   assert.equal(await page.inputValue("#dataset-input"),"original");

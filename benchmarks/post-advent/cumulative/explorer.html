@@ -507,7 +507,7 @@ nav{gap:10px; font-size:12px}
 </head>
 <body>
 <header>
-  <div class="brand">MECH <span>/</span> <b>Benchmarks</b><small id="build-id" title="Explorer build">vd18bc593</small></div>
+  <div class="brand">MECH <span>/</span> <b>Benchmarks</b><small id="build-id" title="Explorer build">v9ec838d5</small></div>
   <nav><button id="help">Method</button><button id="export" class="bordered"><svg viewBox="0 0 20 20"><path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/></svg>Export CSV</button></nav>
 </header>
 <main>
@@ -555,9 +555,9 @@ nav{gap:10px; font-size:12px}
           </div>
           <label id="target-tool">Build output<select id="compile-target"><option value="default" selected>Standard builds</option><option value="all">All targets</option></select></label>
           <label id="series-tool">Dataset<select id="series">
-            <option value="release" selected>M1 · Dec 19</option>
+            <option value="retiming" selected>Survey · fresh retiming</option>
+            <option value="release">M1 · Dec 19</option>
             <option value="paired">Replay · Dec 15</option>
-            <option value="retiming">Survey · fresh retiming</option>
             <option value="raw">Survey · raw</option>
             <option value="adjusted">Survey · adjusted</option>
           </select></label>
@@ -1253,7 +1253,8 @@ normalize(retiming);
 const retimeSurvey=rawRatios(retiming);
 const replayRows=pairedRows(entries,replay.rows);
 const releaseRows=Object.fromEntries(Object.entries(release.inputs).map(([key,rows])=>[key,pairedRows(entries,rows)]));
-let preferredSeries='release';
+const defaultSeries=retimeSurvey.length?'retiming':'release';
+let preferredSeries=defaultSeries;
 const names=Object.keys(colors).sort((a,b)=>a.localeCompare(b));
 const golfMode=()=>$('golf-filter').querySelector('input:checked').value;
 const nonGolf=filterGolf(entries,'exclude');
@@ -2414,7 +2415,7 @@ const previousAxes={};
 function syncLocation(){
   const url=new URL(location.href);
   for(const [key,id,value,initial] of [
-    ['series',null,preferredSeries,'release'],['input','dataset-input',null,'original'],['view',null,state.view,'scatter'],['timing','timing',null,'launch'],
+    ['series',null,preferredSeries,defaultSeries],['input','dataset-input',null,'original'],['view',null,state.view,'scatter'],['timing','timing',null,'launch'],
     ['x','axis-x',null,'loc'],['y','axis-y',null,'speed'],
     ['target','compile-target',null,'default'],
     ['golf',null,golfMode(),'all']
@@ -2433,7 +2434,7 @@ for(const target of [...targets].sort((a,b)=>a.localeCompare(b))){
 }
 const initial=new URLSearchParams(location.search);
 if(Object.hasOwn(release.inputs,initial.get('input')))$('dataset-input').value=initial.get('input');
-if(['paired','raw','adjusted','retiming'].includes(initial.get('series')))preferredSeries=initial.get('series');
+if(['release','paired','raw','adjusted','retiming'].includes(initial.get('series')))preferredSeries=initial.get('series');
 if([...$('compile-target').options].some(o=>o.value===initial.get('target')))$('compile-target').value=initial.get('target');
 if(Object.hasOwn(timings,initial.get('timing')))$('timing').value=initial.get('timing');
 for(const k of ['x','y'])if(Object.hasOwn(metrics,initial.get(k)))$('axis-'+k).value=initial.get(k);

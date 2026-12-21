@@ -384,7 +384,7 @@ const previousAxes={};
 function syncLocation(){
   const url=new URL(location.href);
   for(const [key,id,value,initial] of [
-    ['series',null,preferredSeries,'release'],['input','dataset-input',null,'original'],['view',null,state.view,'scatter'],['timing','timing',null,'launch'],
+    ['series',null,preferredSeries,defaultSeries],['input','dataset-input',null,'original'],['view',null,state.view,'scatter'],['timing','timing',null,'launch'],
     ['x','axis-x',null,'loc'],['y','axis-y',null,'speed'],
     ['target','compile-target',null,'default'],
     ['golf',null,golfMode(),'all']
@@ -403,7 +403,7 @@ for(const target of [...targets].sort((a,b)=>a.localeCompare(b))){
 }
 const initial=new URLSearchParams(location.search);
 if(Object.hasOwn(release.inputs,initial.get('input')))$('dataset-input').value=initial.get('input');
-if(['paired','raw','adjusted','retiming'].includes(initial.get('series')))preferredSeries=initial.get('series');
+if(['release','paired','raw','adjusted','retiming'].includes(initial.get('series')))preferredSeries=initial.get('series');
 if([...$('compile-target').options].some(o=>o.value===initial.get('target')))$('compile-target').value=initial.get('target');
 if(Object.hasOwn(timings,initial.get('timing')))$('timing').value=initial.get('timing');
 for(const k of ['x','y'])if(Object.hasOwn(metrics,initial.get(k)))$('axis-'+k).value=initial.get(k);

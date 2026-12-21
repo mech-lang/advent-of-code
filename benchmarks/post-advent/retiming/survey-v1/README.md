@@ -73,3 +73,7 @@ The C#, PFCL, linked-archive, Ruby, and Perl recovery batches bring the verified
 ## December 21 at 04:33 Eastern
 
 The Odin, Nim, D, Python and GNU APL recovery batches bring the verified timing pairs to 1,543 of 2,385 eligible submissions (64.7%). There are 1,591 launch and peak RSS measurements. All 413 windows below one millisecond contain 256 measured observations. Ten previous compile-time records were recovered by matching the sealed qualification plan, source variant, and retained executable digest.
+
+## December 21 at 04:59 Eastern
+
+The Raku, pinned Rust workspace, Haskell, PFCL, Nilang and Tinsel recovery batches increased the verified paired field to 1,574 of 2,384 eligible submissions (66.0%). The current launch and peak RSS field has 1,617 submissions, and all 419 windows below one millisecond include 256 measured observations. Review excluded one additional Python submission whose only archived invocation solves Part 1. A further check of all twelve comment archives, including nested author replies and edited bodies, found no changes since the December 20 refresh.

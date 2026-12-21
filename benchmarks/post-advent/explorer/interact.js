@@ -163,7 +163,7 @@ function inspectLanguage(lang,fromPlot){
       (model.series==='adjusted'?'Batch-adjusted launch ratios':'Raw medians')+' · Historical output checks had known gaps.</p>';
     if(boxView()&&rankSummary.has(lang)){
       const b=rankSummary.get(lang);
-      html+='<h3>'+(state.view==='speed'?model.timing.title:namesByView[state.view])+' · '+($('aggregation').value==='day'?'Daily medians':'Individual submissions')+'</h3>';
+      html+='<h3>'+(state.view==='speed'?model.timing.title:namesByView[state.view])+' · '+(model.fastest?'Daily fastest submissions':$('aggregation').value==='day'?'Daily medians':'Individual submissions')+'</h3>';
       const format=v=>valueOf(state.view,v);
       html+=infoStats(b.dots
         ? [['Observations',b.n],['Median',format(b.mid)],['Values',b.dots.map(format).join(' · ')]]
@@ -172,7 +172,7 @@ function inspectLanguage(lang,fromPlot){
     }
     html+=infoStats([['Time / fastest',ratio(s.speed)],[model.timing.title,time(s.ms)],['Median LOC',s.loc===null?'—':num(s.loc)],
                      ['LOC / shortest',ratio(s.length)],['Median RSS',ratio(s.memory)],['Median binary',fileSize(s.bytes)],['Median build',buildTime(s.compileMs)]]);
-    html+='<small>Median of the daily medians for each measure. The LOC ratio uses each day’s shortest source.</small>';
+    html+='<small>'+(model.fastest?'Median of the fastest submission on each measured day, selected by '+model.timing.title.toLowerCase()+'.':'Median of the daily medians for each measure.')+' The LOC ratio uses each day’s shortest source.</small>';
   }
   if(extra){
     const {X,Y}=scatterState;
@@ -205,6 +205,7 @@ function methodology(){
     <p>Choose <b>Golfed only</b> to compare flagged submissions or <b>No golf</b> to exclude them. Both modes recalculate the daily baselines for every metric before language filters. Raw measurements stay the same.</p>
     <h3>Scatter and spread</h3><p>Choose any two distinct metrics. Picking the other axis’s metric swaps them. On each log₂ axis, doubling the ratio moves one tick at full scale. Lower and further left is better. Each language marker is the median of its daily medians, separately for the two axes. Raw values in the details are summarized independently. The global marker uses one vote per visible language. Axes zoom to the selected points or their language medians. During movement the plot shows the medians and a sample of up to 120 submissions. The full selection returns when the axes settle.</p>
     <p>Colored contours show sample covariance in log₂ units around the coordinate median. Inner solid and outer dashed contours are 1σ and 2σ. Two observations can give a line. A single point has no spread. Hover or pin a language to see its contours. Density uses equal weights per submission.</p>
+    <h3>Fastest submissions</h3><p>Select Fastest per language/day to retain the single fastest measured submission for each language and puzzle, using the chosen timing window and active dataset. All other measures come from that same program. Each language contributes at most 12 observations. Daily baselines and coverage use the field before selecting the winners. The histogram and pie continue to count submissions.</p>
     <h3>Distributions</h3><p>With one to four observations, each solid dot represents one value. Boxes start at five observations. By default each day contributes its median. The pooled option counts individual submissions. Boxes show the middle half using inclusive quartiles before log scaling. Whiskers reach the most extreme observations within 1.5 interquartile ranges of the box. Each language counts once in the dashed reference.</p>
     <h3>Filters and counts</h3><p>The minimum uses the observations in the current chart. Daily medians count distinct days with measurements. All submissions counts each matching result. Scatter requires both axis values. The language list uses the same counts. All 12 days requires an entry on every day in that group before filtering by day. Click a day to toggle it or Shift-click to isolate it. Click a language count to inspect its entries. CSV exports include all pages matching the table search.</p>
     <p>The histogram and pie share a population selector. Select Other to see its component languages. Percentages inside Other use its own total.</p>
@@ -297,7 +298,7 @@ $('scope').onchange=()=>render();
 $('series').onchange=()=>{preferredSeries=$('series').value;render()};
 $('dataset-input').onchange=()=>render();
 $('evidence').onclick=()=>model.current?showRelease():showEvidence();
-$('compile-target').onchange=$('timing').onchange=()=>render();
+$('comparison').onchange=$('compile-target').onchange=$('timing').onchange=()=>render();
 function setAxes(x,y){
   $('axis-x').value=x;$('axis-y').value=y;
   // Swapping two axes preserves the population, table and filters.
@@ -386,7 +387,7 @@ function syncLocation(){
   for(const [key,id,value,initial] of [
     ['series',null,preferredSeries,defaultSeries],['input','dataset-input',null,'original'],['view',null,state.view,'scatter'],['timing','timing',null,'launch'],
     ['x','axis-x',null,'loc'],['y','axis-y',null,'speed'],
-    ['target','compile-target',null,'default'],
+    ['target','compile-target',null,'default'],['comparison','comparison',null,'all'],
     ['golf',null,golfMode(),'all']
   ]){
     const v=id?$(id).value:value;
@@ -406,6 +407,7 @@ if(Object.hasOwn(release.inputs,initial.get('input')))$('dataset-input').value=i
 if(['release','paired','raw','adjusted','retiming'].includes(initial.get('series')))preferredSeries=initial.get('series');
 if([...$('compile-target').options].some(o=>o.value===initial.get('target')))$('compile-target').value=initial.get('target');
 if(Object.hasOwn(timings,initial.get('timing')))$('timing').value=initial.get('timing');
+if(initial.get('comparison')==='fastest')$('comparison').value='fastest';
 for(const k of ['x','y'])if(Object.hasOwn(metrics,initial.get(k)))$('axis-'+k).value=initial.get(k);
 if($('axis-x').value===$('axis-y').value)$('axis-y').value=$('axis-x').value==='speed'?'loc':'speed';
 if(Object.hasOwn(tabs,initial.get('view')))state.view=initial.get('view');

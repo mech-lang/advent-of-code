@@ -103,9 +103,10 @@ function makeModel(){
   if(binary&&targets.has(menu.value)&&!binaryTargets.has(menu.value))menu.value='default';
   const choice=menu.value;
   const target=!builds?'all':choice!=='default'?choice:binary?'native':'standard';
-  const window=speed?$('timing').value:'launch';
+  const fastest=!countView()&&$('comparison').value==='fastest';
+  const window=speed||fastest?$('timing').value:'launch';
   const canPair=speed&&(!scatter||[x,y].includes('loc'));
-  const canAdjust=speed&&window==='launch';
+  const canAdjust=(speed||fastest)&&window==='launch';
   const canRelease=canPair||state.view==='loc';
   const series=preferredSeries==='retiming'&&retimeSurvey.length?'retiming':preferredSeries==='release'&&canRelease?'release':preferredSeries==='paired'&&canPair?'paired':
     preferredSeries==='adjusted'&&canAdjust?'adjusted':'raw';
@@ -121,11 +122,14 @@ function makeModel(){
   const measured=measurements(base);
   const required=boxView()?state.view:null;
   const visible=group=>scatter?project(group,x,y):required?group.filter(r=>r[required]>0):group;
-  const pool=visible(measured);
+  const select=group=>fastest?fastestPerDay(group):group;
+  const chosen=select(measured);
+  const pool=visible(chosen);
   const selectedDays=pool.filter(days);
-  const omitted=measured.filter(days).length-selectedDays.length;
-  const flagged=golf==='only'?selectedDays:visible(measurements(eligibleRows(reviewed,metricScope))).filter(days);
-  const daily=boxView()&&$('aggregation').value==='day';
+  const coverageRows=fastest?visible(measured).filter(days):selectedDays;
+  const omitted=chosen.filter(days).length-selectedDays.length;
+  const flagged=golf==='only'?selectedDays:visible(select(measurements(eligibleRows(reviewed,metricScope)))).filter(days);
+  const daily=fastest||boxView()&&$('aggregation').value==='day';
   const label=daily?'Minimum measured days':countView()?'Minimum submissions':'Minimum measured entries';
   $('minimum-label').textContent=label;
   $('minimum-label').title=daily?'Count distinct selected days with a measurement.':
@@ -145,7 +149,7 @@ function makeModel(){
   if(window==='launch'&&series!=='adjusted')timing.base='lowest raw launch median';
   if(window==='resident'&&paired)timing.description='After the readiness byte, through the final stdout read.';
   const axis=k=>({...metrics[k],...(k==='speed'?timing:{})});
-  return {scope,daily,all,active,rows,omitted,summaries,selectedDays,counts:countsByLanguage(active),byKey,flagged,golf,
+  return {scope,daily,fastest,coverageRows,all,active,rows,omitted,summaries,selectedDays,counts:countsByLanguage(active),byKey,flagged,golf,
     speed,builds,binary,target,window,timing,series,paired,current,retimed,dataset,population,canRelease,canPair,canAdjust,x:axis(x),y:axis(y),available:measured.filter(days).length,total:(retimed?source.filter(r=>r.eligible):base).filter(days).length};
 }
 function rail(){
@@ -182,7 +186,8 @@ function render(resetPage=true){
   $('filters-toggle').textContent=`Filters · ${state.days.size} days · ${active.size} languages`;
   for(const button of $('days').children)button.setAttribute('aria-pressed',state.days.has(+button.dataset.day));
   for(const button of $('tabs').children)button.setAttribute('aria-pressed',state.view===button.dataset.view);
-  $('measure-tools').hidden=state.view!=='scatter'&&!model.speed&&!model.builds;
+  $('measure-tools').hidden=countView();
+  $('comparison-tool').hidden=countView();
   $('target-tool').hidden=!model.builds;
   if(model.builds){
     const options=$('compile-target').options;
@@ -190,8 +195,8 @@ function render(resetPage=true){
     for(const opt of options)opt.hidden=model.binary&&((targets.has(opt.value)&&!binaryTargets.has(opt.value))||(opt.value==='native'&&options.selectedIndex===0));
   }
   $('axis-tools').hidden=state.view!=='scatter';
-  $('timing-tool').hidden=!model.speed;
-  $('series-tool').hidden=!(model.speed||model.canRelease||retimeSurvey.length);
+  $('timing-tool').hidden=!model.speed&&!model.fastest;
+  $('series-tool').hidden=!(model.speed||model.fastest||model.canRelease||retimeSurvey.length);
   $('series').querySelector('[value="retiming"]').disabled=!retimeSurvey.length;
   $('input-tool').hidden=!model.current;
   $('series').querySelector('[value="release"]').disabled=!model.canRelease;
@@ -208,12 +213,14 @@ function render(resetPage=true){
         'Rankings can change with the timing batch.');
   $('coverage').hidden=!model.retimed&&!model.builds&&model.window==='launch';
   if(!$('coverage').hidden){
-    const langs=new Set(model.selectedDays.map(r=>r.lang)).size;
-    $('coverage').title='Measured for the selected days, metrics and target, before minimum and language filters';
-    $('coverage').textContent=num(model.selectedDays.length)+' of '+num(model.total)+(model.retimed?' eligible submissions · ':' timed submissions · ')+plural(langs,'language');
+    const langs=new Set(model.coverageRows.map(r=>r.lang)).size;
+    $('coverage').title='Measured for the selected days, metrics and target, before comparison, minimum and language filters';
+    $('coverage').textContent=num(model.coverageRows.length)+' of '+num(model.total)+(model.retimed?' eligible submissions · ':' timed submissions · ')+plural(langs,'language');
   }
   $('scatter-tools').hidden=state.view!=='scatter';
   $('box-tools').hidden=!boxView();
+  $('aggregation').disabled=model.fastest;
+  $('aggregation').parentElement.hidden=model.fastest;
   $('count-tools').hidden=!countView();
   $('scale-tool').hidden=state.view==='pie';
   $('pie-tool').hidden=state.view!=='pie';
@@ -232,6 +239,7 @@ function draw(keep=false){
   else if(boxView()) renderRanks(view);
   else if(view==='pie') renderPie();
   else renderRanks('histogram');
+  if(model.fastest)$('subtitle').textContent='Fastest '+model.timing.title.toLowerCase()+' per language/day · '+$('subtitle').textContent;
   if(model.golf!=='all'){
     const subset=model.golf==='only'?'Golfed only':'No golf';
     $('subtitle').textContent=subset+' · '+$('subtitle').textContent;

@@ -4,13 +4,13 @@ const valueOf=(metric,v)=>['loc','histogram'].includes(metric)?num(v):ratio(v);
 const share=(n,total)=>total?(n/total*100).toFixed(n/total<.01?2:1)+'%':'—';
 let rankSummary=new Map(),pieTotal=0;
 function renderRanks(metric){
-  const isCount=metric==='histogram',mode=$('aggregation').value,wrap=$('chart-wrap');
+  const isCount=metric==='histogram',mode=model.fastest?'day':$('aggregation').value,wrap=$('chart-wrap');
   const binary=metric==='binary',compile=metric==='compile';
   const measured=compile?'1× is the fastest measured build for the day':binary?'1× is the smallest measured output for the day':metric==='loc'?'nonblank source lines':metric==='memory'?'1× is the smallest median peak RSS for the day':'1× is the '+model.timing.base+' for the day';
   const title=metric==='speed'?model.timing.title:namesByView[metric];
   $('plot-title').textContent=isCount?title:title+' · box plot';
   $('subtitle').textContent=isCount?populations[model.scope]+' · One entry per author, day and language.':
-    (metric==='speed'?model.timing.description+' ':'')+(mode==='day'?'Each day has equal weight':'Each submission has equal weight')+' · '+measured+'.';
+    (metric==='speed'?model.timing.description+' ':'')+(model.fastest?'One winning submission per measured day':mode==='day'?'Each day has equal weight':'Each submission has equal weight')+' · '+measured+'.';
   const ranks=isCount?model.counts:model.summaries.map(s=>{
     const values=observations(s.rows,metric,mode);
     return values.length?{lang:s.lang,...boxStats(values)}:null;

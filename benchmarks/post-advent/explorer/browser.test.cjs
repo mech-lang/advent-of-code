@@ -643,3 +643,66 @@ test("available measurements drive thresholds, including both scatter axes and o
     assert.ok(await page.locator('.rank-row').count());
   }
 });
+
+
+test("fastest per language/day comparison works across timing windows and metric views", async t => {
+  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined});
+  t.after(()=>browser.close());
+  const page=await browser.newPage({viewport:{width:1440,height:950}});
+  const failures=[];page.on('pageerror',e=>failures.push(e.message));
+  await page.goto(pathToFileURL(join(__dirname,"../cumulative/explorer.html")).href);
+  await settled(page);
+  const coverage=await page.innerText('#coverage');
+  const full=await page.evaluate(()=>model.rows.length);
+  await page.selectOption('#comparison','fastest');
+  await settled(page);
+  assert.equal(new URL(page.url()).searchParams.get('comparison'),'fastest');
+  assert.equal(await page.innerText('#coverage'),coverage);
+  assert.equal(await page.inputValue('#minimum'),'1');
+  assert.equal(await page.locator('#minimum').getAttribute('max'),'12');
+  async function winners(window){
+    return await page.evaluate(window=>{
+      const data=JSON.parse(document.getElementById('aoc-data').textContent).retiming;
+      const measured=data.filter(r=>r.eligible&&(window==='launch'?r.ms>0:r.windows?.resident?.ms>0));
+      const expected=new Map();
+      for(const item of measured){
+        const key=item.lang+'/'+item.day;
+        const value=window==='launch'?item.ms:item.windows.resident.ms;
+        const old=expected.get(key);
+        if(!old||value<old.value||(value===old.value&&item.key<old.key))expected.set(key,{key:item.key,value});
+      }
+      const keys=model.rows.map(r=>r.key);
+      return {keys,expected:[...expected.values()].map(r=>r.key),valid:model.rows.every(r=>expected.get(r.lang+'/'+r.day)?.key===r.key),counts:[...model.all.values()].map(v=>v.length),unique:new Set(model.rows.map(r=>r.lang+'/'+r.day)).size};
+    },window);
+  }
+  const launch=await winners('launch');
+  assert.ok(launch.valid&&launch.keys.length<full);
+  assert.equal(launch.unique,launch.keys.length);
+  assert.ok(launch.counts.every(n=>n<=12));
+  await page.selectOption('#timing','resident');
+  await settled(page);
+  const resident=await winners('resident');
+  assert.ok(resident.valid&&resident.counts.every(n=>n<=12));
+  assert.equal(resident.unique,resident.keys.length);
+  await page.locator('#tabs [data-view="memory"]').click();
+  assert.ok(await page.locator('#timing').isVisible());
+  assert.equal(await page.inputValue('#timing'),'resident');
+  assert.ok((await winners('resident')).valid);
+  assert.equal(await page.locator('#aggregation').isVisible(),false);
+  await page.locator('#tabs [data-view="speed"]').click();
+  assert.ok((await winners('resident')).valid);
+  assert.ok(await page.locator('.rank-row').evaluateAll(els=>els.every(el=>+el.children[1].textContent<=12)));
+  await page.locator('#tabs [data-view="histogram"]').click();
+  const histogramTotal=await page.evaluate(()=>model.rows.length);
+  assert.equal(await page.locator('#comparison').isVisible(),false);
+  assert.equal(await page.evaluate(()=>model.fastest),false);
+  assert.ok(histogramTotal>resident.keys.length);
+  await page.locator('#tabs [data-view="scatter"]').click();
+  await settled(page);
+  await page.reload();
+  await settled(page);
+  assert.equal(await page.inputValue('#comparison'),'fastest');
+  assert.equal(await page.inputValue('#timing'),'resident');
+  assert.ok((await winners('resident')).valid);
+  assert.deepEqual(failures,[]);
+});

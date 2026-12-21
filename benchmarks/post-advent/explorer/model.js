@@ -60,6 +60,18 @@ function timingRows(rows,window){
   }
   return result;
 }
+// Pick one measured program per language and puzzle using the active speed ratio.
+// The daily baselines and other metrics belong to the original selected program.
+function fastestPerDay(rows){
+  const winners=[];
+  for(const language of group(rows.filter(r=>r.ms>0&&r.speed>0),'lang').values()){
+    for(const day of group(language,'day').values()){
+      winners.push(day.reduce((best,r)=>r.speed<best.speed||
+        (r.speed===best.speed&&r.key<best.key)?r:best));
+    }
+  }
+  return winners;
+}
 function project(rows,x,y){
   const field=axis=>axis==='loc'?'length':axis;
   return rows.filter(r=>r[field(x)]>0&&r[field(y)]>0)

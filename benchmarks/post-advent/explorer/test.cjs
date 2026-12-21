@@ -7,7 +7,7 @@ const vm = require('node:vm');
 const read = p => readFileSync(join(__dirname, p), 'utf8');
 const context = vm.createContext({});
 vm.runInContext(read('benchmark.js')+'\n'+read('model.js'), context);
-const {normalize, project, timingRows, filterGolf, byLanguage, eligibleRows, summarize, observations, boxStats, partition,
+const {normalize, project, timingRows, fastestPerDay, filterGolf, byLanguage, eligibleRows, summarize, observations, boxStats, partition,
        domainFor, countsByLanguage, spread, darkColor, dotPositions} = context;
 const html = read('../cumulative/explorer.html');
 const {entries,colors} = JSON.parse(html.match(/<script id="aoc-data" type="application\/json">([^<]*)<\/script>/)[1]);
@@ -270,4 +270,27 @@ test('daily minimum counts observations after selecting days',()=>{
   assert.equal(byLanguage(rows,days,6,false,false).get('D').length,8);
   assert.equal(byLanguage(rows,new Set([1,2]),3,false,true).size,0);
   assert.equal(byLanguage(rows,days,4,false,true).get('D').length,8);
+});
+
+
+test('fastest mode keeps one real submission per language and day, ranked by the active speed window',()=>{
+  const rows=[
+    {key:'a',lang:'A',day:1,ms:2,speed:1,loc:20,rss:100,windows:{resident:{ms:8,runs:3}}},
+    {key:'b',lang:'A',day:1,ms:5,speed:2.5,loc:2,rss:20,windows:{resident:{ms:3,runs:3}}},
+    {key:'c',lang:'A',day:2,ms:3,speed:1,loc:30,rss:200},
+    {key:'d',lang:'B',day:1,ms:2,speed:1,loc:8,rss:50,windows:{resident:{ms:4,runs:3}}},
+    {key:'e',lang:'A',day:1,ms:1,speed:0,loc:1},
+    {key:'f',lang:'A',day:1,ms:2,speed:1,loc:1},
+  ];
+  const launch=fastestPerDay(rows);
+  assert.deepEqual(Array.from(launch,r=>r.key),['a','c','d']);
+  assert.equal(launch[0],rows[0]);
+  assert.equal(summarize('A',launch.filter(r=>r.lang==='A')).loc,25);
+  const resident=fastestPerDay(timingRows(rows,'resident'));
+  assert.deepEqual(Array.from(resident,r=>r.key),['b','d']);
+  assert.equal(resident[0].rss,20);
+  assert.equal(resident[0].speed,1);
+  const season=fastestPerDay(timingRows(timed,'resident'));
+  assert.equal(new Set(season.map(r=>`${r.lang}/${r.day}`)).size,season.length);
+  assert.ok([...byLanguage(season,days,1,false)].every(([,v])=>v.length<=12));
 });

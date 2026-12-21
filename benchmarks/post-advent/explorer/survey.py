@@ -124,9 +124,10 @@ def retiming_rows(root, entries, current=None):
                     'logic repair':'Logic repair to submitted source',
                     'performance adaptation':'Performance adaptation to submitted source',
                     'source completion':'Completed omitted code in submitted source',
-                    'toolchain configuration':'Rebuilt with a different optimization level',
+                    'toolchain configuration':'Toolchain configuration change',
                     'runtime compatibility repair':'Runtime compatibility repair',
-                    'performance and memory repair':'Performance and memory repair to submitted source'}
+                    'performance and memory repair':'Performance and memory repair to submitted source',
+                    'logic repair and performance adaptation':'Logic repair and performance adaptation to submitted source'}
             if adapter_kind not in labels:
                 raise ValueError('Invalid adapter kind for '+key)
             row['notes'].append(labels[adapter_kind])

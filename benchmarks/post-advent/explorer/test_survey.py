@@ -105,6 +105,12 @@ class SurveyTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.read([row | dict(adapter_provenance={'kind':'undocumented', 'descriptions':[]})])
 
+    def test_combined_adapter_kind(self):
+        row=self.sample | dict(adapter_provenance={'kind':'logic repair and performance adaptation', 'descriptions':['Skip algebraically zero factors.']})
+        result,_=self.read([row])
+        self.assertIn('Logic repair and performance adaptation to submitted source',result['notes'])
+        self.assertIn('Skip algebraically zero factors.',result['notes'])
+
     def test_reject_mixed_window_identities(self):
         resident=self.window | dict(identity='d'*64)
         with self.assertRaises(ValueError):

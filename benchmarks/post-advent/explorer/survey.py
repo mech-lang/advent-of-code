@@ -21,7 +21,7 @@ def checksum(value):
 
 def measured_window(value,key,window,cohorts):
     ns=value['samples_ns']
-    if len(ns) not in (4,6,10) or any(type(n) is not int or n<=0 for n in ns):
+    if len(ns) not in (4,6,10,256) or any(type(n) is not int or n<=0 for n in ns):
         raise ValueError('Invalid retiming vector')
     if median(ns)!=value['median_ns'] or not valid_digest(value['identity']) or not valid_digest(value['plan']):
         raise ValueError('Retiming sample identity or median mismatch')
@@ -29,6 +29,8 @@ def measured_window(value,key,window,cohorts):
         raise ValueError('Retiming output identity mismatch')
     cohort=cohorts.get(value['plan'],{})
     public_plan=cohort.get('public_plan')
+    if len(ns)==256 and not public_plan:
+        raise ValueError('Extended vectors require a sealed plan')
     if public_plan:
         case=next((c for c in public_plan['cases'] if c['key']==key),None)
         if (not case or key in public_plan['controls'] or case['identity']!=value['identity'] or case['rounds']!=len(ns)
@@ -109,7 +111,13 @@ def retiming_rows(root, entries, current=None):
         for field in build_fields:row.pop(field,None)
         row['scope']='retimed'
         row['notes']=['Fresh survey · validated puzzle and alternate input']
-        if r.get('source_revision'):row['notes'].append(r['source_revision']['status'])
+        if r.get('source_revision'):
+            row['notes'].append(r['source_revision']['status'])
+            if row['lang']=='Mech':
+                source,=r['source_revision']['files']
+                if not valid_digest(r.get('source_sha256')) or source['source_sha256']!=r['source_sha256']:
+                    raise ValueError('Mismatched Mech source revision')
+                row['source']=https(source['provenance'])
         if r.get('adapter_provenance'):row['notes'].append('Recovered original submission adapter')
         if r.get('historical_variant_adaptation'):row['notes'].append('Historical variant adaptation: '+r['historical_variant_adaptation'])
         launch=r['measurements'].get('launch')
@@ -123,6 +131,8 @@ def retiming_rows(root, entries, current=None):
                 row.update(rss=median(rss),peaks=len(rss))
         resident=r['measurements'].get('resident')
         if resident:
+            if launch and (resident['identity']!=launch['identity'] or resident.get('input_sha256')!=launch.get('input_sha256')):
+                raise ValueError('Mixed launch and resident program or input')
             row['windows']={'resident':measured_window(resident,key,'resident',cohorts)|dict(identity=resident['identity'])}
         if r.get('loc') is not None:
             if type(r['loc']) is not int or r['loc']<=0:raise ValueError('Invalid source length')

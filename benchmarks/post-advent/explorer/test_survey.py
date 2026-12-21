@@ -71,4 +71,25 @@ class SurveyTest(unittest.TestCase):
         with self.assertRaises(ValueError): self.read([self.sample | dict(measurements=dict(launch=self.window | dict(median_ns=0)))])
 
 
+    def test_extended_timing_requires_its_plan_and_all_seals(self):
+        from explorer.survey import measured_window
+        key=self.sample['key']
+        data=self.window | dict(samples_ns=[37]*256,median_ns=37,input_sha256='f'*64,output_sha256=[['c'*64]]*256)
+        data['sample_seals']=[checksum(dict(key=key,window='resident',round=i,ns=37,identity=data['identity'],
+            plan=data['plan'],input_sha256=data['input_sha256'],stdout=['c'*64],peak_rss_bytes=None)) for i in range(256)]
+        case=dict(key=key,identity=data['identity'],rounds=256,windows=['resident'])
+        plan=dict(controls=[],input_sha256=data['input_sha256'],cases=[case])
+        cohorts={data['plan']:dict(public_plan=plan)}
+        self.assertEqual(measured_window(data,key,'resident',cohorts)['runs'],256)
+        with self.assertRaises(ValueError):measured_window(data,key,'resident',{})
+        with self.assertRaises(ValueError):measured_window(data | dict(samples_ns=[37]*255),key,'resident',cohorts)
+        with self.assertRaises(ValueError):measured_window(data | dict(sample_seals=data['sample_seals'][:-1]),key,'resident',cohorts)
+        case['rounds']=10
+        with self.assertRaises(ValueError):measured_window(data,key,'resident',cohorts)
+
+    def test_reject_mixed_window_identities(self):
+        resident=self.window | dict(identity='d'*64)
+        with self.assertRaises(ValueError):
+            self.read([self.sample | dict(measurements=dict(launch=self.window,resident=resident))])
+
 if __name__ == '__main__': unittest.main()

@@ -1,0 +1,166 @@
+Advent of Code 2026: Day 12
+===========================
++> text/*
++> bits/*
++> graph/search/undirected-distances/*
++> @input := cli/stdin
++> @output := cli/stdout
+===========================
+
+Read the two grids for each room. The floor mask initially permits all
+four directions on a walkable cell. The traversal checks its neighbors.
+
+  <paths> := <[(u64,u64,u64,u64)]:1,_>
+
+  rows := [line | line <- lines(@input/text), line != ""]
+  (side, floor, walls) := (rows[2]_length, rows[-1]_length, {".":15u64,"#":0u64})
+  rooms := [(i, w[2][2]) | i <- 1..(1 + side + floor)..=rows_length, w := rows[i]_split]
+  names<{string:u64}> := {key: i | (i,(*,key)) <- enumerate(rooms)}
+  (tiles,cells) := ([names{c} | c <- join([rows[h + i] | (h,*) <- rooms, i <- 1..=side], "")], [walls{c} | c <- join([rows[h + side + i] | (h,*) <- rooms, i <- 1..=floor], "")])
+
+General weighted paths
+----------------------
+
+Each cost counts the cells traversed, including both endpoints. An edge
+across a seam adds one step, so these costs add without a correction.
+
+  add(a<u64>, b<u64>) => <u64> := (a + b < infinity)? | true => a + b | * => infinity.
+  min(a<u64>, b<u64>) => <u64> := (a < b)? | true => a | * => b.
+
+  expand(level<u64>, span<u64>, prev<paths>) => cost<u64> :=
+    (n, grid, target) := (level == 0)? | true => (floor, [((c == 15)? | true => 1u64 | * => 2u64) | c <- cells], names{"T"}) | * => (side, tiles, names{"T"}).
+    offsets<[u64]> := {a % span | (*,a,*,*) <- prev} ∪ {b % span | (*,*,b,*) <- prev}
+    (w, rank, size) := (offsets_length, {v: i - 1 | (i,v) <- enumerate(offsets)}, n ^ 2)
+    lower := [(c, a / span * w + rank{a % span}, b / span * w + rank{b % span}, d) | (c,a,b,d) <- prev]
+    (first, width, count) := ([1 + [1 | (k,*,*,*) <- lower, k < i]_length | i <- 1..=(rooms_length + 2)], n * w, 2 * (n + 1) * n * w)
+    seam := [(2 * wall + f % 2) * width + ((level == 9 ∧ wall < 2 ∧ f % 2 == 1)? | true => 1 | * => pos * w + p) | k <- 0..size, f <- 0u64..=3u64, p <- 1..=w,
+      (row,pos) <- [((f % 2 == 0)? | true => (k / n,k % n) | * => (k % n,k / n))], wall := (n + 1 - row - f / 2) % (n + 1)]
+    upper<paths> := [(c,i - 1,j - 1,value) | c <- 1..=rooms_length, level < 9 ∨ c == target,
+      edges := [(seam[b + r.2],seam[b + r.3],r.4) | k <- 0..size, z := grid[(c - 1) * size + k + 1],
+        b := 4 * w * k + 1, first[z] < first[z + 1], t <- first[z]..=(first[z + 1] - 1), r := lower[t]],
+      ports<[u64]> := {a | (a,*,*) <- edges, a <= 4 * width} ∪ {b | (*,b,*) <- edges, b <= 4 * width},
+      i <- ports, d := distances(edges,count,i), j <- ports, j > i, value := d[j], value < infinity]
+    cost := (level == 9 ∨ upper_length == 0)? | true => [d | (*,a,b,d) <- upper, a / width == 1, b / width == 3]_fold(infinity,min) | * => expand(level + 1,width,upper).
+
+Check the room boundaries
+-------------------------
+
+Bits 1, 2, 4 and 8 denote north, west, south and east. All usable doors
+within a layer must share an interior offset to use a single port per face.
+
+  <row> := <[u64]:1,_>
+  faces<[u64]> := [1 2 4 8]
+  pairs<[(u64,u64)]> := [(1,2) (1,3) (1,4) (2,3) (2,4) (3,4)]
+  index<[u64]> := [0 0 1 0 2 4 0 0 3 5 0 6]
+  word-base := shift-left-wrap(1u64,32)
+  low-mask := word-base - 1
+  depth-unit := 2048u64
+  invalid := not(0u64)
+  error-row := [invalid | i <- 1..=rooms_length, i == 1]
+  rev(e<u64>) => <u64> := ((e * 4) ∧ 15) ∨ (e / 4).
+  port(n<u64>, a<u64>, p<u64>) => <u64> := a? | 1 => p | 2 => (p - 1) * n + 1 | 3 => (n - 1) * n + p | * => p * n.
+  offset(g<row>, n<u64>) => pos<u64> :=
+    values := [p | c <- 0..rooms_length, f <- 1u64..=4u64, p <- 1..=n, (g[c * n * n + port(n,f,p)] ∧ faces[f]) > 0]
+    pos := (values_length > 0)? | true, values[1] > 1 ∧ values[1] < n ∧ [1 | p <- values, p != values[1]]_length == 0 => values[1] | * => 0u64.
+
+  steps(n<u64>) => <row> := [wrapping-sub(0,n) wrapping-sub(0,1) 0u64 n 0u64 0u64 0u64 1u64 0u64 0u64 0u64 0u64 0u64 0u64 0u64 0u64].
+  external(n<u64>, p<u64>) => <row> := [((k == p,k == (p - 1) * n + 1,k == n * n - n + p,k == p * n)? | (true,*,*,*) => 14u64 | (*,true,*,*) => 13 | (*,*,true,*) => 11 | (*,*,*,true) => 7 | * => 15) | k <- 1..=(n * n)].
+  padded(g<row>, n<u64>) => board<row> :=
+    guard := [0u64 | i <- 1..=n]
+    board := [guard g guard].
+
+Trace the forest
+----------------
+
+Follow each edge once. The low word stores pending edges, the parent
+direction, the root face and depth. The high word links unfinished
+branches. Reaching a visited vertex from a child edge proves a cycle.
+
+  mark(a<row>, board<row>, valid<row>, n<u64>, moves<row>, roots<row>, j<u64>, p<u64>, tag<u64>, pending<u64>) => tree<row> :=
+    raw := a[p]
+    s := p + n
+    old := (raw < 16)?
+      | true => raw ∧ valid[(p - 1) % valid_length + 1] ∧ (((board[p] ∧ 4) / 4) ∨ ((board[s - 1] ∧ 8) / 4) ∨ ((board[s + n] ∧ 1) * 4) ∨ ((board[s + 1] ∧ 2) * 4))
+      | * => raw.
+    bad := tag >= depth-unit ∧ old >= 16
+    entered := tag != 0 ∧ old >= 16
+    word := (old ⊕ ((tag / 16) ∧ 15)) ∨ tag
+    todo := word ∧ 15
+    bit := todo ∧ wrapping-sub(0,todo)
+    prev := (tag == 0)? | true => word / word-base | * => pending.
+    more := (todo == 0 ∧ prev == 0) ∨ entered
+    q := more? | true, j < roots_length => roots[j + 1] | true => p | *, todo == 0 => prev | * => wrapping-add(p,moves[bit]).
+    next-tag := more? | true => 256u64 + (j % 4) * 512 | *, todo == 0 => 0 | * => (((word ∧ low-mask) / 512) + 4) * 512 + rev(bit) * 16.
+    stack := (todo != bit)? | true => p | * => prev.
+    save := ((todo != bit)? | true => prev * word-base | * => 0u64) ∨ ((word ⊕ bit) ∧ low-mask)
+    ~next := a
+    next[(bad? | true => 1u64 | * => p)] = (bad? | true => invalid | *, entered => old | * => save)
+    tree := (bad ∨ (more ∧ j == roots_length))? | true => next | * => mark(next,board,valid,n,moves,roots,((more)? | true => j + 1 | * => j),q,next-tag,stack).
+
+Follow parent links from the deeper endpoint until the paths meet.
+Count cells on the floor. In a template, record child door pairs instead.
+
+  walk(tree<row>, moves<row>, a<u64>, b<u64>, total<u64>) => price<u64> :=
+    (p,q) := (tree[a] >= tree[b])? | true => (a,b) | * => (b,a).
+    price := (p == q)? | true => total + 1 | * => walk(tree,moves,wrapping-add(p,moves[(tree[p] / 16) ∧ 31]),q,total + 1).
+
+  trace(tree<row>, moves<row>, a<u64>, b<u64>, x<u64>, y<u64>, trail<row>, k<u64>) => path<row> :=
+    (p,q,f,g) := (tree[a] >= tree[b])? | true => (a,b,x,y) | * => (b,a,y,x).
+    back := (tree[p] / 16) ∧ 31
+    out := (p == q)? | true => g | * => back.
+    item := 6 * (tiles[p] - 1) + index[f ∨ out]
+    ~next := trail
+    next[k] = item
+    next[1] = k
+    path := (p == q)? | true => next | * => trace(tree,moves,wrapping-add(p,moves[back]),q,rev(back),g,next,k + 1).
+
+Reuse routes only if the first expansion preserves every reachable pair.
+With identical connectivity the next graph has the same edges. Only the
+weights change, so each unique route remains valid by induction.
+
+  charge(routes<row>, costs<row>, k<u64>, end<u64>, total<u64>) => amount<u64> :=
+    amount := (k == end)? | true => total | * => charge(routes,costs,k + 1,end,add(total,costs[routes[k]])).
+  price(routes<row>, starts<row>, costs<row>, level<u64>) => result<row> :=
+    updated := [charge(routes,costs,starts[i] + 1,starts[i + 1],0) | i <- 1..=(starts_length - 1)]
+    result := (level == 1 ∧ [1 | (i,d) <- enumerate(updated), (d == 0) != (costs[i] == 0)]_length > 0)?
+      | true => error-row | *, level == 9 => updated | * => price(routes,starts,updated,level + 1).
+
+  record(g<row>, tree<row>, moves<row>, roots<row>, costs<row>, level<u64>) => value<row> :=
+    empty := [1u64 | t <- 1..=rooms_length, t == 1]
+    size := g_length / rooms_length
+    routes := [((k == 1)? | true => 0u64 | * => path[k]) | c <- 0..rooms_length, (i,j) <- pairs, p := roots[c * 4 + i], q := roots[c * 4 + j],
+      connected := (g[p] ∧ faces[i]) > 0 ∧ (g[q] ∧ faces[j]) > 0 ∧ (tree[p] ∧ 1536) == (tree[q] ∧ 1536),
+      path := (connected? | true => trace(tree,moves,p,q,faces[i],faces[j],[0u64 | t <- 1..=(size + 1)],2) | * => empty),
+      k <- 1..=path[1]]
+    heads := [i | (i,t) <- enumerate(routes), t == 0]
+    value := price(routes,[heads (routes_length + 1)],costs,level).
+
+  floor-costs(g<row>, tree<row>, moves<row>, roots<row>) => distances<row> :=
+    distances := [(((g[p] ∧ faces[i]) > 0 ∧ (g[q] ∧ faces[j]) > 0 ∧ (tree[p] ∧ 1536) == (tree[q] ∧ 1536))? | true => walk(tree,moves,p,q,0) | * => 0u64) | c <- 0..rooms_length, (i,j) <- pairs, p := roots[c * 4 + i], q := roots[c * 4 + j]].
+
+Use the weighted solver if a packed index or depth would overflow, the
+doors fail to line up, or a component contains a cycle.
+
+  solve(g<row>, n<u64>, costs<row>, level<u64>) => cost<row> :=
+    off := (g_length > low-mask ∨ n * n > word-base / depth-unit)? | true => 0u64 | * => offset(g,n).
+    p := (off == 0)? | true => 1u64 | * => off.
+    roots := [c * n * n + port(n,f,p) | c <- 0..rooms_length, f <- 1u64..=4u64]
+    moves := steps(n)
+    forest := (off == 0)? | true => error-row | * => mark([v | v <- g],padded(g,n),external(n,p),n,moves,roots,1,roots[1],256,0).
+    cost := (off == 0 ∨ forest[1] == invalid)? | true => error-row | *, level == 0 => floor-costs(g,forest,moves,roots) | * => record(g,forest,moves,roots,costs,level).
+
+A single mask cannot describe two independent passages in one room.
+Reject a four-face mask unless all four faces connect to the first.
+
+  flag(d<u64>, mask<u64>) => <u64> := (d == 0)? | true => 0u64 | * => mask.
+  compose(costs<row>) => value<row> :=
+    types := [flag(costs[b + 1],3) ∨ flag(costs[b + 2],5) ∨ flag(costs[b + 3],9) ∨ flag(costs[b + 4],6) ∨ flag(costs[b + 5],10) ∨ flag(costs[b + 6],12) | c <- 0..rooms_length, b := c * 6]
+    value := ([1 | (i,m) <- enumerate(types), m == 15, costs[i * 6 - 5] == 0 ∨ costs[i * 6 - 4] == 0 ∨ costs[i * 6 - 3] == 0]_length > 0)? | true => error-row | * => solve([types[z] | z <- tiles],side,costs,1).
+
+Compute the west to east cost in room T and subtract the starting cell.
+
+  base := solve(cells,floor,[1u64 | i <- 1..=rooms_length, i == 1],0)
+  result := (base[1] == invalid)? | true => base | * => compose(base).
+  fast := (result[1] == invalid)? | true => invalid | * => result[(names{"T"} - 1) * 6 + 5].
+  answer := fast? | 0 => infinity | d, d == invalid => expand(0,1,[(1u64,a,b,1u64) | a <- 0u64..=3u64, b <- 0u64..=3u64, a < b]) | * => fast.
+  @output/line <- (answer? | d, d == infinity => "unreachable" | d => (d - 1)<string>)

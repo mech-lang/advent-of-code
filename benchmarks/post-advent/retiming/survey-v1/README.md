@@ -105,3 +105,5 @@ The verified survey contains 1,778 of 2,382 eligible launch/resident timing pair
 Checkpoint 2026-12-21T13:08:26.405277+00:00. The survey contains 1,834 of 2,382 eligible submissions with both validated timing windows and peak RSS (76.99%). Sub-millisecond windows retain 256 observations.
 
 Checkpoint 2026-12-21T14:06:10.352948+00:00. The survey contains 1,863 of 2,381 eligible submissions with both validated timing windows and peak RSS (78.24%). All 483 windows below one millisecond retain 256 measured observations. LOC is recorded for 2,367 entries. Source-only counts include verified APL, Scheme, Python, and workbook formula source. The Desmos count records the expressions from its versioned graph. The newly excluded spreadsheet entry explicitly used a separate calculator for Part 2.
+
+Checkpoint 2026-12-21T14:29:46.951193+00:00. Verified 1,896 of 2,381 eligible submissions with both timing windows and peak RSS (79.63%). All 489 sub-millisecond windows use 256 rounds. Fifteen Dyalog APL entries passed after replacing partial pipe reads with native repeated input reads, and three additional Day 7 submissions use the genuine Z3 dependency.

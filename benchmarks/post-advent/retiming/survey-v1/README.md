@@ -89,3 +89,7 @@ The Python helper, Admiran, Quest, native input, C#, and other recovery batches 
 ## December 21 at 06:10 Eastern
 
 The native Amber, PonieScript, Pascal, Rust, C++ and Haskell recoveries increased the field to 1,682 of 2,384 eligible submissions (70.6%). There are 1,698 launch and peak RSS results. All 443 windows below one millisecond retain 256 measured observations. The PonieScript adaptation suppresses the standalone runtime’s elapsed-time diagnostic while preserving the clock readings and the original solver computation. The exact answer parser now accepts coordinate components expressed with zero fractional digits and continues to reject fractional coordinates.
+
+## December 21 at 06:40 Eastern
+
+The validated retiming export holds 1,690 complete launch/resident pairs of 2,383 eligible submissions (70.9%). All 445 sub-millisecond windows use 256 measured rounds. The admitted Day 5 recursive Bash entry required approximately 91 seconds per invocation. Original and changed inputs passed before timing. One archived Anathame Day 8 submission contains only Part 2 and has been excluded with its source permalink.

@@ -49,6 +49,22 @@ class SurveyTest(unittest.TestCase):
         changed=window | dict(samples_ns=[11,20,30,40])
         with self.assertRaises(ValueError):self.read([self.sample | dict(measurements=dict(launch=changed))])
 
+    def test_separately_validated_compile_and_actual_runtime_binary(self):
+        artifact=dict(target='native',bytes=100,sha256='3'*64)
+        build=dict(key=self.sample['key'],runtime_identity=self.window['identity'],source_sha256=['1'*64],
+                   steps=[dict(ns=400,compiler_sha256='f'*64)],ns=400,
+                   artifacts=[dict(target='native',bytes=101,sha256='2'*64,original_sha256=artifact['sha256'])],
+                   matching_artifact=False,input_sha256='d'*64,alternate_input_sha256='e'*64)
+        build['seal']=checksum(build)
+        window=self.window | dict(input_sha256='d'*64,alternate_input_sha256='e'*64,artifacts=[artifact],compile_ns=400,
+                                  compile_provenance='fresh isolated build of verified source variant',compile_build=build)
+        sample=self.sample | dict(measurements=dict(launch=window),retained_build_metrics=dict(binary=dict(target='native',files=[dict(bytes=200,sha256='4'*64)])))
+        result,_=self.read([sample])
+        self.assertEqual(result['bytes'],100)
+        self.assertEqual(result['compileMs'],400/1e6)
+        build['ns']=401
+        with self.assertRaises(ValueError):self.read([sample])
+
     def test_reject_swap_duplicate_and_invalid_median(self):
         with self.assertRaises(ValueError): self.read([self.sample, self.sample])
         with self.assertRaises(ValueError): self.read([self.sample | dict(author='Z')])

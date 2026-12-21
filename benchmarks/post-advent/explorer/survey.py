@@ -42,6 +42,27 @@ def measured_window(value,key,window,cohorts):
     return dict(ms=median(ns)/1_000_000,runs=len(ns),timer='survey-v1',transport='file' if 'file' in value['transport'] else 'pipe')
 
 
+def verified_isolated_build(launch, key):
+    build=launch.get('compile_build') or {}
+    if 'runtime_identity' not in build:return None
+    steps=build['steps']
+    artifacts=build['artifacts']
+    originals=sorted(f['sha256'] for f in launch.get('artifacts',[]))
+    provenance='fresh isolated build matching artifact' if build['matching_artifact'] else 'fresh isolated build of verified source variant'
+    if (build['seal']!=checksum({k:v for k,v in build.items() if k!='seal'}) or build['key']!=key or
+            build['runtime_identity']!=launch['identity'] or build['input_sha256']!=launch['input_sha256'] or
+            build['alternate_input_sha256']!=launch['alternate_input_sha256'] or
+            not build['source_sha256'] or not all(valid_digest(h) for h in build['source_sha256']) or
+            not steps or any(type(step['ns']) is not int or step['ns']<=0 or not valid_digest(step['compiler_sha256']) for step in steps) or
+            build['ns']!=sum(step['ns'] for step in steps) or launch['compile_ns']!=build['ns'] or
+            not artifacts or any(type(f['bytes']) is not int or f['bytes']<=0 or not valid_digest(f['sha256']) for f in artifacts) or
+            sorted(f['original_sha256'] for f in artifacts)!=originals or
+            build['matching_artifact']!=all(f['sha256']==f['original_sha256'] for f in artifacts) or
+            launch['compile_provenance']!=provenance):
+        raise ValueError('Invalid isolated build observation')
+    return build
+
+
 def retiming_rows(root, entries, current=None):
     directory=root/'retiming/survey-v1'
     if not (directory/'measurements.json').exists():
@@ -113,19 +134,24 @@ def retiming_rows(root, entries, current=None):
             if type(compile['ns']) is not int or compile['ns']<=0:raise ValueError('Invalid retained compile time')
             row.update(compileMs=compile['ns']/1_000_000,compileSteps=compile['steps'],compileTarget=compile['target'])
             row['notes'].append('Compile time from separately measured historical build')
-        if binary:
+        if launch and launch.get('artifacts'):
+            files=launch['artifacts']
+            if any(type(f['bytes']) is not int or f['bytes']<=0 or not valid_digest(f['sha256']) for f in files):raise ValueError('Invalid measured build output')
+            row.update(bytes=sum(f['bytes'] for f in files),executables=len(files),build='rebuilt')
+            row.setdefault('compileTarget',files[0]['target'])
+            row['notes'].append('Binary size of the timed executable build')
+        elif binary:
             files=binary['files']
             if not files or any(type(f['bytes']) is not int or f['bytes']<=0 or not valid_digest(f['sha256']) for f in files):raise ValueError('Invalid retained build output')
             row.update(bytes=sum(f['bytes'] for f in files),executables=len(files),build='separate')
             row.setdefault('compileTarget',binary.get('target','native'))
             row['notes'].append('Binary size from separately measured historical build')
-        elif launch and launch.get('artifacts'):
-            files=launch['artifacts']
-            if any(type(f['bytes']) is not int or f['bytes']<=0 or not valid_digest(f['sha256']) for f in files):raise ValueError('Invalid measured build output')
-            row.update(bytes=sum(f['bytes'] for f in files),executables=len(files),build='rebuilt')
-            row.setdefault('compileTarget',files[0]['target'])
         # A concurrent preparation time is not comparable with a separate build measurement.
-        if launch and 'compileMs' not in row and launch.get('compile_provenance') in ('historical matching artifact','fresh isolated build matching artifact'):
+        isolated=verified_isolated_build(launch,key) if launch else None
+        if isolated and 'compileMs' not in row:
+            row.update(compileMs=isolated['ns']/1_000_000,compileSteps=len(isolated['steps']),compileTarget=isolated['artifacts'][0]['target'])
+            row['notes'].append('Compile time from isolated build of the same verified source · '+launch['compile_provenance'])
+        elif launch and 'compileMs' not in row and launch.get('compile_provenance') in ('historical matching artifact','fresh isolated build matching artifact'):
             row.update(compileMs=launch['compile_ns']/1_000_000,compileSteps=1,compileTarget=launch['artifacts'][0]['target'])
             row['notes'].append('Compile time with matching artifact digest · '+launch['compile_provenance'])
     result=list(base.values())

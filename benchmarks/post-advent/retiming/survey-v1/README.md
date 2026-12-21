@@ -34,6 +34,14 @@ Sweep eighteen prioritized the latest Day 12 recoveries, adding the original Rus
 
 ## December 21 checkpoint
 
-The fresh survey now contains 1,341 launch timings and 1,268 resident timings across 2,389 eligible submissions. Day 8 and Day 12 include 256 measured rounds for the focused comparisons, with two separate warmups. Only complete, sealed vectors enter the chart. The wider pass repeats each sub-millisecond window that still has fewer than 256 measurements. Longer windows retain their original samples. The measured population can grow as additional entries pass both input checks.
+The earlier checkpoint contained 1,341 launch timings and 1,268 resident timings across 2,389 eligible submissions. Day 8 and Day 12 include 256 measured rounds for the focused comparisons, with two separate warmups. Only complete, sealed vectors enter the chart. The wider pass repeats each sub-millisecond window that still has fewer than 256 measurements. Longer windows retain their original samples. The measured population can grow as additional entries pass both input checks.
 
 Day 12 uses the new forest implementation, with its source count, compile observation, binary size and timings tied to the new executable. This is an optimized source revision. The earlier short implementation and its cohort remain in the history. The chart uses independent survey medians. The order-balanced comparison against Rust is a separate experiment.
+
+## December 21 at 02:24 Eastern
+
+[Day-by-day progress](coverage.csv) covers 2,389 eligible submissions. Of these, 1,413 have verified launch and peak RSS observations, and 1,341 have both launch and resident timings. The latter number includes 10 of the 24 additional candidates. Only submissions with the complete required answers are eligible. Day 12 has one required answer. The archive refresh remains provisional.
+
+Each timing window with an initial raw median below 1 ms was scheduled for 256 measured rounds after two warmups. All 365 sub-millisecond windows in this checkpoint have 256 observations. The first pass retained a failed J attempt. Restoring the missing distribution configuration allowed its rerun to pass. The selected windows can be checked against the sample counts, observation seals and plan identifiers in the measurement export.
+
+Build columns count measured or matching artifacts. Separate historical builds have independent provenance and do not add to these columns. Source counts use nonblank lines. Two console reports were removed from the LOC inputs. A verified source replaces the Day 9 report. The corresponding Day 12 submission stays in the roster with LOC unavailable.

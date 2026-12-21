@@ -37708,6 +37708,61 @@
       },
       "public_plan_sha256": "29110fddb055289c8a8365e2d0f2bccc0fdb1fe10f19dfed3b33f6883daed2a9"
     },
+    "81b74a1d471a5374859abdec2a5d7f8a508c33df38d44b3c460009f249d7a338": {
+      "batch": "survey-v292",
+      "collector": {
+        "answers": "64e97944531cbaa2f112c9e442a049d6d2dc8c5a8e69c0fa1bdd92cb6d045dfc",
+        "collector": "ded5b4c22df47361bef506e44b3815918b7885a4c07d82f2b0a913ab51a37c4e",
+        "meter": "74128d429f3d2ad932e32331e265f64d40bd8ec52c3113e3d7b03d78dca90cf7",
+        "python": "4d4c42c0ebf9bf42e9aa2c0e56843632347a1f1c22d4a9f680b4f87fb241d0e6",
+        "runner": "e8ec11e0d962adb98872eef3bd1d017e73fd1d35edee5e6cabfb024c2e7eee98"
+      },
+      "collector_provenance": "hash bound at admission",
+      "day": 7,
+      "public_plan": {
+        "adaptive_cost_basis": "historical launch and resident when available; otherwise measured admission cost",
+        "alternate_expected_sha256": "f9473541205b7ad95b3dcd392aa9ce16010892451fb25097dd4570a97672dfce",
+        "alternate_input_sha256": "b9d9939dd32c84be57dc26d3ec20f1fcb0f070832b9071d09a127d9c9fac7ca2",
+        "batch": "survey-v292",
+        "cases": [
+          {
+            "admission_collector_sha256": "ded5b4c22df47361bef506e44b3815918b7885a4c07d82f2b0a913ab51a37c4e",
+            "identity": "95c297f7d15a1a0fc23d14e64f517f9f751b1f7f6e072dbcb229c718c7a1ffdb",
+            "key": "07/alexpolyakov/elixir",
+            "rounds": 6,
+            "transport": [
+              "pipe"
+            ],
+            "windows": [
+              "launch",
+              "resident"
+            ]
+          },
+          {
+            "admission_collector_sha256": "ded5b4c22df47361bef506e44b3815918b7885a4c07d82f2b0a913ab51a37c4e",
+            "identity": "df74408adf2a48985bb27dfb9c27b56f1c40cb53a359b97cb04f7ce15c2595c9",
+            "key": "07/terje_wiig_mathisen/rust",
+            "rounds": 10,
+            "transport": [
+              "pipe"
+            ],
+            "windows": [
+              "launch",
+              "resident"
+            ]
+          }
+        ],
+        "controls": [],
+        "day": 7,
+        "expected_sha256": "a0a9c8c0333ea0ef3522effe4af2d665400f53d142210fc3f71882844e997459",
+        "input_sha256": "cc040668377cab818e1c070b0e96ea43e73a925eb56296f62444b7a6df258ab0",
+        "order": "random permutation then reverse",
+        "resumed_admission": false,
+        "seed": 20261220,
+        "warmups": 2
+      },
+      "public_plan_sha256": "521330f3437d2b947a5585f888b8d7c698fd815c73c74db602071c694885464f"
+    },
     "822115320e2d5e19e013f6b06f2c27dbb03fa622d61e17004a7c8802da8661d8": {
       "batch": "survey-precision-v67",
       "collector": {
@@ -45884,6 +45939,48 @@
         "warmups": 2
       },
       "public_plan_sha256": "350ff91823d4809fabf898d5dfc5ed023aa34dbee6cc043a101558a886310c93"
+    },
+    "a8259afbdac9505904038fbaa48a66817d6ff4d689b824ab813dbd9b80c18e2b": {
+      "batch": "survey-v294",
+      "collector": {
+        "answers": "64e97944531cbaa2f112c9e442a049d6d2dc8c5a8e69c0fa1bdd92cb6d045dfc",
+        "collector": "ded5b4c22df47361bef506e44b3815918b7885a4c07d82f2b0a913ab51a37c4e",
+        "meter": "74128d429f3d2ad932e32331e265f64d40bd8ec52c3113e3d7b03d78dca90cf7",
+        "python": "4d4c42c0ebf9bf42e9aa2c0e56843632347a1f1c22d4a9f680b4f87fb241d0e6",
+        "runner": "e8ec11e0d962adb98872eef3bd1d017e73fd1d35edee5e6cabfb024c2e7eee98"
+      },
+      "collector_provenance": "hash bound at admission",
+      "day": 7,
+      "public_plan": {
+        "adaptive_cost_basis": "historical launch and resident when available; otherwise measured admission cost",
+        "alternate_expected_sha256": "f9473541205b7ad95b3dcd392aa9ce16010892451fb25097dd4570a97672dfce",
+        "alternate_input_sha256": "b9d9939dd32c84be57dc26d3ec20f1fcb0f070832b9071d09a127d9c9fac7ca2",
+        "batch": "survey-v294",
+        "cases": [
+          {
+            "admission_collector_sha256": "ded5b4c22df47361bef506e44b3815918b7885a4c07d82f2b0a913ab51a37c4e",
+            "identity": "17ae002f9c0ee86a210fd8bb8816b2ace0c521b6f94870c40c1fec8e825a9add",
+            "key": "07/andreasnl/uiua",
+            "rounds": 4,
+            "transport": [
+              "pipe"
+            ],
+            "windows": [
+              "launch",
+              "resident"
+            ]
+          }
+        ],
+        "controls": [],
+        "day": 7,
+        "expected_sha256": "a0a9c8c0333ea0ef3522effe4af2d665400f53d142210fc3f71882844e997459",
+        "input_sha256": "cc040668377cab818e1c070b0e96ea43e73a925eb56296f62444b7a6df258ab0",
+        "order": "random permutation then reverse",
+        "resumed_admission": false,
+        "seed": 20261220,
+        "warmups": 2
+      },
+      "public_plan_sha256": "7c7ae2d5ae57b925247532ece06085f7eb3f4fe341e12f681e6febbd731bbab6"
     },
     "a82d0f1b627bf343760d03d842fbf939cdf9fbcaee01b681befb874882ea560f": {
       "batch": "survey-precision-v3",
@@ -83251,6 +83348,30 @@
       "category": "preparation or validation failed",
       "day": 5,
       "key": "05/lucariomaster2/c%2B%2B",
+      "phase": "preparation",
+      "round": null
+    },
+    {
+      "batch": "swift7io293",
+      "category": "preparation or validation failed",
+      "day": 7,
+      "key": "07/spacehonk/swift",
+      "phase": "preparation",
+      "round": null
+    },
+    {
+      "batch": "uiuadev294",
+      "category": "preparation timeout",
+      "day": 9,
+      "key": "09/andreasnl/uiua",
+      "phase": "preparation",
+      "round": null
+    },
+    {
+      "batch": "uiuadev294",
+      "category": "preparation resource exhaustion",
+      "day": 10,
+      "key": "10/andreasnl/uiua",
       "phase": "preparation",
       "round": null
     },
@@ -218560,6 +218681,38 @@
           "batch_adjusted_median_ns": 3667208.5,
           "batch_control_factor": 1,
           "binary_bytes": 413928,
+          "compile_build": {
+            "alternate_input_sha256": "4d74378ff52ff3c979321b4da9bf6f3f372f0020ecb566fc936509d21a9cb4f5",
+            "artifacts": [
+              {
+                "bytes": 413896,
+                "original_sha256": "fb6633733f23b43d05f2ab0ecc01f7e711cf2e9668a5089d8c76fd36c6bae7d0",
+                "sha256": "16520fe0d6e49a5196c561e31f093440441b0f0dbd3e86a4b0cb778529083a18",
+                "target": "native"
+              }
+            ],
+            "command_provenance": "Reconstructed archived Zig ReleaseFast build procedure; source and produced artifact separately validated.",
+            "input_sha256": "c24382050a95dd63e524aaaf757d259a528fab68e9a6265071a478d1b00fa312",
+            "key": "01/immaculate-emu/zig",
+            "matching_artifact": false,
+            "ns": 7034302708,
+            "reconstructed_adapter_source_sha256": "2d9c776cf424af6c14a804cb61eb0de2e793196cff4caac11557c5bfad29d29b",
+            "runtime_identity": "62b8d95d0587d3a3b6a347dae13f239a87bb9392a50a175c489d34c953ba1a5e",
+            "seal": "1178c5124d2f00c173cc246627a6f0b43302950f7f85dc83aac636369599d0b7",
+            "source_sha256": [
+              "2d9c776cf424af6c14a804cb61eb0de2e793196cff4caac11557c5bfad29d29b"
+            ],
+            "steps": [
+              {
+                "compiler_sha256": "59fc9a6973d151a65a7f523ac25abdb93ac9dd5088975c782098d0dd91fe7f9b",
+                "environment_sha256": "3ec2384457d8cc2ccf9f3ed091cad46af65497b42061c0ee612ab31dce73a5b2",
+                "ns": 7034302708,
+                "toolchain_files_sha256": []
+              }
+            ]
+          },
+          "compile_ns": 7034302708,
+          "compile_provenance": "fresh isolated build of verified source variant",
           "files_sha256": [
             "2d9c776cf424af6c14a804cb61eb0de2e793196cff4caac11557c5bfad29d29b",
             "428a8718333c2cc8c06e450a22e43a7539187b49ba3717f4e59114b1456a7ac6",
@@ -507461,6 +507614,38 @@
           "batch_adjusted_median_ns": 3631479.5,
           "batch_control_factor": 1,
           "binary_bytes": 396888,
+          "compile_build": {
+            "alternate_input_sha256": "7da4cee4e14dfa7da18524883140ffa24bce3fa6dcce27c60cf5cae5612ba163",
+            "artifacts": [
+              {
+                "bytes": 396888,
+                "original_sha256": "62ff96e20a99398ac99bd6cea762ded48c527fb25afeb82ee136b74a214839a7",
+                "sha256": "b5a71a11051eda1cce1a9947fd0892b078b485b672191d66d7f88657d3ee88c5",
+                "target": "native"
+              }
+            ],
+            "command_provenance": "Reconstructed archived Zig ReleaseFast build procedure; source and produced artifact separately validated.",
+            "input_sha256": "1d13cc1eac0cc074a7c91ad51ac2fc09e7c2d0598e45a29aac3e14b735272070",
+            "key": "02/immaculate-emu/zig",
+            "matching_artifact": false,
+            "ns": 6273301958,
+            "reconstructed_adapter_source_sha256": "5513b67caf2f408acbb89b22de140cc2c49506d121428ff62a370f0795c423c6",
+            "runtime_identity": "c2472b0cbca627db7505d29d57870ca659ab76ea36e85eedae61f10cff92c7e3",
+            "seal": "8ce4caa2b4a72fdc85fc160a1a133d42470837b60aaa476a2684c2495e335cd4",
+            "source_sha256": [
+              "5513b67caf2f408acbb89b22de140cc2c49506d121428ff62a370f0795c423c6"
+            ],
+            "steps": [
+              {
+                "compiler_sha256": "59fc9a6973d151a65a7f523ac25abdb93ac9dd5088975c782098d0dd91fe7f9b",
+                "environment_sha256": "77a39c73a8db124aa74c898c1a95c01a961270ceb3ac0eef1f2bca29c58168c1",
+                "ns": 6273301958,
+                "toolchain_files_sha256": []
+              }
+            ]
+          },
+          "compile_ns": 6273301958,
+          "compile_provenance": "fresh isolated build of verified source variant",
           "files_sha256": [
             "5513b67caf2f408acbb89b22de140cc2c49506d121428ff62a370f0795c423c6",
             "62ff96e20a99398ac99bd6cea762ded48c527fb25afeb82ee136b74a214839a7"
@@ -1039471,6 +1039656,202 @@
       "adapter_provenance": {
         "archived_records": [],
         "descriptions": [
+          "Use the author\u2019s original recursive part 1 and Gauss-Jordan elimination functions. Read stdin once and pass the same text to each part. Skip the row construction when its elimination multiplier is zero, which is an identity for this finite numeric matrix. Preserve pivot selection, arithmetic, and coordinate extraction; label the zero-row optimization explicitly."
+        ],
+        "kind": "performance adaptation"
+      },
+      "author": "AlexPolyakov",
+      "day": 7,
+      "historical_variant_adaptation": "logic repair + performance adaptation",
+      "key": "07/alexpolyakov/elixir",
+      "language": "Elixir",
+      "loc": 110,
+      "loc_provenance": "archived sources",
+      "measurements": {
+        "launch": {
+          "alternate_input_sha256": "b9d9939dd32c84be57dc26d3ec20f1fcb0f070832b9071d09a127d9c9fac7ca2",
+          "batch": "survey-v292",
+          "files_sha256": [
+            "6bc4d0ebbf5874113428e34c9140b7a78d70fc3d746f0b93061c1d7088307230",
+            "74be98b91ea9f16b90ea03d660ca5193d80a4ef59911bc9c0bac5630ad177037",
+            "7925381e5c61d6dcb58c378ecec611df6ce198a036ef33c53ad166047ed6abdf",
+            "7f42479d2dc6c69edb3045afb3838e0b01669ef777bac26e97792c1c3c4d4167",
+            "8a6b6fac1ee31ba91a6829e64ed769e9cbb2d5b3f2c0a2789506f430c33958a7",
+            "c12c62e6d0d9b25c86f210c5d2e0c2684fb0f347889d537904425d0e6190a81d",
+            "e4711d1a6c07a068070ee2ef38f970cf69086b55a448ae9ad51bb268bbf51c68",
+            "e7b223a3bcdbcb99347422e9eff9df7c96d336de7261dc1bf47dfc9951fead65",
+            "f338dc2ba97328cb8aa29c57a348abf3267de71ef42ee1adf293b179542f2962"
+          ],
+          "identity": "95c297f7d15a1a0fc23d14e64f517f9f751b1f7f6e072dbcb229c718c7a1ffdb",
+          "input_sha256": "cc040668377cab818e1c070b0e96ea43e73a925eb56296f62444b7a6df258ab0",
+          "median_ns": 756127500.0,
+          "median_peak_rss_bytes": 349061120.0,
+          "output_sha256": [
+            [
+              "03b70e98c9b749d65e644d9a54379c0ba45c18dd9d1cc54420c2ceecbc3845fa"
+            ],
+            [
+              "03b70e98c9b749d65e644d9a54379c0ba45c18dd9d1cc54420c2ceecbc3845fa"
+            ],
+            [
+              "03b70e98c9b749d65e644d9a54379c0ba45c18dd9d1cc54420c2ceecbc3845fa"
+            ],
+            [
+              "03b70e98c9b749d65e644d9a54379c0ba45c18dd9d1cc54420c2ceecbc3845fa"
+            ],
+            [
+              "03b70e98c9b749d65e644d9a54379c0ba45c18dd9d1cc54420c2ceecbc3845fa"
+            ],
+            [
+              "03b70e98c9b749d65e644d9a54379c0ba45c18dd9d1cc54420c2ceecbc3845fa"
+            ]
+          ],
+          "peak_rss_bytes": [
+            349044736,
+            346488832,
+            349077504,
+            363085824,
+            346324992,
+            371359744
+          ],
+          "plan": "81b74a1d471a5374859abdec2a5d7f8a508c33df38d44b3c460009f249d7a338",
+          "sample_seals": [
+            "bff1577b3f50bbe28e67fa12a4259c9978bb48f3997da7297b658174fc5eeab6",
+            "7ca6fd1a1babeb808d26cf11279f3ee0e9fc58d325dcc04846031e9169d7ff1a",
+            "f228923700b26c738687b26b70436002e7a15bdef3740d7d3390be4eee53c402",
+            "ebebad8976fff042f128d23483bbaca1c989d47abbdaa7d4fb9e5f91f0dda5d3",
+            "a75485425c607cc983ca5a1e24676c0f1cea4d41d1f3ae5b0502ba43fec7d21a",
+            "a2ec1c06855874b5298e449a649433067ae9e755919bbe203129ed1988fd5990"
+          ],
+          "samples_ns": [
+            749941375,
+            760571625,
+            754956334,
+            800484250,
+            753266417,
+            757298666
+          ],
+          "transport": [
+            "pipe"
+          ],
+          "warmup_ns": [
+            740777208,
+            744961584
+          ]
+        },
+        "resident": {
+          "alternate_input_sha256": "b9d9939dd32c84be57dc26d3ec20f1fcb0f070832b9071d09a127d9c9fac7ca2",
+          "batch": "survey-v292",
+          "files_sha256": [
+            "6bc4d0ebbf5874113428e34c9140b7a78d70fc3d746f0b93061c1d7088307230",
+            "74be98b91ea9f16b90ea03d660ca5193d80a4ef59911bc9c0bac5630ad177037",
+            "7925381e5c61d6dcb58c378ecec611df6ce198a036ef33c53ad166047ed6abdf",
+            "7f42479d2dc6c69edb3045afb3838e0b01669ef777bac26e97792c1c3c4d4167",
+            "8a6b6fac1ee31ba91a6829e64ed769e9cbb2d5b3f2c0a2789506f430c33958a7",
+            "c12c62e6d0d9b25c86f210c5d2e0c2684fb0f347889d537904425d0e6190a81d",
+            "e4711d1a6c07a068070ee2ef38f970cf69086b55a448ae9ad51bb268bbf51c68",
+            "e7b223a3bcdbcb99347422e9eff9df7c96d336de7261dc1bf47dfc9951fead65",
+            "f338dc2ba97328cb8aa29c57a348abf3267de71ef42ee1adf293b179542f2962"
+          ],
+          "identity": "95c297f7d15a1a0fc23d14e64f517f9f751b1f7f6e072dbcb229c718c7a1ffdb",
+          "input_sha256": "cc040668377cab818e1c070b0e96ea43e73a925eb56296f62444b7a6df258ab0",
+          "median_ns": 460408812.0,
+          "output_sha256": [
+            [
+              "03b70e98c9b749d65e644d9a54379c0ba45c18dd9d1cc54420c2ceecbc3845fa"
+            ],
+            [
+              "03b70e98c9b749d65e644d9a54379c0ba45c18dd9d1cc54420c2ceecbc3845fa"
+            ],
+            [
+              "03b70e98c9b749d65e644d9a54379c0ba45c18dd9d1cc54420c2ceecbc3845fa"
+            ],
+            [
+              "03b70e98c9b749d65e644d9a54379c0ba45c18dd9d1cc54420c2ceecbc3845fa"
+            ],
+            [
+              "03b70e98c9b749d65e644d9a54379c0ba45c18dd9d1cc54420c2ceecbc3845fa"
+            ],
+            [
+              "03b70e98c9b749d65e644d9a54379c0ba45c18dd9d1cc54420c2ceecbc3845fa"
+            ]
+          ],
+          "plan": "81b74a1d471a5374859abdec2a5d7f8a508c33df38d44b3c460009f249d7a338",
+          "sample_seals": [
+            "6383103c5d3a08d4b3691770e6d68a57ccf5f985a522f9b3030a60a4f73c5656",
+            "66efb11c7518fe2f7fec9091b487c79235c6a03ce4d8616697166d71e0093375",
+            "075222da7857c5cbb15f1fe0f929e382c4863abe916ec51310849f55b4fc85b8",
+            "581271390edc07f0a2219a84173a9009352b5539a64d58ff5c432d8d3cbd1a64",
+            "a9f0b1f83917c4a3d35fec04d91ef1c98937980810f11df2d0c189fb7f7c6c77",
+            "d80920312083778990d8d091637941b9c617e9a61d8d7e3e415af00eafaac059"
+          ],
+          "samples_ns": [
+            461447583,
+            471566333,
+            458285750,
+            455467042,
+            464499250,
+            459370041
+          ],
+          "transport": [
+            "pipe"
+          ],
+          "warmup_ns": [
+            462401625,
+            462272166
+          ]
+        }
+      },
+      "provenance": "https://www.reddit.com/r/adventofcode/comments/1yeuk5m/2026_day_7_solutions/19ttwgi4isebn/",
+      "retained_build_metrics": {
+        "binary": {
+          "files": [
+            {
+              "bytes": 8272,
+              "sha256": "d3808351f6d3a6373f61c93779205b5a048ab158248d8b8a7b9a4c129c8fc075"
+            },
+            {
+              "bytes": 3800,
+              "sha256": "54d45cab0d19ab0b5f7ca8058157c03cd8ceaea93a4bd6a64ff3d0a549eb947c"
+            },
+            {
+              "bytes": 4676,
+              "sha256": "97a1e2230f4ee25be5f048869b3c219656ad17388e0a89d6440e42de4437c624"
+            }
+          ],
+          "id": "19ttwgi4isebn",
+          "key": "07/alexpolyakov/elixir",
+          "method": "rebuilt",
+          "target": "BEAM",
+          "variant": 117
+        },
+        "compile": {
+          "id": "19ttwgi4isebn",
+          "key": "07/alexpolyakov/elixir",
+          "ns": 280612667,
+          "sha256": [
+            "d3808351f6d3a6373f61c93779205b5a048ab158248d8b8a7b9a4c129c8fc075",
+            "54d45cab0d19ab0b5f7ca8058157c03cd8ceaea93a4bd6a64ff3d0a549eb947c",
+            "97a1e2230f4ee25be5f048869b3c219656ad17388e0a89d6440e42de4437c624"
+          ],
+          "steps": 1,
+          "target": "BEAM",
+          "variant": 117
+        },
+        "provenance": "historical separate build for this submission variant",
+        "same_build_digest_for_size_and_compile": true
+      },
+      "source_files": [
+        {
+          "loc": 110,
+          "sha256": "4aaa8cd5a06f2c47348ad258a162bde620e9330d2af01f07d5d9a1bea0666b95"
+        }
+      ]
+    },
+    {
+      "adapter_provenance": {
+        "archived_records": [],
+        "descriptions": [
           "Recover the earlier reviewed submission adapter",
           "Build the original C# project methods with a standalone local entry point"
         ],
@@ -1039720,6 +1040101,136 @@
           "sha256": "1c76c9e2294b4807dab00be9a42ae87b11ac2dcaa5967f2fa297c04654ad76de"
         }
       ]
+    },
+    {
+      "adapter_provenance": {
+        "archived_records": [],
+        "descriptions": [
+          "The original Reddit submission uses 0.20 development glyphs that the previously installed 0.19.1 interpreter does not recognize. Run the published pre-puzzle Uiua 0.20.0-dev.2 native release, preserving its original glyphs and expressions; supply stdin and explicitly print the resulting answer values."
+        ],
+        "kind": "toolchain configuration"
+      },
+      "author": "Andreasnl",
+      "day": 7,
+      "key": "07/andreasnl/uiua",
+      "language": "Uiua",
+      "loc": 6,
+      "loc_provenance": "archived sources",
+      "measurements": {
+        "launch": {
+          "alternate_input_sha256": "b9d9939dd32c84be57dc26d3ec20f1fcb0f070832b9071d09a127d9c9fac7ca2",
+          "batch": "survey-v294",
+          "files_sha256": [
+            "b66e9662f5edbf3995b3e1ecdbae593835a6adc5bae5f3795e4e221314a3f1a3",
+            "eff4be36c9008e13fdc8045ac6b1fe410e1cfac8dd90ee3044d93934a44f8c07"
+          ],
+          "identity": "17ae002f9c0ee86a210fd8bb8816b2ace0c521b6f94870c40c1fec8e825a9add",
+          "input_sha256": "cc040668377cab818e1c070b0e96ea43e73a925eb56296f62444b7a6df258ab0",
+          "median_ns": 1676956354.5,
+          "median_peak_rss_bytes": 139649024.0,
+          "output_sha256": [
+            [
+              "03b70e98c9b749d65e644d9a54379c0ba45c18dd9d1cc54420c2ceecbc3845fa"
+            ],
+            [
+              "03b70e98c9b749d65e644d9a54379c0ba45c18dd9d1cc54420c2ceecbc3845fa"
+            ],
+            [
+              "03b70e98c9b749d65e644d9a54379c0ba45c18dd9d1cc54420c2ceecbc3845fa"
+            ],
+            [
+              "03b70e98c9b749d65e644d9a54379c0ba45c18dd9d1cc54420c2ceecbc3845fa"
+            ]
+          ],
+          "peak_rss_bytes": [
+            139509760,
+            139624448,
+            139706368,
+            139673600
+          ],
+          "plan": "a8259afbdac9505904038fbaa48a66817d6ff4d689b824ab813dbd9b80c18e2b",
+          "sample_seals": [
+            "22faa55d43f82263f1e3ef4fac9753acc7817a1cbed56bba017520d055c35af9",
+            "b8e0b28212f0efa454c7f9891ddb84550acd686526bb45655b7c61e0eb606c54",
+            "83c328f28ae5fe8129e93aac52b509141a937bb02eee043380f5b799184c1eaa",
+            "285d4a4d6a434b6428d456310240d93ac81783ca00ddba259965b3cdc2ce5e70"
+          ],
+          "samples_ns": [
+            1675671584,
+            1679278458,
+            1678241125,
+            1675657583
+          ],
+          "transport": [
+            "pipe"
+          ],
+          "warmup_ns": [
+            1688024167,
+            1677470625
+          ]
+        },
+        "resident": {
+          "alternate_input_sha256": "b9d9939dd32c84be57dc26d3ec20f1fcb0f070832b9071d09a127d9c9fac7ca2",
+          "batch": "survey-v294",
+          "files_sha256": [
+            "b66e9662f5edbf3995b3e1ecdbae593835a6adc5bae5f3795e4e221314a3f1a3",
+            "eff4be36c9008e13fdc8045ac6b1fe410e1cfac8dd90ee3044d93934a44f8c07"
+          ],
+          "identity": "17ae002f9c0ee86a210fd8bb8816b2ace0c521b6f94870c40c1fec8e825a9add",
+          "input_sha256": "cc040668377cab818e1c070b0e96ea43e73a925eb56296f62444b7a6df258ab0",
+          "median_ns": 1660619521.0,
+          "output_sha256": [
+            [
+              "03b70e98c9b749d65e644d9a54379c0ba45c18dd9d1cc54420c2ceecbc3845fa"
+            ],
+            [
+              "03b70e98c9b749d65e644d9a54379c0ba45c18dd9d1cc54420c2ceecbc3845fa"
+            ],
+            [
+              "03b70e98c9b749d65e644d9a54379c0ba45c18dd9d1cc54420c2ceecbc3845fa"
+            ],
+            [
+              "03b70e98c9b749d65e644d9a54379c0ba45c18dd9d1cc54420c2ceecbc3845fa"
+            ]
+          ],
+          "plan": "a8259afbdac9505904038fbaa48a66817d6ff4d689b824ab813dbd9b80c18e2b",
+          "sample_seals": [
+            "3ea53646b09837d80cef380a9a7feef9999c8c4cd8335a1343344d24d2e0c255",
+            "ff76924b3afad1b33dc3dd652bae292ffc1f93a96fc1913b02dbcf6b0202f28b",
+            "6a20d10d75a5702bdfa72762db55775e7d694e2e33c93b18043167db6fb058b6",
+            "9ff3b123fe3136ac8f398b3c0e4947ed23a8644890f4cfc98cf6d291e4faa0ee"
+          ],
+          "samples_ns": [
+            1661032917,
+            1661078708,
+            1660206125,
+            1659470042
+          ],
+          "transport": [
+            "pipe"
+          ],
+          "warmup_ns": [
+            1660341542,
+            1663613708
+          ]
+        }
+      },
+      "provenance": "https://www.reddit.com/r/adventofcode/comments/1yeuk5m/2026_day_7_solutions/19ts3p03otfup/",
+      "source_files": [
+        {
+          "loc": 6,
+          "sha256": "15dce445974ef377992e0dc70d7dcc998151c6278fbcaf7c1720628808b1776d"
+        }
+      ],
+      "source_revision": {
+        "files": [
+          {
+            "provenance": "https://www.reddit.com/r/adventofcode/comments/1yeuk5m/2026_day_7_solutions/19ts3p03otfup/",
+            "source_sha256": "15dce445974ef377992e0dc70d7dcc998151c6278fbcaf7c1720628808b1776d"
+          }
+        ],
+        "status": "recovered source variant from the same submission"
+      }
     },
     {
       "adapter_provenance": {
@@ -1071877,6 +1072388,274 @@
         {
           "loc": 126,
           "sha256": "3979fb89fae0c3151397c9d8a4421137b34ed0e4b3322175cfc823aec67416e0"
+        }
+      ]
+    },
+    {
+      "adapter_provenance": {
+        "archived_records": [],
+        "descriptions": [
+          "Compile the exact posted Rust solver with its genuine z3 crate and system Z3 library. The author runs repeated optimization queries after finding the first model purely to print alternative diagnostic X values. Omit that diagnostic loop, retain the same initial Optimize constraints and model, and emit the two coordinates from that model on stdin."
+        ],
+        "kind": "recovered original adapter"
+      },
+      "author": "terje_wiig_mathisen",
+      "day": 7,
+      "historical_variant_adaptation": "logic repair",
+      "key": "07/terje_wiig_mathisen/rust",
+      "language": "Rust",
+      "loc": 127,
+      "loc_provenance": "archived sources",
+      "measurements": {
+        "launch": {
+          "alternate_input_sha256": "b9d9939dd32c84be57dc26d3ec20f1fcb0f070832b9071d09a127d9c9fac7ca2",
+          "artifacts": [
+            {
+              "bytes": 549000,
+              "sha256": "37405864ce1f35b2637857f2bedb5d4ecd43e9c0120179f482e0e927b026bfb1",
+              "target": "native"
+            }
+          ],
+          "batch": "survey-v292",
+          "binary_bytes": 549000,
+          "build_steps": [
+            {
+              "compiler_sha256": "a11618eca0956a8aa4372c2bc898690b513cbdfa2cb9125b2a5301e360ed5b49",
+              "ns": 943294958,
+              "toolchain_files_sha256": [
+                "d370562f3d837e34e98f1eed88face3b65fa9c1085b6aa8edd9382d69084c9ba"
+              ]
+            }
+          ],
+          "compile_ns": 943294958,
+          "compile_provenance": "preparation build; concurrent preparation may affect time",
+          "files_sha256": [
+            "0a215540689cd5df60fa24652a4c577aae67191b25de52fa7190caee72b1f4a8",
+            "2df439bdbae68feceefe967ac7651134069a09056b0c6739cd487567f5019f1a",
+            "37405864ce1f35b2637857f2bedb5d4ecd43e9c0120179f482e0e927b026bfb1",
+            "4469a1aca95e4282f5fa8fa81041af544347baa7f2b898e0cddf7d1328a181a3",
+            "4b6130ea4f9f98d1c119e3e854802b11182a6f83c0057a29bb0bd53550299ca1",
+            "4fa908869dbebdcb2eac70526218461a9f0aa60cae88587dd65d53fef03f3e2f",
+            "504e0339b1bb06075c19ca52e51457716671218a2f2191d0c9754e0b75bede87",
+            "53c4529a01f38e7c0d593b7548c79e0d7398aa09f7d7cbd1773470859ee2febd",
+            "6504f9d0c3f3ec90ec468c0f0df381db53b510ec882302ffbbc19c9ba26b3001",
+            "91046dd98ba3e7f2de9dd48f210868e8eef4f062fd9ea4c6e066a57d123a86ba",
+            "a8d77f502cca43266a1b81c18e5fdc13f5e49602ae2d7865bcdd05c11ffa9fec",
+            "b099dee2352be581ef96fbedc183ac324f03002ee7cf71fbebf6aa1355cd4341",
+            "ba728354b4a9ee40bcfbd899f405d904bc4bb023e41807044c06c318548c3080",
+            "bd1b436749b0d7700100a6a49fd09f09975c025f156925fc8805ac99e6db50f8",
+            "c5e1803acf6b9e713321098fac08bccc6d4565727b7be2f482be82aef0e25406",
+            "ce08d6f03bcc316a3bfea33a884b8534515c30e0bf28c99ec591f4e459028747",
+            "ded7e45da6835fb29d2f2da4ea6a58763993c25bf68f8f3a47b82104456f1a2e",
+            "e4f2e86e45a87d40f11ce078ce7d6eb27b3f747bcbdf49b91734e622308b34a4",
+            "fd06029418e5899b300fe3b3a300d110c8e174e633cba8b751314f22a583394e"
+          ],
+          "identity": "df74408adf2a48985bb27dfb9c27b56f1c40cb53a359b97cb04f7ce15c2595c9",
+          "input_sha256": "cc040668377cab818e1c070b0e96ea43e73a925eb56296f62444b7a6df258ab0",
+          "median_ns": 2873920583.0,
+          "median_peak_rss_bytes": 59260928.0,
+          "output_sha256": [
+            [
+              "03b70e98c9b749d65e644d9a54379c0ba45c18dd9d1cc54420c2ceecbc3845fa"
+            ],
+            [
+              "03b70e98c9b749d65e644d9a54379c0ba45c18dd9d1cc54420c2ceecbc3845fa"
+            ],
+            [
+              "03b70e98c9b749d65e644d9a54379c0ba45c18dd9d1cc54420c2ceecbc3845fa"
+            ],
+            [
+              "03b70e98c9b749d65e644d9a54379c0ba45c18dd9d1cc54420c2ceecbc3845fa"
+            ],
+            [
+              "03b70e98c9b749d65e644d9a54379c0ba45c18dd9d1cc54420c2ceecbc3845fa"
+            ],
+            [
+              "03b70e98c9b749d65e644d9a54379c0ba45c18dd9d1cc54420c2ceecbc3845fa"
+            ],
+            [
+              "03b70e98c9b749d65e644d9a54379c0ba45c18dd9d1cc54420c2ceecbc3845fa"
+            ],
+            [
+              "03b70e98c9b749d65e644d9a54379c0ba45c18dd9d1cc54420c2ceecbc3845fa"
+            ],
+            [
+              "03b70e98c9b749d65e644d9a54379c0ba45c18dd9d1cc54420c2ceecbc3845fa"
+            ],
+            [
+              "03b70e98c9b749d65e644d9a54379c0ba45c18dd9d1cc54420c2ceecbc3845fa"
+            ]
+          ],
+          "peak_rss_bytes": [
+            59244544,
+            61046784,
+            61194240,
+            59293696,
+            59228160,
+            61030400,
+            59244544,
+            59277312,
+            59244544,
+            59244544
+          ],
+          "plan": "81b74a1d471a5374859abdec2a5d7f8a508c33df38d44b3c460009f249d7a338",
+          "sample_seals": [
+            "7ac20ffc2793c9a27aba2d56de91aa4ae53a5292b848b34cef75074b0caa149a",
+            "b4dabe0072dcbd7aa27d5d4f7124a0c8925da0788f1eb73f58532d937935bf18",
+            "c333f0328ad7d0b4d449ce065673feeaf8e3f225d1befc652b6128d14d7d1298",
+            "40c75b2bcb727c4e3290b3b168e1fb74cdbd2ed0caca2c93913927a2d1cc1f21",
+            "95b441510054e287c7bdfd37964fd62d19cea5ef44b2faf6ebccc2d264e7c715",
+            "7e6492a890ca00e5e8af0a0e7be5aac213ccfb99335cd282d808c878a25cd61d",
+            "0aaf98bb9e6758b2d2deae0cb528d4adcf5ae9259faf92343c6dbe01b2e11f45",
+            "f317b2fce699b951d6837cddcfa4b85093c9d59d704ef81ef790addbe1486916",
+            "6d7667720881e7d4dd1c6b17ec7a1bff8348572a88e434e75ed3dbf771219335",
+            "5e1ecbc7d927ec9f77303ce1c40fa206a2906926e3a37170ff8ebdad5299ef0e"
+          ],
+          "samples_ns": [
+            2864736542,
+            2877714708,
+            2872829416,
+            2870581875,
+            2850503500,
+            2875676167,
+            2875011750,
+            2878902958,
+            2886192500,
+            2847541333
+          ],
+          "transport": [
+            "pipe"
+          ],
+          "warmup_ns": [
+            2856521834,
+            2860222416
+          ]
+        },
+        "resident": {
+          "alternate_input_sha256": "b9d9939dd32c84be57dc26d3ec20f1fcb0f070832b9071d09a127d9c9fac7ca2",
+          "batch": "survey-v292",
+          "files_sha256": [
+            "0a215540689cd5df60fa24652a4c577aae67191b25de52fa7190caee72b1f4a8",
+            "2df439bdbae68feceefe967ac7651134069a09056b0c6739cd487567f5019f1a",
+            "37405864ce1f35b2637857f2bedb5d4ecd43e9c0120179f482e0e927b026bfb1",
+            "4469a1aca95e4282f5fa8fa81041af544347baa7f2b898e0cddf7d1328a181a3",
+            "4b6130ea4f9f98d1c119e3e854802b11182a6f83c0057a29bb0bd53550299ca1",
+            "4fa908869dbebdcb2eac70526218461a9f0aa60cae88587dd65d53fef03f3e2f",
+            "504e0339b1bb06075c19ca52e51457716671218a2f2191d0c9754e0b75bede87",
+            "53c4529a01f38e7c0d593b7548c79e0d7398aa09f7d7cbd1773470859ee2febd",
+            "6504f9d0c3f3ec90ec468c0f0df381db53b510ec882302ffbbc19c9ba26b3001",
+            "91046dd98ba3e7f2de9dd48f210868e8eef4f062fd9ea4c6e066a57d123a86ba",
+            "a8d77f502cca43266a1b81c18e5fdc13f5e49602ae2d7865bcdd05c11ffa9fec",
+            "b099dee2352be581ef96fbedc183ac324f03002ee7cf71fbebf6aa1355cd4341",
+            "ba728354b4a9ee40bcfbd899f405d904bc4bb023e41807044c06c318548c3080",
+            "bd1b436749b0d7700100a6a49fd09f09975c025f156925fc8805ac99e6db50f8",
+            "c5e1803acf6b9e713321098fac08bccc6d4565727b7be2f482be82aef0e25406",
+            "ce08d6f03bcc316a3bfea33a884b8534515c30e0bf28c99ec591f4e459028747",
+            "ded7e45da6835fb29d2f2da4ea6a58763993c25bf68f8f3a47b82104456f1a2e",
+            "e4f2e86e45a87d40f11ce078ce7d6eb27b3f747bcbdf49b91734e622308b34a4",
+            "fd06029418e5899b300fe3b3a300d110c8e174e633cba8b751314f22a583394e"
+          ],
+          "identity": "df74408adf2a48985bb27dfb9c27b56f1c40cb53a359b97cb04f7ce15c2595c9",
+          "input_sha256": "cc040668377cab818e1c070b0e96ea43e73a925eb56296f62444b7a6df258ab0",
+          "median_ns": 2862644020.5,
+          "output_sha256": [
+            [
+              "03b70e98c9b749d65e644d9a54379c0ba45c18dd9d1cc54420c2ceecbc3845fa"
+            ],
+            [
+              "03b70e98c9b749d65e644d9a54379c0ba45c18dd9d1cc54420c2ceecbc3845fa"
+            ],
+            [
+              "03b70e98c9b749d65e644d9a54379c0ba45c18dd9d1cc54420c2ceecbc3845fa"
+            ],
+            [
+              "03b70e98c9b749d65e644d9a54379c0ba45c18dd9d1cc54420c2ceecbc3845fa"
+            ],
+            [
+              "03b70e98c9b749d65e644d9a54379c0ba45c18dd9d1cc54420c2ceecbc3845fa"
+            ],
+            [
+              "03b70e98c9b749d65e644d9a54379c0ba45c18dd9d1cc54420c2ceecbc3845fa"
+            ],
+            [
+              "03b70e98c9b749d65e644d9a54379c0ba45c18dd9d1cc54420c2ceecbc3845fa"
+            ],
+            [
+              "03b70e98c9b749d65e644d9a54379c0ba45c18dd9d1cc54420c2ceecbc3845fa"
+            ],
+            [
+              "03b70e98c9b749d65e644d9a54379c0ba45c18dd9d1cc54420c2ceecbc3845fa"
+            ],
+            [
+              "03b70e98c9b749d65e644d9a54379c0ba45c18dd9d1cc54420c2ceecbc3845fa"
+            ]
+          ],
+          "plan": "81b74a1d471a5374859abdec2a5d7f8a508c33df38d44b3c460009f249d7a338",
+          "sample_seals": [
+            "832b7bd8565093e456cd927a720710e613bb8b0b24b88a907f8a9a13d36e1a0e",
+            "a1caac87541846fc3e4d7dde4d2cfe9c24f4df9a0f2e57a7598e102763c0a81d",
+            "a50ba7fa71c569861f955d25e55042de55acc9da8ea670a9159a3e00e3cff439",
+            "550f36b5024d37f5c48bbee560548f1b96a7147ab946c0b765fcf72649834d67",
+            "96968a60fd046147022fe888a1b69ec46b9b184020ffbf9e485f159151e26a52",
+            "3b6850f34a9cdc758a49855362439b0e5162c77ab11858040a497817262afb48",
+            "a0607e371e7f205f74c8cb5a7fcea4d67a4cbe72c9ece53cdbc470036ff0f818",
+            "97fafe9a41862ad0d6d63ab2c30f7c6d2d7b867dcb1a54fc350a927c9cf3de40",
+            "697816989dd68963374d3fe081f07419f25a73401ed440b78b4ce95ffc517916",
+            "462ceeeb87d9db0a7a46afcba6b0e1a0aeb94665350acb192e9129d456847cf6"
+          ],
+          "samples_ns": [
+            2851973792,
+            2876638167,
+            2856511417,
+            2903081083,
+            2896422334,
+            2880216000,
+            2840240916,
+            2858429500,
+            2858824041,
+            2866464000
+          ],
+          "transport": [
+            "pipe"
+          ],
+          "warmup_ns": [
+            2862498916,
+            2847945042
+          ]
+        }
+      },
+      "provenance": "https://www.reddit.com/r/adventofcode/comments/1yeuk5m/2026_day_7_solutions/19ts88cw7hnr8/",
+      "retained_build_metrics": {
+        "binary": {
+          "files": [
+            {
+              "bytes": 549064,
+              "sha256": "4f33ef76d403ade611c37f499862a45d94ea27cf2fe01ce336ed377646bd5698"
+            }
+          ],
+          "id": "19ts88cw7hnr8",
+          "key": "07/terje_wiig_mathisen/rust",
+          "method": "rebuilt",
+          "variant": 86
+        },
+        "compile": {
+          "id": "19ts88cw7hnr8",
+          "key": "07/terje_wiig_mathisen/rust",
+          "ns": 350600417,
+          "sha256": [
+            "4f33ef76d403ade611c37f499862a45d94ea27cf2fe01ce336ed377646bd5698"
+          ],
+          "steps": 1,
+          "target": "native",
+          "variant": 86
+        },
+        "provenance": "historical separate build for this submission variant",
+        "same_build_digest_for_size_and_compile": true
+      },
+      "source_files": [
+        {
+          "loc": 127,
+          "sha256": "693d9fd98c85d13c9deddd32031103df47ec00e3314c1e7d71a200a73f096faa"
         }
       ]
     },
@@ -1352138,14 +1352917,6 @@
       ]
     },
     {
-      "key": "07/andreasnl/uiua",
-      "loc": 6,
-      "provenance": "Exact posted source reviewed for both parts; execution not yet validated.",
-      "source_sha256": [
-        "15dce445974ef377992e0dc70d7dcc998151c6278fbcaf7c1720628808b1776d"
-      ]
-    },
-    {
       "key": "07/dfreiberg/wolfram%20language",
       "loc": 23,
       "provenance": "Exact posted source reviewed for both parts; execution not yet validated.",
@@ -1361344,12 +1362115,26 @@
       ]
     },
     {
+      "key": "07/alexpolyakov/elixir",
+      "loc": 110,
+      "source_sha256": [
+        "4aaa8cd5a06f2c47348ad258a162bde620e9330d2af01f07d5d9a1bea0666b95"
+      ]
+    },
+    {
       "key": "07/alphishcreature/c%23",
       "loc": 386,
       "source_sha256": [
         "ed4bcb9a9b0b4b1b9fa9c0fab671ff96e3c2f5f7fab80d806da394a765f57e20",
         "ff1c25e26f86376fa4f5542b09baa46773be0b73e9d5f20806c8c5faf2d6ee9e",
         "1c76c9e2294b4807dab00be9a42ae87b11ac2dcaa5967f2fa297c04654ad76de"
+      ]
+    },
+    {
+      "key": "07/andreasnl/uiua",
+      "loc": 6,
+      "source_sha256": [
+        "15dce445974ef377992e0dc70d7dcc998151c6278fbcaf7c1720628808b1776d"
       ]
     },
     {
@@ -1361946,6 +1362731,13 @@
       "loc": 126,
       "source_sha256": [
         "3979fb89fae0c3151397c9d8a4421137b34ed0e4b3322175cfc823aec67416e0"
+      ]
+    },
+    {
+      "key": "07/terje_wiig_mathisen/rust",
+      "loc": 127,
+      "source_sha256": [
+        "693d9fd98c85d13c9deddd32031103df47ec00e3314c1e7d71a200a73f096faa"
       ]
     },
     {

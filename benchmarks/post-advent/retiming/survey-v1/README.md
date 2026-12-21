@@ -69,3 +69,7 @@ The file-interface, Dart, C++, JavaScript and Uiua recovery batches increased th
 ## December 21 at 04:13 Eastern
 
 The C#, PFCL, linked-archive, Ruby, and Perl recovery batches bring the verified timing pairs to 1,512 of 2,385 eligible submissions (63.4%). There are 1,560 launch and peak RSS measurements, and all 400 windows below one millisecond retain 256 observations. Exact posted-source counts and hashes accompany selected measurements where available; recovery notes in the explorer describe the stdin, output, and missing-helper adaptations. The submitted code itself remains outside the public repository.
+
+## December 21 at 04:33 Eastern
+
+The Odin, Nim, D, Python and GNU APL recovery batches bring the verified timing pairs to 1,543 of 2,385 eligible submissions (64.7%). There are 1,591 launch and peak RSS measurements. All 413 windows below one millisecond contain 256 measured observations. Ten previous compile-time records were recovered by matching the sealed qualification plan, source variant, and retained executable digest.

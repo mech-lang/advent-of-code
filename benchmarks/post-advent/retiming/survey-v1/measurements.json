@@ -19440,6 +19440,48 @@
       },
       "public_plan_sha256": "287d0604fc1f4196f77ce34a93e22cb1fadb5a4a7fcc475530a54690e43c2a4a"
     },
+    "4867c45d48df31b5f6d7e722ca97ed0face63fb7dca5bc399811582474e79a34": {
+      "batch": "survey-v252",
+      "collector": {
+        "answers": "64e97944531cbaa2f112c9e442a049d6d2dc8c5a8e69c0fa1bdd92cb6d045dfc",
+        "collector": "ded5b4c22df47361bef506e44b3815918b7885a4c07d82f2b0a913ab51a37c4e",
+        "meter": "74128d429f3d2ad932e32331e265f64d40bd8ec52c3113e3d7b03d78dca90cf7",
+        "python": "4d4c42c0ebf9bf42e9aa2c0e56843632347a1f1c22d4a9f680b4f87fb241d0e6",
+        "runner": "e8ec11e0d962adb98872eef3bd1d017e73fd1d35edee5e6cabfb024c2e7eee98"
+      },
+      "collector_provenance": "hash bound at admission",
+      "day": 9,
+      "public_plan": {
+        "adaptive_cost_basis": "historical launch and resident when available; otherwise measured admission cost",
+        "alternate_expected_sha256": "4ae60873d2c7a0ff3d6ff481b909d2b6fc842f0197a3c15dfe51b88797e32153",
+        "alternate_input_sha256": "4a30ceb35f4dcb486a4099bca22ea65b42ee451b1b631f2cf813ae5950682c15",
+        "batch": "survey-v252",
+        "cases": [
+          {
+            "admission_collector_sha256": "ded5b4c22df47361bef506e44b3815918b7885a4c07d82f2b0a913ab51a37c4e",
+            "identity": "14cc206646df54547c45a4a28780412fe3544e77bac9beecea902cd136c0a42c",
+            "key": "09/razartuk/kotlin",
+            "rounds": 10,
+            "transport": [
+              "pipe"
+            ],
+            "windows": [
+              "launch",
+              "resident"
+            ]
+          }
+        ],
+        "controls": [],
+        "day": 9,
+        "expected_sha256": "9428995cf01413135ca7f9aa36619ddb612047161c0a963937185a7ef42c4383",
+        "input_sha256": "25e118e3a08f99f406e7d4ece74bba2dc9055971cf75806a9a6e357035096a5f",
+        "order": "random permutation then reverse",
+        "resumed_admission": false,
+        "seed": 20261220,
+        "warmups": 2
+      },
+      "public_plan_sha256": "ae18ced5adb17224de37fc7ee4addbdabf5b40b1cd2cf63261627943887ad308"
+    },
     "48c0575a40382f5bff0df1cf4ac1b8c5a9463b2c1c46377bb78cdc9932d486ac": {
       "batch": "survey-v15",
       "collector": {
@@ -50883,6 +50925,61 @@
         "warmups": 2
       },
       "public_plan_sha256": "e8e93573e27326ea3a7f18952c6a7b9d8c8fa9ac2e1feeb11e41b0698f60e2c2"
+    },
+    "b663737ff053a8074de6448e9bf442746372e5bc4b47348204955497a49120af": {
+      "batch": "survey-v251",
+      "collector": {
+        "answers": "64e97944531cbaa2f112c9e442a049d6d2dc8c5a8e69c0fa1bdd92cb6d045dfc",
+        "collector": "ded5b4c22df47361bef506e44b3815918b7885a4c07d82f2b0a913ab51a37c4e",
+        "meter": "74128d429f3d2ad932e32331e265f64d40bd8ec52c3113e3d7b03d78dca90cf7",
+        "python": "4d4c42c0ebf9bf42e9aa2c0e56843632347a1f1c22d4a9f680b4f87fb241d0e6",
+        "runner": "e8ec11e0d962adb98872eef3bd1d017e73fd1d35edee5e6cabfb024c2e7eee98"
+      },
+      "collector_provenance": "hash bound at admission",
+      "day": 9,
+      "public_plan": {
+        "adaptive_cost_basis": "historical launch and resident when available; otherwise measured admission cost",
+        "alternate_expected_sha256": "4ae60873d2c7a0ff3d6ff481b909d2b6fc842f0197a3c15dfe51b88797e32153",
+        "alternate_input_sha256": "4a30ceb35f4dcb486a4099bca22ea65b42ee451b1b631f2cf813ae5950682c15",
+        "batch": "survey-v251",
+        "cases": [
+          {
+            "admission_collector_sha256": "ded5b4c22df47361bef506e44b3815918b7885a4c07d82f2b0a913ab51a37c4e",
+            "identity": "8934971e88a75f4ef013c90f7c0e2ab244f6af3916112e6c707be7f2fe8ed73f",
+            "key": "09/allantaylor314/python",
+            "rounds": 6,
+            "transport": [
+              "pipe"
+            ],
+            "windows": [
+              "launch",
+              "resident"
+            ]
+          },
+          {
+            "admission_collector_sha256": "ded5b4c22df47361bef506e44b3815918b7885a4c07d82f2b0a913ab51a37c4e",
+            "identity": "c7c0a2e65b9611590cf4c85c5853690857d2e962ecbe01d0c8094d98bc6acc8f",
+            "key": "09/msschmitt/python",
+            "rounds": 4,
+            "transport": [
+              "pipe"
+            ],
+            "windows": [
+              "launch",
+              "resident"
+            ]
+          }
+        ],
+        "controls": [],
+        "day": 9,
+        "expected_sha256": "9428995cf01413135ca7f9aa36619ddb612047161c0a963937185a7ef42c4383",
+        "input_sha256": "25e118e3a08f99f406e7d4ece74bba2dc9055971cf75806a9a6e357035096a5f",
+        "order": "random permutation then reverse",
+        "resumed_admission": false,
+        "seed": 20261220,
+        "warmups": 2
+      },
+      "public_plan_sha256": "59d2a1549daab44492accaaebb570ad7fea0c64b07e9ca7fd1e4ab09bb073383"
     },
     "b67a4934cff535e737f1f7509ff307f99b6075875ff7017f1c34e93b2493de83": {
       "batch": "survey-precision-v8",
@@ -83609,6 +83706,22 @@
       "category": "preparation or validation failed",
       "day": 9,
       "key": "09/jonathan_paulson/python",
+      "phase": "preparation",
+      "round": null
+    },
+    {
+      "batch": "fuzionjvm285",
+      "category": "preparation timeout",
+      "day": 9,
+      "key": "09/fridi_s/fuzion",
+      "phase": "preparation",
+      "round": null
+    },
+    {
+      "batch": "kotlin9io313",
+      "category": "preparation or validation failed",
+      "day": 9,
+      "key": "09/blazingthunder30/kotlin",
       "phase": "preparation",
       "round": null
     },
@@ -1257417,6 +1257530,178 @@
       "adapter_provenance": {
         "archived_records": [],
         "descriptions": [
+          "Use the original multiverse and region-merge algorithm, read stdin, and remove the two printed board visualizations and timing summary. Multiple or missing Part 2 answers still fail strict validation. Execute using the real PyPy runtime."
+        ],
+        "kind": "recovered original adapter"
+      },
+      "author": "AllanTaylor314",
+      "day": 9,
+      "historical_variant_adaptation": "driver or build",
+      "key": "09/allantaylor314/python",
+      "language": "Python",
+      "loc": 268,
+      "loc_provenance": "archived sources",
+      "measurements": {
+        "launch": {
+          "alternate_input_sha256": "4a30ceb35f4dcb486a4099bca22ea65b42ee451b1b631f2cf813ae5950682c15",
+          "batch": "survey-v251",
+          "files_sha256": [
+            "10ad59f1911763c38c6b7e9ad2569c3e11f37fb96ec95d7ba6df00a3afd58de4",
+            "3bac6c94230be17db26729c39c85c7c1c3cdb040dcda01f3db5a68c847ed514a"
+          ],
+          "identity": "8934971e88a75f4ef013c90f7c0e2ab244f6af3916112e6c707be7f2fe8ed73f",
+          "input_sha256": "25e118e3a08f99f406e7d4ece74bba2dc9055971cf75806a9a6e357035096a5f",
+          "median_ns": 614996479.0,
+          "median_peak_rss_bytes": 100147200.0,
+          "output_sha256": [
+            [
+              "d644e2bb79bed56f6ce6efdf3c71aa201ec77a7a212023907111d0289ae6a50c"
+            ],
+            [
+              "d644e2bb79bed56f6ce6efdf3c71aa201ec77a7a212023907111d0289ae6a50c"
+            ],
+            [
+              "d644e2bb79bed56f6ce6efdf3c71aa201ec77a7a212023907111d0289ae6a50c"
+            ],
+            [
+              "d644e2bb79bed56f6ce6efdf3c71aa201ec77a7a212023907111d0289ae6a50c"
+            ],
+            [
+              "d644e2bb79bed56f6ce6efdf3c71aa201ec77a7a212023907111d0289ae6a50c"
+            ],
+            [
+              "d644e2bb79bed56f6ce6efdf3c71aa201ec77a7a212023907111d0289ae6a50c"
+            ]
+          ],
+          "peak_rss_bytes": [
+            100171776,
+            99942400,
+            100139008,
+            100155392,
+            100220928,
+            99876864
+          ],
+          "plan": "b663737ff053a8074de6448e9bf442746372e5bc4b47348204955497a49120af",
+          "sample_seals": [
+            "47aa6e262b7dd114c1e61f0a1597977ae8320a9affbb351b9fdb1c8f4b1d77ac",
+            "6066bbbec49f3c3318e7b25c590b7116cc2c3f66f046215af8cd94dc5925dae6",
+            "7954208de193e6a5dea02a44a43dfc8d4f7af7c139eb52b17011730249077f41",
+            "a330f9322ead55bc28a1cbb53019fa0ac1dff8ebcf206437114ad45e8c4df36d",
+            "031b51755ff3cf78b22d29721319b1f7e94ce00a86dbb6a687d2a7bab18aaf8f",
+            "796d9c5a7909770442865bb649cfa6439de017067c81e00e487560be119288cd"
+          ],
+          "samples_ns": [
+            612973750,
+            621646625,
+            610429541,
+            625966500,
+            611869958,
+            617019208
+          ],
+          "transport": [
+            "pipe"
+          ],
+          "warmup_ns": [
+            633617833,
+            625496084
+          ]
+        },
+        "resident": {
+          "alternate_input_sha256": "4a30ceb35f4dcb486a4099bca22ea65b42ee451b1b631f2cf813ae5950682c15",
+          "batch": "survey-v251",
+          "files_sha256": [
+            "10ad59f1911763c38c6b7e9ad2569c3e11f37fb96ec95d7ba6df00a3afd58de4",
+            "3bac6c94230be17db26729c39c85c7c1c3cdb040dcda01f3db5a68c847ed514a"
+          ],
+          "identity": "8934971e88a75f4ef013c90f7c0e2ab244f6af3916112e6c707be7f2fe8ed73f",
+          "input_sha256": "25e118e3a08f99f406e7d4ece74bba2dc9055971cf75806a9a6e357035096a5f",
+          "median_ns": 552375145.5,
+          "output_sha256": [
+            [
+              "d644e2bb79bed56f6ce6efdf3c71aa201ec77a7a212023907111d0289ae6a50c"
+            ],
+            [
+              "d644e2bb79bed56f6ce6efdf3c71aa201ec77a7a212023907111d0289ae6a50c"
+            ],
+            [
+              "d644e2bb79bed56f6ce6efdf3c71aa201ec77a7a212023907111d0289ae6a50c"
+            ],
+            [
+              "d644e2bb79bed56f6ce6efdf3c71aa201ec77a7a212023907111d0289ae6a50c"
+            ],
+            [
+              "d644e2bb79bed56f6ce6efdf3c71aa201ec77a7a212023907111d0289ae6a50c"
+            ],
+            [
+              "d644e2bb79bed56f6ce6efdf3c71aa201ec77a7a212023907111d0289ae6a50c"
+            ]
+          ],
+          "plan": "b663737ff053a8074de6448e9bf442746372e5bc4b47348204955497a49120af",
+          "sample_seals": [
+            "54ef2c8b4b106dece78d1649e6d6345e7d6cdba2a315ebb2119efa21a49572ea",
+            "8c3c84fe2f1267cf18ca69b7d973cb5fa3973e3f62861ad1d2ec0614a0e04d39",
+            "61a69d07e1f79e94889de97873b79a1b627b06849144be686f3d5cf86437d63b",
+            "12e68e24c18f53f6104bec956f623437a1480939a46fcad1741b4d1481424acd",
+            "8e9c5f9d50f0468b8f0b80d64980117671cdeff858ca9498a4fd4424d63c4330",
+            "81284ff77940d33ff0e0b7c045f23791c9f15ec5cb8c2edc0710889362d77814"
+          ],
+          "samples_ns": [
+            562385167,
+            547517083,
+            548188583,
+            551332333,
+            556308291,
+            553417958
+          ],
+          "transport": [
+            "pipe"
+          ],
+          "warmup_ns": [
+            562655667,
+            550439041
+          ]
+        }
+      },
+      "provenance": "https://www.reddit.com/r/adventofcode/comments/1yghwul/2026_day_9_solutions/19tuwdzrgdbid/",
+      "retained_build_metrics": {
+        "binary": {
+          "files": [
+            {
+              "bytes": 15437,
+              "sha256": "4ee6175227ac366def48953a1e0b83c595d1e68717714bce9c66773eb6357f2a"
+            }
+          ],
+          "id": "19tuwdzrgdbid",
+          "key": "09/allantaylor314/python",
+          "method": "rebuilt",
+          "target": "CPython",
+          "variant": 24
+        },
+        "compile": {
+          "id": "19tuwdzrgdbid",
+          "key": "09/allantaylor314/python",
+          "ns": 37423417,
+          "sha256": [
+            "4ee6175227ac366def48953a1e0b83c595d1e68717714bce9c66773eb6357f2a"
+          ],
+          "steps": 1,
+          "target": "CPython",
+          "variant": 24
+        },
+        "provenance": "historical separate build for this submission variant",
+        "same_build_digest_for_size_and_compile": true
+      },
+      "source_files": [
+        {
+          "loc": 268,
+          "sha256": "78dd2d5a2e94ca2bbceadedfde340ff42d200f8d3b3755ffdbbf6794f8687fc0"
+        }
+      ]
+    },
+    {
+      "adapter_provenance": {
+        "archived_records": [],
+        "descriptions": [
           "Recover the earlier reviewed submission adapter",
           "Invoke the posted C# board logic with local input and compatible project utilities"
         ],
@@ -1277756,6 +1278041,156 @@
       "adapter_provenance": {
         "archived_records": [],
         "descriptions": [
+          "Use both original repair phases from the author\u2019s linked Reddit post. Print the original print_time(board) just after the forced repair phase and print the existing Part 2 result, omitting progress text. Execute using the real PyPy runtime."
+        ],
+        "kind": "recovered original adapter"
+      },
+      "author": "msschmitt",
+      "day": 9,
+      "historical_variant_adaptation": "driver or build",
+      "key": "09/msschmitt/python",
+      "language": "Python",
+      "loc": 165,
+      "loc_provenance": "archived sources",
+      "measurements": {
+        "launch": {
+          "alternate_input_sha256": "4a30ceb35f4dcb486a4099bca22ea65b42ee451b1b631f2cf813ae5950682c15",
+          "batch": "survey-v251",
+          "files_sha256": [
+            "10ad59f1911763c38c6b7e9ad2569c3e11f37fb96ec95d7ba6df00a3afd58de4",
+            "ca2d80106b4b377a2c6efafe3a5737ec07bd21bab644c302f0693c3b94b5a51a"
+          ],
+          "identity": "c7c0a2e65b9611590cf4c85c5853690857d2e962ecbe01d0c8094d98bc6acc8f",
+          "input_sha256": "25e118e3a08f99f406e7d4ece74bba2dc9055971cf75806a9a6e357035096a5f",
+          "median_ns": 13285541500.0,
+          "median_peak_rss_bytes": 2162712576.0,
+          "output_sha256": [
+            [
+              "cf24a3de2be1ddf2e9248746b434b92c5ea65ac9e5107deb2a0a634b0c5df111"
+            ],
+            [
+              "cf24a3de2be1ddf2e9248746b434b92c5ea65ac9e5107deb2a0a634b0c5df111"
+            ],
+            [
+              "cf24a3de2be1ddf2e9248746b434b92c5ea65ac9e5107deb2a0a634b0c5df111"
+            ],
+            [
+              "cf24a3de2be1ddf2e9248746b434b92c5ea65ac9e5107deb2a0a634b0c5df111"
+            ]
+          ],
+          "peak_rss_bytes": [
+            2160869376,
+            2166571008,
+            2164555776,
+            2148876288
+          ],
+          "plan": "b663737ff053a8074de6448e9bf442746372e5bc4b47348204955497a49120af",
+          "sample_seals": [
+            "a97d04a755d118590b82a02c651fc64a5e8ebfb25bbe19a147dab4b67944c294",
+            "e0708c6f1a1b197bc9d75fe42c7046b286a0e358f4019522ba60a8b0deb386fa",
+            "866f76bf14348309f24f472fd425fb7a6dfd9b0bcef48d2b1c201e728c809fcf",
+            "d9e1ea835a9096aca031d2353103e38bc3f4e898830ee6934facd19893de9983"
+          ],
+          "samples_ns": [
+            13102161000,
+            13198000625,
+            13373082375,
+            13486737083
+          ],
+          "transport": [
+            "pipe"
+          ],
+          "warmup_ns": [
+            13237513000,
+            13175120375
+          ]
+        },
+        "resident": {
+          "alternate_input_sha256": "4a30ceb35f4dcb486a4099bca22ea65b42ee451b1b631f2cf813ae5950682c15",
+          "batch": "survey-v251",
+          "files_sha256": [
+            "10ad59f1911763c38c6b7e9ad2569c3e11f37fb96ec95d7ba6df00a3afd58de4",
+            "ca2d80106b4b377a2c6efafe3a5737ec07bd21bab644c302f0693c3b94b5a51a"
+          ],
+          "identity": "c7c0a2e65b9611590cf4c85c5853690857d2e962ecbe01d0c8094d98bc6acc8f",
+          "input_sha256": "25e118e3a08f99f406e7d4ece74bba2dc9055971cf75806a9a6e357035096a5f",
+          "median_ns": 13159015771.5,
+          "output_sha256": [
+            [
+              "cf24a3de2be1ddf2e9248746b434b92c5ea65ac9e5107deb2a0a634b0c5df111"
+            ],
+            [
+              "cf24a3de2be1ddf2e9248746b434b92c5ea65ac9e5107deb2a0a634b0c5df111"
+            ],
+            [
+              "cf24a3de2be1ddf2e9248746b434b92c5ea65ac9e5107deb2a0a634b0c5df111"
+            ],
+            [
+              "cf24a3de2be1ddf2e9248746b434b92c5ea65ac9e5107deb2a0a634b0c5df111"
+            ]
+          ],
+          "plan": "b663737ff053a8074de6448e9bf442746372e5bc4b47348204955497a49120af",
+          "sample_seals": [
+            "ce265a594ccc5c586859ca8d063a5210ae61874016a4cbce82b6ca149d4e726e",
+            "8b69fa09c18ca8404a0da1e2f914b65871581833a2c75955ecfa96559e062424",
+            "e45c4bbc958c052d87c105f4ececd7c43da0c54f13464b8520de6890a956ba88",
+            "f47cb888d8e4d5915707891b7314b8fc160d699d0984a98bb93ef8a2f374a7b3"
+          ],
+          "samples_ns": [
+            13051929125,
+            13266087250,
+            13135938084,
+            13182093459
+          ],
+          "transport": [
+            "pipe"
+          ],
+          "warmup_ns": [
+            12907592042,
+            13272290959
+          ]
+        }
+      },
+      "provenance": "https://www.reddit.com/r/adventofcode/comments/1yghwul/2026_day_9_solutions/19txtj7718ebl/",
+      "retained_build_metrics": {
+        "binary": {
+          "files": [
+            {
+              "bytes": 7354,
+              "sha256": "9285248573d4580f1c43494b3c677bb4add8635df6ad6d774943a2f086436b88"
+            }
+          ],
+          "id": "19txtj7718ebl",
+          "key": "09/msschmitt/python",
+          "method": "rebuilt",
+          "target": "PyPy",
+          "variant": 83
+        },
+        "compile": {
+          "id": "19txtj7718ebl",
+          "key": "09/msschmitt/python",
+          "ns": 49731000,
+          "sha256": [
+            "9285248573d4580f1c43494b3c677bb4add8635df6ad6d774943a2f086436b88"
+          ],
+          "steps": 1,
+          "target": "PyPy",
+          "variant": 83
+        },
+        "provenance": "historical separate build for this submission variant",
+        "same_build_digest_for_size_and_compile": true
+      },
+      "source_files": [
+        {
+          "loc": 165,
+          "sha256": "80b1dbc5a2586f15abf40d97d29ddc8732787618fe98f3c91dba3287605cc301"
+        }
+      ]
+    },
+    {
+      "adapter_provenance": {
+        "archived_records": [],
+        "descriptions": [
           "Run the exact published Perl parts on stdin with the original published CPAN dependencies and a standard feature declaration for snippets"
         ],
         "kind": "recovered original adapter"
@@ -1280170,6 +1280605,243 @@
         {
           "loc": 138,
           "sha256": "1f9bc7a84eafb0ca8785ceada94c3224e54ecd8357917ad98f62e02027a5c4bb"
+        }
+      ]
+    },
+    {
+      "adapter_provenance": {
+        "archived_records": [],
+        "descriptions": [
+          "Compile the author\u2019s posted Kotlin solver using a simple generic replacement for their missing Grid and IntVector utility classes, plus stdin driver. All original trace-repair and scoring logic is retained. Use the author\u2019s posted alternate Part 2 implementation, with the three direction tables from their original paste."
+        ],
+        "kind": "source completion"
+      },
+      "author": "RazarTuk",
+      "day": 9,
+      "historical_variant_adaptation": "driver or build",
+      "key": "09/razartuk/kotlin",
+      "language": "Kotlin",
+      "loc": 292,
+      "loc_provenance": "archived source excerpts",
+      "measurements": {
+        "launch": {
+          "alternate_input_sha256": "4a30ceb35f4dcb486a4099bca22ea65b42ee451b1b631f2cf813ae5950682c15",
+          "artifacts": [
+            {
+              "bytes": 5955070,
+              "sha256": "a34fe8e19fbfbe4bbcf9362661e9c45ef108f0a03c1dc395d680bf6323070444",
+              "target": "JVM"
+            }
+          ],
+          "batch": "survey-v252",
+          "binary_bytes": 5955070,
+          "build_steps": [
+            {
+              "compiler_sha256": "6f9279cc2d2d759820a0ea7fcbcd8291e7ea198bc9b456f801d1f6d3e352f05b",
+              "ns": 3836363875,
+              "toolchain_files_sha256": []
+            }
+          ],
+          "compile_ns": 3836363875,
+          "compile_provenance": "preparation build; concurrent preparation may affect time",
+          "files_sha256": [
+            "53e87bfde1611c24400fc9a67f93d9a87d3f909ec96776e5db62d0ca4c96e285",
+            "a34fe8e19fbfbe4bbcf9362661e9c45ef108f0a03c1dc395d680bf6323070444",
+            "af554c0c095a9cf660daa4187873c9c70b5544daf1e4bc28c2fd9582634bd24d"
+          ],
+          "identity": "14cc206646df54547c45a4a28780412fe3544e77bac9beecea902cd136c0a42c",
+          "input_sha256": "25e118e3a08f99f406e7d4ece74bba2dc9055971cf75806a9a6e357035096a5f",
+          "median_ns": 167617167.0,
+          "median_peak_rss_bytes": 72253440.0,
+          "output_sha256": [
+            [
+              "744a9a320a476d7d8bffa0b78d927a3cc14a7661e1802d90cb45bebade39d4f3"
+            ],
+            [
+              "744a9a320a476d7d8bffa0b78d927a3cc14a7661e1802d90cb45bebade39d4f3"
+            ],
+            [
+              "744a9a320a476d7d8bffa0b78d927a3cc14a7661e1802d90cb45bebade39d4f3"
+            ],
+            [
+              "744a9a320a476d7d8bffa0b78d927a3cc14a7661e1802d90cb45bebade39d4f3"
+            ],
+            [
+              "744a9a320a476d7d8bffa0b78d927a3cc14a7661e1802d90cb45bebade39d4f3"
+            ],
+            [
+              "744a9a320a476d7d8bffa0b78d927a3cc14a7661e1802d90cb45bebade39d4f3"
+            ],
+            [
+              "744a9a320a476d7d8bffa0b78d927a3cc14a7661e1802d90cb45bebade39d4f3"
+            ],
+            [
+              "744a9a320a476d7d8bffa0b78d927a3cc14a7661e1802d90cb45bebade39d4f3"
+            ],
+            [
+              "744a9a320a476d7d8bffa0b78d927a3cc14a7661e1802d90cb45bebade39d4f3"
+            ],
+            [
+              "744a9a320a476d7d8bffa0b78d927a3cc14a7661e1802d90cb45bebade39d4f3"
+            ]
+          ],
+          "peak_rss_bytes": [
+            72073216,
+            71958528,
+            73973760,
+            71172096,
+            71794688,
+            73908224,
+            73187328,
+            70025216,
+            72433664,
+            74022912
+          ],
+          "plan": "4867c45d48df31b5f6d7e722ca97ed0face63fb7dca5bc399811582474e79a34",
+          "sample_seals": [
+            "463e29e188c26e6df297dad2b7838e61d9325517c92df5696301a7cc3b9bc9ff",
+            "1a8efadc125f6ad9c15eb807554aa6d7c1980e179370576be71bfa57140fed9a",
+            "e623b7b428ad5cc32cd7c4e447911d59f45030df3bcd1c94ca6416ee8ae33a2e",
+            "d3dfcbad2237857b3b3e64ff6d96f387baad0b4d23998750aa379526fd4d7385",
+            "4ba1fb57ae115f4810e183f1625df8ed74c67e835798db8f1b25e81bfcb048a8",
+            "239e17fb568382ff291f6911f83fe3605d88b53bde9229e29f0a6c8610b2041c",
+            "f4542603fca64b320414a741b521048beb4fec41c6c66d654b00c1bce59de832",
+            "1d30fdbea5cc9a1597dc80dbd4641b37c04a5c67edbc1e4c718355114d579dcb",
+            "313b5aab5cd16c75367e8868ad5f4e5cb29efe66668c4b4b5dfb8f2af4acfb14",
+            "f79e5c8a148d40a0601c6e6ff14b4f22e069d7634e3c742c81a0c44ef800d73a"
+          ],
+          "samples_ns": [
+            168309417,
+            167398875,
+            160124875,
+            174913000,
+            167792125,
+            167997958,
+            167442209,
+            155997542,
+            159388500,
+            170987125
+          ],
+          "transport": [
+            "pipe"
+          ],
+          "warmup_ns": [
+            167938625,
+            167654792
+          ]
+        },
+        "resident": {
+          "alternate_input_sha256": "4a30ceb35f4dcb486a4099bca22ea65b42ee451b1b631f2cf813ae5950682c15",
+          "batch": "survey-v252",
+          "files_sha256": [
+            "53e87bfde1611c24400fc9a67f93d9a87d3f909ec96776e5db62d0ca4c96e285",
+            "a34fe8e19fbfbe4bbcf9362661e9c45ef108f0a03c1dc395d680bf6323070444",
+            "af554c0c095a9cf660daa4187873c9c70b5544daf1e4bc28c2fd9582634bd24d"
+          ],
+          "identity": "14cc206646df54547c45a4a28780412fe3544e77bac9beecea902cd136c0a42c",
+          "input_sha256": "25e118e3a08f99f406e7d4ece74bba2dc9055971cf75806a9a6e357035096a5f",
+          "median_ns": 101990125.0,
+          "output_sha256": [
+            [
+              "744a9a320a476d7d8bffa0b78d927a3cc14a7661e1802d90cb45bebade39d4f3"
+            ],
+            [
+              "744a9a320a476d7d8bffa0b78d927a3cc14a7661e1802d90cb45bebade39d4f3"
+            ],
+            [
+              "744a9a320a476d7d8bffa0b78d927a3cc14a7661e1802d90cb45bebade39d4f3"
+            ],
+            [
+              "744a9a320a476d7d8bffa0b78d927a3cc14a7661e1802d90cb45bebade39d4f3"
+            ],
+            [
+              "744a9a320a476d7d8bffa0b78d927a3cc14a7661e1802d90cb45bebade39d4f3"
+            ],
+            [
+              "744a9a320a476d7d8bffa0b78d927a3cc14a7661e1802d90cb45bebade39d4f3"
+            ],
+            [
+              "744a9a320a476d7d8bffa0b78d927a3cc14a7661e1802d90cb45bebade39d4f3"
+            ],
+            [
+              "744a9a320a476d7d8bffa0b78d927a3cc14a7661e1802d90cb45bebade39d4f3"
+            ],
+            [
+              "744a9a320a476d7d8bffa0b78d927a3cc14a7661e1802d90cb45bebade39d4f3"
+            ],
+            [
+              "744a9a320a476d7d8bffa0b78d927a3cc14a7661e1802d90cb45bebade39d4f3"
+            ]
+          ],
+          "plan": "4867c45d48df31b5f6d7e722ca97ed0face63fb7dca5bc399811582474e79a34",
+          "sample_seals": [
+            "d8c1f01bb5aa8a93dc2eff7d8b166a5fca21bb30df1a750f19d63e5f625781bc",
+            "1eca3ebaf085306b0cf76c3df9b445d3001409b00c76c7b90bf76714c959e24e",
+            "5446df41980d1a95ebfaad312edf0543cf7ed672aff8310220bff1179d1da98d",
+            "673cc45703468167d3c0e9f8b0a47fff1c21aa27bfc1852ad5946d62f7a6ba91",
+            "9fb88d1fc97666dfe70da9181384af86d071872279a94d0b908098725c269a60",
+            "2044a0ee631b3e5d9cbd5fd0d9a95af7b124815f21d8981982a5f018706cbd5e",
+            "40704d0c849a0afaada238923f7150895ecddd904a2b826b9e556a0fe951b9f2",
+            "55183e83dd402a5c9998480074c2f63cce0f39614d3c2ee548f8f3ac6aa9707d",
+            "db632f9fb15a60e5116fd44c1e659c5334ad04990258400c6c761767acb2ca66",
+            "4a308ab187c202acb26abc947d1fca596a6f3cb01b75aa20f948e1e3fd1b9816"
+          ],
+          "samples_ns": [
+            101239500,
+            102042208,
+            102090208,
+            103906459,
+            101938042,
+            101878166,
+            100751084,
+            102212041,
+            102153583,
+            101792917
+          ],
+          "transport": [
+            "pipe"
+          ],
+          "warmup_ns": [
+            100629000,
+            101787042
+          ]
+        }
+      },
+      "provenance": "https://www.reddit.com/r/adventofcode/comments/1yghwul/2026_day_9_solutions/19tvxwjaut8qp/",
+      "retained_build_metrics": {
+        "binary": {
+          "files": [
+            {
+              "bytes": 5957521,
+              "sha256": "f942e8f769a49a837979875cc59f076c36cb2609e8a684484de2f62e77c40f64"
+            }
+          ],
+          "id": "19tvxwjaut8qp",
+          "key": "09/razartuk/kotlin",
+          "method": "separate",
+          "target": "JVM",
+          "variant": 62
+        },
+        "compile": {
+          "id": "19tvxwjaut8qp",
+          "key": "09/razartuk/kotlin",
+          "ns": 4076648792,
+          "steps": 1,
+          "target": "JVM",
+          "variant": 62
+        },
+        "provenance": "historical separate build for this submission variant",
+        "same_build_digest_for_size_and_compile": false
+      },
+      "source_files": [
+        {
+          "loc": 268,
+          "sha256": "ae21dd795223dcdaed8c1c8f67d6549c8a0427c40bf18d6f6e1b739bbfd32f64"
+        },
+        {
+          "archived_file_loc": 349,
+          "loc": 24,
+          "sha256": "2c131138e270a1d31d862ed73bfb400e8ea9e37302781cbe564e795294697069"
         }
       ]
     },
@@ -1365403,6 +1366075,13 @@
       ]
     },
     {
+      "key": "09/allantaylor314/python",
+      "loc": 268,
+      "source_sha256": [
+        "78dd2d5a2e94ca2bbceadedfde340ff42d200f8d3b3755ffdbbf6794f8687fc0"
+      ]
+    },
+    {
       "key": "09/alphishcreature/c%23",
       "loc": 355,
       "source_sha256": [
@@ -1365681,6 +1366360,13 @@
       ]
     },
     {
+      "key": "09/msschmitt/python",
+      "loc": 165,
+      "source_sha256": [
+        "80b1dbc5a2586f15abf40d97d29ddc8732787618fe98f3c91dba3287605cc301"
+      ]
+    },
+    {
       "key": "09/musifter/perl",
       "loc": 197,
       "source_sha256": [
@@ -1365758,6 +1366444,14 @@
       "loc": 138,
       "source_sha256": [
         "1f9bc7a84eafb0ca8785ceada94c3224e54ecd8357917ad98f62e02027a5c4bb"
+      ]
+    },
+    {
+      "key": "09/razartuk/kotlin",
+      "loc": 617,
+      "source_sha256": [
+        "ae21dd795223dcdaed8c1c8f67d6549c8a0427c40bf18d6f6e1b739bbfd32f64",
+        "2c131138e270a1d31d862ed73bfb400e8ea9e37302781cbe564e795294697069"
       ]
     },
     {

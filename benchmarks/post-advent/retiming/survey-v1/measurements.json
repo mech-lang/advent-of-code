@@ -54639,6 +54639,48 @@
       },
       "public_plan_sha256": "e147f3514ed5f8b4b15a6c23b3e5bacf42956f96be3be3de7003bcb6994649b8"
     },
+    "c0f53783d6f95ad6fb6d86bfc7301661339b969d3784169f11088dd31cd079bb": {
+      "batch": "survey-v332",
+      "collector": {
+        "answers": "64e97944531cbaa2f112c9e442a049d6d2dc8c5a8e69c0fa1bdd92cb6d045dfc",
+        "collector": "ded5b4c22df47361bef506e44b3815918b7885a4c07d82f2b0a913ab51a37c4e",
+        "meter": "74128d429f3d2ad932e32331e265f64d40bd8ec52c3113e3d7b03d78dca90cf7",
+        "python": "4d4c42c0ebf9bf42e9aa2c0e56843632347a1f1c22d4a9f680b4f87fb241d0e6",
+        "runner": "e8ec11e0d962adb98872eef3bd1d017e73fd1d35edee5e6cabfb024c2e7eee98"
+      },
+      "collector_provenance": "hash bound at admission",
+      "day": 3,
+      "public_plan": {
+        "adaptive_cost_basis": "historical launch and resident when available; otherwise measured admission cost",
+        "alternate_expected_sha256": "6c2cf270cc12e04373959a6ce1e595db637be108f47f409ca7ab82e46fc70ab8",
+        "alternate_input_sha256": "cbbd06beeaf56e329658bc952d12db31aa81c8f277f755794ab3e1548671f5a5",
+        "batch": "survey-v332",
+        "cases": [
+          {
+            "admission_collector_sha256": "ded5b4c22df47361bef506e44b3815918b7885a4c07d82f2b0a913ab51a37c4e",
+            "identity": "2fa0307290fa91c40de2e208817a3e66d491b0337d9de735799bf854d64e9157",
+            "key": "03/totalperspective/goose",
+            "rounds": 10,
+            "transport": [
+              "pipe"
+            ],
+            "windows": [
+              "launch",
+              "resident"
+            ]
+          }
+        ],
+        "controls": [],
+        "day": 3,
+        "expected_sha256": "71d45637f2e065e5507f39120771499483a94dea74292b0df7ff13eeef97473f",
+        "input_sha256": "7e6348b132ff035bf1c95acbf3d3c464fd6db8a9085ae53bc3b949695061cde7",
+        "order": "random permutation then reverse",
+        "resumed_admission": false,
+        "seed": 20261220,
+        "warmups": 2
+      },
+      "public_plan_sha256": "f48b75ff2a441f5fa53da2c54ab4688a0a0f4fe8ab7c936d53b4997ffe914adf"
+    },
     "c25cea176295c577aa56e48defe6e137615682e1a8fb3c1a0f5dc79da64e5444": {
       "batch": "survey-focus-optimization",
       "collector": {
@@ -84985,6 +85027,22 @@
       "category": "preparation or validation failed",
       "day": 11,
       "key": "11/1234abcdcba4321/javascript",
+      "phase": "preparation",
+      "round": null
+    },
+    {
+      "batch": "uiuadev302",
+      "category": "preparation resource exhaustion",
+      "day": 10,
+      "key": "10/andreasnl/uiua",
+      "phase": "preparation",
+      "round": null
+    },
+    {
+      "batch": "uiuadev302b",
+      "category": "preparation resource exhaustion",
+      "day": 10,
+      "key": "10/daniikk1012/uiua",
       "phase": "preparation",
       "round": null
     },
@@ -790615,6 +790673,240 @@
       "adapter_provenance": {
         "archived_records": [],
         "descriptions": [
+          "Use the original native Goose compiler, the prior source-matched stdin driver and pinned byte-string and SIMD dependencies. Replace 8-bit point coordinates with signed 64-bit coordinates and check lower bounds of projected points. The posted geometric square enumeration is preserved, while arithmetic no longer wraps into unrelated cells. The original puzzle execution returned 1864 rotated squares where the verified answer is 1862."
+        ],
+        "kind": "logic repair"
+      },
+      "author": "TotalPerspective",
+      "day": 3,
+      "historical_variant_adaptation": "logic repair",
+      "key": "03/totalperspective/goose",
+      "language": "Goose",
+      "loc": 93,
+      "loc_provenance": "archived sources",
+      "measurements": {
+        "launch": {
+          "alternate_input_sha256": "cbbd06beeaf56e329658bc952d12db31aa81c8f277f755794ab3e1548671f5a5",
+          "artifacts": [
+            {
+              "bytes": 110824,
+              "sha256": "975bfcc1fc018fca866a07faf1d5de3bda4df8d2f3085c235961b550a1ce0cd8",
+              "target": "native"
+            }
+          ],
+          "batch": "survey-v332",
+          "binary_bytes": 110824,
+          "build_steps": [
+            {
+              "compiler_sha256": "582277fa9a8a761007ca1932330f4f6595357d4e18ad6d378e581b0c497e6f7e",
+              "ns": 912572000,
+              "toolchain_files_sha256": [
+                "5630064dfe42fab06e43f198e3a37586cf7bdb66e75b3a0ba72c23c0ee1b0452"
+              ]
+            }
+          ],
+          "compile_ns": 912572000,
+          "compile_provenance": "preparation build; concurrent preparation may affect time",
+          "files_sha256": [
+            "942465aa5c7f347759b271cdcff20046afa2c94536182170a1424bef47ad2f5f",
+            "975bfcc1fc018fca866a07faf1d5de3bda4df8d2f3085c235961b550a1ce0cd8"
+          ],
+          "identity": "2fa0307290fa91c40de2e208817a3e66d491b0337d9de735799bf854d64e9157",
+          "input_sha256": "7e6348b132ff035bf1c95acbf3d3c464fd6db8a9085ae53bc3b949695061cde7",
+          "median_ns": 10603979.0,
+          "median_peak_rss_bytes": 1900544.0,
+          "output_sha256": [
+            [
+              "1dd7996813e57cf3c4ec5f5ff4b0410c0fa1b68d86a1f9a0b2a4f4ec91847286"
+            ],
+            [
+              "1dd7996813e57cf3c4ec5f5ff4b0410c0fa1b68d86a1f9a0b2a4f4ec91847286"
+            ],
+            [
+              "1dd7996813e57cf3c4ec5f5ff4b0410c0fa1b68d86a1f9a0b2a4f4ec91847286"
+            ],
+            [
+              "1dd7996813e57cf3c4ec5f5ff4b0410c0fa1b68d86a1f9a0b2a4f4ec91847286"
+            ],
+            [
+              "1dd7996813e57cf3c4ec5f5ff4b0410c0fa1b68d86a1f9a0b2a4f4ec91847286"
+            ],
+            [
+              "1dd7996813e57cf3c4ec5f5ff4b0410c0fa1b68d86a1f9a0b2a4f4ec91847286"
+            ],
+            [
+              "1dd7996813e57cf3c4ec5f5ff4b0410c0fa1b68d86a1f9a0b2a4f4ec91847286"
+            ],
+            [
+              "1dd7996813e57cf3c4ec5f5ff4b0410c0fa1b68d86a1f9a0b2a4f4ec91847286"
+            ],
+            [
+              "1dd7996813e57cf3c4ec5f5ff4b0410c0fa1b68d86a1f9a0b2a4f4ec91847286"
+            ],
+            [
+              "1dd7996813e57cf3c4ec5f5ff4b0410c0fa1b68d86a1f9a0b2a4f4ec91847286"
+            ]
+          ],
+          "peak_rss_bytes": [
+            1900544,
+            1884160,
+            1900544,
+            1900544,
+            1900544,
+            1900544,
+            1884160,
+            1900544,
+            1900544,
+            1884160
+          ],
+          "plan": "c0f53783d6f95ad6fb6d86bfc7301661339b969d3784169f11088dd31cd079bb",
+          "sample_seals": [
+            "f848ed0c0ade860094a9bf79479c67fda1db523b203cf75d5ae19fff266d8da4",
+            "116c6d7e376c3e0e00992942a24ef9d65a8af303bf3ac14588fd2b852c88610f",
+            "e6c4daf5d23acfa448ae987d57075a15c6ecc1c5919455606f0c0c8782311d4a",
+            "18b0bc002e92d74bc809a9134bd9f33e4a7415afdd188755bdd7dbc096909ce4",
+            "6217c4a52db443a986dab9bf705bf7fe16661867434f0ea4935ae75535725946",
+            "a08c7b51e27a71463b3b35e6ebcd010051834df09b05cf4e821b8d0b2c64a39c",
+            "b9e9d34677d8c6354ba8cc9f2616ccd6a9e965e510389b6d9424172a4f1100f4",
+            "7bceb8f008194f67b7ed14bad365318e197ad0e05a4f34cc803a85ebdaba92dc",
+            "81b319221f01f6601f421d6793d6340d83141ceecf985a3de232bc44dd9c58cc",
+            "10e76832999bb2a9033325eeb1186aecf6c2ddb8d8671aa9d23ee0dfc33796b3"
+          ],
+          "samples_ns": [
+            10609250,
+            10583375,
+            10598584,
+            10656917,
+            10618084,
+            10688375,
+            10532459,
+            10644292,
+            10598708,
+            10594000
+          ],
+          "transport": [
+            "pipe"
+          ],
+          "warmup_ns": [
+            10695625,
+            10598959
+          ]
+        },
+        "resident": {
+          "alternate_input_sha256": "cbbd06beeaf56e329658bc952d12db31aa81c8f277f755794ab3e1548671f5a5",
+          "batch": "survey-v332",
+          "files_sha256": [
+            "942465aa5c7f347759b271cdcff20046afa2c94536182170a1424bef47ad2f5f",
+            "975bfcc1fc018fca866a07faf1d5de3bda4df8d2f3085c235961b550a1ce0cd8"
+          ],
+          "identity": "2fa0307290fa91c40de2e208817a3e66d491b0337d9de735799bf854d64e9157",
+          "input_sha256": "7e6348b132ff035bf1c95acbf3d3c464fd6db8a9085ae53bc3b949695061cde7",
+          "median_ns": 7531916.5,
+          "output_sha256": [
+            [
+              "1dd7996813e57cf3c4ec5f5ff4b0410c0fa1b68d86a1f9a0b2a4f4ec91847286"
+            ],
+            [
+              "1dd7996813e57cf3c4ec5f5ff4b0410c0fa1b68d86a1f9a0b2a4f4ec91847286"
+            ],
+            [
+              "1dd7996813e57cf3c4ec5f5ff4b0410c0fa1b68d86a1f9a0b2a4f4ec91847286"
+            ],
+            [
+              "1dd7996813e57cf3c4ec5f5ff4b0410c0fa1b68d86a1f9a0b2a4f4ec91847286"
+            ],
+            [
+              "1dd7996813e57cf3c4ec5f5ff4b0410c0fa1b68d86a1f9a0b2a4f4ec91847286"
+            ],
+            [
+              "1dd7996813e57cf3c4ec5f5ff4b0410c0fa1b68d86a1f9a0b2a4f4ec91847286"
+            ],
+            [
+              "1dd7996813e57cf3c4ec5f5ff4b0410c0fa1b68d86a1f9a0b2a4f4ec91847286"
+            ],
+            [
+              "1dd7996813e57cf3c4ec5f5ff4b0410c0fa1b68d86a1f9a0b2a4f4ec91847286"
+            ],
+            [
+              "1dd7996813e57cf3c4ec5f5ff4b0410c0fa1b68d86a1f9a0b2a4f4ec91847286"
+            ],
+            [
+              "1dd7996813e57cf3c4ec5f5ff4b0410c0fa1b68d86a1f9a0b2a4f4ec91847286"
+            ]
+          ],
+          "plan": "c0f53783d6f95ad6fb6d86bfc7301661339b969d3784169f11088dd31cd079bb",
+          "sample_seals": [
+            "0c6be7e9fec772ceb97dec2076fd6e05e3d9a9378a67a84c54fcc7c80e39b18f",
+            "3e12e90d5c8ea75e49c799fe3017082fb2a60a4cb559986cdc3f304153d8787a",
+            "254254b33cd2f5536a00fd918a7b969ec2673f81429a2f8f52e79daad91a558f",
+            "be0c0c22ebc9dc7a5ebba3533e52b988b747a85dea6f6251de377f4609ac7d5b",
+            "3036a41c248fae0cff66fb17caea611de74d93113b211910ab34a03667424f77",
+            "252bdf85ad90eb7feda819ff5b61ada761fefc3e36afb4b0ff223a777525f68b",
+            "a17ca5395f6bb64f3f1cfe8125e7d4d4b39c09d253eebc0ebfe0ee5af3038842",
+            "036163ff194015b885f6d4c6053ef50d0d70a1dc60d9dd5f16915f1f8250d0af",
+            "10897e76494cd3335fa4cf1158a3c621556278d2aa9b74a54a8dcab369482ba3",
+            "4469d4bde29df1cbf8c0d17f1a8ccce70a16d5414f100fbce1549b679d5ef4ec"
+          ],
+          "samples_ns": [
+            7526708,
+            7511250,
+            7577000,
+            7532583,
+            7721125,
+            7531250,
+            7536125,
+            7521000,
+            7556750,
+            7517000
+          ],
+          "transport": [
+            "pipe"
+          ],
+          "warmup_ns": [
+            7545333,
+            7541958
+          ]
+        }
+      },
+      "provenance": "https://www.reddit.com/r/adventofcode/comments/1yblapv/2026_day_3_solutions/19tl1mbus37lu/",
+      "retained_build_metrics": {
+        "binary": {
+          "files": [
+            {
+              "bytes": 110856,
+              "sha256": "6277436fe5604149fa025ff2b96e78c03531fde67e359c5dd5a1968fdf5a3702"
+            }
+          ],
+          "id": "19tl1mbus37lu",
+          "key": "03/totalperspective/goose",
+          "method": "rebuilt",
+          "variant": 231
+        },
+        "compile": {
+          "id": "19tl1mbus37lu",
+          "key": "03/totalperspective/goose",
+          "ns": 144363667,
+          "sha256": [
+            "6277436fe5604149fa025ff2b96e78c03531fde67e359c5dd5a1968fdf5a3702"
+          ],
+          "steps": 1,
+          "target": "native",
+          "variant": 231
+        },
+        "provenance": "historical separate build for this submission variant",
+        "same_build_digest_for_size_and_compile": true
+      },
+      "source_files": [
+        {
+          "loc": 93,
+          "sha256": "2b57310e281fe87faf847f2861711284218592d8a8ceca19507b0f944bd250b3"
+        }
+      ]
+    },
+    {
+      "adapter_provenance": {
+        "archived_records": [],
+        "descriptions": [
           "Call the posted functions with the local Roc stdin and stdout platform"
         ],
         "kind": "recovered original adapter"
@@ -1374074,6 +1374366,13 @@
       "loc": 86,
       "source_sha256": [
         "83a75dec6fafc1630829d4972dcf287f2a49c7f28b11dffe8ae0965a433bf8ca"
+      ]
+    },
+    {
+      "key": "03/totalperspective/goose",
+      "loc": 93,
+      "source_sha256": [
+        "2b57310e281fe87faf847f2861711284218592d8a8ceca19507b0f944bd250b3"
       ]
     },
     {

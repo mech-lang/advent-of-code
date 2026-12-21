@@ -78,7 +78,7 @@ function project(rows,x,y){
     .map(r=>({...r,x:r[field(x)],y:r[field(y)]}));
 }
 function eligibleRows(rows,scope){
-  return rows.filter(r=>scope==='all'||(scope==='eligible'?r.eligible:r.ms>0));
+  return rows.filter(r=>r.eligible!==false&&(scope==='timed'?r.ms>0:scope==='eligible'?r.eligible:true));
 }
 function sampleCount(rows,daily){
   return daily?new Set(rows.map(r=>r.day)).size:rows.length;

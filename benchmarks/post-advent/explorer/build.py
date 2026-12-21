@@ -119,9 +119,6 @@ def payload(groups):
             source = next((u for u in links if u != post and safe_link(u)), None)
             entry = dict(key=r["key"], day=r["day"], author=r["author"], lang=lang,
                          url=post, source=source, eligible=r["eligible"], scope=r["scope"])
-            if r["key"] in incomplete:
-                if m or not r["eligible"]:raise ValueError("Incomplete-source review conflicts with historical record")
-                entry.update(eligible=False,scope="incomplete source",notes=[incomplete[r["key"]]["reason"]])
             if r["key"] in windows:
                 entry["windows"] = timing_windows(windows.pop(r["key"]), m)
             if r["key"] in compiles:
@@ -147,6 +144,14 @@ def payload(groups):
                     sample = m["comparison"]
                     entry["comparison"] = dict(runs=sample["runs"], builds=[
                         {key: b[key] for key in ("entry", "loc", "ms", "rss")} for b in sample["builds"]])
+            if r["key"] in incomplete:
+                if not r["eligible"]:
+                    raise ValueError("Incomplete-source review conflicts with historical record")
+                # Check any older measurement joins above, but never display
+                # metrics for a source subsequently confirmed to be incomplete.
+                entry = dict(key=r["key"], day=r["day"], author=r["author"], lang=lang,
+                             url=post, source=source, eligible=False, scope="incomplete source",
+                             notes=[incomplete[r["key"]]["reason"]])
             entries.append(entry)
     if compiles:
         raise ValueError(f"Unknown submissions in compile measurements {sorted(compiles)}")

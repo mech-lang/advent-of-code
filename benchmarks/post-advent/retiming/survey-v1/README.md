@@ -49,3 +49,15 @@ Build columns count measured or matching artifacts. Separate historical builds h
 ## December 21 at 02:41 Eastern
 
 The survey has 1,460 verified launch and peak RSS observations and 1,392 paired resident timings, covering 58.3% of the 2,389 eligible submissions. All 380 windows with a median below one millisecond contain 256 measured rounds. Thirteen of the 24 additional candidates have both timings. Day 12 has 72 verified entries out of 75. The remaining candidate source links and runtime problems are still being investigated.
+
+## December 21 at 03:29 Eastern
+
+The survey now has 1,475 verified launch and peak RSS measurements and 1,408 paired resident measurements (59.0% of 2,388 eligible submissions). All 383 windows below one millisecond contain 256 measured observations. Day 12 has 73 of 75 eligible entries verified, including the recovered PFCL runtime. LOC is available for 2,341 entries, with additional exact source hashes retained for independent review. The Day 2 COBOL post has been excluded because it supplies only Part 2. The remaining recoveries are in progress.
+
+## December 21 at 03:30 Eastern
+
+The next Rust batch verified four additional pairs, bringing coverage to 1,412 of 2,388 eligible submissions. All 386 measured sub-millisecond windows have 256 observations. A historical timing for the subsequently excluded single-part COBOL source is retained in the evidence files but no longer appears in the explorer.
+
+## December 21 at 03:31 Eastern
+
+Two more Lisp entries bring the verified survey to 1,414 paired measurements and 1,481 launch and peak RSS measurements. All 386 sub-millisecond windows retain 256 observations. Incomplete sources remain excluded from all chart populations while previous raw evidence is preserved.

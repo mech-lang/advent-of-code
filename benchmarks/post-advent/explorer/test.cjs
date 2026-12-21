@@ -16,6 +16,19 @@ const days = new Set(Array.from({length:12},(_,i)=>i+1));
 const timed = eligibleRows(entries, 'timed');
 const points = project(timed,'loc','speed');
 const all = byLanguage(timed,days,1,false);
+const excludedKeys = new Set(entries.filter(r=>!r.eligible).map(r=>r.key));
+const historical = Object.values(JSON.parse(read('../cumulative/submissions.json'))).flat()
+  .filter(r=>r.timed).map(r=>({day:r.day,lang:r.language,speed:r.measurement.time_times_fastest}));
+const historicalByLanguage = byLanguage(historical,days,1,false);
+
+test('reviewed incomplete submissions remain outside all chart populations',()=>{
+  for(const r of entries.filter(r=>r.scope==='incomplete source')){
+    assert.equal(r.eligible,false);
+    for(const key of ['ms','rss','loc','windows','compileMs','bytes'])assert.equal(r[key],undefined);
+    assert.ok(r.notes.length>0);
+  }
+  for(const scope of ['all','eligible','timed'])assert.ok(eligibleRows(entries,scope).every(r=>r.eligible));
+});
 
 test('full-day baselines, fixed scale, and direct links',()=>{
   assert.equal(new Set(entries.map(r=>r.key)).size, entries.length);
@@ -127,7 +140,7 @@ test('all distributions retain observations and agree with the static CSV',()=>{
   // CSV has no commas in the language names used in this study.
   for(const row of read('../cumulative/speed-boxplot.csv').trim().split('\n').slice(1)){
     const [lang,mode,...fields]=row.split(',');
-    const b=boxStats(observations(all.get(lang),'speed',mode));
+    const b=boxStats(observations(historicalByLanguage.get(lang),'speed',mode));
     [b.n,b.low,b.q1,b.mid,b.q3,b.high,b.outliers?.length].forEach((v,i)=>{
       if(v===undefined)assert.equal(fields[i],'');
       else assert.ok(Math.abs(v-fields[i])<1e-8);
@@ -179,7 +192,7 @@ test('no timing is inferred from a launch or copied between windows',()=>{
   const data=JSON.parse(read('timings.json'));
   const mode='resident';
   const measured=timingRows(timed,mode);
-  const source=new Map(data.filter(r=>r[mode]).map(r=>[r.key,r[mode]]));
+  const source=new Map(data.filter(r=>r[mode]&&!excludedKeys.has(r.key)).map(r=>[r.key,r[mode]]));
   assert.equal(measured.length,source.size);
   for(const r of measured){
     const ns=source.get(r.key).ns.slice().sort((a,b)=>a-b);
@@ -196,7 +209,7 @@ test('no timing is inferred from a launch or copied between windows',()=>{
 });
 
 test('binary size joins exact file totals and omits unmeasured submissions',()=>{
-  const builds=JSON.parse(read('binary-sizes.json'));
+  const builds=JSON.parse(read('binary-sizes.json')).filter(r=>!excludedKeys.has(r.key));
   const bytes=new Map(builds.map(b=>[b.key,b.files.reduce((n,f)=>n+f.bytes,0)]));
   const sized=timed.filter(r=>r.bytes>0);
   assert.equal(sized.length,builds.length);
@@ -222,7 +235,7 @@ test('binary size joins exact file totals and omits unmeasured submissions',()=>
 });
 
 test('compile times are raw wall time, with separate baselines and no inferred samples',()=>{
-  const builds=JSON.parse(read('compile-times.json'));
+  const builds=JSON.parse(read('compile-times.json')).filter(r=>!excludedKeys.has(r.key));
   const byKey=new Map(builds.map(b=>[b.key,b]));
   const ready=timed.filter(r=>r.compileMs>0);
   assert.equal(ready.length,builds.length);

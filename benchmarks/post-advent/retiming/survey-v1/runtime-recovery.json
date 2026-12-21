@@ -1,0 +1,44 @@
+{
+  "fuzion": {
+    "compiler_launcher_sha256": "e6a4e2a5e745a0902a818cc3134fa89904519a934f2c0b5ef360c1fc9d448fc1",
+    "portability": {
+      "include/posix.c": {
+        "modified": "cfca431c160aca2715353b7b043a5420cb1338ee37c06175685a21783d546d3b",
+        "original": "d2d9770c4734e9f2b90e586b770e47c3c3e97fd0fac5b98c13ab05414a51b669",
+        "reason": "Translate the Fuzion clock identifiers to the host POSIX clock constants on macOS"
+      }
+    },
+    "release_archive_sha256": "dcc48575d4738741413edb36551206a818bfd8b1784d36577f6e5afe72fce1ae",
+    "source_url": "https://github.com/tokiwa-software/fuzion/releases/tag/v0.098",
+    "upstream_commit": "34a821339faf8429a3437726506cbe221c69d63d",
+    "version": "0.098"
+  },
+  "intcode": {
+    "assembler_sha256": "8f8c1f769af0d09a8b1d9697ef35b023106d1d70afc7cf3f4edfd63119b5287f",
+    "description": "Author-provided VM compiled once, author-provided assembler used for each posted program; console diagnostics omitted when explicitly labeled.",
+    "source_url": "https://github.com/Stevie-O/aoc-public/tree/master/intcode",
+    "vm_console_entry_sha256": "ddced6c025dd86e9a6efd90cb6b68b13aa89c0ad117996dea0c98a11f3712f18",
+    "vm_executable_sha256": "43b5b631ea6361cafd7a7d78fef1266668ac83d994446a71f321521b0ad9f790",
+    "vm_git_blob": "f5c78cf695d73cb098bf8d28943f355c8ec22db1"
+  },
+  "lobster": {
+    "build_configuration": {
+      "cxx_standard": "C++20",
+      "headless": true,
+      "jit": true,
+      "optimization": "-O3",
+      "signed_wrap": "-fwrapv"
+    },
+    "release_archive_sha256": "4f1de38fb65faf654092c407b2420411a6bfae0cdce186a97844e5f200a399ac",
+    "runtime_executable_sha256": "0cae723970a41b101efeade4064f339f06f1f0c7fbe2a6092efcf9ef24fadf67",
+    "source_compatibility": {
+      "adapted_sha256": "dd2da5d712317a927d129e1d6877554be8815f94d07c1be7e210afee5dbea77a",
+      "file": "dev/src/platform.cpp",
+      "original_sha256": "74c38cf2b9d2c4f1457e7d1423502c86892d3c6111914ca486c9b802aed0d132",
+      "purpose": "Allow ordinary full-file reads on nonseekable streams without changing regular file reads"
+    },
+    "source_tree": "fa494d62a1d0a2fb016900f33026bd7fdace3c61",
+    "source_url": "https://github.com/aardappel/lobster/tree/v2026.9",
+    "version": "v2026.9"
+  }
+}

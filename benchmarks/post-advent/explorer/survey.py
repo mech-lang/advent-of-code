@@ -118,7 +118,18 @@ def retiming_rows(root, entries, current=None):
                 if not valid_digest(r.get('source_sha256')) or source['source_sha256']!=r['source_sha256']:
                     raise ValueError('Mismatched Mech source revision')
                 row['source']=https(source['provenance'])
-        if r.get('adapter_provenance'):row['notes'].append('Recovered original submission adapter')
+        if r.get('adapter_provenance'):
+            row['notes'].append('Recovered original submission adapter')
+            descriptions=r['adapter_provenance'].get('descriptions',[])
+            if not isinstance(descriptions,list) or any(not isinstance(v,str) or not 0<len(v)<=600 for v in descriptions):
+                raise ValueError('Invalid adapter provenance for '+key)
+            row['notes'].extend(descriptions)
+        if r.get('source_files'):
+            sources=r['source_files']
+            if any(not valid_digest(f.get('sha256')) or type(f.get('loc')) is not int or f['loc']<0 for f in sources):
+                raise ValueError('Invalid submitted source digest for '+key)
+            if row['lang']!='Mech' and sum(f['loc'] for f in sources)!=r.get('loc'):
+                raise ValueError('Inconsistent submitted source count for '+key)
         if r.get('historical_variant_adaptation'):row['notes'].append('Historical variant adaptation: '+r['historical_variant_adaptation'])
         launch=r['measurements'].get('launch')
         if launch:

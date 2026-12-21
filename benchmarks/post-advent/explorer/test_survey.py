@@ -87,6 +87,16 @@ class SurveyTest(unittest.TestCase):
         case['rounds']=10
         with self.assertRaises(ValueError):measured_window(data,key,'resident',cohorts)
 
+    def test_recovered_adapter_details_and_source_counts(self):
+        sample=self.sample | dict(adapter_provenance={'descriptions':['Restore the author input entrypoint.']},
+                                  source_files=[{'sha256':'a'*64,'loc':9}])
+        row=self.read([sample])[0]
+        self.assertIn('Restore the author input entrypoint.',row['notes'])
+        with self.assertRaises(ValueError):
+            self.read([sample | dict(source_files=[{'sha256':'a'*64,'loc':10}])])
+        with self.assertRaises(ValueError):
+            self.read([sample | dict(adapter_provenance={'descriptions':[42]})])
+
     def test_reject_mixed_window_identities(self):
         resident=self.window | dict(identity='d'*64)
         with self.assertRaises(ValueError):

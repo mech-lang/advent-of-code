@@ -65,3 +65,7 @@ Two more Lisp entries bring the verified survey to 1,414 paired measurements and
 ## December 21 at 03:58 Eastern
 
 The file-interface, Dart, C++, JavaScript and Uiua recovery batches increased the verified paired field to 1,465 of 2,385 eligible submissions (61.4%). There are 1,513 launch and peak RSS results. All 395 sub-millisecond windows contain 256 measured observations. Exact source counts are available for 2,361 eligible entries. The archived single-part reviews added three exclusions, with reasons and Reddit permalinks.
+
+## December 21 at 04:13 Eastern
+
+The C#, PFCL, linked-archive, Ruby, and Perl recovery batches bring the verified timing pairs to 1,512 of 2,385 eligible submissions (63.4%). There are 1,560 launch and peak RSS measurements, and all 400 windows below one millisecond retain 256 observations. Exact posted-source counts and hashes accompany selected measurements where available; recovery notes in the explorer describe the stdin, output, and missing-helper adaptations. The submitted code itself remains outside the public repository.

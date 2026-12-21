@@ -1,12 +1,12 @@
 {
   "blockers": {
     "adapter needed": 30,
-    "adapter_or_build_needed": 14,
-    "answers differ": 42,
+    "adapter_or_build_needed": 13,
+    "answers differ": 36,
     "build failed": 43,
     "no historical variant to reconstruct": 2,
-    "no local runner": 40,
-    "prepare error": 22,
+    "no local runner": 39,
+    "prepare error": 21,
     "runtime error": 92,
     "runtime unavailable": 6,
     "source missing from historical variant": 6,
@@ -15,12 +15,12 @@
     "verified part 1 only": 7
   },
   "build_metric_applicability_estimate": {
-    "binary": 2001,
-    "binary_coverage_percent": 96.81,
-    "compile": 2092,
-    "compile_coverage_percent": 96.18,
-    "missing_binary": 64,
-    "missing_compile": 85
+    "binary": 1998,
+    "binary_coverage_percent": 96.85,
+    "compile": 2089,
+    "compile_coverage_percent": 96.22,
+    "missing_binary": 63,
+    "missing_compile": 84
   },
   "cohorts": [
     {
@@ -8371,17 +8371,50 @@
       "planned_samples": 20,
       "sample_completion_percent": 100.0,
       "sample_count": 24
+    },
+    {
+      "admitted": 3,
+      "batch": "survey-v212",
+      "collected_samples": 36,
+      "day": 6,
+      "elapsed_seconds": 8.699780464172363,
+      "measured_seconds": 7.375134623,
+      "planned_samples": 36,
+      "sample_completion_percent": 100.0,
+      "sample_count": 48
+    },
+    {
+      "admitted": 1,
+      "batch": "survey-v217",
+      "collected_samples": 12,
+      "day": 6,
+      "elapsed_seconds": 13.089885234832764,
+      "measured_seconds": 12.869814416,
+      "planned_samples": 12,
+      "sample_completion_percent": 100.0,
+      "sample_count": 16
+    },
+    {
+      "admitted": 1,
+      "batch": "survey-v215",
+      "collected_samples": 12,
+      "day": 7,
+      "elapsed_seconds": 2173.306909561157,
+      "measured_seconds": 2159.853570126,
+      "planned_samples": 12,
+      "sample_completion_percent": 100.0,
+      "sample_count": 16
     }
   ],
   "completion_percent": {
     "attempted": 100.0,
-    "launch": 86.21,
-    "loc": 99.5,
-    "memory": 86.21,
-    "preflight_checked": 86.21,
-    "preflight_passed": 86.21,
-    "prepared": 86.21,
-    "resident": 86.21
+    "launch": 86.53,
+    "loc": 99.49,
+    "memory": 86.53,
+    "preflight_checked": 86.53,
+    "preflight_passed": 86.53,
+    "prepared": 86.57,
+    "resident": 86.53
   },
   "discovery": {
     "additional_candidates": 22,
@@ -8390,22 +8423,22 @@
     "additional_candidates_prepared": 19,
     "archived_megathreads_refreshed": 12,
     "day12_latest_archived_utc": "2026-12-14T03:11:42+00:00",
-    "historical_eligible": 2357,
+    "historical_eligible": 2354,
     "historical_indexed": 2538,
     "live_reddit_feed_status": "unavailable to this collector; archive refresh is provisional",
     "newly_excluded_single_part": 5,
-    "newly_reviewed_incomplete": 14
+    "newly_reviewed_incomplete": 17
   },
-  "fully_retimed": 2051,
-  "fully_retimed_percent": 86.21,
+  "fully_retimed": 2056,
+  "fully_retimed_percent": 86.53,
   "historical": {
-    "binary": 1917,
-    "compile": 1995,
+    "binary": 1915,
+    "compile": 1993,
     "eligible_languages": 98,
     "language_categories": 101,
-    "launch": 2246,
-    "loc": 2242,
-    "resident": 2246,
+    "launch": 2244,
+    "loc": 2240,
+    "resident": 2244,
     "timed_languages": 96
   },
   "languages": {
@@ -8415,25 +8448,25 @@
     "resident": 86
   },
   "new_or_untimed_cases_estimate": {
-    "count": 133,
-    "seconds": 653.238658953
+    "count": 132,
+    "seconds": 651.307487961
   },
   "per_day": {
     "1": {
-      "attempted": 340,
+      "attempted": 339,
       "binary": 125,
       "compile": 76,
-      "eligible": 340,
+      "eligible": 339,
       "fully_retimed": 299,
-      "fully_retimed_percent": 87.94,
+      "fully_retimed_percent": 88.2,
       "launch": 299,
-      "loc": 337,
+      "loc": 336,
       "memory": 299,
       "preflight_checked": 299,
       "preflight_passed": 299,
       "prepared": 299,
       "ready_execution_seconds_estimate": 0,
-      "remaining_execution_seconds_estimate": 70.5,
+      "remaining_execution_seconds_estimate": 62.6,
       "resident": 299
     },
     "2": {
@@ -8465,8 +8498,8 @@
       "memory": 242,
       "preflight_checked": 242,
       "preflight_passed": 242,
-      "prepared": 242,
-      "ready_execution_seconds_estimate": 0,
+      "prepared": 243,
+      "ready_execution_seconds_estimate": 88.5,
       "remaining_execution_seconds_estimate": 3582.4,
       "resident": 242
     },
@@ -8505,38 +8538,38 @@
       "resident": 227
     },
     "6": {
-      "attempted": 202,
+      "attempted": 200,
       "binary": 81,
       "compile": 77,
-      "eligible": 202,
-      "fully_retimed": 164,
-      "fully_retimed_percent": 81.19,
-      "launch": 164,
-      "loc": 200,
-      "memory": 164,
-      "preflight_checked": 164,
-      "preflight_passed": 164,
-      "prepared": 164,
+      "eligible": 200,
+      "fully_retimed": 168,
+      "fully_retimed_percent": 84.0,
+      "launch": 168,
+      "loc": 198,
+      "memory": 168,
+      "preflight_checked": 168,
+      "preflight_passed": 168,
+      "prepared": 168,
       "ready_execution_seconds_estimate": 0,
-      "remaining_execution_seconds_estimate": 266.7,
-      "resident": 164
+      "remaining_execution_seconds_estimate": 246.1,
+      "resident": 168
     },
     "7": {
       "attempted": 118,
       "binary": 47,
       "compile": 45,
       "eligible": 118,
-      "fully_retimed": 97,
-      "fully_retimed_percent": 82.2,
-      "launch": 97,
+      "fully_retimed": 98,
+      "fully_retimed_percent": 83.05,
+      "launch": 98,
       "loc": 118,
-      "memory": 97,
-      "preflight_checked": 97,
-      "preflight_passed": 97,
-      "prepared": 97,
+      "memory": 98,
+      "preflight_checked": 98,
+      "preflight_passed": 98,
+      "prepared": 98,
       "ready_execution_seconds_estimate": 0,
-      "remaining_execution_seconds_estimate": 266.4,
-      "resident": 97
+      "remaining_execution_seconds_estimate": 261.2,
+      "resident": 98
     },
     "8": {
       "attempted": 189,
@@ -8670,7 +8703,7 @@
       "launch": 3,
       "loc": 5,
       "memory": 3,
-      "prepared": 3,
+      "prepared": 4,
       "resident": 3,
       "retained_compile": 0,
       "total": 5
@@ -9267,11 +9300,11 @@
     },
     "PHP": {
       "binary_coverage": 17,
-      "launch": 12,
+      "launch": 13,
       "loc": 17,
-      "memory": 12,
-      "prepared": 12,
-      "resident": 12,
+      "memory": 13,
+      "prepared": 13,
+      "resident": 13,
       "retained_compile": 17,
       "total": 17
     },
@@ -9326,14 +9359,14 @@
       "total": 10
     },
     "Python": {
-      "binary_coverage": 553,
-      "launch": 541,
-      "loc": 577,
-      "memory": 541,
-      "prepared": 541,
-      "resident": 541,
-      "retained_compile": 553,
-      "total": 580
+      "binary_coverage": 551,
+      "launch": 545,
+      "loc": 574,
+      "memory": 545,
+      "prepared": 545,
+      "resident": 545,
+      "retained_compile": 551,
+      "total": 577
     },
     "Quest": {
       "binary_coverage": 3,
@@ -9606,7 +9639,7 @@
       "total": 9
     }
   },
-  "preflight_seconds_estimate": 820.0,
+  "preflight_seconds_estimate": 800.0,
   "preparation_history": {
     "adaio91-prepared.ndjson": {
       "attempts": 3,
@@ -9627,6 +9660,11 @@
       "attempts": 3,
       "span_seconds": 2.3,
       "successes": 3
+    },
+    "anathameio218-prepared.ndjson": {
+      "attempts": 1,
+      "span_seconds": 0.0,
+      "successes": 1
     },
     "andyio105-prepared.ndjson": {
       "attempts": 5,
@@ -10283,6 +10321,11 @@
       "span_seconds": 0.0,
       "successes": 1
     },
+    "longpython215-prepared.ndjson": {
+      "attempts": 1,
+      "span_seconds": 0.0,
+      "successes": 1
+    },
     "lowerio136-prepared.ndjson": {
       "attempts": 1,
       "span_seconds": 0.0,
@@ -10534,6 +10577,16 @@
       "successes": 2
     },
     "pythonio210-prepared.ndjson": {
+      "attempts": 1,
+      "span_seconds": 0.0,
+      "successes": 1
+    },
+    "pythonio212-prepared.ndjson": {
+      "attempts": 3,
+      "span_seconds": 2.4,
+      "successes": 3
+    },
+    "pythonio217-prepared.ndjson": {
       "attempts": 1,
       "span_seconds": 0.0,
       "successes": 1
@@ -11049,50 +11102,50 @@
       "successes": 2
     }
   },
-  "ready_incomplete_pairs": 0,
-  "ready_seconds_from_historical_cost": 0,
-  "remaining_seconds_from_historical_cost": 7760.3536552489995,
+  "ready_incomplete_pairs": 1,
+  "ready_seconds_from_historical_cost": 88.538656248,
+  "remaining_seconds_from_historical_cost": 7726.677122765,
   "resident_driver_needed": 0,
   "retained_independent_build_metrics": {
-    "binary": 1894,
-    "compile": 1972,
-    "paired_hashes": 1611
+    "binary": 1892,
+    "compile": 1970,
+    "paired_hashes": 1609
   },
-  "source_only_loc": 70,
-  "time": "2026-12-21T16:32:28.541427+00:00",
+  "source_only_loc": 68,
+  "time": "2026-12-21T17:24:27.725759+00:00",
   "total": {
-    "attempted": 2379,
+    "attempted": 2376,
     "binary": 999,
     "compile": 838,
-    "eligible": 2379,
-    "launch": 2051,
-    "loc": 2367,
-    "memory": 2051,
-    "preflight_checked": 2051,
-    "preflight_passed": 2051,
-    "prepared": 2051,
-    "resident": 2051
+    "eligible": 2376,
+    "launch": 2056,
+    "loc": 2364,
+    "memory": 2056,
+    "preflight_checked": 2056,
+    "preflight_passed": 2056,
+    "prepared": 2057,
+    "resident": 2056
   },
   "work_estimate": {
-    "conditional_preparation_seconds_at_recent_rate": 1865,
+    "conditional_preparation_seconds_at_recent_rate": 1813,
     "estimate_note": "Execution estimate from historical costs and the frozen adaptive sampling policy. Preparation projection assumes the recent recovery rate persists; unresolved tools and source problems may extend it.",
-    "estimated_execution_work_percent": 56.86,
+    "estimated_execution_work_percent": 57.02,
     "estimated_isolated_compile_seconds": 45,
-    "estimated_remaining_collection_wall_seconds": 9973,
-    "estimated_total_execution_seconds": 19503,
+    "estimated_remaining_collection_wall_seconds": 9793,
+    "estimated_total_execution_seconds": 19493,
     "isolated_fresh_compile_measurements": 29,
-    "missing_binary_measurements": 64,
-    "missing_compile_measurements": 85,
-    "observed_collection_measured_seconds": 21512,
-    "observed_collection_wall_multiplier": 1.19,
-    "observed_collection_wall_seconds": 25499,
+    "missing_binary_measurements": 63,
+    "missing_compile_measurements": 84,
+    "observed_collection_measured_seconds": 23692,
+    "observed_collection_wall_multiplier": 1.17,
+    "observed_collection_wall_seconds": 27694,
     "observed_end_to_end": {},
     "recent_preparation_seconds": 1586,
     "recent_preparation_successes": 279,
     "recent_preparation_successes_per_minute": 10.56,
-    "remaining_eligible_cases": 328,
-    "remaining_execution_seconds": 8414,
-    "remaining_preflight_seconds": 820,
-    "remaining_preparation_cases": 328
+    "remaining_eligible_cases": 320,
+    "remaining_execution_seconds": 8378,
+    "remaining_preflight_seconds": 800,
+    "remaining_preparation_cases": 319
   }
 }

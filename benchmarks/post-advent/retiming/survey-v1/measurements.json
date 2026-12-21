@@ -51358,6 +51358,47 @@
       },
       "public_plan_sha256": "ae0cd3bc06e1dbee59c178a4f5c85edb2238b8583d2540d3fb0757c803ac10b2"
     },
+    "b98392c270a75b29e370197ee44cb7f544926200ccacc83ca9ee23df47960464": {
+      "batch": "survey-v322",
+      "collector": {
+        "answers": "64e97944531cbaa2f112c9e442a049d6d2dc8c5a8e69c0fa1bdd92cb6d045dfc",
+        "collector": "ded5b4c22df47361bef506e44b3815918b7885a4c07d82f2b0a913ab51a37c4e",
+        "meter": "74128d429f3d2ad932e32331e265f64d40bd8ec52c3113e3d7b03d78dca90cf7",
+        "python": "4d4c42c0ebf9bf42e9aa2c0e56843632347a1f1c22d4a9f680b4f87fb241d0e6",
+        "runner": "e8ec11e0d962adb98872eef3bd1d017e73fd1d35edee5e6cabfb024c2e7eee98"
+      },
+      "collector_provenance": "hash bound at admission",
+      "day": 3,
+      "public_plan": {
+        "adaptive_cost_basis": "historical launch and resident when available; otherwise measured admission cost",
+        "alternate_expected_sha256": "6c2cf270cc12e04373959a6ce1e595db637be108f47f409ca7ab82e46fc70ab8",
+        "alternate_input_sha256": "cbbd06beeaf56e329658bc952d12db31aa81c8f277f755794ab3e1548671f5a5",
+        "batch": "survey-v322",
+        "cases": [
+          {
+            "admission_collector_sha256": "ded5b4c22df47361bef506e44b3815918b7885a4c07d82f2b0a913ab51a37c4e",
+            "identity": "7981174e1ec78ede4f3cc675c072af6532a09fbe74fb699efb2a402457e08596",
+            "key": "03/secret_caramel2095/latex",
+            "rounds": 4,
+            "transport": [
+              "file"
+            ],
+            "windows": [
+              "launch"
+            ]
+          }
+        ],
+        "controls": [],
+        "day": 3,
+        "expected_sha256": "71d45637f2e065e5507f39120771499483a94dea74292b0df7ff13eeef97473f",
+        "input_sha256": "7e6348b132ff035bf1c95acbf3d3c464fd6db8a9085ae53bc3b949695061cde7",
+        "order": "random permutation then reverse",
+        "resumed_admission": false,
+        "seed": 20261220,
+        "warmups": 2
+      },
+      "public_plan_sha256": "87d19a01ce347e57ecf3190ea608e3a14a5cd0403ae842cf2366b1fdff248bf0"
+    },
     "b9b13048e424f8ecf9e36cf697b312cf24b2851c64add146100cd095bf9ade69": {
       "batch": "survey-precision-v1j",
       "collector": {
@@ -51686,6 +51727,48 @@
         "warmups": 2
       },
       "public_plan_sha256": "37789f46df4b37dcf95fc4d76349fd6471d55f0b03976e1db3ec642a6e915d7f"
+    },
+    "ba21bc7658b2b39cea0cff95873b4f5070106ec3984e1727e1bff0a46db800c7": {
+      "batch": "survey-v321",
+      "collector": {
+        "answers": "64e97944531cbaa2f112c9e442a049d6d2dc8c5a8e69c0fa1bdd92cb6d045dfc",
+        "collector": "ded5b4c22df47361bef506e44b3815918b7885a4c07d82f2b0a913ab51a37c4e",
+        "meter": "74128d429f3d2ad932e32331e265f64d40bd8ec52c3113e3d7b03d78dca90cf7",
+        "python": "4d4c42c0ebf9bf42e9aa2c0e56843632347a1f1c22d4a9f680b4f87fb241d0e6",
+        "runner": "e8ec11e0d962adb98872eef3bd1d017e73fd1d35edee5e6cabfb024c2e7eee98"
+      },
+      "collector_provenance": "hash bound at admission",
+      "day": 8,
+      "public_plan": {
+        "adaptive_cost_basis": "historical launch and resident when available; otherwise measured admission cost",
+        "alternate_expected_sha256": "07fb78979c08137f46b985790dc5982002b9ae6a4e896e28a06893563952ec7c",
+        "alternate_input_sha256": "cae2d1a3ec0c683f3d664e8124eac2e09b2724200690c1fd97ab9db38c9e8914",
+        "batch": "survey-v321",
+        "cases": [
+          {
+            "admission_collector_sha256": "ded5b4c22df47361bef506e44b3815918b7885a4c07d82f2b0a913ab51a37c4e",
+            "identity": "f511914ccd126fa8f3ab1d84476738b6f18789d734ef65921867b6c2ea7dbc5b",
+            "key": "08/allantaylor314/desmos",
+            "rounds": 6,
+            "transport": [
+              "pipe"
+            ],
+            "windows": [
+              "launch",
+              "resident"
+            ]
+          }
+        ],
+        "controls": [],
+        "day": 8,
+        "expected_sha256": "574ffd09abf81050458dd537936d3a52f86386280889123620aa8da10eac90d9",
+        "input_sha256": "3da91329dc67d84274d24a5838f72341b4de10be2028b263795406ad5ead5ea5",
+        "order": "random permutation then reverse",
+        "resumed_admission": false,
+        "seed": 20261220,
+        "warmups": 2
+      },
+      "public_plan_sha256": "85f6d7d85143a3b2bc627b3e8dd8ed965165be71835a9dd46910584c8edb31ba"
     },
     "ba6121b58b68f8e596a62d3041352daa929466ba53ddb3262c3b9d69ec98b6d1": {
       "batch": "survey-v128",
@@ -84109,6 +84192,14 @@
       "round": null
     },
     {
+      "batch": "rocio312",
+      "category": "preparation timeout",
+      "day": 10,
+      "key": "10/tranjeroex/roc",
+      "phase": "preparation",
+      "round": null
+    },
+    {
       "batch": "survey-v1",
       "category": "process image unavailable",
       "day": 1,
@@ -86187,6 +86278,54 @@
       "key": "01/musifter/shell",
       "phase": "admission",
       "round": null
+    },
+    {
+      "batch": "survey-v322",
+      "category": "program identity changed",
+      "day": 3,
+      "key": "03/secret_caramel2095/latex",
+      "phase": "launch",
+      "round": -2
+    },
+    {
+      "batch": "survey-v322",
+      "category": "program identity changed",
+      "day": 3,
+      "key": "03/secret_caramel2095/latex",
+      "phase": "launch",
+      "round": -1
+    },
+    {
+      "batch": "survey-v322",
+      "category": "program identity changed",
+      "day": 3,
+      "key": "03/secret_caramel2095/latex",
+      "phase": "launch",
+      "round": 0
+    },
+    {
+      "batch": "survey-v322",
+      "category": "program identity changed",
+      "day": 3,
+      "key": "03/secret_caramel2095/latex",
+      "phase": "launch",
+      "round": 1
+    },
+    {
+      "batch": "survey-v322",
+      "category": "program identity changed",
+      "day": 3,
+      "key": "03/secret_caramel2095/latex",
+      "phase": "launch",
+      "round": 2
+    },
+    {
+      "batch": "survey-v322",
+      "category": "program identity changed",
+      "day": 3,
+      "key": "03/secret_caramel2095/latex",
+      "phase": "launch",
+      "round": 3
     }
   ],
   "protocol": "survey-v1",
@@ -1094390,6 +1094529,159 @@
       "adapter_provenance": {
         "archived_records": [],
         "descriptions": [
+          "Run the exact Reddit-linked Desmos calculator state through the official Desmos browser API, loaded locally in headless Chrome. Bind the four posted input expressions and evaluate the posted A list through HelperExpression, mapping its indices to seed characters as the original graph labels do. The browser engine initializes before stdin readiness; the benchmark records browser-mediated execution. Network lookups are disabled during the solver run."
+        ],
+        "kind": "runtime compatibility repair"
+      },
+      "author": "AllanTaylor314",
+      "day": 8,
+      "key": "08/allantaylor314/desmos",
+      "language": "Desmos",
+      "loc": 24,
+      "loc_provenance": "archived sources",
+      "measurements": {
+        "launch": {
+          "alternate_input_sha256": "cae2d1a3ec0c683f3d664e8124eac2e09b2724200690c1fd97ab9db38c9e8914",
+          "batch": "survey-v321",
+          "files_sha256": [
+            "65cf9d43b76c2cea0a2babe6e9b8e3abf2464cf6732da6786be8d4011348e0d6",
+            "89e480d637ed8c3f1816e0ca1feeba2588b61a3ab0e44768f512ecbd51fefd24",
+            "ba5c0957218608175ae9a97f6641b9ba6228cda4c32145e79b07a4a511ba3065",
+            "c19aba2363a2231355434a4bd102aee552d6673e197e4e57fba2e38492bfac39",
+            "e87b61acb4c3d2955c26fbe4ea18ffedcf191b3260ed66c0f83f13d75e5c6d25",
+            "e9a55eaf23ff2fb64baa5a2ac0939edd2700be424e821debfb8a66f7b49503a3",
+            "f023ca4cc73074018b8085e846c8f46fc175f923d6349708e9af2e3cef76af59"
+          ],
+          "identity": "f511914ccd126fa8f3ab1d84476738b6f18789d734ef65921867b6c2ea7dbc5b",
+          "input_sha256": "3da91329dc67d84274d24a5838f72341b4de10be2028b263795406ad5ead5ea5",
+          "median_ns": 2837167771.0,
+          "median_peak_rss_bytes": 207020032.0,
+          "output_sha256": [
+            [
+              "6f2bf2c61339c7306c19cbbc24a02460464513364063afcffccbd284427de544"
+            ],
+            [
+              "6f2bf2c61339c7306c19cbbc24a02460464513364063afcffccbd284427de544"
+            ],
+            [
+              "6f2bf2c61339c7306c19cbbc24a02460464513364063afcffccbd284427de544"
+            ],
+            [
+              "6f2bf2c61339c7306c19cbbc24a02460464513364063afcffccbd284427de544"
+            ],
+            [
+              "6f2bf2c61339c7306c19cbbc24a02460464513364063afcffccbd284427de544"
+            ],
+            [
+              "6f2bf2c61339c7306c19cbbc24a02460464513364063afcffccbd284427de544"
+            ]
+          ],
+          "peak_rss_bytes": [
+            205570048,
+            207929344,
+            208683008,
+            206110720,
+            208732160,
+            205651968
+          ],
+          "plan": "ba21bc7658b2b39cea0cff95873b4f5070106ec3984e1727e1bff0a46db800c7",
+          "sample_seals": [
+            "c96d19bb8317206cce5fab8817e0c51e2ef627bcec06ee34fd1ddb17ecb878e8",
+            "3b60fea71144fa75c24828ea0eef33dd99b7dbb2bea330ba65a09f87ccb14496",
+            "1ec62cd00278e10372a3ee509b4d03a18a306692643609767f939182f22797ed",
+            "fb3c971850548b1364b38bae13db09c03d141dd3106211f40a7527bd8f6b9ef4",
+            "57bc2c7f106baa012807f5df4089f0be65d0713b117d4751ce9e82dbceb2c0e0",
+            "3e271f44c886801756e7171ccb44c29df563c770f672dde50ba496a87822d46b"
+          ],
+          "samples_ns": [
+            2824130458,
+            2862972083,
+            2896147333,
+            2821172250,
+            2849738958,
+            2824596584
+          ],
+          "transport": [
+            "pipe"
+          ],
+          "warmup_ns": [
+            2808392625,
+            2847687084
+          ]
+        },
+        "resident": {
+          "alternate_input_sha256": "cae2d1a3ec0c683f3d664e8124eac2e09b2724200690c1fd97ab9db38c9e8914",
+          "batch": "survey-v321",
+          "files_sha256": [
+            "65cf9d43b76c2cea0a2babe6e9b8e3abf2464cf6732da6786be8d4011348e0d6",
+            "89e480d637ed8c3f1816e0ca1feeba2588b61a3ab0e44768f512ecbd51fefd24",
+            "ba5c0957218608175ae9a97f6641b9ba6228cda4c32145e79b07a4a511ba3065",
+            "c19aba2363a2231355434a4bd102aee552d6673e197e4e57fba2e38492bfac39",
+            "e87b61acb4c3d2955c26fbe4ea18ffedcf191b3260ed66c0f83f13d75e5c6d25",
+            "e9a55eaf23ff2fb64baa5a2ac0939edd2700be424e821debfb8a66f7b49503a3",
+            "f023ca4cc73074018b8085e846c8f46fc175f923d6349708e9af2e3cef76af59"
+          ],
+          "identity": "f511914ccd126fa8f3ab1d84476738b6f18789d734ef65921867b6c2ea7dbc5b",
+          "input_sha256": "3da91329dc67d84274d24a5838f72341b4de10be2028b263795406ad5ead5ea5",
+          "median_ns": 252960354.0,
+          "output_sha256": [
+            [
+              "6f2bf2c61339c7306c19cbbc24a02460464513364063afcffccbd284427de544"
+            ],
+            [
+              "6f2bf2c61339c7306c19cbbc24a02460464513364063afcffccbd284427de544"
+            ],
+            [
+              "6f2bf2c61339c7306c19cbbc24a02460464513364063afcffccbd284427de544"
+            ],
+            [
+              "6f2bf2c61339c7306c19cbbc24a02460464513364063afcffccbd284427de544"
+            ],
+            [
+              "6f2bf2c61339c7306c19cbbc24a02460464513364063afcffccbd284427de544"
+            ],
+            [
+              "6f2bf2c61339c7306c19cbbc24a02460464513364063afcffccbd284427de544"
+            ]
+          ],
+          "plan": "ba21bc7658b2b39cea0cff95873b4f5070106ec3984e1727e1bff0a46db800c7",
+          "sample_seals": [
+            "a12d90558533ac23841338ffd1af637432baa9255e3d8496f293d6b4d97b77de",
+            "4db7b173065bc2995057d6314154a0416a7229f665539d9b040b6be1dcf0bea4",
+            "4bf540cbbdb220d3502c1ca46b6ad562359bdcfe97f00f0b13f055dbfc150633",
+            "e848b0343c384bd2546ad288c43c55405125328f31dd5797a959566c96ffd52e",
+            "f74112c82ab2274fad75f58e67dcc5ef5a6b46c5604b8ae28ff50a52b8e92a23",
+            "0559b1b7c55488325f0451e4b5d34c9ad6e37070cf558c9e0073d3e78893dfa6"
+          ],
+          "samples_ns": [
+            252983333,
+            251990084,
+            256756750,
+            249870417,
+            258347000,
+            252937375
+          ],
+          "transport": [
+            "pipe"
+          ],
+          "warmup_ns": [
+            253206584,
+            253086000
+          ]
+        }
+      },
+      "provenance": "https://www.reddit.com/r/adventofcode/comments/1yfoqla/2026_day_8_solutions/19tsznvdvnldv/",
+      "source_files": [
+        {
+          "loc": 24,
+          "sha256": "e87b61acb4c3d2955c26fbe4ea18ffedcf191b3260ed66c0f83f13d75e5c6d25"
+        }
+      ]
+    },
+    {
+      "adapter_provenance": {
+        "archived_records": [],
+        "descriptions": [
           "Use the original Python program with a reviewed portable local input path; keep strict output checks"
         ],
         "kind": "recovered original adapter"
@@ -1360324,14 +1360616,6 @@
       ]
     },
     {
-      "key": "08/allantaylor314/desmos",
-      "loc": 24,
-      "provenance": "Original author-linked versioned Desmos graph. Every nonempty executable expression is counted; folder and text labels are not code. Both parts are selected by q. Execution unverified.",
-      "source_sha256": [
-        "008f27f147f85b6965a10d7ab9bcd080e8c012d01515049c168ff56f408dec15"
-      ]
-    },
-    {
       "key": "07/neilnjae/haskell",
       "loc": 125,
       "provenance": "Exact author Codeberg 2026 source, matched all 90 noncomment lines from the Reddit-linked article. Shared AoC utilities are excluded. Full source replaces incomplete 92-line historical article excerpts.",
@@ -1364100,6 +1364384,13 @@
       "loc": 18,
       "source_sha256": [
         "54bb33352f42fac23b23ebcd52440c560cbfb45aa39bce15b8fb1e4660a0be64"
+      ]
+    },
+    {
+      "key": "03/secret_caramel2095/latex",
+      "loc": 219,
+      "source_sha256": [
+        "316ebf5a791a78cd81eaf01d704fb5ed21b4281ebdaf6c8605f412f5912f376d"
       ]
     },
     {
@@ -1370192,6 +1370483,13 @@
       "loc": 40,
       "source_sha256": [
         "b53070d21286f9da1bffa45294b3f6c6b1f56a37a8bf1381fee9c2f63ab0c211"
+      ]
+    },
+    {
+      "key": "08/allantaylor314/desmos",
+      "loc": 24,
+      "source_sha256": [
+        "e87b61acb4c3d2955c26fbe4ea18ffedcf191b3260ed66c0f83f13d75e5c6d25"
       ]
     },
     {

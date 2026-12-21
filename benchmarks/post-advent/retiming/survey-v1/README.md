@@ -45,3 +45,7 @@ Day 12 uses the new forest implementation, with its source count, compile observ
 Each timing window with an initial raw median below 1 ms was scheduled for 256 measured rounds after two warmups. All 365 sub-millisecond windows in this checkpoint have 256 observations. The first pass retained a failed J attempt. Restoring the missing distribution configuration allowed its rerun to pass. The selected windows can be checked against the sample counts, observation seals and plan identifiers in the measurement export.
 
 Build columns count measured or matching artifacts. Separate historical builds have independent provenance and do not add to these columns. Source counts use nonblank lines. Two console reports were removed from the LOC inputs. A verified source replaces the Day 9 report. The corresponding Day 12 submission stays in the roster with LOC unavailable.
+
+## December 21 at 02:41 Eastern
+
+The survey has 1,460 verified launch and peak RSS observations and 1,392 paired resident timings, covering 58.3% of the 2,389 eligible submissions. All 380 windows with a median below one millisecond contain 256 measured rounds. Thirteen of the 24 additional candidates have both timings. Day 12 has 72 verified entries out of 75. The remaining candidate source links and runtime problems are still being investigated.

@@ -43389,6 +43389,48 @@
       },
       "public_plan_sha256": "d49ee210a852d56362a5fa3024d56f7fa8ef120766449a17c8911509d7d307f2"
     },
+    "985a38db51beb683610dc8fe6a6f7596e5eee8f80af6595fe7a3ee034593d7cd": {
+      "batch": "survey-v307",
+      "collector": {
+        "answers": "64e97944531cbaa2f112c9e442a049d6d2dc8c5a8e69c0fa1bdd92cb6d045dfc",
+        "collector": "ded5b4c22df47361bef506e44b3815918b7885a4c07d82f2b0a913ab51a37c4e",
+        "meter": "74128d429f3d2ad932e32331e265f64d40bd8ec52c3113e3d7b03d78dca90cf7",
+        "python": "4d4c42c0ebf9bf42e9aa2c0e56843632347a1f1c22d4a9f680b4f87fb241d0e6",
+        "runner": "e8ec11e0d962adb98872eef3bd1d017e73fd1d35edee5e6cabfb024c2e7eee98"
+      },
+      "collector_provenance": "hash bound at admission",
+      "day": 9,
+      "public_plan": {
+        "adaptive_cost_basis": "historical launch and resident when available; otherwise measured admission cost",
+        "alternate_expected_sha256": "4ae60873d2c7a0ff3d6ff481b909d2b6fc842f0197a3c15dfe51b88797e32153",
+        "alternate_input_sha256": "4a30ceb35f4dcb486a4099bca22ea65b42ee451b1b631f2cf813ae5950682c15",
+        "batch": "survey-v307",
+        "cases": [
+          {
+            "admission_collector_sha256": "ded5b4c22df47361bef506e44b3815918b7885a4c07d82f2b0a913ab51a37c4e",
+            "identity": "7449dd2eeb1ac50e46a4bf4b9f4bffe065bee01b331c9faf52f2f68c97c7443b",
+            "key": "09/jonathan_paulson/python",
+            "rounds": 4,
+            "transport": [
+              "pipe"
+            ],
+            "windows": [
+              "launch",
+              "resident"
+            ]
+          }
+        ],
+        "controls": [],
+        "day": 9,
+        "expected_sha256": "9428995cf01413135ca7f9aa36619ddb612047161c0a963937185a7ef42c4383",
+        "input_sha256": "25e118e3a08f99f406e7d4ece74bba2dc9055971cf75806a9a6e357035096a5f",
+        "order": "random permutation then reverse",
+        "resumed_admission": false,
+        "seed": 20261220,
+        "warmups": 2
+      },
+      "public_plan_sha256": "d8c29429dc9ed9978347fbf1d7e669380bd0b7ed4696a4d40a56b647199c11b0"
+    },
     "986624dc63350c463e81e78e0c05b365a6dc144593fcf02c30dcc7205703adc6": {
       "batch": "survey-v32",
       "collector": {
@@ -44209,6 +44251,61 @@
         "warmups": 2
       },
       "public_plan_sha256": "8a93ec0b4f86f5b3ae688cceb0da23493dd8982236d74c5831e35f96d08a1ce5"
+    },
+    "9ceef25df004709be3d6d2e53df0f55e000b47986479662fcd90f3a7495ab430": {
+      "batch": "survey-v289",
+      "collector": {
+        "answers": "64e97944531cbaa2f112c9e442a049d6d2dc8c5a8e69c0fa1bdd92cb6d045dfc",
+        "collector": "ded5b4c22df47361bef506e44b3815918b7885a4c07d82f2b0a913ab51a37c4e",
+        "meter": "74128d429f3d2ad932e32331e265f64d40bd8ec52c3113e3d7b03d78dca90cf7",
+        "python": "4d4c42c0ebf9bf42e9aa2c0e56843632347a1f1c22d4a9f680b4f87fb241d0e6",
+        "runner": "e8ec11e0d962adb98872eef3bd1d017e73fd1d35edee5e6cabfb024c2e7eee98"
+      },
+      "collector_provenance": "hash bound at admission",
+      "day": 9,
+      "public_plan": {
+        "adaptive_cost_basis": "historical launch and resident when available; otherwise measured admission cost",
+        "alternate_expected_sha256": "4ae60873d2c7a0ff3d6ff481b909d2b6fc842f0197a3c15dfe51b88797e32153",
+        "alternate_input_sha256": "4a30ceb35f4dcb486a4099bca22ea65b42ee451b1b631f2cf813ae5950682c15",
+        "batch": "survey-v289",
+        "cases": [
+          {
+            "admission_collector_sha256": "ded5b4c22df47361bef506e44b3815918b7885a4c07d82f2b0a913ab51a37c4e",
+            "identity": "ee866fcfedee076b0fc4c26e601f7bd1cb07002be0956c68796d086f1aa89272",
+            "key": "09/affectionate_car6846/python",
+            "rounds": 4,
+            "transport": [
+              "pipe"
+            ],
+            "windows": [
+              "launch",
+              "resident"
+            ]
+          },
+          {
+            "admission_collector_sha256": "ded5b4c22df47361bef506e44b3815918b7885a4c07d82f2b0a913ab51a37c4e",
+            "identity": "c4ba25a1592a1b08ec0f770644f859a0993d7dd85fe0486bdd90ac718004a3c1",
+            "key": "09/morgoth1145/python",
+            "rounds": 4,
+            "transport": [
+              "pipe"
+            ],
+            "windows": [
+              "launch",
+              "resident"
+            ]
+          }
+        ],
+        "controls": [],
+        "day": 9,
+        "expected_sha256": "9428995cf01413135ca7f9aa36619ddb612047161c0a963937185a7ef42c4383",
+        "input_sha256": "25e118e3a08f99f406e7d4ece74bba2dc9055971cf75806a9a6e357035096a5f",
+        "order": "random permutation then reverse",
+        "resumed_admission": false,
+        "seed": 20261220,
+        "warmups": 2
+      },
+      "public_plan_sha256": "49f265d5064101b9dc430b72b0a5af17291d9c6c2b9ef223f38a3d2fa8b27c0c"
     },
     "9d221ee85854011342998bb2ff6997fe914ec671289cf82e9a4f3e88d609ac03": {
       "batch": "survey-v79",
@@ -83504,6 +83601,14 @@
       "category": "preparation or validation failed",
       "day": 2,
       "key": "02/duosrx/uiua",
+      "phase": "preparation",
+      "round": null
+    },
+    {
+      "batch": "python9io289",
+      "category": "preparation or validation failed",
+      "day": 9,
+      "key": "09/jonathan_paulson/python",
       "phase": "preparation",
       "round": null
     },
@@ -1256546,6 +1256651,136 @@
       "adapter_provenance": {
         "archived_records": [],
         "descriptions": [
+          "Preserve the posted CSP domain propagation, degree pruning, connectivity pruning, most-constrained branching and final cycle verification. After the root reaches a propagation fixed point, seed the next propagation worklist at the single changed branch cell; the existing propagation requeues affected neighbors. Use a shallow domain-map copy because the submitted propagation replaces sets instead of mutating them. This is a declared incremental-worklist and allocation adaptation."
+        ],
+        "kind": "performance adaptation"
+      },
+      "author": "Affectionate_Car6846",
+      "day": 9,
+      "key": "09/affectionate_car6846/python",
+      "language": "Python",
+      "loc": 200,
+      "loc_provenance": "archived sources",
+      "measurements": {
+        "launch": {
+          "alternate_input_sha256": "4a30ceb35f4dcb486a4099bca22ea65b42ee451b1b631f2cf813ae5950682c15",
+          "batch": "survey-v289",
+          "files_sha256": [
+            "10ad59f1911763c38c6b7e9ad2569c3e11f37fb96ec95d7ba6df00a3afd58de4",
+            "d2f1f3e6c2036a4b4546fe48c0bd35a7a941a9a9c81d3aeb4046fc7b07c5dfff"
+          ],
+          "identity": "ee866fcfedee076b0fc4c26e601f7bd1cb07002be0956c68796d086f1aa89272",
+          "input_sha256": "25e118e3a08f99f406e7d4ece74bba2dc9055971cf75806a9a6e357035096a5f",
+          "median_ns": 17906199708.5,
+          "median_peak_rss_bytes": 553197568.0,
+          "output_sha256": [
+            [
+              "744a9a320a476d7d8bffa0b78d927a3cc14a7661e1802d90cb45bebade39d4f3"
+            ],
+            [
+              "744a9a320a476d7d8bffa0b78d927a3cc14a7661e1802d90cb45bebade39d4f3"
+            ],
+            [
+              "744a9a320a476d7d8bffa0b78d927a3cc14a7661e1802d90cb45bebade39d4f3"
+            ],
+            [
+              "744a9a320a476d7d8bffa0b78d927a3cc14a7661e1802d90cb45bebade39d4f3"
+            ]
+          ],
+          "peak_rss_bytes": [
+            553009152,
+            553140224,
+            553254912,
+            553500672
+          ],
+          "plan": "9ceef25df004709be3d6d2e53df0f55e000b47986479662fcd90f3a7495ab430",
+          "sample_seals": [
+            "66b50259049d965f3eba84db74e0b6aee754862cdf7189f64dd94df515ad7edd",
+            "22a08c17499c9a4d928b578c39db264594268bc92af88948fed847642aa6a18d",
+            "de8eeb00e0ca11036032bb0e559736a1fb8cf9221062896f9b8133bfb69643a2",
+            "77b3b48cfd89baf03f8a01700e9757c39615ce6923818097c4c56dfb3082d253"
+          ],
+          "samples_ns": [
+            18103062333,
+            17671235792,
+            18209697459,
+            17709337084
+          ],
+          "transport": [
+            "pipe"
+          ],
+          "warmup_ns": [
+            18109901125,
+            17827236541
+          ]
+        },
+        "resident": {
+          "alternate_input_sha256": "4a30ceb35f4dcb486a4099bca22ea65b42ee451b1b631f2cf813ae5950682c15",
+          "batch": "survey-v289",
+          "files_sha256": [
+            "10ad59f1911763c38c6b7e9ad2569c3e11f37fb96ec95d7ba6df00a3afd58de4",
+            "d2f1f3e6c2036a4b4546fe48c0bd35a7a941a9a9c81d3aeb4046fc7b07c5dfff"
+          ],
+          "identity": "ee866fcfedee076b0fc4c26e601f7bd1cb07002be0956c68796d086f1aa89272",
+          "input_sha256": "25e118e3a08f99f406e7d4ece74bba2dc9055971cf75806a9a6e357035096a5f",
+          "median_ns": 17862958499.5,
+          "output_sha256": [
+            [
+              "744a9a320a476d7d8bffa0b78d927a3cc14a7661e1802d90cb45bebade39d4f3"
+            ],
+            [
+              "744a9a320a476d7d8bffa0b78d927a3cc14a7661e1802d90cb45bebade39d4f3"
+            ],
+            [
+              "744a9a320a476d7d8bffa0b78d927a3cc14a7661e1802d90cb45bebade39d4f3"
+            ],
+            [
+              "744a9a320a476d7d8bffa0b78d927a3cc14a7661e1802d90cb45bebade39d4f3"
+            ]
+          ],
+          "plan": "9ceef25df004709be3d6d2e53df0f55e000b47986479662fcd90f3a7495ab430",
+          "sample_seals": [
+            "718b0c4ff8e1cdc504eade1bfbeafaf01e966568ea2825400aee6f2f1794109c",
+            "f085d848f1cc9d00bf54b94d239b30dadfd23a0b89bf1ce4726a3c8704bb7c7a",
+            "1c4a8c35ea8a7e84e184ec6a6e37ae0fcba8b745f9c87b680172607438868b3c",
+            "0270cf8cdef058b7f6a278e962a3533d1f257980d5c4583cf31abe197365cf43"
+          ],
+          "samples_ns": [
+            17867504041,
+            17858412958,
+            17907219583,
+            17838209750
+          ],
+          "transport": [
+            "pipe"
+          ],
+          "warmup_ns": [
+            18268243083,
+            17785353458
+          ]
+        }
+      },
+      "provenance": "https://www.reddit.com/r/adventofcode/comments/1yghwul/2026_day_9_solutions/19tulk6h2vypx/",
+      "source_files": [
+        {
+          "loc": 200,
+          "sha256": "29dacd6a9f11f9e9b77a0cf248754bb01f5c01e63ef10648dc77a1e6f46588f9"
+        }
+      ],
+      "source_revision": {
+        "files": [
+          {
+            "provenance": "https://raw.githubusercontent.com/kirbystrov/advent-of-code/HEAD/2026/day09/solution.py",
+            "source_sha256": "29dacd6a9f11f9e9b77a0cf248754bb01f5c01e63ef10648dc77a1e6f46588f9"
+          }
+        ],
+        "status": "recovered source variant from the same submission"
+      }
+    },
+    {
+      "adapter_provenance": {
+        "archived_records": [],
+        "descriptions": [
           "Run the unchanged published solver with the official headless Lobster build and the general nonseekable full-file reading compatibility fix"
         ],
         "kind": "recovered original adapter"
@@ -1274827,6 +1275062,158 @@
       "adapter_provenance": {
         "archived_records": [],
         "descriptions": [
+          "The linked file has an explicit manual breakpoint before its described recursive traversal. Print the original score after forced moves, remove the breakpoint and board diagnostics, and execute the original refinement and cycle traversal. Start at a known trace cell and use a scoped shared path set rather than copying the entire path on each recursive call. The published algorithm and final validation are retained. Use native CPython because the deeply recursive PyPy variant terminates with a segmentation fault."
+        ],
+        "kind": "performance and memory repair"
+      },
+      "author": "jonathan_paulson",
+      "day": 9,
+      "historical_variant_adaptation": "logic repair",
+      "key": "09/jonathan_paulson/python",
+      "language": "Python",
+      "loc": 222,
+      "loc_provenance": "archived sources",
+      "measurements": {
+        "launch": {
+          "alternate_input_sha256": "4a30ceb35f4dcb486a4099bca22ea65b42ee451b1b631f2cf813ae5950682c15",
+          "batch": "survey-v307",
+          "files_sha256": [
+            "0c4a1621b3b8c1dccaaa8f79da0cc2ad27c2d00fe99dcdf71dc820e32734a8b3",
+            "4d4c42c0ebf9bf42e9aa2c0e56843632347a1f1c22d4a9f680b4f87fb241d0e6",
+            "ddd5aafa9cda8d302da4b666bd9256cad1051e945fb2fc91b540f7b70c9b7088"
+          ],
+          "identity": "7449dd2eeb1ac50e46a4bf4b9f4bffe065bee01b331c9faf52f2f68c97c7443b",
+          "input_sha256": "25e118e3a08f99f406e7d4ece74bba2dc9055971cf75806a9a6e357035096a5f",
+          "median_ns": 17862750104.5,
+          "median_peak_rss_bytes": 28614656.0,
+          "output_sha256": [
+            [
+              "744a9a320a476d7d8bffa0b78d927a3cc14a7661e1802d90cb45bebade39d4f3"
+            ],
+            [
+              "744a9a320a476d7d8bffa0b78d927a3cc14a7661e1802d90cb45bebade39d4f3"
+            ],
+            [
+              "744a9a320a476d7d8bffa0b78d927a3cc14a7661e1802d90cb45bebade39d4f3"
+            ],
+            [
+              "744a9a320a476d7d8bffa0b78d927a3cc14a7661e1802d90cb45bebade39d4f3"
+            ]
+          ],
+          "peak_rss_bytes": [
+            28622848,
+            28606464,
+            28246016,
+            28622848
+          ],
+          "plan": "985a38db51beb683610dc8fe6a6f7596e5eee8f80af6595fe7a3ee034593d7cd",
+          "sample_seals": [
+            "f33e972102bc45facaf901faabcca813bb56965a150182a8f73237edf40e3abc",
+            "2e9137f59bb500153f96721b4f313cf4f6101ef8195794262b8b988a961ef229",
+            "89f5d2a9c6c7735ab2de6e12cbecaf428b3030d8832ca64a265762748ec98a2c",
+            "c0e1bd1d0db1b6b57d06532dad91f6c2ec5c623a7a3443eea5bc790a3b9957d3"
+          ],
+          "samples_ns": [
+            18269747167,
+            17713828500,
+            17879066542,
+            17846433667
+          ],
+          "transport": [
+            "pipe"
+          ],
+          "warmup_ns": [
+            17835315208,
+            17682708584
+          ]
+        },
+        "resident": {
+          "alternate_input_sha256": "4a30ceb35f4dcb486a4099bca22ea65b42ee451b1b631f2cf813ae5950682c15",
+          "batch": "survey-v307",
+          "files_sha256": [
+            "0c4a1621b3b8c1dccaaa8f79da0cc2ad27c2d00fe99dcdf71dc820e32734a8b3",
+            "4d4c42c0ebf9bf42e9aa2c0e56843632347a1f1c22d4a9f680b4f87fb241d0e6",
+            "ddd5aafa9cda8d302da4b666bd9256cad1051e945fb2fc91b540f7b70c9b7088"
+          ],
+          "identity": "7449dd2eeb1ac50e46a4bf4b9f4bffe065bee01b331c9faf52f2f68c97c7443b",
+          "input_sha256": "25e118e3a08f99f406e7d4ece74bba2dc9055971cf75806a9a6e357035096a5f",
+          "median_ns": 17748552604.5,
+          "output_sha256": [
+            [
+              "744a9a320a476d7d8bffa0b78d927a3cc14a7661e1802d90cb45bebade39d4f3"
+            ],
+            [
+              "744a9a320a476d7d8bffa0b78d927a3cc14a7661e1802d90cb45bebade39d4f3"
+            ],
+            [
+              "744a9a320a476d7d8bffa0b78d927a3cc14a7661e1802d90cb45bebade39d4f3"
+            ],
+            [
+              "744a9a320a476d7d8bffa0b78d927a3cc14a7661e1802d90cb45bebade39d4f3"
+            ]
+          ],
+          "plan": "985a38db51beb683610dc8fe6a6f7596e5eee8f80af6595fe7a3ee034593d7cd",
+          "sample_seals": [
+            "763228eef6275dc73b7424ddbb3085d893962c224a24e73b51224b99df84b3a2",
+            "11b016c732e5097bb9f9fbfa933223b08769e49d577d36141c564dd7a897a41f",
+            "d2d6a07905f9b738e7c899efbd04c08508f1c50ff117b5a2d304c946aa0ade39",
+            "a70264b9837dcd76827dc1b2cd53a2e2b5b319e4b8a65fd08fc276cc43ec815d"
+          ],
+          "samples_ns": [
+            17722497750,
+            17774607459,
+            17675240000,
+            17913198916
+          ],
+          "transport": [
+            "pipe"
+          ],
+          "warmup_ns": [
+            17824710625,
+            17781512709
+          ]
+        }
+      },
+      "provenance": "https://www.reddit.com/r/adventofcode/comments/1yghwul/2026_day_9_solutions/19tuo9xtlqxz8/",
+      "retained_build_metrics": {
+        "binary": {
+          "files": [
+            {
+              "bytes": 8197,
+              "sha256": "7f0d57839e805b23b59be98ea2b173aec37c0a55217ce3cc53d3dfe82e15be18"
+            }
+          ],
+          "id": "19tuo9xtlqxz8",
+          "key": "09/jonathan_paulson/python",
+          "method": "rebuilt",
+          "target": "CPython",
+          "variant": 9
+        },
+        "compile": {
+          "id": "19tuo9xtlqxz8",
+          "key": "09/jonathan_paulson/python",
+          "ns": 35894500,
+          "sha256": [
+            "7f0d57839e805b23b59be98ea2b173aec37c0a55217ce3cc53d3dfe82e15be18"
+          ],
+          "steps": 1,
+          "target": "CPython",
+          "variant": 9
+        },
+        "provenance": "historical separate build for this submission variant",
+        "same_build_digest_for_size_and_compile": true
+      },
+      "source_files": [
+        {
+          "loc": 222,
+          "sha256": "a9d79aa6ee0b8219bd92516bf46e299ff09d9acfe33d02ffa21b14c7224f6435"
+        }
+      ]
+    },
+    {
+      "adapter_provenance": {
+        "archived_records": [],
+        "descriptions": [
           "Preserve the posted C++ solver and original hash-pinned utility sources, providing stdin and omitting the decorative title"
         ],
         "kind": "recovered original adapter"
@@ -1277230,6 +1277617,140 @@
           "sha256": "09fb9a75863830b0cc769de6a9fd9cf880565f3811849c33dfbac396657ab961"
         }
       ]
+    },
+    {
+      "adapter_provenance": {
+        "archived_records": [],
+        "descriptions": [
+          "Restore the exact archived source and previously verified author-owned grid and input utility modules. Suppress progress text, execute the unchanged deduction and recursive circuit-checking search with genuine PyPy."
+        ],
+        "kind": "runtime compatibility repair"
+      },
+      "author": "morgoth1145",
+      "day": 9,
+      "key": "09/morgoth1145/python",
+      "language": "Python",
+      "loc": 207,
+      "loc_provenance": "archived sources",
+      "measurements": {
+        "launch": {
+          "alternate_input_sha256": "4a30ceb35f4dcb486a4099bca22ea65b42ee451b1b631f2cf813ae5950682c15",
+          "batch": "survey-v289",
+          "files_sha256": [
+            "10ad59f1911763c38c6b7e9ad2569c3e11f37fb96ec95d7ba6df00a3afd58de4",
+            "1fd7c2f0158a44531c9de2fb99622731dba9201597bcd7666a8482af735971be",
+            "2ca33098c8bcf8b23b9137410fd158037bab4da03edd33654b721648efda2d82",
+            "cbd31729ac54a07319cfe1ebfc20f067b7cd2d6f7817810a8b59d423e634feae"
+          ],
+          "identity": "c4ba25a1592a1b08ec0f770644f859a0993d7dd85fe0486bdd90ac718004a3c1",
+          "input_sha256": "25e118e3a08f99f406e7d4ece74bba2dc9055971cf75806a9a6e357035096a5f",
+          "median_ns": 16061179291.5,
+          "median_peak_rss_bytes": 217645056.0,
+          "output_sha256": [
+            [
+              "744a9a320a476d7d8bffa0b78d927a3cc14a7661e1802d90cb45bebade39d4f3"
+            ],
+            [
+              "744a9a320a476d7d8bffa0b78d927a3cc14a7661e1802d90cb45bebade39d4f3"
+            ],
+            [
+              "744a9a320a476d7d8bffa0b78d927a3cc14a7661e1802d90cb45bebade39d4f3"
+            ],
+            [
+              "744a9a320a476d7d8bffa0b78d927a3cc14a7661e1802d90cb45bebade39d4f3"
+            ]
+          ],
+          "peak_rss_bytes": [
+            217333760,
+            221560832,
+            216956928,
+            217956352
+          ],
+          "plan": "9ceef25df004709be3d6d2e53df0f55e000b47986479662fcd90f3a7495ab430",
+          "sample_seals": [
+            "8029d210711a778eeaf9a3a32e3ea9f07212d75836c3caf16b03e3bceeeebd8c",
+            "4145fc695dcdaa74758e9e1b994d6e8cc4cad24a0bd05f07bc03568a32beba89",
+            "14045f38d2e3fddaa459901703c65d0ef8f61fb88911506844f26c658ea58ee8",
+            "38c50531a682092c30c375acf5dd7ed808413e1912c3f3833a48e24cf15b1471"
+          ],
+          "samples_ns": [
+            15972958167,
+            16278845458,
+            16149400416,
+            15917350792
+          ],
+          "transport": [
+            "pipe"
+          ],
+          "warmup_ns": [
+            16070990125,
+            16219930250
+          ]
+        },
+        "resident": {
+          "alternate_input_sha256": "4a30ceb35f4dcb486a4099bca22ea65b42ee451b1b631f2cf813ae5950682c15",
+          "batch": "survey-v289",
+          "files_sha256": [
+            "10ad59f1911763c38c6b7e9ad2569c3e11f37fb96ec95d7ba6df00a3afd58de4",
+            "1fd7c2f0158a44531c9de2fb99622731dba9201597bcd7666a8482af735971be",
+            "2ca33098c8bcf8b23b9137410fd158037bab4da03edd33654b721648efda2d82",
+            "cbd31729ac54a07319cfe1ebfc20f067b7cd2d6f7817810a8b59d423e634feae"
+          ],
+          "identity": "c4ba25a1592a1b08ec0f770644f859a0993d7dd85fe0486bdd90ac718004a3c1",
+          "input_sha256": "25e118e3a08f99f406e7d4ece74bba2dc9055971cf75806a9a6e357035096a5f",
+          "median_ns": 15935314687.5,
+          "output_sha256": [
+            [
+              "744a9a320a476d7d8bffa0b78d927a3cc14a7661e1802d90cb45bebade39d4f3"
+            ],
+            [
+              "744a9a320a476d7d8bffa0b78d927a3cc14a7661e1802d90cb45bebade39d4f3"
+            ],
+            [
+              "744a9a320a476d7d8bffa0b78d927a3cc14a7661e1802d90cb45bebade39d4f3"
+            ],
+            [
+              "744a9a320a476d7d8bffa0b78d927a3cc14a7661e1802d90cb45bebade39d4f3"
+            ]
+          ],
+          "plan": "9ceef25df004709be3d6d2e53df0f55e000b47986479662fcd90f3a7495ab430",
+          "sample_seals": [
+            "3fe7f1f8a431677da2c15c86f5b5697989934c9255c7a0b5238b2b8f1d66b9c0",
+            "4c99d1b7d1a717cc720d816e31cf06584fdc2154aa68c7de23d77f9111019044",
+            "2ef851d78d70bb1fbb4658e89d28421e82d6bfb58a63a0e45ccb833c0cf24bb7",
+            "c096e28aba6db85aa41f183bf7bd4da668c2adf2db0b1bd9047e0f5d159d2228"
+          ],
+          "samples_ns": [
+            16022611833,
+            16217915125,
+            15848017542,
+            15845465834
+          ],
+          "transport": [
+            "pipe"
+          ],
+          "warmup_ns": [
+            15955148417,
+            16070720792
+          ]
+        }
+      },
+      "provenance": "https://www.reddit.com/r/adventofcode/comments/1yghwul/2026_day_9_solutions/19turna5bqdts/",
+      "source_files": [
+        {
+          "loc": 207,
+          "sha256": "a0c3be8953f9685aea0e48d66a37996c6e3642865ec81b6590a64a13a112f361"
+        }
+      ],
+      "source_revision": {
+        "files": [
+          {
+            "provenance": "https://raw.githubusercontent.com/morgoth1145/advent-of-code/7bb4a3031df427c9365e2351c264c4eef113212e/2026/09/solution.py",
+            "source_sha256": "a0c3be8953f9685aea0e48d66a37996c6e3642865ec81b6590a64a13a112f361"
+          }
+        ],
+        "status": "recovered source variant from the same submission"
+      }
     },
     {
       "adapter_provenance": {
@@ -1353449,22 +1353970,6 @@
       ]
     },
     {
-      "key": "09/affectionate_car6846/python",
-      "loc": 200,
-      "provenance": "Posted source, exact hash verified; execution not yet validated",
-      "source_sha256": [
-        "29dacd6a9f11f9e9b77a0cf248754bb01f5c01e63ef10648dc77a1e6f46588f9"
-      ]
-    },
-    {
-      "key": "09/morgoth1145/python",
-      "loc": 207,
-      "provenance": "Posted source, exact hash verified; execution not yet validated",
-      "source_sha256": [
-        "a0c3be8953f9685aea0e48d66a37996c6e3642865ec81b6590a64a13a112f361"
-      ]
-    },
-    {
       "key": "09/blazingthunder30/kotlin",
       "loc": 137,
       "provenance": "Posted source, exact hash verified; execution not yet validated",
@@ -1364870,6 +1365375,13 @@
       ]
     },
     {
+      "key": "09/affectionate_car6846/python",
+      "loc": 200,
+      "source_sha256": [
+        "29dacd6a9f11f9e9b77a0cf248754bb01f5c01e63ef10648dc77a1e6f46588f9"
+      ]
+    },
+    {
       "key": "09/aimada/lobster",
       "loc": 335,
       "source_sha256": [
@@ -1365069,6 +1365581,13 @@
       ]
     },
     {
+      "key": "09/jonathan_paulson/python",
+      "loc": 222,
+      "source_sha256": [
+        "a9d79aa6ee0b8219bd92516bf46e299ff09d9acfe33d02ffa21b14c7224f6435"
+      ]
+    },
+    {
       "key": "09/jwezorek/c%2B%2B",
       "loc": 305,
       "source_sha256": [
@@ -1365152,6 +1365671,13 @@
       "loc": 393,
       "source_sha256": [
         "09fb9a75863830b0cc769de6a9fd9cf880565f3811849c33dfbac396657ab961"
+      ]
+    },
+    {
+      "key": "09/morgoth1145/python",
+      "loc": 207,
+      "source_sha256": [
+        "a0c3be8953f9685aea0e48d66a37996c6e3642865ec81b6590a64a13a112f361"
       ]
     },
     {

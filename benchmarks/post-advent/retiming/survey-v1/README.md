@@ -93,3 +93,7 @@ The native Amber, PonieScript, Pascal, Rust, C++ and Haskell recoveries increase
 ## December 21 at 06:40 Eastern
 
 The validated retiming export holds 1,690 complete launch/resident pairs of 2,383 eligible submissions (70.9%). All 445 sub-millisecond windows use 256 measured rounds. The admitted Day 5 recursive Bash entry required approximately 91 seconds per invocation. Original and changed inputs passed before timing. One archived Anathame Day 8 submission contains only Part 2 and has been excluded with its source permalink.
+
+## December 21 at 07:01 Eastern
+
+The export contains 1,731 complete launch/resident timing pairs for 2,382 eligible submissions (72.7%), across 76 languages. All 455 sub-millisecond windows have 256 measured rounds. The new results include Clojure, Fuzion, Mojo, Zig, Julia, C++ and PonieScript recoveries. One additional archived Python entry contains only Part 2 and is excluded with a source permalink. A fresh Day 12 archive check found the same 132 comment records and no changed bodies, with the newest archived timestamp on December 14 at 03:11:42 UTC. Live-feed completeness remains unverified.

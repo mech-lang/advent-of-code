@@ -61,3 +61,7 @@ The next Rust batch verified four additional pairs, bringing coverage to 1,412 o
 ## December 21 at 03:31 Eastern
 
 Two more Lisp entries bring the verified survey to 1,414 paired measurements and 1,481 launch and peak RSS measurements. All 386 sub-millisecond windows retain 256 observations. Incomplete sources remain excluded from all chart populations while previous raw evidence is preserved.
+
+## December 21 at 03:58 Eastern
+
+The file-interface, Dart, C++, JavaScript and Uiua recovery batches increased the verified paired field to 1,465 of 2,385 eligible submissions (61.4%). There are 1,513 launch and peak RSS results. All 395 sub-millisecond windows contain 256 measured observations. Exact source counts are available for 2,361 eligible entries. The archived single-part reviews added three exclusions, with reasons and Reddit permalinks.

@@ -81,3 +81,7 @@ The Raku, pinned Rust workspace, Haskell, PFCL, Nilang and Tinsel recovery batch
 ## December 21 at 05:31 Eastern
 
 The Chatter and Quest recoveries, matched stdin adapters for already validated native solvers, and complete two-part Python, OCaml, Crystal, Go, and shell submissions brought the field to 1,612 of 2,384 eligible submissions (67.6%), with 1,637 launch and peak RSS results. All 430 sub-millisecond windows meet the 256-observation protocol. Two Day 11 submissions explicitly record the minimal empty-preimage repair required to pass the changed input.
+
+## December 21 at 05:53 Eastern
+
+The Python helper, Admiran, Quest, native input, C#, and other recovery batches bring the field to 1,644 of 2,384 eligible submissions (69.0%), including 1,660 launch and peak RSS observations. Complete paired timings now span 72 languages. All 430 sub-millisecond windows have 256 measured observations. The benchmark source and compiler recovery notes identify each variant, and the original submissions remain in private storage.

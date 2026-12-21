@@ -38,7 +38,7 @@ def coordinate(text):
     return None
 
 
-def parse(text, day):
+def _parse_existing(text, day):
     values=[]
     labels=[]
     clock_table=False
@@ -136,3 +136,121 @@ def parse(text, day):
         else:return ()
     if labels and (len(labels)!=len(values) or len(set(labels))!=len(labels)):return ()
     return tuple(values)
+
+
+def parse(text, day):
+    """Recognize additional complete, typed console record formats."""
+    direct = _parse_existing(text, day)
+    if direct:
+        return direct
+    if day==7:
+        matrix=re.fullmatch(r'\(\s*(-?\d+)\s+(-?\d+)[ \t]*\n\s*(-?\d+)\s+(-?\d+)\s*\)',text.strip())
+        if matrix:
+            return tuple(f'{int(matrix[i])},{int(matrix[i+1])}' for i in (1,3))
+    if day==8:
+        passwords=re.fullmatch(r'\(\s*"([a-z]+)"[ \t]*\n\s*"([a-z]+)"\s*\)',text.strip())
+        if passwords:
+            return passwords.groups()
+    lines = [line.strip() for line in text.strip().splitlines() if line.strip()]
+    if not lines:
+        return ()
+    # A heading is permitted only at the beginning, and must name the current day.
+    if re.fullmatch(r"(?:--- )?Day \d+(?:: [\w /'!-]+)?(?: ---|:)?", lines[0], re.I):
+        day_match = re.search(r'\d+', lines[0])
+        if int(day_match[0]) != day:
+            return ()
+        lines = lines[1:]
+    if len(lines) >= 2 and lines[0] == "Using 'input.txt' as input file:":
+        heading = re.fullmatch(r'Running day Day (\d+): [\w /\'-]+:', lines[1])
+        if not heading or int(heading[1]) != day:
+            return ()
+        lines = lines[2:]
+    # Some programs put both labeled answers on one line.
+    if len(lines) == 1:
+        pair = re.fullmatch(r'(?i)(?:part\s*1|p1)\s*:\s*(.+?)\s*,?\s+(?:part\s*2|p2)\s*:?\s+(.+?)(?:,?\s+in '+TIME+r')?',lines[0])
+        if pair:
+            return _parse_existing(f'Part 1: {pair[1]}\nPart 2: {pair[2]}',day)
+    normalized = []
+    pending_label = None
+    for line in lines:
+        # These are typed timing diagnostics, and carry no answer labels.
+        clock = re.fullmatch(r'(?i)(?:time|duration|solved in)\s*:?\s*'+TIME+r'\.?',line)
+        day_clock = re.fullmatch(r'(?i)day(\d+)\s*:\s*'+TIME,line)
+        if clock or day_clock and int(day_clock[1]) == day:
+            if not normalized or pending_label:
+                return ()
+            continue
+        empty_label = re.fullmatch(r'(?i)part\s*([12])\s*:?\s*',line)
+        if empty_label:
+            if pending_label:
+                return ()
+            pending_label = empty_label[1]
+            continue
+        if pending_label:
+            if not re.fullmatch(r'[-\w., ()]+',line):
+                return ()
+            normalized.append(f'Part {pending_label}: {line}')
+            pending_label = None
+            continue
+        label = re.fullmatch(r'(?i)(?:assignment\s*|(?:part\s*)?)([12])\s*:\s*(.+)',line)
+        if label:
+            normalized.append(f'Part {label[1]}: {label[2]}')
+            continue
+        ab = re.fullmatch(r'([AB]):\s*(.+)',line)
+        if ab and day in (4,6):
+            normalized.append(f'Part {1 if ab[1]=="A" else 2}: {ab[2]}')
+            continue
+        if day==2:
+            patterns = (
+                (r'(?i)total distance in phase (one|two):\s*(.+)', {'one':1,'two':2}),
+                (r'(?i)(first|second) answer:\s*(.+)', {'first':1,'second':2}),
+                (r'(?i)part\s*([12]) distance:\s*(-?\d+)\.?', {'1':1,'2':2}),
+                (r'(?i)the answer for part\s*([12]) is\s*(.+)', {'1':1,'2':2}),
+                (r'(?i)part\s*([12]) \((?:program as written|optimally long distance)\):\s*(.+)', {'1':1,'2':2}),
+            )
+            converted=False
+            for pattern,parts in patterns:
+                m=re.fullmatch(pattern,line)
+                if m:
+                    normalized.append(f'Part {parts[m[1].lower()]}: {m[2]}');converted=True;break
+            if converted:continue
+            simple = re.fullmatch(r'(?i)total distance( rearranged)?:\s*(.+)',line)
+            if simple:
+                normalized.append(f'Part {2 if simple[1] else 1}: {simple[2]}');continue
+        if day==5:
+            first=re.fullmatch(r'Part 1: \d+ sequences, \d+ distinct values, sum = (-?\d+)',line)
+            second=re.fullmatch(r'Part 2: \d+ numbers in \d+\.\.\d+ reachable, sum = (-?\d+) \(search ended after \d+ rounds\)',line)
+            if first or second:
+                normalized.append(f'Part {1 if first else 2}: {(first or second)[1]}');continue
+        if day==6:
+            coord=re.fullmatch(r'<(-?\d+)\s*,\s*(-?\d+)>|\(x:\s*(-?\d+),\s*y:\s*(-?\d+)\)|\[(-?\d+)\.\s+(-?\d+)\.\]',line)
+            if coord:
+                parts=[part for part in coord.groups() if part is not None];normalized.append(','.join(parts));continue
+            light=re.fullmatch(r'Light 2026 is at (\(-?\d+,\s*-?\d+\))',line)
+            if light:
+                normalized.append(f'Part 2: {light[1]}');continue
+        if day==7:
+            coord=re.fullmatch(r'\((-?\d+)L,\s*(-?\d+)L\)|\(Fraction\((-?\d+), 1\), Fraction\((-?\d+), 1\)\)|\(\((-?\d+)/1\)\+\((-?\d+)/1\)\*i\)',line)
+            if coord:
+                parts=[part for part in coord.groups() if part is not None];normalized.append(','.join(parts));continue
+            location=re.fullmatch(r'Location of (SHOVEL|X): location\{x = (-?\d+), y = (-?\d+)\}',line)
+            if location:
+                normalized.append(f'{location[1]}: {location[2]},{location[3]}');continue
+            location=re.fullmatch(r'The (shovel|quantum uncertainty) from input\.txt is at (-?\d+),\s*(-?\d+)',line)
+            if location:
+                normalized.append(f'{"SHOVEL" if location[1]=="shovel" else "X"}: {location[2]},{location[3]}');continue
+        if day==8:
+            password=re.fullmatch(r'Password(?: of LONG string)?: ([a-z]+)|"([a-z]+)"',line)
+            if password:
+                normalized.append(password[1] or password[2]);continue
+        normalized.append(line)
+    if pending_label:
+        return ()
+    # Day 6 has different answer types, so an explicitly labeled first value
+    # and a bare coordinate on the following line are unambiguous.
+    if day==6 and len(normalized)==2:
+        first=re.fullmatch(r'(?i)part\s*1\s*:\s*(-?\d+)',normalized[0])
+        pair=coordinate(normalized[1])
+        if first and pair:
+            return int(first[1]),pair
+    return _parse_existing('\n'.join(normalized),day)

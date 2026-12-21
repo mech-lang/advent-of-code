@@ -420,7 +420,7 @@ test("binary chart, source drawer and scatter with measured bytes only", async t
   const errors = [];
   page.on("pageerror", e => errors.push(e.message));
   const link = pathToFileURL(join(__dirname, "../cumulative/explorer.html"));
-  link.search = "?view=binary";
+  link.search = "?view=binary&series=raw";
   await page.goto(link.href);
   const sizes = await page.evaluate(()=>JSON.parse(document.getElementById("aoc-data").textContent).entries.filter(r=>r.bytes&&r.compileTarget==='native'));
   assert.equal(await page.locator(".rank-row").count(),new Set(sizes.map(r=>r.lang)).size);
@@ -437,7 +437,7 @@ test("binary chart, source drawer and scatter with measured bytes only", async t
   assert.equal(await page.locator(".item[data-key]").count(),12);
   await page.locator(".item[data-key]").first().click();
   assert.ok(await page.getByText("Exact bytes").isVisible());
-  link.search="?x=binary&y=memory";
+  link.search="?x=binary&y=memory&series=raw";
   await page.goto(link.href);
   assert.equal(await page.inputValue("#axis-x"),"binary");
   assert.equal(await page.evaluate(()=>model.rows.length),sizes.length);
@@ -453,7 +453,7 @@ test("compile times and target filter work in distributions and Scatter", async 
   const errors=[];
   page.on("pageerror",e=>errors.push(e.message));
   const link=pathToFileURL(join(__dirname,"../cumulative/explorer.html"));
-  link.search="?view=compile";
+  link.search="?view=compile&series=raw";
   await page.goto(link.href);
   assert.ok(await page.locator("#compile-target").isVisible());
   await checkBuildRatios(page,"compileMs");
@@ -466,7 +466,7 @@ test("compile times and target filter work in distributions and Scatter", async 
   assert.equal(await page.locator(".item[data-key]").count(),12);
   await page.locator(".item[data-key]").first().click();
   assert.ok(await page.getByText("Build / fastest").isVisible());
-  link.search="?x=compile&y=binary&target=native";
+  link.search="?x=compile&y=binary&target=native&series=raw";
   await page.goto(link.href);
   assert.equal(await page.inputValue("#compile-target"),"native");
   assert.ok(await page.evaluate(()=>model.rows.length>0&&model.rows.every(r=>r.compileMs>0&&r.bytes>0)));
@@ -621,7 +621,7 @@ test("available measurements drive thresholds, including both scatter axes and o
   t.after(()=>browser.close());
   const page=await browser.newPage({viewport:{width:1440,height:930}});
   const url=pathToFileURL(join(__dirname,"../cumulative/explorer.html")).href;
-  await page.goto(url+'?x=compile&y=speed&timing=resident&target=all');
+  await page.goto(url+'?x=compile&y=speed&timing=resident&target=all&series=raw');
   await page.fill('#min-value','6');
   await page.press('#min-value','Enter');
   const counts=await page.evaluate(()=>{

@@ -97,6 +97,14 @@ class SurveyTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.read([sample | dict(adapter_provenance={'descriptions':[42]})])
 
+    def test_adapter_kind_is_visible_and_validated(self):
+        row=self.sample | dict(adapter_provenance={'kind':'performance adaptation', 'descriptions':['General queue tie-break.']})
+        result,_=self.read([row])
+        self.assertIn('Performance adaptation to submitted source',result['notes'])
+        self.assertIn('General queue tie-break.',result['notes'])
+        with self.assertRaises(ValueError):
+            self.read([row | dict(adapter_provenance={'kind':'undocumented', 'descriptions':[]})])
+
     def test_reject_mixed_window_identities(self):
         resident=self.window | dict(identity='d'*64)
         with self.assertRaises(ValueError):

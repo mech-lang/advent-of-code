@@ -119,7 +119,17 @@ def retiming_rows(root, entries, current=None):
                     raise ValueError('Mismatched Mech source revision')
                 row['source']=https(source['provenance'])
         if r.get('adapter_provenance'):
-            row['notes'].append('Recovered original submission adapter')
+            adapter_kind=r['adapter_provenance'].get('kind','recovered original adapter')
+            labels={'recovered original adapter':'Recovered original submission adapter',
+                    'logic repair':'Logic repair to submitted source',
+                    'performance adaptation':'Performance adaptation to submitted source',
+                    'source completion':'Completed omitted code in submitted source',
+                    'toolchain configuration':'Rebuilt with a different optimization level',
+                    'runtime compatibility repair':'Runtime compatibility repair',
+                    'performance and memory repair':'Performance and memory repair to submitted source'}
+            if adapter_kind not in labels:
+                raise ValueError('Invalid adapter kind for '+key)
+            row['notes'].append(labels[adapter_kind])
             descriptions=r['adapter_provenance'].get('descriptions',[])
             if not isinstance(descriptions,list) or any(not isinstance(v,str) or not 0<len(v)<=600 for v in descriptions):
                 raise ValueError('Invalid adapter provenance for '+key)

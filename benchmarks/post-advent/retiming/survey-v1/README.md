@@ -85,3 +85,7 @@ The Chatter and Quest recoveries, matched stdin adapters for already validated n
 ## December 21 at 05:53 Eastern
 
 The Python helper, Admiran, Quest, native input, C#, and other recovery batches bring the field to 1,644 of 2,384 eligible submissions (69.0%), including 1,660 launch and peak RSS observations. Complete paired timings now span 72 languages. All 430 sub-millisecond windows have 256 measured observations. The benchmark source and compiler recovery notes identify each variant, and the original submissions remain in private storage.
+
+## December 21 at 06:10 Eastern
+
+The native Amber, PonieScript, Pascal, Rust, C++ and Haskell recoveries increased the field to 1,682 of 2,384 eligible submissions (70.6%). There are 1,698 launch and peak RSS results. All 443 windows below one millisecond retain 256 measured observations. The PonieScript adaptation suppresses the standalone runtime’s elapsed-time diagnostic while preserving the clock readings and the original solver computation. The exact answer parser now accepts coordinate components expressed with zero fractional digits and continues to reject fractional coordinates.

@@ -31,10 +31,10 @@ def coordinate(text):
         text=text[1:-1].strip()
     elif "(" in text or ")" in text:
         return None
-    pair=re.fullmatch(r"(-?\d+)\s*(?:,|\s)\s*(-?\d+)",text)
+    pair=re.fullmatch(r"(-?\d+(?:\.0+)?)\s*(?:,|\s)\s*(-?\d+(?:\.0+)?)",text)
     complex_pair=re.fullmatch(r"(-?\d+)([+-]\d+)[ij]",text)
-    m=pair or complex_pair
-    if m:return f"{int(m[1])},{int(m[2])}"
+    if pair:return f"{value_of_integer(pair[1])},{value_of_integer(pair[2])}"
+    if complex_pair:return f"{int(complex_pair[1])},{int(complex_pair[2])}"
     return None
 
 

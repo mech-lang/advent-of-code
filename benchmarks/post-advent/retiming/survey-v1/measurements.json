@@ -39923,6 +39923,48 @@
       },
       "public_plan_sha256": "6e5c40d225d4392abae4672f134af81467b127e335e50555231a420a5f28ee52"
     },
+    "88c9458fd1ba04fd68ff804203116d452d0520b4d71330e9ac6cca8ca3ba6597": {
+      "batch": "survey-v308",
+      "collector": {
+        "answers": "64e97944531cbaa2f112c9e442a049d6d2dc8c5a8e69c0fa1bdd92cb6d045dfc",
+        "collector": "ded5b4c22df47361bef506e44b3815918b7885a4c07d82f2b0a913ab51a37c4e",
+        "meter": "74128d429f3d2ad932e32331e265f64d40bd8ec52c3113e3d7b03d78dca90cf7",
+        "python": "4d4c42c0ebf9bf42e9aa2c0e56843632347a1f1c22d4a9f680b4f87fb241d0e6",
+        "runner": "e8ec11e0d962adb98872eef3bd1d017e73fd1d35edee5e6cabfb024c2e7eee98"
+      },
+      "collector_provenance": "hash bound at admission",
+      "day": 10,
+      "public_plan": {
+        "adaptive_cost_basis": "historical launch and resident when available; otherwise measured admission cost",
+        "alternate_expected_sha256": "e8fb08a3d2797df184436daca00ed29d3f22364d46c29d419bfefa4878067594",
+        "alternate_input_sha256": "25682c9102f4f01d14a24725ee5fe88a536a28730f26f47a45a7e5305615c24d",
+        "batch": "survey-v308",
+        "cases": [
+          {
+            "admission_collector_sha256": "ded5b4c22df47361bef506e44b3815918b7885a4c07d82f2b0a913ab51a37c4e",
+            "identity": "deac90e83882f9955b259ffe250ef161fa3ef79c7fa21cb1a114e68d65747abf",
+            "key": "10/mkinkela/c%2B%2B",
+            "rounds": 4,
+            "transport": [
+              "pipe"
+            ],
+            "windows": [
+              "launch",
+              "resident"
+            ]
+          }
+        ],
+        "controls": [],
+        "day": 10,
+        "expected_sha256": "91b3a1d2c9774f8842388628b8189a93a94a8c48feec2fe3f7ff62e97f8e6dc5",
+        "input_sha256": "a70ab2b19ba68d3888327792d5f441180c06bea31d1b8fbc53d9d62c8307eb06",
+        "order": "random permutation then reverse",
+        "resumed_admission": false,
+        "seed": 20261220,
+        "warmups": 2
+      },
+      "public_plan_sha256": "d401c3e2b0568f8d29d3df66557afc7a579dc92ab9daad504152091a85656288"
+    },
     "88da4cf5d3ebdf16321a4562787b7f9dfc5c16078b8d1bf0494a36477a082af9": {
       "batch": "survey-v40",
       "collector": {
@@ -60793,6 +60835,61 @@
       },
       "public_plan_sha256": "8bd951fd06a086eaff86d8e586d30116527702bd2be30a0fe4a55bcf95d0feea"
     },
+    "e4065e9c1c325a037dc09e5022db52f1d564211190be60165eb1a137e13cf91e": {
+      "batch": "survey-v297",
+      "collector": {
+        "answers": "64e97944531cbaa2f112c9e442a049d6d2dc8c5a8e69c0fa1bdd92cb6d045dfc",
+        "collector": "ded5b4c22df47361bef506e44b3815918b7885a4c07d82f2b0a913ab51a37c4e",
+        "meter": "74128d429f3d2ad932e32331e265f64d40bd8ec52c3113e3d7b03d78dca90cf7",
+        "python": "4d4c42c0ebf9bf42e9aa2c0e56843632347a1f1c22d4a9f680b4f87fb241d0e6",
+        "runner": "e8ec11e0d962adb98872eef3bd1d017e73fd1d35edee5e6cabfb024c2e7eee98"
+      },
+      "collector_provenance": "hash bound at admission",
+      "day": 10,
+      "public_plan": {
+        "adaptive_cost_basis": "historical launch and resident when available; otherwise measured admission cost",
+        "alternate_expected_sha256": "e8fb08a3d2797df184436daca00ed29d3f22364d46c29d419bfefa4878067594",
+        "alternate_input_sha256": "25682c9102f4f01d14a24725ee5fe88a536a28730f26f47a45a7e5305615c24d",
+        "batch": "survey-v297",
+        "cases": [
+          {
+            "admission_collector_sha256": "ded5b4c22df47361bef506e44b3815918b7885a4c07d82f2b0a913ab51a37c4e",
+            "identity": "d4a293871e567e2793fa15445cabf39f20b36d2bdd1c151408ea8bbd84f561ae",
+            "key": "10/hextree/python",
+            "rounds": 4,
+            "transport": [
+              "pipe"
+            ],
+            "windows": [
+              "launch",
+              "resident"
+            ]
+          },
+          {
+            "admission_collector_sha256": "ded5b4c22df47361bef506e44b3815918b7885a4c07d82f2b0a913ab51a37c4e",
+            "identity": "5f276c9709d2d629294c182781a916cc806167bb70d6e0baade50448f0ed2a31",
+            "key": "10/musifter/perl",
+            "rounds": 4,
+            "transport": [
+              "pipe"
+            ],
+            "windows": [
+              "launch",
+              "resident"
+            ]
+          }
+        ],
+        "controls": [],
+        "day": 10,
+        "expected_sha256": "91b3a1d2c9774f8842388628b8189a93a94a8c48feec2fe3f7ff62e97f8e6dc5",
+        "input_sha256": "a70ab2b19ba68d3888327792d5f441180c06bea31d1b8fbc53d9d62c8307eb06",
+        "order": "random permutation then reverse",
+        "resumed_admission": false,
+        "seed": 20261220,
+        "warmups": 2
+      },
+      "public_plan_sha256": "ae924e405caf80aee56dedc4b40334385a9ba2b594e446e35ff3ed6e8cec8d64"
+    },
     "e477e6b543b6be6828e337ab2baf41fb616bad3dd2b36bab58e791923e5c10d9": {
       "batch": "survey-v145",
       "collector": {
@@ -62474,6 +62571,48 @@
         "warmups": 2
       },
       "public_plan_sha256": "e7a33ef15f46e0b11ee17b625a7b141435442745d4072b920fd51e2165278842"
+    },
+    "eced87e7a335ba247375c47cb4e040d9b3f1c18d7603233a490f086c2586ad40": {
+      "batch": "survey-v309",
+      "collector": {
+        "answers": "64e97944531cbaa2f112c9e442a049d6d2dc8c5a8e69c0fa1bdd92cb6d045dfc",
+        "collector": "ded5b4c22df47361bef506e44b3815918b7885a4c07d82f2b0a913ab51a37c4e",
+        "meter": "74128d429f3d2ad932e32331e265f64d40bd8ec52c3113e3d7b03d78dca90cf7",
+        "python": "4d4c42c0ebf9bf42e9aa2c0e56843632347a1f1c22d4a9f680b4f87fb241d0e6",
+        "runner": "e8ec11e0d962adb98872eef3bd1d017e73fd1d35edee5e6cabfb024c2e7eee98"
+      },
+      "collector_provenance": "hash bound at admission",
+      "day": 10,
+      "public_plan": {
+        "adaptive_cost_basis": "historical launch and resident when available; otherwise measured admission cost",
+        "alternate_expected_sha256": "e8fb08a3d2797df184436daca00ed29d3f22364d46c29d419bfefa4878067594",
+        "alternate_input_sha256": "25682c9102f4f01d14a24725ee5fe88a536a28730f26f47a45a7e5305615c24d",
+        "batch": "survey-v309",
+        "cases": [
+          {
+            "admission_collector_sha256": "ded5b4c22df47361bef506e44b3815918b7885a4c07d82f2b0a913ab51a37c4e",
+            "identity": "198a5de7def902a4422b8f03c1a3f04286f5c5e55ee56f16a7e30c9eefbf0777",
+            "key": "10/razartuk/kotlin",
+            "rounds": 4,
+            "transport": [
+              "pipe"
+            ],
+            "windows": [
+              "launch",
+              "resident"
+            ]
+          }
+        ],
+        "controls": [],
+        "day": 10,
+        "expected_sha256": "91b3a1d2c9774f8842388628b8189a93a94a8c48feec2fe3f7ff62e97f8e6dc5",
+        "input_sha256": "a70ab2b19ba68d3888327792d5f441180c06bea31d1b8fbc53d9d62c8307eb06",
+        "order": "random permutation then reverse",
+        "resumed_admission": false,
+        "seed": 20261220,
+        "warmups": 2
+      },
+      "public_plan_sha256": "ec9c0c272d02fa8cfc947f03dab142e00719db4ddce98f6277dd19104039ad5c"
     },
     "edb988b51a97bf9522d05996e6a3831ea001211213adfaae9569ff22482aa0e7": {
       "batch": "survey-v269-odinrref264",
@@ -1288485,6 +1288624,156 @@
       "adapter_provenance": {
         "archived_records": [],
         "descriptions": [
+          "Use the original solver\u2019s already provided BFS-based exact-distance heuristic on all regions, in place of its size-dependent choice of Manhattan distance. Resolve equal A* priorities in favor of higher known path cost; skip stale entries by checking the recorded path cost. Preserve the posted state transitions and search algorithm."
+        ],
+        "kind": "performance adaptation"
+      },
+      "author": "hextree",
+      "day": 10,
+      "historical_variant_adaptation": "performance adaptation",
+      "key": "10/hextree/python",
+      "language": "Python",
+      "loc": 106,
+      "loc_provenance": "archived sources",
+      "measurements": {
+        "launch": {
+          "alternate_input_sha256": "25682c9102f4f01d14a24725ee5fe88a536a28730f26f47a45a7e5305615c24d",
+          "batch": "survey-v297",
+          "files_sha256": [
+            "10ad59f1911763c38c6b7e9ad2569c3e11f37fb96ec95d7ba6df00a3afd58de4",
+            "6dac29c79becdd2a5595e4a7a052357e8ebec1c77858de981765b3b66db2bf91"
+          ],
+          "identity": "d4a293871e567e2793fa15445cabf39f20b36d2bdd1c151408ea8bbd84f561ae",
+          "input_sha256": "a70ab2b19ba68d3888327792d5f441180c06bea31d1b8fbc53d9d62c8307eb06",
+          "median_ns": 19951413374.5,
+          "median_peak_rss_bytes": 137928704.0,
+          "output_sha256": [
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ],
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ],
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ],
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ]
+          ],
+          "peak_rss_bytes": [
+            138248192,
+            138166272,
+            137691136,
+            137609216
+          ],
+          "plan": "e4065e9c1c325a037dc09e5022db52f1d564211190be60165eb1a137e13cf91e",
+          "sample_seals": [
+            "78ad916b4d6e982bb8a77c8afe31b7c264f43995926437c00322490b437ea513",
+            "716020fe6a8e336062282bfe344b51bf2ef1be66c9c6dc51321276850ebdb155",
+            "ad8ae15b27d2248823fa9d3967833a51fcd471788fd28883a5c363a9f83d68c9",
+            "e451adedc539b357f0df1922f9e63275ad50af6e5bb5067a149eeebe44827c4f"
+          ],
+          "samples_ns": [
+            19966467458,
+            19970824917,
+            19933230917,
+            19936359291
+          ],
+          "transport": [
+            "pipe"
+          ],
+          "warmup_ns": [
+            20128814791,
+            19956188042
+          ]
+        },
+        "resident": {
+          "alternate_input_sha256": "25682c9102f4f01d14a24725ee5fe88a536a28730f26f47a45a7e5305615c24d",
+          "batch": "survey-v297",
+          "files_sha256": [
+            "10ad59f1911763c38c6b7e9ad2569c3e11f37fb96ec95d7ba6df00a3afd58de4",
+            "6dac29c79becdd2a5595e4a7a052357e8ebec1c77858de981765b3b66db2bf91"
+          ],
+          "identity": "d4a293871e567e2793fa15445cabf39f20b36d2bdd1c151408ea8bbd84f561ae",
+          "input_sha256": "a70ab2b19ba68d3888327792d5f441180c06bea31d1b8fbc53d9d62c8307eb06",
+          "median_ns": 19928637396.0,
+          "output_sha256": [
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ],
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ],
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ],
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ]
+          ],
+          "plan": "e4065e9c1c325a037dc09e5022db52f1d564211190be60165eb1a137e13cf91e",
+          "sample_seals": [
+            "7c4bc040a76fec16cd2804d3204c0197bb286f5fb17f4988925b92b470fae747",
+            "9f8d1ab978337986efb0af54eadc2eeae840837951e8d87de7412c4dd8e72ca7",
+            "4ce216f963c718fb12dc90577e04e430e106d37ad35476b878a1040af6ca3126",
+            "fce211b50089b6cdbb2cadc6d1344ebd7c20ee8d20aac4be5e42ebf37ca0f858"
+          ],
+          "samples_ns": [
+            19954057125,
+            20176793500,
+            19891840750,
+            19903217667
+          ],
+          "transport": [
+            "pipe"
+          ],
+          "warmup_ns": [
+            19941085083,
+            19897904834
+          ]
+        }
+      },
+      "provenance": "https://www.reddit.com/r/adventofcode/comments/1yhai5g/2026_day_10_solutions/19tx5itbrghnl/",
+      "retained_build_metrics": {
+        "binary": {
+          "files": [
+            {
+              "bytes": 7959,
+              "sha256": "afd5976859fb7365a6f9a6e2c83d21b49e9d0373b2b303946d9339f00b72288c"
+            }
+          ],
+          "id": "19tx5itbrghnl",
+          "key": "10/hextree/python",
+          "method": "rebuilt",
+          "target": "CPython",
+          "variant": 63
+        },
+        "compile": {
+          "id": "19tx5itbrghnl",
+          "key": "10/hextree/python",
+          "ns": 37034584,
+          "sha256": [
+            "afd5976859fb7365a6f9a6e2c83d21b49e9d0373b2b303946d9339f00b72288c"
+          ],
+          "steps": 1,
+          "target": "CPython",
+          "variant": 63
+        },
+        "provenance": "historical separate build for this submission variant",
+        "same_build_digest_for_size_and_compile": true
+      },
+      "source_files": [
+        {
+          "loc": 106,
+          "sha256": "a184d7b54a218fe7f5203732226d30ab415b7d5b111a8230160447ff9a1ae4de"
+        }
+      ]
+    },
+    {
+      "adapter_provenance": {
+        "archived_records": [],
+        "descriptions": [
           "stdin, restore entry point and normalize result labels"
         ],
         "kind": "recovered original adapter"
@@ -1292089,6 +1292378,171 @@
       "adapter_provenance": {
         "archived_records": [],
         "descriptions": [
+          "Preserve the submitted C++ individual-robot BFS, per-shelter distance tables and A-star state transitions. For simultaneous movements, use the maximum of the existing individual remaining distances instead of their average: every robot must travel at least its own distance, so the maximum remains an admissible stronger bound. Supply stdin and omit example runs and timing diagnostics."
+        ],
+        "kind": "performance adaptation"
+      },
+      "author": "mkinkela",
+      "day": 10,
+      "key": "10/mkinkela/c%2B%2B",
+      "language": "C++",
+      "loc": 275,
+      "loc_provenance": "archived sources",
+      "measurements": {
+        "launch": {
+          "alternate_input_sha256": "25682c9102f4f01d14a24725ee5fe88a536a28730f26f47a45a7e5305615c24d",
+          "artifacts": [
+            {
+              "bytes": 65768,
+              "sha256": "de5eebaacb6d568c772357e16fb5b228fda22a1ba991575bf30ad54800c810fc",
+              "target": "native"
+            }
+          ],
+          "batch": "survey-v308",
+          "binary_bytes": 65768,
+          "build_steps": [
+            {
+              "compiler_sha256": "ed6f5284033aa2aae6a58427c25ba3ab119947b40365627b24e5d51a4b70a1cd",
+              "ns": 1626951208,
+              "toolchain_files_sha256": []
+            }
+          ],
+          "compile_ns": 1626951208,
+          "compile_provenance": "preparation build; concurrent preparation may affect time",
+          "files_sha256": [
+            "6706d4129f94b0e65ad62b77950cdb2b943aa7c719a1fc30235c2e41e6947e6d",
+            "de5eebaacb6d568c772357e16fb5b228fda22a1ba991575bf30ad54800c810fc"
+          ],
+          "identity": "deac90e83882f9955b259ffe250ef161fa3ef79c7fa21cb1a114e68d65747abf",
+          "input_sha256": "a70ab2b19ba68d3888327792d5f441180c06bea31d1b8fbc53d9d62c8307eb06",
+          "median_ns": 182355250.0,
+          "median_peak_rss_bytes": 29638656.0,
+          "output_sha256": [
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ],
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ],
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ],
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ]
+          ],
+          "peak_rss_bytes": [
+            30523392,
+            29622272,
+            29638656,
+            29638656
+          ],
+          "plan": "88c9458fd1ba04fd68ff804203116d452d0520b4d71330e9ac6cca8ca3ba6597",
+          "sample_seals": [
+            "d3593605d3b0a87b49a54eafb5c91050e5b79cf702019dca9ede8a2278c399d8",
+            "a9d745de739bf52de25896ecb8269e6b515d67207f614b5b149c5804d8637cd6",
+            "ce6abb032d5186a344d2420dd7ff3bd0b70430601544dd05c585f0bf1cbf436b",
+            "89c4323def5827ea9ee1772ec04dd88060767ea4987cbaf8f9009c855f3a2613"
+          ],
+          "samples_ns": [
+            182533042,
+            182386833,
+            182292750,
+            182323667
+          ],
+          "transport": [
+            "pipe"
+          ],
+          "warmup_ns": [
+            181799958,
+            195454458
+          ]
+        },
+        "resident": {
+          "alternate_input_sha256": "25682c9102f4f01d14a24725ee5fe88a536a28730f26f47a45a7e5305615c24d",
+          "batch": "survey-v308",
+          "files_sha256": [
+            "6706d4129f94b0e65ad62b77950cdb2b943aa7c719a1fc30235c2e41e6947e6d",
+            "de5eebaacb6d568c772357e16fb5b228fda22a1ba991575bf30ad54800c810fc"
+          ],
+          "identity": "deac90e83882f9955b259ffe250ef161fa3ef79c7fa21cb1a114e68d65747abf",
+          "input_sha256": "a70ab2b19ba68d3888327792d5f441180c06bea31d1b8fbc53d9d62c8307eb06",
+          "median_ns": 180949646.0,
+          "output_sha256": [
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ],
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ],
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ],
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ]
+          ],
+          "plan": "88c9458fd1ba04fd68ff804203116d452d0520b4d71330e9ac6cca8ca3ba6597",
+          "sample_seals": [
+            "01452952019211e5550e28337fa46c157e2f09fd86f590f8cd9b9d89e3b2cdf2",
+            "1f17bf9b9c15989a3b8c0f9a11557e1df68c003c486877af0669973582212c0a",
+            "aafcb39f3e40cc7e6f6e649fd5df3fda594c144ca41aac95cfcaef40229c194f",
+            "0aadece9f966b85f5edf0b015281e6bb9ac1a3de2823fffef609587f81db115b"
+          ],
+          "samples_ns": [
+            179794084,
+            184497875,
+            178800291,
+            182105208
+          ],
+          "transport": [
+            "pipe"
+          ],
+          "warmup_ns": [
+            178863750,
+            178535875
+          ]
+        }
+      },
+      "provenance": "https://www.reddit.com/r/adventofcode/comments/1yhai5g/2026_day_10_solutions/19tx6pts3zdyd/",
+      "retained_build_metrics": {
+        "binary": {
+          "files": [
+            {
+              "bytes": 68344,
+              "sha256": "9918ef7aac31f5a8d5ce80a319bd42009f28a9aad5a47a43bacef5d0805c1661"
+            }
+          ],
+          "id": "19tx6pts3zdyd",
+          "key": "10/mkinkela/c%2B%2B",
+          "method": "rebuilt",
+          "variant": 66
+        },
+        "compile": {
+          "id": "19tx6pts3zdyd",
+          "key": "10/mkinkela/c%2B%2B",
+          "ns": 920186375,
+          "sha256": [
+            "9918ef7aac31f5a8d5ce80a319bd42009f28a9aad5a47a43bacef5d0805c1661"
+          ],
+          "steps": 1,
+          "target": "native",
+          "variant": 66
+        },
+        "provenance": "historical separate build for this submission variant",
+        "same_build_digest_for_size_and_compile": true
+      },
+      "source_files": [
+        {
+          "loc": 275,
+          "sha256": "97cbfd9fbadca04ec49b5857fe69a78cf0c0cca9f040b9031be17961a3df80c6"
+        }
+      ]
+    },
+    {
+      "adapter_provenance": {
+        "archived_records": [],
+        "descriptions": [
           "Use the archived authored solver and its existing input/output adapter. On equal estimated A* total cost, prefer larger accumulated path cost. This general priority-queue tie-break preserves the objective and original heuristic; label as a performance adaptation."
         ],
         "kind": "performance adaptation"
@@ -1292646,6 +1293100,229 @@
         {
           "loc": 132,
           "sha256": "59b5f054377d722b9d598b0d614ef267757a2066a8de31ea844f0fa53af5d9ed"
+        }
+      ]
+    },
+    {
+      "adapter_provenance": {
+        "archived_records": [],
+        "descriptions": [
+          "Preserve the authored BFS and A-star search with the genuine Array::Heap module; use the module\u2019s comparator variant to break equal A-star estimates in favor of larger path cost. Record discovered distances on enqueue rather than dequeue to avoid duplicate frontier items, and skip outdated path costs. Correct the zero-distance shelter test to use definedness."
+        ],
+        "kind": "performance adaptation"
+      },
+      "author": "musifter",
+      "day": 10,
+      "key": "10/musifter/perl",
+      "language": "Perl",
+      "loc": 68,
+      "loc_provenance": "archived sources",
+      "measurements": {
+        "launch": {
+          "alternate_input_sha256": "25682c9102f4f01d14a24725ee5fe88a536a28730f26f47a45a7e5305615c24d",
+          "batch": "survey-v297",
+          "files_sha256": [
+            "07b54a33b03c94d5cf8bc313684f0c3eaeeba7b2e4f7ab9f1635f5d31552fc22",
+            "0b87fdf5683c547f0c19b8896d66d81aa5438508e6393ae755a3eb6e80d4ee63",
+            "0fed8fb676ada149c7cb2b49f2cecc63eac74f1b697bdf52dad65fc5f4df9c9b",
+            "14e305317404453deeff6d1ed0c9c8ec2cfc6b57e16250a49d99d57ac5733016",
+            "1504679ffd8607716df97cd803833d787e55ae62c3f0cc32572a6c34ce0cc947",
+            "157f88a427e6b6874b383bb30115ad23e9b146d9c939fc59b10489598f84bf72",
+            "1ec8dbb8774286383f79d2fd2c8202d5b436358aa02ba155eedd6949ae76a680",
+            "21ec308bdd4faee293917f9c26c4a58b9ce81b466593312666686b809a7af8e8",
+            "2358ceba9e8d3212d0d9c76c86661714cebd0d2588920f44a2eead2a6cbddb3d",
+            "31d3cf6c4302e87697cf8e51a305c9f87d8a88cd5c6ee7b9967df6b6fece5a75",
+            "359cc6796835da771f62e8969569525843d9c74c880feeb974462e341e126f32",
+            "3c1d50f331b99115710665d20a571f1085ca5ebc5a90d04109f6a7daae27b01b",
+            "3ce3981c7853f89c15b1c084519989b568afdddc3f65f032c103de641c2874d3",
+            "3d66106f93a6aad3d0c1a307f0d46d4ed341af45eccbb5e636ca4813d3cfd1b1",
+            "3f849c3d0025cc6b517747c175c8d3c47e6286c6192bfaa9e18363bb62ef54e8",
+            "4093bc9f03636da9112dd0f73c8f7802bd7e53e7420e3ce19ecb38a4f7ce9806",
+            "4816e3d209327aecd11540bf62422a54b6998f07ce08d59d5bfa4aa582557acd",
+            "50e19c78c5670853d64e09fba82e0dcadbbc3d595ca607b07c49491053008a65",
+            "526a33509d1671fa4d1cf2396f5ac7e9be9f2fcf4c1d91a09577d2842fa39ba9",
+            "5279d2240c389ce2cf1e1c2b9e316ca20fe2c385cc316f714cd854b54610e33d",
+            "5aaef705ba3a23d81fb5c2e4c0f762787199df33a20a9a9383f66639c6017daa",
+            "6466f9721f160cdf3f2a9ca18df125b232c4da815e142d5c5143bde0fca84cc7",
+            "6a049f619ddad68f377a4634c697d39f56e3b64e9c2864eec982d70ec60b866a",
+            "6cecf5bbef4126b7e46f42e7e9791cbb2b95b20156702dcdc00d4bf6b7f3870c",
+            "6d96c7213f87203014e8e6ec43eb6c8069707f4399ccb2ceb59dd0a30aa52772",
+            "7050c0c64b640e8a7dd08044fcdb49d9eef0ec78de72a78468a64f8a122ee85e",
+            "7f897ef0b281985e4c24be76fe255d8fea50c516d23181cb704a7cb9722294b2",
+            "8272ae4df5db617aab9a6ffc2e9e721ee19e55054780e060031c9595456ee025",
+            "8756fa21df53b74c934eb5d85c368ccc3874caca4126a10460de4605fa508eb9",
+            "89d31e02ed2bfbceb2a8ab9b61b4b456748965c307d1475ed00db2218bbc298d",
+            "8fbf35e6b045a79f5f4ba24be74425ed1135148435e8d1b0f018287a79211f1b",
+            "94085ddfd60e6438cc4a2a77f1840cb034edac73dabd5be64c5dca562b9ee278",
+            "9e27dce41f9f4d488ac63ebd99886802c198c87f52590919b61d6d3085ed3450",
+            "a38cf5dec7d9f7d4923dc9232e8d47df28e586eccb0c3fd5e9b2f76500abe7e8",
+            "aaf32a0b117a7271aadd190c7e8af66c07a2903cfc330b56d31c5876d84835d5",
+            "abf0d54102d3fdc2db810e64983ec33b0e25dd8decfcfa91d1afd374c5b333ce",
+            "b06a0c5635860cfebabbc4285d6c27b091bef80f50113e1067e232474c8f01b5",
+            "b154c0a89b9dab14869243747cd5128329f68718fb64476faeee115d7c5ee7ff",
+            "b6ec1a644f2046f5e43fce10c560653d5905aaa3d11ab4e08b7dc88bc0962dee",
+            "c2d56d9aa03286ed15097d1a483d85c574dae1102fa66ed13c44f16f6c3b8c40",
+            "d48c6550fd4b1bf9461be70a4d20e5548b90770dc5fe70d940be8873d2a576e6",
+            "d690cf17e60aa53a54e575d4ad1e0c1a56b4fba4f190bfc17ea3af375057604b",
+            "e02d5690f7ebe7205c5bcd194aea5e51842e38b67f9398fd9cd6fa5376a59cb6",
+            "e229f65fb97a7d65dc23b1488666f056cdf0afbe4af91153720fc19009270d1f",
+            "e2acd04387bdaf9df81a9e746055774a61deb630c215ac970944eb25d04bbd2f",
+            "e4d212bd0fcebd48510ac8d267c0026c27aa4e7b7d96c3f3b015837ac1a627bb",
+            "e5967336ab99b535b9e0f957f8d6bf50f694e23a3b798c21408f4fb4e13fd7de",
+            "e938c4815096cf5afecd44fdb6f3adf5a3df62905e262df7ff95f55a03bcd99b",
+            "ee12dcd9f1f961460a5ff9f8dbe9ae75e1548c4cd5a9aaf0feda05d98f8aaa37",
+            "f373ff41809bcf7e37f30c445b5bc5e359a06873706f1595dde4320cc2009f7a",
+            "f3fd29bca9daf5e5f5c451d0b1348b6056eec92ef5021bf01335b3ece3fb60da",
+            "fd21aceaf96967b5c0088578777a3c33b281791ad1a1b912875f21ba3d70c11e",
+            "fe8ef44722628d7cb97671958d4e5073bec3c7f2ebe1d901db3d45945c018933"
+          ],
+          "identity": "5f276c9709d2d629294c182781a916cc806167bb70d6e0baade50448f0ed2a31",
+          "input_sha256": "a70ab2b19ba68d3888327792d5f441180c06bea31d1b8fbc53d9d62c8307eb06",
+          "median_ns": 3334030917.0,
+          "median_peak_rss_bytes": 93642752.0,
+          "output_sha256": [
+            [
+              "c91a233ead52b95709b4e6dab415f156f9d1e794c035f0e064f1cff9330b93e5"
+            ],
+            [
+              "c91a233ead52b95709b4e6dab415f156f9d1e794c035f0e064f1cff9330b93e5"
+            ],
+            [
+              "c91a233ead52b95709b4e6dab415f156f9d1e794c035f0e064f1cff9330b93e5"
+            ],
+            [
+              "c91a233ead52b95709b4e6dab415f156f9d1e794c035f0e064f1cff9330b93e5"
+            ]
+          ],
+          "peak_rss_bytes": [
+            93716480,
+            93634560,
+            93650944,
+            93585408
+          ],
+          "plan": "e4065e9c1c325a037dc09e5022db52f1d564211190be60165eb1a137e13cf91e",
+          "sample_seals": [
+            "9cfb7675634ea7373586fee1c3ca8b39000ec8da0348768aefa1f08fcf842632",
+            "bc769b24c05873dd6101e6f1e308868cb1ceaff04b485b9e088b29aed3d1d1ac",
+            "59ab77b317d3812f0a9b54b74d07579ca512f5c1f77770331869fd4128bc850e",
+            "d41355bc33371833d7d606314d38dd1d4d0a400821855d6ca0e6f911b22b9edb"
+          ],
+          "samples_ns": [
+            3380506875,
+            3329059959,
+            3327867208,
+            3339001875
+          ],
+          "transport": [
+            "pipe"
+          ],
+          "warmup_ns": [
+            3365849375,
+            3334949000
+          ]
+        },
+        "resident": {
+          "alternate_input_sha256": "25682c9102f4f01d14a24725ee5fe88a536a28730f26f47a45a7e5305615c24d",
+          "batch": "survey-v297",
+          "files_sha256": [
+            "07b54a33b03c94d5cf8bc313684f0c3eaeeba7b2e4f7ab9f1635f5d31552fc22",
+            "0b87fdf5683c547f0c19b8896d66d81aa5438508e6393ae755a3eb6e80d4ee63",
+            "0fed8fb676ada149c7cb2b49f2cecc63eac74f1b697bdf52dad65fc5f4df9c9b",
+            "14e305317404453deeff6d1ed0c9c8ec2cfc6b57e16250a49d99d57ac5733016",
+            "1504679ffd8607716df97cd803833d787e55ae62c3f0cc32572a6c34ce0cc947",
+            "157f88a427e6b6874b383bb30115ad23e9b146d9c939fc59b10489598f84bf72",
+            "1ec8dbb8774286383f79d2fd2c8202d5b436358aa02ba155eedd6949ae76a680",
+            "21ec308bdd4faee293917f9c26c4a58b9ce81b466593312666686b809a7af8e8",
+            "2358ceba9e8d3212d0d9c76c86661714cebd0d2588920f44a2eead2a6cbddb3d",
+            "31d3cf6c4302e87697cf8e51a305c9f87d8a88cd5c6ee7b9967df6b6fece5a75",
+            "359cc6796835da771f62e8969569525843d9c74c880feeb974462e341e126f32",
+            "3c1d50f331b99115710665d20a571f1085ca5ebc5a90d04109f6a7daae27b01b",
+            "3ce3981c7853f89c15b1c084519989b568afdddc3f65f032c103de641c2874d3",
+            "3d66106f93a6aad3d0c1a307f0d46d4ed341af45eccbb5e636ca4813d3cfd1b1",
+            "3f849c3d0025cc6b517747c175c8d3c47e6286c6192bfaa9e18363bb62ef54e8",
+            "4093bc9f03636da9112dd0f73c8f7802bd7e53e7420e3ce19ecb38a4f7ce9806",
+            "4816e3d209327aecd11540bf62422a54b6998f07ce08d59d5bfa4aa582557acd",
+            "50e19c78c5670853d64e09fba82e0dcadbbc3d595ca607b07c49491053008a65",
+            "526a33509d1671fa4d1cf2396f5ac7e9be9f2fcf4c1d91a09577d2842fa39ba9",
+            "5279d2240c389ce2cf1e1c2b9e316ca20fe2c385cc316f714cd854b54610e33d",
+            "5aaef705ba3a23d81fb5c2e4c0f762787199df33a20a9a9383f66639c6017daa",
+            "6466f9721f160cdf3f2a9ca18df125b232c4da815e142d5c5143bde0fca84cc7",
+            "6a049f619ddad68f377a4634c697d39f56e3b64e9c2864eec982d70ec60b866a",
+            "6cecf5bbef4126b7e46f42e7e9791cbb2b95b20156702dcdc00d4bf6b7f3870c",
+            "6d96c7213f87203014e8e6ec43eb6c8069707f4399ccb2ceb59dd0a30aa52772",
+            "7050c0c64b640e8a7dd08044fcdb49d9eef0ec78de72a78468a64f8a122ee85e",
+            "7f897ef0b281985e4c24be76fe255d8fea50c516d23181cb704a7cb9722294b2",
+            "8272ae4df5db617aab9a6ffc2e9e721ee19e55054780e060031c9595456ee025",
+            "8756fa21df53b74c934eb5d85c368ccc3874caca4126a10460de4605fa508eb9",
+            "89d31e02ed2bfbceb2a8ab9b61b4b456748965c307d1475ed00db2218bbc298d",
+            "8fbf35e6b045a79f5f4ba24be74425ed1135148435e8d1b0f018287a79211f1b",
+            "94085ddfd60e6438cc4a2a77f1840cb034edac73dabd5be64c5dca562b9ee278",
+            "9e27dce41f9f4d488ac63ebd99886802c198c87f52590919b61d6d3085ed3450",
+            "a38cf5dec7d9f7d4923dc9232e8d47df28e586eccb0c3fd5e9b2f76500abe7e8",
+            "aaf32a0b117a7271aadd190c7e8af66c07a2903cfc330b56d31c5876d84835d5",
+            "abf0d54102d3fdc2db810e64983ec33b0e25dd8decfcfa91d1afd374c5b333ce",
+            "b06a0c5635860cfebabbc4285d6c27b091bef80f50113e1067e232474c8f01b5",
+            "b154c0a89b9dab14869243747cd5128329f68718fb64476faeee115d7c5ee7ff",
+            "b6ec1a644f2046f5e43fce10c560653d5905aaa3d11ab4e08b7dc88bc0962dee",
+            "c2d56d9aa03286ed15097d1a483d85c574dae1102fa66ed13c44f16f6c3b8c40",
+            "d48c6550fd4b1bf9461be70a4d20e5548b90770dc5fe70d940be8873d2a576e6",
+            "d690cf17e60aa53a54e575d4ad1e0c1a56b4fba4f190bfc17ea3af375057604b",
+            "e02d5690f7ebe7205c5bcd194aea5e51842e38b67f9398fd9cd6fa5376a59cb6",
+            "e229f65fb97a7d65dc23b1488666f056cdf0afbe4af91153720fc19009270d1f",
+            "e2acd04387bdaf9df81a9e746055774a61deb630c215ac970944eb25d04bbd2f",
+            "e4d212bd0fcebd48510ac8d267c0026c27aa4e7b7d96c3f3b015837ac1a627bb",
+            "e5967336ab99b535b9e0f957f8d6bf50f694e23a3b798c21408f4fb4e13fd7de",
+            "e938c4815096cf5afecd44fdb6f3adf5a3df62905e262df7ff95f55a03bcd99b",
+            "ee12dcd9f1f961460a5ff9f8dbe9ae75e1548c4cd5a9aaf0feda05d98f8aaa37",
+            "f373ff41809bcf7e37f30c445b5bc5e359a06873706f1595dde4320cc2009f7a",
+            "f3fd29bca9daf5e5f5c451d0b1348b6056eec92ef5021bf01335b3ece3fb60da",
+            "fd21aceaf96967b5c0088578777a3c33b281791ad1a1b912875f21ba3d70c11e",
+            "fe8ef44722628d7cb97671958d4e5073bec3c7f2ebe1d901db3d45945c018933"
+          ],
+          "identity": "5f276c9709d2d629294c182781a916cc806167bb70d6e0baade50448f0ed2a31",
+          "input_sha256": "a70ab2b19ba68d3888327792d5f441180c06bea31d1b8fbc53d9d62c8307eb06",
+          "median_ns": 3322592521.0,
+          "output_sha256": [
+            [
+              "c91a233ead52b95709b4e6dab415f156f9d1e794c035f0e064f1cff9330b93e5"
+            ],
+            [
+              "c91a233ead52b95709b4e6dab415f156f9d1e794c035f0e064f1cff9330b93e5"
+            ],
+            [
+              "c91a233ead52b95709b4e6dab415f156f9d1e794c035f0e064f1cff9330b93e5"
+            ],
+            [
+              "c91a233ead52b95709b4e6dab415f156f9d1e794c035f0e064f1cff9330b93e5"
+            ]
+          ],
+          "plan": "e4065e9c1c325a037dc09e5022db52f1d564211190be60165eb1a137e13cf91e",
+          "sample_seals": [
+            "c9c3a6aaeb9bd6f8c890ffe65101efb20232afb3f1c6e4a8a0b6519814656e9f",
+            "91cb16a4eaf996f51aa4aaa9afa23edf2e40afff0e49460dc71d96b2a389d1aa",
+            "829ccbe7fdcbbf0c865f13107f454cb7af477e0a9133ad287ee3129ac7bb98c7",
+            "cea5f78edcba4335349f4ff7af380770d5cdfe010393d9d056ed50913feaf6e9"
+          ],
+          "samples_ns": [
+            3314319458,
+            3320530167,
+            3324654875,
+            3336510375
+          ],
+          "transport": [
+            "pipe"
+          ],
+          "warmup_ns": [
+            3313574375,
+            3323021334
+          ]
+        }
+      },
+      "provenance": "https://www.reddit.com/r/adventofcode/comments/1yhai5g/2026_day_10_solutions/19twla6l7prvn/",
+      "source_files": [
+        {
+          "loc": 68,
+          "sha256": "d9f61b580fc7d2ee5e5c9c6af4d5916ef5dc9be893c59c6ccab4ea9c0da22b95"
         }
       ]
     },
@@ -1295158,6 +1295835,172 @@
         {
           "loc": 71,
           "sha256": "8311200fdc40450d53b55d11005828fe8fac08572211bfcfac06a11965a36322"
+        }
+      ]
+    },
+    {
+      "adapter_provenance": {
+        "archived_records": [],
+        "descriptions": [
+          "Restore the previously documented missing static unit-cost LPAGrid and coordinate utilities using a general BFS distance grid, equivalent for the fixed-wall inputs. Preserve the submitted region and A-star logic. Store immutable priorities in the queue and discard stale entries so later distance-map changes cannot invalidate heap ordering. Remove JMH harness and supply stdin."
+        ],
+        "kind": "logic repair and performance adaptation"
+      },
+      "author": "RazarTuk",
+      "day": 10,
+      "historical_variant_adaptation": "helper reconstruction",
+      "key": "10/razartuk/kotlin",
+      "language": "Kotlin",
+      "loc": 88,
+      "loc_provenance": "archived sources",
+      "measurements": {
+        "launch": {
+          "alternate_input_sha256": "25682c9102f4f01d14a24725ee5fe88a536a28730f26f47a45a7e5305615c24d",
+          "artifacts": [
+            {
+              "bytes": 5962207,
+              "sha256": "c4491d372d22bd9af47eac0e450ea032f2fe90ba175c5fd0232501e6f14d69cf",
+              "target": "JVM"
+            }
+          ],
+          "batch": "survey-v309",
+          "binary_bytes": 5962207,
+          "build_steps": [
+            {
+              "compiler_sha256": "6f9279cc2d2d759820a0ea7fcbcd8291e7ea198bc9b456f801d1f6d3e352f05b",
+              "ns": 3785763584,
+              "toolchain_files_sha256": []
+            }
+          ],
+          "compile_ns": 3785763584,
+          "compile_provenance": "preparation build; concurrent preparation may affect time",
+          "files_sha256": [
+            "2e4f2c2b81b21de58c7c0535f9a253b2d5991a3adceffbb23a222c9556a62192",
+            "af554c0c095a9cf660daa4187873c9c70b5544daf1e4bc28c2fd9582634bd24d",
+            "c4491d372d22bd9af47eac0e450ea032f2fe90ba175c5fd0232501e6f14d69cf"
+          ],
+          "identity": "198a5de7def902a4422b8f03c1a3f04286f5c5e55ee56f16a7e30c9eefbf0777",
+          "input_sha256": "a70ab2b19ba68d3888327792d5f441180c06bea31d1b8fbc53d9d62c8307eb06",
+          "median_ns": 624688646.0,
+          "median_peak_rss_bytes": 191512576.0,
+          "output_sha256": [
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ],
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ],
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ],
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ]
+          ],
+          "peak_rss_bytes": [
+            193052672,
+            189956096,
+            191856640,
+            191168512
+          ],
+          "plan": "eced87e7a335ba247375c47cb4e040d9b3f1c18d7603233a490f086c2586ad40",
+          "sample_seals": [
+            "ec185cf5e2918f1bb45b014662223366c2f345865176e1766525057914bb4292",
+            "eaa84b1592e7d08c1f66be09f6ac5e69a9c0f8b56e69204be26e172a1f3f9bef",
+            "7a79a63f6dcfb1323633073b70fd4f3819a067aa79a32acb38755f624cad7a21",
+            "8ee591fe6970834607a7373a4e6b41e3876fb6875e60b929ece46c9dfa38067e"
+          ],
+          "samples_ns": [
+            606212500,
+            633198959,
+            653193167,
+            616178333
+          ],
+          "transport": [
+            "pipe"
+          ],
+          "warmup_ns": [
+            614151750,
+            630161709
+          ]
+        },
+        "resident": {
+          "alternate_input_sha256": "25682c9102f4f01d14a24725ee5fe88a536a28730f26f47a45a7e5305615c24d",
+          "batch": "survey-v309",
+          "files_sha256": [
+            "2e4f2c2b81b21de58c7c0535f9a253b2d5991a3adceffbb23a222c9556a62192",
+            "af554c0c095a9cf660daa4187873c9c70b5544daf1e4bc28c2fd9582634bd24d",
+            "c4491d372d22bd9af47eac0e450ea032f2fe90ba175c5fd0232501e6f14d69cf"
+          ],
+          "identity": "198a5de7def902a4422b8f03c1a3f04286f5c5e55ee56f16a7e30c9eefbf0777",
+          "input_sha256": "a70ab2b19ba68d3888327792d5f441180c06bea31d1b8fbc53d9d62c8307eb06",
+          "median_ns": 596757916.5,
+          "output_sha256": [
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ],
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ],
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ],
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ]
+          ],
+          "plan": "eced87e7a335ba247375c47cb4e040d9b3f1c18d7603233a490f086c2586ad40",
+          "sample_seals": [
+            "37463abbea13ff18fdd045ff80f7dab7d8992e895a9347934205dcdcb7e7118a",
+            "a089b430410ba7dd61e3bfa76c5a926d390845fb40c5ac6d6aa4856408fe0e55",
+            "b9a9b414551d37da6bfcc0895c5948ab0fa032de661be98ba8ed5f86ac9ba49d",
+            "ff8c6b801c063252960b7d799c2fc36cad8729ad693bfb5144eaffb99e6a1825"
+          ],
+          "samples_ns": [
+            608499666,
+            545280417,
+            588564583,
+            604951250
+          ],
+          "transport": [
+            "pipe"
+          ],
+          "warmup_ns": [
+            607273208,
+            589673792
+          ]
+        }
+      },
+      "provenance": "https://www.reddit.com/r/adventofcode/comments/1yhai5g/2026_day_10_solutions/19tx6hxx3dois/",
+      "retained_build_metrics": {
+        "binary": {
+          "files": [
+            {
+              "bytes": 5963060,
+              "sha256": "426433123576556924dc3e2c58e32384f19e85aee0392f44e46c6713425f0bda"
+            }
+          ],
+          "id": "19tx6hxx3dois",
+          "key": "10/razartuk/kotlin",
+          "method": "archived",
+          "target": "JVM",
+          "variant": 65
+        },
+        "compile": {
+          "id": "19tx6hxx3dois",
+          "key": "10/razartuk/kotlin",
+          "ns": 3705923916,
+          "steps": 1,
+          "target": "JVM",
+          "variant": 65
+        },
+        "provenance": "historical separate build for this submission variant",
+        "same_build_digest_for_size_and_compile": false
+      },
+      "source_files": [
+        {
+          "loc": 88,
+          "sha256": "d5815195aef4d0e67869555611f7b74303ed5e263edb0033fe8b2285c12359c4"
         }
       ]
     },
@@ -1366718,6 +1367561,13 @@
       ]
     },
     {
+      "key": "10/hextree/python",
+      "loc": 106,
+      "source_sha256": [
+        "a184d7b54a218fe7f5203732226d30ab415b7d5b111a8230160447ff9a1ae4de"
+      ]
+    },
+    {
       "key": "10/hrunt/python",
       "loc": 67,
       "source_sha256": [
@@ -1366858,6 +1367708,13 @@
       ]
     },
     {
+      "key": "10/mkinkela/c%2B%2B",
+      "loc": 275,
+      "source_sha256": [
+        "97cbfd9fbadca04ec49b5857fe69a78cf0c0cca9f040b9031be17961a3df80c6"
+      ]
+    },
+    {
       "key": "10/morgoth1145/python",
       "loc": 79,
       "source_sha256": [
@@ -1366876,6 +1367733,13 @@
       "loc": 132,
       "source_sha256": [
         "59b5f054377d722b9d598b0d614ef267757a2066a8de31ea844f0fa53af5d9ed"
+      ]
+    },
+    {
+      "key": "10/musifter/perl",
+      "loc": 68,
+      "source_sha256": [
+        "d9f61b580fc7d2ee5e5c9c6af4d5916ef5dc9be893c59c6ccab4ea9c0da22b95"
       ]
     },
     {
@@ -1366970,6 +1367834,13 @@
       "loc": 71,
       "source_sha256": [
         "8311200fdc40450d53b55d11005828fe8fac08572211bfcfac06a11965a36322"
+      ]
+    },
+    {
+      "key": "10/razartuk/kotlin",
+      "loc": 88,
+      "source_sha256": [
+        "d5815195aef4d0e67869555611f7b74303ed5e263edb0033fe8b2285c12359c4"
       ]
     },
     {

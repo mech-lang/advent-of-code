@@ -95,8 +95,8 @@ const metrics={
   memory:{title:'Peak memory',axis:'Peak RSS / lowest RSS',base:'lowest peak RSS',better:'Less memory',unit:'RSS'}
 };
 const timings={
-  launch:{title:'Launch to exit',base:'fastest adjusted launch',description:'Process start through exit, including all input and output.'},
-  resident:{title:'Resident execution',base:'fastest resident time',description:'Ready process, from input delivery to complete answers.'}
+  launch:{title:'Launch to exit',base:'fastest adjusted launch'},
+  resident:{title:'Resident execution',base:'fastest resident time'}
 };
 // Preserve a submission threshold above 12 across visits to a daily plot.
 let requestedMinimum=1;
@@ -166,7 +166,6 @@ function makeModel(){
   const byKey=new Map(selectedDays.map(r=>[r.key,r]));
   const timing={...timings[window]};
   if(window==='launch'&&series!=='adjusted')timing.base='lowest raw launch median';
-  if(window==='resident'&&paired)timing.description='After the readiness byte, through the final stdout read.';
   const axis=k=>({...metrics[k],...(k==='speed'?timing:{})});
   return {scope,daily,fastest,coverageRows,all,ungrouped,active,rows,ranks,omitted,summaries,selectedDays,counts:countsByLanguage(active),byKey,flagged,golf,
     speed,builds,compile,binary,target,window,timing,series,paired,current,retimed,dataset,population,canRelease,canPair,canAdjust,x:axis(x),y:axis(y),available:measured.filter(days).length,total:(retimed?source.filter(r=>r.eligible):base).filter(days).length};
@@ -324,6 +323,7 @@ function draw(keep=false,animate=true){
   clearHover();scatterState=null;
   const wrap=$('chart-wrap'),prev=wrap.scrollTop;
   wrap.replaceChildren();$('empty').hidden=true;$('caption').replaceChildren();
+  $('subtitle').textContent='';
   const view=state.view;
   $('density-legend').hidden=view!=='scatter'||$('show-density').value==='off'||!model.rows.length;
   if(view==='scatter') renderScatter(animate?previous:null);
@@ -331,11 +331,12 @@ function draw(keep=false,animate=true){
   else if(boxView()) renderRanks(view);
   else if(view==='pie') renderPie();
   else renderRanks('histogram');
-  if(model.fastest)$('subtitle').textContent='Fastest '+model.timing.title.toLowerCase()+' per language/day · '+$('subtitle').textContent;
-  if(model.golf!=='all'){
-    const subset=model.golf==='only'?'Golfed only':'No golf';
-    $('subtitle').textContent=subset+' · '+$('subtitle').textContent;
-  }
+  const subtitle=$('subtitle');
+  const qualifiers=[];
+  if(model.golf!=='all')qualifiers.push(model.golf==='only'?'Golfed only':'No golf');
+  if(model.fastest)qualifiers.push('Fastest '+model.timing.title.toLowerCase()+' per language/day');
+  if(subtitle.textContent)qualifiers.push(subtitle.textContent);
+  subtitle.textContent=qualifiers.join(' · ');
   if(!model.rows.length) empty(!state.days.size?'Select a day to begin.':model.window!=='launch'&&model.available===0?'No '+model.timing.title.toLowerCase()+' measurements for the selected days. Try a different day or timing.':'No matching submissions. Adjust the filters or reset all.');
   if(prev)wrap.scrollTop=keep?prev:0;
 }

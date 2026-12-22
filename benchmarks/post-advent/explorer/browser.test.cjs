@@ -29,9 +29,11 @@ test('metric distributions expose all points and preserve grouping, medians and 
     await page.click('[data-view="'+metric+'"]');
     for(const aggregation of ['day','submission']){
       await page.selectOption('#aggregation',aggregation);
+      assert.equal(await page.isVisible('#subtitle'),false);
       const before=await labels();
       assert.ok(before.length>1);
       await page.selectOption('#distribution','points');
+      assert.equal(await page.isVisible('#subtitle'),false);
       assert.deepEqual(await labels(),before);
       await numbered(page,'.rank-row');
       assert.equal(await page.locator('#outliers').isVisible(),false);
@@ -224,9 +226,15 @@ test("interactive Advent report", async t => {
   assert.equal(await page.evaluate(()=>rankingRenderStats.get('launch').stats.rows.find(r=>r.lang==='Mech').distance),0);
   await page.selectOption('#ranking-reference','');
   await page.selectOption('#ranking-statistic','best');
-  assert.match(await page.innerText('#subtitle'),/best daily values/);
+  assert.equal(await page.isVisible('#subtitle'),false);
+  assert.ok(await page.evaluate(()=>model.ranks.every(metric=>metric.entries.every(entry=>{
+    const days=[...group(entry.rows,'day').values()];
+    return entry.value===median(days.map(day=>Math.min(...day.map(r=>r[metric.field]))));
+  }))));
   await page.selectOption('#ranking-statistic','median');
+  assert.equal(await page.isVisible('#subtitle'),false);
   await page.click('[data-view="scatter"]');
+  assert.ok(await page.isVisible('#subtitle'));
   await settled(page);
   assert.equal(await page.locator('.mark').count(),originalCount);
 
@@ -723,7 +731,9 @@ test("Code golf switches populations across views, deep links, days and CSV", as
     const keys=await page.evaluate(()=>model.rows.map(r=>r.key).sort());
     assert.deepEqual(keys,group.map(r=>r.key).sort(),view);
     assert.equal(await page.innerText("#summary b:last-child"),String(new Set(group.map(r=>r.day)).size));
-    assert.match(await page.innerText("#subtitle"),/^Golfed only · /);
+    const subtitle=await page.innerText('#subtitle');
+    if(['scatter','histogram','pie'].includes(view))assert.match(subtitle,/^Golfed only · /);
+    else assert.equal(subtitle,'Golfed only');
     assert.equal(await page.innerText("#golf-count"),String(group.length),view);
     assert.doesNotMatch(await page.innerHTML("#chart-wrap"),/NaN|Infinity/);
   }

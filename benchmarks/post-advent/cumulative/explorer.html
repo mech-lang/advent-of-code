@@ -314,6 +314,7 @@ aside h2{font-size:13px}
 .title{flex-wrap:wrap;gap:5px 12px}
 .title h2{font-size:clamp(26px,2.05vw,32px);letter-spacing:-.035em;line-height:1.18;text-wrap:balance}
 .title .chart-actions{margin-left:auto}
+#subtitle:empty{display:none}
 #subtitle{flex-basis:100%;font-size:13px;color:var(--muted);text-wrap:pretty}
 #enlarge{padding:7px; color:var(--muted)}
 .toolbar{flex-wrap:wrap; gap:9px 16px; padding:14px 0 11px; font-size:12px; color:var(--muted)}
@@ -732,7 +733,7 @@ span.row-number{font-size:11px;margin-right:0}
 </head>
 <body>
 <header>
-  <div class="brand">MECH <span>/</span> <b>Benchmarks</b><small id="build-id" hidden>ve60f5043</small></div>
+  <div class="brand">MECH <span>/</span> <b>Benchmarks</b><small id="build-id" hidden>v72d16c00</small></div>
   <nav><button id="help">Method</button><button id="export" class="bordered"><svg viewBox="0 0 20 20"><path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/></svg>Export CSV</button></nav>
 </header>
 <main>
@@ -1802,8 +1803,8 @@ const metrics={
   memory:{title:'Peak memory',axis:'Peak RSS / lowest RSS',base:'lowest peak RSS',better:'Less memory',unit:'RSS'}
 };
 const timings={
-  launch:{title:'Launch to exit',base:'fastest adjusted launch',description:'Process start through exit, including all input and output.'},
-  resident:{title:'Resident execution',base:'fastest resident time',description:'Ready process, from input delivery to complete answers.'}
+  launch:{title:'Launch to exit',base:'fastest adjusted launch'},
+  resident:{title:'Resident execution',base:'fastest resident time'}
 };
 // Preserve a submission threshold above 12 across visits to a daily plot.
 let requestedMinimum=1;
@@ -1873,7 +1874,6 @@ function makeModel(){
   const byKey=new Map(selectedDays.map(r=>[r.key,r]));
   const timing={...timings[window]};
   if(window==='launch'&&series!=='adjusted')timing.base='lowest raw launch median';
-  if(window==='resident'&&paired)timing.description='After the readiness byte, through the final stdout read.';
   const axis=k=>({...metrics[k],...(k==='speed'?timing:{})});
   return {scope,daily,fastest,coverageRows,all,ungrouped,active,rows,ranks,omitted,summaries,selectedDays,counts:countsByLanguage(active),byKey,flagged,golf,
     speed,builds,compile,binary,target,window,timing,series,paired,current,retimed,dataset,population,canRelease,canPair,canAdjust,x:axis(x),y:axis(y),available:measured.filter(days).length,total:(retimed?source.filter(r=>r.eligible):base).filter(days).length};
@@ -2031,6 +2031,7 @@ function draw(keep=false,animate=true){
   clearHover();scatterState=null;
   const wrap=$('chart-wrap'),prev=wrap.scrollTop;
   wrap.replaceChildren();$('empty').hidden=true;$('caption').replaceChildren();
+  $('subtitle').textContent='';
   const view=state.view;
   $('density-legend').hidden=view!=='scatter'||$('show-density').value==='off'||!model.rows.length;
   if(view==='scatter') renderScatter(animate?previous:null);
@@ -2038,11 +2039,12 @@ function draw(keep=false,animate=true){
   else if(boxView()) renderRanks(view);
   else if(view==='pie') renderPie();
   else renderRanks('histogram');
-  if(model.fastest)$('subtitle').textContent='Fastest '+model.timing.title.toLowerCase()+' per language/day · '+$('subtitle').textContent;
-  if(model.golf!=='all'){
-    const subset=model.golf==='only'?'Golfed only':'No golf';
-    $('subtitle').textContent=subset+' · '+$('subtitle').textContent;
-  }
+  const subtitle=$('subtitle');
+  const qualifiers=[];
+  if(model.golf!=='all')qualifiers.push(model.golf==='only'?'Golfed only':'No golf');
+  if(model.fastest)qualifiers.push('Fastest '+model.timing.title.toLowerCase()+' per language/day');
+  if(subtitle.textContent)qualifiers.push(subtitle.textContent);
+  subtitle.textContent=qualifiers.join(' · ');
   if(!model.rows.length) empty(!state.days.size?'Select a day to begin.':model.window!=='launch'&&model.available===0?'No '+model.timing.title.toLowerCase()+' measurements for the selected days. Try a different day or timing.':'No matching submissions. Adjust the filters or reset all.');
   if(prev)wrap.scrollTop=keep?prev:0;
 }
@@ -2612,11 +2614,9 @@ function renderRanks(metric){
   const showPoints=!isCount&&$('distribution').value==='points';
   $('outliers').parentElement.hidden=showPoints;
   const binary=metric==='binary',compile=metric==='compile';
-  const measured=compile?'1× is the fastest measured build for the day':binary?'1× is the smallest measured output for the day':metric==='loc'?'nonblank source lines':metric==='memory'?'1× is the smallest median peak RSS for the day':'1× is the '+model.timing.base+' for the day';
   const title=metric==='speed'?model.timing.title:namesByView[metric];
   $('plot-title').textContent=isCount?title:title+(showPoints?' · data points':' · box plot');
-  $('subtitle').textContent=isCount?populations[model.scope]+' · One entry per author, day and language.':
-    (metric==='speed'?model.timing.description+' ':'')+(model.fastest?'One winning submission per measured day':mode==='day'?'Each day has equal weight':'Each submission has equal weight')+' · '+measured+'.';
+  if(isCount)$('subtitle').textContent=populations[model.scope]+' · One entry per author, day and language.';
   const ranks=isCount?model.counts:model.summaries.map(s=>{
     const points=showPoints?distributionPoints(s.rows,metric,mode):null;
     const values=points?points.map(p=>p.value):observations(s.rows,metric,mode);
@@ -2950,7 +2950,6 @@ function rankingCard(container,metric,stats,extent){
 }
 function renderRankings(){
   const wrap=$('chart-wrap');$('plot-title').textContent='Language rankings';
-  const stat=$('ranking-statistic').value;$('subtitle').textContent=`Median of ${stat==='best'?'best daily values':'daily medians'} · equal weight per measured day`;
   hint('Hover or focus a language for its ratio, σ distance and measured-day coverage. Select it for submissions.');
   const reference=$('ranking-reference'),langs=[...model.active.keys()].sort((a,b)=>a.localeCompare(b));
   if(state.rankingReference&&!langs.includes(state.rankingReference))langs.push(state.rankingReference);
@@ -3435,7 +3434,7 @@ function methodology(){
     <h3>Density weights</h3><p>Each point represents one submission. <b>Equal languages</b> gives each language the same total weight across the selection. <b>Equal days &amp; languages</b> first divides the weight equally among days with data. Within each day, it divides that day's weight equally among the languages present, then among their submissions. Runtime variants share their parent language's allocation. <b>Equal submissions</b> gives every submission the same weight. Filters recalculate the shares using measurements on both axes. Hiding dots has no effect.</p>
     <h3>Fastest submissions</h3><p>Select Fastest per language/day to retain the single fastest measured submission for each language and puzzle, using the chosen timing window and active dataset. All other measures come from that same program. Each language contributes at most 12 observations. Daily baselines and coverage use the field before selecting the winners. The histogram and pie continue to count submissions.</p>
     <h3>Percentile scale</h3><p>Percentiles rank visible submission ratios independently on each axis, with equal values sharing their average rank. The underlying ratios remain available in point details. Ellipses and density use the active coordinates. The language overview ranks against the full eligible field in its dataset.</p>
-    <h3>Distributions</h3><p>Choose Data points to see all observations, including outliers. Each dot represents a daily median or an individual submission, depending on Values. Nearby dots stack vertically to keep their horizontal values exact. The white tick marks the language median. The dashed reference counts each language once.</p>
+    <h3>Distributions</h3><p>Choose Data points to see all observations, including outliers. Under Values, Daily medians gives each measured day equal weight. All submissions gives each measured submission equal weight. Each dot shows one of those values. Nearby dots stack vertically to keep their horizontal values exact. The white tick marks the language median. The dashed reference counts each language once.</p>
     <p>Box plots start at five observations. Smaller groups show individual dots. Boxes show the middle half using inclusive quartiles before log scaling. Whiskers reach the most extreme observations within 1.5 interquartile ranges of the box.</p>
     <h3>Filters and counts</h3><p>The minimum uses the observations in the current chart. Daily medians count distinct days with measurements. All submissions counts each matching result. Scatter requires both axis values. The language list uses the same counts. All 12 days requires an entry on every day in that group before filtering by day. Click a day to toggle it or Shift-click to isolate it. Click a language count to inspect its entries. CSV exports include all pages matching the table search.</p>
     <p>Row numbers follow the current sort and filters. Equal values can have different row numbers. The histogram and pie use the same counts. Select Other to continue the numbered list. Percentages inside Other use its own total.</p>

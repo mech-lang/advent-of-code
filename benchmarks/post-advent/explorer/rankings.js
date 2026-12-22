@@ -99,7 +99,6 @@ function rankingCard(container,metric,stats,extent){
 }
 function renderRankings(){
   const wrap=$('chart-wrap');$('plot-title').textContent='Language rankings';
-  const stat=$('ranking-statistic').value;$('subtitle').textContent=`Median of ${stat==='best'?'best daily values':'daily medians'} · equal weight per measured day`;
   hint('Hover or focus a language for its ratio, σ distance and measured-day coverage. Select it for submissions.');
   const reference=$('ranking-reference'),langs=[...model.active.keys()].sort((a,b)=>a.localeCompare(b));
   if(state.rankingReference&&!langs.includes(state.rankingReference))langs.push(state.rankingReference);

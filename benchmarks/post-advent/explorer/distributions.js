@@ -8,11 +8,9 @@ function renderRanks(metric){
   const showPoints=!isCount&&$('distribution').value==='points';
   $('outliers').parentElement.hidden=showPoints;
   const binary=metric==='binary',compile=metric==='compile';
-  const measured=compile?'1× is the fastest measured build for the day':binary?'1× is the smallest measured output for the day':metric==='loc'?'nonblank source lines':metric==='memory'?'1× is the smallest median peak RSS for the day':'1× is the '+model.timing.base+' for the day';
   const title=metric==='speed'?model.timing.title:namesByView[metric];
   $('plot-title').textContent=isCount?title:title+(showPoints?' · data points':' · box plot');
-  $('subtitle').textContent=isCount?populations[model.scope]+' · One entry per author, day and language.':
-    (metric==='speed'?model.timing.description+' ':'')+(model.fastest?'One winning submission per measured day':mode==='day'?'Each day has equal weight':'Each submission has equal weight')+' · '+measured+'.';
+  if(isCount)$('subtitle').textContent=populations[model.scope]+' · One entry per author, day and language.';
   const ranks=isCount?model.counts:model.summaries.map(s=>{
     const points=showPoints?distributionPoints(s.rows,metric,mode):null;
     const values=points?points.map(p=>p.value):observations(s.rows,metric,mode);

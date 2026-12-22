@@ -1,6 +1,8 @@
 // A shareable language page uses the full eligible population of the chosen
 // dataset, independent of the explorer's day, language and golf filters.
 let overviewLanguage=null,overviewSelected=null,overviewRows=[],overviewField=[];
+const overviewSort={order:'day',asc:true};
+const overviewColumns={day:'Day',author:'Author',url:'Post',source:'Code',loc:'LOC',ms:'Launch',residentMs:'Resident',rss:'Peak RSS',compileMs:'Compile time',bytes:'Binary size',scope:'Status'};
 const overviewControls=['series','x','y','timing','scale'];
 function overviewLink(url,label){
   return url&&/^https?:\/\//i.test(url)?`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`:'';
@@ -45,6 +47,7 @@ function openLanguageOverview(lang,key=null,push=true,params=null){
     else select.selectedIndex=0;
   }
   $('overview-search').value='';
+  $('overview-head').closest('.submissions-scroll').scrollTop=0;
   $('explorer-home').hidden=true;$('language-overview').hidden=false;
   $('overview-heading').innerHTML=colorName(lang);
   $('overview-classification').innerHTML=languageClassification(lang);
@@ -126,17 +129,18 @@ function renderOverviewChart(){
 const overviewMeasure=(value,relative,format)=>value>0?format(value)+'<small>'+ratio(relative)+'</small>':'—';
 function overviewMatches(){
   const q=$('overview-search').value.trim().toLowerCase();
-  return overviewRows.filter(r=>(r.author+' day '+r.day).toLowerCase().includes(q));
+  return sortSubmissions(overviewRows.filter(r=>(r.author+' day '+r.day).toLowerCase().includes(q)),overviewSort);
 }
 function renderOverviewTable(){
   const rows=overviewMatches();
+  submissionHead('overview-head',overviewColumns,overviewSort);
   $('overview-table-heading').textContent=plural(rows.length,'submission');
   $('overview-table').innerHTML=rows.map(r=>`<tr class="${r.key===overviewSelected?'selected-submission':''}">
     <td>${r.day}</td><td><button class="link" data-overview-entry="${esc(r.key)}">${esc(r.author)}</button></td>
-    <td>${overviewMeasure(r.loc,r.length,num)}</td><td>${overviewMeasure(r.ms,r.speed,time)}</td>
+    ${submissionLinks(r)}<td>${overviewMeasure(r.loc,r.length,num)}</td><td>${overviewMeasure(r.ms,r.speed,time)}</td>
     <td>${overviewMeasure(r.residentMs,r.residentRatio,time)}</td><td>${overviewMeasure(r.rss,r.memory,memory)}</td>
     <td>${overviewMeasure(r.compileMs,r.compile,buildTime)}</td><td>${overviewMeasure(r.bytes,r.binary,fileSize)}</td>
-    <td>${esc(r.scope)}${r.golf?' · Golfed':''}</td><td>${overviewLink(r.url,'Post')} ${overviewLink(r.source,'Code')}</td></tr>`).join('');
+    <td>${esc(submissionStatus(r))}</td></tr>`).join('');
 }
 function inspectOverviewEntry(key){
   const r=overviewRows.find(r=>r.key===key);if(!r)return;
@@ -171,7 +175,7 @@ function initLanguageOverview(){
     }
     overviewURL(false);renderLanguageOverview();
   };
-  $('overview-search').oninput=renderOverviewTable;
+  $('overview-search').oninput=()=>{$('overview-head').closest('.submissions-scroll').scrollTop=0;renderOverviewTable()};
   $('overview-back').onclick=()=>closeLanguageOverview();
   window.addEventListener('popstate',()=>{
     const params=new URLSearchParams(location.search);

@@ -56,73 +56,75 @@
     </aside>
     <article>
       <section class="chart-card">
-        <div class="title"><div><h2 id="plot-title"></h2><div id="subtitle"></div><small id="standalone-summary" hidden></small></div><div class="chart-actions"><a id="chart-open-explorer" class="link standalone-open" target="_blank" rel="noopener noreferrer" hidden>Open explorer ↗</a><button id="share-chart" class="bordered" title="Link or embed this chart"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 12l4-4m-6 5-2 2a3 3 0 0 1-4-4l4-4a3 3 0 0 1 4 0m6-1 2-2a3 3 0 0 1 4 4l-4 4a3 3 0 0 1-4 0" transform="translate(1 1) scale(.9)"/></svg>Share</button><button id="fullscreen-controls" type="button" class="bordered" aria-pressed="false" hidden>Controls</button><button id="enlarge" class="bordered" title="Fullscreen chart" aria-label="Fullscreen chart" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 8V2h6m4 0h6v6m0 4v6h-6m-4 0H2v-6"/></svg><span id="fullscreen-label" hidden>Exit fullscreen</span></button></div></div>
+        <div class="title"><div><h2 id="plot-title"></h2><div id="subtitle"></div><small id="standalone-summary" hidden></small></div><div class="chart-actions"><a id="chart-open-explorer" class="link standalone-open" target="_blank" rel="noopener noreferrer" hidden>Open explorer ↗</a><button id="share-chart" class="bordered" title="Link or embed this chart"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 12l4-4m-6 5-2 2a3 3 0 0 1-4-4l4-4a3 3 0 0 1 4 0m6-1 2-2a3 3 0 0 1 4 4l-4 4a3 3 0 0 1-4 0" transform="translate(1 1) scale(.9)"/></svg>Share</button><button id="fullscreen-controls" type="button" class="bordered" aria-controls="chart-settings" aria-expanded="false" hidden>Controls</button><button id="enlarge" class="bordered" title="Fullscreen chart" aria-label="Fullscreen chart" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 8V2h6m4 0h6v6m0 4v6h-6m-4 0H2v-6"/></svg><span id="fullscreen-label" hidden>Exit fullscreen</span></button></div></div>
         <div id="study-note">
           <span id="study-caption" aria-live="polite"></span>
           <button type="button" id="evidence" class="link">Compare builds</button>
         </div>
-        <div class="toolbar" id="measure-tools">
-          <div id="axis-tools">
-            <label>X axis<select id="axis-x"><option value="loc" selected>LOC</option><option value="speed">Speed</option><option value="memory">Memory</option><option value="binary">Binary size</option><option value="compile">Compile time</option></select></label>
-            <button type="button" class="bordered" id="swap" title="Swap axes" aria-label="Swap axes">⇄</button>
-            <label>Y axis<select id="axis-y"><option value="loc">LOC</option><option value="speed" selected>Speed</option><option value="memory">Memory</option><option value="binary">Binary size</option><option value="compile">Compile time</option></select></label>
+        <div id="chart-settings">
+          <div class="toolbar" id="measure-tools">
+            <div id="axis-tools">
+              <label>X axis<select id="axis-x"><option value="loc" selected>LOC</option><option value="speed">Speed</option><option value="memory">Memory</option><option value="binary">Binary size</option><option value="compile">Compile time</option></select></label>
+              <button type="button" class="bordered" id="swap" title="Swap axes" aria-label="Swap axes">⇄</button>
+              <label>Y axis<select id="axis-y"><option value="loc">LOC</option><option value="speed" selected>Speed</option><option value="memory">Memory</option><option value="binary">Binary size</option><option value="compile">Compile time</option></select></label>
+            </div>
+            <label id="target-tool">Build output<select id="compile-target"><option value="default" selected>Standard builds</option><option value="all">All targets</option></select></label>
+            <label id="series-tool">Dataset<select id="series">
+              <option value="retiming" selected>Survey · fresh retiming</option>
+              <option value="release">M1 · Dec 19</option>
+              <option value="paired">Replay · Dec 15</option>
+              <option value="raw">Survey · raw</option>
+              <option value="adjusted">Survey · adjusted</option>
+            </select></label>
+            <label id="input-tool">Input<select id="dataset-input">
+              <option value="original" selected>Original</option>
+              <option value="changed">Changed</option>
+              <option value="blind-a">Set A</option>
+              <option value="blind-b">Set B</option>
+            </select></label>
+            <label id="comparison-tool">Comparison<select id="comparison"><option value="all" selected>All submissions</option><option value="fastest">Fastest per language/day</option></select></label>
+            <label id="timing-tool">Timing<select id="timing"><option value="launch" selected>Launch to exit</option><option value="resident">Resident execution</option></select></label>
+            <small id="coverage" aria-live="polite"></small>
           </div>
-          <label id="target-tool">Build output<select id="compile-target"><option value="default" selected>Standard builds</option><option value="all">All targets</option></select></label>
-          <label id="series-tool">Dataset<select id="series">
-            <option value="retiming" selected>Survey · fresh retiming</option>
-            <option value="release">M1 · Dec 19</option>
-            <option value="paired">Replay · Dec 15</option>
-            <option value="raw">Survey · raw</option>
-            <option value="adjusted">Survey · adjusted</option>
-          </select></label>
-          <label id="input-tool">Input<select id="dataset-input">
-            <option value="original" selected>Original</option>
-            <option value="changed">Changed</option>
-            <option value="blind-a">Set A</option>
-            <option value="blind-b">Set B</option>
-          </select></label>
-          <label id="comparison-tool">Comparison<select id="comparison"><option value="all" selected>All submissions</option><option value="fastest">Fastest per language/day</option></select></label>
-          <label id="timing-tool">Timing<select id="timing"><option value="launch" selected>Launch to exit</option><option value="resident">Resident execution</option></select></label>
-          <small id="coverage" aria-live="polite"></small>
-        </div>
-        <div class="toolbar color-tools">
-          <label>Color by<select id="color-mode"><option value="language" selected>Language</option><option value="execution">Execution strategy</option></select></label>
-          <div id="group-legend" role="group" aria-label="Execution strategy colors" hidden></div>
-        </div>
-        <div class="toolbar" id="rankings-tools" hidden>
-          <label>Daily statistic<select id="ranking-statistic"><option value="median" selected>Median per day</option><option value="best">Best per metric/day</option></select></label>
-          <label>Zero reference<select id="ranking-reference"><option value="" selected>Language median</option></select></label>
-        </div>
-        <div class="toolbar" id="scatter-tools">
-          <label>Scale<select id="scatter-scale"><option value="log">Logarithmic</option><option value="percentile">Percentile</option></select></label>
-          <label>Frame<select id="chart-axes"><option value="samples">All points</option><option value="means">Medians</option></select></label>
-          <label>Points<select id="show-samples"><option value="off">Off</option><option value="dim" selected>Dim</option><option value="highlight">Highlight</option></select></label>
-          <label>Medians<select id="show-medians"><option value="off">Off</option><option value="dim">Dim</option><option value="highlight" selected>Highlight</option></select></label>
-          <label>Density<select id="show-density"><option value="off">Off</option><option value="dim">Dim</option><option value="highlight">Highlight</option></select></label>
-          <label>Density weight<select id="density-weight">
-            <option value="language">Equal languages</option>
-            <option value="balanced">Equal days &amp; languages</option>
-            <option value="submission">Equal submissions</option>
-          </select></label>
-          <label>Ellipses<select id="sigma"><option value="both">1σ + 2σ</option><option value="1">1σ</option><option value="2">2σ</option><option value="off">Off</option></select></label>
-          <label><input id="labels" type="checkbox" checked>Labels</label>
-          <label><input id="show-global" type="checkbox">Global median &amp; SD</label>
-          <div class="zoom-tools" role="group" aria-label="Scatter zoom">
-            <button type="button" class="bordered" id="zoom-out" aria-label="Zoom out" title="Zoom out">−</button>
-            <button type="button" class="bordered" id="zoom-in" aria-label="Zoom in" title="Zoom in">+</button>
-            <button type="button" class="bordered" id="zoom-reset" title="Reset pan and zoom">Reset zoom</button>
+          <div class="toolbar color-tools">
+            <label>Color by<select id="color-mode"><option value="language" selected>Language</option><option value="execution">Execution strategy</option></select></label>
+            <div id="group-legend" role="group" aria-label="Execution strategy colors" hidden></div>
           </div>
-        </div>
-        <div class="toolbar" id="box-tools" hidden>
-          <label>Display<select id="distribution"><option value="box">Box &amp; whiskers</option><option value="points">Data points</option></select></label>
-          <label>Values<select id="aggregation"><option value="day">Daily medians</option><option value="submission">All submissions</option></select></label>
-          <label>Order<select id="box-order"><option value="low">Lowest median</option><option value="high">Highest median</option><option value="name">Language</option></select></label>
-          <label><input id="outliers" type="checkbox" checked>Outliers</label>
-        </div>
-        <div class="toolbar" id="count-tools" hidden>
-          <label>Include<select id="scope"><option value="eligible">Eligible submissions</option><option value="timed">Timed submissions</option></select></label>
-          <label id="scale-tool">Scale<select id="scale"><option value="log">Logarithmic</option><option value="linear">Linear</option></select></label>
-          <label id="pie-tool">Top <output id="top-value">10</output><input id="top-n" type="range" min="1" max="98" step="1" value="10" aria-label="Top languages"></label>
+          <div class="toolbar" id="rankings-tools" hidden>
+            <label>Daily statistic<select id="ranking-statistic"><option value="median" selected>Median per day</option><option value="best">Best per metric/day</option></select></label>
+            <label>Zero reference<select id="ranking-reference"><option value="" selected>Language median</option></select></label>
+          </div>
+          <div class="toolbar" id="scatter-tools">
+            <label>Scale<select id="scatter-scale"><option value="log">Logarithmic</option><option value="percentile">Percentile</option></select></label>
+            <label>Frame<select id="chart-axes"><option value="samples">All points</option><option value="means">Medians</option></select></label>
+            <label>Points<select id="show-samples"><option value="off">Off</option><option value="dim" selected>Dim</option><option value="highlight">Highlight</option></select></label>
+            <label>Medians<select id="show-medians"><option value="off">Off</option><option value="dim">Dim</option><option value="highlight" selected>Highlight</option></select></label>
+            <label>Density<select id="show-density"><option value="off">Off</option><option value="dim">Dim</option><option value="highlight">Highlight</option></select></label>
+            <label>Density weight<select id="density-weight">
+              <option value="language">Equal languages</option>
+              <option value="balanced">Equal days &amp; languages</option>
+              <option value="submission">Equal submissions</option>
+            </select></label>
+            <label>Ellipses<select id="sigma"><option value="both">1σ + 2σ</option><option value="1">1σ</option><option value="2">2σ</option><option value="off">Off</option></select></label>
+            <label><input id="labels" type="checkbox" checked>Labels</label>
+            <label><input id="show-global" type="checkbox">Global median &amp; SD</label>
+            <div class="zoom-tools" role="group" aria-label="Scatter zoom">
+              <button type="button" class="bordered" id="zoom-out" aria-label="Zoom out" title="Zoom out">−</button>
+              <button type="button" class="bordered" id="zoom-in" aria-label="Zoom in" title="Zoom in">+</button>
+              <button type="button" class="bordered" id="zoom-reset" title="Reset pan and zoom">Reset zoom</button>
+            </div>
+          </div>
+          <div class="toolbar" id="box-tools" hidden>
+            <label>Display<select id="distribution"><option value="box">Box &amp; whiskers</option><option value="points">Data points</option></select></label>
+            <label>Values<select id="aggregation"><option value="day">Daily medians</option><option value="submission">All submissions</option></select></label>
+            <label>Order<select id="box-order"><option value="low">Lowest median</option><option value="high">Highest median</option><option value="name">Language</option></select></label>
+            <label><input id="outliers" type="checkbox" checked>Outliers</label>
+          </div>
+          <div class="toolbar" id="count-tools" hidden>
+            <label>Include<select id="scope"><option value="eligible">Eligible submissions</option><option value="timed">Timed submissions</option></select></label>
+            <label id="scale-tool">Scale<select id="scale"><option value="log">Logarithmic</option><option value="linear">Linear</option></select></label>
+            <label id="pie-tool">Top <output id="top-value">10</output><input id="top-n" type="range" min="1" max="98" step="1" value="10" aria-label="Top languages"></label>
+          </div>
         </div>
         <div id="readout" role="status"></div>
         <div id="density-legend" hidden>
@@ -134,7 +136,7 @@
       </section>
       <section class="index">
         <div class="row"><h2 id="index-title">Submissions</h2><input type="search" id="find-row" aria-label="Find author or language in submissions" placeholder="Find author or language"></div>
-        <div class="table-scroll"><table><thead id="table-head"></thead><tbody id="table-body"></tbody></table></div>
+        <div class="table-scroll submissions-scroll"><table aria-labelledby="index-title"><thead id="table-head"></thead><tbody id="table-body"></tbody></table></div>
         <div class="row pager"><span id="page-count"></span><div><button id="prev" class="bordered">Previous</button> <button id="next" class="bordered">Next</button></div></div>
       </section>
     </article>
@@ -158,7 +160,7 @@
   </section>
   <section class="overview-panel" id="overview-submissions-panel">
     <div class="row"><h2 id="overview-table-heading">Submissions</h2><label>Find author or day<input type="search" id="overview-search"></label></div>
-    <div class="table-scroll"><table><thead><tr><th>Day</th><th>Author</th><th>LOC</th><th>Launch</th><th>Resident</th><th>Peak RSS</th><th>Compile time</th><th>Binary size</th><th>Status</th><th>Source</th></tr></thead><tbody id="overview-table"></tbody></table></div>
+    <div class="table-scroll submissions-scroll"><table aria-labelledby="overview-table-heading"><thead id="overview-head"></thead><tbody id="overview-table"></tbody></table></div>
   </section>
 </section>
 </main>

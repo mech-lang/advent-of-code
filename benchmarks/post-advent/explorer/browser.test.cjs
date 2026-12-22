@@ -1151,7 +1151,7 @@ test("strategy medians, ellipses and verified runtime variants",async t=>{
   assert.ok(await page.locator('#chart [data-strategy-ellipse="native"][data-sigma="1"]').count());
   assert.ok(await page.locator('#chart [data-strategy-ellipse="native"][data-sigma="2"]').count());
   assert.equal(await page.locator('#chart [data-strategy-ellipse="vm"]').count(),0);
-  assert.match(await page.innerText('#readout'),/Native AOT.*median of language medians/);
+  assert.match(await page.innerText('#readout'),/AOT.*median of language medians/);
   await page.locator('#plot-title').hover();
   assert.equal(await page.locator('#chart [data-strategy-ellipse]').count(),0);
   await page.click('[data-strategy-pin="native"]');await settled(page);
@@ -1178,14 +1178,26 @@ test("strategy medians, ellipses and verified runtime variants",async t=>{
   const full=await page.locator('#chart-wrap').boundingBox();
   assert.ok(full.width>ordinary.width&&full.height>ordinary.height);
   await page.click('#fullscreen-controls');await settled(page);
-  assert.ok(await page.locator('#strategy-controls').isVisible());
-  assert.ok(await page.locator('#measure-tools').isVisible());
+  assert.equal(await page.getAttribute('#fullscreen-controls','aria-expanded'),'true');
+  for(const id of ['axis-x','axis-y','show-samples','show-medians','show-density','scatter-scale','color-mode','enlarge']){
+    assert.ok(await page.locator('#'+id).isVisible(),id);
+  }
+  for(const selector of ['#filters','#strategy-controls','#tabs','#study-note','#series','#comparison','#caption','.index']){
+    assert.equal(await page.locator(selector).isVisible(),false,selector);
+  }
+  assert.ok(await page.locator('#filters').evaluate(el=>el.inert));
+  assert.equal((await page.locator('#chart-wrap').boundingBox()).width,full.width);
+  await page.selectOption('#show-samples','off');await settled(page);
   await page.click('#fullscreen-controls');await settled(page);
+  assert.equal(await page.locator('#chart-settings').isVisible(),false);
   assert.equal(await page.locator('#filters').isVisible(),false);
+  assert.equal(await page.inputValue('#show-samples'),'off');
   await page.keyboard.press('Escape');await settled(page);
   assert.ok(await page.getByRole('button',{name:'Fullscreen chart'}).isVisible());
   assert.ok(await page.locator('#filters').isVisible());
   assert.ok(await page.locator('#measure-tools').isVisible());
+  assert.equal(await page.inputValue('#show-samples'),'off');
+  await page.selectOption('#show-samples','dim');await settled(page);
   const points=await page.evaluate(()=>model.rows.filter(r=>r.lang==='Python · PyPy').length);assert.ok(points>0);
   await page.click('[data-language-overview="Python · PyPy"]');
   assert.ok(await page.locator('#overview-table tr').count()>0);
@@ -1194,6 +1206,58 @@ test("strategy medians, ellipses and verified runtime variants",async t=>{
   await page.click('[data-runtime-group="Clojure"] .runtime-parent [data-language-overview="Clojure"]');
   assert.ok(await page.evaluate(()=>new Set(overviewRows.map(r=>r.runtime)).size===2));
   assert.match(await page.innerText('#overview-classification'),/Babashka \(Interpreted\)/);
-  assert.match(await page.innerText('#overview-classification'),/JVM \(Managed VM \/ JIT\)/);
+  assert.match(await page.innerText('#overview-classification'),/JVM \(JIT \/ VM\)/);
+  assert.deepEqual(errors,[]);
+});
+
+test('submission tables sort raw values, retain sticky headings and separate source links',async t=>{
+  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined});
+  t.after(()=>browser.close());
+  const page=await browser.newPage({viewport:{width:1240,height:720}});
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  page.setDefaultTimeout(5000);
+  await page.goto(pathToFileURL(join(__dirname,'../cumulative/explorer.html')).href);await settled(page);
+  const sql=page.locator('[data-runtime-group="SQL"]');
+  assert.deepEqual((await sql.locator('.runtime-child .language-name').allTextContents()).map(s=>s.trim()).sort(),['DuckDB','SQLite']);
+  assert.deepEqual(await page.evaluate(()=>retimeSurvey.filter(r=>r.lang==='SQL'&&r.runs)
+    .map(r=>r.runtime+'/'+r.strategy).reduce((counts,v)=>{counts[v]=(counts[v]||0)+1;return counts},{})),
+    {'DuckDB/interpreted':22,'SQLite/vm':5});
+  for(const [id,body,metric] of [['table-head','table-body','ms'],['overview-head','overview-table','residentMs']]){
+    const overview=id==='overview-head';
+    if(overview)await page.evaluate(()=>openLanguageOverview('Python'));
+    const head=page.locator('#'+id),rows=page.locator('#'+body+' tr');
+    const button=head.locator('[data-order="'+metric+'"]');
+    assert.equal(await head.locator('button').count(),await rows.first().locator('td').count());
+    for(const [column,kind] of [['url','post'],['source','code']]){
+      assert.equal(await head.locator('[data-order="'+column+'"]').count(),1);
+      const link=page.locator('#'+body+' a[aria-label^="Open '+kind+' "]').first();
+      assert.equal(await link.getAttribute('target'),'_blank');
+      assert.match(await link.getAttribute('href'),/^https?:\/\//);
+      assert.equal(await link.locator('svg').count(),1);
+      assert.equal(await link.innerText(),'');
+    }
+    await button.click();
+    for(const dir of ['ascending','descending']){
+      assert.equal(await head.locator('th[aria-sort]').getAttribute('aria-sort'),dir);
+      assert.ok(await page.evaluate(({overview,metric,dir,body})=>{
+        const rows=overview?overviewMatches():filtered();
+        const values=rows.map(r=>r[metric]).filter(v=>v>0);
+        const actual=Array.from(document.querySelectorAll('#'+body+' tr'),tr=>tr.querySelector(overview?'[data-overview-entry]':'[data-key]').getAttribute(overview?'data-overview-entry':'data-key'));
+        return values.length>1&&values.every((v,i)=>i===0||(dir==='ascending'?values[i-1]<=v:values[i-1]>=v))&&
+          actual.every((key,i)=>key===rows[i].key);
+      },{overview,metric,dir,body}));
+      if(dir==='ascending')await button.press('Enter');
+    }
+    const sticky=await head.evaluate(head=>{
+      const scroller=head.closest('.table-scroll');
+      scroller.scrollTop=230;
+      return scroller.scrollTop>0&&Math.abs(head.querySelector('th').getBoundingClientRect().top-scroller.getBoundingClientRect().top)<2;
+    });
+    assert.ok(sticky);
+    await head.locator('[data-order="author"]').click();
+    assert.equal(await head.evaluate(h=>h.closest('.table-scroll').scrollTop),0);
+  }
+  assert.deepEqual(await page.evaluate(()=>[true,false].map(asc=>sortSubmissions(
+    [{ms:1.2},{ms:null},{ms:0.9}],{order:'ms',asc}).map(r=>r.ms))),[[0.9,1.2,null],[1.2,0.9,null]]);
   assert.deepEqual(errors,[]);
 });

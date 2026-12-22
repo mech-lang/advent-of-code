@@ -1,10 +1,9 @@
 // Execution strategies describe the survey's measured implementation families.
 const languageGroups = {
   execution: {
-    native: {label:'Native AOT', color:'#36d9f3', languages:['Ada','Admiran','Assembly','C','C++','COBOL','Crystal','D','Dart','Eiffel','Elle','Futhark','Fuzion','Go','Goose','Haskell','IBM RPG IV','Lean 4','Jou','Mech','Mojo','Nim','OCaml','Odin','Pascal','PonieScript','Quest','Roc','Rust','Swift','Zig']},
-    vm: {label:'Managed VM / JIT', color:'#ffad43', languages:['C#','Ceylon','Clojure','Common Lisp','Elixir','F#','Factor','Gleam','Hack','Java','JavaScript','Julia','Kotlin','Lobster','Racket','Raku','Scala','Scheme','Smalltalk','Tinsel','TypeScript','almac']},
-    interpreted: {label:'Interpreted', color:'#8bdb59', languages:['APL','Amber','Anathame','Andy C++','BQN','Bash','Batchfile','Befunge','Chatter','Easylang','Emacs Lisp','Forth','Goal','Intcode','Ivy','J','K','LaTeX','Lisp','Lua','Nilang','Nix','PFCL','PHP','Perl','PowerShell','Python','Prolog','R','Rockstar','Ruby','Sabre','Scratch','Shell','Tcl','Uiua','Vim','Wolfram Language','awk','dc','jq','m4']},
-    other: {label:'Specialized engines', color:'#b9c2ce', languages:['Blender Geometry Nodes','Desmos','Excel','Graphviz','SQL','Z3']}
+    native: {label:'AOT', color:'#36d9f3', languages:['Ada','Admiran','Assembly','C','C++','COBOL','Crystal','D','Dart','Eiffel','Elle','Futhark','Fuzion','Go','Goose','Haskell','IBM RPG IV','Lean 4','Jou','Mech','Mojo','Nim','OCaml','Odin','Pascal','PonieScript','Quest','Roc','Rust','Swift','Zig']},
+    vm: {label:'JIT / VM', color:'#ffad43', languages:['C#','Ceylon','Clojure','Common Lisp','Desmos','Elixir','F#','Factor','Gleam','Hack','Java','JavaScript','Julia','Kotlin','Lobster','Racket','Raku','Scala','Scheme','Smalltalk','Tinsel','TypeScript','almac']},
+    interpreted: {label:'Interpreted', color:'#8bdb59', languages:['APL','Amber','Anathame','Andy C++','BQN','Bash','Batchfile','Befunge','Blender Geometry Nodes','Chatter','Easylang','Emacs Lisp','Excel','Forth','Graphviz','Goal','Intcode','Ivy','J','K','LaTeX','Lisp','Lua','Nilang','Nix','PFCL','PHP','Perl','PowerShell','Python','Prolog','R','Rockstar','Ruby','SQL','Sabre','Scratch','Shell','Tcl','Uiua','Vim','Wolfram Language','Z3','awk','dc','jq','m4']}
   }
 };
 const groupLookup=Object.fromEntries(Object.entries(languageGroups).map(([dimension,groups])=>[dimension,
@@ -32,7 +31,7 @@ function densityPoints(rows,mode){
   return points;
 }
 function rowLanguageGroup(row){return row.strategy??languageGroup(row.lang,'execution')}
-function languageGroup(lang,dimension){return runtimeStrategies.get(lang)?.strategy??groupLookup[dimension]?.get(lang)??'other'}
+function languageGroup(lang,dimension){return runtimeStrategies.get(lang)?.strategy??groupLookup[dimension]?.get(lang)}
 function groupLabel(lang,dimension){return languageGroups[dimension][languageGroup(lang,dimension)].label}
 function languageGroupColor(lang,dimension){return languageGroups[dimension]?.[languageGroup(lang,dimension)]?.color}
 function matchesLanguageGroups(lang,filters){

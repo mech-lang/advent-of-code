@@ -134,6 +134,20 @@ class SurveyTest(unittest.TestCase):
         self.assertIn('Logic repair and performance adaptation to submitted source',result['notes'])
         self.assertIn('Skip algebraically zero factors.',result['notes'])
 
+    def test_sql_classifies_the_actual_engine(self):
+        from explorer.runtime_variants import RUNTIMES, identify
+        self.assertEqual(identify('SQL', dict(executable='/bin/sqlite3', argv=[])), 'SQLite')
+        self.assertEqual(identify('SQL', dict(executable='/bin/duckdb', argv=[])), 'DuckDB')
+        driver = dict(executable='/bin/python3', argv=['python3', 'driver.py'])
+        with self.assertRaises(ValueError):
+            identify('SQL', driver)
+        driver['files'] = {'/lib/libduckdb.dylib': 'a' * 64}
+        self.assertEqual(identify('SQL', driver), 'DuckDB')
+        driver['files']['/lib/libsqlite3.dylib'] = 'b' * 64
+        with self.assertRaises(ValueError):
+            identify('SQL', driver)
+        self.assertEqual(RUNTIMES['SQL'], {'DuckDB': 'interpreted', 'SQLite': 'vm'})
+
     def test_guile_runtime_distinguishes_compiled_bytecode(self):
         from explorer.runtime_variants import RUNTIMES, identify
         identity = dict(executable='/usr/bin/guile', argv=['guile', '--no-auto-compile', 'program.scm'])

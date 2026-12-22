@@ -415,8 +415,12 @@ test('execution strategy covers every language exactly once',()=>{
   assert.equal(languageGroup('Smalltalk','execution'),'vm');
   assert.equal(languageGroup('Wolfram Language','execution'),'interpreted');
   assert.equal(languageGroup('Scratch','execution'),'interpreted');
-  assert.equal(languageGroup('SQL','execution'),'other');
-  assert.equal(languageGroups.execution.other.label,'Specialized engines');
+  assert.equal(languageGroup('Desmos','execution'),'vm');
+  assert.deepEqual(Object.keys(languageGroups.execution).sort(),['interpreted','native','vm']);
+  const sql=[{lang:'SQL',runtime:'DuckDB',strategy:'interpreted'},{lang:'SQL',runtime:'SQLite',strategy:'vm'}];
+  context.registerRuntimeVariants(sql);
+  assert.equal(languageGroup(context.runtimeAlias(sql[0]),'execution'),'interpreted');
+  assert.equal(languageGroup(context.runtimeAlias(sql[1]),'execution'),'vm');
   const filters=defaultLanguageGroups();filters.execution=new Set(['interpreted']);
   assert.ok(matchesLanguageGroups('APL',filters));
   assert.ok(!matchesLanguageGroups('Mech',filters));

@@ -5,6 +5,7 @@ from pathlib import Path
 import sys
 
 RUNTIMES = {
+    'SQL': {'DuckDB': 'interpreted', 'SQLite': 'vm'},
     'Assembly': {'Native binary': 'native', 'libriscv RV64': 'vm'},
     'Python': {'CPython': 'interpreted', 'PyPy': 'vm'},
     'Lua': {'PUC Lua': 'interpreted', 'LuaJIT': 'vm', 'LuaJIT interpreter': 'interpreted'},
@@ -21,6 +22,16 @@ def checksum(value):
 def identify(language, identity):
     runner = Path(identity['executable']).name
     argv = identity['argv']
+    if language == 'SQL':
+        if runner == 'duckdb': return 'DuckDB'
+        if runner == 'sqlite3': return 'SQLite'
+        # A driver can invoke the database via its C API. Only use the
+        # dependency list bound to this execution, never the host's PATH.
+        if runner.startswith('python'):
+            libraries = {Path(path).name for path in identity.get('files', {})}
+            engines = {runtime for name, runtime in (('libduckdb.dylib', 'DuckDB'), ('libsqlite3.dylib', 'SQLite'))
+                       if name in libraries}
+            if len(engines) == 1: return engines.pop()
     if language == 'Assembly':
         if runner == 'rvlinux': return 'libriscv RV64'
         if runner.startswith(('solver','part','program','recovered')): return 'Native binary'

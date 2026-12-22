@@ -246,7 +246,7 @@ function methodology(){
     <p>Only directly measured submissions enter a timing view. No startup time is subtracted. A 1× result is relative to the available sample on that day, which can be a single entry. Missing timings never count as zero. Memory is the original whole-process peak in every view.</p>
     <h3>Compile time</h3><p>Wall time for a fresh build of the selected program, including required linking and packaging. The clock covers compiler commands, excluding source staging, downloads, execution and answer checks. Separate part builds are summed. Preinstalled libraries and toolchain caches may be reused. Mech includes Cranelift compilation, retained project export and linking a prebuilt host. Export runs alongside linking, which also strips symbols. The host ships with the compiler. JVM and .NET builds emit managed code. The RISC-V build produces an ELF file that runs under an emulator. Standard builds include native, JVM, .NET, RISC-V and JavaScript output. TypeScript timing measures Node type stripping, without type checking. Choose All targets or an individual runtime to include optional bytecode compilation. These builds are measured separately from launching a script. Optional targets include Clojure JVM classes, PHP OPcache files and signed Node single executables with a V8 code cache. Julia package builds precompile the entry point and use strict module loading. Size includes the Julia module cache and shared library. These are separate builds of the submitted scripts. Uiua compiles to text assembly. JavaScript and Uiua text outputs have no binary size. Runtime JIT work is excluded. Compiled files can come from a separate answer-checked build of the same submission. The detail view identifies these files. Each entry has one answer-checked sample. Box plots and Scatter divide by the fastest measured build for each day.</p>
     <h3>Binary size</h3><p>Native executables are selected by default. Choose a target to see the sizes of JVM JAR, CAR or class files, .NET entry assemblies, RISC-V ELF files or runtime-specific compiled files. Node executables include the runtime. PHP bytecode and Clojure classes require a separate runtime. All targets pools these formats, whose runtime dependencies and packaging differ. Separate executables for each part are added together. Repeated calls to the same file count once. Rebuilt programs were checked against the puzzle answers. Files retain their build settings, including any embedded input, symbols or statically linked runtime. Shared libraries, separate debug files, text scripts and interpreters are excluded. JavaScript output has no binary size. Build and size ratios use the daily minimum for the selected output group. Missing measurements are omitted. Box plots and Scatter divide by the smallest measured total for each day.</p>
-    <h3>Language groups and rankings</h3><p>Language colors can be switched to execution strategy colors. Execution strategy describes the measured implementation family. Where a language uses multiple runtimes in this survey, those runtimes appear separately under their parent language in measurement views, independently of coloring. Submission counts aggregate by language. Specialized engines execute queries, constraints, formulas or graphical models. Each strategy median gives one equal observation to every visible language runtime; hover its median or pin its covariance ellipses in the sidebar. Rankings use one value per language and dimension, taking the median across daily ratios. Choose the best measured result for each dimension per day to compare best entries. The log₂ distance from the reference is divided by the sample standard deviation of the selected language values in that dimension. Missing values are omitted and coverage is displayed in the details.</p><h3>Daily baselines</h3><p>Both replays and the raw survey divide by the lowest median for the day within the active dataset. Survey · adjusted divides launch medians by the Mech control from the same batch, then by the lowest adjusted value. Resident times use raw medians. The two survey windows, memory, build time and binary size can refer to different builds. Do not subtract windows to estimate startup time. Peak memory uses the day’s smallest median peak RSS. We collect RSS during launch trials or in dedicated runs, separately from resident timing. Source length uses nonblank solution lines. For the scatter, divide each length by that day’s shortest measured source. Only entries with both axis values appear in Scatter. Hiding languages leaves baselines unchanged.</p>
+    <h3>Language groups and rankings</h3><p>Language colors can be switched to execution strategy colors. Execution strategy describes the measured implementation family. Where a language uses multiple runtimes in this survey, those runtimes appear separately under their parent language in measurement views, independently of coloring. Submission counts aggregate by language. DuckDB executes a vectorized query plan (Interpreted). SQLite runs bytecode (JIT / VM). Desmos uses Chrome (JIT / VM). Older SQL entries without engine metadata use Interpreted as a default. Each strategy median gives one equal observation to every visible language runtime; hover its median or pin its covariance ellipses in the sidebar. Rankings use one value per language and dimension, taking the median across daily ratios. Choose the best measured result for each dimension per day to compare best entries. The log₂ distance from the reference is divided by the sample standard deviation of the selected language values in that dimension. Missing values are omitted and coverage is displayed in the details.</p><h3>Daily baselines</h3><p>Both replays and the raw survey divide by the lowest median for the day within the active dataset. Survey · adjusted divides launch medians by the Mech control from the same batch, then by the lowest adjusted value. Resident times use raw medians. The two survey windows, memory, build time and binary size can refer to different builds. Do not subtract windows to estimate startup time. Peak memory uses the day’s smallest median peak RSS. We collect RSS during launch trials or in dedicated runs, separately from resident timing. Source length uses nonblank solution lines. For the scatter, divide each length by that day’s shortest measured source. Only entries with both axis values appear in Scatter. Hiding languages leaves baselines unchanged.</p>
     <p>The original and updated Mech builds ran alongside the finalists for 1,001 rounds on Day 2 and 501 rounds on Days 7 and 9. Earlier batches use the measured ratio between the two Mech builds to put them on the current scale. Their raw times are unchanged.</p>
     <h3>Code golf</h3><p>We flag submissions whose authors describe golfing the solution or minimizing bytes, characters or keystrokes. A short line count alone does not qualify. The count beside the filter opens the reviewed posts. Some unmarked entries may also be golfed.</p>
     <p>Choose <b>Golfed only</b> to compare flagged submissions or <b>No golf</b> to exclude them. Both modes recalculate the daily baselines for every metric before language filters. Raw measurements stay the same.</p>
@@ -262,18 +262,45 @@ function methodology(){
     <small>Adapted from <a target="_blank" rel="noopener" href="https://github.com/mech-lang/benchmarks/tree/main/site/src">Mech Benchmark Explorer</a>. Apache License 2.0. This file contains public metadata and no solution code.</small>`);
 }
 const pageSize=40;
-const fields={day:'Day',lang:'Language',author:'Author',loc:'LOC',length:'LOC ×',ms:'Time',speed:'Time ×',rss:'Peak RSS',memory:'RSS ×',bytes:'Binary size',binary:'Binary ×',compileMs:'Build',compile:'Build ×',scope:'Status'};
+const fields={day:'Day',lang:'Language',author:'Author',url:'Post',source:'Code',loc:'LOC',length:'LOC ×',ms:'Time',speed:'Time ×',rss:'Peak RSS',memory:'RSS ×',bytes:'Binary size',binary:'Binary ×',compileMs:'Build',compile:'Build ×',scope:'Status'};
+// Sort the full filtered data before pagination, keeping unavailable values last.
+function sortSubmissions(rows,{order,asc}){
+  const value=r=>order==='scope'?submissionStatus(r):r[order];
+  const missing=v=>v==null||v===''||(typeof v==='number'&&(!Number.isFinite(v)||v<=0));
+  return rows.sort((a,b)=>{
+    const x=value(a),y=value(b);
+    if(missing(x)||missing(y))return Number(missing(x))-Number(missing(y));
+    const delta=typeof x==='string'?x.localeCompare(y):x-y;
+    return (asc?delta:-delta)||a.day-b.day||a.author.localeCompare(b.author)||a.key.localeCompare(b.key);
+  });
+}
+function submissionStatus(r){return r.scope+(r.golf?' · Golfed':'')}
+function submissionHead(id,columns,{order,asc}){
+  const head=$(id);
+  if(!head.rows.length)head.innerHTML='<tr>'+Object.keys(columns).map(key=>
+    `<th scope="col"><button type="button" data-order="${key}"></button></th>`).join('')+'</tr>';
+  for(const button of head.querySelectorAll('button')){
+    const key=button.dataset.order,active=key===order,cell=button.parentElement;
+    if(active)cell.setAttribute('aria-sort',asc?'ascending':'descending');
+    else cell.removeAttribute('aria-sort');
+    button.textContent=columns[key];
+    button.title='Sort by '+columns[key]+(active&&asc?' descending':' ascending');
+  }
+}
+function submissionLinks(r){
+  const link=(url,label)=>{
+    if(!url||!/^https?:\/\//i.test(url))return '<td class="entry-link">—</td>';
+    const title=esc(`Open ${label} for ${r.author}, Day ${r.day} · ${r.lang}`);
+    return `<td class="entry-link"><a href="${esc(url)}" target="_blank" rel="noopener noreferrer" title="${title}" aria-label="${title}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M4 4h8v8"/></svg></a></td>`;
+  };
+  return link(r.url,'post')+link(r.source,'code');
+}
 function filtered(){
   const q=$('find-row').value.trim().toLowerCase();
   const subset=state.view==='pie'&&state.other
     ? model.counts.slice(+$('top-n').value).flatMap(g=>g.rows)
     : model.rows;
-  const list=subset.filter(r=>(r.author+' '+r.lang).toLowerCase().includes(q)),key=state.order;
-  return list.sort((a,b)=>{
-    if(a[key]==null||b[key]==null)return Number(a[key]==null)-Number(b[key]==null);
-    const delta=typeof a[key]==='string'?a[key].localeCompare(b[key]):a[key]-b[key];
-    return (state.asc?delta:-delta)||a.day-b.day||a.key.localeCompare(b.key);
-  });
+  return sortSubmissions(subset.filter(r=>(r.author+' '+r.lang).toLowerCase().includes(q)),state);
 }
 function renderTable(){
   const records=filtered(),count=records.length;
@@ -281,14 +308,14 @@ function renderTable(){
   const start=state.page*pageSize;
   $('index-title').textContent=plural(count,'submission');
   fields.ms=model.timing.title;
-  $('table-head').innerHTML='<tr>'+Object.entries(fields).map(([key,label])=>`<th><button data-order="${key}">${label}${key===state.order?(state.asc?' ↑':' ↓'):''}</button></th>`).join('')+'</tr>';
+  submissionHead('table-head',fields,state);
   $('table-body').innerHTML=records.slice(start,start+pageSize).map(r=>`<tr>
     <td>${r.day}</td><td><button data-language-overview="${esc(r.lang)}">${colorName(r.lang)}</button></td>
     <td><button class="link" data-key="${esc(r.key)}">${esc(r.author)}</button>${r.notes?.length?'<small class="case-note"> · '+esc(r.notes.join(' · '))+'</small>':''}</td>
-    <td>${r.loc??'—'}</td><td>${ratio(r.length)}</td><td>${time(r.ms)}</td><td>${ratio(r.speed)}</td>
+    ${submissionLinks(r)}<td>${r.loc??'—'}</td><td>${ratio(r.length)}</td><td>${time(r.ms)}</td><td>${ratio(r.speed)}</td>
     <td>${memory(r.rss)}</td><td>${ratio(r.memory)}</td>
     <td title="${r.bytes?num(r.bytes)+' bytes':''}">${fileSize(r.bytes)}</td><td>${ratio(r.binary)}</td>
-    <td>${buildTime(r.compileMs)}</td><td>${ratio(r.compile)}</td><td>${esc(r.scope)}${r.golf?' · Golfed':''}</td></tr>`).join('');
+    <td>${buildTime(r.compileMs)}</td><td>${ratio(r.compile)}</td><td>${esc(submissionStatus(r))}</td></tr>`).join('');
   $('page-count').textContent=count?`${num(start+1)}–${num(Math.min(start+pageSize,count))} of ${num(count)}`:'No matching submissions';
   $('prev').disabled=start===0;$('next').disabled=start+pageSize>=count;
 }
@@ -431,9 +458,9 @@ $('box-tools').onchange=e=>{
   syncLocation();
 };
 $('top-n').oninput=e=>{state.top=+e.target.value;state.other=false;state.page=0;draw();renderTable();syncLocation()};
-$('find-row').oninput=()=>{state.page=0;renderTable()};
-$('prev').onclick=()=>{state.page--;renderTable()};
-$('next').onclick=()=>{state.page++;renderTable()};
+$('find-row').oninput=()=>{$('table-head').closest('.submissions-scroll').scrollTop=0;state.page=0;renderTable()};
+$('prev').onclick=()=>{$('table-head').closest('.submissions-scroll').scrollTop=0;state.page--;renderTable()};
+$('next').onclick=()=>{$('table-head').closest('.submissions-scroll').scrollTop=0;state.page++;renderTable()};
 $('export').onclick=download;
 $('share-chart').onclick=$('overview-share-chart').onclick=shareChart;
 $('help').onclick=methodology;
@@ -449,7 +476,7 @@ function setFullscreen(on){
   document.body.classList.toggle('expanded',on);
   document.body.classList.remove('expanded-controls');
   $('fullscreen-controls').hidden=!on;
-  $('fullscreen-controls').setAttribute('aria-pressed','false');
+  $('fullscreen-controls').setAttribute('aria-expanded','false');
   $('fullscreen-controls').textContent='Controls';
   $('fullscreen-label').hidden=!on;
   $('enlarge').setAttribute('aria-pressed',String(on));
@@ -460,9 +487,8 @@ function setFullscreen(on){
 $('enlarge').onclick=()=>setFullscreen(!document.body.classList.contains('expanded'));
 $('fullscreen-controls').onclick=()=>{
   const on=document.body.classList.toggle('expanded-controls');
-  $('fullscreen-controls').setAttribute('aria-pressed',String(on));
+  $('fullscreen-controls').setAttribute('aria-expanded',String(on));
   $('fullscreen-controls').textContent=on?'Hide controls':'Controls';
-  $('filters').inert=!on;
   clearHover();
 };
 for(const parent of [$('chart-wrap'),$('languages'),$('strategy-list')]){
@@ -500,7 +526,12 @@ document.addEventListener('click',e=>{
   if(target.dataset.overviewEntry){inspectOverviewEntry(target.dataset.overviewEntry);return;}
   if(target.dataset.languageOverview){openLanguageOverview(target.dataset.languageOverview);return;}
   if(order){
-    state.asc=order===state.order?!state.asc:true;state.order=order;state.page=0;renderTable();
+    const overview=!!target.closest('#overview-head'),sort=overview?overviewSort:state;
+    sort.asc=order===sort.order?!sort.asc:true;
+    sort.order=order;
+    target.closest('.submissions-scroll').scrollTop=0;
+    if(overview)renderOverviewTable();
+    else {state.page=0;renderTable();}
   }else if(key){
     const row=model.byKey.get(key);
     if(row){if(plot)openLanguageOverview(row.lang,key);else inspectRow(row,false);}

@@ -139,6 +139,20 @@ aside h2{font-size:13px}
 .index>.row{flex-wrap:wrap}
 .index input{font-size:13px; max-width:100%}
 .table-scroll{overflow:auto}
+.submissions-scroll{max-height:75vh;max-height:75dvh;margin:10px 0;scroll-padding-top:44px}
+.submissions-scroll table{margin:0;border-collapse:separate;border-spacing:0}
+.submissions-scroll th{position:sticky;top:0;z-index:1;background:var(--inset);padding:0;box-shadow:0 2px 3px #0002}
+.submissions-scroll th button{display:block;width:100%;text-align:inherit;padding:11px 9px}
+.submissions-scroll th button:focus-visible{outline-offset:-3px}
+.submissions-scroll th button::after{content:'↕';display:inline-block;min-width:12px;margin-left:4px;opacity:.6}
+.submissions-scroll th[aria-sort] button{color:var(--accent)}
+.submissions-scroll th[aria-sort=ascending] button::after{content:'↑';opacity:1}
+.submissions-scroll th[aria-sort=descending] button::after{content:'↓';opacity:1}
+.submissions-scroll th:has([data-order=url],[data-order=source]),.submissions-scroll td.entry-link{text-align:center}
+.submissions-scroll td.entry-link{padding:2px 5px;color:var(--muted)}
+.entry-link a{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:5px;vertical-align:middle}
+.entry-link a:hover,.entry-link a:focus-visible{background:var(--edge)}
+.entry-link svg{width:16px;height:16px;stroke:currentColor;stroke-width:1.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
 table{width:100%; border-collapse:collapse; white-space:nowrap; font-size:13px; margin:10px 0}
 th,td{text-align:right; border-bottom:1px solid var(--edge); padding:9px 11px}
 th{font-size:12px; color:var(--muted); font-weight:550}
@@ -198,21 +212,28 @@ body.expanded{overflow:hidden;background:var(--panel)}
 .expanded .workspace{position:fixed;inset:0;z-index:7;display:grid;grid-template-columns:minmax(0,1fr);gap:0;align-items:stretch;background:var(--panel)}
 .expanded .workspace>article{display:flex;flex-direction:column;min-width:0;min-height:0}
 .expanded .chart-card{flex:1;min-height:0;display:flex;flex-direction:column;overflow:auto;border:0;border-radius:0;padding:12px 16px}
-.expanded #filters{display:none!important}
-.expanded.expanded-controls .workspace{grid-template-columns:clamp(257px,20vw,304px) minmax(0,1fr)}
-.expanded.expanded-controls #filters{display:flex!important;position:relative;top:auto;height:100%;max-height:none;border-radius:0;min-height:0}
-.expanded:not(.expanded-controls) .toolbar:not(#scatter-tools),.expanded:not(.expanded-controls) #study-note,.expanded:not(.expanded-controls) #scatter-tools>label,.expanded:not(.expanded-controls) #caption{display:none!important}
-.expanded:not(.expanded-controls) #scatter-tools{padding:4px 0;justify-content:flex-end}
+#chart-settings{display:contents}
+.expanded :is(#filters,#study-note,#caption,#coverage,#series-tool,#input-tool,#comparison-tool){display:none!important}
+.expanded .title,.expanded .chart-actions{flex-wrap:wrap}
+.expanded .chart-actions{margin-left:auto;max-width:100%}
+.expanded:not(.expanded-controls) #chart-settings{display:none}
+.expanded.expanded-controls #chart-settings{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;max-height:35dvh;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:10px 0;flex:none}
+.expanded #chart-settings .toolbar{padding:0;gap:8px 14px}
 .expanded #plot-area{flex:1;min-height:180px}
 .expanded #chart-wrap{position:absolute;inset:0;height:auto!important;max-height:none;margin-top:0}
 .expanded #enlarge{color:var(--accent);border-color:var(--accent)}
-.expanded #fullscreen-controls[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+.expanded #fullscreen-controls[aria-expanded=true]{border-color:var(--accent);color:var(--accent)}
 @media(max-width:650px){
-  .expanded.expanded-controls .workspace{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,38dvh) minmax(0,1fr)}
-  .expanded.expanded-controls #filters{position:relative;width:100%;margin:0;border-bottom:1px solid var(--edge)}
-  .expanded.expanded-controls .chart-card{padding-left:10px;padding-right:10px}
+  .expanded .chart-card{padding-left:10px;padding-right:10px}
   .expanded .title h2{font-size:16px}
   .expanded #fullscreen-label{font-size:12px}
+}
+@media(max-width:355px){
+  .expanded #share-chart{display:none}
+}
+@media(max-height:675px){
+  .expanded #subtitle,.expanded #density-population,.expanded #readout:not(.active){display:none}
+  .expanded.expanded-controls #chart-settings{max-height:30dvh}
 }
 @media(max-width:1100px){
 .tabs{gap:6px}
@@ -352,7 +373,6 @@ nav{gap:10px; font-size:12px}
 .overview-point:hover,.overview-point:focus{stroke:#fff;stroke-width:2}
 #overview-table small{display:block;color:var(--muted);margin-top:3px}
 #overview-table tr.selected-submission{background:#2c3945}
-#overview-table td:last-child a{margin-right:8px}
 #overview-search{max-width:100%}
 @media(max-width:640px){#language-overview .row{flex-wrap:wrap;gap:10px}.overview-panel,#overview-summary{padding:10px}}
 

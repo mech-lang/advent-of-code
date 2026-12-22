@@ -6,7 +6,7 @@
     "no historical variant to reconstruct": 1,
     "no local runner": 22,
     "prepare error": 6,
-    "runtime error": 11,
+    "runtime error": 10,
     "source missing from historical variant": 2,
     "source missing from historical variant and ledger": 4,
     "source unavailable": 4,
@@ -11185,23 +11185,34 @@
       "planned_samples": 256,
       "sample_completion_percent": 100.0,
       "sample_count": 258
+    },
+    {
+      "admitted": 1,
+      "batch": "survey-v581",
+      "collected_samples": 8,
+      "day": 10,
+      "elapsed_seconds": 57.88233423233032,
+      "measured_seconds": 57.318165293,
+      "planned_samples": 8,
+      "sample_completion_percent": 100.0,
+      "sample_count": 12
     }
   ],
   "completion_percent": {
     "attempted": 100.0,
-    "launch": 97.32,
+    "launch": 97.36,
     "loc": 99.5,
-    "memory": 97.32,
-    "preflight_checked": 97.32,
-    "preflight_passed": 97.32,
-    "prepared": 97.32,
-    "resident": 97.32
+    "memory": 97.36,
+    "preflight_checked": 97.36,
+    "preflight_passed": 97.36,
+    "prepared": 97.36,
+    "resident": 97.36
   },
   "discovery": {
     "additional_candidates": 35,
-    "additional_candidates_fully_retimed": 29,
-    "additional_candidates_launch": 29,
-    "additional_candidates_prepared": 29,
+    "additional_candidates_fully_retimed": 30,
+    "additional_candidates_launch": 30,
+    "additional_candidates_prepared": 30,
     "archived_megathreads_refreshed": 12,
     "day12_latest_archived_utc": "2026-12-14T03:11:42+00:00",
     "historical_eligible": 2352,
@@ -11210,8 +11221,8 @@
     "newly_excluded_single_part": 5,
     "newly_reviewed_incomplete": 19
   },
-  "fully_retimed": 2323,
-  "fully_retimed_percent": 97.32,
+  "fully_retimed": 2324,
+  "fully_retimed_percent": 97.36,
   "historical": {
     "binary": 1915,
     "compile": 1993,
@@ -11230,7 +11241,7 @@
   },
   "new_or_untimed_cases_estimate": {
     "count": 143,
-    "seconds": 285.431383986
+    "seconds": 258.53133924
   },
   "per_day": {
     "1": {
@@ -11391,17 +11402,17 @@
       "binary": 50,
       "compile": 51,
       "eligible": 92,
-      "fully_retimed": 88,
-      "fully_retimed_percent": 95.65,
-      "launch": 88,
+      "fully_retimed": 89,
+      "fully_retimed_percent": 96.74,
+      "launch": 89,
       "loc": 92,
-      "memory": 88,
-      "preflight_checked": 88,
-      "preflight_passed": 88,
-      "prepared": 88,
+      "memory": 89,
+      "preflight_checked": 89,
+      "preflight_passed": 89,
+      "prepared": 89,
       "ready_execution_seconds_estimate": 0,
       "remaining_execution_seconds_estimate": 0,
-      "resident": 88
+      "resident": 89
     },
     "11": {
       "attempted": 100,
@@ -11881,11 +11892,11 @@
     },
     "J": {
       "binary_coverage": 0,
-      "launch": 4,
+      "launch": 5,
       "loc": 5,
-      "memory": 4,
-      "prepared": 4,
-      "resident": 4,
+      "memory": 5,
+      "prepared": 5,
+      "resident": 5,
       "retained_compile": 0,
       "total": 5
     },
@@ -12420,7 +12431,7 @@
       "total": 9
     }
   },
-  "preflight_seconds_estimate": 160.0,
+  "preflight_seconds_estimate": 157.5,
   "preparation_history": {
     "adaio91-prepared.ndjson": {
       "attempts": 3,
@@ -13316,6 +13327,11 @@
       "attempts": 3,
       "span_seconds": 16.3,
       "successes": 3
+    },
+    "jio576-prepared.ndjson": {
+      "attempts": 1,
+      "span_seconds": 0.0,
+      "successes": 1
     },
     "jouio199-prepared.ndjson": {
       "attempts": 1,
@@ -14731,50 +14747,50 @@
     "binary_available": 1949,
     "compile_available": 2026,
     "historical_compile_only": 1909,
-    "loc": 2323,
+    "loc": 2324,
     "missing_selected_artifact_compile": [],
     "note": "Selected-runtime artifact coverage uses execution evidence. Compile and size availability additionally includes separately declared historical builds. The language-level applicability estimate remains a broader inventory estimate.",
     "same_artifact_compile": 90,
     "selected_artifact_compile_available": 1126,
     "selected_artifact_size_available": 1126,
     "selected_runtime_build_artifacts": 1126,
-    "timed_pairs": 2323
+    "timed_pairs": 2324
   },
-  "source_only_loc": 34,
-  "time": "2026-12-22T08:00:25.225609+00:00",
+  "source_only_loc": 33,
+  "time": "2026-12-22T08:04:36.353244+00:00",
   "total": {
     "attempted": 2387,
     "binary": 1126,
     "compile": 966,
     "eligible": 2387,
-    "launch": 2323,
+    "launch": 2324,
     "loc": 2375,
-    "memory": 2323,
-    "preflight_checked": 2323,
-    "preflight_passed": 2323,
-    "prepared": 2323,
-    "resident": 2323
+    "memory": 2324,
+    "preflight_checked": 2324,
+    "preflight_passed": 2324,
+    "prepared": 2324,
+    "resident": 2324
   },
   "work_estimate": {
-    "conditional_preparation_seconds_at_recent_rate": 364,
+    "conditional_preparation_seconds_at_recent_rate": 358,
     "estimate_note": "Execution estimate from historical costs and the frozen adaptive sampling policy. Preparation projection assumes the recent recovery rate persists; unresolved tools and source problems may extend it.",
-    "estimated_execution_work_percent": 97.86,
+    "estimated_execution_work_percent": 98.0,
     "estimated_isolated_compile_seconds": 26,
-    "estimated_remaining_collection_wall_seconds": 478,
+    "estimated_remaining_collection_wall_seconds": 447,
     "estimated_total_execution_seconds": 19566,
     "isolated_fresh_compile_measurements": 69,
     "missing_binary_measurements": 59,
     "missing_compile_measurements": 80,
-    "observed_collection_measured_seconds": 38093,
+    "observed_collection_measured_seconds": 38150,
     "observed_collection_wall_multiplier": 1.14,
-    "observed_collection_wall_seconds": 43488,
+    "observed_collection_wall_seconds": 43546,
     "observed_end_to_end": {},
     "recent_preparation_seconds": 1586,
     "recent_preparation_successes": 279,
     "recent_preparation_successes_per_minute": 10.56,
-    "remaining_eligible_cases": 64,
-    "remaining_execution_seconds": 418,
-    "remaining_preflight_seconds": 160,
-    "remaining_preparation_cases": 64
+    "remaining_eligible_cases": 63,
+    "remaining_execution_seconds": 392,
+    "remaining_preflight_seconds": 158,
+    "remaining_preparation_cases": 63
   }
 }

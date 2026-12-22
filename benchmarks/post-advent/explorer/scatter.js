@@ -7,27 +7,27 @@ function scatterCoordinates(domain,bounds){
     y:value=>top+(domain.yMax-value)/(domain.yMax-domain.yMin)*h
   };
 }
-function cameraDomain(domain,fitted,bounds,from,to,factor=1){
+function cameraDomain(domain,fitted,limits,bounds,from,to,factor=1){
   const {left,top,w,h}=bounds;
   const dx=domain.xMax-domain.xMin,dy=domain.yMax-domain.yMin;
   const baseX=fitted.xMax-fitted.xMin,baseY=fitted.yMax-fitted.yMin;
-  factor=Math.max(dx/(baseX*4),Math.min(dx/(baseX/64),factor));
-  const nextX=dx/factor,nextY=dy/factor;
+  const maxX=limits.xMax-limits.xMin,maxY=limits.yMax-limits.yMin;
+  factor=Math.max(dx/maxX,dy/maxY,Math.min(dx/(baseX/64),factor));
+  const nextX=Math.min(maxX,dx/factor),nextY=Math.min(maxY,dy/factor);
   const x=domain.xMin+(from.x-left)*dx/w-(to.x-left)*nextX/w;
   const y=domain.yMax-(from.y-top)*dy/h+(to.y-top)*nextY/h;
-  // Keep at least part of the original coordinate range reachable.
-  const xMin=Math.max(fitted.xMin-nextX/2,Math.min(fitted.xMax-nextX/2,x));
-  const yMax=Math.max(fitted.yMin+nextY/2,Math.min(fitted.yMax+nextY/2,y));
-  return {xMin,xMax:xMin+nextX,yMin:yMax-nextY,yMax};
+  const xMin=Math.max(limits.xMin,Math.min(limits.xMax-nextX,x));
+  const yMax=Math.max(limits.yMin+nextY,Math.min(limits.yMax,y));
+  return {xMin,xMax:Math.min(limits.xMax,xMin+nextX),yMin:Math.max(limits.yMin,yMax-nextY),yMax};
 }
 function zoomScatter(factor){
   const s=scatterState;if(!s)return;
   const {left,top,w,h}=s.bounds,center={x:left+w/2,y:top+h/2};
-  scatterViewport=cameraDomain(s.domain,s.fitted,s.bounds,center,center,factor);
+  scatterViewport=cameraDomain(s.domain,s.fitted,s.limits,s.bounds,center,center,factor);
   draw(true,false);
 }
 function attachScatterGestures(s){
-  const {svg,domain,fitted,bounds,plotContent,heat,updateTicks}=s;
+  const {svg,domain,fitted,limits,bounds,plotContent,heat,updateTicks}=s;
   const {left,top,w,h}=bounds;
   const pointers=new Map();
   let frame=null,wheelTimer=null,start=null,active=false;
@@ -56,7 +56,7 @@ function attachScatterGestures(s){
   }
   function move(from,to,factor){
     begin();
-    scatterViewport=cameraDomain(scatterViewport||domain,fitted,bounds,from,to,factor);
+    scatterViewport=cameraDomain(scatterViewport||domain,fitted,limits,bounds,from,to,factor);
     if(frame===null)frame=requestAnimationFrame(paint);
   }
   function finish(){
@@ -259,7 +259,8 @@ function renderScatter(previous){
   const scale=$('scatter-scale').value,percentile=scale==='percentile';
   const transformX=percentile?percentileRank(model.rows.map(r=>r.x)):Math.log2;
   const transformY=percentile?percentileRank(model.rows.map(r=>r.y)):Math.log2;
-  const fitted=percentile?percentileDomain(entries,fit,transformX,transformY):domainFor(model.rows,fit,entries);
+  const limits=percentile?{xMin:0,xMax:100,yMin:0,yMax:100}:ratioDomainLimits(model.rows);
+  const fitted=fit?(percentile?percentileDomain(entries,true,transformX,transformY):domainFor(model.rows,true,entries)):limits;
   const domain=scatterViewport||fitted,bounds={width,height,...margins,w,h};
   const coordinates=scatterCoordinates(domain,bounds);
   const CX=coordinates.x,CY=coordinates.y;
@@ -346,7 +347,7 @@ function renderScatter(previous){
   const labels=node('g',{'data-layer':'names'},plot);
   const groups=new Map(),summaryByLanguage=new Map(entries.map(s=>[s.lang,s]));
   const marks=[],points=new Map();
-  scatterState={scale,transformX,transformY,CX,CY,svg,axes,ticks,domain,samplePlot,points,groups,entries,summaryByLanguage,marks,layers,contours,X,Y,active:null,regions:new Map(),bounds,fitted,plotContent:plot,heat,updateTicks};
+  scatterState={scale,transformX,transformY,CX,CY,svg,axes,ticks,domain,samplePlot,points,groups,entries,summaryByLanguage,marks,layers,contours,X,Y,active:null,regions:new Map(),bounds,fitted,limits,plotContent:plot,heat,updateTicks};
   if($('show-global').checked){
     // Each visible language contributes once. Dispersion is in log coordinates.
     const p=reference(entries),x=X(p.x),y=Y(p.y);

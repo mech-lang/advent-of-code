@@ -288,6 +288,12 @@ nav{gap:10px; font-size:12px}
 .group-actions{font-size:11px;margin-bottom:4px;color:var(--muted)}
 .group-option{display:flex;gap:6px;padding:3px 1px;cursor:pointer;color:var(--ink)}
 .group-option small{margin-left:auto;color:var(--muted);font:11px var(--mono)}
+.color-tools{padding:9px 0 6px;align-items:center}
+#group-legend{display:flex;gap:5px;flex:1;flex-wrap:wrap}
+#group-legend[hidden]{display:none}
+.group-chip{display:inline-flex;align-items:center;gap:5px;padding:4px 7px;border:1px solid var(--edge);border-radius:4px;background:var(--panel);color:var(--ink);font-size:11px;white-space:nowrap}
+.group-chip[aria-pressed=false]{opacity:.42;text-decoration:line-through}
+.group-chip small{color:var(--muted);font:10px var(--mono)}
 .classification{font-size:12px;color:var(--muted)}
 .ranking-cards{display:grid;gap:12px;padding:2px 0 9px}
 .ranking-card{border:1px solid var(--edge);border-radius:7px;padding:12px;min-width:0;background:var(--panel)}

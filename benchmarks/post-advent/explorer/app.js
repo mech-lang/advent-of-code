@@ -13,7 +13,7 @@ const golfMode=()=>$('golf-filter').querySelector('input:checked').value;
 const nonGolf=filterGolf(entries,'exclude');
 const golfed=filterGolf(entries,'only').sort((a,b)=>a.day-b.day||a.lang.localeCompare(b.lang));
 const palette=Object.fromEntries(names.map(k=>[k,darkColor(colors[k])]));
-const col=k=>k==='Other'?'#7e909e':(palette[k]??'#7e909e');
+const col=k=>k==='Other'?'#7e909e':state.colorMode==='language'?(palette[k]??'#7e909e'):(languageGroupColor(k,'execution')??'#7e909e');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Reuse formatters when replacing the visible table during a transition.
 const num=new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format;
@@ -74,7 +74,7 @@ const tabs={
  pie:['Pie',tabIcon('M8 2a8 8 0 1 0 10 10H8V2zm3 0v7h7a8 8 0 0 0-7-7z')]
 };
 const state={view:'scatter',days:new Set(DAYS),langs:new Set(names),pinned:new Set(),byCount:true,
- other:false,top:10,page:0,order:'day',asc:true,groupFilters:defaultLanguageGroups(),rankingReference:''};
+ other:false,top:10,page:0,order:'day',asc:true,colorMode:'language',groupFilters:defaultLanguageGroups(),rankingReference:''};
 let model,scatterState,baseHint='';
 const countView=()=>['histogram','pie'].includes(state.view);
 const boxView=()=>['speed','memory','compile','binary','loc'].includes(state.view);
@@ -186,15 +186,22 @@ function renderGroups(){
     $(dimension+'-selection').textContent=`${enabled.size}/${Object.keys(groups).length}`;
     const counts=Object.fromEntries(Object.keys(groups).map(id=>[id,0]));
     for(const lang of model.ungrouped.keys())counts[languageGroup(lang,dimension)]++;
-    const options=Object.entries(groups).map(([id,g])=>`<label class="group-option" title="${esc(g.label)}"><input type="checkbox" data-group="${dimension}" data-category="${id}" ${enabled.has(id)?'checked':''}><span>${esc(g.label)}</span><small>${counts[id]}</small></label>`).join('');
+    const options=Object.entries(groups).map(([id,g])=>`<label class="group-option" title="${esc(g.label)}"><input type="checkbox" data-group="${dimension}" data-category="${id}" ${enabled.has(id)?'checked':''}><i class="swatch" style="--c:${g.color}"></i><span>${esc(g.label)}</span><small>${counts[id]}</small></label>`).join('');
     const html=`<div class="row group-actions"><span>Strategies</span><div><button class="link" data-group-action="all" data-dimension="${dimension}">All</button><button class="link" data-group-action="none" data-dimension="${dimension}">None</button></div></div>${options}`;
     const elem=$(dimension+'-groups');if(elem.innerHTML!==html)elem.innerHTML=html;
   }
-
+  const mode=state.colorMode,legend=$('group-legend');
+  legend.hidden=mode==='language';
+  if(mode==='language'){legend.replaceChildren();return;}
+  const counts=new Map();for(const lang of model.ungrouped.keys()){
+    const group=languageGroup(lang,mode);counts.set(group,(counts.get(group)??0)+1);
+  }
+  legend.innerHTML=Object.entries(languageGroups[mode]).filter(([id])=>counts.has(id)).map(([id,g])=>`<button type="button" class="group-chip" data-toggle-group="${mode}" data-category="${id}" aria-pressed="${state.groupFilters[mode].has(id)}" title="Toggle ${esc(g.label)} · Shift-click to isolate"><i class="swatch" style="--c:${g.color}"></i>${esc(g.label)} <small>${counts.get(id)}</small></button>`).join('');
 }
-function render(resetPage=true){
+function render(resetPage=true,resetCamera=true){
   if(resetPage){state.page=0;state.other=false}
-  scatterViewport=null;clearHover();model=makeModel();
+  if(resetCamera)scatterViewport=null;
+  clearHover();model=makeModel();
   const {rows,active,all}=model;
   $('golf-count').textContent=model.flagged.length;
   $('golf-count').disabled=!model.flagged.length;
@@ -283,7 +290,7 @@ function setMinimum(n){
 }
 function reset(){
   requestedMinimum=1;
-  Object.assign(state,{days:new Set(DAYS),langs:new Set(names),pinned:new Set(),byCount:true,top:10,order:'day',asc:true,groupFilters:defaultLanguageGroups(),rankingReference:''});
+  Object.assign(state,{days:new Set(DAYS),langs:new Set(names),pinned:new Set(),byCount:true,top:10,order:'day',asc:true,colorMode:'language',groupFilters:defaultLanguageGroups(),rankingReference:''});
   for(const el of document.querySelectorAll('select,input')){
     if(el.id==='series')continue; // Reset filters within the selected study.
     if(el.tagName==='SELECT')el.selectedIndex=Math.max(0,[...el.options].findIndex(o=>o.defaultSelected));

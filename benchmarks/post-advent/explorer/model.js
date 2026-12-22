@@ -154,18 +154,24 @@ function reference(points){
 }
 // Filter changes can zoom the plot without changing the daily baselines.
 // Use the summaries already computed for the language markers.
+// The data extent is the hard bound for both ratio axes. A tiny extent is
+// necessary only when every observation on an axis has exactly the ratio 1.
+function ratioDomainLimits(rows){
+  const maximum=axis=>Math.max(0,...rows.map(r=>Math.log2(r[axis])).filter(Number.isFinite))||1/1024;
+  return {xMin:0,xMax:maximum('x'),yMin:0,yMax:maximum('y')};
+}
 function domainFor(rows,focus,medians){
-  const members=focus?(medians??[...group(rows,'lang')].map(([lang,v])=>summarize(lang,v))):rows;
+  const limits=ratioDomainLimits(rows);
+  if(!focus)return limits;
+  const members=medians??[...group(rows,'lang')].map(([lang,v])=>summarize(lang,v));
   function span(axis,pad){
-    let lo=Infinity,hi=-Infinity;
-    for(const r of members)if(r[axis]>0){
-      const v=Math.log2(r[axis]);
-      lo=Math.min(lo,v);hi=Math.max(hi,v);
-    }
-    if(!Number.isFinite(lo))return [-pad,2];
-    const width=Math.max(2.3,hi-lo+pad+.25);
-    const min=Math.max(-pad,(lo+hi+.25-pad-width)/2);
-    return [min,min+width];
+    const max=limits[axis+'Max'];
+    const values=members.map(r=>Math.log2(r[axis])).filter(Number.isFinite);
+    if(!values.length)return [0,max];
+    const lo=Math.min(...values),hi=Math.max(...values);
+    const width=Math.min(max,Math.max(2.3,hi-lo+pad+.25));
+    const min=Math.max(0,Math.min(max-width,(lo+hi+.25-pad-width)/2));
+    return [min,Math.min(max,min+width)];
   }
   const [xMin,xMax]=span('x',.15),[yMin,yMax]=span('y',.18);
   return {xMin,xMax,yMin,yMax};
@@ -202,11 +208,11 @@ function percentileRank(values){
 }
 function percentileDomain(medians,focus,transformX,transformY){
   function span(axis,transform){
-    if(!focus)return [-2,102];
+    if(!focus)return [0,100];
     const values=medians.map(r=>transform(r[axis])).filter(Number.isFinite);
-    if(!values.length)return [-2,102];
-    const lo=Math.min(...values),hi=Math.max(...values),width=Math.max(15,hi-lo+6);
-    const min=Math.max(-2,Math.min(102-width,(lo+hi-width)/2));
+    if(!values.length)return [0,100];
+    const lo=Math.min(...values),hi=Math.max(...values),width=Math.min(100,Math.max(15,hi-lo+6));
+    const min=Math.max(0,Math.min(100-width,(lo+hi-width)/2));
     return [min,min+width];
   }
   const [xMin,xMax]=span('x',transformX),[yMin,yMax]=span('y',transformY);

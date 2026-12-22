@@ -66,6 +66,17 @@ test('full-day baselines, fixed scale, and direct links',()=>{
   normalize(a);
   assert.equal(byLanguage(a,new Set([1]),1,false).get('B')[0].length,3);
 });
+test('ratio domains are bounded by one and each measured maximum',()=>{
+  const rows=[{x:1,y:2},{x:3,y:64},{x:16,y:4}];
+  const bounds=domainFor(rows,false);
+  assert.equal(bounds.xMin,0);assert.equal(bounds.yMin,0);
+  assert.equal(bounds.xMax,4);assert.equal(bounds.yMax,6);
+  const focused=domainFor(rows,true,[{x:16,y:64}]);
+  assert.ok(focused.xMin>=0&&focused.yMin>=0&&focused.xMax<=4&&focused.yMax<=6);
+  const narrow=domainFor([{x:1.00001,y:1}],false);
+  assert.equal(narrow.xMax,Math.log2(1.00001));
+  assert.ok(narrow.yMax>narrow.yMin);
+});
 test('reviewed flags apply before language filters and rebase adjusted results without changing the original',()=>{
   const reviews=JSON.parse(read('golf.json'));
   const flagged=entries.filter(r=>r.golf);
@@ -371,8 +382,8 @@ test('percentile ranks preserve ties and spread distinct ratios',()=>{
   assert.equal(context.percentileRank([3,3])(3),50);
   assert.equal(context.percentileRank([3])(3),50);
   const domain=context.percentileDomain([],false,rank,rank);
-  assert.equal(domain.xMin,-2);
-  assert.equal(domain.xMax,102);
+  assert.equal(domain.xMin,0);
+  assert.equal(domain.xMax,100);
   const projected=project(timed,'loc','speed');
   const values=projected.map(p=>p.x);
   const percentile=context.percentileRank(values);

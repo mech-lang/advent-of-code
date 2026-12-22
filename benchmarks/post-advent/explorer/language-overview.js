@@ -100,7 +100,7 @@ function renderOverviewChart(){
   for(const r of points){
     const selected=r.key===overviewSelected;
     const details=`Day ${r.day} · ${r.author} · ${metrics[x].title} ${ratio(r.x)} · ${metrics[y].title} ${ratio(r.y)}`;
-    const dot=node('circle',{cx:cx(tx(r.x)),cy:cy(ty(r.y)),r:selected?7:4.5,fill:palette[r.lang]||'#7e909e',
+    const dot=node('circle',{cx:cx(tx(r.x)),cy:cy(ty(r.y)),r:selected?7:4.5,fill:col(r.lang),
       stroke:selected?'#fff':'none','stroke-width':2,class:'overview-point','data-overview-entry':r.key,role:'button',tabindex:0,'aria-label':details},svg);
     node('title',{},dot).textContent=details;
   }

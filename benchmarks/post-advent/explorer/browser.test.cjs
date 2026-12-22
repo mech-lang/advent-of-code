@@ -24,8 +24,17 @@ test("interactive Advent report", async t => {
   assert.equal(await page.locator(".mark").count(),await page.evaluate(()=>model.rows.length));
   assert.equal(new URL(page.url()).searchParams.get('series'),null);
   const originalCount=await page.locator('.mark').count();
-  assert.equal(await page.locator('#color-mode,#paradigm-filter,#paradigm-tag').count(),0);
-  await page.click('#execution-filter summary');
+  assert.equal(await page.locator('#paradigm-filter,#paradigm-tag').count(),0);
+  assert.deepEqual(await page.locator('#color-mode option').evaluateAll(options=>options.map(o=>o.value)),['language','execution']);
+  await page.selectOption('#color-mode','execution');
+  await settled(page);
+  assert.ok(await page.locator('#group-legend').isVisible());
+  assert.equal(await page.evaluate(()=>col('Mech')),await page.evaluate(()=>languageGroups.execution.native.color));
+  await page.click('[data-toggle-group="execution"][data-category="native"]',{modifiers:['Shift']});
+  await settled(page);
+  assert.ok(await page.evaluate(()=>model.rows.every(r=>languageGroup(r.lang,'execution')==='native')));
+  await page.click('#reset-groups');
+  await page.selectOption('#color-mode','language');
   await page.click('[data-group-action="none"][data-dimension="execution"]');
   await page.check('[data-group="execution"][data-category="native"]');
   await settled(page);
@@ -596,7 +605,27 @@ test("scatter motion follows submissions and medians through interruptions", asy
   assert.equal(await page.locator("#chart .mark[transform]").count(),0);
   const zoom=await page.evaluate(async()=>{
     const frame=()=>new Promise(resolve=>requestAnimationFrame(resolve));
-    const snapshot=()=>scatterState.axes.y.step;
+    const span=(domain,axis)=>domain[axis+'Max']-domain[axis+'Min'];
+    const findZoomAxis=()=>{
+      const focused=domainFor(model.rows,true,model.summaries);
+      return ['x','y'].find(axis=>span(scatterState.domain,axis)>span(focused,axis)+1e-8);
+    };
+    let axis=findZoomAxis();
+    if(!axis){
+      // The hard bounds can make a median frame equal to the full field
+      // when an extreme language has only one observation. Choose a field
+      // with a genuine median zoom so that we still test axis interpolation.
+      const candidate=model.summaries.find(s=>{
+        const full=domainFor(s.points,false),focused=domainFor(s.points,true,[s]);
+        return ['x','y'].some(axis=>span(full,axis)>span(focused,axis)+1e-8);
+      });
+      if(!candidate)throw Error('No language with a smaller median frame');
+      state.langs=new Set([candidate.lang]);render();
+      while(document.querySelector("#chart[data-moving]"))await frame();
+      axis=findZoomAxis();
+    }
+    if(!axis)throw Error('Expected a narrower median frame');
+    const snapshot=()=>Math.abs(scatterState.axes[axis].step);
     const before=snapshot(),total=scatterState.marks.length;
     const select=document.getElementById("chart-axes");
     select.value="means";select.dispatchEvent(new Event("change",{bubbles:true}));
@@ -606,7 +635,7 @@ test("scatter motion follows submissions and medians through interruptions", asy
     const end=snapshot();
     return {before,middle,end,total,restored:document.querySelectorAll("#chart .mark").length};
   });
-  assert.ok(zoom.end<zoom.middle&&zoom.middle<zoom.before,JSON.stringify(zoom));
+  assert.ok(zoom.end>zoom.middle&&zoom.middle>zoom.before,JSON.stringify(zoom));
   assert.equal(zoom.total,zoom.restored);
   await page.emulateMedia({reducedMotion:"reduce"});
   assert.equal(await page.evaluate(()=>{
@@ -774,6 +803,11 @@ test("scatter camera supports trackpad pinch, mouse drag, touch pinch and reset"
   await settled(page);
   const originalCount=await page.locator('.mark').count();
   const originalDomain=await page.evaluate(()=>scatterState.domain);
+  const limits=await page.evaluate(()=>scatterState.limits);
+  assert.deepEqual(originalDomain,limits);
+  assert.equal(limits.xMin,0);assert.equal(limits.yMin,0);
+  const maxima=await page.evaluate(()=>[Math.max(...model.rows.map(r=>Math.log2(r.x))),Math.max(...model.rows.map(r=>Math.log2(r.y)))]);
+  assert.deepEqual([limits.xMax,limits.yMax],maxima);
   const span=d=>d.xMax-d.xMin;
   const plot=await page.locator('#chart').boundingBox();
   const cx=plot.x+plot.width*.54,cy=plot.y+plot.height*.45;
@@ -793,6 +827,16 @@ test("scatter camera supports trackpad pinch, mouse drag, touch pinch and reset"
   assert.notEqual(panned.xMin,zoomed.xMin);
   assert.ok(Math.abs(span(panned)-span(zoomed))<1e-7);
   assert.equal(await page.locator('.mark').count(),originalCount);
+  await page.selectOption('#color-mode','execution');
+  await settled(page);
+  assert.deepEqual(await page.evaluate(()=>scatterState.domain),panned);
+  await page.selectOption('#color-mode','language');
+  await settled(page);
+  await page.mouse.move(cx,cy);
+  await page.mouse.wheel(-100000,100000);
+  await page.waitForFunction(()=>scatterState.domain.xMin===0&&scatterState.domain.yMin===0&&!scatterState.gesturing);
+  await page.mouse.wheel(100000,-100000);
+  await page.waitForFunction(()=>scatterState.domain.xMax===scatterState.limits.xMax&&scatterState.domain.yMax===scatterState.limits.yMax&&!scatterState.gesturing);
   await page.click('#zoom-reset');
   assert.deepEqual(await page.evaluate(()=>scatterState.domain),originalDomain);
   await page.click('#zoom-in');
@@ -813,6 +857,7 @@ test("scatter camera supports trackpad pinch, mouse drag, touch pinch and reset"
   await page.selectOption('#scatter-scale','percentile');
   await settled(page);
   const percentile=await page.evaluate(()=>scatterState.domain);
+  assert.deepEqual(percentile,{xMin:0,xMax:100,yMin:0,yMax:100});
   await page.click('#zoom-in');
   assert.ok(span(await page.evaluate(()=>scatterState.domain))<span(percentile));
   assert.doesNotMatch(await page.innerHTML('#chart-wrap'),/NaN|Infinity/);

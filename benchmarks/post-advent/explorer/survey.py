@@ -176,9 +176,11 @@ def retiming_rows(root, entries, current=None):
             if type(r['loc']) is not int or r['loc']<=0:raise ValueError('Invalid source length')
             row['loc']=r['loc']
         retained=r.get('retained_build_metrics',{})
+        isolated=verified_isolated_build(launch,key) if launch else None
+        matched_compile=launch and launch.get('compile_provenance') in ('historical matching artifact','fresh isolated build matching artifact')
         compile=retained.get('compile')
         binary=retained.get('binary')
-        if compile:
+        if compile and not (isolated or matched_compile):
             if type(compile['ns']) is not int or compile['ns']<=0:raise ValueError('Invalid retained compile time')
             row.update(compileMs=compile['ns']/1_000_000,compileSteps=compile['steps'],compileTarget=compile['target'])
             row['notes'].append('Compile time from separately measured historical build')
@@ -195,11 +197,10 @@ def retiming_rows(root, entries, current=None):
             row.setdefault('compileTarget',binary.get('target','native'))
             row['notes'].append('Binary size from separately measured historical build')
         # A concurrent preparation time is not comparable with a separate build measurement.
-        isolated=verified_isolated_build(launch,key) if launch else None
-        if isolated and 'compileMs' not in row:
+        if isolated:
             row.update(compileMs=isolated['ns']/1_000_000,compileSteps=len(isolated['steps']),compileTarget=isolated['artifacts'][0]['target'])
             row['notes'].append('Compile time from isolated build of the same verified source · '+launch['compile_provenance'])
-        elif launch and 'compileMs' not in row and launch.get('compile_provenance') in ('historical matching artifact','fresh isolated build matching artifact'):
+        elif matched_compile:
             row.update(compileMs=launch['compile_ns']/1_000_000,compileSteps=1,compileTarget=launch['artifacts'][0]['target'])
             row['notes'].append('Compile time with matching artifact digest · '+launch['compile_provenance'])
     if variants:raise ValueError('Unexpected runtime metadata keys')

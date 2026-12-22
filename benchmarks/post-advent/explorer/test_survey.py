@@ -58,10 +58,12 @@ class SurveyTest(unittest.TestCase):
         build['seal']=checksum(build)
         window=self.window | dict(input_sha256='d'*64,alternate_input_sha256='e'*64,artifacts=[artifact],compile_ns=400,
                                   compile_provenance='fresh isolated build of verified source variant',compile_build=build)
-        sample=self.sample | dict(measurements=dict(launch=window),retained_build_metrics=dict(binary=dict(target='native',files=[dict(bytes=200,sha256='4'*64)])))
+        sample=self.sample | dict(measurements=dict(launch=window),retained_build_metrics=dict(binary=dict(target='native',files=[dict(bytes=200,sha256='4'*64)]),
+               compile=dict(ns=900,steps=1,target='native')))
         result,_=self.read([sample])
         self.assertEqual(result['bytes'],100)
         self.assertEqual(result['compileMs'],400/1e6)
+        self.assertNotIn('Compile time from separately measured historical build',result['notes'])
         build['ns']=401
         with self.assertRaises(ValueError):self.read([sample])
 

@@ -4,21 +4,22 @@
     "adapter_or_build_needed": 1,
     "build failed": 1,
     "no historical variant to reconstruct": 1,
-    "no local runner": 22,
-    "prepare error": 6,
-    "runtime error": 7,
+    "no local runner": 20,
+    "not attempted": 3,
+    "prepare error": 4,
+    "runtime error": 5,
     "source missing from historical variant": 2,
     "source missing from historical variant and ledger": 4,
-    "source unavailable": 2,
+    "source unavailable": 1,
     "validation_failed": 5
   },
   "build_metric_applicability_estimate": {
-    "binary": 2026,
-    "binary_coverage_percent": 97.15,
-    "compile": 2117,
-    "compile_coverage_percent": 96.55,
-    "missing_binary": 58,
-    "missing_compile": 79
+    "binary": 2049,
+    "binary_coverage_percent": 96.06,
+    "compile": 2140,
+    "compile_coverage_percent": 95.51,
+    "missing_binary": 81,
+    "missing_compile": 102
   },
   "cohorts": [
     {
@@ -11515,23 +11516,34 @@
       "planned_samples": 256,
       "sample_completion_percent": 100.0,
       "sample_count": 258
+    },
+    {
+      "admitted": 1,
+      "batch": "survey-v611",
+      "collected_samples": 8,
+      "day": 9,
+      "elapsed_seconds": 2323.922201395035,
+      "measured_seconds": 2323.150147041,
+      "planned_samples": 8,
+      "sample_completion_percent": 100.0,
+      "sample_count": 12
     }
   ],
   "completion_percent": {
-    "attempted": 100.0,
-    "launch": 97.63,
-    "loc": 99.58,
-    "memory": 97.63,
-    "preflight_checked": 97.63,
-    "preflight_passed": 97.63,
-    "prepared": 97.63,
-    "resident": 97.63
+    "attempted": 99.88,
+    "launch": 96.75,
+    "loc": 99.67,
+    "memory": 96.75,
+    "preflight_checked": 96.75,
+    "preflight_passed": 96.75,
+    "prepared": 97.82,
+    "resident": 96.75
   },
   "discovery": {
-    "additional_candidates": 55,
+    "additional_candidates": 78,
     "additional_candidates_fully_retimed": 53,
     "additional_candidates_launch": 53,
-    "additional_candidates_prepared": 53,
+    "additional_candidates_prepared": 74,
     "archived_megathreads_refreshed": 12,
     "day12_latest_archived_utc": "2026-12-14T03:11:42+00:00",
     "historical_eligible": 2352,
@@ -11540,8 +11552,8 @@
     "newly_excluded_single_part": 5,
     "newly_reviewed_incomplete": 19
   },
-  "fully_retimed": 2350,
-  "fully_retimed_percent": 97.63,
+  "fully_retimed": 2351,
+  "fully_retimed_percent": 96.75,
   "historical": {
     "binary": 1915,
     "compile": 1993,
@@ -11559,172 +11571,172 @@
     "resident": 91
   },
   "new_or_untimed_cases_estimate": {
-    "count": 163,
-    "seconds": 144.981723474
+    "count": 186,
+    "seconds": 204.807820716
   },
   "per_day": {
     "1": {
-      "attempted": 341,
+      "attempted": 344,
       "binary": 143,
       "compile": 95,
-      "eligible": 341,
+      "eligible": 344,
       "fully_retimed": 332,
-      "fully_retimed_percent": 97.36,
+      "fully_retimed_percent": 96.51,
       "launch": 332,
-      "loc": 339,
+      "loc": 342,
       "memory": 332,
       "preflight_checked": 332,
       "preflight_passed": 332,
-      "prepared": 332,
-      "ready_execution_seconds_estimate": 0,
+      "prepared": 335,
+      "ready_execution_seconds_estimate": 0.4,
       "remaining_execution_seconds_estimate": 37.3,
       "resident": 332
     },
     "2": {
-      "attempted": 355,
+      "attempted": 356,
       "binary": 160,
       "compile": 128,
-      "eligible": 355,
+      "eligible": 357,
       "fully_retimed": 347,
-      "fully_retimed_percent": 97.75,
+      "fully_retimed_percent": 97.2,
       "launch": 347,
-      "loc": 353,
+      "loc": 355,
       "memory": 347,
       "preflight_checked": 347,
       "preflight_passed": 347,
-      "prepared": 347,
-      "ready_execution_seconds_estimate": 0,
+      "prepared": 348,
+      "ready_execution_seconds_estimate": 0.1,
       "remaining_execution_seconds_estimate": 69.3,
       "resident": 347
     },
     "3": {
-      "attempted": 275,
+      "attempted": 277,
       "binary": 132,
       "compile": 108,
-      "eligible": 275,
+      "eligible": 277,
       "fully_retimed": 270,
-      "fully_retimed_percent": 98.18,
+      "fully_retimed_percent": 97.47,
       "launch": 270,
-      "loc": 275,
+      "loc": 277,
       "memory": 270,
       "preflight_checked": 270,
       "preflight_passed": 270,
-      "prepared": 270,
-      "ready_execution_seconds_estimate": 0,
+      "prepared": 272,
+      "ready_execution_seconds_estimate": 5.1,
       "remaining_execution_seconds_estimate": 0,
       "resident": 270
     },
     "4": {
-      "attempted": 288,
+      "attempted": 289,
       "binary": 144,
       "compile": 131,
-      "eligible": 288,
+      "eligible": 289,
       "fully_retimed": 283,
-      "fully_retimed_percent": 98.26,
+      "fully_retimed_percent": 97.92,
       "launch": 283,
-      "loc": 288,
+      "loc": 289,
       "memory": 283,
       "preflight_checked": 283,
       "preflight_passed": 283,
-      "prepared": 283,
-      "ready_execution_seconds_estimate": 0,
+      "prepared": 284,
+      "ready_execution_seconds_estimate": 0.1,
       "remaining_execution_seconds_estimate": 7.5,
       "resident": 283
     },
     "5": {
-      "attempted": 268,
+      "attempted": 269,
       "binary": 136,
       "compile": 120,
-      "eligible": 268,
+      "eligible": 269,
       "fully_retimed": 258,
-      "fully_retimed_percent": 96.27,
+      "fully_retimed_percent": 95.91,
       "launch": 258,
-      "loc": 267,
+      "loc": 268,
       "memory": 258,
       "preflight_checked": 258,
       "preflight_passed": 258,
-      "prepared": 258,
-      "ready_execution_seconds_estimate": 0,
+      "prepared": 261,
+      "ready_execution_seconds_estimate": 2.7,
       "remaining_execution_seconds_estimate": 7.4,
       "resident": 258
     },
     "6": {
-      "attempted": 203,
+      "attempted": 205,
       "binary": 98,
       "compile": 94,
-      "eligible": 203,
+      "eligible": 205,
       "fully_retimed": 198,
-      "fully_retimed_percent": 97.54,
+      "fully_retimed_percent": 96.59,
       "launch": 198,
-      "loc": 202,
+      "loc": 204,
       "memory": 198,
       "preflight_checked": 198,
       "preflight_passed": 198,
-      "prepared": 198,
-      "ready_execution_seconds_estimate": 0,
+      "prepared": 201,
+      "ready_execution_seconds_estimate": 1.6,
       "remaining_execution_seconds_estimate": 4.5,
       "resident": 198
     },
     "7": {
-      "attempted": 122,
+      "attempted": 124,
       "binary": 58,
       "compile": 54,
-      "eligible": 122,
+      "eligible": 124,
       "fully_retimed": 118,
-      "fully_retimed_percent": 96.72,
+      "fully_retimed_percent": 95.16,
       "launch": 118,
-      "loc": 122,
+      "loc": 124,
       "memory": 118,
       "preflight_checked": 118,
       "preflight_passed": 118,
-      "prepared": 118,
-      "ready_execution_seconds_estimate": 0,
+      "prepared": 122,
+      "ready_execution_seconds_estimate": 9.4,
       "remaining_execution_seconds_estimate": 2.8,
       "resident": 118
     },
     "8": {
-      "attempted": 194,
+      "attempted": 196,
       "binary": 88,
       "compile": 79,
-      "eligible": 194,
+      "eligible": 196,
       "fully_retimed": 190,
-      "fully_retimed_percent": 97.94,
+      "fully_retimed_percent": 96.94,
       "launch": 190,
-      "loc": 194,
+      "loc": 196,
       "memory": 190,
       "preflight_checked": 190,
       "preflight_passed": 190,
-      "prepared": 190,
-      "ready_execution_seconds_estimate": 0,
+      "prepared": 192,
+      "ready_execution_seconds_estimate": 0.4,
       "remaining_execution_seconds_estimate": 4.2,
       "resident": 190
     },
     "9": {
-      "attempted": 87,
+      "attempted": 90,
       "binary": 44,
       "compile": 42,
-      "eligible": 87,
-      "fully_retimed": 84,
-      "fully_retimed_percent": 96.55,
-      "launch": 84,
-      "loc": 87,
-      "memory": 84,
-      "preflight_checked": 84,
-      "preflight_passed": 84,
-      "prepared": 84,
-      "ready_execution_seconds_estimate": 0,
+      "eligible": 90,
+      "fully_retimed": 85,
+      "fully_retimed_percent": 94.44,
+      "launch": 85,
+      "loc": 90,
+      "memory": 85,
+      "preflight_checked": 85,
+      "preflight_passed": 85,
+      "prepared": 88,
+      "ready_execution_seconds_estimate": 13.5,
       "remaining_execution_seconds_estimate": 0,
-      "resident": 84
+      "resident": 85
     },
     "10": {
       "attempted": 94,
       "binary": 53,
       "compile": 54,
-      "eligible": 94,
+      "eligible": 95,
       "fully_retimed": 94,
-      "fully_retimed_percent": 100.0,
+      "fully_retimed_percent": 98.95,
       "launch": 94,
-      "loc": 94,
+      "loc": 95,
       "memory": 94,
       "preflight_checked": 94,
       "preflight_passed": 94,
@@ -11734,36 +11746,36 @@
       "resident": 94
     },
     "11": {
-      "attempted": 101,
+      "attempted": 102,
       "binary": 50,
       "compile": 45,
-      "eligible": 101,
+      "eligible": 103,
       "fully_retimed": 99,
-      "fully_retimed_percent": 98.02,
+      "fully_retimed_percent": 96.12,
       "launch": 99,
-      "loc": 99,
+      "loc": 102,
       "memory": 99,
       "preflight_checked": 99,
       "preflight_passed": 99,
-      "prepared": 99,
-      "ready_execution_seconds_estimate": 0,
+      "prepared": 100,
+      "ready_execution_seconds_estimate": 0.2,
       "remaining_execution_seconds_estimate": 0,
       "resident": 99
     },
     "12": {
-      "attempted": 79,
+      "attempted": 81,
       "binary": 40,
       "compile": 36,
-      "eligible": 79,
+      "eligible": 81,
       "fully_retimed": 77,
-      "fully_retimed_percent": 97.47,
+      "fully_retimed_percent": 95.06,
       "launch": 77,
-      "loc": 77,
+      "loc": 80,
       "memory": 77,
       "preflight_checked": 77,
       "preflight_passed": 77,
-      "prepared": 77,
-      "ready_execution_seconds_estimate": 0,
+      "prepared": 80,
+      "ready_execution_seconds_estimate": 31.6,
       "remaining_execution_seconds_estimate": 0,
       "resident": 77
     }
@@ -11892,22 +11904,22 @@
     "C": {
       "binary_coverage": 60,
       "launch": 60,
-      "loc": 60,
+      "loc": 70,
       "memory": 60,
-      "prepared": 60,
+      "prepared": 70,
       "resident": 60,
       "retained_compile": 48,
-      "total": 60
+      "total": 70
     },
     "C#": {
       "binary_coverage": 122,
       "launch": 122,
-      "loc": 122,
+      "loc": 123,
       "memory": 122,
-      "prepared": 122,
+      "prepared": 123,
       "resident": 122,
       "retained_compile": 119,
-      "total": 122
+      "total": 123
     },
     "C++": {
       "binary_coverage": 125,
@@ -12242,12 +12254,12 @@
     "Jou": {
       "binary_coverage": 1,
       "launch": 1,
-      "loc": 1,
+      "loc": 12,
       "memory": 1,
-      "prepared": 1,
+      "prepared": 9,
       "resident": 1,
       "retained_compile": 1,
-      "total": 1
+      "total": 12
     },
     "Julia": {
       "binary_coverage": 25,
@@ -12472,9 +12484,9 @@
     "Python": {
       "binary_coverage": 551,
       "launch": 584,
-      "loc": 584,
+      "loc": 586,
       "memory": 584,
-      "prepared": 584,
+      "prepared": 585,
       "resident": 584,
       "retained_compile": 551,
       "total": 588
@@ -12552,19 +12564,19 @@
     "Rust": {
       "binary_coverage": 271,
       "launch": 271,
-      "loc": 271,
+      "loc": 272,
       "memory": 271,
-      "prepared": 271,
+      "prepared": 272,
       "resident": 271,
       "retained_compile": 263,
-      "total": 271
+      "total": 272
     },
     "SQL": {
       "binary_coverage": 0,
       "launch": 23,
       "loc": 27,
       "memory": 23,
-      "prepared": 23,
+      "prepared": 26,
       "resident": 23,
       "retained_compile": 0,
       "total": 27
@@ -12661,11 +12673,11 @@
     },
     "Uiua": {
       "binary_coverage": 0,
-      "launch": 36,
+      "launch": 37,
       "loc": 38,
-      "memory": 36,
-      "prepared": 36,
-      "resident": 36,
+      "memory": 37,
+      "prepared": 37,
+      "resident": 37,
       "retained_compile": 26,
       "total": 38
     },
@@ -12684,7 +12696,7 @@
       "launch": 4,
       "loc": 8,
       "memory": 4,
-      "prepared": 4,
+      "prepared": 6,
       "resident": 4,
       "retained_compile": 0,
       "total": 8
@@ -12750,7 +12762,7 @@
       "total": 12
     }
   },
-  "preflight_seconds_estimate": 142.5,
+  "preflight_seconds_estimate": 197.5,
   "preparation_history": {
     "adaio91-prepared.ndjson": {
       "attempts": 3,
@@ -12833,6 +12845,11 @@
       "successes": 1
     },
     "awk-alias453-prepared.ndjson": {
+      "attempts": 1,
+      "span_seconds": 0.0,
+      "successes": 1
+    },
+    "barbados636-prepared.ndjson": {
       "attempts": 1,
       "span_seconds": 0.0,
       "successes": 1
@@ -13897,6 +13914,16 @@
       "span_seconds": 0.0,
       "successes": 1
     },
+    "mathics-frontier609-prepared.ndjson": {
+      "attempts": 1,
+      "span_seconds": 0.0,
+      "successes": 1
+    },
+    "mathics-release622-prepared.ndjson": {
+      "attempts": 1,
+      "span_seconds": 0.0,
+      "successes": 1
+    },
     "mathics-robot445-prepared.ndjson": {
       "attempts": 1,
       "span_seconds": 0.0,
@@ -13951,6 +13978,11 @@
       "attempts": 4,
       "span_seconds": 2.0,
       "successes": 4
+    },
+    "mysql-procedure623-prepared.ndjson": {
+      "attempts": 1,
+      "span_seconds": 0.0,
+      "successes": 1
     },
     "native5io256-prepared.ndjson": {
       "attempts": 3,
@@ -14412,6 +14444,16 @@
       "span_seconds": 6620.6,
       "successes": 163
     },
+    "reddit-completion615-prepared.ndjson": {
+      "attempts": 13,
+      "span_seconds": 220.5,
+      "successes": 13
+    },
+    "reddit-full629-prepared.ndjson": {
+      "attempts": 7,
+      "span_seconds": 8.5,
+      "successes": 7
+    },
     "repairio226-prepared.ndjson": {
       "attempts": 6,
       "span_seconds": 2.5,
@@ -14842,6 +14884,16 @@
       "span_seconds": 91.5,
       "successes": 2
     },
+    "sql-path618-prepared.ndjson": {
+      "attempts": 1,
+      "span_seconds": 0.0,
+      "successes": 1
+    },
+    "sql-sparse620-prepared.ndjson": {
+      "attempts": 1,
+      "span_seconds": 0.0,
+      "successes": 1
+    },
     "sql382-prepared.ndjson": {
       "attempts": 4,
       "span_seconds": 0.3,
@@ -14958,6 +15010,16 @@
       "successes": 1
     },
     "uiua-buttons519-prepared.ndjson": {
+      "attempts": 1,
+      "span_seconds": 0.0,
+      "successes": 1
+    },
+    "uiua-component606-prepared.ndjson": {
+      "attempts": 1,
+      "span_seconds": 0.0,
+      "successes": 1
+    },
+    "uiua-component611-prepared.ndjson": {
       "attempts": 1,
       "span_seconds": 0.0,
       "successes": 1
@@ -15088,8 +15150,8 @@
       "successes": 2
     }
   },
-  "ready_incomplete_pairs": 0,
-  "ready_seconds_from_historical_cost": 0,
+  "ready_incomplete_pairs": 26,
+  "ready_seconds_from_historical_cost": 65.088216978,
   "remaining_seconds_from_historical_cost": 132.968076574,
   "resident_driver_needed": 0,
   "retained_independent_build_metrics": {
@@ -15101,50 +15163,50 @@
     "binary_available": 1969,
     "compile_available": 2046,
     "historical_compile_only": 1909,
-    "loc": 2350,
+    "loc": 2351,
     "missing_selected_artifact_compile": [],
     "note": "Selected-runtime artifact coverage uses execution evidence. Compile and size availability additionally includes separately declared historical builds. The language-level applicability estimate remains a broader inventory estimate.",
     "same_artifact_compile": 110,
     "selected_artifact_compile_available": 1146,
     "selected_artifact_size_available": 1146,
     "selected_runtime_build_artifacts": 1146,
-    "timed_pairs": 2350
+    "timed_pairs": 2351
   },
-  "source_only_loc": 30,
-  "time": "2026-12-22T09:20:30.534492+00:00",
+  "source_only_loc": 28,
+  "time": "2026-12-22T11:06:27.439002+00:00",
   "total": {
-    "attempted": 2407,
+    "attempted": 2427,
     "binary": 1146,
     "compile": 986,
-    "eligible": 2407,
-    "launch": 2350,
-    "loc": 2397,
-    "memory": 2350,
-    "preflight_checked": 2350,
-    "preflight_passed": 2350,
-    "prepared": 2350,
-    "resident": 2350
+    "eligible": 2430,
+    "launch": 2351,
+    "loc": 2422,
+    "memory": 2351,
+    "preflight_checked": 2351,
+    "preflight_passed": 2351,
+    "prepared": 2377,
+    "resident": 2351
   },
   "work_estimate": {
-    "conditional_preparation_seconds_at_recent_rate": 324,
+    "conditional_preparation_seconds_at_recent_rate": 301,
     "estimate_note": "Execution estimate from historical costs and the frozen adaptive sampling policy. Preparation projection assumes the recent recovery rate persists; unresolved tools and source problems may extend it.",
-    "estimated_execution_work_percent": 98.58,
-    "estimated_isolated_compile_seconds": 23,
-    "estimated_remaining_collection_wall_seconds": 316,
-    "estimated_total_execution_seconds": 19626,
+    "estimated_execution_work_percent": 98.28,
+    "estimated_isolated_compile_seconds": 32,
+    "estimated_remaining_collection_wall_seconds": 381,
+    "estimated_total_execution_seconds": 19695,
     "isolated_fresh_compile_measurements": 89,
-    "missing_binary_measurements": 58,
-    "missing_compile_measurements": 79,
-    "observed_collection_measured_seconds": 39905,
-    "observed_collection_wall_multiplier": 1.14,
-    "observed_collection_wall_seconds": 45369,
+    "missing_binary_measurements": 81,
+    "missing_compile_measurements": 102,
+    "observed_collection_measured_seconds": 42228,
+    "observed_collection_wall_multiplier": 1.13,
+    "observed_collection_wall_seconds": 47693,
     "observed_end_to_end": {},
     "recent_preparation_seconds": 1586,
     "recent_preparation_successes": 279,
     "recent_preparation_successes_per_minute": 10.56,
-    "remaining_eligible_cases": 57,
-    "remaining_execution_seconds": 278,
-    "remaining_preflight_seconds": 142,
-    "remaining_preparation_cases": 57
+    "remaining_eligible_cases": 79,
+    "remaining_execution_seconds": 338,
+    "remaining_preflight_seconds": 198,
+    "remaining_preparation_cases": 53
   }
 }

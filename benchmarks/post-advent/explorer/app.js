@@ -80,6 +80,7 @@ const state={view:'scatter',days:new Set(DAYS),langs:new Set(names),pinned:new S
  other:false,top:10,page:0,order:'day',asc:true,colorMode:'language',groupFilters:defaultLanguageGroups(),
  strategyMedians:new Set(Object.keys(languageGroups.execution)),pinnedStrategies:new Set(),rankingReference:''};
 let model,scatterState,baseHint='';
+const collapsedRuntimeGroups=new Set();
 const countView=()=>['histogram','pie'].includes(state.view);
 const boxView=()=>['speed','memory','compile','binary','loc'].includes(state.view);
 const rankingView=()=>state.view==='rankings';
@@ -124,7 +125,7 @@ function makeModel(){
   const reviewed=series==='adjusted'?golfed:filterGolf(population,'only');
   const days=r=>state.days.has(r.day);
   const metricScope=retimed&&!countView()?'eligible':scope;
-  const splitRuntimes=state.colorMode==='execution';
+  const splitRuntimes=!countView();
   const split=r=>splitRuntimes&&r.runtime?{...r,lang:runtimeAlias(r)}:r;
   const base=eligibleRows(source,metricScope).map(split);
   const inGroups=r=>state.groupFilters.execution.has(rowLanguageGroup(r));
@@ -134,7 +135,7 @@ function makeModel(){
   const measured=measurements(base);
   const required=boxView()?state.view:null;
   const visible=group=>scatter?project(group,x,y):required?group.filter(r=>r[required]>0):group;
-  const select=group=>fastest?fastestPerDay(group):group;
+  const select=group=>fastest?fastestPerDay(group,baseLanguage):group;
   const chosen=select(measured);
   const pool=visible(chosen);
   const selectedDays=pool.filter(days);
@@ -196,11 +197,13 @@ function rail(){
     if(members.length===1&&members[0]===parent)return languageRow(parent);
     const name=esc(parent),shown=members.filter(l=>parent.toLowerCase().includes(q)||l.toLowerCase().includes(q));
     const checked=members.every(l=>state.langs.has(l)),mixed=!checked&&members.some(l=>state.langs.has(l));
+    const expanded=!collapsedRuntimeGroups.has(parent)||!!q;
     return `<div class="runtime-group" data-runtime-group="${name}"><div class="lang runtime-parent ${!checked&&!mixed?'off':''}">
       <input type="checkbox" data-runtime-parent="${name}" data-mixed="${mixed}" aria-label="Show all ${name} runtimes" ${checked?'checked':''}>
       <button class="language-name" data-language-overview="${name}" title="Explore all ${name} runtimes"><i class="swatch" style="--c:${palette[parent]??'#7e909e'}"></i><span>${name}</span></button>
-      <span class="count" title="Total measured entries">${total(members)}</span></div>
-      <div class="runtime-children">${shown.map(l=>languageRow(l,l===parent?'Default':l.slice(parent.length+3),true)).join('')}</div></div>`;
+      <span class="count" title="Total measured entries">${total(members)}</span>
+      <button type="button" class="runtime-disclosure" data-runtime-disclosure="${name}" aria-expanded="${expanded}" aria-label="${expanded?'Collapse':'Expand'} ${name} runtimes"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3 10 8 5 13"/></svg></button></div>
+      <div class="runtime-children" ${expanded?'':'hidden'}>${shown.map(l=>languageRow(l,l===parent?'Default':l.slice(parent.length+3),true)).join('')}</div></div>`;
   });
   const html=grouped.join('')||'<p class="quiet">No languages match these filters.</p>';
   if(html!==rail.last){
@@ -259,7 +262,7 @@ function render(resetPage=true,resetCamera=true){
   const represented=new Set(rows.map(r=>r.day)).size;
   $('summary').innerHTML=`<b>${num(rows.length)}</b> ${countView()||rankingView()?'submissions':'measurements'}<i>·</i><b>${langCount}</b> language${langCount===1?'':'s'}<i>·</i><b>${represented}</b> of ${DAYS.length} days`;
   $('standalone-summary').textContent=$('summary').textContent+' · Days '+(state.days.size===12?'1–12':[...state.days].sort((a,b)=>a-b).join(', '));
-  $('filters-toggle').textContent=`Filters · ${state.days.size} days · ${active.size} languages`;
+  $('filters-toggle').textContent=`Filters · ${state.days.size} days · ${langCount} languages`;
   for(const button of $('days').children)button.setAttribute('aria-pressed',state.days.has(+button.dataset.day));
   for(const button of $('tabs').children)button.setAttribute('aria-pressed',state.view===button.dataset.view);
   $('measure-tools').hidden=countView();

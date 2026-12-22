@@ -64592,6 +64592,48 @@
       },
       "public_plan_sha256": "92f7fb8ba4d3437b116afd7700a664c0c9ed391e22c818536fd4c8b8df310139"
     },
+    "d2165a7784b7d38428aa271708d249f08eb5f6a5629f874a513443d942b9a83c": {
+      "batch": "survey-v611",
+      "collector": {
+        "answers": "64e97944531cbaa2f112c9e442a049d6d2dc8c5a8e69c0fa1bdd92cb6d045dfc",
+        "collector": "d93041ec2a86a1236e1a7fc98a652784bda8b95ba8fcb279e1b96d86120ea10b",
+        "meter": "74128d429f3d2ad932e32331e265f64d40bd8ec52c3113e3d7b03d78dca90cf7",
+        "python": "4d4c42c0ebf9bf42e9aa2c0e56843632347a1f1c22d4a9f680b4f87fb241d0e6",
+        "runner": "e8ec11e0d962adb98872eef3bd1d017e73fd1d35edee5e6cabfb024c2e7eee98"
+      },
+      "collector_provenance": "hash bound at admission",
+      "day": 9,
+      "public_plan": {
+        "adaptive_cost_basis": "maximum of historical launch plus resident cost and measured admission cost, before measured rounds",
+        "alternate_expected_sha256": "4ae60873d2c7a0ff3d6ff481b909d2b6fc842f0197a3c15dfe51b88797e32153",
+        "alternate_input_sha256": "4a30ceb35f4dcb486a4099bca22ea65b42ee451b1b631f2cf813ae5950682c15",
+        "batch": "survey-v611",
+        "cases": [
+          {
+            "admission_collector_sha256": "d93041ec2a86a1236e1a7fc98a652784bda8b95ba8fcb279e1b96d86120ea10b",
+            "identity": "7b1b04367aa82c32607d5845cc071fe66e330ec85150cd8fa0ae40761535c77e",
+            "key": "09/andreasnl/uiua",
+            "rounds": 4,
+            "transport": [
+              "pipe"
+            ],
+            "windows": [
+              "launch",
+              "resident"
+            ]
+          }
+        ],
+        "controls": [],
+        "day": 9,
+        "expected_sha256": "9428995cf01413135ca7f9aa36619ddb612047161c0a963937185a7ef42c4383",
+        "input_sha256": "25e118e3a08f99f406e7d4ece74bba2dc9055971cf75806a9a6e357035096a5f",
+        "order": "random permutation then reverse",
+        "resumed_admission": false,
+        "seed": 20261220,
+        "warmups": 2
+      },
+      "public_plan_sha256": "837914c07e3195b2640678267962714656e693ae0ef9287a964d4edefb3b7deb"
+    },
     "d2200e6ddf187788ab008eaab1ae3cd40f27cdcaf4ba70c96872f813cffb5f0f": {
       "batch": "survey-v364",
       "collector": {
@@ -94326,6 +94368,110 @@
       "category": "preparation or validation failed",
       "day": 10,
       "key": "10/delightfulcodeweasel/c%2B%2B",
+      "phase": "preparation",
+      "round": null
+    },
+    {
+      "batch": "fuzion-native604",
+      "category": "preparation or validation failed",
+      "day": 9,
+      "key": "09/fridi_s/fuzion",
+      "phase": "preparation",
+      "round": null
+    },
+    {
+      "batch": "uiua-component605",
+      "category": "preparation or validation failed",
+      "day": 9,
+      "key": "09/andreasnl/uiua",
+      "phase": "preparation",
+      "round": null
+    },
+    {
+      "batch": "uiua-core607",
+      "category": "preparation timeout",
+      "day": 9,
+      "key": "09/daniikk1012/uiua",
+      "phase": "preparation",
+      "round": null
+    },
+    {
+      "batch": "mathics-frontier609",
+      "category": "preparation or validation failed",
+      "day": 5,
+      "key": "05/dfreiberg/wolfram%20language",
+      "phase": "preparation",
+      "round": null
+    },
+    {
+      "batch": "sql-history617",
+      "category": "preparation resource exhaustion",
+      "day": 5,
+      "key": "05/adimcohen/sql",
+      "phase": "preparation",
+      "round": null
+    },
+    {
+      "batch": "sql-sparse619",
+      "category": "preparation or validation failed",
+      "day": 7,
+      "key": "07/adimcohen/sql",
+      "phase": "preparation",
+      "round": null
+    },
+    {
+      "batch": "dc-bsd625",
+      "category": "preparation timeout",
+      "day": 4,
+      "key": "04/musifter/dc",
+      "phase": "preparation",
+      "round": null
+    },
+    {
+      "batch": "fuzion-threadstack633",
+      "category": "preparation timeout",
+      "day": 9,
+      "key": "09/fridi_s/fuzion",
+      "phase": "preparation",
+      "round": null
+    },
+    {
+      "batch": "barbados636",
+      "category": "preparation or validation failed",
+      "day": 11,
+      "key": "11/jwinslow23/python",
+      "phase": "preparation",
+      "round": null
+    },
+    {
+      "batch": "reddit-completion615",
+      "category": "preparation or validation failed",
+      "day": 2,
+      "key": "02/akuli2/jou",
+      "phase": "preparation",
+      "round": null
+    },
+    {
+      "batch": "reddit-completion615",
+      "category": "preparation resource exhaustion",
+      "day": 10,
+      "key": "10/akuli2/jou",
+      "phase": "preparation",
+      "round": null
+    },
+    {
+      "batch": "reddit-completion615",
+      "category": "preparation or validation failed",
+      "day": 11,
+      "key": "11/akuli2/jou",
+      "phase": "preparation",
+      "round": null
+    },
+    {
+      "batch": "mathics-slots631",
+      "category": "preparation timeout",
+      "day": 4,
+      "key": "04/birdnardo/wolfram%20language",
       "phase": "preparation",
       "round": null
     },
@@ -1445229,6 +1445375,136 @@
       "adapter_provenance": {
         "archived_records": [],
         "descriptions": [
+          "Keep the original edge graph, connection rules, connected-component label propagation and scoring. Flatten label pointers to their fixed point during component iteration rather than composing them once. Labels only decrease within their own component. Sixty independent undirected graph checks reproduce the original component labels. The two authored stack results are printed in reverse order; declare this order explicitly."
+        ],
+        "kind": "performance adaptation"
+      },
+      "author": "Andreasnl",
+      "day": 9,
+      "key": "09/andreasnl/uiua",
+      "language": "Uiua",
+      "loc": 33,
+      "loc_provenance": "archived sources",
+      "measurements": {
+        "launch": {
+          "alternate_input_sha256": "4a30ceb35f4dcb486a4099bca22ea65b42ee451b1b631f2cf813ae5950682c15",
+          "batch": "survey-v611",
+          "files_sha256": [
+            "d6edfe05a17dc0a42d6584f9d62120d6a152f03b7d92c835bcea3ad7a0051d49",
+            "eff4be36c9008e13fdc8045ac6b1fe410e1cfac8dd90ee3044d93934a44f8c07"
+          ],
+          "identity": "7b1b04367aa82c32607d5845cc071fe66e330ec85150cd8fa0ae40761535c77e",
+          "input_sha256": "25e118e3a08f99f406e7d4ece74bba2dc9055971cf75806a9a6e357035096a5f",
+          "median_ns": 192607649854.0,
+          "median_peak_rss_bytes": 82092032.0,
+          "output_sha256": [
+            [
+              "4e9adc3782c7efac8aba8a925b35ac9b115851b7729141b4347866ac8e03bb84"
+            ],
+            [
+              "4e9adc3782c7efac8aba8a925b35ac9b115851b7729141b4347866ac8e03bb84"
+            ],
+            [
+              "4e9adc3782c7efac8aba8a925b35ac9b115851b7729141b4347866ac8e03bb84"
+            ],
+            [
+              "4e9adc3782c7efac8aba8a925b35ac9b115851b7729141b4347866ac8e03bb84"
+            ]
+          ],
+          "peak_rss_bytes": [
+            82755584,
+            82903040,
+            81428480,
+            81264640
+          ],
+          "plan": "d2165a7784b7d38428aa271708d249f08eb5f6a5629f874a513443d942b9a83c",
+          "sample_seals": [
+            "f27b7f83ed1ba0e7a3d198951291c59a003fc9ef3cc1a45c714e0617e0351689",
+            "c91866f3ec443aa2cf6377fdd50a2539b666557b8065af38feeae82355aa0464",
+            "6394f4b1c359c99a201fb47c1c2693220c42c5752cf66e06b94392fb9ab55dfc",
+            "ef568b1eecf2ade80101670870fbecc3f53121c3710251d2ba32b080d8532395"
+          ],
+          "samples_ns": [
+            193477456167,
+            192554144000,
+            192064250834,
+            192661155708
+          ],
+          "transport": [
+            "pipe"
+          ],
+          "warmup_ns": [
+            192365468458,
+            192591817958
+          ]
+        },
+        "resident": {
+          "alternate_input_sha256": "4a30ceb35f4dcb486a4099bca22ea65b42ee451b1b631f2cf813ae5950682c15",
+          "batch": "survey-v611",
+          "files_sha256": [
+            "d6edfe05a17dc0a42d6584f9d62120d6a152f03b7d92c835bcea3ad7a0051d49",
+            "eff4be36c9008e13fdc8045ac6b1fe410e1cfac8dd90ee3044d93934a44f8c07"
+          ],
+          "identity": "7b1b04367aa82c32607d5845cc071fe66e330ec85150cd8fa0ae40761535c77e",
+          "input_sha256": "25e118e3a08f99f406e7d4ece74bba2dc9055971cf75806a9a6e357035096a5f",
+          "median_ns": 194454482145.5,
+          "output_sha256": [
+            [
+              "4e9adc3782c7efac8aba8a925b35ac9b115851b7729141b4347866ac8e03bb84"
+            ],
+            [
+              "4e9adc3782c7efac8aba8a925b35ac9b115851b7729141b4347866ac8e03bb84"
+            ],
+            [
+              "4e9adc3782c7efac8aba8a925b35ac9b115851b7729141b4347866ac8e03bb84"
+            ],
+            [
+              "4e9adc3782c7efac8aba8a925b35ac9b115851b7729141b4347866ac8e03bb84"
+            ]
+          ],
+          "plan": "d2165a7784b7d38428aa271708d249f08eb5f6a5629f874a513443d942b9a83c",
+          "sample_seals": [
+            "97320ddf302f8e5c84a8d74a2231439da2eb701ac4cb6c5da249e798ecf21095",
+            "5cf5e23467d4d92de330788283dc9e2bfd314e2d7870ae921e38a980a0454229",
+            "d2fe7d9913aa317fbccf01106920c53c05bff9488ee2309445c811ba8a921bb4",
+            "9501ad3727d16695a5b66726dfdc0dd52410af242233a4ad6e4726e077fffe04"
+          ],
+          "samples_ns": [
+            194796411916,
+            194112552375,
+            193411724250,
+            195480232833
+          ],
+          "transport": [
+            "pipe"
+          ],
+          "warmup_ns": [
+            196006274083,
+            193628658459
+          ]
+        }
+      },
+      "provenance": "https://www.reddit.com/r/adventofcode/comments/1yghwul/2026_day_9_solutions/19txgv21euuf8/",
+      "source_files": [
+        {
+          "loc": 33,
+          "sha256": "9dbd87480f0a9bbf2978670d1b7c7b48391ca1bfa534da4366d4f16a3466863b"
+        }
+      ],
+      "source_revision": {
+        "files": [
+          {
+            "provenance": "https://www.reddit.com/r/adventofcode/comments/1yghwul/2026_day_9_solutions/19txgv21euuf8/",
+            "source_sha256": "9dbd87480f0a9bbf2978670d1b7c7b48391ca1bfa534da4366d4f16a3466863b"
+          }
+        ],
+        "status": "recovered source variant from the same submission"
+      }
+    },
+    {
+      "adapter_provenance": {
+        "archived_records": [],
+        "descriptions": [
           "Recover the earlier reviewed submission adapter",
           "Bind runtime input and the original solver entry points"
         ],
@@ -1558238,22 +1558514,6 @@
       ]
     },
     {
-      "key": "05/birdnardo/wolfram%20language",
-      "loc": 15,
-      "provenance": "Posted source, exact hash verified; execution not yet validated",
-      "source_sha256": [
-        "881528b3921d13dc494c1a4122e8bfaecceeea35656ec25e396b31863e55f37f"
-      ]
-    },
-    {
-      "key": "07/ssnoyes/sql",
-      "loc": 79,
-      "provenance": "Recovered the author-linked public repository source from the archived Reddit post. Both parts reviewed; exact downloaded file hashes recorded.",
-      "source_sha256": [
-        "3318b4718397acc050cc7b45c8db56b61e4578b219a35a09e254b647546dd9e1"
-      ]
-    },
-    {
       "key": "07/tqzd/excel",
       "loc": 23,
       "provenance": "Posted source, exact hash verified; execution not yet validated",
@@ -1558275,6 +1558535,15 @@
       "provenance": "Posted source, exact hash verified; execution not yet validated",
       "source_sha256": [
         "812613d04eaa0b7e5b212e2c3aa0d502b3460eff204565bbf6be1a2b23f3c945"
+      ]
+    },
+    {
+      "key": "02/akuli2/jou",
+      "loc": 40,
+      "provenance": "The author links the same Jou repository from the Day 4 daily megathread (https://www.reddit.com/r/adventofcode/comments/1ycflkl/2026_day_4_solutions/19tmyrp8mvz8g/) and reports all days complete in the main subreddit discussion. Exact solver source is taken from the linked repository at a pinned Git commit.",
+      "source_sha256": [
+        "ec7a1750935850095ce5741aa4718900d8d71d9dda0455cf14e9493f349e48e1",
+        "192c92d4f712ad9d9010ae5f4f2fa0096239cf09dda566046f30332db34bd435"
       ]
     },
     {
@@ -1558354,16 +1558623,6 @@
       ]
     },
     {
-      "key": "05/dfreiberg/wolfram%20language",
-      "loc": 13,
-      "provenance": "Exact posted source reviewed for both parts; execution not yet validated.",
-      "source_sha256": [
-        "466a33eb09930396257207afb9782e4c4e5b8e1551003f1122367ea5765d824b",
-        "10d31b11d66457744028fa86122c582b03eac5495201eee8cb5c396343408d1d",
-        "f7c8bf423fda16385244d948642c395b17c4457e98674f3d822d0ff01e52ff03"
-      ]
-    },
-    {
       "key": "05/jhandros/excel",
       "loc": 1,
       "provenance": "Exact posted source reviewed for both parts; execution not yet validated.",
@@ -1558381,14 +1558640,6 @@
       ]
     },
     {
-      "key": "06/adimcohen/sql",
-      "loc": 146,
-      "provenance": "Exact posted source reviewed for both parts; duplicate excerpt or separate supporting transcript excluded. Execution not yet validated.",
-      "source_sha256": [
-        "a0f9d28666bf21206dbce2c80173b722b0ea45a8852b2fe3899e6a155255fd34"
-      ]
-    },
-    {
       "key": "06/jhandros/excel",
       "loc": 1,
       "provenance": "Exact posted source reviewed for both parts; execution not yet validated.",
@@ -1558403,14 +1558654,6 @@
       "source_sha256": [
         "808cbfbc95d317a6d97e4589f6c8cc62e05b95feb89e52678d814f57aa5394bb",
         "859de21ad649624d096b0ecffe9a2a208017834caaca2c6b8a0ff730071f6c69"
-      ]
-    },
-    {
-      "key": "07/adimcohen/sql",
-      "loc": 170,
-      "provenance": "Recovered the author-linked public repository source from the archived Reddit post. Both parts reviewed; exact downloaded file hashes recorded.",
-      "source_sha256": [
-        "30022c89e02df48356d1358f86b6980ae97a61ecfd3326d9691e41080590629c"
       ]
     },
     {
@@ -1558439,14 +1558682,6 @@
       ]
     },
     {
-      "key": "09/andreasnl/uiua",
-      "loc": 33,
-      "provenance": "Exact posted source reviewed for both parts; execution not yet validated.",
-      "source_sha256": [
-        "9dbd87480f0a9bbf2978670d1b7c7b48391ca1bfa534da4366d4f16a3466863b"
-      ]
-    },
-    {
       "key": "09/daniikk1012/uiua",
       "loc": 41,
       "provenance": "Exact posted source reviewed for both parts; execution not yet validated.",
@@ -1558455,10 +1558690,44 @@
       ]
     },
     {
+      "key": "10/akuli2/jou",
+      "loc": 272,
+      "provenance": "The author links the same Jou repository from the Day 4 daily megathread (https://www.reddit.com/r/adventofcode/comments/1ycflkl/2026_day_4_solutions/19tmyrp8mvz8g/) and reports all days complete in the main subreddit discussion. Exact solver source is taken from the linked repository at a pinned Git commit.",
+      "source_sha256": [
+        "ff11b0d0741fb5e477607d6fd5571bdf6943f408aa6d92a1f243e37a34930c18",
+        "9a00e0d51366f7d604fd96bb8df474ce4ebf1e09718ae81f158067767ed32304"
+      ]
+    },
+    {
+      "key": "11/akuli2/jou",
+      "loc": 124,
+      "provenance": "The author links the same Jou repository from the Day 4 daily megathread (https://www.reddit.com/r/adventofcode/comments/1ycflkl/2026_day_4_solutions/19tmyrp8mvz8g/) and reports all days complete in the main subreddit discussion. Exact solver source is taken from the linked repository at a pinned Git commit.",
+      "source_sha256": [
+        "889241af445766181c8c5bded5a0f9ef739b81a360be39a1941d2b78358bc5d9",
+        "e7b41e2cdb58f67e3427548a199c14284201fae7685810b4acbb20a2457e09ba"
+      ]
+    },
+    {
+      "key": "11/jwinslow23/python",
+      "loc": 1,
+      "provenance": "The author published the now-complete Barbados as one executable expression, with a separately identified lambda for each day and shared aliases. This is an exact per-day textual excerpt of the selected lambda and the shared aliases, joined as one expression; the complete pinned Git blob was independently SHA-1 and SHA-256 verified. The original comment and December 22 completion are the provenance. LOC is one per-day executable expression, following the same convention as RussellDash332.",
+      "source_sha256": [
+        "c05800721d4effeda20e8f7d571ab741065aafd5de957ee6e2be87473c3477c0"
+      ]
+    },
+    {
       "key": "01/acquitelol/elle",
       "loc": 20,
       "source_sha256": [
         "c9b2b9c9579f72c5e7dc85b61b04103657d93b55b285cbc91799d85b66addec0"
+      ]
+    },
+    {
+      "key": "01/akuli2/jou",
+      "loc": 59,
+      "source_sha256": [
+        "91a9aede8ab2aad542e20a477dd9d1e434dd72d96c93412a1acd703b7220b4cc",
+        "aa0196aaa1f26ca7dc33469fb2445e328d441354bc9eda96fa21676dc9a2bc9f"
       ]
     },
     {
@@ -1558649,6 +1558918,20 @@
       "loc": 1,
       "source_sha256": [
         "721cb75a275f35eb4da13348ea75843a859f4fbfcf79ef7484d5fa39f104447c"
+      ]
+    },
+    {
+      "key": "01/themachine0094/c",
+      "loc": 226,
+      "source_sha256": [
+        "3f3c503529eeb08371e21604147a3f5462ba4793c066315dc3d09771ee17e7cc"
+      ]
+    },
+    {
+      "key": "01/themachine0094/rust",
+      "loc": 130,
+      "source_sha256": [
+        "c1eaac5bdf99478da77e761eb402b32c6e1480ef96c6b6c08d44ee8e09815c77"
       ]
     },
     {
@@ -1560794,6 +1561077,13 @@
       ]
     },
     {
+      "key": "02/themachine0094/c",
+      "loc": 169,
+      "source_sha256": [
+        "ce2198b7fd1f0431bb0d9d64e0a9ae3b8a436744f6fd5d511deead212a1a6d7f"
+      ]
+    },
+    {
       "key": "02/themachine0094/rust",
       "loc": 54,
       "source_sha256": [
@@ -1561254,6 +1561544,14 @@
       "loc": 36,
       "source_sha256": [
         "97c5e3216e72cf0892f3877126af9672ad98d76b43c33f2dc1799dc477490fa4"
+      ]
+    },
+    {
+      "key": "03/akuli2/jou",
+      "loc": 101,
+      "source_sha256": [
+        "b93f5bfb7831b4b085456f726fdee89bc0ef63ffef3a3612f063251408109f23",
+        "5b8290d02a4ddb486726d62b6503857bbbad389cc2bc8f1b5ec1c5d43c641562"
       ]
     },
     {
@@ -1562811,6 +1563109,13 @@
       "loc": 83,
       "source_sha256": [
         "744ae8b31e20cb68afbfb25f9c2dea0f2ce53b1a30bcaad9d39afead21d99870"
+      ]
+    },
+    {
+      "key": "03/themachine0094/c",
+      "loc": 380,
+      "source_sha256": [
+        "bd6b5a0d6c75f4aa4054542c87b7fcfe094d4506b22a4a388cb5383750da0f63"
       ]
     },
     {
@@ -1564825,6 +1565130,13 @@
       ]
     },
     {
+      "key": "04/themachine0094/c",
+      "loc": 203,
+      "source_sha256": [
+        "b25c9528bb7f154b8ef28c998861ba86775e7429b4be3eecc9210bbbd416b4f0"
+      ]
+    },
+    {
       "key": "04/themachine0094/rust",
       "loc": 29,
       "source_sha256": [
@@ -1565167,6 +1565479,14 @@
       ]
     },
     {
+      "key": "05/akuli2/jou",
+      "loc": 144,
+      "source_sha256": [
+        "e7520b7138ef9e52aebd4534a3784b3b3cbab39653628be2975f70b082e9fae1",
+        "fbb9f2a447997f3caf99b863d04c93fb5c2b07e06bb2fdc429b07f19063bf500"
+      ]
+    },
+    {
       "key": "05/allantaylor314/python",
       "loc": 68,
       "source_sha256": [
@@ -1565306,6 +1565626,13 @@
       "loc": 187,
       "source_sha256": [
         "578d13f9c17d80884e9e3192fda7399a30f5d4b52a28ac4d05ad8687438a1184"
+      ]
+    },
+    {
+      "key": "05/birdnardo/wolfram%20language",
+      "loc": 15,
+      "source_sha256": [
+        "881528b3921d13dc494c1a4122e8bfaecceeea35656ec25e396b31863e55f37f"
       ]
     },
     {
@@ -1565506,6 +1565833,15 @@
       "loc": 165,
       "source_sha256": [
         "4c0bfb3c4c040bb49b0a1e068a1a85d0aa7b9de393a9ce57df930dbdb644f5e6"
+      ]
+    },
+    {
+      "key": "05/dfreiberg/wolfram%20language",
+      "loc": 13,
+      "source_sha256": [
+        "466a33eb09930396257207afb9782e4c4e5b8e1551003f1122367ea5765d824b",
+        "10d31b11d66457744028fa86122c582b03eac5495201eee8cb5c396343408d1d",
+        "f7c8bf423fda16385244d948642c395b17c4457e98674f3d822d0ff01e52ff03"
       ]
     },
     {
@@ -1566960,6 +1567296,13 @@
       ]
     },
     {
+      "key": "06/adimcohen/sql",
+      "loc": 146,
+      "source_sha256": [
+        "a0f9d28666bf21206dbce2c80173b722b0ea45a8852b2fe3899e6a155255fd34"
+      ]
+    },
+    {
       "key": "06/agorism1337/awk",
       "loc": 137,
       "source_sha256": [
@@ -1566978,6 +1567321,14 @@
       "loc": 150,
       "source_sha256": [
         "a4bd8f2646ade81fe8043e5d31e963fc26a70c1a70c82e776dc063f0f66988c3"
+      ]
+    },
+    {
+      "key": "06/akuli2/jou",
+      "loc": 178,
+      "source_sha256": [
+        "ca429aee62668f7d5e02b3dc32009521cfbd8309734705024eb1d238e1a720c4",
+        "f759e3f0f755eced3f71e8d0cebbe36dedd3d7479f6c77a45a51e510dce913ab"
       ]
     },
     {
@@ -1568115,6 +1568466,13 @@
       ]
     },
     {
+      "key": "06/themachine0094/c",
+      "loc": 340,
+      "source_sha256": [
+        "f754ee0682a18d6f90a3148255cbc6d25561bdbb9e3e03ee8c0dcbf254ba8465"
+      ]
+    },
+    {
       "key": "06/themachine0094/rust",
       "loc": 129,
       "source_sha256": [
@@ -1568350,6 +1568708,13 @@
       ]
     },
     {
+      "key": "07/adimcohen/sql",
+      "loc": 170,
+      "source_sha256": [
+        "30022c89e02df48356d1358f86b6980ae97a61ecfd3326d9691e41080590629c"
+      ]
+    },
+    {
       "key": "07/affectionategas5592/ocaml",
       "loc": 183,
       "source_sha256": [
@@ -1568370,6 +1568735,14 @@
       "loc": 138,
       "source_sha256": [
         "a88c98ed310bd879b163425b743f8b6a24e5c236c6bff979dc533baf5bbb77cc"
+      ]
+    },
+    {
+      "key": "07/akuli2/jou",
+      "loc": 159,
+      "source_sha256": [
+        "8abf7b59b8436412f99f7abcf2cb57a5dfb597894317fe16ec6728ebd999422c",
+        "62e5b6bf634937738d9054fe9c9f534402ee88659d9a4ebcb41a83a7da37e96a"
       ]
     },
     {
@@ -1569058,6 +1569431,13 @@
       ]
     },
     {
+      "key": "07/ssnoyes/sql",
+      "loc": 79,
+      "source_sha256": [
+        "3318b4718397acc050cc7b45c8db56b61e4578b219a35a09e254b647546dd9e1"
+      ]
+    },
+    {
       "key": "07/tch69/c%2B%2B",
       "loc": 126,
       "source_sha256": [
@@ -1569167,6 +1569547,13 @@
       ]
     },
     {
+      "key": "07/ywgdana/c",
+      "loc": 321,
+      "source_sha256": [
+        "0a4e8f159d0d1340e73f7571639f7833612805064164004208397b58a24b1fda"
+      ]
+    },
+    {
       "key": "08/1234abcdcba4321/javascript",
       "loc": 48,
       "source_sha256": [
@@ -1569234,6 +1569621,14 @@
       "loc": 71,
       "source_sha256": [
         "2346045f16fdfb85640000cbdcb51548aafd2db5363caf1fdcaa6a9b41fd5215"
+      ]
+    },
+    {
+      "key": "08/akuli2/jou",
+      "loc": 92,
+      "source_sha256": [
+        "2493c068aa4aece4cbf8f3000f8b00744061ff3cc9dcf4403bf886a86c1fe37a",
+        "1e54086a51b121c7fc72121820b8a1827c093e9e2f7f77f6bef31b2a55f26e72"
       ]
     },
     {
@@ -1570501,6 +1570896,13 @@
       ]
     },
     {
+      "key": "08/ywgdana/c",
+      "loc": 60,
+      "source_sha256": [
+        "33574778b20091df738c284f821a234d7fd0506a8fe854a9e8600d9917af522a"
+      ]
+    },
+    {
       "key": "08/zayxiz/c%23",
       "loc": 32,
       "source_sha256": [
@@ -1570565,6 +1570967,14 @@
       ]
     },
     {
+      "key": "09/akuli2/jou",
+      "loc": 737,
+      "source_sha256": [
+        "11968ea08dfddf1d378fdc8c443489c4a52587ee3e1d12f2793ccfc9b168adef",
+        "2c4b0d277654986d0cccafd593a7891f6a7b5db8dca60a59ccd274bd459cd4bf"
+      ]
+    },
+    {
       "key": "09/allantaylor314/python",
       "loc": 268,
       "source_sha256": [
@@ -1570577,6 +1570987,13 @@
       "source_sha256": [
         "229c72a892fd28775180c814b2f2fe991d9d7fa41647b05dae1e5b3ba07b1a6f",
         "4b25362f13f35f9b0d63b6dbd6db2e0634c28ff445e0ae08842f2a9726d79d4b"
+      ]
+    },
+    {
+      "key": "09/andreasnl/uiua",
+      "loc": 33,
+      "source_sha256": [
+        "9dbd87480f0a9bbf2978670d1b7c7b48391ca1bfa534da4366d4f16a3466863b"
       ]
     },
     {
@@ -1570697,6 +1571114,13 @@
       "loc": 101,
       "source_sha256": [
         "ebfa03b186bdc5aa4ea4bb50b142f04e10ff6398a4014a128b9fbac60d1c02b9"
+      ]
+    },
+    {
+      "key": "09/encse/c%23",
+      "loc": 162,
+      "source_sha256": [
+        "be889b9e55f316ca37dd617ae07bcd611d0643f7af9ba8980ac4758dc4d19513"
       ]
     },
     {
@@ -1571106,6 +1571530,13 @@
       "loc": 94,
       "source_sha256": [
         "5b3646a4b84afec7137b046fc76450eed6d23498320b975ade507eafac257774"
+      ]
+    },
+    {
+      "key": "09/ywgdana/c",
+      "loc": 490,
+      "source_sha256": [
+        "dbf62fd9b3a41cb7f15d19681ba87523a44dfffaee5f4d439123d754fe565cf9"
       ]
     },
     {
@@ -1571985,6 +1572416,13 @@
       ]
     },
     {
+      "key": "11/ednl/c",
+      "loc": 208,
+      "source_sha256": [
+        "5aad7de8f32c4d3904a07dcda5f6a203fb3676a925477d56dd8ce960f730a18d"
+      ]
+    },
+    {
       "key": "11/encse/c%23",
       "loc": 85,
       "source_sha256": [
@@ -1572533,6 +1572971,13 @@
       ]
     },
     {
+      "key": "12/akuli2/jou",
+      "loc": 193,
+      "source_sha256": [
+        "f04b93f124a3961ade3a6ae086f17ba9cd897ebe0ddec92b748c8300b2700fd8"
+      ]
+    },
+    {
       "key": "12/allantaylor314/python",
       "loc": 182,
       "source_sha256": [
@@ -1572759,6 +1573204,13 @@
       "loc": 368,
       "source_sha256": [
         "51cf351bd4db1608923522b121e917be87422d28dddf94a6e0053b8728f489df"
+      ]
+    },
+    {
+      "key": "12/jwinslow23/python",
+      "loc": 1,
+      "source_sha256": [
+        "d694bf606933b23602d6479f3ca261fc5c48e0dcb4f5d9752feeb3115d1555e4"
       ]
     },
     {
@@ -1573040,6 +1573492,13 @@
       "loc": 83,
       "source_sha256": [
         "9e63cc04779c22ffeefe1b061fe72fc7f09cf025295500df7ad2ae42cba371fd"
+      ]
+    },
+    {
+      "key": "12/ywgdana/c",
+      "loc": 261,
+      "source_sha256": [
+        "0ced78d85cfb47f97c03b75df6bd8eab69765556c7a26b4788e733dc224bb57a"
       ]
     },
     {

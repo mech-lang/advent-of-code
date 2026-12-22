@@ -734,7 +734,7 @@ test("fastest per language/day comparison works across timing windows and metric
         if(!old||value<old.value||(value===old.value&&item.key<old.key))expected.set(key,{key:item.key,value});
       }
       const keys=model.rows.map(r=>r.key);
-      return {keys,expected:[...expected.values()].map(r=>r.key),valid:model.rows.every(r=>expected.get(r.lang+'/'+r.day)?.key===r.key),counts:[...model.all.values()].map(v=>v.length),unique:new Set(model.rows.map(r=>r.lang+'/'+r.day)).size};
+      return {keys,expected:[...expected.values()].map(r=>r.key),valid:model.rows.every(r=>expected.get(baseLanguage(r.lang)+'/'+r.day)?.key===r.key),counts:[...model.all.values()].map(v=>v.length),unique:new Set(model.rows.map(r=>baseLanguage(r.lang)+'/'+r.day)).size};
     },window);
   }
   const launch=await winners('launch');
@@ -898,7 +898,7 @@ test("chart sharing restores selected state and renders a real cross-origin ifra
   await page.click('[data-day="1"]',{modifiers:['Shift']});
   await page.click('[data-day="2"]');
   await page.click('#mech-only');
-  await page.check('[data-lang="Python"]');
+  await page.check('[data-runtime-parent="Python"]');
   await page.selectOption('#axis-x','memory');
   await page.selectOption('#timing','resident');
   await page.selectOption('#color-mode','execution');
@@ -965,6 +965,13 @@ test("strategy medians, ellipses and verified runtime variants",async t=>{
   const page=await browser.newPage({viewport:{width:1440,height:950}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto(pathToFileURL(join(__dirname,'../cumulative/explorer.html')).href);await settled(page);
   const original=await page.evaluate(()=>model.rows.map(r=>r.key).sort());
+  const family=page.locator('[data-runtime-group="Clojure"]');
+  assert.equal(await family.locator('.runtime-parent .language-name').innerText(),'Clojure');
+  assert.deepEqual((await family.locator('.runtime-child .language-name').allTextContents()).map(s=>s.trim()).sort(),['Babashka','JVM']);
+  await family.locator('[data-runtime-disclosure]').click();
+  assert.equal(await family.locator('.runtime-children').isVisible(),false);
+  await family.locator('[data-runtime-disclosure]').click();
+  assert.equal(await family.locator('.runtime-children').isVisible(),true);
   await page.selectOption('#color-mode','execution');await settled(page);
   assert.deepEqual(await page.evaluate(()=>model.rows.map(r=>r.key).sort()),original);
   assert.ok(await page.locator('[data-lang="Python · CPython"]').count());

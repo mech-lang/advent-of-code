@@ -31697,6 +31697,49 @@
       },
       "public_plan_sha256": "5c0d4afd81675e783981eb37dab9eb39564bab0d2e95696a8c3e89ca1e9491f4"
     },
+    "6c09e8b681cc6440b8da92322af681f09c12ccbee3259276b289c46bd067ae5d": {
+      "batch": "survey-v538",
+      "collector": {
+        "answers": "64e97944531cbaa2f112c9e442a049d6d2dc8c5a8e69c0fa1bdd92cb6d045dfc",
+        "collector": "d93041ec2a86a1236e1a7fc98a652784bda8b95ba8fcb279e1b96d86120ea10b",
+        "meter": "74128d429f3d2ad932e32331e265f64d40bd8ec52c3113e3d7b03d78dca90cf7",
+        "python": "4d4c42c0ebf9bf42e9aa2c0e56843632347a1f1c22d4a9f680b4f87fb241d0e6",
+        "runner": "e8ec11e0d962adb98872eef3bd1d017e73fd1d35edee5e6cabfb024c2e7eee98"
+      },
+      "collector_provenance": "hash bound at admission",
+      "day": 11,
+      "public_plan": {
+        "adaptive_cost_basis": "maximum of historical launch plus resident cost and measured admission cost, before measured rounds",
+        "alternate_expected_sha256": "f1caad1bedde1926c49bad1d68aef39f0f15626e86ad0a7d46cd2ccd185e19cf",
+        "alternate_input_sha256": "841f56e42e9090f26e2ee79978151881025c3c5c4c5c2a8eb296c430ed3aad0f",
+        "batch": "survey-v538",
+        "cases": [
+          {
+            "admission_collector_sha256": "d93041ec2a86a1236e1a7fc98a652784bda8b95ba8fcb279e1b96d86120ea10b",
+            "identity": "f8d5748cc4a2f571f071c068fc33d207fa8ed249a882748bf96e486ebded3e44",
+            "key": "11/noble_mushtak/python",
+            "rounds": 10,
+            "transport": [
+              "pipe",
+              "pipe"
+            ],
+            "windows": [
+              "launch",
+              "resident"
+            ]
+          }
+        ],
+        "controls": [],
+        "day": 11,
+        "expected_sha256": "3bc086a8b375ea94b08643db9e263b7aa74206a2c6a4fae91eeeba5c7f0b1a9d",
+        "input_sha256": "e390dea8167cab7d5eedcecfb7b2a84b99e03eddab4a4a99a9450322b2826e10",
+        "order": "random permutation then reverse",
+        "resumed_admission": false,
+        "seed": 20261220,
+        "warmups": 2
+      },
+      "public_plan_sha256": "724dadeae0da7a56c72606a69bc3cc06e0681663081df44f7e6b7964ca3a0c65"
+    },
     "6c1ad6ab0aa772b5e9315f54335dd475f035d614b0bc3a89e28e2a6848a7622b": {
       "batch": "survey-v10",
       "collector": {
@@ -91924,6 +91967,46 @@
       "category": "preparation resource exhaustion",
       "day": 11,
       "key": "11/noble_mushtak/python",
+      "phase": "preparation",
+      "round": null
+    },
+    {
+      "batch": "source-dependency-audit535",
+      "category": "source not published",
+      "day": 6,
+      "key": "06/prof-math/python",
+      "phase": "preparation",
+      "round": null
+    },
+    {
+      "batch": "source-dependency-audit535",
+      "category": "source unavailable in archive",
+      "day": 5,
+      "key": "05/badpinkshark/typescript",
+      "phase": "preparation",
+      "round": null
+    },
+    {
+      "batch": "source-dependency-audit535",
+      "category": "source withheld by author",
+      "day": 11,
+      "key": "11/everybodyloveschaka/python",
+      "phase": "preparation",
+      "round": null
+    },
+    {
+      "batch": "source-dependency-audit535",
+      "category": "missing author-specific dependency",
+      "day": 1,
+      "key": "01/deliciousset1098/rust",
+      "phase": "preparation",
+      "round": null
+    },
+    {
+      "batch": "source-dependency-audit535",
+      "category": "dependency build blocked by storage",
+      "day": 7,
+      "key": "07/neilnjae/haskell",
       "phase": "preparation",
       "round": null
     },
@@ -1480626,6 +1480709,223 @@
       ]
     },
     {
+      "adapter_provenance": {
+        "archived_records": [],
+        "descriptions": [
+          "Retain the submitted meet-in-the-middle solver, exact inverse operations, forward affine pieces, and range-count join. Use compact disjoint integer ranges and merge equivalent affine pieces. Choose the meeting point by advancing whichever partial representation has fewer pieces, so the split adapts to arbitrary input structure without materializing exponentially large point sets. Verify against independent finite inverse enumeration and both full inputs."
+        ],
+        "kind": "performance and memory repair"
+      },
+      "author": "Noble_Mushtak",
+      "day": 11,
+      "key": "11/noble_mushtak/python",
+      "language": "Python",
+      "loc": 129,
+      "loc_provenance": "archived sources",
+      "measurements": {
+        "launch": {
+          "alternate_input_sha256": "841f56e42e9090f26e2ee79978151881025c3c5c4c5c2a8eb296c430ed3aad0f",
+          "batch": "survey-v538",
+          "files_sha256": [
+            "0c4a1621b3b8c1dccaaa8f79da0cc2ad27c2d00fe99dcdf71dc820e32734a8b3",
+            "4d4c42c0ebf9bf42e9aa2c0e56843632347a1f1c22d4a9f680b4f87fb241d0e6",
+            "63be73e3bdea534acbcbaa479096c898cea36b5f2c9d124129c6493bb1ed24ab",
+            "bd78696dacd8288566479dffebd8ad4f821ddd10154b36072e668a766799e5c4"
+          ],
+          "identity": "f8d5748cc4a2f571f071c068fc33d207fa8ed249a882748bf96e486ebded3e44",
+          "input_sha256": "e390dea8167cab7d5eedcecfb7b2a84b99e03eddab4a4a99a9450322b2826e10",
+          "median_ns": 55167792.0,
+          "median_peak_rss_bytes": 15794176.0,
+          "output_sha256": [
+            [
+              "10ac5fb4319cb897f196fafebd9666d7cc4d6ff7434183ee150d9d9108db6f98",
+              "62fa9360a145e5923d47af6794692606089b2116bad77c665731d64fb15eb97f"
+            ],
+            [
+              "10ac5fb4319cb897f196fafebd9666d7cc4d6ff7434183ee150d9d9108db6f98",
+              "62fa9360a145e5923d47af6794692606089b2116bad77c665731d64fb15eb97f"
+            ],
+            [
+              "10ac5fb4319cb897f196fafebd9666d7cc4d6ff7434183ee150d9d9108db6f98",
+              "62fa9360a145e5923d47af6794692606089b2116bad77c665731d64fb15eb97f"
+            ],
+            [
+              "10ac5fb4319cb897f196fafebd9666d7cc4d6ff7434183ee150d9d9108db6f98",
+              "62fa9360a145e5923d47af6794692606089b2116bad77c665731d64fb15eb97f"
+            ],
+            [
+              "10ac5fb4319cb897f196fafebd9666d7cc4d6ff7434183ee150d9d9108db6f98",
+              "62fa9360a145e5923d47af6794692606089b2116bad77c665731d64fb15eb97f"
+            ],
+            [
+              "10ac5fb4319cb897f196fafebd9666d7cc4d6ff7434183ee150d9d9108db6f98",
+              "62fa9360a145e5923d47af6794692606089b2116bad77c665731d64fb15eb97f"
+            ],
+            [
+              "10ac5fb4319cb897f196fafebd9666d7cc4d6ff7434183ee150d9d9108db6f98",
+              "62fa9360a145e5923d47af6794692606089b2116bad77c665731d64fb15eb97f"
+            ],
+            [
+              "10ac5fb4319cb897f196fafebd9666d7cc4d6ff7434183ee150d9d9108db6f98",
+              "62fa9360a145e5923d47af6794692606089b2116bad77c665731d64fb15eb97f"
+            ],
+            [
+              "10ac5fb4319cb897f196fafebd9666d7cc4d6ff7434183ee150d9d9108db6f98",
+              "62fa9360a145e5923d47af6794692606089b2116bad77c665731d64fb15eb97f"
+            ],
+            [
+              "10ac5fb4319cb897f196fafebd9666d7cc4d6ff7434183ee150d9d9108db6f98",
+              "62fa9360a145e5923d47af6794692606089b2116bad77c665731d64fb15eb97f"
+            ]
+          ],
+          "peak_rss_bytes": [
+            16039936,
+            15564800,
+            15532032,
+            16089088,
+            15761408,
+            15826944,
+            15728640,
+            16056320,
+            15745024,
+            15826944
+          ],
+          "plan": "6c09e8b681cc6440b8da92322af681f09c12ccbee3259276b289c46bd067ae5d",
+          "sample_seals": [
+            "9ed526af57182a3e0f3148201cbc5e44884b29ba23ce5d0b76d8e17678c79aad",
+            "49294b864f46fd15b0a64731c447c92956a46c59ea818daa4e0d06f3a878dc00",
+            "cd5be74dc6e390193f2085db0b59a25bcad6229dc67401c400d6acea7137fd23",
+            "11aa33c876f5ecd62b4f024f8ffc2937a40922a65bb3a204512d285ef9cf0944",
+            "fa0095a7a1a8bb879a63b6597ea7576dd6e5f667240adb71af787b0272cc12b7",
+            "f6b4297405f3cbaaadb1b982095774509f5ed3490a0e5e473609706e5208bb3a",
+            "fe337ef9f228d06d7b7f91b03246c16ba8a45f9c8a62afdf363af6c3f4ef5d4c",
+            "e1fa991f36021c2216a3852a9c0d09564045eeb5cfc86ef4de6aa84dbd226d91",
+            "15bd469ab67c236089fd7e8e4c15b4d71e8e79ecaef5a125b0bc5c2b077453fd",
+            "55a8535cdfa663101c0030394be9f32a3cf00e5233a33e2fa544130f29ca835d"
+          ],
+          "samples_ns": [
+            55064959,
+            55123500,
+            54748250,
+            55613334,
+            54907542,
+            55244542,
+            55212084,
+            56004458,
+            55649250,
+            54878667
+          ],
+          "transport": [
+            "pipe",
+            "pipe"
+          ],
+          "warmup_ns": [
+            55189875,
+            55222042
+          ]
+        },
+        "resident": {
+          "alternate_input_sha256": "841f56e42e9090f26e2ee79978151881025c3c5c4c5c2a8eb296c430ed3aad0f",
+          "batch": "survey-v538",
+          "files_sha256": [
+            "0c4a1621b3b8c1dccaaa8f79da0cc2ad27c2d00fe99dcdf71dc820e32734a8b3",
+            "4d4c42c0ebf9bf42e9aa2c0e56843632347a1f1c22d4a9f680b4f87fb241d0e6",
+            "63be73e3bdea534acbcbaa479096c898cea36b5f2c9d124129c6493bb1ed24ab",
+            "bd78696dacd8288566479dffebd8ad4f821ddd10154b36072e668a766799e5c4"
+          ],
+          "identity": "f8d5748cc4a2f571f071c068fc33d207fa8ed249a882748bf96e486ebded3e44",
+          "input_sha256": "e390dea8167cab7d5eedcecfb7b2a84b99e03eddab4a4a99a9450322b2826e10",
+          "median_ns": 8823729.5,
+          "output_sha256": [
+            [
+              "10ac5fb4319cb897f196fafebd9666d7cc4d6ff7434183ee150d9d9108db6f98",
+              "62fa9360a145e5923d47af6794692606089b2116bad77c665731d64fb15eb97f"
+            ],
+            [
+              "10ac5fb4319cb897f196fafebd9666d7cc4d6ff7434183ee150d9d9108db6f98",
+              "62fa9360a145e5923d47af6794692606089b2116bad77c665731d64fb15eb97f"
+            ],
+            [
+              "10ac5fb4319cb897f196fafebd9666d7cc4d6ff7434183ee150d9d9108db6f98",
+              "62fa9360a145e5923d47af6794692606089b2116bad77c665731d64fb15eb97f"
+            ],
+            [
+              "10ac5fb4319cb897f196fafebd9666d7cc4d6ff7434183ee150d9d9108db6f98",
+              "62fa9360a145e5923d47af6794692606089b2116bad77c665731d64fb15eb97f"
+            ],
+            [
+              "10ac5fb4319cb897f196fafebd9666d7cc4d6ff7434183ee150d9d9108db6f98",
+              "62fa9360a145e5923d47af6794692606089b2116bad77c665731d64fb15eb97f"
+            ],
+            [
+              "10ac5fb4319cb897f196fafebd9666d7cc4d6ff7434183ee150d9d9108db6f98",
+              "62fa9360a145e5923d47af6794692606089b2116bad77c665731d64fb15eb97f"
+            ],
+            [
+              "10ac5fb4319cb897f196fafebd9666d7cc4d6ff7434183ee150d9d9108db6f98",
+              "62fa9360a145e5923d47af6794692606089b2116bad77c665731d64fb15eb97f"
+            ],
+            [
+              "10ac5fb4319cb897f196fafebd9666d7cc4d6ff7434183ee150d9d9108db6f98",
+              "62fa9360a145e5923d47af6794692606089b2116bad77c665731d64fb15eb97f"
+            ],
+            [
+              "10ac5fb4319cb897f196fafebd9666d7cc4d6ff7434183ee150d9d9108db6f98",
+              "62fa9360a145e5923d47af6794692606089b2116bad77c665731d64fb15eb97f"
+            ],
+            [
+              "10ac5fb4319cb897f196fafebd9666d7cc4d6ff7434183ee150d9d9108db6f98",
+              "62fa9360a145e5923d47af6794692606089b2116bad77c665731d64fb15eb97f"
+            ]
+          ],
+          "plan": "6c09e8b681cc6440b8da92322af681f09c12ccbee3259276b289c46bd067ae5d",
+          "sample_seals": [
+            "77e82b60f6e209ae1bc4603e9f4eea9bad69026f7e934eabfa691abd338b6624",
+            "3fc6772815bfbff1da86162f75cf59962c11c669a7f3c8ce4bd9bafd0048c1df",
+            "6f75992257aebef47ca8bdd181b1409999506d1aecce0955414e2cdad04c9b1a",
+            "07195e4fab63d1371d9cc5e932e31f19247ac94340712ce1ca27bdd5c9395f88",
+            "5fc99c545b24a1d559cd227319ceeba5db98e364930de18602295ab2f693439f",
+            "dfd1cd2362528d6c0776b1bf8c38e039cb363f6cd0338f61f92a3a516a7e57fc",
+            "ee69505d6946388d53b9e88df52ee4a2d0cce3ff902c601a652d6334482d581f",
+            "33700a3841d8bceaac16237e98daae719e037624e6e99e3a8527b851ec40d705",
+            "d4a0bf5359c063c3fd0895102f8513d0a2213eda46990e82f00dd32dbac1bc33",
+            "72f8555613064501ed09b3a66f718881c008a0ba1e8ca1173cfb167e9b672b24"
+          ],
+          "samples_ns": [
+            8698833,
+            8801333,
+            9080917,
+            8946250,
+            8799542,
+            8844583,
+            8835042,
+            8722667,
+            8816417,
+            8831042
+          ],
+          "transport": [
+            "pipe",
+            "pipe"
+          ],
+          "warmup_ns": [
+            8711167,
+            8765208
+          ]
+        }
+      },
+      "provenance": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19ty6ron58xeq/",
+      "source_files": [
+        {
+          "loc": 27,
+          "sha256": "63be73e3bdea534acbcbaa479096c898cea36b5f2c9d124129c6493bb1ed24ab"
+        },
+        {
+          "loc": 102,
+          "sha256": "b940c398ccada9abab35573179f30a9eb1e8aef9abf0ed5ac9ec9a45359fd174"
+        }
+      ]
+    },
+    {
       "author": "NullQuantity325573",
       "day": 11,
       "key": "11/nullquantity325573/pascal",
@@ -1519631,15 +1519931,6 @@
       ]
     },
     {
-      "key": "11/noble_mushtak/python",
-      "loc": 129,
-      "provenance": "Both source files recovered from the original Reddit-linked GitHub directory and verified by Git object ID and SHA-256; timing validation pending.",
-      "source_sha256": [
-        "63be73e3bdea534acbcbaa479096c898cea36b5f2c9d124129c6493bb1ed24ab",
-        "b940c398ccada9abab35573179f30a9eb1e8aef9abf0ed5ac9ec9a45359fd174"
-      ]
-    },
-    {
       "key": "02/bofstein/excel",
       "loc": 9,
       "provenance": "Author-linked workbook; nonblank formula source lines, one representative per relative-copy template on each solution sheet; shared formula followers omitted. Google Sheets formula wrappers restored from the export. Sample workbook, execution unverified.",
@@ -1533338,6 +1533629,14 @@
       "source_sha256": [
         "27d54ee7aab395001dab30fe6562e718c303496c8f792a780b359287a4cf20e7",
         "93febef94b6057752f6df82d6f839ed761598cf586e535f9a12722d578ac2cf3"
+      ]
+    },
+    {
+      "key": "11/noble_mushtak/python",
+      "loc": 129,
+      "source_sha256": [
+        "63be73e3bdea534acbcbaa479096c898cea36b5f2c9d124129c6493bb1ed24ab",
+        "b940c398ccada9abab35573179f30a9eb1e8aef9abf0ed5ac9ec9a45359fd174"
       ]
     },
     {

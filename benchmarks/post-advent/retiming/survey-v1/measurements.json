@@ -49607,6 +49607,48 @@
       },
       "public_plan_sha256": "e56a3c63d35ff26b45c2bae89b687c4d9956f2e5a50a2e2d83cf7c61c6291970"
     },
+    "a3ea95bd66e7946b95a74f27cceb52d4fb8edba3350bb06160bca20ea8fedbba": {
+      "batch": "survey-v544",
+      "collector": {
+        "answers": "64e97944531cbaa2f112c9e442a049d6d2dc8c5a8e69c0fa1bdd92cb6d045dfc",
+        "collector": "d93041ec2a86a1236e1a7fc98a652784bda8b95ba8fcb279e1b96d86120ea10b",
+        "meter": "74128d429f3d2ad932e32331e265f64d40bd8ec52c3113e3d7b03d78dca90cf7",
+        "python": "4d4c42c0ebf9bf42e9aa2c0e56843632347a1f1c22d4a9f680b4f87fb241d0e6",
+        "runner": "e8ec11e0d962adb98872eef3bd1d017e73fd1d35edee5e6cabfb024c2e7eee98"
+      },
+      "collector_provenance": "hash bound at admission",
+      "day": 10,
+      "public_plan": {
+        "adaptive_cost_basis": "maximum of historical launch plus resident cost and measured admission cost, before measured rounds",
+        "alternate_expected_sha256": "e8fb08a3d2797df184436daca00ed29d3f22364d46c29d419bfefa4878067594",
+        "alternate_input_sha256": "25682c9102f4f01d14a24725ee5fe88a536a28730f26f47a45a7e5305615c24d",
+        "batch": "survey-v544",
+        "cases": [
+          {
+            "admission_collector_sha256": "d93041ec2a86a1236e1a7fc98a652784bda8b95ba8fcb279e1b96d86120ea10b",
+            "identity": "6e9ce29d294e631e6401b72340934ce490e35394f745cade9aa909d4b156e43f",
+            "key": "10/tch69/c%2B%2B",
+            "rounds": 10,
+            "transport": [
+              "pipe"
+            ],
+            "windows": [
+              "launch",
+              "resident"
+            ]
+          }
+        ],
+        "controls": [],
+        "day": 10,
+        "expected_sha256": "91b3a1d2c9774f8842388628b8189a93a94a8c48feec2fe3f7ff62e97f8e6dc5",
+        "input_sha256": "a70ab2b19ba68d3888327792d5f441180c06bea31d1b8fbc53d9d62c8307eb06",
+        "order": "random permutation then reverse",
+        "resumed_admission": false,
+        "seed": 20261220,
+        "warmups": 2
+      },
+      "public_plan_sha256": "bb93852a9c34b18e2ec638ea54f7dbb69da6545221d71919a1a5bc5b09189a84"
+    },
     "a3fac61893ed234d11b3f39ec1c31c04c7aa9fdcb022af4284c17f9fa6c47229": {
       "batch": "survey-precision-v84",
       "collector": {
@@ -1459879,6 +1459921,227 @@
       "adapter_provenance": {
         "archived_records": [],
         "descriptions": [
+          "Preserve the author\u2019s grid parsing, single-robot BFS, sorted coordinate-vector states, and broadcast transitions. Replace the FIFO queue with an exact A-star priority queue using the existing reverse BFS distances: the maximum nearest-shelter distance bounds the required broadcasts, and a best-cost map allows revised priorities. Retain ordered hashing and trailing separator handling."
+        ],
+        "kind": "performance adaptation"
+      },
+      "author": "TCH69",
+      "day": 10,
+      "key": "10/tch69/c%2B%2B",
+      "language": "C++",
+      "loc": 173,
+      "loc_provenance": "archived sources",
+      "measurements": {
+        "launch": {
+          "alternate_input_sha256": "25682c9102f4f01d14a24725ee5fe88a536a28730f26f47a45a7e5305615c24d",
+          "artifacts": [
+            {
+              "bytes": 62536,
+              "sha256": "d916779e0977ea4b9b21695d78ecba0ba5a68453d4822d7ae656d8ef2734a61e",
+              "target": "native"
+            }
+          ],
+          "batch": "survey-v544",
+          "binary_bytes": 62536,
+          "build_steps": [
+            {
+              "compiler_sha256": "ed6f5284033aa2aae6a58427c25ba3ab119947b40365627b24e5d51a4b70a1cd",
+              "ns": 1595336084,
+              "toolchain_files_sha256": []
+            }
+          ],
+          "compile_ns": 1595336084,
+          "compile_provenance": "preparation build; concurrent preparation may affect time",
+          "files_sha256": [
+            "bdaedd6fe6b7e080e8ed35c03e52bc7bfec939b6e134ecc8dab86b1da4104a02",
+            "d916779e0977ea4b9b21695d78ecba0ba5a68453d4822d7ae656d8ef2734a61e"
+          ],
+          "identity": "6e9ce29d294e631e6401b72340934ce490e35394f745cade9aa909d4b156e43f",
+          "input_sha256": "a70ab2b19ba68d3888327792d5f441180c06bea31d1b8fbc53d9d62c8307eb06",
+          "median_ns": 119362187.5,
+          "median_peak_rss_bytes": 45187072.0,
+          "output_sha256": [
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ],
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ],
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ],
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ],
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ],
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ],
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ],
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ],
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ],
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ]
+          ],
+          "peak_rss_bytes": [
+            45170688,
+            45301760,
+            45301760,
+            45187072,
+            45187072,
+            45301760,
+            45170688,
+            45187072,
+            45301760,
+            45154304
+          ],
+          "plan": "a3ea95bd66e7946b95a74f27cceb52d4fb8edba3350bb06160bca20ea8fedbba",
+          "sample_seals": [
+            "c3e598e7a5d299418b231e81ac7b2e718bdc53322a20f5be5240b8dd8127f90a",
+            "e4bbf8e168f00bdaf6aef6230d2ab1f7821a51049b8b39fe5ad473c78943f61d",
+            "07a9d8bb8e8c4375d508f137fef34d13cc151ac9608c391d20194fcdcff714ee",
+            "c7d23f41da097f5214a46fd74209566c40fb320a11d3a4edd791447509e9d1ee",
+            "dc831ef57d1cdf6d8315ff2c1f542e89f1f3781e96b0d274edcd16340f031f7b",
+            "9353ace9b062ea0023ccfd9b5e98f2c0e1774288c80601c327f33f871648760c",
+            "9dfa587df748995f535bff85021f8ca133a903d054ad06fc5e70efd9f10bef4e",
+            "4827e72ec9b79027486a927c6e3324a730cc0d793b63a190843135d2ba415f8d",
+            "df3d134a075027fd7a009341c135b21c25d5f986f3a1ce57886016b4bad91e46",
+            "4fa35961b8ef8e1799d8779bda1bbb4871a6a1856fa9d4686a62f4ba1a3c7f14"
+          ],
+          "samples_ns": [
+            120703167,
+            119015500,
+            119754625,
+            119464250,
+            119391667,
+            119332708,
+            118855333,
+            118573792,
+            121110084,
+            118757583
+          ],
+          "transport": [
+            "pipe"
+          ],
+          "warmup_ns": [
+            118756875,
+            118493792
+          ]
+        },
+        "resident": {
+          "alternate_input_sha256": "25682c9102f4f01d14a24725ee5fe88a536a28730f26f47a45a7e5305615c24d",
+          "batch": "survey-v544",
+          "files_sha256": [
+            "bdaedd6fe6b7e080e8ed35c03e52bc7bfec939b6e134ecc8dab86b1da4104a02",
+            "d916779e0977ea4b9b21695d78ecba0ba5a68453d4822d7ae656d8ef2734a61e"
+          ],
+          "identity": "6e9ce29d294e631e6401b72340934ce490e35394f745cade9aa909d4b156e43f",
+          "input_sha256": "a70ab2b19ba68d3888327792d5f441180c06bea31d1b8fbc53d9d62c8307eb06",
+          "median_ns": 115404520.5,
+          "output_sha256": [
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ],
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ],
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ],
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ],
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ],
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ],
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ],
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ],
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ],
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ]
+          ],
+          "plan": "a3ea95bd66e7946b95a74f27cceb52d4fb8edba3350bb06160bca20ea8fedbba",
+          "sample_seals": [
+            "4c38c5a9b6bf1fcb79be74523fbdbedc38178eb08866fef85e83338b19109f4e",
+            "35b6cccdf2f3acb56af274f5b25141bdf79c7c00f04026983a7618bc1a11bc3d",
+            "5b4904d11e4203fd4da1961d0394cd1bd383bb2ae0a6fc7e77672f38ef6f07a9",
+            "755336f35bc3f39fe7c88ea940af25379615b65153fca369c6897dacd775aad4",
+            "58789eb511ec15eaf9de5e0dc441e8f3f191ee20a372dc9417b1bd8361eb2442",
+            "c99a14c222de9bdbca8f64e69d2ef5148ba69c7b39b893e8bc11a6c315891c12",
+            "e85734ae8f0879340ee83a54fabf87dde22dcbfc01acf0ca0ce23c8f1f7d8143",
+            "65efbaffddec7891bdbae42cf40b349de54f4b91dcc1165cb1c1057b8b7f4c17",
+            "001768cb3155b9121314acdf91b8371099bf8877f079e9949089f905075568d9",
+            "cf29abf72096191a31c776505ef4531ed27b021c8deecf29535408ff7c4a6554"
+          ],
+          "samples_ns": [
+            115445208,
+            116381375,
+            115724584,
+            115363833,
+            115318625,
+            115279458,
+            125843000,
+            119845750,
+            115120500,
+            115196500
+          ],
+          "transport": [
+            "pipe"
+          ],
+          "warmup_ns": [
+            115515292,
+            115953959
+          ]
+        }
+      },
+      "provenance": "https://www.reddit.com/r/adventofcode/comments/1yhai5g/2026_day_10_solutions/19twx2kadniw0/",
+      "source_files": [
+        {
+          "loc": 39,
+          "sha256": "90304f0fbb3ecd3c3f5ca852841cc6e2814a6704fcc7f5660a3d2839563e291c"
+        },
+        {
+          "loc": 134,
+          "sha256": "1844d89bb995d413f17dea18b973f3d52c71657b7e0027fc8c5c9d278342e7a8"
+        }
+      ],
+      "source_revision": {
+        "files": [
+          {
+            "provenance": "https://www.reddit.com/r/adventofcode/comments/1yhai5g/2026_day_10_solutions/19twx2kadniw0/",
+            "source_sha256": "90304f0fbb3ecd3c3f5ca852841cc6e2814a6704fcc7f5660a3d2839563e291c"
+          },
+          {
+            "provenance": "https://codeberg.org/tachalorah/Advent-of-Code/raw/branch/master/2026/10/main.cc",
+            "source_sha256": "1844d89bb995d413f17dea18b973f3d52c71657b7e0027fc8c5c9d278342e7a8"
+          }
+        ],
+        "status": "recovered source variant from the same submission"
+      }
+    },
+    {
+      "adapter_provenance": {
+        "archived_records": [],
+        "descriptions": [
           "Connect the posted Rust functions to stdin and print the two results in order."
         ],
         "kind": "recovered original adapter"
@@ -1520326,14 +1520589,6 @@
       ]
     },
     {
-      "key": "10/tch69/c%2B%2B",
-      "loc": 134,
-      "provenance": "Exact posted source reviewed for both parts; duplicate excerpt or separate supporting transcript excluded. Execution not yet validated.",
-      "source_sha256": [
-        "1844d89bb995d413f17dea18b973f3d52c71657b7e0027fc8c5c9d278342e7a8"
-      ]
-    },
-    {
       "key": "01/acquitelol/elle",
       "loc": 20,
       "source_sha256": [
@@ -1533319,6 +1533574,14 @@
       "loc": 209,
       "source_sha256": [
         "c137e8b59dbb4864e738f1bae5ad173f2c91129b09b0df7465392726d4e05dab"
+      ]
+    },
+    {
+      "key": "10/tch69/c%2B%2B",
+      "loc": 173,
+      "source_sha256": [
+        "90304f0fbb3ecd3c3f5ca852841cc6e2814a6704fcc7f5660a3d2839563e291c",
+        "1844d89bb995d413f17dea18b973f3d52c71657b7e0027fc8c5c9d278342e7a8"
       ]
     },
     {

@@ -14,9 +14,9 @@
     "binary": 2049,
     "binary_coverage_percent": 97.23,
     "compile": 2140,
-    "compile_coverage_percent": 96.64,
+    "compile_coverage_percent": 96.54,
     "missing_binary": 57,
-    "missing_compile": 78
+    "missing_compile": 80
   },
   "cohorts": [
     {
@@ -12019,6 +12019,28 @@
       "planned_samples": 8,
       "sample_completion_percent": 100.0,
       "sample_count": 12
+    },
+    {
+      "admitted": 2,
+      "batch": "survey-v710-paired",
+      "collected_samples": 1024,
+      "day": 9,
+      "elapsed_seconds": 0.0007655620574951172,
+      "measured_seconds": 2.633670928,
+      "planned_samples": 1024,
+      "sample_completion_percent": 100.0,
+      "sample_count": 1032
+    },
+    {
+      "admitted": 2,
+      "batch": "survey-v710-paired",
+      "collected_samples": 1024,
+      "day": 3,
+      "elapsed_seconds": 0.0007672309875488281,
+      "measured_seconds": 2.180501375,
+      "planned_samples": 1024,
+      "sample_completion_percent": 100.0,
+      "sample_count": 1032
     }
   ],
   "completion_percent": {
@@ -12104,7 +12126,7 @@
     "3": {
       "attempted": 277,
       "binary": 134,
-      "compile": 110,
+      "compile": 109,
       "eligible": 277,
       "fully_retimed": 273,
       "fully_retimed_percent": 98.56,
@@ -12206,7 +12228,7 @@
     "9": {
       "attempted": 90,
       "binary": 48,
-      "compile": 46,
+      "compile": 45,
       "eligible": 90,
       "fully_retimed": 90,
       "fully_retimed_percent": 100.0,
@@ -13475,6 +13497,11 @@
       "attempts": 1,
       "span_seconds": 0.0,
       "successes": 1
+    },
+    "confirm710-prepared.ndjson": {
+      "attempts": 4,
+      "span_seconds": 0.0,
+      "successes": 4
     },
     "convolutionio359-prepared.ndjson": {
       "attempts": 1,
@@ -15481,6 +15508,11 @@
       "span_seconds": 9.9,
       "successes": 9
     },
+    "survey-v710-paired-prepared.ndjson": {
+      "attempts": 4,
+      "span_seconds": 0.0,
+      "successes": 4
+    },
     "swift2io324-prepared.ndjson": {
       "attempts": 1,
       "span_seconds": 0.0,
@@ -15730,11 +15762,11 @@
     "timed_pairs": 2391
   },
   "source_only_loc": 17,
-  "time": "2026-12-22T15:52:20.505958+00:00",
+  "time": "2026-12-22T16:19:17.996822+00:00",
   "total": {
     "attempted": 2430,
     "binary": 1171,
-    "compile": 1011,
+    "compile": 1009,
     "eligible": 2430,
     "launch": 2391,
     "loc": 2422,
@@ -15753,34 +15785,34 @@
     "estimated_total_execution_seconds": 24871,
     "isolated_fresh_compile_measurements": 114,
     "missing_binary_measurements": 57,
-    "missing_compile_measurements": 78,
-    "observed_collection_measured_seconds": 49905,
+    "missing_compile_measurements": 80,
+    "observed_collection_measured_seconds": 49910,
     "observed_collection_wall_multiplier": 1.12,
     "observed_collection_wall_seconds": 55961,
     "observed_end_to_end": {
       "120": {
-        "completed_pairs": 10,
-        "conditional_remaining_wall_seconds": 51579,
+        "completed_pairs": 8,
+        "conditional_remaining_wall_seconds": 40367,
         "newly_prepared": 8,
-        "observed_span_seconds": 13225,
-        "pairs_per_minute": 0.05,
-        "prepared_per_minute": 0.04
+        "observed_span_seconds": 8280,
+        "pairs_per_minute": 0.06,
+        "prepared_per_minute": 0.06
       },
       "30": {
-        "completed_pairs": 7,
-        "conditional_remaining_wall_seconds": 19528,
-        "newly_prepared": 7,
-        "observed_span_seconds": 3505,
-        "pairs_per_minute": 0.12,
-        "prepared_per_minute": 0.12
+        "completed_pairs": 0,
+        "conditional_remaining_wall_seconds": null,
+        "newly_prepared": 0,
+        "observed_span_seconds": 2402,
+        "pairs_per_minute": 0.0,
+        "prepared_per_minute": 0.0
       },
       "60": {
         "completed_pairs": 7,
-        "conditional_remaining_wall_seconds": 22938,
+        "conditional_remaining_wall_seconds": 28539,
         "newly_prepared": 7,
-        "observed_span_seconds": 4117,
-        "pairs_per_minute": 0.1,
-        "prepared_per_minute": 0.1
+        "observed_span_seconds": 5122,
+        "pairs_per_minute": 0.08,
+        "prepared_per_minute": 0.08
       }
     },
     "recent_preparation_seconds": 1586,

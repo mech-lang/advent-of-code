@@ -103,8 +103,7 @@ function inspectGolf(){
     '<p>These posts match the selected days, view and submission scope before language filters. Select a row to check the original post.</p>'+items);
 }
 function languageClassification(lang){
-  const tags=paradigmTags(lang).map(id=>languageGroups.paradigm[id].label);
-  return `<p class="classification"><b>Primary paradigm</b> ${esc(tags[0])}${tags.length>1?` · <b>Also</b> ${esc(tags.slice(1).join(', '))}`:''} · <b>Execution</b> ${esc(groupLabel(lang,'execution'))}</p>`;
+  return `<p class="classification"><b>Execution strategy</b> ${esc(groupLabel(lang,'execution'))}</p>`;
 }
 function inspectRow(r,fromPlot){
   const link=(url,title)=>url?`<a target="_blank" rel="noopener noreferrer" href="${esc(url)}">${title} ↗</a>`:'';
@@ -210,7 +209,7 @@ function methodology(){
     <p>Only directly measured submissions enter a timing view. No startup time is subtracted. A 1× result is relative to the available sample on that day, which can be a single entry. Missing timings never count as zero. Memory is the original whole-process peak in every view.</p>
     <h3>Compile time</h3><p>Wall time for a fresh build of the selected program, including required linking and packaging. The clock covers compiler commands, excluding source staging, downloads, execution and answer checks. Separate part builds are summed. Preinstalled libraries and toolchain caches may be reused. Mech includes Cranelift compilation, retained project export and linking a prebuilt host. Export runs alongside linking, which also strips symbols. The host ships with the compiler. JVM and .NET builds emit managed code. The RISC-V build produces an ELF file that runs under an emulator. Standard builds include native, JVM, .NET, RISC-V and JavaScript output. TypeScript timing measures Node type stripping, without type checking. Choose All targets or an individual runtime to include optional bytecode compilation. These builds are measured separately from launching a script. Optional targets include Clojure JVM classes, PHP OPcache files and signed Node single executables with a V8 code cache. Julia package builds precompile the entry point and use strict module loading. Size includes the Julia module cache and shared library. These are separate builds of the submitted scripts. Uiua compiles to text assembly. JavaScript and Uiua text outputs have no binary size. Runtime JIT work is excluded. Compiled files can come from a separate answer-checked build of the same submission. The detail view identifies these files. Each entry has one answer-checked sample. Box plots and Scatter divide by the fastest measured build for each day.</p>
     <h3>Binary size</h3><p>Native executables are selected by default. Choose a target to see the sizes of JVM JAR, CAR or class files, .NET entry assemblies, RISC-V ELF files or runtime-specific compiled files. Node executables include the runtime. PHP bytecode and Clojure classes require a separate runtime. All targets pools these formats, whose runtime dependencies and packaging differ. Separate executables for each part are added together. Repeated calls to the same file count once. Rebuilt programs were checked against the puzzle answers. Files retain their build settings, including any embedded input, symbols or statically linked runtime. Shared libraries, separate debug files, text scripts and interpreters are excluded. JavaScript output has no binary size. Build and size ratios use the daily minimum for the selected output group. Missing measurements are omitted. Box plots and Scatter divide by the smallest measured total for each day.</p>
-    <h3>Language groups and rankings</h3><p>Primary paradigm colors provide a single group per language. The paradigm membership filter also matches secondary paradigms. Execution strategy describes the benchmark implementation family, using a mixed group where multiple approaches are represented and an unverified group when the backend has not been established. These classifications are editorial and can be revised. Rankings use one value per language and dimension, taking the median across daily ratios. Choose the best measured result for each dimension per day to compare best entries. The log₂ distance from the reference is divided by the sample standard deviation of the selected language values in that dimension. Missing values are omitted and coverage is displayed in the details.</p><h3>Daily baselines</h3><p>Both replays and the raw survey divide by the lowest median for the day within the active dataset. Survey · adjusted divides launch medians by the Mech control from the same batch, then by the lowest adjusted value. Resident times use raw medians. The two survey windows, memory, build time and binary size can refer to different builds. Do not subtract windows to estimate startup time. Peak memory uses the day’s smallest median peak RSS. We collect RSS during launch trials or in dedicated runs, separately from resident timing. Source length uses nonblank solution lines. For the scatter, divide each length by that day’s shortest measured source. Only entries with both axis values appear in Scatter. Hiding languages leaves baselines unchanged.</p>
+    <h3>Language groups and rankings</h3><p>Execution strategy describes the benchmark implementation family, using a mixed group where multiple approaches are represented and an unverified group when the backend has not been established. The strategy describes the measured implementation family. Rankings use one value per language and dimension, taking the median across daily ratios. Choose the best measured result for each dimension per day to compare best entries. The log₂ distance from the reference is divided by the sample standard deviation of the selected language values in that dimension. Missing values are omitted and coverage is displayed in the details.</p><h3>Daily baselines</h3><p>Both replays and the raw survey divide by the lowest median for the day within the active dataset. Survey · adjusted divides launch medians by the Mech control from the same batch, then by the lowest adjusted value. Resident times use raw medians. The two survey windows, memory, build time and binary size can refer to different builds. Do not subtract windows to estimate startup time. Peak memory uses the day’s smallest median peak RSS. We collect RSS during launch trials or in dedicated runs, separately from resident timing. Source length uses nonblank solution lines. For the scatter, divide each length by that day’s shortest measured source. Only entries with both axis values appear in Scatter. Hiding languages leaves baselines unchanged.</p>
     <p>The original and updated Mech builds ran alongside the finalists for 1,001 rounds on Day 2 and 501 rounds on Days 7 and 9. Earlier batches use the measured ratio between the two Mech builds to put them on the current scale. Their raw times are unchanged.</p>
     <h3>Code golf</h3><p>We flag submissions whose authors describe golfing the solution or minimizing bytes, characters or keystrokes. A short line count alone does not qualify. The count beside the filter opens the reviewed posts. Some unmarked entries may also be golfed.</p>
     <p>Choose <b>Golfed only</b> to compare flagged submissions or <b>No golf</b> to exclude them. Both modes recalculate the daily baselines for every metric before language filters. Raw measurements stay the same.</p>
@@ -290,17 +289,13 @@ $('all-days').onclick=()=>{state.days=new Set(DAYS);render()};
 $('no-days').onclick=()=>{state.days.clear();render()};
 $('all-lang').onclick=()=>{state.langs=new Set(names);render()};
 $('no-lang').onclick=()=>{state.langs.clear();render()};
-$('mech-only').onclick=()=>{state.groupFilters=defaultLanguageGroups();$('paradigm-tag').value='all';selectLanguage('Mech','only')};
-$('color-mode').onchange=()=>{state.colorMode=$('color-mode').value;if(state.colorMode!=='language')$(state.colorMode+'-filter').open=true;render()};
-$('reset-groups').onclick=()=>{state.groupFilters=defaultLanguageGroups();$('paradigm-tag').value='all';render()};
-for(const [id,g] of Object.entries(languageGroups.paradigm))$('paradigm-tag').add(new Option(g.label,id));
-$('paradigm-tag').onchange=()=>render();
+$('mech-only').onclick=()=>{state.groupFilters=defaultLanguageGroups();selectLanguage('Mech','only')};
+$('reset-groups').onclick=()=>{state.groupFilters=defaultLanguageGroups();render()};
 for(const dimension of Object.keys(languageGroups)){
   const panel=$(dimension+'-groups');
   panel.addEventListener('change',e=>{const id=e.target.dataset.category;if(!id)return;const selected=state.groupFilters[dimension];if(e.target.checked)selected.add(id);else selected.delete(id);render()});
   panel.addEventListener('click',e=>{const action=e.target.closest('[data-group-action]')?.dataset.groupAction;if(!action)return;state.groupFilters[dimension]=new Set(action==='all'?Object.keys(languageGroups[dimension]):[]);render()});
 }
-$('group-legend').onclick=e=>{const button=e.target.closest('[data-toggle-group]');if(!button)return;const dimension=button.dataset.toggleGroup,id=button.dataset.category,set=state.groupFilters[dimension];if(e.shiftKey)state.groupFilters[dimension]=new Set([id]);else if(!set.delete(id))set.add(id);render()};
 $('ranking-statistic').onchange=()=>render();
 $('ranking-reference').onchange=()=>{state.rankingReference=$('ranking-reference').value;draw();syncLocation()};
 $('languages').onchange=e=>{
@@ -325,7 +320,7 @@ $('dataset-input').onchange=()=>render();
 $('evidence').onclick=()=>model.current?showRelease():showEvidence();
 $('comparison').onchange=$('compile-target').onchange=$('timing').onchange=()=>render();
 function setAxes(x,y){
-  $('axis-x').value=x;$('axis-y').value=y;
+  scatterViewport=null;$('axis-x').value=x;$('axis-y').value=y;
   // Swapping two axes preserves the population, table and filters.
   if(x===previousAxes['axis-y']&&y===previousAxes['axis-x']){
     for(const r of model.selectedDays)[r.x,r.y]=[r.y,r.x];
@@ -344,7 +339,10 @@ for(const [self,other] of [['axis-x','axis-y'],['axis-y','axis-x']]){
     setAxes($('axis-x').value,$('axis-y').value);
   };
 }
-$('scatter-tools').onchange=e=>{draw();if(e.target.id==='scatter-scale')syncLocation()};
+$('scatter-tools').onchange=e=>{if(['scatter-scale','chart-axes'].includes(e.target.id))scatterViewport=null;draw();if(e.target.id==='scatter-scale')syncLocation()};
+$('zoom-in').onclick=()=>zoomScatter(1.5);
+$('zoom-out').onclick=()=>zoomScatter(1/1.5);
+$('zoom-reset').onclick=()=>{scatterViewport=null;draw(true,false)};
 $('scale-tool').onchange=()=>draw();
 $('box-tools').onchange=e=>e.target.id==='aggregation'?render():draw();
 $('top-n').oninput=e=>{state.top=+e.target.value;state.other=false;state.page=0;draw();renderTable()};
@@ -368,7 +366,7 @@ $('enlarge').onclick=()=>{
 };
 for(const parent of [$('chart-wrap'),$('languages')]){
   parent.addEventListener('pointermove',e=>{
-    if(e.pointerType==='touch')return;
+    if(e.pointerType==='touch'||scatterState?.gesturing)return;
     showInfo(e.target.closest('[data-inspect],[data-key],[data-rail]'));
     placeTip(e.clientX,e.clientY);
   });
@@ -390,6 +388,7 @@ document.addEventListener('keydown',e=>{
   }
 });
 document.addEventListener('click',e=>{
+  if(e.target.closest('#chart-wrap')&&performance.now()<suppressScatterClickUntil)return;
   const target=e.target.closest('[data-order],[data-inspect],[data-key],[data-only],[data-back],[data-pin],[data-language-overview],[data-overview-entry]');
   if(!target)return;
   const {order,inspect,key,only,back,pin}=target.dataset;
@@ -415,11 +414,12 @@ new ResizeObserver(()=>{
 const previousAxes={};
 function syncLocation(){
   const url=new URL(location.href);
+  for(const key of ['color','tag','paradigm'])url.searchParams.delete(key);
   for(const [key,id,value,initial] of [
     ['series',null,preferredSeries,defaultSeries],['input','dataset-input',null,'original'],['view',null,state.view,'scatter'],['timing','timing',null,'launch'],
     ['x','axis-x',null,'loc'],['y','axis-y',null,'speed'],['scatter-scale','scatter-scale',null,'log'],
     ['target','compile-target',null,'default'],['comparison','comparison',null,'all'],
-    ['golf',null,golfMode(),'all'],['color',null,state.colorMode,'language'],['tag','paradigm-tag',null,'all'],
+    ['golf',null,golfMode(),'all'],
     ['ranking-statistic','ranking-statistic',null,'median'],['ranking-reference',null,state.rankingReference,'']
   ]){
     const v=id?$(id).value:value;
@@ -446,7 +446,6 @@ if(['release','paired','raw','adjusted','retiming'].includes(initial.get('series
 if([...$('compile-target').options].some(o=>o.value===initial.get('target')))$('compile-target').value=initial.get('target');
 if(Object.hasOwn(timings,initial.get('timing')))$('timing').value=initial.get('timing');
 if(initial.get('comparison')==='fastest')$('comparison').value='fastest';
-if(['language','paradigm','execution'].includes(initial.get('color'))){state.colorMode=initial.get('color');$('color-mode').value=state.colorMode;}
 for(const [dimension,groups] of Object.entries(languageGroups)){
   if(initial.has(dimension)){
     const ids=initial.get(dimension).split(',').filter(id=>Object.hasOwn(groups,id));
@@ -454,8 +453,6 @@ for(const [dimension,groups] of Object.entries(languageGroups)){
     $(dimension+'-filter').open=true;
   }
 }
-if(state.colorMode!=='language')$(state.colorMode+'-filter').open=true;
-if(Object.hasOwn(languageGroups.paradigm,initial.get('tag')))$('paradigm-tag').value=initial.get('tag');
 if(initial.get('ranking-statistic')==='best')$('ranking-statistic').value='best';
 if(names.includes(initial.get('ranking-reference')))state.rankingReference=initial.get('ranking-reference');
 for(const k of ['x','y'])if(Object.hasOwn(metrics,initial.get(k)))$('axis-'+k).value=initial.get(k);

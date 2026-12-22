@@ -38,11 +38,9 @@
           <label><input type="radio" name="golf" id="only-golf" value="only"><span>Golfed only</span></label>
         </div>
       </section>
-      <section class="language-groups" aria-label="Language groups">
-        <div class="row"><h2>Language groups</h2><button id="reset-groups" class="link">Clear filters</button></div>
-        <details id="paradigm-filter"><summary>Paradigm <span id="paradigm-selection"></span></summary><div id="paradigm-groups" class="group-options"></div></details>
+      <section class="language-groups" aria-label="Execution strategy">
+        <div class="row"><h2>Language filters</h2><button id="reset-groups" class="link">Clear filters</button></div>
         <details id="execution-filter"><summary>Execution strategy <span id="execution-selection"></span></summary><div id="execution-groups" class="group-options"></div></details>
-        <label class="tag-filter">Paradigm membership<select id="paradigm-tag"><option value="all" selected>Any paradigm</option></select></label>
       </section>
       <section class="languages">
         <div class="row"><h2>Languages <span id="language-count"></span></h2><div><button class="link" id="all-lang">All</button><button class="link" id="no-lang">None</button><button class="link" id="mech-only">Mech</button></div></div>
@@ -82,10 +80,6 @@
           <label id="timing-tool">Timing<select id="timing"><option value="launch" selected>Launch to exit</option><option value="resident">Resident execution</option></select></label>
           <small id="coverage" aria-live="polite"></small>
         </div>
-        <div class="toolbar color-tools">
-          <label>Color by<select id="color-mode"><option value="language" selected>Language</option><option value="paradigm">Primary paradigm</option><option value="execution">Execution strategy</option></select></label>
-          <div id="group-legend" role="group" aria-label="Color groups" hidden></div>
-        </div>
         <div class="toolbar" id="rankings-tools" hidden>
           <label>Daily statistic<select id="ranking-statistic"><option value="median" selected>Median per day</option><option value="best">Best per metric/day</option></select></label>
           <label>Zero reference<select id="ranking-reference"><option value="" selected>Language median</option></select></label>
@@ -99,6 +93,11 @@
           <label>Ellipses<select id="sigma"><option value="both">1σ + 2σ</option><option value="1">1σ</option><option value="2">2σ</option><option value="off">Off</option></select></label>
           <label><input id="labels" type="checkbox" checked>Labels</label>
           <label><input id="show-global" type="checkbox">Global median &amp; SD</label>
+          <div class="zoom-tools" role="group" aria-label="Scatter zoom">
+            <button type="button" class="bordered" id="zoom-out" aria-label="Zoom out" title="Zoom out">−</button>
+            <button type="button" class="bordered" id="zoom-in" aria-label="Zoom in" title="Zoom in">+</button>
+            <button type="button" class="bordered" id="zoom-reset" title="Reset pan and zoom">Reset zoom</button>
+          </div>
         </div>
         <div class="toolbar" id="box-tools" hidden>
           <label>Distribution<select id="aggregation"><option value="day">Daily medians</option><option value="submission">All submissions</option></select></label>

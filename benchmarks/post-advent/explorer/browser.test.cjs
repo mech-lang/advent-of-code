@@ -24,19 +24,13 @@ test("interactive Advent report", async t => {
   assert.equal(await page.locator(".mark").count(),await page.evaluate(()=>model.rows.length));
   assert.equal(new URL(page.url()).searchParams.get('series'),null);
   const originalCount=await page.locator('.mark').count();
-  await page.selectOption('#color-mode','paradigm');
+  assert.equal(await page.locator('#color-mode,#paradigm-filter,#paradigm-tag').count(),0);
+  await page.click('#execution-filter summary');
+  await page.click('[data-group-action="none"][data-dimension="execution"]');
+  await page.check('[data-group="execution"][data-category="native"]');
   await settled(page);
-  assert.equal(await page.locator('.mark').count(),originalCount);
-  await page.click('[data-toggle-group="paradigm"][data-category="array"]',{modifiers:['Shift']});
-  await settled(page);
-  assert.ok(await page.evaluate(()=>model.rows.length>0&&model.rows.every(r=>languageGroup(r.lang,'paradigm')==='array')));
-  await page.selectOption('#color-mode','execution');
-  await settled(page);
-  assert.ok(await page.evaluate(()=>model.rows.every(r=>languageGroup(r.lang,'paradigm')==='array')));
-  await page.click('#reset-groups');
-  await page.selectOption('#paradigm-tag','array');
-  await settled(page);
-  assert.ok(await page.evaluate(()=>model.rows.every(r=>paradigmTags(r.lang).includes('array'))&&model.rows.some(r=>r.lang==='Mech')));
+  assert.ok(await page.evaluate(()=>model.rows.length>0&&model.rows.every(r=>languageGroup(r.lang,'execution')==='native')));
+  assert.equal(await page.evaluate(()=>col('Mech')),await page.evaluate(()=>palette.Mech));
   await page.click('#reset-groups');
   await page.click('[data-view="rankings"]');
   assert.equal(await page.locator('.ranking-card').count(),6);
@@ -47,7 +41,6 @@ test("interactive Advent report", async t => {
   await page.selectOption('#ranking-statistic','best');
   assert.match(await page.innerText('#subtitle'),/best daily values/);
   await page.selectOption('#ranking-statistic','median');
-  await page.selectOption('#color-mode','language');
   await page.click('[data-view="scatter"]');
   await settled(page);
   assert.equal(await page.locator('.mark').count(),originalCount);
@@ -160,11 +153,11 @@ test("interactive Advent report", async t => {
     assert.equal(await page.innerText("#golf-count"), String(population.filter(r=>r.golf).length));
     assert.equal(await page.innerText("#summary b:first-child"), population.filter(r=>!r.golf).length.toLocaleString('en-US'));
   }
-  await page.selectOption("#scope","all");
-  assert.equal(await page.innerText("#golf-count"), String(rows.filter(r=>r.golf).length));
+  await page.selectOption("#scope","eligible");
+  assert.equal(await page.innerText("#golf-count"), String(rows.filter(r=>r.eligible&&r.golf).length));
   const [download]=await Promise.all([page.waitForEvent("download"), page.click("#export")]);
   const csv=require("node:fs").readFileSync(await download.path(),"utf8").split("\r\n");
-  assert.deepEqual(csv.slice(1).map(line=>line.split('"')[1]).sort(), rows.filter(r=>!r.golf).map(r=>r.key).sort());
+  assert.deepEqual(csv.slice(1).map(line=>line.split('"')[1]).sort(), rows.filter(r=>r.eligible&&!r.golf).map(r=>r.key).sort());
   await page.click("#reset");
   assert.equal(await page.isChecked("#exclude-golf"),false);
   for (const metric of ["speed","memory","loc"]) {
@@ -204,6 +197,8 @@ test("interactive Advent report", async t => {
   await settled(page);
   assert.equal(await page.locator(".mark").count(), points.length);
   const mech = page.locator('.median-dot[data-inspect="Mech"]');
+  await mech.scrollIntoViewIfNeeded();
+  await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
   await mech.hover();
   assert.equal(await page.locator(".sigma").count(), 2);
   assert.equal(await page.locator('[data-layer="samples"] [data-series="Mech"]').getAttribute("opacity"), "1");
@@ -243,7 +238,7 @@ test("interactive Advent report", async t => {
   await settled(page);
   assert.equal(await page.locator(".mark").count(), points.filter(r => counts.get(r.lang) >= 50).length);
   await view("histogram");
-  await page.selectOption("#scope", "all");
+  await page.selectOption("#scope", "eligible");
   await checkMinimum(50);
   for (const [input, expected] of [["51", 50], ["0", 1]]) {
     await page.fill("#min-value", input);
@@ -294,10 +289,10 @@ test("interactive Advent report", async t => {
     assert.deepEqual(labels.names, legend);
     assert.equal(labels.clipped, false);
     assert.equal(labels.overlap, false);
-    const callout = page.locator(".pie-label.callout").first();
+    const callout = page.locator('[data-slice]:not([data-slice="Other"]) .pie-label.callout').first();
     await callout.locator("text").first().click();
-    assert.ok(await page.locator("#inspector").isVisible());
-    await page.click("#close");
+    assert.ok(await page.locator("#language-overview").isVisible());
+    await page.click("#overview-back");
     await page.click('[data-slice="Other"] .pie-label text:first-child');
     assert.equal(await page.locator(".slice-row").count(), languages(rows.filter(r => r.eligible))-10);
     await page.click("[data-back]");
@@ -525,7 +520,7 @@ test("Code golf switches populations across views, deep links, days and CSV", as
   await page.reload();
   assert.equal(await page.isChecked("#only-golf"),true);
   const all=await page.evaluate(()=>JSON.parse(document.getElementById("aoc-data").textContent).entries);
-  const flagged=all.filter(r=>r.golf);
+  const flagged=all.filter(r=>r.eligible&&r.golf);
   const timed=flagged.filter(r=>r.ms);
   assert.ok(timed.length>0);
   for(const [view,group] of [
@@ -541,7 +536,7 @@ test("Code golf switches populations across views, deep links, days and CSV", as
     assert.equal(await page.innerText("#golf-count"),String(group.length),view);
     assert.doesNotMatch(await page.innerHTML("#chart-wrap"),/NaN|Infinity/);
   }
-  await page.selectOption("#scope","all");
+  await page.selectOption("#scope","eligible");
   const [download]=await Promise.all([page.waitForEvent("download"),page.click("#export")]);
   const csv=require("node:fs").readFileSync(await download.path(),"utf8").split("\r\n");
   assert.deepEqual(csv.slice(1).map(line=>line.split('"')[1]).sort(),flagged.map(r=>r.key).sort());
@@ -768,4 +763,60 @@ test("percentile scale and shareable language overview", async t=>{
   assert.ok(await page.locator("#explorer-home").isVisible());
   assert.equal(await page.inputValue("#scatter-scale"),"percentile");
   assert.deepEqual(errors,[]);
+});
+
+test("scatter camera supports trackpad pinch, mouse drag, touch pinch and reset", async t => {
+  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined});
+  t.after(()=>browser.close());
+  const page=await browser.newPage({viewport:{width:1440,height:950}});
+  const failures=[];page.on('pageerror',e=>failures.push(e.message));
+  await page.goto(pathToFileURL(join(__dirname,"../cumulative/explorer.html")).href);
+  await settled(page);
+  const originalCount=await page.locator('.mark').count();
+  const originalDomain=await page.evaluate(()=>scatterState.domain);
+  const span=d=>d.xMax-d.xMin;
+  const plot=await page.locator('#chart').boundingBox();
+  const cx=plot.x+plot.width*.54,cy=plot.y+plot.height*.45;
+  await page.mouse.move(cx,cy);
+  await page.keyboard.down('Control');
+  await page.mouse.wheel(0,-140);
+  await page.keyboard.up('Control');
+  await page.waitForFunction(()=>scatterViewport!==null&&!scatterState.gesturing);
+  const zoomed=await page.evaluate(()=>scatterState.domain);
+  assert.ok(span(zoomed)<span(originalDomain));
+  await page.mouse.move(cx,cy);
+  await page.mouse.down();
+  await page.mouse.move(cx+55,cy+25,{steps:4});
+  await page.mouse.up();
+  await page.waitForFunction(()=>!scatterState.gesturing);
+  const panned=await page.evaluate(()=>scatterState.domain);
+  assert.notEqual(panned.xMin,zoomed.xMin);
+  assert.ok(Math.abs(span(panned)-span(zoomed))<1e-7);
+  assert.equal(await page.locator('.mark').count(),originalCount);
+  await page.click('#zoom-reset');
+  assert.deepEqual(await page.evaluate(()=>scatterState.domain),originalDomain);
+  await page.click('#zoom-in');
+  assert.ok(span(await page.evaluate(()=>scatterState.domain))<span(originalDomain));
+  await page.click('#zoom-reset');
+
+
+  const cdp=await page.context().newCDPSession(page);
+  await cdp.send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:2});
+  const points=distance=>[{x:cx-distance,y:cy,id:1},{x:cx+distance,y:cy,id:2}];
+  await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:points(30)});
+  await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:points(70)});
+  await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+  await page.waitForFunction(()=>scatterViewport!==null&&!scatterState.gesturing);
+  assert.ok(span(await page.evaluate(()=>scatterState.domain))<span(originalDomain));
+  await cdp.send('Emulation.setTouchEmulationEnabled',{enabled:false});
+  await page.click('#zoom-reset');
+  await page.selectOption('#scatter-scale','percentile');
+  await settled(page);
+  const percentile=await page.evaluate(()=>scatterState.domain);
+  await page.click('#zoom-in');
+  assert.ok(span(await page.evaluate(()=>scatterState.domain))<span(percentile));
+  assert.doesNotMatch(await page.innerHTML('#chart-wrap'),/NaN|Infinity/);
+  await page.click('#zoom-reset');
+  assert.deepEqual(await page.evaluate(()=>scatterState.domain),percentile);
+  assert.deepEqual(failures,[]);
 });

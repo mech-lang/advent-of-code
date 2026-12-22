@@ -1,4 +1,115 @@
 // Mech Benchmark Explorer scatter layers, adapted to author/day submissions.
+let scatterViewport=null,suppressScatterClickUntil=0;
+function scatterCoordinates(domain,bounds){
+  const {left,top,w,h}=bounds;
+  return {
+    x:value=>left+(value-domain.xMin)/(domain.xMax-domain.xMin)*w,
+    y:value=>top+(domain.yMax-value)/(domain.yMax-domain.yMin)*h
+  };
+}
+function cameraDomain(domain,fitted,bounds,from,to,factor=1){
+  const {left,top,w,h}=bounds;
+  const dx=domain.xMax-domain.xMin,dy=domain.yMax-domain.yMin;
+  const baseX=fitted.xMax-fitted.xMin,baseY=fitted.yMax-fitted.yMin;
+  factor=Math.max(dx/(baseX*4),Math.min(dx/(baseX/64),factor));
+  const nextX=dx/factor,nextY=dy/factor;
+  const x=domain.xMin+(from.x-left)*dx/w-(to.x-left)*nextX/w;
+  const y=domain.yMax-(from.y-top)*dy/h+(to.y-top)*nextY/h;
+  // Keep at least part of the original coordinate range reachable.
+  const xMin=Math.max(fitted.xMin-nextX/2,Math.min(fitted.xMax-nextX/2,x));
+  const yMax=Math.max(fitted.yMin+nextY/2,Math.min(fitted.yMax+nextY/2,y));
+  return {xMin,xMax:xMin+nextX,yMin:yMax-nextY,yMax};
+}
+function zoomScatter(factor){
+  const s=scatterState;if(!s)return;
+  const {left,top,w,h}=s.bounds,center={x:left+w/2,y:top+h/2};
+  scatterViewport=cameraDomain(s.domain,s.fitted,s.bounds,center,center,factor);
+  draw(true,false);
+}
+function attachScatterGestures(s){
+  const {svg,domain,fitted,bounds,plotContent,heat,updateTicks}=s;
+  const {left,top,w,h}=bounds;
+  const pointers=new Map();
+  let frame=null,wheelTimer=null,start=null,active=false;
+  const local=e=>{
+    const rect=svg.getBoundingClientRect();
+    return {x:(e.clientX-rect.left)*bounds.width/rect.width,y:(e.clientY-rect.top)*bounds.height/rect.height};
+  };
+  const inside=p=>p.x>=left&&p.x<=left+w&&p.y>=top&&p.y<=top+h;
+  const center=ps=>({x:ps.reduce((a,p)=>a+p.x,0)/ps.length,y:ps.reduce((a,p)=>a+p.y,0)/ps.length});
+  const separation=ps=>ps.length===2?Math.max(1,Math.hypot(ps[0].x-ps[1].x,ps[0].y-ps[1].y)):1;
+  function begin(){
+    if(active)return;
+    s.finishMotion?.();
+    clearHover();active=s.gesturing=true;svg.setAttribute('data-gesturing','');
+  }
+  function paint(){
+    frame=null;
+    if(scatterState!==s||!scatterViewport)return;
+    const d=scatterViewport,c=scatterCoordinates(d,bounds);
+    const sx=(domain.xMax-domain.xMin)/(d.xMax-d.xMin);
+    const sy=(domain.yMax-domain.yMin)/(d.yMax-d.yMin);
+    const matrix=`matrix(${sx} 0 0 ${sy} ${c.x(domain.xMin)-sx*left} ${c.y(domain.yMax)-sy*top})`;
+    plotContent.setAttribute('transform',matrix);
+    heat?.setAttribute('transform',matrix);
+    updateTicks(d,true);
+  }
+  function move(from,to,factor){
+    begin();
+    scatterViewport=cameraDomain(scatterViewport||domain,fitted,bounds,from,to,factor);
+    if(frame===null)frame=requestAnimationFrame(paint);
+  }
+  function finish(){
+    clearTimeout(wheelTimer);wheelTimer=null;
+    if(frame!==null)cancelAnimationFrame(frame);
+    if(!active||scatterState!==s)return;
+    active=s.gesturing=false;
+    draw(true,false);
+  }
+  svg.addEventListener('wheel',e=>{
+    const p=local(e);if(!inside(p))return;
+    e.preventDefault();
+    const unit=e.deltaMode===1?16:e.deltaMode===2?h:1;
+    if(e.ctrlKey||e.metaKey){
+      // Trackpad pinch is delivered as a control-modified wheel event.
+      move(p,p,Math.exp(-e.deltaY*unit*.008));
+    }else{
+      move(p,{x:p.x-e.deltaX*unit,y:p.y-e.deltaY*unit},1);
+    }
+    clearTimeout(wheelTimer);wheelTimer=setTimeout(finish,100);
+  },{passive:false});
+  svg.addEventListener('pointerdown',e=>{
+    const p=local(e);
+    if(e.button!==0||!inside(p)||pointers.size>=2)return;
+    clearTimeout(wheelTimer);
+    pointers.set(e.pointerId,p);
+    start=center([...pointers.values()]);
+  });
+  svg.addEventListener('pointermove',e=>{
+    if(!pointers.has(e.pointerId))return;
+    const before=[...pointers.values()];
+    pointers.set(e.pointerId,local(e));
+    const after=[...pointers.values()],from=center(before),to=center(after);
+    if(!active&&after.length===1&&Math.hypot(to.x-start.x,to.y-start.y)<4)return;
+    if(!active){
+      for(const id of pointers.keys())try{svg.setPointerCapture(id)}catch{}
+    }
+    move(active?from:start,to,separation(after)/separation(before));
+    e.preventDefault();
+  });
+  function release(e){
+    if(!pointers.delete(e.pointerId))return;
+    if(pointers.size){start=center([...pointers.values()]);return;}
+    if(active){
+      suppressScatterClickUntil=performance.now()+200;
+      finish();
+    }
+  }
+  svg.addEventListener('pointerup',release);
+  svg.addEventListener('pointercancel',release);
+  svg.addEventListener('lostpointercapture',release);
+}
+
 // Use stable, evenly spaced observations per language. Small groups
 // get one place before a second pass through the larger groups.
 function motionSample(entries,limit=120){
@@ -120,13 +231,17 @@ function moveScatter(previous,current,bounds){
       current.prepareSamples(Math.min(1,t*duration/120));
     }
     if(t<1)current.frame=requestAnimationFrame(step);
-    else{
-      canvas?.remove();
-      samplePlot.removeAttribute('display');
-      current.frame=null;
-      svg.removeAttribute('data-moving');
-    }
+    else current.finishMotion();
   }
+  current.finishMotion=()=>{
+    if(current.frame!=null)cancelAnimationFrame(current.frame);
+    paint(1);current.prepareSamples(1);
+    canvas?.remove();
+    samplePlot.removeAttribute('display');
+    current.frame=null;
+    svg.removeAttribute('data-moving');
+    current.finishMotion=null;
+  };
   paint(0);
   current.frame=requestAnimationFrame(step);
 }
@@ -144,16 +259,17 @@ function renderScatter(previous){
   const scale=$('scatter-scale').value,percentile=scale==='percentile';
   const transformX=percentile?percentileRank(model.rows.map(r=>r.x)):Math.log2;
   const transformY=percentile?percentileRank(model.rows.map(r=>r.y)):Math.log2;
-  const domain=percentile?percentileDomain(entries,fit,transformX,transformY):domainFor(model.rows,fit,entries);
-  const {xMin:xmin,xMax,yMin:ymin,yMax}=domain,dx=xMax-xmin,dy=yMax-ymin;
-  const CX=x=>margins.left+(x-xmin)/dx*w,CY=y=>margins.top+h-(y-ymin)/dy*h;
+  const fitted=percentile?percentileDomain(entries,fit,transformX,transformY):domainFor(model.rows,fit,entries);
+  const domain=scatterViewport||fitted,bounds={width,height,...margins,w,h};
+  const coordinates=scatterCoordinates(domain,bounds);
+  const CX=coordinates.x,CY=coordinates.y;
   const X=x=>CX(transformX(x)),Y=y=>CY(transformY(y));
-  const svg=node('svg',{id:'chart',viewBox:`0 0 ${width} ${height}`,'aria-label':ax.title+' and '+ay.title+(percentile?' on percentile axes':' on logarithmic base-2 axes')},wrap);
+  const svg=node('svg',{id:'chart',class:'scatter-chart',viewBox:`0 0 ${width} ${height}`,'aria-label':ax.title+' and '+ay.title+(percentile?' on percentile axes':' on logarithmic base-2 axes')},wrap);
   const defs=node('defs',{},svg),clip=node('clipPath',{id:'plot-clip'},defs);
   node('rect',{x:margins.left,y:margins.top,width:w,height:h},clip);
   $('plot-title').textContent=ax.title+' vs. '+ay.title.toLowerCase();
   $('subtitle').textContent=(model.speed?model.timing.description+' ':'')+'1× is the day’s '+ax.base+' or '+ay.base+'.'+(percentile?' Percentiles rank visible submissions.':'');
-  hint('Hover a median to highlight its submissions. Select a point to explore its language.');
+  hint('Pinch to zoom · Drag or scroll to pan · Select a point to explore its language.');
   const inFrame=r=>X(r.x)>=margins.left&&X(r.x)<=margins.left+w&&Y(r.y)>=margins.top&&Y(r.y)<=margins.top+h;
   const cropped=model.rows.filter(r=>!inFrame(r)).length;
   const missing=model.omitted;
@@ -162,10 +278,12 @@ function renderScatter(previous){
   if(!Object.values(layers).some(l=>l.visible)&&!$('show-global').checked){
     empty('Enable points, medians, density or the global layer.');return;
   }
+  let heat;
   if(layers.density.visible){
     const field=densityGrid(model.rows.map(r=>({x:r.x,y:r.y,weight:1,language:r.lang,program:r.key})),
       domain,{columns:60,rows:40,bandwidthCells:1.4,transformX,transformY});
-    const heat=node('g',{'data-layer':'density','pointer-events':'none',opacity:layers.density.opacity},svg);
+    const heatClip=node('g',{'clip-path':'url(#plot-clip)'},svg);
+    heat=node('g',{'data-layer':'density','pointer-events':'none',opacity:layers.density.opacity},heatClip);
     for(const cell of field.cells){
       if(cell.value<.002*field.peak)continue;
       const v=Math.sqrt(cell.value/field.peak);
@@ -175,47 +293,60 @@ function renderScatter(previous){
     }
   }
   const axes={x:{origin:CX(0),step:CX(1)-CX(0)},y:{origin:CY(0),step:CY(1)-CY(0)}},ticks=[];
+  const axisGrid=node('g',{'data-layer':'axes','pointer-events':'none'},svg);
   function tickGroup(axis,exponent,at){
-    const el=node('g',{'data-axis':axis,'data-exponent':exponent},svg);
+    const el=node('g',{'data-axis':axis,'data-exponent':exponent},axisGrid);
     ticks.push({el,axis,exponent,at});
     return el;
   }
   function tick(v){
-    const digits=v.toLocaleString('en-US');
+    const digits=v.toLocaleString('en-US',{maximumSignificantDigits:4});
     return digits.length>(compact?5:8)?'2^'+Math.log2(v)+'×':digits+'×';
   }
-  const widest=Math.max(...[dx,dy].map(d=>tick(2**Math.floor(d)).length));
-  const xStep=percentile?(compact?20:10):Math.max(1,Math.ceil(dx*Math.max(compact?38:48,widest*7+5)/w));
-  const yStep=percentile?10:Math.max(1,Math.ceil(dy*18/h));
-  function axisTicks(axis,min,max,step,coordinate){
-    const horizontal=axis==='x';
-    const start=percentile?Math.max(0,Math.ceil(min/step)*step):Math.ceil(min);
-    for(let exponent=start;exponent<=Math.min(max,percentile?100:Infinity);exponent+=step){
-      const at=coordinate(exponent),g=tickGroup(axis,exponent,at);
-      const label=percentile?exponent+'%':tick(2**exponent);
-      if(horizontal){
-        node('line',{x1:at,x2:at,y1:margins.top,y2:margins.top+h,class:'grid-line'},g);
-        text(g,label,Math.min(at,width-4-label.length*3.6),margins.top+h+21,{class:'tick','text-anchor':'middle'});
-      }else{
-        node('line',{x1:margins.left,x2:margins.left+w,y1:at,y2:at,class:'grid-line'},g);
-        text(g,label,margins.left-9,at+4,{class:'tick','text-anchor':'end'});
+  function updateTicks(d,interactive=false){
+    axisGrid.replaceChildren();ticks.length=0;
+    const {xMin:xmin,xMax,yMin:ymin,yMax}=d,dx=xMax-xmin,dy=yMax-ymin;
+    const c=scatterCoordinates(d,bounds);
+    const widest=Math.max(...[dx,dy].map(span=>tick(2**Math.floor(span)).length));
+    const zoomed=interactive||scatterViewport!==null;
+    const stepFor=(span,pixels,spacing)=>{
+      const step=span*spacing/pixels;
+      return zoomed?2**Math.ceil(Math.log2(step)):Math.max(1,Math.ceil(step));
+    };
+    const xStep=percentile&&!zoomed?(compact?20:10):stepFor(dx,w,Math.max(compact?38:48,widest*7+5));
+    const yStep=percentile&&!zoomed?10:stepFor(dy,h,18);
+    function axisTicks(axis,min,max,step,coordinate){
+      const horizontal=axis==='x';
+      const start=percentile?Math.max(0,Math.ceil(min/step)*step):zoomed?Math.ceil(min/step)*step:Math.ceil(min);
+      for(let exponent=start;exponent<=Math.min(max,percentile?100:Infinity);exponent+=step){
+        const at=coordinate(exponent),g=tickGroup(axis,exponent,at);
+        const label=percentile?Number(exponent.toPrecision(4))+'%':tick(2**exponent);
+        if(horizontal){
+          node('line',{x1:at,x2:at,y1:margins.top,y2:margins.top+h,class:'grid-line'},g);
+          text(g,label,Math.min(at,width-4-label.length*3.6),margins.top+h+21,{class:'tick','text-anchor':'middle'});
+        }else{
+          node('line',{x1:margins.left,x2:margins.left+w,y1:at,y2:at,class:'grid-line'},g);
+          text(g,label,margins.left-9,at+4,{class:'tick','text-anchor':'end'});
+        }
       }
     }
+    axisTicks('x',xmin,xMax,xStep,c.x);
+    axisTicks('y',ymin,yMax,yStep,c.y);
   }
-  axisTicks('x',xmin,xMax,xStep,CX);
-  axisTicks('y',ymin,yMax,yStep,CY);
+  updateTicks(domain);
   const suffix=percentile?' · percentile':' · log₂';
   text(svg,ax.axis+suffix,margins.left+w/2,height-10, {'text-anchor':'middle',class:'axis-title'});
   text(svg,ay.axis+suffix,0,0,{class:'axis-title','text-anchor':'middle',
     transform:`translate(${compact?10:15} ${margins.top+h/2}) rotate(-90)`});
-  const plot=node('g',{'clip-path':'url(#plot-clip)'},svg);
+  const clipPlot=node('g',{'clip-path':'url(#plot-clip)'},svg);
+  const plot=node('g',{},clipPlot);
   const contours=node('g',{'data-layer':'ellipses','pointer-events':'none'},plot);
   const samplePlot=node('g',{'data-layer':'samples'},plot);
   const medianPlot=node('g',{'data-layer':'medians'},plot);
   const labels=node('g',{'data-layer':'names'},plot);
   const groups=new Map(),summaryByLanguage=new Map(entries.map(s=>[s.lang,s]));
   const marks=[],points=new Map();
-  scatterState={scale,transformX,transformY,CX,CY,svg,axes,ticks,domain,samplePlot,points,groups,entries,summaryByLanguage,marks,layers,contours,X,Y,active:null,regions:new Map()};
+  scatterState={scale,transformX,transformY,CX,CY,svg,axes,ticks,domain,samplePlot,points,groups,entries,summaryByLanguage,marks,layers,contours,X,Y,active:null,regions:new Map(),bounds,fitted,plotContent:plot,heat,updateTicks};
   if($('show-global').checked){
     // Each visible language contributes once. Dispersion is in log coordinates.
     const p=reference(entries),x=X(p.x),y=Y(p.y);
@@ -275,6 +406,7 @@ function renderScatter(previous){
   drawEllipses(null);
   moveScatter(previous,scatterState,{width,height,...margins,w,h});
   if(scatterState.frame==null)scatterState.prepareSamples(1);
+  attachScatterGestures(scatterState);
 }
 function drawEllipses(focus){
   if(!scatterState)return;

@@ -323,20 +323,17 @@ test('fastest mode keeps one real submission per language and day, ranked by the
 });
 
 
-test('language groups cover every language once per dimension and preserve multi-paradigm membership',()=>{
-  const {languageGroups,languageGroup,paradigmTags,matchesLanguageGroups,defaultLanguageGroups}=context;
-  for(const [dimension,groups] of Object.entries(languageGroups)){
-    const names=Object.values(groups).flatMap(g=>g.languages);
-    assert.equal(new Set(names).size,names.length);
-    for(const lang of Object.keys(colors))assert.ok(names.includes(lang),`${lang}: missing ${dimension}`);
-  }
-  assert.equal(languageGroup('Mech','paradigm'),'dataflow');
+test('execution strategy covers every language exactly once',()=>{
+  const {languageGroups,languageGroup,matchesLanguageGroups,defaultLanguageGroups}=context;
+  assert.deepEqual(Object.keys(languageGroups),['execution']);
+  const names=Object.values(languageGroups.execution).flatMap(g=>g.languages);
+  assert.equal(new Set(names).size,names.length);
+  for(const lang of Object.keys(colors))assert.ok(names.includes(lang),lang);
   assert.equal(languageGroup('Mech','execution'),'native');
-  assert.ok(paradigmTags('Mech').includes('array'));
-  const filters=defaultLanguageGroups();filters.paradigm=new Set(['array']);filters.execution=new Set(['interpreted']);
-  assert.ok(matchesLanguageGroups('APL',filters));assert.ok(!matchesLanguageGroups('Futhark',filters));
+  const filters=defaultLanguageGroups();filters.execution=new Set(['interpreted']);
+  assert.ok(matchesLanguageGroups('APL',filters));
   assert.ok(!matchesLanguageGroups('Mech',filters));
-  assert.ok(matchesLanguageGroups('Mech',defaultLanguageGroups(),'array'));
+  assert.ok(matchesLanguageGroups('Mech',defaultLanguageGroups()));
 });
 
 test('rankings include all six metrics independently with equal day weights and log distances',()=>{

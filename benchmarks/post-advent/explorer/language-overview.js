@@ -98,7 +98,8 @@ function renderOverviewChart(){
   const wrap=$('overview-chart');wrap.replaceChildren();
   const field=overviewPlotRows(),points=field.filter(overviewHasRuntime);
   const x=$('overview-x').value,y=$('overview-y').value,percentile=$('overview-scale').value==='percentile';
-  $('overview-caption').textContent=plural(points.length,'plotted submission')+' · '+plural(overviewRows.length-points.length,'missing axis measurement')+
+  const missing=overviewRows.length-points.length;
+  $('overview-caption').textContent=plural(points.length,'plotted submission')+(missing?' · '+plural(missing,'missing axis measurement'):'')+
     (percentile?' · Percentiles among all eligible submissions with both measurements.':' · Ratios to each day’s minimum.');
   if(!points.length){wrap.textContent='No submissions have both selected measurements.';return;}
   const tx=percentile?percentileRank(field.map(r=>r.x)):Math.log2,ty=percentile?percentileRank(field.map(r=>r.y)):Math.log2;
@@ -135,8 +136,9 @@ function renderOverviewTable(){
   const rows=overviewMatches();
   submissionHead('overview-head',overviewColumns,overviewSort);
   $('overview-table-heading').textContent=plural(rows.length,'submission');
-  $('overview-table').innerHTML=rows.map(r=>`<tr class="${r.key===overviewSelected?'selected-submission':''}">
-    <td>${r.day}</td><td><button class="link" data-overview-entry="${esc(r.key)}">${esc(r.author)}</button></td>
+  $('overview-table').innerHTML=rows.map((r,i)=>`<tr class="${r.key===overviewSelected?'selected-submission':''}">
+    <td class="row-number">${num(i+1)}</td>
+    <td>${r.day}</td><td><button class="link" data-overview-entry="${esc(r.key)}" title="Submission details for ${esc(r.author)}">${esc(r.author)}</button>${entryFlag(r)}</td>
     ${submissionLinks(r)}<td>${overviewMeasure(r.loc,r.length,num)}</td><td>${overviewMeasure(r.ms,r.speed,time)}</td>
     <td>${overviewMeasure(r.residentMs,r.residentRatio,time)}</td><td>${overviewMeasure(r.rss,r.memory,memory)}</td>
     <td>${overviewMeasure(r.compileMs,r.compile,buildTime)}</td><td>${overviewMeasure(r.bytes,r.binary,fileSize)}</td>
@@ -151,8 +153,8 @@ function inspectOverviewEntry(key){
       ['Resident execution',time(r.residentMs)+' · '+ratio(r.residentRatio)],['Resident samples',r.residentRuns??'—'],
       ['Peak RSS',memory(r.rss)+' · '+ratio(r.memory)],['Compile time',buildTime(r.compileMs)+' · '+ratio(r.compile)],
       ['Binary size',fileSize(r.bytes)+' · '+ratio(r.binary)],['Exact bytes',r.bytes?num(r.bytes):'—'],['Build / fastest',ratio(r.compile)],['Build target',r.compileTarget??'—']
-    ])+`<p>${esc(r.scope)}${r.golf?' · Golfed':''}</p>`+
-    (r.notes?.length?'<p>'+esc(r.notes.join(' · '))+'</p>':'')+
+    ])+`<p>${esc(submissionStatus(r))}</p>`+
+    submissionNotes(r)+
     (r.runNote?'<p>'+esc(r.runNote)+'</p>':'')+
     (r.replay?.executable?'<code class="build-hash">Executable SHA-256 '+esc(r.replay.executable)+'</code>':r.runtimeIdentity?'<code class="build-hash">Observation identity '+esc(r.runtimeIdentity)+'</code>':''));
 }

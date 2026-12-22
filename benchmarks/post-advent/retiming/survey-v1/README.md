@@ -1,14 +1,24 @@
-# All-language retiming checkpoint
+# Final all-language survey · Apple M1 · December 22, 2026
 
-This is a partial, independently identifiable survey dated December 20, 2026. The prior historical survey and controlled finalist replays remain available. Coverage uses the current candidate roster of one submission per author, language and day; confirmed single-part submissions are excluded. Day 12 has one computational part. Pending intake and eligibility reviews may change the denominator.
+We timed **2,391 of 2,430 eligible submissions (98.4%)** in both windows across 92 languages and 12 days. All 603 windows with medians under 1 ms have at least 256 measured rounds. The [day-by-day totals](coverage.csv) include availability of source length, memory, compile time and binary size. The [final reconciliation](recheck-710/audit-710.json) records the checks and limitations of the retained evidence.
 
-Each recorded timing uses the pinned puzzle input and passes the strict answer parser on the original and a separate frozen input during admission. The record includes the observation identity and plan digest, input hashes, each duration, and the output hashes. Launch includes process startup, input delivery and exit. Resident times begin after input readiness and end with output completion. File-based and pipe-based transport are identified, and every recorded observation uses positive wall-clock time. Peak RSS is the operating system's per-process high-water mark during launch. The first cohort contains ten measured rounds and two warmups per admitted program. The remaining cohorts use four, six or ten measured rounds based on the historical costs, with two warmups and seeded order reversal in each pair.
+We count one submission per author, language and day. We exclude confirmed single-part answers on days with two parts. Day 12 has one computational part. The roster covers the Reddit posts we could verify. We cannot establish that it contains every post.
+
+Of the [39 untimed submissions](outstanding.csv), 33 use environments set aside for this survey, five lack recoverable source and one requires an unavailable runtime. They count toward the eligible roster. Speed comparisons use measured entries only. The historical surveys and controlled finalist replays remain separate datasets.
+
+## Measurement and coverage
+
+The coverage table counts values available in the final explorer across all output targets. Of **2,073 compile times**, 162 come from isolated builds or a matching artifact and 1,911 from separate historical builds. Of **1,996 binary sizes**, 1,171 describe the timed build and 825 a separate build. The default target filters show smaller subsets. The earlier progress file tracked build preparation, including concurrent attempts that do not qualify as chart timings.
+
+Each recorded timing uses the pinned puzzle input and passes the strict answer parser on the original and a separate frozen input during admission. The record includes the observation identity and plan digest, input hashes, each duration, and the output hashes. Launch includes process startup, input delivery and exit. Resident times begin after input readiness and end with output completion. File-based and pipe-based transport are identified, and every recorded observation uses positive wall-clock time. Peak RSS is the operating system's per-process high-water mark during launch. Sampling varied by cohort. The collection history below describes changes to the protocol, including the 256-round requirement for windows under 1 ms.
 
 Compile and binary metrics identify the measured build and its output artifacts. Historical build observations for the same submission variant are eligible as independently measured build metrics. The runtime observation records whether its executable and a historical build artifact share the exact digest. A missing metric remains missing. LOC is an independently measured property of the selected source. An exact-source LOC record may be present before the program has passed runtime admission, and its provenance identifies that status. Third-party source code, local commands and puzzle inputs are held privately.
 
-The coverage checkpoint includes preparation attempts, successful preparation, and completed timing windows. Failed builds, runtime failures and unresolved source records are retained in the working ledger. The report is ongoing and does not establish rankings for the complete field.
+The working ledger retains failed builds, runtime failures and unresolved sources. The survey compares particular submissions on these inputs. Close results may depend on run order and batch.
 
-The fresh explorer dataset displays measurements from this checkpoint. Historical build observations for the same selected submission variant can be retained as independent measurements, with their artifact hashes and original target labels. Concurrent preparation build durations are retained as diagnostic values. Later cohorts use stable reference controls to record batch drift, preserving original measured samples and raw ratios.
+## Collection history
+
+The following notes describe earlier checkpoints. They retain their original counts and estimates. Concurrent preparation build durations are diagnostic values. Later cohorts used stable reference controls to record batch drift, preserving the original samples and raw ratios.
 
 The progress snapshot tracks preparation, completed launch and resident windows, RSS, source LOC and applicable build metrics separately. Remaining execution is estimated from historical per-program timing costs and the adaptive sample counts. The observed collection wall-time multiplier incorporates scheduling and collector overhead. Preparation projections extrapolate from recent successful recoveries and can change as the unresolved dependency mix changes.
 

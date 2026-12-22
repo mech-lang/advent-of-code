@@ -23,7 +23,7 @@ function showInfo(el){
     const g=scatterState?.strategyGroups.get(strategy)?.summary;
     if(!g)return;
     highlight(null,g.id);
-    const info=axisRatios(g),note=plural(g.members.length,'language')+' · '+plural(g.submissions,'submission')+' · median of language medians';
+    const info=axisRatios(g),note=plural(g.members.length,'language runtime')+' · '+plural(g.submissions,'submission')+' · median of runtime medians';
     $('readout').textContent=g.label+' · '+info+' · '+note;
     $('readout').classList.add('active');
     $('tooltip').innerHTML=`<b><i class="dotkey" style="background:${g.color}"></i>${esc(g.label)} · Median</b><div>${esc(info)}</div><small>${esc(note)}</small>`;
@@ -118,7 +118,7 @@ function infoStats(pairs){
 function item(r){
   const result=state.view==='compile'?buildTime(r.compileMs)+' · '+ratio(r.compile):
     state.view==='binary'?fileSize(r.bytes)+' · '+ratio(r.binary):r.ms?time(r.ms)+' · '+ratio(r.speed):'View entry';
-  return `<button class="item" data-key="${esc(r.key)}"><span>${colorName(r.lang)} · ${esc(r.author)}<small>Day ${r.day} · ${r.ms?lines(r.loc):esc(r.scope)}${r.golf?' · Golfed':''}</small></span><span>${result} ›</span></button>`;
+  return `<button class="item" data-key="${esc(r.key)}"><span>${colorName(r.lang)} · ${esc(r.author)}<small>Day ${r.day} · ${r.ms?lines(r.loc)+(r.golf?' · Golfed':''):esc(submissionStatus(r))}</small></span><span>${result} ›</span></button>`;
 }
 function inspectGolf(){
   const items=model.flagged.map(r=>`<a class="item" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">
@@ -140,15 +140,15 @@ function inspectRow(r,fromPlot){
   let html=`<div class="row"><span>${colorName(r.lang)} · ${esc(r.author)}</span>
     <span>${link(r.url,'Reddit post')} &nbsp; ${link(r.source,'Source')}</span></div>`;
   html+=languageClassification(r.runtime?runtimeAlias({...r,lang:baseLanguage(r.lang)}):r.lang);
-  if(r.notes?.length)html+='<p class="case-note">'+esc(r.notes.join(' · '))+'</p>';
+  html+=submissionNotes(r);
   if(r.replay)html+='<p>'+(model.current?releaseLabel():'Dec 15 replay')+' · Same executable in both windows</p><code class="build-hash">SHA-256 '+esc(r.replay.executable)+'</code>';
-  else if(r.ms&&model.retimed)html+='<p class="case-note">Fresh survey · strict puzzle and alternate-input checks.</p><code class="build-hash">Observation identity '+esc(r.runtimeIdentity)+'</code>';
+  else if(r.ms&&model.retimed)html+='<code class="build-hash">Observation identity '+esc(r.runtimeIdentity)+'</code>';
   else if(r.ms)html+='<p class="case-note">Historical survey · Build identities can differ across measurements.</p>';
   if(r.golf) html+=`<p><b>Golfed</b> · ${esc(r.golf)}</p>`;
   html+=r.ms?infoStats([[model.timing.title,time(r.ms)],['Time / fastest',ratio(r.speed)],['Source lines',r.loc??'—'],
     ['LOC / shortest',ratio(r.length)],['Peak RSS',memory(r.rss)],['RSS / smallest',ratio(r.memory)]])+
     `<p>${r.file?`<b>${esc(r.file)}</b> · `:''}${r.replay||model.retimed?'Exact output checked':'Historical'} · ${plural(r.runs,'timing sample')}${r.peaks?' · '+plural(r.peaks,'memory sample'):''}. Ratios use Day ${r.day} baselines${model.golf==='only'?' for golfed solutions only':model.golf==='exclude'?' excluding golfed solutions':''}.</p>`
-    :`<p>${esc(r.scope)} · ${model.retimed?'Fresh speed unavailable':'No measurement'}.</p>`;
+    :`<p>${model.retimed?'No timing recorded for this submission':esc(r.scope)+' · No measurement'}.</p>`;
   if(r.runNote) html+='<p><b>Run details</b> · '+esc(r.runNote)+'</p>';
   if(r.compileMs){
     html+='<h3>Compile time</h3>'+infoStats([['Build time',buildTime(r.compileMs)],['Output',esc(r.compileTarget)],['Build / fastest',ratio(r.compile)]])+
@@ -171,6 +171,7 @@ function inspectRow(r,fromPlot){
       if(model.current)html+=orderTable(selectedSplits().filter(p=>p.day===r.day&&(r.lang==='Mech'||p.peer===r.key)));
       if(r.replay[model.window].paired)html+=pairDetails(r.replay[model.window].paired);
     }else if(raw.windows?.resident?.transport==='file')html+='<p>Resident input uses a seekable file. The program acknowledges the first byte, then timing covers writing and publishing the remaining input through receipt of all answers.</p>';
+    else if(raw.windows?.resident&&model.retimed)html+='<p>Resident timing starts after the first input byte confirms readiness and ends when the answer arrives. The survey checks complete answers on the puzzle input and a second input.</p>';
     else if(raw.windows?.resident)html+='<p>After the first byte confirms the program is ready, we time delivery of the remaining input until a reader detects the expected patterns. The historical reader could accept wrong answers. We add the intervals for parts that run separately.</p>';
   }
   if(r.comparison){
@@ -191,7 +192,7 @@ function inspectRow(r,fromPlot){
 function inspectStrategy(id){
   const g=scatterState?.strategyGroups.get(id)?.summary??executionStrategySummaries(model.summaries).find(s=>s.id===id);if(!g)return;
   const members=g.members.slice().sort((a,b)=>a.lang.localeCompare(b.lang));
-  dialog(g.label,infoStats([[model.x.title,ratio(g.x)],[model.y.title,ratio(g.y)],['Languages',members.length],['Submissions',g.submissions]])+
+  dialog(g.label,infoStats([[model.x.title,ratio(g.x)],[model.y.title,ratio(g.y)],['Language runtimes',members.length],['Submissions',g.submissions]])+
     '<p>Each represented language runtime contributes one median. The covariance ellipses show the spread of these medians.</p><h3>Language runtimes</h3>'+
     members.map(e=>`<button class="item" data-language-overview="${esc(e.lang)}"><span>${colorName(e.lang)}</span><span>${esc(axisRatios(e))} ›</span></button>`).join(''));
 }
@@ -204,7 +205,7 @@ function inspectLanguage(lang,fromPlot){
     <button class="bordered" data-only="${esc(lang)}">Show only ${esc(lang)}</button></div>`;
   html+=languageClassification(lang);
   if(s.speed){
-    html+=model.retimed?'<p class="case-note">Fresh verified survey · field incomplete · raw medians.</p>':model.current?'<p>'+releaseLabel()+' · '+(lang==='Mech'?'Short sources · Standard compiler':'Retained executables')+' · Both orders combined</p>':
+    html+=model.retimed?'<p>Final survey · Raw medians for timed submissions</p>':model.current?'<p>'+releaseLabel()+' · '+(lang==='Mech'?'Short sources · Standard compiler':'Retained executables')+' · Both orders combined</p>':
       model.paired?'<p>Dec 15 replay · '+(lang==='Mech'?'Restricted compiler':'Retained executable')+' · Same binary across both windows</p>':
       '<p class="case-note">Historical survey · '+(lang==='Mech'?'Tuned compiler campaign · ':'')+
       (model.series==='adjusted'?'Batch-adjusted launch ratios':'Raw medians')+' · Historical output checks had known gaps.</p>';
@@ -229,20 +230,44 @@ function inspectLanguage(lang,fromPlot){
   html+='<h3>Submissions</h3>'+rows.slice().sort((a,b)=>a.day-b.day||a.author.localeCompare(b.author)).map(item).join('');
   dialog(lang,html);
 }
+function surveyMethod(){
+  const timed=surveyPairs.length,total=surveyRoster.length;
+  return `<h3>Final survey · Apple M1 · December 22, 2026</h3>
+    <p>Across all 12 days, <strong>${num(timed)} of ${num(total)}</strong> eligible submissions have both launch and resident timings (${share(timed,total)}). They span ${plural(countLanguages(surveyPairs),'language')}. We count each language once even when the chart shows several runtimes.</p>
+    <p>Each timed program passed answer checks on the puzzle input and a second input. Ratios use each day’s fastest measured median for the selected timing window. Close results can change with run order or measurement batch.</p>
+    <p>Memory is peak RSS during launch. Source length can be available even when a program could not be run. Some build measurements come from a separate build of the same submission. Select an author to see build and adaptation notes.</p>`;
+}
+function showSurvey(){
+  const days=group(surveyRoster,'day');
+  const pairs=group(surveyPairs,'day');
+  const byDay=DAYS.map(day=>{
+    const rows=days.get(day)??[],timed=pairs.get(day)?.length??0;
+    return `<tr><th scope="row">${day}</th><td>${rows.length}</td><td>${timed}</td><td>${rows.length-timed}</td><td>${share(timed,rows.length)}</td></tr>`;
+  }).join('');
+  const repo='https://github.com/mech-lang/advent-of-code';
+  const path='7872be0f7ef29d8b5e5fee9097925937b5feb489/benchmarks/post-advent/retiming/survey-v1';
+  dialog('Survey coverage',surveyMethod()+
+    `<h3>${plural(surveyRoster.length-surveyPairs.length,'untimed submission')}</h3>
+    <p>We set aside Excel, Batchfile, Nix, Blender Geometry Nodes and IBM RPG IV. The remaining entries lacked accessible source code or a working runtime. Missing times stay out of speed comparisons.</p>
+    <table class="survey-days"><thead><tr><th>Day</th><th>Eligible</th><th>Timed</th><th>Untimed</th><th>Coverage</th></tr></thead><tbody>${byDay}</tbody></table>
+    <p><a href="${repo}/tree/${path}/recheck-710" target="_blank" rel="noopener noreferrer">Measurements and checks ↗</a> · <a href="${repo}/blob/${path}/outstanding.csv" target="_blank" rel="noopener noreferrer">Untimed submissions ↗</a></p>`);
+}
 function methodology(){
   dialog('How to read these charts',`<h3>What counts</h3>
     <p>Every entry links to a solution shared in a daily megathread or a standalone post on r/adventofcode. A post sharing a whole season can cover several days. A repository link for one day counts only for that day.</p>
-    <p>One record per author, day and language. The full index has ${num(entries.length)} records. The eligible group excludes known single-part and incomplete entries. Day 12 has one numerical answer. The historical survey contains ${num(entries.filter(r=>r.ms).length)} timed submissions, including runnable adaptations. Legacy output matching allowed extra text, incorrect signs and reversed order. Historical samples lack a complete executable binding. The charts describe particular implementations on the inputs used to develop them.</p>
+    <p>We count one submission per author, day and language. We exclude incomplete and single-part submissions on days with two parts. Day 12 has one numerical answer. The charts describe these implementations on the inputs used to develop them.</p>
+    ${surveyRoster.length?surveyMethod():''}
+    <h3>Historical survey</h3><p>The historical index has ${num(entries.length)} records, including ${num(entries.filter(r=>r.ms).length)} timed submissions. Some programs needed adaptations. Legacy output matching allowed extra text, incorrect signs and reversed order. Historical samples lack a complete executable binding.</p>
     <h3>Apple M1 · December 19, 2026</h3>
     ${releaseMethod()}
     <h3>Archived paired replay · December 15, 2026</h3>
     <p>We selected the top two historical results per day by raw launch, adjusted launch and resident median. Their union has 34 submissions. We excluded the Day 1 C finalist from the plot. It passed the puzzle input and failed the original example. Its historical run used a three-digit example. Compare builds retains the failed control. Each replay uses the same pinned native image across both windows on an Apple M1. We compare the restricted Mech profile to retained native peers. We do not have complete historical build recipes for those peers. The Day 4 Odin executable was first pinned in this replay.</p>
     <p>The Mech compiler disables the audited algorithm substitutions, including fused histogram ranking, geometric square counting, periodicity search, graph shortcuts, equality joins and route reuse. Ordinary library operations and general compiler optimizations remain. This is a conservative comparison on known puzzles.</p>
     <p>Each window has 40 rounds after two warmups. Random permutations and their reversals balance order. The collector checks the running path, input, image, complete ordered answers, exit status and stderr. The launch clock includes process checks and exit. Resident timing begins after one readiness byte and ends on the final stdout read. The axes show ratios of raw medians. Compare builds shows uncertainty for paired ratios.</p>
-    <h3>Survey timing windows</h3>
+    <h3>Timing windows</h3>
     <p><b>Launch to exit</b> includes starting the program, reading and parsing the puzzle, computing, printing and exiting. Separate processes for the parts count together.</p>
-    <p><b>Resident execution</b> uses the same timer on all 12 days. Each trial starts a fresh process. Once it consumes the first input byte, a dedicated reader gets ready to receive the answers. The timer starts when we release the remaining input and stops at the read containing the last required answer. This includes data transfer and scheduling. A substring check was used in this survey. For separately run parts, we sum their intervals within each trial before taking the median.</p>
-    <p>Sabre needs a seekable file for memory mapping. Its adapter acknowledges the first byte, and the timed interval includes publishing the remaining input. Other programs receive input through a pipe. The CSV identifies the input method and timer. Earlier releases used polling, which could add substantial overhead to short runs.</p>
+    <p><b>Resident execution</b> starts after the program signals readiness. The timer covers input delivery, processing and the read that completes the answers. This includes data transfer and scheduling. Where parts run separately we sum their intervals within each trial before taking the median.</p>
+    <p>The final survey checks complete ordered results. The historical survey used substring matching, which could accept incorrect answers. The CSV identifies the timer and whether the program reads from a pipe or a seekable file.</p>
     <p>Only directly measured submissions enter a timing view. No startup time is subtracted. A 1× result is relative to the available sample on that day, which can be a single entry. Missing timings never count as zero. Memory is the original whole-process peak in every view.</p>
     <h3>Compile time</h3><p>Wall time for a fresh build of the selected program, including required linking and packaging. The clock covers compiler commands, excluding source staging, downloads, execution and answer checks. Separate part builds are summed. Preinstalled libraries and toolchain caches may be reused. Mech includes Cranelift compilation, retained project export and linking a prebuilt host. Export runs alongside linking, which also strips symbols. The host ships with the compiler. JVM and .NET builds emit managed code. The RISC-V build produces an ELF file that runs under an emulator. Standard builds include native, JVM, .NET, RISC-V and JavaScript output. TypeScript timing measures Node type stripping, without type checking. Choose All targets or an individual runtime to include optional bytecode compilation. These builds are measured separately from launching a script. Optional targets include Clojure JVM classes, PHP OPcache files and signed Node single executables with a V8 code cache. Julia package builds precompile the entry point and use strict module loading. Size includes the Julia module cache and shared library. These are separate builds of the submitted scripts. Uiua compiles to text assembly. JavaScript and Uiua text outputs have no binary size. Runtime JIT work is excluded. Compiled files can come from a separate answer-checked build of the same submission. The detail view identifies these files. Each entry has one answer-checked sample. Box plots and Scatter divide by the fastest measured build for each day.</p>
     <h3>Binary size</h3><p>Native executables are selected by default. Choose a target to see the sizes of JVM JAR, CAR or class files, .NET entry assemblies, RISC-V ELF files or runtime-specific compiled files. Node executables include the runtime. PHP bytecode and Clojure classes require a separate runtime. All targets pools these formats, whose runtime dependencies and packaging differ. Separate executables for each part are added together. Repeated calls to the same file count once. Rebuilt programs were checked against the puzzle answers. Files retain their build settings, including any embedded input, symbols or statically linked runtime. Shared libraries, separate debug files, text scripts and interpreters are excluded. JavaScript output has no binary size. Build and size ratios use the daily minimum for the selected output group. Missing measurements are omitted. Box plots and Scatter divide by the smallest measured total for each day.</p>
@@ -258,8 +283,8 @@ function methodology(){
     <h3>Distributions</h3><p>Choose Data points to see all observations, including outliers. Each dot represents a daily median or an individual submission, depending on Values. Nearby dots stack vertically to keep their horizontal values exact. The white tick marks the language median. The dashed reference counts each language once.</p>
     <p>Box plots start at five observations. Smaller groups show individual dots. Boxes show the middle half using inclusive quartiles before log scaling. Whiskers reach the most extreme observations within 1.5 interquartile ranges of the box.</p>
     <h3>Filters and counts</h3><p>The minimum uses the observations in the current chart. Daily medians count distinct days with measurements. All submissions counts each matching result. Scatter requires both axis values. The language list uses the same counts. All 12 days requires an entry on every day in that group before filtering by day. Click a day to toggle it or Shift-click to isolate it. Click a language count to inspect its entries. CSV exports include all pages matching the table search.</p>
-    <p>The histogram and pie share a population selector. Select Other to see its component languages. Percentages inside Other use its own total.</p>
-    <small>Adapted from <a target="_blank" rel="noopener" href="https://github.com/mech-lang/benchmarks/tree/main/site/src">Mech Benchmark Explorer</a>. Apache License 2.0. This file contains public metadata and no solution code.</small>`);
+    <p>Row numbers follow the current sort and filters. Equal values can have different row numbers. The histogram and pie use the same counts. Select Other to continue the numbered list. Percentages inside Other use its own total.</p>
+    <small>Explorer ${esc($('build-id').textContent)} · Adapted from <a target="_blank" rel="noopener" href="https://github.com/mech-lang/benchmarks/tree/main/site/src">Mech Benchmark Explorer</a>. Apache License 2.0. This file contains public metadata and no solution code.</small>`);
 }
 const pageSize=40;
 const fields={day:'Day',lang:'Language',author:'Author',url:'Post',source:'Code',loc:'LOC',length:'LOC ×',ms:'Time',speed:'Time ×',rss:'Peak RSS',memory:'RSS ×',bytes:'Binary size',binary:'Binary ×',compileMs:'Build',compile:'Build ×',scope:'Status'};
@@ -274,10 +299,30 @@ function sortSubmissions(rows,{order,asc}){
     return (asc?delta:-delta)||a.day-b.day||a.author.localeCompare(b.author)||a.key.localeCompare(b.key);
   });
 }
-function submissionStatus(r){return r.scope+(r.golf?' · Golfed':'')}
+function submissionStatus(r){
+  const status=r.scope==='retimed'?'Timed':!r.ms&&r.eligible?'Untimed':r.scope;
+  return status+(r.golf?' · Golfed':'');
+}
+function submissionNotes(r){
+  if(!r.notes?.length)return '';
+  const notes=r.notes.map(note=>note==='Fresh survey · validated puzzle and alternate input'
+    ?'Final survey · Answers checked on the puzzle input and a second input':note);
+  return '<ul class="submission-notes">'+notes.map(note=>'<li>'+esc(note)+'</li>').join('')+'</ul>';
+}
+// Surface substantive changes in the table. The author opens the full review notes.
+function entryFlag(r){
+  const notes=r.notes??[];
+  const flags=[];
+  if(notes.some(n=>/failed the original example|example override/i.test(n)))flags.push('Example exception');
+  if(notes.some(n=>/logic repair/i.test(n)))flags.push('Logic repair');
+  if(notes.some(n=>/performance (adaptation|and memory repair)/i.test(n)))flags.push('Adapted');
+  if(notes.some(n=>/^Completed omitted code/.test(n)))flags.push('Completed');
+  if(r.runs===1)flags.push('Single run');
+  return flags.length?`<small class="case-note">${flags.join(' · ')}</small>`:'';
+}
 function submissionHead(id,columns,{order,asc}){
   const head=$(id);
-  if(!head.rows.length)head.innerHTML='<tr>'+Object.keys(columns).map(key=>
+  if(!head.rows.length)head.innerHTML='<tr><th class="row-number" scope="col" aria-label="Row number" title="Row number">#</th>'+Object.keys(columns).map(key=>
     `<th scope="col"><button type="button" data-order="${key}"></button></th>`).join('')+'</tr>';
   for(const button of head.querySelectorAll('button')){
     const key=button.dataset.order,active=key===order,cell=button.parentElement;
@@ -309,9 +354,10 @@ function renderTable(){
   $('index-title').textContent=plural(count,'submission');
   fields.ms=model.timing.title;
   submissionHead('table-head',fields,state);
-  $('table-body').innerHTML=records.slice(start,start+pageSize).map(r=>`<tr>
+  $('table-body').innerHTML=records.slice(start,start+pageSize).map((r,i)=>`<tr>
+    <td class="row-number">${num(start+i+1)}</td>
     <td>${r.day}</td><td><button data-language-overview="${esc(r.lang)}">${colorName(r.lang)}</button></td>
-    <td><button class="link" data-key="${esc(r.key)}">${esc(r.author)}</button>${r.notes?.length?'<small class="case-note"> · '+esc(r.notes.join(' · '))+'</small>':''}</td>
+    <td><button class="link" data-key="${esc(r.key)}" title="Submission details for ${esc(r.author)}">${esc(r.author)}</button>${entryFlag(r)}</td>
     ${submissionLinks(r)}<td>${r.loc??'—'}</td><td>${ratio(r.length)}</td><td>${time(r.ms)}</td><td>${ratio(r.speed)}</td>
     <td>${memory(r.rss)}</td><td>${ratio(r.memory)}</td>
     <td title="${r.bytes?num(r.bytes)+' bytes':''}">${fileSize(r.bytes)}</td><td>${ratio(r.binary)}</td>
@@ -416,7 +462,7 @@ $('golf-count').onclick=inspectGolf;
 $('scope').onchange=()=>render();
 $('series').onchange=()=>{preferredSeries=$('series').value;render()};
 $('dataset-input').onchange=()=>render();
-$('evidence').onclick=()=>model.current?showRelease():showEvidence();
+$('evidence').onclick=()=>model.retimed?showSurvey():model.current?showRelease():showEvidence();
 $('comparison').onchange=$('compile-target').onchange=$('timing').onchange=()=>render();
 function setAxes(x,y){
   scatterViewport=null;$('axis-x').value=x;$('axis-y').value=y;
@@ -472,6 +518,15 @@ $('inspector').addEventListener('click',e=>{
 });
 $('reset').onclick=reset;
 $('filters-toggle').onclick=e=>e.currentTarget.setAttribute('aria-expanded',document.body.classList.toggle('open'));
+const narrowChart=matchMedia('(max-width: 900px)');
+function showChartSettings(on){
+  $('settings-toggle').setAttribute('aria-expanded',String(on));
+  document.body.classList.toggle('settings-collapsed',!on);
+  clearHover();
+}
+$('settings-toggle').onclick=()=>showChartSettings($('settings-toggle').getAttribute('aria-expanded')!=='true');
+narrowChart.addEventListener('change',()=>showChartSettings(!narrowChart.matches));
+showChartSettings(!narrowChart.matches);
 function setFullscreen(on){
   document.body.classList.toggle('expanded',on);
   document.body.classList.remove('expanded-controls');

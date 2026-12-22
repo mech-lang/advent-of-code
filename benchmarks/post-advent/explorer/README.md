@@ -4,16 +4,21 @@ Download [explorer.html](../cumulative/explorer.html) and open it in a browser. 
 
 ## Reading the datasets
 
+**Final survey** is the default dataset (`?series=retiming`). The [December 22 survey](../retiming/survey-v1/README.md) includes 2,391 of 2,430 eligible submissions across 92 measured languages. **Survey details** below the chart shows coverage by day, the 39 untimed entries and links to the audit. A language can appear in multiple runtime rows and still counts once in the language total.
+
+Each timed program passed answer checks on the puzzle input and a second input. Speed and peak RSS use measured data. Counts include the full eligible roster by default. LOC can be available independently of a timing. Some build measurements come from separately measured builds of the same submission variant. Select the author to review the details.
+
 **M1 · Dec 19** (`?series=release`) opens the [12-day study](../../../concise/word-index/bounds/README.md). Scatter with speed and LOC, Speed and LOC use the 12 short Mech builds and 22 retained competitors. The input selector chooses one of four familiar sets (`?input=original`, `changed`, `blind-a`, `blind-b`). The charts show the raw median of 2,048 runs per program, input and window. The CSV identifies the input, evidence revision and executable. The same executable ran in both windows.
 
 **Compare timings** separates the two orders. Each decision uses 1,024 paired ratios and the grouped intervals. The panel lists all seven inconclusive results and shows the [December 20 reader comparison](../../../concise/word-index/reader-pairs/README.md) separately for Days 1 and 8. It never substitutes those timings for the full study. The builder checks the pinned exports and the 22 peer executable identities. [Recount the raw records](../../../concise/word-index/bounds/REPLAY.md) before changing the pins.
 
 **Replay · Dec 15** (`?series=paired`) retains the [restricted compiler comparison](../qualification/README.md) and **Compare builds**. Its chart excludes the Day 1 C entry that failed the original example. The December 19 study includes it because it passed all four timed inputs. Both replays keep memory, compilation and size separate.
 
-**Survey · raw** displays the original measurements with daily ratios calculated from raw medians. **Survey · adjusted** restores the old launch ratios. The survey includes tuned Mech binaries and legacy answer matching. A survey record can combine multiple builds. Times from its two windows cannot be subtracted to estimate startup costs. Memory, compilation, size, histograms and pie charts are survey views. Reset clears filters within the selected study.
+**Historical · raw** displays the original measurements with daily ratios calculated from raw medians. **Historical · adjusted** restores the old launch ratios. The survey includes tuned Mech binaries and legacy answer matching. A survey record can combine multiple builds. Times from its two windows cannot be subtracted to estimate startup costs. Memory, compilation, size, histograms and pie charts are survey views. Reset clears filters within the selected study.
 
 ## Explore the results
 
+- **Controls** opens the chart settings. They start collapsed on narrow screens. Row numbers indicate display order after filters and sorting. They continue across submission pages and in the breakdown of **Other**. Equal values keep distinct row numbers.
 - Select days or Shift-click a single day. The minimum and the language list count the same observations as the chart. Daily medians count distinct measured days (1–12). Other modes count matching submissions (1–50). Scatter requires both axis values. Switching back from daily medians restores a threshold above 12. **All 12 days represented** checks the entire season in the current population before applying the day selection.
 - **Code golf** applies to every view and the CSV. **All** includes both groups. **No golf** (`?golf=exclude`) removes flagged solutions. **Golfed only** (`?golf=only`) keeps just those solutions. The count opens the posts and reasons for the selected days, scope and chart measurements before language filters.
 - Use the checkboxes to include languages. Search narrows the list of controls. Click a count to inspect submissions. The oval pins a language’s covariance contours.
@@ -93,7 +98,7 @@ Flag only the selected submission when its author explicitly describes code golf
 
 ## Maintenance
 
-From the parent study directory, run `python3 -B -m explorer.build` to rebuild the offline page from the public index and pinned timing reports. Run `python3 -B -m unittest explorer.test_release` to compare all chart medians to the per-program export and `python3 -B verify-coverage.py` to check the historical coverage.
+From the parent study directory, run `python3 -B -m explorer.build` to rebuild the offline page from the public index and pinned timing reports. Run `python3 -B -m unittest explorer.test_release` to compare chart medians to the per-program export. Run `python3 -B verify-coverage.py` to check the historical records, reviewed exclusions, final roster and day-by-day timing coverage.
 
 `node --test explorer/test.cjs` checks the data model and the static box plot CSV. For optional browser tests, make Playwright and its Chromium browser available and run `node --test explorer/browser.test.cjs`. Set `CHROMIUM_PATH` to use an existing browser executable.
 
@@ -102,8 +107,6 @@ From the parent study directory, run `python3 -B -m explorer.build` to rebuild t
 The scatter adapts the [Mech benchmark explorer](https://github.com/mech-lang/benchmarks/tree/main/site/src) under the [Apache License 2.0](LICENSE). The shell and scatter adapt the axes, layer selectors and hover behavior to Advent entries. `benchmark.js` contains the original median, layer, density, log covariance, contrast and label placement routines. Source blob IDs for [math.mjs](https://github.com/mech-lang/benchmarks/blob/main/site/src/math.mjs), [labels.mjs](https://github.com/mech-lang/benchmarks/blob/main/site/src/labels.mjs) and [app.mjs](https://github.com/mech-lang/benchmarks/blob/main/site/src/app.mjs) are `73c9e89119ccf4f5089fb65e873a5ea17c4e7453`, `13eece8254f92f755650e580c8f86f43198ad744` and `ef916e0a20ee5d4c4d30a6128d2ca9f5bde5cedd`. The original Mech palette supplies the dark surfaces.
 
 `colors.json` keeps the published benchmark colors for shared languages. Other colors come from the daily study, [GitHub Linguist](https://github.com/github-linguist/linguist/blob/main/lib/linguist/languages.yml), familiar product colors or distinct assigned swatches where no specific color was available. The benchmark contrast adjustment lightens dark swatches as needed.
-
-**Fresh retiming.** The ongoing all-language survey is the default dataset. `?series=retiming` also opens it explicitly. The view uses fresh launch, resident and peak RSS measurements, independently checked with the original and an alternate input. Current coverage is displayed against the eligible candidate roster. The historical raw and adjusted surveys and finalist qualification remain selectable. Earlier verified compile and binary-size measurements for the same submission variant remain identified as independent builds. Only measured data appear in speed and memory plots. The full eligible roster appears in counts and the source-length view retains verified source counts. Confirmed single-part entries are omitted from the fresh roster.
 
 The Comparison selector includes a Fastest per language/day mode for the scatter and metric distributions. It selects one measured program per language and day using the active timing window and dataset, then uses that program’s speed, LOC, memory and applicable build metrics. The daily baseline and coverage populations precede winner selection. Per-language medians therefore contain at most twelve observations. Histogram and pie retain submission counts. The URL `?comparison=fastest&timing=resident` restores the selection.
 

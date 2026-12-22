@@ -337,6 +337,74 @@ def check_aggregates(rows):
     check_boxes(timed, by_language, time)
 
 
+def refresh_reviews(rows):
+    refresh = ROOT / "refresh-2026-12-20"
+    historical = unique(rows, lambda r: r["key"])
+    intake = unique(read(refresh / "new-submissions.csv"), lambda r: r["key"])
+    removed = unique(read(refresh / "excluded-incomplete.csv"), lambda r: r["key"])
+    for key, review in removed.items():
+        original = historical.get(key) or intake[key]
+        assert int(review["day"]) == int(original["day"]) and author(review) == author(original), key
+        assert review["post_url"] == original.get("url", original.get("post_url")), key
+        assert review["reason"].strip(), key
+        if key in historical:
+            assert original["eligible"], key
+        else:
+            assert original["status"] == "single part", key
+    return intake, removed
+
+
+def check_final_survey(rows, intake, removed, entries):
+    # A later complete post can replace a single-part one under the same key.
+    roster = {r["key"]: r for r in rows if r["eligible"] and r["key"] not in removed}
+    for key, r in intake.items():
+        assert r["status"] in {"single part", "pending validation"}, key
+        if r["status"] == "pending validation":
+            roster.setdefault(key, r)
+    survey = unique(entries, lambda r: r["key"])
+    assert survey.keys() == roster.keys() and not survey.keys() & removed.keys()
+    unique(entries, lambda r: (r["day"], r["author"].casefold(), r["lang"].casefold()))
+    directory = ROOT / "retiming/survey-v1"
+    missing = unique(read(directory / "outstanding.csv"), lambda r: r["key"])
+    assert missing.keys() == {key for key, r in survey.items() if "ms" not in r}
+    counts = defaultdict(Counter)
+    for key, row in survey.items():
+        source = roster[key]
+        day = row["day"]
+        assert row["eligible"] and day == int(source["day"]) and row["lang"] == source["language"], key
+        assert row["author"].casefold() == source["author"].casefold(), key
+        assert row["url"] == source.get("url", source.get("post_url")), key
+        counts[day]["Eligible"] += 1
+        counts[day]["LOC"] += int((row.get("loc") or 0) > 0)
+        counts[day]["Compile time (all targets)"] += int(row.get("compileMs", 0) > 0)
+        counts[day]["Binary size (all targets)"] += int(row.get("bytes", 0) > 0)
+        if key in missing:
+            assert not {"windows", "runs", "rss", "runtimeIdentity"} & row.keys(), key
+            counts[day]["Untimed"] += 1
+            continue
+        resident = row["windows"]["resident"]
+        assert row["runtimeIdentity"] == resident["identity"] and row["rss"] > 0, key
+        for window in (row, resident):
+            assert 0 < window["ms"] < float("inf") and window["runs"] > 0, key
+            if window["ms"] < 1:
+                assert window["runs"] >= 256, key
+                counts[day]["Under 1 ms windows"] += 1
+        counts[day]["Both with required rounds"] += 1
+    coverage = unique(read(directory / "coverage.csv"), lambda r: r["Day"])
+    assert set(counts) == set(range(1, 13)) and coverage.keys() == {str(d) for d in counts} | {"All"}
+    counts["All"] = sum(counts.values(), Counter())
+    for day, count in counts.items():
+        record = coverage[str(day)]
+        for name in ("Eligible", "Untimed", "Both with required rounds", "Under 1 ms windows",
+                     "LOC", "Compile time (all targets)", "Binary size (all targets)"):
+            assert int(record[name]) == count[name], (day, name)
+        assert int(record["Under 1 ms windows below 256 rounds"]) == 0, day
+        timed = count["Both with required rounds"]
+        assert int(record["Launch and RSS"]) == int(record["Resident"]) == timed, day
+        assert float(record["Complete %"]) == round(100 * timed / count["Eligible"], 1), day
+    print(f"Final survey: {len(survey)-len(missing):,}/{len(survey):,} timed in both windows, {len(missing)} untimed.")
+
+
 def check_explorer(rows):
     html = (CUMULATIVE / "explorer.html").read_text(encoding="utf-8")
     data = json.loads(html.split('<script id="aoc-data" type="application/json">', 1)[1].split('</script>', 1)[0])
@@ -353,6 +421,7 @@ def check_explorer(rows):
     assert binaries.keys() <= published.keys()
     golf = unique(json.loads((ROOT / "explorer/golf.json").read_text()), lambda x: x["key"])
     assert golf.keys() <= published.keys()
+    intake, removed = refresh_reviews(rows)
     for r in rows:
         item = published[r["key"]]
         expected = {k: r[k] for k in ("key", "day", "author", "url", "eligible", "scope")}
@@ -424,7 +493,13 @@ def check_explorer(rows):
             if "transport" in profile["resident"]:
                 assert profile["resident"]["transport"] == "file"
                 expected["windows"]["resident"]["transport"] = "file"
+        # Validate every historical measurement above even when the later source
+        # review requires its removal from the displayed record.
+        if r["key"] in removed:
+            expected = {k: expected[k] for k in ("key", "day", "author", "lang", "url", "source")}
+            expected.update(eligible=False, scope="incomplete source", notes=[removed[r["key"]]["reason"]])
         assert item == expected, r["key"]
+    check_final_survey(rows, intake, removed, data["retiming"])
 
 
 def main():
@@ -437,6 +512,7 @@ def main():
     totals = unique(read(ROOT / "coverage.csv"), lambda r: int(r["day"]))
     assert totals.keys() == set(range(1, 13)) == {r["day"] for r in rows}
     scope = read(ROOT / "submission-scope.csv")
+    print("Archived daily coverage before source review and retiming")
     for day, total in totals.items():
         reviews = {(r["comment_id"], r["language"]): r["scope"] for r in scope if int(r["day"]) == day}
         check_day(day, [r for r in rows if r["day"] == day], csv_rows, total, reviews)
@@ -458,7 +534,7 @@ def main():
     assert set(queue) == {r["key"] for r in rows if r["eligible"] and not r["timed"]}
     for path in [*CUMULATIVE.glob("*.json"), *CUMULATIVE.glob("*.csv"), *ROOT.glob("day-*/submission-index.csv")]:
         assert public_bytes(path) == path.read_bytes(), path
-    print(f"Verified {len(rows):,} keys in {len(groups)} languages, {len(queue)} outstanding, 68 SVG charts and the interactive explorer.")
+    print(f"Historical survey: verified {len(rows):,} keys in {len(groups)} languages, {len(queue)} outstanding, 68 SVG charts and the interactive explorer.")
 
 
 if __name__ == "__main__":

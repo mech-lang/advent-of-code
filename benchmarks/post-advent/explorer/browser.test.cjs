@@ -8,6 +8,11 @@ const { chromium } = require("playwright");
 // The sample layer is visible during motion. Inspect the complete SVG
 // layer only after the transition, including any interrupted transition.
 const settled=page=>page.waitForSelector("#chart[data-moving]",{state:"detached"});
+async function numbered(page,selector,start=1){
+  const numbers=await page.locator(selector+' .row-number').allTextContents();
+  assert.ok(numbers.length);
+  assert.deepEqual(numbers,numbers.map((_,i)=>(i+start).toLocaleString('en-US')));
+}
 
 test('metric distributions expose all points and preserve grouping, medians and share links',async t=>{
   const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined});
@@ -28,6 +33,7 @@ test('metric distributions expose all points and preserve grouping, medians and 
       assert.ok(before.length>1);
       await page.selectOption('#distribution','points');
       assert.deepEqual(await labels(),before);
+      await numbered(page,'.rank-row');
       assert.equal(await page.locator('#outliers').isVisible(),false);
       assert.equal(await page.locator('.rank-row rect').count(),0);
       const ticks=await page.locator('.rank-head text').evaluateAll(labels=>labels.map(el=>el.getBoundingClientRect().toJSON()));
@@ -89,6 +95,46 @@ test('metric distributions expose all points and preserve grouping, medians and 
   await page.goto(link.href);
   assert.equal(await page.locator('.rank-row .distribution-point').count(),await page.evaluate(()=>model.rows.length));
   assert.deepEqual(errors,[]);
+});
+
+test("final survey, chart hierarchy and compact controls", async t => {
+  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined});
+  t.after(()=>browser.close());
+  const page=await browser.newPage({viewport:{width:1440,height:955}});
+  page.setDefaultTimeout(5000);
+  const url=pathToFileURL(join(__dirname,'../cumulative/explorer.html')).href;
+  await page.goto(url);
+  await settled(page);
+  const titleSize=()=>page.locator('#plot-title').evaluate(el=>parseFloat(getComputedStyle(el).fontSize));
+  assert.ok(await titleSize()>=26);
+  assert.match(await page.innerText('#study-caption'),/Final survey/);
+  assert.match(await page.innerText('#coverage'),/2,391 of 2,430 eligible submissions · 92 languages/);
+  assert.doesNotMatch(await page.innerText('body'),/in progress|field incomplete/i);
+  await page.click('#evidence');
+  assert.equal(await page.innerText('#dialog-heading'),'Survey coverage');
+  assert.match(await page.innerText('#details'),/98\.4%/);
+  const totals=await page.locator('.survey-days tbody tr').evaluateAll(rows=>
+    rows.reduce((s,row)=>s.map((n,i)=>n+Number(row.cells[i+1].textContent)),[0,0,0]));
+  assert.equal(await page.locator('.survey-days tbody tr').count(),12);
+  assert.deepEqual(totals,[2430,2391,39]);
+  await page.click('#close');
+  assert.ok(await page.locator('#table-head [data-order=ms]').evaluate(el=>
+    el.getBoundingClientRect().right<=el.closest('.table-scroll').getBoundingClientRect().right));
+  await page.locator('#table-body button[data-key]').first().click();
+  assert.match(await page.innerText('#details'),/Observation identity/);
+  assert.doesNotMatch(await page.innerText('#details'),/in progress|field incomplete|Historical survey/i);
+  await page.click('#close');
+  await page.setViewportSize({width:390,height:844});
+  await page.waitForSelector('#settings-toggle[aria-expanded=false]');
+  assert.ok(await titleSize()>=22);
+  assert.ok(await page.locator('#chart-wrap').evaluate(el=>el.getBoundingClientRect().top+scrollY<550));
+  assert.equal(await page.isVisible('#axis-x'),false);
+  await page.click('#settings-toggle');
+  assert.ok(await page.isVisible('#axis-x'));
+  await page.goto(url+'?embed=1');
+  assert.ok(await titleSize()>=22);
+  assert.equal(await page.isVisible('#settings-toggle'),false);
+  assert.equal(await page.isVisible('.chart-checks'),false);
 });
 
 test("interactive Advent report", async t => {
@@ -406,6 +452,7 @@ test("interactive Advent report", async t => {
       } else await view(name);
       const values = name === "histogram" ? rows.filter(r => r.eligible) : name === "loc" ? points : name === "compile" ? timed.filter(r=>r.compileMs&&['native','JVM','.NET','RV64','JavaScript'].includes(r.compileTarget)) : name === "binary" ? timed.filter(r=>r.bytes&&r.compileTarget==='native') : timed;
       assert.equal(await page.locator(".rank-row").count(), languages(values));
+      await numbered(page,'.rank-row');
       await aligned();
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     }
@@ -425,6 +472,8 @@ test("interactive Advent report", async t => {
     const legend = await page.locator(".slice-row").evaluateAll(rows => rows.map(el =>
       [el.classList.contains("other") ? "Other" : el.querySelector("b").textContent, el.querySelector("em").textContent]));
     assert.equal(legend.length, 11);
+    await numbered(page,'.slice-row:not(.other)');
+    assert.equal(await page.locator('.slice-row.other .row-number').textContent(),'');
     assert.deepEqual(labels.names, legend);
     assert.equal(labels.clipped, false);
     assert.equal(labels.overlap, false);
@@ -434,7 +483,9 @@ test("interactive Advent report", async t => {
     await page.click("#overview-back");
     await page.click('[data-slice="Other"] .pie-label text:first-child');
     assert.equal(await page.locator(".slice-row").count(), languages(rows.filter(r => r.eligible))-10);
+    await numbered(page,'.slice-row',11);
     await page.click("[data-back]");
+    if(width<=900)await page.click("#settings-toggle");
     await page.press("#top-n", "ArrowLeft");
     assert.equal(await page.locator(".slice-row").count(), 10);
     await page.press("#top-n", "ArrowRight");
@@ -550,6 +601,7 @@ test("timing windows, all scatter projections, and URL round trips", async t => 
   await page.click("#overview-back");
   for(const width of [768,390,320]){
     await page.setViewportSize({width,height:840});
+    if(width===768)await page.click('#settings-toggle[aria-expanded=false]');
     assert.ok(await page.evaluate(()=>document.body.scrollWidth<=innerWidth));
     assert.ok(await page.locator("#swap").isVisible());
   }
@@ -1151,7 +1203,7 @@ test("strategy medians, ellipses and verified runtime variants",async t=>{
   assert.ok(await page.locator('#chart [data-strategy-ellipse="native"][data-sigma="1"]').count());
   assert.ok(await page.locator('#chart [data-strategy-ellipse="native"][data-sigma="2"]').count());
   assert.equal(await page.locator('#chart [data-strategy-ellipse="vm"]').count(),0);
-  assert.match(await page.innerText('#readout'),/AOT.*median of language medians/);
+  assert.match(await page.innerText('#readout'),/AOT.*median of runtime medians/);
   await page.locator('#plot-title').hover();
   assert.equal(await page.locator('#chart [data-strategy-ellipse]').count(),0);
   await page.click('[data-strategy-pin="native"]');await settled(page);
@@ -1227,7 +1279,14 @@ test('submission tables sort raw values, retain sticky headings and separate sou
     if(overview)await page.evaluate(()=>openLanguageOverview('Python'));
     const head=page.locator('#'+id),rows=page.locator('#'+body+' tr');
     const button=head.locator('[data-order="'+metric+'"]');
-    assert.equal(await head.locator('button').count(),await rows.first().locator('td').count());
+    assert.equal(await head.locator('th').count(),await rows.first().locator('td').count());
+    assert.equal(await head.locator('th:not(.row-number) button').count(),await rows.first().locator('td:not(.row-number)').count());
+    if(!overview){
+      const firstPageSize=await rows.count();
+      await page.click('#next');
+      await numbered(page,'#table-body',firstPageSize+1);
+      await page.click('#prev');
+    }
     for(const [column,kind] of [['url','post'],['source','code']]){
       assert.equal(await head.locator('[data-order="'+column+'"]').count(),1);
       const link=page.locator('#'+body+' a[aria-label^="Open '+kind+' "]').first();
@@ -1239,6 +1298,7 @@ test('submission tables sort raw values, retain sticky headings and separate sou
     await button.click();
     for(const dir of ['ascending','descending']){
       assert.equal(await head.locator('th[aria-sort]').getAttribute('aria-sort'),dir);
+      await numbered(page,'#'+body);
       assert.ok(await page.evaluate(({overview,metric,dir,body})=>{
         const rows=overview?overviewMatches():filtered();
         const values=rows.map(r=>r[metric]).filter(v=>v>0);

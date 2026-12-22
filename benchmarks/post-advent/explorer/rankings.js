@@ -60,7 +60,8 @@ function rankingCard(container,metric,stats,extent){
   container.append(card);
   const head=document.createElement('div');head.className='ranking-heading';
   const label=state.rankingReference||'Language median';
-  head.innerHTML=`<h3>${esc(metric.title)}</h3><span>${stats.reference===null?'—':`${esc(label)} ${ratio(stats.reference)} ${esc(metric.baseline)} · ${plural(stats.n,'language')}`}</span>`;
+  const units=stats.rows.some(r=>baseLanguage(r.lang)!==r.lang)?'language runtime':'language';
+  head.innerHTML=`<h3>${esc(metric.title)}</h3><span>${stats.reference===null?'—':`${esc(label)} ${ratio(stats.reference)} ${esc(metric.baseline)} · ${plural(stats.n,units)}`}</span>`;
   card.append(head);
   if(!stats.rows.length){
     const empty=document.createElement('p');empty.className='quiet';empty.textContent=stats.n?'The selected reference language has no measurement in this dimension.':'No eligible measurements for this dimension.';card.append(empty);return;

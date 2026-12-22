@@ -311,8 +311,10 @@ aside h2{font-size:13px}
 .oval[aria-pressed=true]{color:var(--c); background:#2a3740; border-radius:5px}
 .oval[aria-pressed=true] ellipse{fill:currentColor; fill-opacity:.17}
 .chart-card{padding:16px 18px 12px; position:relative}
-.title h2{font-size:19px; letter-spacing:-.03em}
-#subtitle{font-size:13px; color:var(--muted); margin-top:2px}
+.title{flex-wrap:wrap;gap:5px 12px}
+.title h2{font-size:clamp(26px,2.05vw,32px);letter-spacing:-.035em;line-height:1.18;text-wrap:balance}
+.title .chart-actions{margin-left:auto}
+#subtitle{flex-basis:100%;font-size:13px;color:var(--muted);text-wrap:pretty}
 #enlarge{padding:7px; color:var(--muted)}
 .toolbar{flex-wrap:wrap; gap:9px 16px; padding:14px 0 11px; font-size:12px; color:var(--muted)}
 .toolbar label{gap:6px; white-space:nowrap; cursor:pointer}
@@ -363,12 +365,15 @@ aside h2{font-size:13px}
 #tooltip b{overflow-wrap:anywhere}
 .index{padding:14px 18px; margin-top:16px}
 .index>.row{flex-wrap:wrap}
-.index input{font-size:13px; max-width:100%}
+.index input{font-size:13px;width:232px;max-width:100%}
 .table-scroll{overflow:auto}
 .submissions-scroll{max-height:75vh;max-height:75dvh;margin:10px 0;scroll-padding-top:44px}
 .submissions-scroll table{margin:0;border-collapse:separate;border-spacing:0}
+.submissions-scroll td{padding:8px}
+.submissions-scroll td .case-note{display:block;white-space:normal;max-width:165px;line-height:1.3}
+.submissions-scroll td button{max-width:180px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;vertical-align:middle}
 .submissions-scroll th{position:sticky;top:0;z-index:1;background:var(--inset);padding:0;box-shadow:0 2px 3px #0002}
-.submissions-scroll th button{display:block;width:100%;text-align:inherit;padding:11px 9px}
+.submissions-scroll th button{display:block;width:100%;text-align:inherit;padding:11px 7px}
 .submissions-scroll th button:focus-visible{outline-offset:-3px}
 .submissions-scroll th button::after{content:'↕';display:inline-block;min-width:12px;margin-left:4px;opacity:.6}
 .submissions-scroll th[aria-sort] button{color:var(--accent)}
@@ -383,15 +388,20 @@ table{width:100%; border-collapse:collapse; white-space:nowrap; font-size:13px; 
 th,td{text-align:right; border-bottom:1px solid var(--edge); padding:9px 11px}
 th{font-size:12px; color:var(--muted); font-weight:550}
 th:nth-child(-n+3),td:nth-child(-n+3){text-align:left}
+#table-head th:nth-child(4),#table-body td:nth-child(4){text-align:left}
+.submissions-scroll .row-number,span.row-number{color:var(--muted);text-align:right;font:12px var(--mono);font-variant-numeric:tabular-nums}
+.submissions-scroll .row-number{width:1%;padding-inline:7px}
+span.row-number{flex:0 0 3ch;margin-right:3px}
 td button{text-align:left}
 td i,.item i{margin-right:8px}
 .pager,.quiet{color:var(--muted); font-size:12px}
 .pager>div{display:flex; gap:7px}
 .ranking{min-width:508px; font-size:13px}
-.rank-row,.rank-head{display:grid; grid-template-rows:minmax(0,1fr); grid-template-columns:minmax(120px,18%) 62px minmax(0,1fr) 105px; align-items:center; width:100%; height:33px; border-bottom:1px solid #27323b; gap:9px; padding:0 5px}
+.rank-row,.rank-head{display:grid; grid-template-rows:minmax(0,1fr); grid-template-columns:minmax(148px,21%) 53px minmax(0,1fr) 92px; align-items:center; width:100%; height:33px; border-bottom:1px solid #27323b; gap:9px; padding:0 5px}
 .rank-head{background:var(--panel); height:40px; position:sticky; top:0; z-index:1; color:var(--muted); font-size:11px}
 .rank-row>span:first-child,.rank-head>span:first-child,.slice-row>span{display:flex; gap:7px; align-items:center; text-align:left; min-width:0}
 .rank-row>span:first-child b,.slice-row b{overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:500}
+.rank-head>span:nth-child(2),.rank-row>span:nth-child(2){text-align:right}
 .rank-row>span:nth-child(2){color:var(--muted); font:12px var(--mono)}
 .rank-row>span:last-child,.rank-head>span:last-child{text-align:right; font-family:var(--mono)}
 .rank-row svg,.rank-head svg{min-width:0; min-height:0; width:100%; height:32px; overflow:visible; stroke:none; fill:initial}
@@ -425,6 +435,7 @@ dialog::backdrop{background:#05090dc9}
 #details summary{cursor:pointer; color:var(--cyan); margin:15px 0}
 #details h3{font-size:14px; margin:15px 0 6px}
 #details p{color:#c2cdd6; margin:7px 0 12px}
+#details .submission-notes{color:var(--muted);margin:10px 0 14px;padding-left:18px;line-height:1.5}
 #details .row{flex-wrap:wrap; gap:10px; margin-bottom:14px}
 .stats{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:15px 0}
 .stats b{font-size:clamp(13px,2.5vw,17px); display:block}
@@ -439,6 +450,28 @@ body.expanded{overflow:hidden;background:var(--panel)}
 .expanded .workspace>article{display:flex;flex-direction:column;min-width:0;min-height:0}
 .expanded .chart-card{flex:1;min-height:0;display:flex;flex-direction:column;overflow:auto;border:0;border-radius:0;padding:12px 16px}
 #chart-settings{display:contents}
+.chart-checks{display:flex;gap:10px;flex-wrap:wrap}
+.expanded #settings-toggle,.chart-only #settings-toggle{display:none}
+#settings-toggle[aria-expanded=true]{color:var(--cyan);border-color:#48756f}
+/* Keep axis and display settings together, with the chart visible underneath. */
+body:not(.expanded,.chart-only) #chart-settings{
+  display:flex;flex-wrap:wrap;align-items:flex-end;gap:9px 12px;
+  padding:12px 0 14px;font-size:12px;color:var(--muted)
+}
+body:not(.expanded,.chart-only).settings-collapsed #chart-settings{display:none}
+body:not(.expanded,.chart-only) #chart-settings .toolbar{display:contents}
+body:not(.expanded,.chart-only) #axis-tools{align-items:end;gap:7px}
+body:not(.expanded,.chart-only) .toolbar label:has(select){display:grid;gap:3px;flex:1 0 auto;min-width:0}
+body:not(.expanded,.chart-only) .toolbar:not(#scatter-tools)>label:has(select){max-width:260px}
+body:not(.expanded,.chart-only) .toolbar select{height:30px;width:100%}
+body:not(.expanded,.chart-only) .toolbar label:has(input){min-height:30px}
+body:not(.expanded,.chart-only) .chart-checks{display:grid;gap:4px;align-self:end}
+body:not(.expanded,.chart-only) .chart-checks label:has(input){min-height:0}
+body:not(.expanded,.chart-only) #group-legend{order:1;flex-basis:100%}
+body:not(.expanded,.chart-only) .zoom-tools{margin-left:auto;align-self:end}
+body:not(.expanded,.chart-only) :is(#scatter-tools,#box-tools)::before{content:'';flex-basis:100%;height:0;margin-top:-9px}
+.settings-collapsed:not(.expanded,.chart-only) #readout{margin-top:12px}
+.settings-collapsed:not(.expanded,.chart-only) #chart-wrap:not(:has(.ranking-cards)){height:clamp(400px,calc(100dvh - 340px),1150px)}
 .expanded :is(#filters,#study-note,#caption,#coverage,#series-tool,#input-tool,#comparison-tool){display:none!important}
 .expanded .title,.expanded .chart-actions{flex-wrap:wrap}
 .expanded .chart-actions{margin-left:auto;max-width:100%}
@@ -451,7 +484,7 @@ body.expanded{overflow:hidden;background:var(--panel)}
 .expanded #fullscreen-controls[aria-expanded=true]{border-color:var(--accent);color:var(--accent)}
 @media(max-width:650px){
   .expanded .chart-card{padding-left:10px;padding-right:10px}
-  .expanded .title h2{font-size:16px}
+  .expanded .title h2{font-size:22px}
   .expanded #fullscreen-label{font-size:12px}
 }
 @media(max-width:355px){
@@ -496,7 +529,15 @@ nav{gap:10px; font-size:12px}
 .tabs button{padding:7px 1px; gap:5px}
 .tabs button svg{width:14px}
 .tabs .race-car{width:25px}
-.title h2{font-size:16px}
+.title h2{font-size:23px}
+.title .chart-actions{flex-wrap:wrap;max-width:100%;margin:5px 0 0}
+.title #subtitle{order:1}
+.title .chart-actions button{min-height:32px}
+body:not(.expanded,.chart-only) #chart-settings{gap:10px 8px}
+body:not(.expanded,.chart-only) #axis-tools{flex-basis:100%}
+body:not(.expanded,.chart-only) .toolbar>label:has(select){flex:1 0 45%}
+body:not(.expanded,.chart-only) :is(#scatter-tools,#box-tools)::before{display:none}
+.settings-collapsed:not(.expanded,.chart-only) #chart-wrap:not(:has(.ranking-cards)){height:max(384px,53dvh)}
 #subtitle{font-size:12px}
 .chart-card,.index{padding:11px 9px}
 .toolbar{gap:8px 11px; padding:10px 0}
@@ -509,6 +550,8 @@ nav{gap:10px; font-size:12px}
 .index input{width:100%}
 .item{font-size:12px}
 .rank-row,.rank-head{grid-template-columns:108px 36px minmax(0,1fr) 63px; gap:4px; font-size:11px}
+.rank-row>span:first-child,.rank-head>span:first-child{gap:4px}
+span.row-number{font-size:11px;margin-right:0}
 .rank-row>span:nth-child(2){font-size:10px}
 .ranking{min-width:0}
 .rank-head svg text{font-size:10px}
@@ -535,6 +578,16 @@ nav{gap:10px; font-size:12px}
 #details .compare th:not(:first-child),#details .compare td:not(:first-child){text-align:right}
 #details .compare small.case-note{color:#f2c782}
 #study-note{margin-top:12px}
+#study-note.final{font-size:12px;padding:10px 0 0;background:none;border:0;border-top:1px solid var(--edge);gap:5px 14px}
+#study-note.final #study-caption{flex:0 0 auto}
+#study-note.final strong{color:var(--ink)}
+#study-note.final #evidence{margin-left:auto}
+#details .survey-days th,#details .survey-days td{padding:6px 8px;text-align:right}
+#details .survey-days th:first-child{text-align:left}
+@media(max-width:520px){
+  #details .survey-days th,#details .survey-days td{font-size:11px;padding:5px 3px}
+  #study-note.final #coverage{order:1;flex-basis:100%}
+}
 @media (max-width:520px){
   #details .compare td,#details .compare th{font-size:11px;padding:5px 3px}
   #details .compare td small{font-size:10px}
@@ -589,7 +642,14 @@ nav{gap:10px; font-size:12px}
 .lang .language-name:hover{color:var(--ink);text-decoration:underline}
 #language-overview{max-width:1440px;margin:0 auto;min-width:0}
 #language-overview .headline{margin-top:18px}
+#overview-heading:focus{outline:none}
 #overview-heading .swatch{width:.65em;height:.65em}
+#overview-coverage{color:var(--muted);font-size:13px}
+#overview-summary .stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+#overview-summary .stats small{display:block;color:var(--muted);margin-bottom:2px}
+#overview-summary .stats b{font-size:clamp(14px,1.3vw,17px)}
+#overview-chart-panel .row h2{font-size:clamp(21px,2vw,28px);line-height:1.15;letter-spacing:-.03em}
+#overview-chart-panel .chart-actions{max-width:100%;flex-wrap:wrap}
 #overview-summary,.overview-panel{margin-top:20px;border:1px solid var(--edge);border-radius:8px;padding:16px}
 .overview-controls{display:flex;gap:14px;flex-wrap:wrap;margin:12px 0}
 .overview-controls label{display:flex;align-items:center;gap:6px}
@@ -600,7 +660,16 @@ nav{gap:10px; font-size:12px}
 #overview-table small{display:block;color:var(--muted);margin-top:3px}
 #overview-table tr.selected-submission{background:#2c3945}
 #overview-search{max-width:100%}
-@media(max-width:640px){#language-overview .row{flex-wrap:wrap;gap:10px}.overview-panel,#overview-summary{padding:10px}}
+@media(max-width:980px){#overview-summary .stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){
+  #language-overview .row{flex-wrap:wrap;gap:10px}
+  .overview-panel,#overview-summary{padding:10px}
+  #overview-summary .stats{gap:10px}
+  #overview-summary .stats b{font-size:13px}
+  .overview-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .overview-controls label{display:grid;gap:3px;font-size:12px}
+  .overview-controls select{width:100%}
+}
 
 /* The scatter owns pointer gestures only inside its plotting surface. */
 #chart.scatter-chart{touch-action:none;user-select:none;cursor:grab}
@@ -627,7 +696,7 @@ nav{gap:10px; font-size:12px}
 .chart-only #chart-wrap{position:absolute;inset:0;height:auto!important;max-height:none;overflow:auto;margin-top:0}
 .chart-only #scatter-tools{padding:6px 0}
 .chart-only .chart-card:has(#density-legend.density-only:not([hidden])) :is(#readout,#scatter-tools){display:none}
-.chart-only #scatter-tools>label{display:none}
+.chart-only #scatter-tools>label,.chart-only .chart-checks{display:none}
 .chart-only .color-tools>label{display:none}
 .chart-only .color-tools:has(#group-legend[hidden]){display:none}
 .chart-only #standalone-summary{color:var(--muted);font-size:11px;display:block;margin-top:2px}
@@ -638,7 +707,7 @@ nav{gap:10px; font-size:12px}
 .chart-only #overview-chart-panel{margin-top:8px;border:0;padding:0}
 .chart-only .overview-controls{display:none}
 .chart-only #overview-chart{min-height:0}
-@media(max-width:500px){.chart-only .chart-card{padding:8px}.chart-only .title h2{font-size:16px}.chart-only #readout{min-height:24px}}
+@media(max-width:500px){.chart-only .chart-card{padding:8px}.chart-only .title h2{font-size:22px}.chart-only #readout{min-height:24px}}
 
 .strategy-median{cursor:pointer;outline:none}
 .strategy-median:hover>circle:first-child,.strategy-median:focus-visible>circle:first-child{stroke-width:4}
@@ -663,7 +732,7 @@ nav{gap:10px; font-size:12px}
 </head>
 <body>
 <header>
-  <div class="brand">MECH <span>/</span> <b>Benchmarks</b><small id="build-id" title="Explorer build">v794c79d9</small></div>
+  <div class="brand">MECH <span>/</span> <b>Benchmarks</b><small id="build-id" hidden>ve60f5043</small></div>
   <nav><button id="help">Method</button><button id="export" class="bordered"><svg viewBox="0 0 20 20"><path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/></svg>Export CSV</button></nav>
 </header>
 <main>
@@ -708,9 +777,21 @@ nav{gap:10px; font-size:12px}
     </aside>
     <article>
       <section class="chart-card">
-        <div class="title"><div><h2 id="plot-title"></h2><div id="subtitle"></div><small id="standalone-summary" hidden></small></div><div class="chart-actions"><a id="chart-open-explorer" class="link standalone-open" target="_blank" rel="noopener noreferrer" hidden>Open explorer ↗</a><button id="share-chart" class="bordered" title="Link or embed this chart"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 12l4-4m-6 5-2 2a3 3 0 0 1-4-4l4-4a3 3 0 0 1 4 0m6-1 2-2a3 3 0 0 1 4 4l-4 4a3 3 0 0 1-4 0" transform="translate(1 1) scale(.9)"/></svg>Share</button><button id="fullscreen-controls" type="button" class="bordered" aria-controls="chart-settings" aria-expanded="false" hidden>Controls</button><button id="enlarge" class="bordered" title="Fullscreen chart" aria-label="Fullscreen chart" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 8V2h6m4 0h6v6m0 4v6h-6m-4 0H2v-6"/></svg><span id="fullscreen-label" hidden>Exit fullscreen</span></button></div></div>
+        <div class="title">
+          <h2 id="plot-title"></h2>
+          <div class="chart-actions">
+            <a id="chart-open-explorer" class="link standalone-open" target="_blank" rel="noopener noreferrer" hidden>Open explorer ↗</a>
+            <button id="settings-toggle" type="button" class="bordered" aria-controls="chart-settings" aria-expanded="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 6h3m4 0h9M2 14h9m4 0h3"/><circle cx="7" cy="6" r="2"/><circle cx="13" cy="14" r="2"/></svg>Controls</button>
+            <button id="share-chart" class="bordered" title="Link or embed this chart"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 12l4-4m-6 5-2 2a3 3 0 0 1-4-4l4-4a3 3 0 0 1 4 0m6-1 2-2a3 3 0 0 1 4 4l-4 4a3 3 0 0 1-4 0" transform="translate(1 1) scale(.9)"/></svg>Share</button>
+            <button id="fullscreen-controls" type="button" class="bordered" aria-controls="chart-settings" aria-expanded="false" hidden>Controls</button>
+            <button id="enlarge" class="bordered" title="Fullscreen chart" aria-label="Fullscreen chart" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 8V2h6m4 0h6v6m0 4v6h-6m-4 0H2v-6"/></svg><span id="fullscreen-label" hidden>Exit fullscreen</span></button>
+          </div>
+          <div id="subtitle"></div>
+          <small id="standalone-summary" hidden></small>
+        </div>
         <div id="study-note">
           <span id="study-caption" aria-live="polite"></span>
+          <small id="coverage" aria-live="polite"></small>
           <button type="button" id="evidence" class="link">Compare builds</button>
         </div>
         <div id="chart-settings">
@@ -722,11 +803,11 @@ nav{gap:10px; font-size:12px}
             </div>
             <label id="target-tool">Build output<select id="compile-target"><option value="default" selected>Standard builds</option><option value="all">All targets</option></select></label>
             <label id="series-tool">Dataset<select id="series">
-              <option value="retiming" selected>Survey · fresh retiming</option>
+              <option value="retiming" selected>Final survey</option>
               <option value="release">M1 · Dec 19</option>
               <option value="paired">Replay · Dec 15</option>
-              <option value="raw">Survey · raw</option>
-              <option value="adjusted">Survey · adjusted</option>
+              <option value="raw">Historical · raw</option>
+              <option value="adjusted">Historical · adjusted</option>
             </select></label>
             <label id="input-tool">Input<select id="dataset-input">
               <option value="original" selected>Original</option>
@@ -736,7 +817,6 @@ nav{gap:10px; font-size:12px}
             </select></label>
             <label id="comparison-tool">Comparison<select id="comparison"><option value="all" selected>All submissions</option><option value="fastest">Fastest per language/day</option></select></label>
             <label id="timing-tool">Timing<select id="timing"><option value="launch" selected>Launch to exit</option><option value="resident">Resident execution</option></select></label>
-            <small id="coverage" aria-live="polite"></small>
           </div>
           <div class="toolbar color-tools">
             <label>Color by<select id="color-mode"><option value="language" selected>Language</option><option value="execution">Execution strategy</option></select></label>
@@ -758,8 +838,10 @@ nav{gap:10px; font-size:12px}
               <option value="submission">Equal submissions</option>
             </select></label>
             <label>Ellipses<select id="sigma"><option value="both">1σ + 2σ</option><option value="1">1σ</option><option value="2">2σ</option><option value="off">Off</option></select></label>
-            <label><input id="labels" type="checkbox" checked>Labels</label>
-            <label><input id="show-global" type="checkbox">Global median &amp; SD</label>
+            <div class="chart-checks">
+              <label><input id="labels" type="checkbox" checked>Labels</label>
+              <label><input id="show-global" type="checkbox">Global median &amp; SD</label>
+            </div>
             <div class="zoom-tools" role="group" aria-label="Scatter zoom">
               <button type="button" class="bordered" id="zoom-out" aria-label="Zoom out" title="Zoom out">−</button>
               <button type="button" class="bordered" id="zoom-in" aria-label="Zoom in" title="Zoom in">+</button>
@@ -1652,6 +1734,9 @@ const memory=n=>n?num(n/1048576)+' MiB':'—';
 const buildTime=n=>!n?'—':n<1000?num(n)+' ms':num(n/1000)+' s';
 const fileSize=n=>!n?'—':n<1048576?num(n/1024)+' KiB':memory(n);
 const plural=(n,s)=>num(n)+' '+s+(n===1?'':'s');
+const countLanguages=rows=>new Set(rows.map(r=>baseLanguage(r.lang))).size;
+const surveyRoster=retimeSurvey.filter(r=>r.eligible);
+const surveyPairs=surveyRoster.filter(r=>r.ms>0&&r.windows?.resident?.ms>0);
 const dot=lang=>`<i class="swatch" style="--c:${col(lang)}"></i>`;
 const colorName=lang=>dot(lang)+' '+esc(lang);
 const dayName=d=>'Day '+d;
@@ -1883,11 +1968,13 @@ function render(resetPage=true,resetCamera=true){
   const {rows,active,all}=model;
   $('golf-count').textContent=model.flagged.length;
   $('golf-count').disabled=!model.flagged.length;
-  const langCount=new Set(rows.map(r=>baseLanguage(r.lang))).size;
+  const langCount=countLanguages(rows);
   const represented=new Set(rows.map(r=>r.day)).size;
   $('summary').innerHTML=`<b>${num(rows.length)}</b> ${countView()||rankingView()?'submissions':'measurements'}<i>·</i><b>${langCount}</b> language${langCount===1?'':'s'}<i>·</i><b>${represented}</b> of ${DAYS.length} days`;
-  $('standalone-summary').textContent=$('summary').textContent+' · Days '+(state.days.size===12?'1–12':[...state.days].sort((a,b)=>a-b).join(', '));
-  $('filters-toggle').textContent=`Filters · ${state.days.size} days · ${langCount} languages`;
+  const selected=[...state.days].sort((a,b)=>a-b);
+  $('standalone-summary').textContent=$('summary').textContent.replaceAll('·',' · ')+
+    (selected.length&&selected.length!==DAYS.length?' · '+(selected.length===1?'Day ':'Days ')+selected.join(', '):'');
+  $('filters-toggle').textContent=`Filters · ${plural(state.days.size,'day')} · ${plural(langCount,'language')}`;
   for(const button of $('days').children)button.setAttribute('aria-pressed',state.days.has(+button.dataset.day));
   for(const button of $('tabs').children)button.setAttribute('aria-pressed',state.view===button.dataset.view);
   $('measure-tools').hidden=countView();
@@ -1907,18 +1994,23 @@ function render(resetPage=true,resetCamera=true){
   $('series').querySelector('[value="release"]').disabled=!model.canRelease;
   $('series').querySelector('[value="paired"]').disabled=!model.canPair;
   $('series').querySelector('[value="adjusted"]').disabled=!model.canAdjust;
-  $('evidence').textContent=model.current?'Compare timings':'Compare builds';
+  $('evidence').textContent=model.retimed?'Survey details':model.current?'Compare timings':'Compare builds';
   $('series').value=model.series;
-  $('study-note').classList.toggle('survey',!model.paired);
-  $('study-caption').innerHTML=model.retimed?'<strong>Fresh survey · in progress</strong> &nbsp; Strict answers on two inputs. Timing ratios use the currently measured field. Earlier independent compile and binary-size observations retain their provenance.':model.current?releaseCaption():model.paired
-    ? '<strong>Dec 15 replay · '+esc(replay.cpu)+'</strong> &nbsp; '+replay.rounds+' rounds per window. Restricted Mech compiler. 33 of 34 finalists passed both inputs. Select Survey for all historical measurements.'
+  const note=$('study-note');
+  note.classList.toggle('survey',!model.paired&&!model.retimed);
+  note.classList.toggle('final',model.retimed);
+  // Keep historical caveats ahead of those plots. The final survey has a compact footer.
+  const anchor=model.retimed?$('caption'):document.querySelector('.chart-card .title');
+  if(anchor.nextElementSibling!==note)anchor.after(note);
+  $('study-caption').innerHTML=model.retimed?'<strong>Final survey</strong> · Dec 22, 2026':model.current?releaseCaption():model.paired
+    ? '<strong>Dec 15 replay · '+esc(replay.cpu)+'</strong> &nbsp; '+replay.rounds+' rounds per window. Restricted Mech compiler. 33 of 34 finalists passed both inputs. Select Historical · raw for the original survey.'
     : '<strong>Historical survey</strong> &nbsp; Includes tuned Mech builds and unverified historical timings. '+
       (model.series==='adjusted'?'Ratios use batch controls. Times are raw.':model.speed&&!model.canPair?
         'The replay covers speed and LOC only. Build and runtime samples can come from different binaries.':
         'Rankings can change with the timing batch.');
-  $('coverage').hidden=rankingView()||(!model.retimed&&!model.builds&&model.window==='launch');
+  $('coverage').hidden=countView()||rankingView()||(!model.retimed&&!model.builds&&model.window==='launch');
   if(!$('coverage').hidden){
-    const langs=new Set(model.coverageRows.map(r=>r.lang)).size;
+    const langs=countLanguages(model.coverageRows);
     $('coverage').title='Measured for the selected days, metrics and target, before comparison, minimum and language filters';
     $('coverage').textContent=num(model.coverageRows.length)+' of '+num(model.total)+(model.retimed?' eligible submissions · ':' timed submissions · ')+plural(langs,'language');
   }
@@ -2298,8 +2390,10 @@ function renderScatter(previous){
   const svg=node('svg',{id:'chart',class:'scatter-chart',viewBox:`0 0 ${width} ${height}`,'aria-label':ax.title+' and '+ay.title+(percentile?' on percentile axes':' on logarithmic base-2 axes')},wrap);
   const defs=node('defs',{},svg),clip=node('clipPath',{id:'plot-clip'},defs);
   node('rect',{x:margins.left,y:margins.top,width:w,height:h},clip);
-  $('plot-title').textContent=ax.title+' vs. '+ay.title.toLowerCase();
-  $('subtitle').textContent=(model.speed?model.timing.description+' ':'')+'1× is the day’s '+ax.base+' or '+ay.base+'.'+(percentile?' Percentiles rank visible submissions.':'');
+  const title=axis=>axis.title==='Launch to exit'?'Launch time':axis.title;
+  $('plot-title').textContent=title(ax)+' vs. '+title(ay).toLowerCase();
+  $('subtitle').textContent=percentile?'Each axis ranks the visible submissions by percentile.':'Each day’s '+ax.base+' and '+ay.base+' set the 1× baselines.';
+  $('density-weight').parentElement.hidden=!layers.density.visible;
   const densityOnly=layers.density.visible&&!layers.samples.visible&&!layers.medians.visible;
   $('density-legend').classList.toggle('density-only',densityOnly);
   hint('Pinch to zoom · Drag or scroll to pan'+(densityOnly?'':' · Select a point to explore its language.'));
@@ -2552,7 +2646,7 @@ function renderRanks(metric){
   const fraction=v=>((log?Math.log2(v):v)+offset)/(extent+offset);
   const container=document.createElement('div');container.className='ranking';
   const head=document.createElement('div');head.className='rank-head';
-  head.innerHTML=`<span>Language</span><span>${isCount?'Share':'n'}</span><svg></svg><span>${isCount?'Count':'Median'}</span>`;
+  head.innerHTML=`<span><span class="row-number" title="Row number">#</span>Language</span><span>${isCount?'Share':'n'}</span><svg></svg><span>${isCount?'Count':'Median'}</span>`;
   container.append(head);wrap.append(container);
   const ticks=head.querySelector('svg');
   const width=Math.max(60,ticks.clientWidth),pos=v=>5+fraction(v)*(width-10);
@@ -2574,11 +2668,11 @@ function renderRanks(metric){
     if(box.x<edge||edge>-Infinity&&el!==last.el&&box.x+box.width+6>last.box.x)el.remove();
     else edge=box.x+box.width+6;
   }
-  for(const row of ranks){
+  for(const [index,row] of ranks.entries()){
     const {lang,n}=row,button=document.createElement('button');
     button.className='rank-row'+(lang==='Mech'?' highlight':'');
     button.dataset.inspect=lang;
-    button.innerHTML=`<span>${dot(lang)}<b>${esc(lang)}</b></span><span>${isCount?share(n,model.rows.length):n}</span>
+    button.innerHTML=`<span><span class="row-number">${index+1}</span>${dot(lang)}<b title="${esc(lang)}">${esc(lang)}</b></span><span>${isCount?share(n,model.rows.length):n}</span>
       <svg aria-hidden="true"></svg><span>${valueOf(metric,isCount?n:row.mid)}</span>`;
     const svg=button.querySelector('svg'),color=col(lang);
     const line=(x1,x2,y1,y2,stroke,sw=1)=>node('line',{x1,x2,y1,y2,stroke,'stroke-width':sw},svg);
@@ -2587,12 +2681,13 @@ function renderRanks(metric){
     for(const x of guides)line(x,x,0,height+1,'#2f3944');
     const guide=line(pos(base),pos(base),0,height+1,'#8ce4d1',1.55);
     guide.setAttribute('stroke-dasharray','4 4');
+    let label=isCount?lang+', '+plural(n,'submission')+', '+share(n,model.rows.length):
+      lang+', '+plural(n,mode==='day'?'measured day':'submission')+', median '+valueOf(metric,row.mid)+(metric==='loc'?' LOC':'');
     if(isCount){
       node('rect',{x:0,y:8,width:Math.max(2,pos(n)),height:16,rx:2,fill:color,opacity:.86},svg);
     } else if(strip){
       button.style.height=(height+1)+'px';
       svg.style.height=height+'px';
-      button.setAttribute('aria-label',lang+', '+plural(n,mode==='day'?'measured day':'submission')+', median '+valueOf(metric,row.mid)+(metric==='loc'?' LOC':''));
       const mid=pos(row.mid);
       strip.dots.forEach(({cx,cy},i)=>{
         const p=row.points[i];
@@ -2602,7 +2697,7 @@ function renderRanks(metric){
       });
       line(mid,mid,height/2-10,height/2+10,'#fff',1.35);
     } else if(row.dots){
-      button.setAttribute('aria-label',lang+', n = '+n+', median '+valueOf(metric,row.mid)+', observations '+row.dots.map(v=>valueOf(metric,v)).join(', '));
+      label+=', observations '+row.dots.map(v=>valueOf(metric,v)).join(', ');
       for(const {cx,cy,value} of dotPositions(row.dots,pos)){
         node('circle',{class:'observation',cx,cy,r:3.6,fill:color,stroke:'#0d1117','stroke-width':.7,'data-value':value},svg);
       }
@@ -2623,6 +2718,7 @@ function renderRanks(metric){
       }
     }
     if(!row.dots&&!strip)svg.append(guide);
+    button.setAttribute('aria-label','Row '+(index+1)+', '+label);
     container.append(button);
   }
 }
@@ -2659,7 +2755,9 @@ function renderPie(){
     const path=node('path',{fill:col(lang),'stroke-width':Math.min(1.7,(end-start)*32)},group);
     const button=document.createElement('button');button.className='slice-row'+(remaining?' other':'');
     button.dataset.inspect=lang;
-    button.innerHTML=`<span>${dot(lang)}<b>${esc(desc)}${remaining?' →':''}</b></span><span>${num(n)}</span><em>${shareText}</em>`;
+    // The breakout continues the list. The combined Other slice has no position of its own.
+    const position=remaining?'':(state.other?counts.length-slices.length:0)+index+1;
+    button.innerHTML=`<span><span class="row-number">${position}</span>${dot(lang)}<b title="${esc(desc)}">${esc(desc)}${remaining?' →':''}</b></span><span>${num(n)}</span><em>${shareText}</em>`;
     list.append(button);
     const wedge={lang,start,end,mid,path,side:Math.cos(mid)<0?-1:1};
     start=end;
@@ -2813,7 +2911,8 @@ function rankingCard(container,metric,stats,extent){
   container.append(card);
   const head=document.createElement('div');head.className='ranking-heading';
   const label=state.rankingReference||'Language median';
-  head.innerHTML=`<h3>${esc(metric.title)}</h3><span>${stats.reference===null?'—':`${esc(label)} ${ratio(stats.reference)} ${esc(metric.baseline)} · ${plural(stats.n,'language')}`}</span>`;
+  const units=stats.rows.some(r=>baseLanguage(r.lang)!==r.lang)?'language runtime':'language';
+  head.innerHTML=`<h3>${esc(metric.title)}</h3><span>${stats.reference===null?'—':`${esc(label)} ${ratio(stats.reference)} ${esc(metric.baseline)} · ${plural(stats.n,units)}`}</span>`;
   card.append(head);
   if(!stats.rows.length){
     const empty=document.createElement('p');empty.className='quiet';empty.textContent=stats.n?'The selected reference language has no measurement in this dimension.':'No eligible measurements for this dimension.';card.append(empty);return;
@@ -2965,7 +3064,8 @@ function renderOverviewChart(){
   const wrap=$('overview-chart');wrap.replaceChildren();
   const field=overviewPlotRows(),points=field.filter(overviewHasRuntime);
   const x=$('overview-x').value,y=$('overview-y').value,percentile=$('overview-scale').value==='percentile';
-  $('overview-caption').textContent=plural(points.length,'plotted submission')+' · '+plural(overviewRows.length-points.length,'missing axis measurement')+
+  const missing=overviewRows.length-points.length;
+  $('overview-caption').textContent=plural(points.length,'plotted submission')+(missing?' · '+plural(missing,'missing axis measurement'):'')+
     (percentile?' · Percentiles among all eligible submissions with both measurements.':' · Ratios to each day’s minimum.');
   if(!points.length){wrap.textContent='No submissions have both selected measurements.';return;}
   const tx=percentile?percentileRank(field.map(r=>r.x)):Math.log2,ty=percentile?percentileRank(field.map(r=>r.y)):Math.log2;
@@ -3002,8 +3102,9 @@ function renderOverviewTable(){
   const rows=overviewMatches();
   submissionHead('overview-head',overviewColumns,overviewSort);
   $('overview-table-heading').textContent=plural(rows.length,'submission');
-  $('overview-table').innerHTML=rows.map(r=>`<tr class="${r.key===overviewSelected?'selected-submission':''}">
-    <td>${r.day}</td><td><button class="link" data-overview-entry="${esc(r.key)}">${esc(r.author)}</button></td>
+  $('overview-table').innerHTML=rows.map((r,i)=>`<tr class="${r.key===overviewSelected?'selected-submission':''}">
+    <td class="row-number">${num(i+1)}</td>
+    <td>${r.day}</td><td><button class="link" data-overview-entry="${esc(r.key)}" title="Submission details for ${esc(r.author)}">${esc(r.author)}</button>${entryFlag(r)}</td>
     ${submissionLinks(r)}<td>${overviewMeasure(r.loc,r.length,num)}</td><td>${overviewMeasure(r.ms,r.speed,time)}</td>
     <td>${overviewMeasure(r.residentMs,r.residentRatio,time)}</td><td>${overviewMeasure(r.rss,r.memory,memory)}</td>
     <td>${overviewMeasure(r.compileMs,r.compile,buildTime)}</td><td>${overviewMeasure(r.bytes,r.binary,fileSize)}</td>
@@ -3018,8 +3119,8 @@ function inspectOverviewEntry(key){
       ['Resident execution',time(r.residentMs)+' · '+ratio(r.residentRatio)],['Resident samples',r.residentRuns??'—'],
       ['Peak RSS',memory(r.rss)+' · '+ratio(r.memory)],['Compile time',buildTime(r.compileMs)+' · '+ratio(r.compile)],
       ['Binary size',fileSize(r.bytes)+' · '+ratio(r.binary)],['Exact bytes',r.bytes?num(r.bytes):'—'],['Build / fastest',ratio(r.compile)],['Build target',r.compileTarget??'—']
-    ])+`<p>${esc(r.scope)}${r.golf?' · Golfed':''}</p>`+
-    (r.notes?.length?'<p>'+esc(r.notes.join(' · '))+'</p>':'')+
+    ])+`<p>${esc(submissionStatus(r))}</p>`+
+    submissionNotes(r)+
     (r.runNote?'<p>'+esc(r.runNote)+'</p>':'')+
     (r.replay?.executable?'<code class="build-hash">Executable SHA-256 '+esc(r.replay.executable)+'</code>':r.runtimeIdentity?'<code class="build-hash">Observation identity '+esc(r.runtimeIdentity)+'</code>':''));
 }
@@ -3077,7 +3178,7 @@ function showInfo(el){
     const g=scatterState?.strategyGroups.get(strategy)?.summary;
     if(!g)return;
     highlight(null,g.id);
-    const info=axisRatios(g),note=plural(g.members.length,'language')+' · '+plural(g.submissions,'submission')+' · median of language medians';
+    const info=axisRatios(g),note=plural(g.members.length,'language runtime')+' · '+plural(g.submissions,'submission')+' · median of runtime medians';
     $('readout').textContent=g.label+' · '+info+' · '+note;
     $('readout').classList.add('active');
     $('tooltip').innerHTML=`<b><i class="dotkey" style="background:${g.color}"></i>${esc(g.label)} · Median</b><div>${esc(info)}</div><small>${esc(note)}</small>`;
@@ -3172,7 +3273,7 @@ function infoStats(pairs){
 function item(r){
   const result=state.view==='compile'?buildTime(r.compileMs)+' · '+ratio(r.compile):
     state.view==='binary'?fileSize(r.bytes)+' · '+ratio(r.binary):r.ms?time(r.ms)+' · '+ratio(r.speed):'View entry';
-  return `<button class="item" data-key="${esc(r.key)}"><span>${colorName(r.lang)} · ${esc(r.author)}<small>Day ${r.day} · ${r.ms?lines(r.loc):esc(r.scope)}${r.golf?' · Golfed':''}</small></span><span>${result} ›</span></button>`;
+  return `<button class="item" data-key="${esc(r.key)}"><span>${colorName(r.lang)} · ${esc(r.author)}<small>Day ${r.day} · ${r.ms?lines(r.loc)+(r.golf?' · Golfed':''):esc(submissionStatus(r))}</small></span><span>${result} ›</span></button>`;
 }
 function inspectGolf(){
   const items=model.flagged.map(r=>`<a class="item" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">
@@ -3194,15 +3295,15 @@ function inspectRow(r,fromPlot){
   let html=`<div class="row"><span>${colorName(r.lang)} · ${esc(r.author)}</span>
     <span>${link(r.url,'Reddit post')} &nbsp; ${link(r.source,'Source')}</span></div>`;
   html+=languageClassification(r.runtime?runtimeAlias({...r,lang:baseLanguage(r.lang)}):r.lang);
-  if(r.notes?.length)html+='<p class="case-note">'+esc(r.notes.join(' · '))+'</p>';
+  html+=submissionNotes(r);
   if(r.replay)html+='<p>'+(model.current?releaseLabel():'Dec 15 replay')+' · Same executable in both windows</p><code class="build-hash">SHA-256 '+esc(r.replay.executable)+'</code>';
-  else if(r.ms&&model.retimed)html+='<p class="case-note">Fresh survey · strict puzzle and alternate-input checks.</p><code class="build-hash">Observation identity '+esc(r.runtimeIdentity)+'</code>';
+  else if(r.ms&&model.retimed)html+='<code class="build-hash">Observation identity '+esc(r.runtimeIdentity)+'</code>';
   else if(r.ms)html+='<p class="case-note">Historical survey · Build identities can differ across measurements.</p>';
   if(r.golf) html+=`<p><b>Golfed</b> · ${esc(r.golf)}</p>`;
   html+=r.ms?infoStats([[model.timing.title,time(r.ms)],['Time / fastest',ratio(r.speed)],['Source lines',r.loc??'—'],
     ['LOC / shortest',ratio(r.length)],['Peak RSS',memory(r.rss)],['RSS / smallest',ratio(r.memory)]])+
     `<p>${r.file?`<b>${esc(r.file)}</b> · `:''}${r.replay||model.retimed?'Exact output checked':'Historical'} · ${plural(r.runs,'timing sample')}${r.peaks?' · '+plural(r.peaks,'memory sample'):''}. Ratios use Day ${r.day} baselines${model.golf==='only'?' for golfed solutions only':model.golf==='exclude'?' excluding golfed solutions':''}.</p>`
-    :`<p>${esc(r.scope)} · ${model.retimed?'Fresh speed unavailable':'No measurement'}.</p>`;
+    :`<p>${model.retimed?'No timing recorded for this submission':esc(r.scope)+' · No measurement'}.</p>`;
   if(r.runNote) html+='<p><b>Run details</b> · '+esc(r.runNote)+'</p>';
   if(r.compileMs){
     html+='<h3>Compile time</h3>'+infoStats([['Build time',buildTime(r.compileMs)],['Output',esc(r.compileTarget)],['Build / fastest',ratio(r.compile)]])+
@@ -3225,6 +3326,7 @@ function inspectRow(r,fromPlot){
       if(model.current)html+=orderTable(selectedSplits().filter(p=>p.day===r.day&&(r.lang==='Mech'||p.peer===r.key)));
       if(r.replay[model.window].paired)html+=pairDetails(r.replay[model.window].paired);
     }else if(raw.windows?.resident?.transport==='file')html+='<p>Resident input uses a seekable file. The program acknowledges the first byte, then timing covers writing and publishing the remaining input through receipt of all answers.</p>';
+    else if(raw.windows?.resident&&model.retimed)html+='<p>Resident timing starts after the first input byte confirms readiness and ends when the answer arrives. The survey checks complete answers on the puzzle input and a second input.</p>';
     else if(raw.windows?.resident)html+='<p>After the first byte confirms the program is ready, we time delivery of the remaining input until a reader detects the expected patterns. The historical reader could accept wrong answers. We add the intervals for parts that run separately.</p>';
   }
   if(r.comparison){
@@ -3245,7 +3347,7 @@ function inspectRow(r,fromPlot){
 function inspectStrategy(id){
   const g=scatterState?.strategyGroups.get(id)?.summary??executionStrategySummaries(model.summaries).find(s=>s.id===id);if(!g)return;
   const members=g.members.slice().sort((a,b)=>a.lang.localeCompare(b.lang));
-  dialog(g.label,infoStats([[model.x.title,ratio(g.x)],[model.y.title,ratio(g.y)],['Languages',members.length],['Submissions',g.submissions]])+
+  dialog(g.label,infoStats([[model.x.title,ratio(g.x)],[model.y.title,ratio(g.y)],['Language runtimes',members.length],['Submissions',g.submissions]])+
     '<p>Each represented language runtime contributes one median. The covariance ellipses show the spread of these medians.</p><h3>Language runtimes</h3>'+
     members.map(e=>`<button class="item" data-language-overview="${esc(e.lang)}"><span>${colorName(e.lang)}</span><span>${esc(axisRatios(e))} ›</span></button>`).join(''));
 }
@@ -3258,7 +3360,7 @@ function inspectLanguage(lang,fromPlot){
     <button class="bordered" data-only="${esc(lang)}">Show only ${esc(lang)}</button></div>`;
   html+=languageClassification(lang);
   if(s.speed){
-    html+=model.retimed?'<p class="case-note">Fresh verified survey · field incomplete · raw medians.</p>':model.current?'<p>'+releaseLabel()+' · '+(lang==='Mech'?'Short sources · Standard compiler':'Retained executables')+' · Both orders combined</p>':
+    html+=model.retimed?'<p>Final survey · Raw medians for timed submissions</p>':model.current?'<p>'+releaseLabel()+' · '+(lang==='Mech'?'Short sources · Standard compiler':'Retained executables')+' · Both orders combined</p>':
       model.paired?'<p>Dec 15 replay · '+(lang==='Mech'?'Restricted compiler':'Retained executable')+' · Same binary across both windows</p>':
       '<p class="case-note">Historical survey · '+(lang==='Mech'?'Tuned compiler campaign · ':'')+
       (model.series==='adjusted'?'Batch-adjusted launch ratios':'Raw medians')+' · Historical output checks had known gaps.</p>';
@@ -3283,20 +3385,44 @@ function inspectLanguage(lang,fromPlot){
   html+='<h3>Submissions</h3>'+rows.slice().sort((a,b)=>a.day-b.day||a.author.localeCompare(b.author)).map(item).join('');
   dialog(lang,html);
 }
+function surveyMethod(){
+  const timed=surveyPairs.length,total=surveyRoster.length;
+  return `<h3>Final survey · Apple M1 · December 22, 2026</h3>
+    <p>Across all 12 days, <strong>${num(timed)} of ${num(total)}</strong> eligible submissions have both launch and resident timings (${share(timed,total)}). They span ${plural(countLanguages(surveyPairs),'language')}. We count each language once even when the chart shows several runtimes.</p>
+    <p>Each timed program passed answer checks on the puzzle input and a second input. Ratios use each day’s fastest measured median for the selected timing window. Close results can change with run order or measurement batch.</p>
+    <p>Memory is peak RSS during launch. Source length can be available even when a program could not be run. Some build measurements come from a separate build of the same submission. Select an author to see build and adaptation notes.</p>`;
+}
+function showSurvey(){
+  const days=group(surveyRoster,'day');
+  const pairs=group(surveyPairs,'day');
+  const byDay=DAYS.map(day=>{
+    const rows=days.get(day)??[],timed=pairs.get(day)?.length??0;
+    return `<tr><th scope="row">${day}</th><td>${rows.length}</td><td>${timed}</td><td>${rows.length-timed}</td><td>${share(timed,rows.length)}</td></tr>`;
+  }).join('');
+  const repo='https://github.com/mech-lang/advent-of-code';
+  const path='7872be0f7ef29d8b5e5fee9097925937b5feb489/benchmarks/post-advent/retiming/survey-v1';
+  dialog('Survey coverage',surveyMethod()+
+    `<h3>${plural(surveyRoster.length-surveyPairs.length,'untimed submission')}</h3>
+    <p>We set aside Excel, Batchfile, Nix, Blender Geometry Nodes and IBM RPG IV. The remaining entries lacked accessible source code or a working runtime. Missing times stay out of speed comparisons.</p>
+    <table class="survey-days"><thead><tr><th>Day</th><th>Eligible</th><th>Timed</th><th>Untimed</th><th>Coverage</th></tr></thead><tbody>${byDay}</tbody></table>
+    <p><a href="${repo}/tree/${path}/recheck-710" target="_blank" rel="noopener noreferrer">Measurements and checks ↗</a> · <a href="${repo}/blob/${path}/outstanding.csv" target="_blank" rel="noopener noreferrer">Untimed submissions ↗</a></p>`);
+}
 function methodology(){
   dialog('How to read these charts',`<h3>What counts</h3>
     <p>Every entry links to a solution shared in a daily megathread or a standalone post on r/adventofcode. A post sharing a whole season can cover several days. A repository link for one day counts only for that day.</p>
-    <p>One record per author, day and language. The full index has ${num(entries.length)} records. The eligible group excludes known single-part and incomplete entries. Day 12 has one numerical answer. The historical survey contains ${num(entries.filter(r=>r.ms).length)} timed submissions, including runnable adaptations. Legacy output matching allowed extra text, incorrect signs and reversed order. Historical samples lack a complete executable binding. The charts describe particular implementations on the inputs used to develop them.</p>
+    <p>We count one submission per author, day and language. We exclude incomplete and single-part submissions on days with two parts. Day 12 has one numerical answer. The charts describe these implementations on the inputs used to develop them.</p>
+    ${surveyRoster.length?surveyMethod():''}
+    <h3>Historical survey</h3><p>The historical index has ${num(entries.length)} records, including ${num(entries.filter(r=>r.ms).length)} timed submissions. Some programs needed adaptations. Legacy output matching allowed extra text, incorrect signs and reversed order. Historical samples lack a complete executable binding.</p>
     <h3>Apple M1 · December 19, 2026</h3>
     ${releaseMethod()}
     <h3>Archived paired replay · December 15, 2026</h3>
     <p>We selected the top two historical results per day by raw launch, adjusted launch and resident median. Their union has 34 submissions. We excluded the Day 1 C finalist from the plot. It passed the puzzle input and failed the original example. Its historical run used a three-digit example. Compare builds retains the failed control. Each replay uses the same pinned native image across both windows on an Apple M1. We compare the restricted Mech profile to retained native peers. We do not have complete historical build recipes for those peers. The Day 4 Odin executable was first pinned in this replay.</p>
     <p>The Mech compiler disables the audited algorithm substitutions, including fused histogram ranking, geometric square counting, periodicity search, graph shortcuts, equality joins and route reuse. Ordinary library operations and general compiler optimizations remain. This is a conservative comparison on known puzzles.</p>
     <p>Each window has 40 rounds after two warmups. Random permutations and their reversals balance order. The collector checks the running path, input, image, complete ordered answers, exit status and stderr. The launch clock includes process checks and exit. Resident timing begins after one readiness byte and ends on the final stdout read. The axes show ratios of raw medians. Compare builds shows uncertainty for paired ratios.</p>
-    <h3>Survey timing windows</h3>
+    <h3>Timing windows</h3>
     <p><b>Launch to exit</b> includes starting the program, reading and parsing the puzzle, computing, printing and exiting. Separate processes for the parts count together.</p>
-    <p><b>Resident execution</b> uses the same timer on all 12 days. Each trial starts a fresh process. Once it consumes the first input byte, a dedicated reader gets ready to receive the answers. The timer starts when we release the remaining input and stops at the read containing the last required answer. This includes data transfer and scheduling. A substring check was used in this survey. For separately run parts, we sum their intervals within each trial before taking the median.</p>
-    <p>Sabre needs a seekable file for memory mapping. Its adapter acknowledges the first byte, and the timed interval includes publishing the remaining input. Other programs receive input through a pipe. The CSV identifies the input method and timer. Earlier releases used polling, which could add substantial overhead to short runs.</p>
+    <p><b>Resident execution</b> starts after the program signals readiness. The timer covers input delivery, processing and the read that completes the answers. This includes data transfer and scheduling. Where parts run separately we sum their intervals within each trial before taking the median.</p>
+    <p>The final survey checks complete ordered results. The historical survey used substring matching, which could accept incorrect answers. The CSV identifies the timer and whether the program reads from a pipe or a seekable file.</p>
     <p>Only directly measured submissions enter a timing view. No startup time is subtracted. A 1× result is relative to the available sample on that day, which can be a single entry. Missing timings never count as zero. Memory is the original whole-process peak in every view.</p>
     <h3>Compile time</h3><p>Wall time for a fresh build of the selected program, including required linking and packaging. The clock covers compiler commands, excluding source staging, downloads, execution and answer checks. Separate part builds are summed. Preinstalled libraries and toolchain caches may be reused. Mech includes Cranelift compilation, retained project export and linking a prebuilt host. Export runs alongside linking, which also strips symbols. The host ships with the compiler. JVM and .NET builds emit managed code. The RISC-V build produces an ELF file that runs under an emulator. Standard builds include native, JVM, .NET, RISC-V and JavaScript output. TypeScript timing measures Node type stripping, without type checking. Choose All targets or an individual runtime to include optional bytecode compilation. These builds are measured separately from launching a script. Optional targets include Clojure JVM classes, PHP OPcache files and signed Node single executables with a V8 code cache. Julia package builds precompile the entry point and use strict module loading. Size includes the Julia module cache and shared library. These are separate builds of the submitted scripts. Uiua compiles to text assembly. JavaScript and Uiua text outputs have no binary size. Runtime JIT work is excluded. Compiled files can come from a separate answer-checked build of the same submission. The detail view identifies these files. Each entry has one answer-checked sample. Box plots and Scatter divide by the fastest measured build for each day.</p>
     <h3>Binary size</h3><p>Native executables are selected by default. Choose a target to see the sizes of JVM JAR, CAR or class files, .NET entry assemblies, RISC-V ELF files or runtime-specific compiled files. Node executables include the runtime. PHP bytecode and Clojure classes require a separate runtime. All targets pools these formats, whose runtime dependencies and packaging differ. Separate executables for each part are added together. Repeated calls to the same file count once. Rebuilt programs were checked against the puzzle answers. Files retain their build settings, including any embedded input, symbols or statically linked runtime. Shared libraries, separate debug files, text scripts and interpreters are excluded. JavaScript output has no binary size. Build and size ratios use the daily minimum for the selected output group. Missing measurements are omitted. Box plots and Scatter divide by the smallest measured total for each day.</p>
@@ -3312,8 +3438,8 @@ function methodology(){
     <h3>Distributions</h3><p>Choose Data points to see all observations, including outliers. Each dot represents a daily median or an individual submission, depending on Values. Nearby dots stack vertically to keep their horizontal values exact. The white tick marks the language median. The dashed reference counts each language once.</p>
     <p>Box plots start at five observations. Smaller groups show individual dots. Boxes show the middle half using inclusive quartiles before log scaling. Whiskers reach the most extreme observations within 1.5 interquartile ranges of the box.</p>
     <h3>Filters and counts</h3><p>The minimum uses the observations in the current chart. Daily medians count distinct days with measurements. All submissions counts each matching result. Scatter requires both axis values. The language list uses the same counts. All 12 days requires an entry on every day in that group before filtering by day. Click a day to toggle it or Shift-click to isolate it. Click a language count to inspect its entries. CSV exports include all pages matching the table search.</p>
-    <p>The histogram and pie share a population selector. Select Other to see its component languages. Percentages inside Other use its own total.</p>
-    <small>Adapted from <a target="_blank" rel="noopener" href="https://github.com/mech-lang/benchmarks/tree/main/site/src">Mech Benchmark Explorer</a>. Apache License 2.0. This file contains public metadata and no solution code.</small>`);
+    <p>Row numbers follow the current sort and filters. Equal values can have different row numbers. The histogram and pie use the same counts. Select Other to continue the numbered list. Percentages inside Other use its own total.</p>
+    <small>Explorer ${esc($('build-id').textContent)} · Adapted from <a target="_blank" rel="noopener" href="https://github.com/mech-lang/benchmarks/tree/main/site/src">Mech Benchmark Explorer</a>. Apache License 2.0. This file contains public metadata and no solution code.</small>`);
 }
 const pageSize=40;
 const fields={day:'Day',lang:'Language',author:'Author',url:'Post',source:'Code',loc:'LOC',length:'LOC ×',ms:'Time',speed:'Time ×',rss:'Peak RSS',memory:'RSS ×',bytes:'Binary size',binary:'Binary ×',compileMs:'Build',compile:'Build ×',scope:'Status'};
@@ -3328,10 +3454,30 @@ function sortSubmissions(rows,{order,asc}){
     return (asc?delta:-delta)||a.day-b.day||a.author.localeCompare(b.author)||a.key.localeCompare(b.key);
   });
 }
-function submissionStatus(r){return r.scope+(r.golf?' · Golfed':'')}
+function submissionStatus(r){
+  const status=r.scope==='retimed'?'Timed':!r.ms&&r.eligible?'Untimed':r.scope;
+  return status+(r.golf?' · Golfed':'');
+}
+function submissionNotes(r){
+  if(!r.notes?.length)return '';
+  const notes=r.notes.map(note=>note==='Fresh survey · validated puzzle and alternate input'
+    ?'Final survey · Answers checked on the puzzle input and a second input':note);
+  return '<ul class="submission-notes">'+notes.map(note=>'<li>'+esc(note)+'</li>').join('')+'</ul>';
+}
+// Surface substantive changes in the table. The author opens the full review notes.
+function entryFlag(r){
+  const notes=r.notes??[];
+  const flags=[];
+  if(notes.some(n=>/failed the original example|example override/i.test(n)))flags.push('Example exception');
+  if(notes.some(n=>/logic repair/i.test(n)))flags.push('Logic repair');
+  if(notes.some(n=>/performance (adaptation|and memory repair)/i.test(n)))flags.push('Adapted');
+  if(notes.some(n=>/^Completed omitted code/.test(n)))flags.push('Completed');
+  if(r.runs===1)flags.push('Single run');
+  return flags.length?`<small class="case-note">${flags.join(' · ')}</small>`:'';
+}
 function submissionHead(id,columns,{order,asc}){
   const head=$(id);
-  if(!head.rows.length)head.innerHTML='<tr>'+Object.keys(columns).map(key=>
+  if(!head.rows.length)head.innerHTML='<tr><th class="row-number" scope="col" aria-label="Row number" title="Row number">#</th>'+Object.keys(columns).map(key=>
     `<th scope="col"><button type="button" data-order="${key}"></button></th>`).join('')+'</tr>';
   for(const button of head.querySelectorAll('button')){
     const key=button.dataset.order,active=key===order,cell=button.parentElement;
@@ -3363,9 +3509,10 @@ function renderTable(){
   $('index-title').textContent=plural(count,'submission');
   fields.ms=model.timing.title;
   submissionHead('table-head',fields,state);
-  $('table-body').innerHTML=records.slice(start,start+pageSize).map(r=>`<tr>
+  $('table-body').innerHTML=records.slice(start,start+pageSize).map((r,i)=>`<tr>
+    <td class="row-number">${num(start+i+1)}</td>
     <td>${r.day}</td><td><button data-language-overview="${esc(r.lang)}">${colorName(r.lang)}</button></td>
-    <td><button class="link" data-key="${esc(r.key)}">${esc(r.author)}</button>${r.notes?.length?'<small class="case-note"> · '+esc(r.notes.join(' · '))+'</small>':''}</td>
+    <td><button class="link" data-key="${esc(r.key)}" title="Submission details for ${esc(r.author)}">${esc(r.author)}</button>${entryFlag(r)}</td>
     ${submissionLinks(r)}<td>${r.loc??'—'}</td><td>${ratio(r.length)}</td><td>${time(r.ms)}</td><td>${ratio(r.speed)}</td>
     <td>${memory(r.rss)}</td><td>${ratio(r.memory)}</td>
     <td title="${r.bytes?num(r.bytes)+' bytes':''}">${fileSize(r.bytes)}</td><td>${ratio(r.binary)}</td>
@@ -3470,7 +3617,7 @@ $('golf-count').onclick=inspectGolf;
 $('scope').onchange=()=>render();
 $('series').onchange=()=>{preferredSeries=$('series').value;render()};
 $('dataset-input').onchange=()=>render();
-$('evidence').onclick=()=>model.current?showRelease():showEvidence();
+$('evidence').onclick=()=>model.retimed?showSurvey():model.current?showRelease():showEvidence();
 $('comparison').onchange=$('compile-target').onchange=$('timing').onchange=()=>render();
 function setAxes(x,y){
   scatterViewport=null;$('axis-x').value=x;$('axis-y').value=y;
@@ -3526,6 +3673,15 @@ $('inspector').addEventListener('click',e=>{
 });
 $('reset').onclick=reset;
 $('filters-toggle').onclick=e=>e.currentTarget.setAttribute('aria-expanded',document.body.classList.toggle('open'));
+const narrowChart=matchMedia('(max-width: 900px)');
+function showChartSettings(on){
+  $('settings-toggle').setAttribute('aria-expanded',String(on));
+  document.body.classList.toggle('settings-collapsed',!on);
+  clearHover();
+}
+$('settings-toggle').onclick=()=>showChartSettings($('settings-toggle').getAttribute('aria-expanded')!=='true');
+narrowChart.addEventListener('change',()=>showChartSettings(!narrowChart.matches));
+showChartSettings(!narrowChart.matches);
 function setFullscreen(on){
   document.body.classList.toggle('expanded',on);
   document.body.classList.remove('expanded-controls');

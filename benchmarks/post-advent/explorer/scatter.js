@@ -314,8 +314,10 @@ function renderScatter(previous){
   const svg=node('svg',{id:'chart',class:'scatter-chart',viewBox:`0 0 ${width} ${height}`,'aria-label':ax.title+' and '+ay.title+(percentile?' on percentile axes':' on logarithmic base-2 axes')},wrap);
   const defs=node('defs',{},svg),clip=node('clipPath',{id:'plot-clip'},defs);
   node('rect',{x:margins.left,y:margins.top,width:w,height:h},clip);
-  $('plot-title').textContent=ax.title+' vs. '+ay.title.toLowerCase();
-  $('subtitle').textContent=(model.speed?model.timing.description+' ':'')+'1× is the day’s '+ax.base+' or '+ay.base+'.'+(percentile?' Percentiles rank visible submissions.':'');
+  const title=axis=>axis.title==='Launch to exit'?'Launch time':axis.title;
+  $('plot-title').textContent=title(ax)+' vs. '+title(ay).toLowerCase();
+  $('subtitle').textContent=percentile?'Each axis ranks the visible submissions by percentile.':'Each day’s '+ax.base+' and '+ay.base+' set the 1× baselines.';
+  $('density-weight').parentElement.hidden=!layers.density.visible;
   const densityOnly=layers.density.visible&&!layers.samples.visible&&!layers.medians.visible;
   $('density-legend').classList.toggle('density-only',densityOnly);
   hint('Pinch to zoom · Drag or scroll to pan'+(densityOnly?'':' · Select a point to explore its language.'));

@@ -11,7 +11,7 @@
 </head>
 <body>
 <header>
-  <div class="brand">MECH <span>/</span> <b>Benchmarks</b><small id="build-id" title="Explorer build">v@@REVISION@@</small></div>
+  <div class="brand">MECH <span>/</span> <b>Benchmarks</b><small id="build-id" hidden>v@@REVISION@@</small></div>
   <nav><button id="help">Method</button><button id="export" class="bordered"><svg viewBox="0 0 20 20"><path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/></svg>Export CSV</button></nav>
 </header>
 <main>
@@ -56,9 +56,21 @@
     </aside>
     <article>
       <section class="chart-card">
-        <div class="title"><div><h2 id="plot-title"></h2><div id="subtitle"></div><small id="standalone-summary" hidden></small></div><div class="chart-actions"><a id="chart-open-explorer" class="link standalone-open" target="_blank" rel="noopener noreferrer" hidden>Open explorer ↗</a><button id="share-chart" class="bordered" title="Link or embed this chart"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 12l4-4m-6 5-2 2a3 3 0 0 1-4-4l4-4a3 3 0 0 1 4 0m6-1 2-2a3 3 0 0 1 4 4l-4 4a3 3 0 0 1-4 0" transform="translate(1 1) scale(.9)"/></svg>Share</button><button id="fullscreen-controls" type="button" class="bordered" aria-controls="chart-settings" aria-expanded="false" hidden>Controls</button><button id="enlarge" class="bordered" title="Fullscreen chart" aria-label="Fullscreen chart" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 8V2h6m4 0h6v6m0 4v6h-6m-4 0H2v-6"/></svg><span id="fullscreen-label" hidden>Exit fullscreen</span></button></div></div>
+        <div class="title">
+          <h2 id="plot-title"></h2>
+          <div class="chart-actions">
+            <a id="chart-open-explorer" class="link standalone-open" target="_blank" rel="noopener noreferrer" hidden>Open explorer ↗</a>
+            <button id="settings-toggle" type="button" class="bordered" aria-controls="chart-settings" aria-expanded="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 6h3m4 0h9M2 14h9m4 0h3"/><circle cx="7" cy="6" r="2"/><circle cx="13" cy="14" r="2"/></svg>Controls</button>
+            <button id="share-chart" class="bordered" title="Link or embed this chart"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 12l4-4m-6 5-2 2a3 3 0 0 1-4-4l4-4a3 3 0 0 1 4 0m6-1 2-2a3 3 0 0 1 4 4l-4 4a3 3 0 0 1-4 0" transform="translate(1 1) scale(.9)"/></svg>Share</button>
+            <button id="fullscreen-controls" type="button" class="bordered" aria-controls="chart-settings" aria-expanded="false" hidden>Controls</button>
+            <button id="enlarge" class="bordered" title="Fullscreen chart" aria-label="Fullscreen chart" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 8V2h6m4 0h6v6m0 4v6h-6m-4 0H2v-6"/></svg><span id="fullscreen-label" hidden>Exit fullscreen</span></button>
+          </div>
+          <div id="subtitle"></div>
+          <small id="standalone-summary" hidden></small>
+        </div>
         <div id="study-note">
           <span id="study-caption" aria-live="polite"></span>
+          <small id="coverage" aria-live="polite"></small>
           <button type="button" id="evidence" class="link">Compare builds</button>
         </div>
         <div id="chart-settings">
@@ -70,11 +82,11 @@
             </div>
             <label id="target-tool">Build output<select id="compile-target"><option value="default" selected>Standard builds</option><option value="all">All targets</option></select></label>
             <label id="series-tool">Dataset<select id="series">
-              <option value="retiming" selected>Survey · fresh retiming</option>
+              <option value="retiming" selected>Final survey</option>
               <option value="release">M1 · Dec 19</option>
               <option value="paired">Replay · Dec 15</option>
-              <option value="raw">Survey · raw</option>
-              <option value="adjusted">Survey · adjusted</option>
+              <option value="raw">Historical · raw</option>
+              <option value="adjusted">Historical · adjusted</option>
             </select></label>
             <label id="input-tool">Input<select id="dataset-input">
               <option value="original" selected>Original</option>
@@ -84,7 +96,6 @@
             </select></label>
             <label id="comparison-tool">Comparison<select id="comparison"><option value="all" selected>All submissions</option><option value="fastest">Fastest per language/day</option></select></label>
             <label id="timing-tool">Timing<select id="timing"><option value="launch" selected>Launch to exit</option><option value="resident">Resident execution</option></select></label>
-            <small id="coverage" aria-live="polite"></small>
           </div>
           <div class="toolbar color-tools">
             <label>Color by<select id="color-mode"><option value="language" selected>Language</option><option value="execution">Execution strategy</option></select></label>
@@ -106,8 +117,10 @@
               <option value="submission">Equal submissions</option>
             </select></label>
             <label>Ellipses<select id="sigma"><option value="both">1σ + 2σ</option><option value="1">1σ</option><option value="2">2σ</option><option value="off">Off</option></select></label>
-            <label><input id="labels" type="checkbox" checked>Labels</label>
-            <label><input id="show-global" type="checkbox">Global median &amp; SD</label>
+            <div class="chart-checks">
+              <label><input id="labels" type="checkbox" checked>Labels</label>
+              <label><input id="show-global" type="checkbox">Global median &amp; SD</label>
+            </div>
             <div class="zoom-tools" role="group" aria-label="Scatter zoom">
               <button type="button" class="bordered" id="zoom-out" aria-label="Zoom out" title="Zoom out">−</button>
               <button type="button" class="bordered" id="zoom-in" aria-label="Zoom in" title="Zoom in">+</button>

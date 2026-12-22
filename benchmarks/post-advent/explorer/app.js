@@ -27,6 +27,9 @@ const memory=n=>n?num(n/1048576)+' MiB':'—';
 const buildTime=n=>!n?'—':n<1000?num(n)+' ms':num(n/1000)+' s';
 const fileSize=n=>!n?'—':n<1048576?num(n/1024)+' KiB':memory(n);
 const plural=(n,s)=>num(n)+' '+s+(n===1?'':'s');
+const countLanguages=rows=>new Set(rows.map(r=>baseLanguage(r.lang))).size;
+const surveyRoster=retimeSurvey.filter(r=>r.eligible);
+const surveyPairs=surveyRoster.filter(r=>r.ms>0&&r.windows?.resident?.ms>0);
 const dot=lang=>`<i class="swatch" style="--c:${col(lang)}"></i>`;
 const colorName=lang=>dot(lang)+' '+esc(lang);
 const dayName=d=>'Day '+d;
@@ -258,11 +261,13 @@ function render(resetPage=true,resetCamera=true){
   const {rows,active,all}=model;
   $('golf-count').textContent=model.flagged.length;
   $('golf-count').disabled=!model.flagged.length;
-  const langCount=new Set(rows.map(r=>baseLanguage(r.lang))).size;
+  const langCount=countLanguages(rows);
   const represented=new Set(rows.map(r=>r.day)).size;
   $('summary').innerHTML=`<b>${num(rows.length)}</b> ${countView()||rankingView()?'submissions':'measurements'}<i>·</i><b>${langCount}</b> language${langCount===1?'':'s'}<i>·</i><b>${represented}</b> of ${DAYS.length} days`;
-  $('standalone-summary').textContent=$('summary').textContent+' · Days '+(state.days.size===12?'1–12':[...state.days].sort((a,b)=>a-b).join(', '));
-  $('filters-toggle').textContent=`Filters · ${state.days.size} days · ${langCount} languages`;
+  const selected=[...state.days].sort((a,b)=>a-b);
+  $('standalone-summary').textContent=$('summary').textContent.replaceAll('·',' · ')+
+    (selected.length&&selected.length!==DAYS.length?' · '+(selected.length===1?'Day ':'Days ')+selected.join(', '):'');
+  $('filters-toggle').textContent=`Filters · ${plural(state.days.size,'day')} · ${plural(langCount,'language')}`;
   for(const button of $('days').children)button.setAttribute('aria-pressed',state.days.has(+button.dataset.day));
   for(const button of $('tabs').children)button.setAttribute('aria-pressed',state.view===button.dataset.view);
   $('measure-tools').hidden=countView();
@@ -282,18 +287,23 @@ function render(resetPage=true,resetCamera=true){
   $('series').querySelector('[value="release"]').disabled=!model.canRelease;
   $('series').querySelector('[value="paired"]').disabled=!model.canPair;
   $('series').querySelector('[value="adjusted"]').disabled=!model.canAdjust;
-  $('evidence').textContent=model.current?'Compare timings':'Compare builds';
+  $('evidence').textContent=model.retimed?'Survey details':model.current?'Compare timings':'Compare builds';
   $('series').value=model.series;
-  $('study-note').classList.toggle('survey',!model.paired);
-  $('study-caption').innerHTML=model.retimed?'<strong>Fresh survey · in progress</strong> &nbsp; Strict answers on two inputs. Timing ratios use the currently measured field. Earlier independent compile and binary-size observations retain their provenance.':model.current?releaseCaption():model.paired
-    ? '<strong>Dec 15 replay · '+esc(replay.cpu)+'</strong> &nbsp; '+replay.rounds+' rounds per window. Restricted Mech compiler. 33 of 34 finalists passed both inputs. Select Survey for all historical measurements.'
+  const note=$('study-note');
+  note.classList.toggle('survey',!model.paired&&!model.retimed);
+  note.classList.toggle('final',model.retimed);
+  // Keep historical caveats ahead of those plots. The final survey has a compact footer.
+  const anchor=model.retimed?$('caption'):document.querySelector('.chart-card .title');
+  if(anchor.nextElementSibling!==note)anchor.after(note);
+  $('study-caption').innerHTML=model.retimed?'<strong>Final survey</strong> · Dec 22, 2026':model.current?releaseCaption():model.paired
+    ? '<strong>Dec 15 replay · '+esc(replay.cpu)+'</strong> &nbsp; '+replay.rounds+' rounds per window. Restricted Mech compiler. 33 of 34 finalists passed both inputs. Select Historical · raw for the original survey.'
     : '<strong>Historical survey</strong> &nbsp; Includes tuned Mech builds and unverified historical timings. '+
       (model.series==='adjusted'?'Ratios use batch controls. Times are raw.':model.speed&&!model.canPair?
         'The replay covers speed and LOC only. Build and runtime samples can come from different binaries.':
         'Rankings can change with the timing batch.');
-  $('coverage').hidden=rankingView()||(!model.retimed&&!model.builds&&model.window==='launch');
+  $('coverage').hidden=countView()||rankingView()||(!model.retimed&&!model.builds&&model.window==='launch');
   if(!$('coverage').hidden){
-    const langs=new Set(model.coverageRows.map(r=>r.lang)).size;
+    const langs=countLanguages(model.coverageRows);
     $('coverage').title='Measured for the selected days, metrics and target, before comparison, minimum and language filters';
     $('coverage').textContent=num(model.coverageRows.length)+' of '+num(model.total)+(model.retimed?' eligible submissions · ':' timed submissions · ')+plural(langs,'language');
   }

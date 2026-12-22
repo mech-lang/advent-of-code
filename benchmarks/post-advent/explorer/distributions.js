@@ -42,7 +42,7 @@ function renderRanks(metric){
   const fraction=v=>((log?Math.log2(v):v)+offset)/(extent+offset);
   const container=document.createElement('div');container.className='ranking';
   const head=document.createElement('div');head.className='rank-head';
-  head.innerHTML=`<span>Language</span><span>${isCount?'Share':'n'}</span><svg></svg><span>${isCount?'Count':'Median'}</span>`;
+  head.innerHTML=`<span><span class="row-number" title="Row number">#</span>Language</span><span>${isCount?'Share':'n'}</span><svg></svg><span>${isCount?'Count':'Median'}</span>`;
   container.append(head);wrap.append(container);
   const ticks=head.querySelector('svg');
   const width=Math.max(60,ticks.clientWidth),pos=v=>5+fraction(v)*(width-10);
@@ -64,11 +64,11 @@ function renderRanks(metric){
     if(box.x<edge||edge>-Infinity&&el!==last.el&&box.x+box.width+6>last.box.x)el.remove();
     else edge=box.x+box.width+6;
   }
-  for(const row of ranks){
+  for(const [index,row] of ranks.entries()){
     const {lang,n}=row,button=document.createElement('button');
     button.className='rank-row'+(lang==='Mech'?' highlight':'');
     button.dataset.inspect=lang;
-    button.innerHTML=`<span>${dot(lang)}<b>${esc(lang)}</b></span><span>${isCount?share(n,model.rows.length):n}</span>
+    button.innerHTML=`<span><span class="row-number">${index+1}</span>${dot(lang)}<b title="${esc(lang)}">${esc(lang)}</b></span><span>${isCount?share(n,model.rows.length):n}</span>
       <svg aria-hidden="true"></svg><span>${valueOf(metric,isCount?n:row.mid)}</span>`;
     const svg=button.querySelector('svg'),color=col(lang);
     const line=(x1,x2,y1,y2,stroke,sw=1)=>node('line',{x1,x2,y1,y2,stroke,'stroke-width':sw},svg);
@@ -77,12 +77,13 @@ function renderRanks(metric){
     for(const x of guides)line(x,x,0,height+1,'#2f3944');
     const guide=line(pos(base),pos(base),0,height+1,'#8ce4d1',1.55);
     guide.setAttribute('stroke-dasharray','4 4');
+    let label=isCount?lang+', '+plural(n,'submission')+', '+share(n,model.rows.length):
+      lang+', '+plural(n,mode==='day'?'measured day':'submission')+', median '+valueOf(metric,row.mid)+(metric==='loc'?' LOC':'');
     if(isCount){
       node('rect',{x:0,y:8,width:Math.max(2,pos(n)),height:16,rx:2,fill:color,opacity:.86},svg);
     } else if(strip){
       button.style.height=(height+1)+'px';
       svg.style.height=height+'px';
-      button.setAttribute('aria-label',lang+', '+plural(n,mode==='day'?'measured day':'submission')+', median '+valueOf(metric,row.mid)+(metric==='loc'?' LOC':''));
       const mid=pos(row.mid);
       strip.dots.forEach(({cx,cy},i)=>{
         const p=row.points[i];
@@ -92,7 +93,7 @@ function renderRanks(metric){
       });
       line(mid,mid,height/2-10,height/2+10,'#fff',1.35);
     } else if(row.dots){
-      button.setAttribute('aria-label',lang+', n = '+n+', median '+valueOf(metric,row.mid)+', observations '+row.dots.map(v=>valueOf(metric,v)).join(', '));
+      label+=', observations '+row.dots.map(v=>valueOf(metric,v)).join(', ');
       for(const {cx,cy,value} of dotPositions(row.dots,pos)){
         node('circle',{class:'observation',cx,cy,r:3.6,fill:color,stroke:'#0d1117','stroke-width':.7,'data-value':value},svg);
       }
@@ -113,6 +114,7 @@ function renderRanks(metric){
       }
     }
     if(!row.dots&&!strip)svg.append(guide);
+    button.setAttribute('aria-label','Row '+(index+1)+', '+label);
     container.append(button);
   }
 }
@@ -149,7 +151,9 @@ function renderPie(){
     const path=node('path',{fill:col(lang),'stroke-width':Math.min(1.7,(end-start)*32)},group);
     const button=document.createElement('button');button.className='slice-row'+(remaining?' other':'');
     button.dataset.inspect=lang;
-    button.innerHTML=`<span>${dot(lang)}<b>${esc(desc)}${remaining?' →':''}</b></span><span>${num(n)}</span><em>${shareText}</em>`;
+    // The breakout continues the list. The combined Other slice has no position of its own.
+    const position=remaining?'':(state.other?counts.length-slices.length:0)+index+1;
+    button.innerHTML=`<span><span class="row-number">${position}</span>${dot(lang)}<b title="${esc(desc)}">${esc(desc)}${remaining?' →':''}</b></span><span>${num(n)}</span><em>${shareText}</em>`;
     list.append(button);
     const wedge={lang,start,end,mid,path,side:Math.cos(mid)<0?-1:1};
     start=end;

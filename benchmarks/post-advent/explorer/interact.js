@@ -151,7 +151,7 @@ function inspectRow(r,fromPlot){
       r.comparison.builds.map(b=>`<tr><td>${esc(b.entry)}</td><td>${lines(b.loc)}</td><td>${time(b.ms)}</td><td>${memory(b.rss)}</td></tr>`).join('')+
       '</tbody></table></div>';
   }
-  html+=`<button class="bordered" data-inspect="${esc(r.lang)}">View ${esc(r.lang)} submissions</button>`;
+  html+=`<button class="bordered" data-language-overview="${esc(r.lang)}">View ${esc(r.lang)} submissions</button>`;
   if(fromPlot&&scatterState&&r.x){
     const {marks,X,Y}=scatterState;
     const near=marks.filter(m=>m.r!==r&&Math.hypot(X(r.x)-m.x,Y(r.y)-m.y)<=5.5);
@@ -217,6 +217,7 @@ function methodology(){
     <h3>Scatter and spread</h3><p>Choose any two distinct metrics. Picking the other axis’s metric swaps them. On each log₂ axis, doubling the ratio moves one tick at full scale. Lower and further left is better. Each language marker is the median of its daily medians, separately for the two axes. Raw values in the details are summarized independently. The global marker uses one vote per visible language. Axes zoom to the selected points or their language medians. During movement the plot shows the medians and a sample of up to 120 submissions. The full selection returns when the axes settle.</p>
     <p>Colored contours show sample covariance in log₂ units around the coordinate median. Inner solid and outer dashed contours are 1σ and 2σ. Two observations can give a line. A single point has no spread. Hover or pin a language to see its contours. Density uses equal weights per submission.</p>
     <h3>Fastest submissions</h3><p>Select Fastest per language/day to retain the single fastest measured submission for each language and puzzle, using the chosen timing window and active dataset. All other measures come from that same program. Each language contributes at most 12 observations. Daily baselines and coverage use the field before selecting the winners. The histogram and pie continue to count submissions.</p>
+    <h3>Percentile scale</h3><p>Percentiles rank visible submission ratios independently on each axis, with equal values sharing their average rank. The underlying ratios remain available in point details. Ellipses and density use the active coordinates. The language overview ranks against the full eligible field in its dataset.</p>
     <h3>Distributions</h3><p>With one to four observations, each solid dot represents one value. Boxes start at five observations. By default each day contributes its median. The pooled option counts individual submissions. Boxes show the middle half using inclusive quartiles before log scaling. Whiskers reach the most extreme observations within 1.5 interquartile ranges of the box. Each language counts once in the dashed reference.</p>
     <h3>Filters and counts</h3><p>The minimum uses the observations in the current chart. Daily medians count distinct days with measurements. All submissions counts each matching result. Scatter requires both axis values. The language list uses the same counts. All 12 days requires an entry on every day in that group before filtering by day. Click a day to toggle it or Shift-click to isolate it. Click a language count to inspect its entries. CSV exports include all pages matching the table search.</p>
     <p>The histogram and pie share a population selector. Select Other to see its component languages. Percentages inside Other use its own total.</p>
@@ -244,7 +245,7 @@ function renderTable(){
   fields.ms=model.timing.title;
   $('table-head').innerHTML='<tr>'+Object.entries(fields).map(([key,label])=>`<th><button data-order="${key}">${label}${key===state.order?(state.asc?' ↑':' ↓'):''}</button></th>`).join('')+'</tr>';
   $('table-body').innerHTML=records.slice(start,start+pageSize).map(r=>`<tr>
-    <td>${r.day}</td><td><button data-inspect="${esc(r.lang)}">${colorName(r.lang)}</button></td>
+    <td>${r.day}</td><td><button data-language-overview="${esc(r.lang)}">${colorName(r.lang)}</button></td>
     <td><button class="link" data-key="${esc(r.key)}">${esc(r.author)}</button>${r.notes?.length?'<small class="case-note"> · '+esc(r.notes.join(' · '))+'</small>':''}</td>
     <td>${r.loc??'—'}</td><td>${ratio(r.length)}</td><td>${time(r.ms)}</td><td>${ratio(r.speed)}</td>
     <td>${memory(r.rss)}</td><td>${ratio(r.memory)}</td>
@@ -254,6 +255,7 @@ function renderTable(){
   $('prev').disabled=start===0;$('next').disabled=start+pageSize>=count;
 }
 function download(){
+  if(overviewLanguage)return downloadLanguageOverview();
   const quote=value=>{
     const v=String(value??'');
     return '"'+(/^[=+@-]/.test(v)?"'":"")+v.replaceAll('"','""')+'"';
@@ -342,7 +344,8 @@ for(const [self,other] of [['axis-x','axis-y'],['axis-y','axis-x']]){
     setAxes($('axis-x').value,$('axis-y').value);
   };
 }
-for(const id of ['scatter-tools','scale-tool'])$(id).onchange=()=>draw();
+$('scatter-tools').onchange=e=>{draw();if(e.target.id==='scatter-scale')syncLocation()};
+$('scale-tool').onchange=()=>draw();
 $('box-tools').onchange=e=>e.target.id==='aggregation'?render():draw();
 $('top-n').oninput=e=>{state.top=+e.target.value;state.other=false;state.page=0;draw();renderTable()};
 $('find-row').oninput=()=>{state.page=0;renderTable()};
@@ -387,29 +390,34 @@ document.addEventListener('keydown',e=>{
   }
 });
 document.addEventListener('click',e=>{
-  const target=e.target.closest('[data-order],[data-inspect],[data-key],[data-only],[data-back],[data-pin]');
+  const target=e.target.closest('[data-order],[data-inspect],[data-key],[data-only],[data-back],[data-pin],[data-language-overview],[data-overview-entry]');
   if(!target)return;
   const {order,inspect,key,only,back,pin}=target.dataset;
   const plot=!!target.closest('#chart-wrap');
+  if(target.dataset.overviewEntry){inspectOverviewEntry(target.dataset.overviewEntry);return;}
+  if(target.dataset.languageOverview){openLanguageOverview(target.dataset.languageOverview);return;}
   if(order){
     state.asc=order===state.order?!state.asc:true;state.order=order;state.page=0;renderTable();
-  }else if(key)inspectRow(model.byKey.get(key),plot);
+  }else if(key){
+    const row=model.byKey.get(key);
+    if(row){if(plot)openLanguageOverview(row.lang,key);else inspectRow(row,false);}
+  }
   else if(pin)selectLanguage(pin,'pin');
   else if(only){$('inspector').close();selectLanguage(only,'only')}
   else if(back!==undefined||inspect==='Other'){
     state.other=inspect==='Other';state.page=0;draw();renderTable();
-  }else if(inspect)inspectLanguage(inspect,plot);
+  }else if(inspect){if(plot)openLanguageOverview(inspect);else inspectLanguage(inspect,false);}
 });
 let resizeFrame;
 new ResizeObserver(()=>{
-  cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(()=>draw(true));
+  cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(()=>{if(!overviewLanguage)draw(true)});
 }).observe($('chart-wrap'));
 const previousAxes={};
 function syncLocation(){
   const url=new URL(location.href);
   for(const [key,id,value,initial] of [
     ['series',null,preferredSeries,defaultSeries],['input','dataset-input',null,'original'],['view',null,state.view,'scatter'],['timing','timing',null,'launch'],
-    ['x','axis-x',null,'loc'],['y','axis-y',null,'speed'],
+    ['x','axis-x',null,'loc'],['y','axis-y',null,'speed'],['scatter-scale','scatter-scale',null,'log'],
     ['target','compile-target',null,'default'],['comparison','comparison',null,'all'],
     ['golf',null,golfMode(),'all'],['color',null,state.colorMode,'language'],['tag','paradigm-tag',null,'all'],
     ['ranking-statistic','ranking-statistic',null,'median'],['ranking-reference',null,state.rankingReference,'']
@@ -456,8 +464,10 @@ if(Object.hasOwn(tabs,initial.get('view')))state.view=initial.get('view');
 for(const radio of $('golf-filter').querySelectorAll('input')){
   if(radio.value===initial.get('golf'))radio.checked=true;
 }
+if(initial.get('scatter-scale')==='percentile')$('scatter-scale').value='percentile';
 render();
-if(initial.has('language'))inspectLanguage(initial.get('language'),false);
+initLanguageOverview();
+if(initial.has('language'))openLanguageOverview(initial.get('language'),initial.get('submission'),false,initial);
 
 const pairedRatio=x=>Number(x.toPrecision(5)).toLocaleString('en-US',{maximumSignificantDigits:5})+'×';
 function pairDetails([lo,mid,hi]){

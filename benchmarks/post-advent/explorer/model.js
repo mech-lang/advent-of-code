@@ -171,6 +171,48 @@ function domainFor(rows,focus,medians){
   return {xMin,xMax,yMin,yMax};
 }
 
+// Empirical ranks of the selected observations. Equal ratios share a midrank;
+// interpolation places a median between its neighboring observed ratios.
+function percentileRank(values){
+  const sorted=values.filter(v=>Number.isFinite(v)&&v>0).slice().sort((a,b)=>a-b);
+  if(sorted.length<2)return ()=>50;
+  const ranks=[];
+  for(let first=0;first<sorted.length;){
+    let end=first+1;
+    while(end<sorted.length&&sorted[end]===sorted[first])end++;
+    ranks.push({value:sorted[first],rank:50*(first+end-1)/(sorted.length-1)});
+    first=end;
+  }
+  if(ranks.length===1)return ()=>50;
+  return value=>{
+    if(!Number.isFinite(value)||value<=0)return NaN;
+    if(value<ranks[0].value)return 0;
+    if(value>ranks.at(-1).value)return 100;
+    let lo=0,hi=ranks.length-1;
+    while(lo<hi){
+      const mid=Math.floor((lo+hi)/2);
+      if(ranks[mid].value<value)lo=mid+1;else hi=mid;
+    }
+    const upper=ranks[lo];
+    if(upper.value===value)return upper.rank;
+    const lower=ranks[lo-1];
+    const fraction=(value-lower.value)/(upper.value-lower.value);
+    return lower.rank+fraction*(upper.rank-lower.rank);
+  };
+}
+function percentileDomain(medians,focus,transformX,transformY){
+  function span(axis,transform){
+    if(!focus)return [-2,102];
+    const values=medians.map(r=>transform(r[axis])).filter(Number.isFinite);
+    if(!values.length)return [-2,102];
+    const lo=Math.min(...values),hi=Math.max(...values),width=Math.max(15,hi-lo+6);
+    const min=Math.max(-2,Math.min(102-width,(lo+hi-width)/2));
+    return [min,min+width];
+  }
+  const [xMin,xMax]=span('x',transformX),[yMin,yMax]=span('y',transformY);
+  return {xMin,xMax,yMin,yMax};
+}
+
 // Preserve every archived ratio. The raw view divides only like windows.
 function rawRatios(rows){
   const copies=rows.map(row=>({...row}));

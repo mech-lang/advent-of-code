@@ -196,9 +196,9 @@ test("interactive Advent report", async t => {
   await page.locator(".rank-row").hover();
   assert.doesNotMatch(await page.innerText("#tooltip"),/Q1|whisker|outlier/i);
   await page.locator(".rank-row").click();
-  assert.doesNotMatch(await page.innerText("#details"),/quartile/i);
-  assert.match(await page.innerText("#details"),/Observations/);
-  await page.click("#close");
+  assert.ok(await page.locator("#language-overview").isVisible());
+  assert.match(await page.innerText("#overview-heading"),/Mech/);
+  await page.click("#overview-back");
   await page.click("#reset");
   await view("scatter");
   await settled(page);
@@ -209,13 +209,12 @@ test("interactive Advent report", async t => {
   assert.equal(await page.locator('[data-layer="samples"] [data-series="Mech"]').getAttribute("opacity"), "1");
   assert.ok(Number(await page.locator('[data-layer="samples"] [data-series="Nim"]').getAttribute("opacity")) < .1);
   await mech.click();
-  assert.ok(await page.locator("#details .item").count() >= 12);
-  const dayFive = page.locator('#details .item[data-key^="05/"]');
-  await dayFive.click();
-  const builds = await page.locator("#details tbody tr").allTextContents();
-  assert.ok(builds.some(row => row.includes("both.mec") && row.includes("61 LOC")));
-  assert.ok(builds.some(row => row.includes("fast.mec") && row.includes("223 LOC")));
+  assert.ok(await page.locator("#overview-table tr").count() >= 12);
+  assert.equal(new URL(page.url()).searchParams.get('language'),'Mech');
+  await page.locator('#overview-table [data-overview-entry^="05/"]').click();
+  assert.match(await page.innerText("#details"),/Launch to exit[\s\S]+Resident execution/);
   await page.click("#close");
+  await page.click("#overview-back");
   await page.click("#full-season");
   const complete = new Set(timed.map(r => r.lang));
   for (const lang of complete) if (new Set(timed.filter(r => r.lang === lang).map(r => r.day)).size < 12) complete.delete(lang);
@@ -260,8 +259,9 @@ test("interactive Advent report", async t => {
   await page.click("#mech-only");
   await settled(page);
   await page.locator(".mark").last().click();
-  assert.ok(await page.locator("#details a").count());
-  await page.click("#close");
+  assert.ok(await page.locator("#overview-table a").count());
+  assert.equal(await page.locator("#overview-table .selected-submission").count(),1);
+  await page.click("#overview-back");
   await page.click("#reset");
   for (const [width, height] of [[1440, 950], [390, 844]]) {
     await page.setViewportSize({width, height});
@@ -409,9 +409,11 @@ test("timing windows, all scatter projections, and URL round trips", async t => 
   assert.equal(await page.inputValue("#timing"),"resident");
   await settled(page);
   await page.locator(".mark").first().dispatchEvent("click");
+  await page.locator("#overview-table .selected-submission button").click();
   assert.match(await page.innerText("#details"),/Launch to exit[\s\S]+Resident execution/);
   assert.doesNotMatch(await page.innerText("#details"),/Computation only/);
   await page.click("#close");
+  await page.click("#overview-back");
   for(const width of [768,390,320]){
     await page.setViewportSize({width,height:840});
     assert.ok(await page.evaluate(()=>document.body.scrollWidth<=innerWidth));
@@ -463,8 +465,8 @@ test("binary chart, source drawer and scatter with measured bytes only", async t
   await page.selectOption("#compile-target","default");
   assert.doesNotMatch(await page.innerHTML("#chart-wrap"), /NaN|Infinity/);
   await page.click(".rank-row.highlight");
-  assert.equal(await page.locator(".item[data-key]").count(),12);
-  await page.locator(".item[data-key]").first().click();
+  assert.equal(await page.locator("#overview-table tr").count(),12);
+  await page.locator("#overview-table [data-overview-entry]").first().click();
   assert.ok(await page.getByText("Exact bytes").isVisible());
   link.search="?x=binary&y=memory&series=raw";
   await page.goto(link.href);
@@ -495,8 +497,8 @@ test("compile times and target filter work in distributions and Scatter", async 
   assert.ok(await page.evaluate(()=>model.rows.length>0&&model.rows.every(r=>r.compileTarget==="JVM")));
   await page.selectOption("#compile-target","native");
   await page.click(".rank-row.highlight");
-  assert.equal(await page.locator(".item[data-key]").count(),12);
-  await page.locator(".item[data-key]").first().click();
+  assert.equal(await page.locator("#overview-table tr").count(),12);
+  await page.locator("#overview-table [data-overview-entry]").first().click();
   assert.ok(await page.getByText("Build / fastest").isVisible());
   link.search="?x=compile&y=binary&target=native&series=raw";
   await page.goto(link.href);
@@ -737,4 +739,33 @@ test("fastest per language/day comparison works across timing windows and metric
   assert.equal(await page.inputValue('#timing'),'resident');
   assert.ok((await winners('resident')).valid);
   assert.deepEqual(failures,[]);
+});
+
+test("percentile scale and shareable language overview", async t=>{
+  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined});
+  t.after(()=>browser.close());
+  const page=await browser.newPage({viewport:{width:1340,height:880}});
+  const errors=[];page.on("pageerror",e=>errors.push(e.message));
+  await page.goto(pathToFileURL(join(__dirname,"../cumulative/explorer.html")).href);
+  await settled(page);
+  const ratios=()=>page.locator("#chart .mark").evaluateAll(els=>els.map(e=>[e.dataset.key,e.dataset.ratioX,e.dataset.ratioY]).sort());
+  const original=await ratios();
+  await page.selectOption("#scatter-scale","percentile");
+  await settled(page);
+  assert.deepEqual(await ratios(),original);
+  assert.match(await page.locator("#chart").getAttribute("aria-label"),/percentile/);
+  await page.click('#languages [data-language-overview="Mech"]');
+  assert.equal(await page.locator("#overview-table tr").count(),12);
+  assert.equal(await page.locator("#overview-chart .overview-point").count(),12);
+  assert.equal(new URL(page.url()).searchParams.get("language"),"Mech");
+  await page.reload();
+  assert.ok(await page.locator("#language-overview").isVisible());
+  await page.selectOption("#overview-scale","log");
+  await page.locator("#overview-chart .overview-point").first().dispatchEvent("click");
+  assert.match(await page.innerText("#details"),/Launch to exit[\s\S]+Resident execution/);
+  await page.click("#close");
+  await page.click("#overview-back");
+  assert.ok(await page.locator("#explorer-home").isVisible());
+  assert.equal(await page.inputValue("#scatter-scale"),"percentile");
+  assert.deepEqual(errors,[]);
 });

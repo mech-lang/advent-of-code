@@ -169,7 +169,8 @@ function rail(){
   const html=langs.map(l=>{
     const checked=state.langs.has(l),rs=model.all.get(l),a=esc(l);
     return `<div class="lang ${checked?'':'off'}" data-rail="${a}" style="--c:${col(l)}">
-      <label title="${esc(l+' · '+groupLabel(l,'paradigm')+' · '+groupLabel(l,'execution'))}"><input type="checkbox" data-lang="${a}" ${checked?'checked':''}>${dot(l)}<span>${a}</span></label>
+      <input type="checkbox" data-lang="${a}" aria-label="Show ${a}" ${checked?'checked':''}>
+      <button class="language-name" data-language-overview="${a}" title="Explore ${a}">${dot(l)}<span>${a}</span></button>
       <button class="count" data-inspect="${a}" aria-label="Inspect ${a} submissions" title="View submissions">${counts.get(l)}</button>
       ${isPlot?`<button class="oval" aria-pressed="${state.pinned.has(l)}" aria-label="Pin ${a} ellipses" title="${rs.filter(r=>r.x).length<2?'Needs two points':'Pin covariance ellipses'}" data-pin="${a}" ${rs.filter(r=>r.x).length<2?'disabled':''}><svg viewBox="0 0 22 18"><ellipse cx="11" cy="9" rx="9" ry="5"/></svg></button>`:''}</div>`;
   }).join('')||'<p class="quiet">No languages match these filters.</p>';

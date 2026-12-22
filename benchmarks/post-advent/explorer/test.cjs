@@ -362,3 +362,22 @@ test('rankings include all six metrics independently with equal day weights and 
   const layout=rankingLayout([{lang:'A',distance:0},{lang:'B',distance:0}],3,100,(_r,x)=>[x-10,x+10]);
   assert.equal(layout.lanes,2);assert.equal(layout.points[0].x,50);
 });
+
+
+test('percentile ranks preserve ties and spread distinct ratios',()=>{
+  const rank=context.percentileRank([1,1,2,4,100]);
+  assert.equal(rank(1),12.5);
+  assert.equal(rank(2),50);
+  assert.equal(rank(4),75);
+  assert.equal(rank(100),100);
+  assert.equal(rank(3),62.5);
+  assert.equal(context.percentileRank([3,3])(3),50);
+  assert.equal(context.percentileRank([3])(3),50);
+  const domain=context.percentileDomain([],false,rank,rank);
+  assert.equal(domain.xMin,-2);
+  assert.equal(domain.xMax,102);
+  const projected=project(timed,'loc','speed');
+  const values=projected.map(p=>p.x);
+  const percentile=context.percentileRank(values);
+  assert.ok(projected.every(p=>percentile(p.x)>=0&&percentile(p.x)<=100));
+});

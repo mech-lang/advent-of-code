@@ -539,14 +539,36 @@ nav{gap:10px; font-size:12px}
 #chart-wrap:has(.ranking-cards){height:auto;max-height:none;overflow:visible}
 .expanded #chart-wrap:has(.ranking-cards){height:auto;overflow:auto}
 @media(max-width:900px){.group-chip{font-size:10px}.ranking-card{padding:8px}.color-tools{align-items:flex-start}}
+
+/* Dedicated language overview */
+.lang .language-name{display:flex;align-items:center;gap:8px;flex:1;min-width:0;text-align:left;padding:4px 0}
+.lang .language-name span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lang.off .language-name{opacity:.6}
+.lang .language-name:hover{color:var(--ink);text-decoration:underline}
+#language-overview{max-width:1440px;margin:0 auto;min-width:0}
+#language-overview .headline{margin-top:18px}
+#overview-heading .swatch{width:.65em;height:.65em}
+#overview-summary,.overview-panel{margin-top:20px;border:1px solid var(--edge);border-radius:8px;padding:16px}
+.overview-controls{display:flex;gap:14px;flex-wrap:wrap;margin:12px 0}
+.overview-controls label{display:flex;align-items:center;gap:6px}
+#overview-chart{min-height:420px;margin-top:8px}
+#overview-chart svg{display:block;width:100%;height:auto;max-height:420px}
+.overview-point{cursor:pointer}
+.overview-point:hover,.overview-point:focus{stroke:#fff;stroke-width:2}
+#overview-table small{display:block;color:var(--muted);margin-top:3px}
+#overview-table tr.selected-submission{background:#2c3945}
+#overview-table td:last-child a{margin-right:8px}
+#overview-search{max-width:100%}
+@media(max-width:640px){#language-overview .row{flex-wrap:wrap;gap:10px}.overview-panel,#overview-summary{padding:10px}}
 </style>
 </head>
 <body>
 <header>
-  <div class="brand">MECH <span>/</span> <b>Benchmarks</b><small id="build-id" title="Explorer build">v92cfdd15</small></div>
+  <div class="brand">MECH <span>/</span> <b>Benchmarks</b><small id="build-id" title="Explorer build">v94b0c69b</small></div>
   <nav><button id="help">Method</button><button id="export" class="bordered"><svg viewBox="0 0 20 20"><path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/></svg>Export CSV</button></nav>
 </header>
 <main>
+<div id="explorer-home">
   <div class="headline"><h1>Advent of Code <span>2026</span></h1><div id="summary" aria-live="polite"></div></div>
   <div id="tabs" class="tabs" role="group" aria-label="Chart view"></div>
   <button class="mobile bordered" id="filters-toggle" aria-expanded="false" aria-controls="filters">Filters</button>
@@ -622,6 +644,7 @@ nav{gap:10px; font-size:12px}
           <label>Zero reference<select id="ranking-reference"><option value="" selected>Language median</option></select></label>
         </div>
         <div class="toolbar" id="scatter-tools">
+          <label>Scale<select id="scatter-scale"><option value="log">Logarithmic</option><option value="percentile">Percentile</option></select></label>
           <label>Frame<select id="chart-axes"><option value="samples">All points</option><option value="means">Medians</option></select></label>
           <label>Points<select id="show-samples"><option value="off">Off</option><option value="dim" selected>Dim</option><option value="highlight">Highlight</option></select></label>
           <label>Medians<select id="show-medians"><option value="off">Off</option><option value="dim">Dim</option><option value="highlight" selected>Highlight</option></select></label>
@@ -651,6 +674,28 @@ nav{gap:10px; font-size:12px}
       </section>
     </article>
   </div>
+</div>
+<section id="language-overview" hidden aria-labelledby="overview-heading">
+  <button id="overview-back" class="bordered">← All languages</button>
+  <div class="headline"><h1 id="overview-heading" tabindex="-1"></h1><div id="overview-coverage"></div></div>
+  <div id="overview-classification"></div>
+  <div id="overview-summary"></div>
+  <section class="overview-panel">
+    <div class="row"><h2>All submissions</h2><label>Dataset<select id="overview-series"></select></label></div>
+    <div class="overview-controls">
+      <label>X axis<select id="overview-x"></select></label>
+      <label>Y axis<select id="overview-y"></select></label>
+      <label>Timing<select id="overview-timing"></select></label>
+      <label>Scale<select id="overview-scale"><option value="log">Logarithmic</option><option value="percentile">Percentile</option></select></label>
+    </div>
+    <p id="overview-caption" class="quiet"></p>
+    <div id="overview-chart"></div>
+  </section>
+  <section class="overview-panel">
+    <div class="row"><h2 id="overview-table-heading">Submissions</h2><label>Find author or day<input type="search" id="overview-search"></label></div>
+    <div class="table-scroll"><table><thead><tr><th>Day</th><th>Author</th><th>LOC</th><th>Launch</th><th>Resident</th><th>Peak RSS</th><th>Compile time</th><th>Binary size</th><th>Status</th><th>Source</th></tr></thead><tbody id="overview-table"></tbody></table></div>
+  </section>
+</section>
 </main>
 <div id="tooltip" hidden></div>
 <dialog id="inspector"><div class="dialog-title"><h2 id="dialog-heading"></h2><button id="close" aria-label="Close dialog">×</button></div><div id="details"></div></dialog>
@@ -871,13 +916,13 @@ function layerPresentation(mode){
   return {visible:mode!=='off',opacity:mode==='off'?0:mode==='dim'?.15:1};
 }
 
-function densityGrid(points,domain,{columns=48,rows=36,bandwidthCells=1.25}={}){
+function densityGrid(points,domain,{columns=48,rows=36,bandwidthCells=1.25,transformX=Math.log2,transformY=Math.log2}={}){
   const {xMin,xMax,yMin,yMax}=domain;
   if(![xMin,xMax,yMin,yMax].every(Number.isFinite)||xMax<=xMin||yMax<=yMin||
     ![columns,rows].every(value=>Number.isInteger(value)&&value>0&&value<=120)||!Number.isFinite(bandwidthCells)||bandwidthCells<=0)
-    throw new Error('Invalid log2 density grid.');
+    throw new Error('Invalid density grid.');
   const inputs=points.filter(point=>[point.x,point.y,point.weight].every(value=>Number.isFinite(value)&&value>0))
-    .map(point=>({...point,lx:Math.log2(point.x),ly:Math.log2(point.y)}));
+    .map(point=>({...point,lx:transformX(point.x),ly:transformY(point.y)}));
   const bandwidth_x=(xMax-xMin)/columns*bandwidthCells,bandwidth_y=(yMax-yMin)/rows*bandwidthCells;
   const scale=1/(2*Math.PI*bandwidth_x*bandwidth_y),cells=[];
   // The Gaussian is separable: reuse its horizontal and vertical factors
@@ -904,23 +949,28 @@ function densityGrid(points,domain,{columns=48,rows=36,bandwidthCells=1.25}={}){
     variants:new Set(inputs.map(point=>point.language)).size,total_sample_weight:inputs.reduce((sum,point)=>sum+point.weight,0)};
 }
 
-function spread(points,{sigma=1}={}){
+function coordinateSpread(points,{sigma=1}={}){
   if(!Number.isFinite(sigma)||sigma<=0)throw new Error('Covariance radius must be positive.');
   if(points.length<2)return null;
-  const logs=points.map(p=>[Math.log2(p.x),Math.log2(p.y)]),n=logs.length;
-  const center=[0,1].map(i=>logs.reduce((s,p)=>s+p[i],0)/n);
-  const cov=(i,j)=>logs.reduce((s,p)=>s+(p[i]-center[i])*(p[j]-center[j]),0)/(n-1);
+  const coordinates=points.map(p=>[p.x,p.y]),n=coordinates.length;
+  const center=[0,1].map(i=>coordinates.reduce((s,p)=>s+p[i],0)/n);
+  const cov=(i,j)=>coordinates.reduce((s,p)=>s+(p[i]-center[i])*(p[j]-center[j]),0)/(n-1);
   const a=cov(0,0),b=cov(0,1),d=cov(1,1),delta=Math.hypot(a-d,2*b);
   const radii=[Math.sqrt(Math.max(0,(a+d+delta)/2)),Math.sqrt(Math.max(0,(a+d-delta)/2))];
   const angle=.5*Math.atan2(2*b,a-d),ca=Math.cos(angle),sa=Math.sin(angle);
   const boundary=Array.from({length:121},(_,i)=>{
     const t=2*Math.PI*i/120,u=sigma*radii[0]*Math.cos(t),v=sigma*radii[1]*Math.sin(t);
-    return {x:2**(center[0]+ca*u-sa*v),y:2**(center[1]+sa*u+ca*v)};
+    return {x:center[0]+ca*u-sa*v,y:center[1]+sa*u+ca*v};
   });
   // Two observations have rank-one covariance and exactly zero ellipse area.
   const area=n===2?0:Math.PI*sigma**2*radii[0]*radii[1];
-  return {n,sigma,log_base:2,area,area_units:'squared_doublings',
-    center:{x:2**center[0],y:2**center[1]},covariance:[[a,b],[b,d]],boundary};
+  return {n,sigma,area,center:{x:center[0],y:center[1]},covariance:[[a,b],[b,d]],boundary};
+}
+function spread(points,{sigma=1}={}){
+  const region=coordinateSpread(points.map(p=>({x:Math.log2(p.x),y:Math.log2(p.y)})),{sigma});
+  if(!region)return null;
+  const ratio=p=>({x:2**p.x,y:2**p.y});
+  return {...region,log_base:2,area_units:'squared_doublings',center:ratio(region.center),boundary:region.boundary.map(ratio)};
 }
 
 // Keep the existing label candidates and scores, while testing overlap only
@@ -1201,6 +1251,48 @@ function domainFor(rows,focus,medians){
     return [min,min+width];
   }
   const [xMin,xMax]=span('x',.15),[yMin,yMax]=span('y',.18);
+  return {xMin,xMax,yMin,yMax};
+}
+
+// Empirical ranks of the selected observations. Equal ratios share a midrank;
+// interpolation places a median between its neighboring observed ratios.
+function percentileRank(values){
+  const sorted=values.filter(v=>Number.isFinite(v)&&v>0).slice().sort((a,b)=>a-b);
+  if(sorted.length<2)return ()=>50;
+  const ranks=[];
+  for(let first=0;first<sorted.length;){
+    let end=first+1;
+    while(end<sorted.length&&sorted[end]===sorted[first])end++;
+    ranks.push({value:sorted[first],rank:50*(first+end-1)/(sorted.length-1)});
+    first=end;
+  }
+  if(ranks.length===1)return ()=>50;
+  return value=>{
+    if(!Number.isFinite(value)||value<=0)return NaN;
+    if(value<ranks[0].value)return 0;
+    if(value>ranks.at(-1).value)return 100;
+    let lo=0,hi=ranks.length-1;
+    while(lo<hi){
+      const mid=Math.floor((lo+hi)/2);
+      if(ranks[mid].value<value)lo=mid+1;else hi=mid;
+    }
+    const upper=ranks[lo];
+    if(upper.value===value)return upper.rank;
+    const lower=ranks[lo-1];
+    const fraction=(value-lower.value)/(upper.value-lower.value);
+    return lower.rank+fraction*(upper.rank-lower.rank);
+  };
+}
+function percentileDomain(medians,focus,transformX,transformY){
+  function span(axis,transform){
+    if(!focus)return [-2,102];
+    const values=medians.map(r=>transform(r[axis])).filter(Number.isFinite);
+    if(!values.length)return [-2,102];
+    const lo=Math.min(...values),hi=Math.max(...values),width=Math.max(15,hi-lo+6);
+    const min=Math.max(-2,Math.min(102-width,(lo+hi-width)/2));
+    return [min,min+width];
+  }
+  const [xMin,xMax]=span('x',transformX),[yMin,yMax]=span('y',transformY);
   return {xMin,xMax,yMin,yMax};
 }
 
@@ -1535,7 +1627,8 @@ function rail(){
   const html=langs.map(l=>{
     const checked=state.langs.has(l),rs=model.all.get(l),a=esc(l);
     return `<div class="lang ${checked?'':'off'}" data-rail="${a}" style="--c:${col(l)}">
-      <label title="${esc(l+' · '+groupLabel(l,'paradigm')+' · '+groupLabel(l,'execution'))}"><input type="checkbox" data-lang="${a}" ${checked?'checked':''}>${dot(l)}<span>${a}</span></label>
+      <input type="checkbox" data-lang="${a}" aria-label="Show ${a}" ${checked?'checked':''}>
+      <button class="language-name" data-language-overview="${a}" title="Explore ${a}">${dot(l)}<span>${a}</span></button>
       <button class="count" data-inspect="${a}" aria-label="Inspect ${a} submissions" title="View submissions">${counts.get(l)}</button>
       ${isPlot?`<button class="oval" aria-pressed="${state.pinned.has(l)}" aria-label="Pin ${a} ellipses" title="${rs.filter(r=>r.x).length<2?'Needs two points':'Pin covariance ellipses'}" data-pin="${a}" ${rs.filter(r=>r.x).length<2?'disabled':''}><svg viewBox="0 0 22 18"><ellipse cx="11" cy="9" rx="9" ry="5"/></svg></button>`:''}</div>`;
   }).join('')||'<p class="quiet">No languages match these filters.</p>';
@@ -1704,14 +1797,15 @@ function moveScatter(previous,current,bounds){
   for(const e of entries)add('median:'+e.lang,true);
   if(current.layers.samples.visible)for(const key of motionSample(entries))add(key,false);
   const changed=m=>m.dx||m.dy||m.alpha!==m.end;
-  const movingTicks=ticks.map(tick=>{
+  const sameScale=previous.scale===current.scale;
+  const movingTicks=(sameScale?ticks:[]).map(tick=>{
     const {axis,exponent}=tick;
     const old=previous.axes[axis];
     return {...tick,delta:old.origin+old.step*exponent-tick.at};
   }).filter(t=>Math.abs(t.delta)>.01);
   if(!movingTicks.length&&!medians.some(changed)&&!samples.some(changed))return;
 
-  const from=previous.axes,goal=current.axes;
+  const from=sameScale?previous.axes:current.axes,goal=current.axes;
   const scale=Math.min(devicePixelRatio||1,2);
   let canvas,ctx;
   if(samples.length){
@@ -1807,26 +1901,30 @@ function renderScatter(previous){
   const layers={samples:layerPresentation($('show-samples').value),medians:layerPresentation($('show-medians').value),
     density:layerPresentation($('show-density').value)};
   const fit=$('chart-axes').value==='means'||(!layers.samples.visible&&!layers.density.visible);
-  const domain=domainFor(model.rows,fit,entries);
+  const scale=$('scatter-scale').value,percentile=scale==='percentile';
+  const transformX=percentile?percentileRank(model.rows.map(r=>r.x)):Math.log2;
+  const transformY=percentile?percentileRank(model.rows.map(r=>r.y)):Math.log2;
+  const domain=percentile?percentileDomain(entries,fit,transformX,transformY):domainFor(model.rows,fit,entries);
   const {xMin:xmin,xMax,yMin:ymin,yMax}=domain,dx=xMax-xmin,dy=yMax-ymin;
-  const X=x=>margins.left+(Math.log2(x)-xmin)/dx*w,Y=y=>margins.top+h-(Math.log2(y)-ymin)/dy*h;
-  const svg=node('svg',{id:'chart',viewBox:`0 0 ${width} ${height}`,'aria-label':ax.title+' and '+ay.title+' on logarithmic base-2 axes'},wrap);
+  const CX=x=>margins.left+(x-xmin)/dx*w,CY=y=>margins.top+h-(y-ymin)/dy*h;
+  const X=x=>CX(transformX(x)),Y=y=>CY(transformY(y));
+  const svg=node('svg',{id:'chart',viewBox:`0 0 ${width} ${height}`,'aria-label':ax.title+' and '+ay.title+(percentile?' on percentile axes':' on logarithmic base-2 axes')},wrap);
   const defs=node('defs',{},svg),clip=node('clipPath',{id:'plot-clip'},defs);
   node('rect',{x:margins.left,y:margins.top,width:w,height:h},clip);
   $('plot-title').textContent=ax.title+' vs. '+ay.title.toLowerCase();
-  $('subtitle').textContent=(model.speed?model.timing.description+' ':'')+'1× is the day’s '+ax.base+' or '+ay.base+'.';
-  hint('Hover a median to highlight its submissions. Select a point for details.');
+  $('subtitle').textContent=(model.speed?model.timing.description+' ':'')+'1× is the day’s '+ax.base+' or '+ay.base+'.'+(percentile?' Percentiles rank visible submissions.':'');
+  hint('Hover a median to highlight its submissions. Select a point to explore its language.');
   const inFrame=r=>X(r.x)>=margins.left&&X(r.x)<=margins.left+w&&Y(r.y)>=margins.top&&Y(r.y)<=margins.top+h;
   const cropped=model.rows.filter(r=>!inFrame(r)).length;
   const missing=model.omitted;
-  $('caption').innerHTML=`<span><b>${ax.better} left · ${ay.better} below</b> · ${fit?'Median':'Selection'} · log₂ axes</span><span>${cropped?num(cropped)+' outside frame · ':''}${missing?missing+' missing an axis value · ':''}${state.pinned.size?state.pinned.size+' pinned · ':''}Pin σ with the oval beside a language</span>`;
+  $('caption').innerHTML=`<span><b>${ax.better} left · ${ay.better} below</b> · ${fit?'Median':'Selection'} · ${percentile?'percentile':'log₂'} axes</span><span>${cropped?num(cropped)+' outside frame · ':''}${missing?missing+' missing an axis value · ':''}${state.pinned.size?state.pinned.size+' pinned · ':''}Pin σ with the oval beside a language</span>`;
   if(!entries.length||w<=0||h<=0)return;
   if(!Object.values(layers).some(l=>l.visible)&&!$('show-global').checked){
     empty('Enable points, medians, density or the global layer.');return;
   }
   if(layers.density.visible){
     const field=densityGrid(model.rows.map(r=>({x:r.x,y:r.y,weight:1,language:r.lang,program:r.key})),
-      domain,{columns:60,rows:40,bandwidthCells:1.4});
+      domain,{columns:60,rows:40,bandwidthCells:1.4,transformX,transformY});
     const heat=node('g',{'data-layer':'density','pointer-events':'none',opacity:layers.density.opacity},svg);
     for(const cell of field.cells){
       if(cell.value<.002*field.peak)continue;
@@ -1836,7 +1934,7 @@ function renderScatter(previous){
         opacity:.59*v},heat);
     }
   }
-  const axes={x:{origin:X(1),step:X(2)-X(1)},y:{origin:Y(1),step:Y(2)-Y(1)}},ticks=[];
+  const axes={x:{origin:CX(0),step:CX(1)-CX(0)},y:{origin:CY(0),step:CY(1)-CY(0)}},ticks=[];
   function tickGroup(axis,exponent,at){
     const el=node('g',{'data-axis':axis,'data-exponent':exponent},svg);
     ticks.push({el,axis,exponent,at});
@@ -1847,19 +1945,28 @@ function renderScatter(previous){
     return digits.length>(compact?5:8)?'2^'+Math.log2(v)+'×':digits+'×';
   }
   const widest=Math.max(...[dx,dy].map(d=>tick(2**Math.floor(d)).length));
-  const step=Math.max(1,Math.ceil(dx*Math.max(compact?38:48,widest*7+5)/w));
-  for(let exponent=Math.ceil(xmin);exponent<=Math.floor(xmin+dx);exponent+=step){
-    const value=2**exponent,x=X(value),g=tickGroup('x',exponent,x);
-    node('line',{x1:x,x2:x,y1:margins.top,y2:margins.top+h,class:'grid-line'},g);
-    text(g,tick(value),Math.min(x,width-4-tick(value).length*3.6),margins.top+h+21,{class:'tick','text-anchor':'middle'});
+  const xStep=percentile?(compact?20:10):Math.max(1,Math.ceil(dx*Math.max(compact?38:48,widest*7+5)/w));
+  const yStep=percentile?10:Math.max(1,Math.ceil(dy*18/h));
+  function axisTicks(axis,min,max,step,coordinate){
+    const horizontal=axis==='x';
+    const start=percentile?Math.max(0,Math.ceil(min/step)*step):Math.ceil(min);
+    for(let exponent=start;exponent<=Math.min(max,percentile?100:Infinity);exponent+=step){
+      const at=coordinate(exponent),g=tickGroup(axis,exponent,at);
+      const label=percentile?exponent+'%':tick(2**exponent);
+      if(horizontal){
+        node('line',{x1:at,x2:at,y1:margins.top,y2:margins.top+h,class:'grid-line'},g);
+        text(g,label,Math.min(at,width-4-label.length*3.6),margins.top+h+21,{class:'tick','text-anchor':'middle'});
+      }else{
+        node('line',{x1:margins.left,x2:margins.left+w,y1:at,y2:at,class:'grid-line'},g);
+        text(g,label,margins.left-9,at+4,{class:'tick','text-anchor':'end'});
+      }
+    }
   }
-  for(let exponent=Math.ceil(ymin);exponent<=Math.floor(ymin+dy);exponent+=Math.max(1,Math.ceil(dy*18/h))){
-    const value=2**exponent,y=Y(value),g=tickGroup('y',exponent,y);
-    node('line',{x1:margins.left,x2:margins.left+w,y1:y,y2:y,class:'grid-line'},g);
-    text(g,tick(value),margins.left-9,y+4,{class:'tick','text-anchor':'end'});
-  }
-  text(svg,ax.axis+' · log₂',margins.left+w/2,height-10, {'text-anchor':'middle',class:'axis-title'});
-  text(svg,ay.axis+' · log₂',0,0,{class:'axis-title','text-anchor':'middle',
+  axisTicks('x',xmin,xMax,xStep,CX);
+  axisTicks('y',ymin,yMax,yStep,CY);
+  const suffix=percentile?' · percentile':' · log₂';
+  text(svg,ax.axis+suffix,margins.left+w/2,height-10, {'text-anchor':'middle',class:'axis-title'});
+  text(svg,ay.axis+suffix,0,0,{class:'axis-title','text-anchor':'middle',
     transform:`translate(${compact?10:15} ${margins.top+h/2}) rotate(-90)`});
   const plot=node('g',{'clip-path':'url(#plot-clip)'},svg);
   const contours=node('g',{'data-layer':'ellipses','pointer-events':'none'},plot);
@@ -1868,7 +1975,7 @@ function renderScatter(previous){
   const labels=node('g',{'data-layer':'names'},plot);
   const groups=new Map(),summaryByLanguage=new Map(entries.map(s=>[s.lang,s]));
   const marks=[],points=new Map();
-  scatterState={svg,axes,ticks,domain,samplePlot,points,groups,entries,summaryByLanguage,marks,layers,contours,X,Y,active:null,regions:new Map()};
+  scatterState={scale,transformX,transformY,CX,CY,svg,axes,ticks,domain,samplePlot,points,groups,entries,summaryByLanguage,marks,layers,contours,X,Y,active:null,regions:new Map()};
   if($('show-global').checked){
     // Each visible language contributes once. Dispersion is in log coordinates.
     const p=reference(entries),x=X(p.x),y=Y(p.y);
@@ -1931,7 +2038,7 @@ function renderScatter(previous){
 }
 function drawEllipses(focus){
   if(!scatterState)return;
-  const {contours,summaryByLanguage,X,Y,entries,regions}=scatterState;
+  const {contours,summaryByLanguage,CX,CY,transformX,transformY,entries,regions}=scatterState;
   contours.replaceChildren();
   const mode=$('sigma').value;
   if(mode==='off')return;
@@ -1940,9 +2047,9 @@ function drawEllipses(focus){
     for(const sigma of mode==='both'?[2,1]:[+mode]){
       const key=JSON.stringify([lang,sigma]);
       if(!regions.has(key)){
-        const region=spread(points,{sigma});
+        const region=coordinateSpread(points.map(p=>({x:transformX(p.x),y:transformY(p.y)})),{sigma});
         const path=region.boundary.map((p,i)=>
-          `${i?'L':'M'}${X(p.x*center.x/region.center.x).toFixed(2)},${Y(p.y*center.y/region.center.y).toFixed(2)}`).join('')+'Z';
+          `${i?'L':'M'}${CX(p.x+transformX(center.x)-region.center.x).toFixed(2)},${CY(p.y+transformY(center.y)-region.center.y).toFixed(2)}`).join('')+'Z';
         regions.set(key,path);
       }
       node('path',{d:regions.get(key),class:'sigma','data-sigma':sigma,'data-language':lang||'global',
@@ -2295,6 +2402,171 @@ function renderRankings(){
   $('caption').innerHTML='<span>Distances use log₂ sample SD around the selected reference. Each dimension uses its own measured languages and daily baseline.</span><span>Default build outputs: standard compile targets and native binary size.</span>';
 }
 
+// A shareable language page uses the full eligible population of the chosen
+// dataset, independent of the explorer's day, language and golf filters.
+let overviewLanguage=null,overviewSelected=null,overviewRows=[],overviewField=[];
+const overviewControls=['series','x','y','timing','scale'];
+function overviewLink(url,label){
+  return url&&/^https?:\/\//i.test(url)?`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`:'';
+}
+function overviewPopulation(){
+  const series=$('overview-series').value;
+  const source=series==='retiming'?retimeSurvey:series==='release'?releaseRows[$('dataset-input').value]:
+    series==='paired'?replayRows:series==='adjusted'?entries:rawSurvey;
+  const launch=eligibleRows(source,'eligible');
+  const resident=new Map(timingRows(launch,'resident').map(r=>[r.key,r]));
+  return launch.map(r=>({...r,residentMs:resident.get(r.key)?.ms,residentRatio:resident.get(r.key)?.speed,
+    residentRuns:resident.get(r.key)?.runs}));
+}
+function overviewURL(push){
+  const url=new URL(location.href);
+  for(const key of ['language','submission',...overviewControls.map(k=>'language-'+k)])url.searchParams.delete(key);
+  if(overviewLanguage){
+    url.searchParams.set('language',overviewLanguage);
+    if(overviewSelected)url.searchParams.set('submission',overviewSelected);
+    for(const key of overviewControls)url.searchParams.set('language-'+key,$('overview-'+key).value);
+  }
+  if(url.href!==location.href)try{history[push?'pushState':'replaceState'](null,'',url)}catch{}
+}
+function openLanguageOverview(lang,key=null,push=true,params=null){
+  if(!names.includes(lang))return;
+  clearHover();
+  if($('inspector').open)$('inspector').close();
+  document.body.classList.remove('expanded','open');
+  overviewLanguage=lang;overviewSelected=key;
+  for(const control of overviewControls){
+    const select=$('overview-'+control);
+    const inherited=control==='series'?model.series:control==='timing'?model.window:control==='scale'?$('scatter-scale').value:$('axis-'+control).value;
+    const value=params?.get('language-'+control)||inherited;
+    if([...select.options].some(o=>o.value===value&&!o.disabled))select.value=value;
+    else select.selectedIndex=0;
+  }
+  $('overview-search').value='';
+  $('explorer-home').hidden=true;$('language-overview').hidden=false;
+  $('overview-heading').innerHTML=colorName(lang);
+  $('overview-classification').innerHTML=languageClassification(lang);
+  document.title=lang+' · Advent of Code 2026 · Mech Benchmark Explorer';
+  renderLanguageOverview();
+  if(push)overviewURL(true);
+  window.scrollTo(0,0);$('overview-heading').focus({preventScroll:true});
+}
+function closeLanguageOverview(push=true){
+  if(!overviewLanguage)return;
+  overviewLanguage=null;overviewSelected=null;
+  $('language-overview').hidden=true;$('explorer-home').hidden=false;
+  document.title='Advent of Code 2026 · Mech Benchmark Explorer';
+  if(push)overviewURL(true);
+  draw();window.scrollTo(0,0);
+}
+function overviewMedian(field){return median(observations(overviewRows,field));}
+function renderLanguageOverview(){
+  overviewField=overviewPopulation();
+  overviewRows=overviewField.filter(r=>r.lang===overviewLanguage).sort((a,b)=>a.day-b.day||a.author.localeCompare(b.author));
+  const measured=overviewRows.filter(r=>r.ms>0&&r.residentMs>0);
+  $('overview-coverage').textContent=plural(overviewRows.length,'submission')+' · '+new Set(overviewRows.map(r=>r.day)).size+'/12 days · '+measured.length+' with both timing windows';
+  $('overview-summary').innerHTML='<h2>Across measured days</h2>'+infoStats([
+    ['Median launch',time(overviewMedian('ms'))],['Median launch ratio',ratio(overviewMedian('speed'))],
+    ['Median resident',time(overviewMedian('residentMs'))],['Median resident ratio',ratio(overviewMedian('residentRatio'))],
+    ['Median LOC',overviewMedian('loc')??'—'],['Median peak RSS',memory(overviewMedian('rss'))],
+    ['Median compile time',buildTime(overviewMedian('compileMs'))],['Median binary size',fileSize(overviewMedian('bytes'))]
+  ])+'<p class="quiet">Median of daily medians. Ratios use the day’s minimum in the selected dataset. All build targets are included.</p>';
+  renderOverviewChart();renderOverviewTable();
+}
+function overviewPlotRows(){
+  const x=$('overview-x').value,y=$('overview-y').value,resident=$('overview-timing').value==='resident';
+  const rows=resident?overviewField.map(r=>({...r,speed:r.residentRatio})):overviewField;
+  return project(rows,x,y);
+}
+function renderOverviewChart(){
+  const wrap=$('overview-chart');wrap.replaceChildren();
+  const field=overviewPlotRows(),points=field.filter(r=>r.lang===overviewLanguage);
+  const x=$('overview-x').value,y=$('overview-y').value,percentile=$('overview-scale').value==='percentile';
+  $('overview-caption').textContent=plural(points.length,'plotted submission')+' · '+plural(overviewRows.length-points.length,'missing axis measurement')+
+    (percentile?' · Percentiles among all eligible submissions with both measurements.':' · Ratios to each day’s minimum.');
+  if(!points.length){wrap.textContent='No submissions have both selected measurements.';return;}
+  const tx=percentile?percentileRank(field.map(r=>r.x)):Math.log2,ty=percentile?percentileRank(field.map(r=>r.y)):Math.log2;
+  const domain=percentile?percentileDomain([],false,tx,ty):domainFor(points,false);
+  const width=Math.max(300,wrap.clientWidth),height=420,left=64,right=20,top=16,bottom=56;
+  const w=width-left-right,h=height-top-bottom;
+  const cx=v=>left+(v-domain.xMin)/(domain.xMax-domain.xMin)*w,cy=v=>top+h-(v-domain.yMin)/(domain.yMax-domain.yMin)*h;
+  const svg=node('svg',{viewBox:`0 0 ${width} ${height}`,'aria-label':overviewLanguage+' submission scatter plot'},wrap);
+  for(const [axis,min,max,pos] of [['x',domain.xMin,domain.xMax,cx],['y',domain.yMin,domain.yMax,cy]]){
+    const step=percentile?20:Math.max(1,Math.ceil((max-min)/7));
+    const start=percentile?0:Math.ceil(min);
+    for(let v=start;v<=Math.min(max,percentile?100:Infinity);v+=step){
+      const at=pos(v),label=percentile?v+'%':ratio(2**v);
+      if(axis==='x'){node('line',{x1:at,x2:at,y1:top,y2:top+h,class:'grid-line'},svg);text(svg,label,at,top+h+20,{'text-anchor':'middle',class:'tick'});}
+      else{node('line',{x1:left,x2:left+w,y1:at,y2:at,class:'grid-line'},svg);text(svg,label,left-8,at+4,{'text-anchor':'end',class:'tick'});}
+    }
+  }
+  text(svg,metrics[x].title+(percentile?' · percentile':' · ratio'),left+w/2,height-10,{'text-anchor':'middle',class:'axis-title'});
+  text(svg,metrics[y].title+(percentile?' · percentile':' · ratio'),0,0,{'text-anchor':'middle',class:'axis-title',transform:`translate(13 ${top+h/2}) rotate(-90)`});
+  for(const r of points){
+    const selected=r.key===overviewSelected;
+    const details=`Day ${r.day} · ${r.author} · ${metrics[x].title} ${ratio(r.x)} · ${metrics[y].title} ${ratio(r.y)}`;
+    const dot=node('circle',{cx:cx(tx(r.x)),cy:cy(ty(r.y)),r:selected?7:4.5,fill:palette[r.lang]||'#7e909e',
+      stroke:selected?'#fff':'none','stroke-width':2,class:'overview-point','data-overview-entry':r.key,role:'button',tabindex:0,'aria-label':details},svg);
+    node('title',{},dot).textContent=details;
+  }
+}
+const overviewMeasure=(value,relative,format)=>value>0?format(value)+'<small>'+ratio(relative)+'</small>':'—';
+function overviewMatches(){
+  const q=$('overview-search').value.trim().toLowerCase();
+  return overviewRows.filter(r=>(r.author+' day '+r.day).toLowerCase().includes(q));
+}
+function renderOverviewTable(){
+  const rows=overviewMatches();
+  $('overview-table-heading').textContent=plural(rows.length,'submission');
+  $('overview-table').innerHTML=rows.map(r=>`<tr class="${r.key===overviewSelected?'selected-submission':''}">
+    <td>${r.day}</td><td><button class="link" data-overview-entry="${esc(r.key)}">${esc(r.author)}</button></td>
+    <td>${overviewMeasure(r.loc,r.length,num)}</td><td>${overviewMeasure(r.ms,r.speed,time)}</td>
+    <td>${overviewMeasure(r.residentMs,r.residentRatio,time)}</td><td>${overviewMeasure(r.rss,r.memory,memory)}</td>
+    <td>${overviewMeasure(r.compileMs,r.compile,buildTime)}</td><td>${overviewMeasure(r.bytes,r.binary,fileSize)}</td>
+    <td>${esc(r.scope)}${r.golf?' · Golfed':''}</td><td>${overviewLink(r.url,'Post')} ${overviewLink(r.source,'Code')}</td></tr>`).join('');
+}
+function inspectOverviewEntry(key){
+  const r=overviewRows.find(r=>r.key===key);if(!r)return;
+  overviewSelected=key;overviewURL(false);renderOverviewChart();renderOverviewTable();
+  dialog('Day '+r.day+' · '+r.lang,`<p>${esc(r.author)} · ${overviewLink(r.url,'Reddit post')} ${overviewLink(r.source,'Source')}</p>`+
+    languageClassification(r.lang)+infoStats([
+      ['LOC',lines(r.loc)],['Launch to exit',time(r.ms)+' · '+ratio(r.speed)],['Launch samples',r.runs??'—'],
+      ['Resident execution',time(r.residentMs)+' · '+ratio(r.residentRatio)],['Resident samples',r.residentRuns??'—'],
+      ['Peak RSS',memory(r.rss)+' · '+ratio(r.memory)],['Compile time',buildTime(r.compileMs)+' · '+ratio(r.compile)],
+      ['Binary size',fileSize(r.bytes)+' · '+ratio(r.binary)],['Exact bytes',r.bytes?num(r.bytes):'—'],['Build / fastest',ratio(r.compile)],['Build target',r.compileTarget??'—']
+    ])+`<p>${esc(r.scope)}${r.golf?' · Golfed':''}</p>`+
+    (r.notes?.length?'<p>'+esc(r.notes.join(' · '))+'</p>':'')+
+    (r.runNote?'<p>'+esc(r.runNote)+'</p>':'')+
+    (r.replay?.executable?'<code class="build-hash">Executable SHA-256 '+esc(r.replay.executable)+'</code>':r.runtimeIdentity?'<code class="build-hash">Observation identity '+esc(r.runtimeIdentity)+'</code>':''));
+}
+function downloadLanguageOverview(){
+  const cols=['day','lang','author','loc','length','ms','speed','runs','residentMs','residentRatio','residentRuns','rss','memory','compileMs','compile','bytes','binary','compileTarget','scope','url','source','key'];
+  const quote=value=>{const s=String(value??'');return '"'+(/^[=+@-]/.test(s)?"'":"")+s.replaceAll('"','""')+'"';};
+  const csv=[cols.join(','),...overviewMatches().map(r=>cols.map(k=>quote(r[k])).join(','))].join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+  a.download='advent-2026-'+overviewLanguage+'-submissions.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+function initLanguageOverview(){
+  for(const control of ['series','timing','x','y']){
+    const origin=control==='series'||control==='timing'?control:'axis-'+control;
+    $('overview-'+control).innerHTML=$(origin).innerHTML;
+  }
+  for(const control of overviewControls)$('overview-'+control).onchange=()=>{
+    if(control==='x'||control==='y'){
+      const other=control==='x'?'y':'x';
+      if($('overview-'+control).value===$('overview-'+other).value)$('overview-'+other).value=$('overview-'+control).value==='speed'?'loc':'speed';
+    }
+    overviewURL(false);renderLanguageOverview();
+  };
+  $('overview-search').oninput=renderOverviewTable;
+  $('overview-back').onclick=()=>closeLanguageOverview();
+  window.addEventListener('popstate',()=>{
+    const params=new URLSearchParams(location.search);
+    if(names.includes(params.get('language')))openLanguageOverview(params.get('language'),params.get('submission'),false,params);
+    else closeLanguageOverview(false);
+  });
+  new ResizeObserver(()=>{if(overviewLanguage)renderOverviewChart();}).observe($('overview-chart'));
+}
+
 let hovered=null;
 function clearHover(){
   if(hovered){
@@ -2448,7 +2720,7 @@ function inspectRow(r,fromPlot){
       r.comparison.builds.map(b=>`<tr><td>${esc(b.entry)}</td><td>${lines(b.loc)}</td><td>${time(b.ms)}</td><td>${memory(b.rss)}</td></tr>`).join('')+
       '</tbody></table></div>';
   }
-  html+=`<button class="bordered" data-inspect="${esc(r.lang)}">View ${esc(r.lang)} submissions</button>`;
+  html+=`<button class="bordered" data-language-overview="${esc(r.lang)}">View ${esc(r.lang)} submissions</button>`;
   if(fromPlot&&scatterState&&r.x){
     const {marks,X,Y}=scatterState;
     const near=marks.filter(m=>m.r!==r&&Math.hypot(X(r.x)-m.x,Y(r.y)-m.y)<=5.5);
@@ -2514,6 +2786,7 @@ function methodology(){
     <h3>Scatter and spread</h3><p>Choose any two distinct metrics. Picking the other axis’s metric swaps them. On each log₂ axis, doubling the ratio moves one tick at full scale. Lower and further left is better. Each language marker is the median of its daily medians, separately for the two axes. Raw values in the details are summarized independently. The global marker uses one vote per visible language. Axes zoom to the selected points or their language medians. During movement the plot shows the medians and a sample of up to 120 submissions. The full selection returns when the axes settle.</p>
     <p>Colored contours show sample covariance in log₂ units around the coordinate median. Inner solid and outer dashed contours are 1σ and 2σ. Two observations can give a line. A single point has no spread. Hover or pin a language to see its contours. Density uses equal weights per submission.</p>
     <h3>Fastest submissions</h3><p>Select Fastest per language/day to retain the single fastest measured submission for each language and puzzle, using the chosen timing window and active dataset. All other measures come from that same program. Each language contributes at most 12 observations. Daily baselines and coverage use the field before selecting the winners. The histogram and pie continue to count submissions.</p>
+    <h3>Percentile scale</h3><p>Percentiles rank visible submission ratios independently on each axis, with equal values sharing their average rank. The underlying ratios remain available in point details. Ellipses and density use the active coordinates. The language overview ranks against the full eligible field in its dataset.</p>
     <h3>Distributions</h3><p>With one to four observations, each solid dot represents one value. Boxes start at five observations. By default each day contributes its median. The pooled option counts individual submissions. Boxes show the middle half using inclusive quartiles before log scaling. Whiskers reach the most extreme observations within 1.5 interquartile ranges of the box. Each language counts once in the dashed reference.</p>
     <h3>Filters and counts</h3><p>The minimum uses the observations in the current chart. Daily medians count distinct days with measurements. All submissions counts each matching result. Scatter requires both axis values. The language list uses the same counts. All 12 days requires an entry on every day in that group before filtering by day. Click a day to toggle it or Shift-click to isolate it. Click a language count to inspect its entries. CSV exports include all pages matching the table search.</p>
     <p>The histogram and pie share a population selector. Select Other to see its component languages. Percentages inside Other use its own total.</p>
@@ -2541,7 +2814,7 @@ function renderTable(){
   fields.ms=model.timing.title;
   $('table-head').innerHTML='<tr>'+Object.entries(fields).map(([key,label])=>`<th><button data-order="${key}">${label}${key===state.order?(state.asc?' ↑':' ↓'):''}</button></th>`).join('')+'</tr>';
   $('table-body').innerHTML=records.slice(start,start+pageSize).map(r=>`<tr>
-    <td>${r.day}</td><td><button data-inspect="${esc(r.lang)}">${colorName(r.lang)}</button></td>
+    <td>${r.day}</td><td><button data-language-overview="${esc(r.lang)}">${colorName(r.lang)}</button></td>
     <td><button class="link" data-key="${esc(r.key)}">${esc(r.author)}</button>${r.notes?.length?'<small class="case-note"> · '+esc(r.notes.join(' · '))+'</small>':''}</td>
     <td>${r.loc??'—'}</td><td>${ratio(r.length)}</td><td>${time(r.ms)}</td><td>${ratio(r.speed)}</td>
     <td>${memory(r.rss)}</td><td>${ratio(r.memory)}</td>
@@ -2551,6 +2824,7 @@ function renderTable(){
   $('prev').disabled=start===0;$('next').disabled=start+pageSize>=count;
 }
 function download(){
+  if(overviewLanguage)return downloadLanguageOverview();
   const quote=value=>{
     const v=String(value??'');
     return '"'+(/^[=+@-]/.test(v)?"'":"")+v.replaceAll('"','""')+'"';
@@ -2639,7 +2913,8 @@ for(const [self,other] of [['axis-x','axis-y'],['axis-y','axis-x']]){
     setAxes($('axis-x').value,$('axis-y').value);
   };
 }
-for(const id of ['scatter-tools','scale-tool'])$(id).onchange=()=>draw();
+$('scatter-tools').onchange=e=>{draw();if(e.target.id==='scatter-scale')syncLocation()};
+$('scale-tool').onchange=()=>draw();
 $('box-tools').onchange=e=>e.target.id==='aggregation'?render():draw();
 $('top-n').oninput=e=>{state.top=+e.target.value;state.other=false;state.page=0;draw();renderTable()};
 $('find-row').oninput=()=>{state.page=0;renderTable()};
@@ -2684,29 +2959,34 @@ document.addEventListener('keydown',e=>{
   }
 });
 document.addEventListener('click',e=>{
-  const target=e.target.closest('[data-order],[data-inspect],[data-key],[data-only],[data-back],[data-pin]');
+  const target=e.target.closest('[data-order],[data-inspect],[data-key],[data-only],[data-back],[data-pin],[data-language-overview],[data-overview-entry]');
   if(!target)return;
   const {order,inspect,key,only,back,pin}=target.dataset;
   const plot=!!target.closest('#chart-wrap');
+  if(target.dataset.overviewEntry){inspectOverviewEntry(target.dataset.overviewEntry);return;}
+  if(target.dataset.languageOverview){openLanguageOverview(target.dataset.languageOverview);return;}
   if(order){
     state.asc=order===state.order?!state.asc:true;state.order=order;state.page=0;renderTable();
-  }else if(key)inspectRow(model.byKey.get(key),plot);
+  }else if(key){
+    const row=model.byKey.get(key);
+    if(row){if(plot)openLanguageOverview(row.lang,key);else inspectRow(row,false);}
+  }
   else if(pin)selectLanguage(pin,'pin');
   else if(only){$('inspector').close();selectLanguage(only,'only')}
   else if(back!==undefined||inspect==='Other'){
     state.other=inspect==='Other';state.page=0;draw();renderTable();
-  }else if(inspect)inspectLanguage(inspect,plot);
+  }else if(inspect){if(plot)openLanguageOverview(inspect);else inspectLanguage(inspect,false);}
 });
 let resizeFrame;
 new ResizeObserver(()=>{
-  cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(()=>draw(true));
+  cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(()=>{if(!overviewLanguage)draw(true)});
 }).observe($('chart-wrap'));
 const previousAxes={};
 function syncLocation(){
   const url=new URL(location.href);
   for(const [key,id,value,initial] of [
     ['series',null,preferredSeries,defaultSeries],['input','dataset-input',null,'original'],['view',null,state.view,'scatter'],['timing','timing',null,'launch'],
-    ['x','axis-x',null,'loc'],['y','axis-y',null,'speed'],
+    ['x','axis-x',null,'loc'],['y','axis-y',null,'speed'],['scatter-scale','scatter-scale',null,'log'],
     ['target','compile-target',null,'default'],['comparison','comparison',null,'all'],
     ['golf',null,golfMode(),'all'],['color',null,state.colorMode,'language'],['tag','paradigm-tag',null,'all'],
     ['ranking-statistic','ranking-statistic',null,'median'],['ranking-reference',null,state.rankingReference,'']
@@ -2753,8 +3033,10 @@ if(Object.hasOwn(tabs,initial.get('view')))state.view=initial.get('view');
 for(const radio of $('golf-filter').querySelectorAll('input')){
   if(radio.value===initial.get('golf'))radio.checked=true;
 }
+if(initial.get('scatter-scale')==='percentile')$('scatter-scale').value='percentile';
 render();
-if(initial.has('language'))inspectLanguage(initial.get('language'),false);
+initLanguageOverview();
+if(initial.has('language'))openLanguageOverview(initial.get('language'),initial.get('submission'),false,initial);
 
 const pairedRatio=x=>Number(x.toPrecision(5)).toLocaleString('en-US',{maximumSignificantDigits:5})+'×';
 function pairDetails([lo,mid,hi]){

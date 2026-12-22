@@ -10,13 +10,13 @@ function layerPresentation(mode){
   return {visible:mode!=='off',opacity:mode==='off'?0:mode==='dim'?.15:1};
 }
 
-function densityGrid(points,domain,{columns=48,rows=36,bandwidthCells=1.25}={}){
+function densityGrid(points,domain,{columns=48,rows=36,bandwidthCells=1.25,transformX=Math.log2,transformY=Math.log2}={}){
   const {xMin,xMax,yMin,yMax}=domain;
   if(![xMin,xMax,yMin,yMax].every(Number.isFinite)||xMax<=xMin||yMax<=yMin||
     ![columns,rows].every(value=>Number.isInteger(value)&&value>0&&value<=120)||!Number.isFinite(bandwidthCells)||bandwidthCells<=0)
-    throw new Error('Invalid log2 density grid.');
+    throw new Error('Invalid density grid.');
   const inputs=points.filter(point=>[point.x,point.y,point.weight].every(value=>Number.isFinite(value)&&value>0))
-    .map(point=>({...point,lx:Math.log2(point.x),ly:Math.log2(point.y)}));
+    .map(point=>({...point,lx:transformX(point.x),ly:transformY(point.y)}));
   const bandwidth_x=(xMax-xMin)/columns*bandwidthCells,bandwidth_y=(yMax-yMin)/rows*bandwidthCells;
   const scale=1/(2*Math.PI*bandwidth_x*bandwidth_y),cells=[];
   // The Gaussian is separable: reuse its horizontal and vertical factors
@@ -43,23 +43,28 @@ function densityGrid(points,domain,{columns=48,rows=36,bandwidthCells=1.25}={}){
     variants:new Set(inputs.map(point=>point.language)).size,total_sample_weight:inputs.reduce((sum,point)=>sum+point.weight,0)};
 }
 
-function spread(points,{sigma=1}={}){
+function coordinateSpread(points,{sigma=1}={}){
   if(!Number.isFinite(sigma)||sigma<=0)throw new Error('Covariance radius must be positive.');
   if(points.length<2)return null;
-  const logs=points.map(p=>[Math.log2(p.x),Math.log2(p.y)]),n=logs.length;
-  const center=[0,1].map(i=>logs.reduce((s,p)=>s+p[i],0)/n);
-  const cov=(i,j)=>logs.reduce((s,p)=>s+(p[i]-center[i])*(p[j]-center[j]),0)/(n-1);
+  const coordinates=points.map(p=>[p.x,p.y]),n=coordinates.length;
+  const center=[0,1].map(i=>coordinates.reduce((s,p)=>s+p[i],0)/n);
+  const cov=(i,j)=>coordinates.reduce((s,p)=>s+(p[i]-center[i])*(p[j]-center[j]),0)/(n-1);
   const a=cov(0,0),b=cov(0,1),d=cov(1,1),delta=Math.hypot(a-d,2*b);
   const radii=[Math.sqrt(Math.max(0,(a+d+delta)/2)),Math.sqrt(Math.max(0,(a+d-delta)/2))];
   const angle=.5*Math.atan2(2*b,a-d),ca=Math.cos(angle),sa=Math.sin(angle);
   const boundary=Array.from({length:121},(_,i)=>{
     const t=2*Math.PI*i/120,u=sigma*radii[0]*Math.cos(t),v=sigma*radii[1]*Math.sin(t);
-    return {x:2**(center[0]+ca*u-sa*v),y:2**(center[1]+sa*u+ca*v)};
+    return {x:center[0]+ca*u-sa*v,y:center[1]+sa*u+ca*v};
   });
   // Two observations have rank-one covariance and exactly zero ellipse area.
   const area=n===2?0:Math.PI*sigma**2*radii[0]*radii[1];
-  return {n,sigma,log_base:2,area,area_units:'squared_doublings',
-    center:{x:2**center[0],y:2**center[1]},covariance:[[a,b],[b,d]],boundary};
+  return {n,sigma,area,center:{x:center[0],y:center[1]},covariance:[[a,b],[b,d]],boundary};
+}
+function spread(points,{sigma=1}={}){
+  const region=coordinateSpread(points.map(p=>({x:Math.log2(p.x),y:Math.log2(p.y)})),{sigma});
+  if(!region)return null;
+  const ratio=p=>({x:2**p.x,y:2**p.y});
+  return {...region,log_base:2,area_units:'squared_doublings',center:ratio(region.center),boundary:region.boundary.map(ratio)};
 }
 
 // Keep the existing label candidates and scores, while testing overlap only

@@ -48967,6 +48967,48 @@
       },
       "public_plan_sha256": "1a6dddd5c793eaf51e523fe353e1637bb8b30c56ec6b965c8fcf5476ebb655d7"
     },
+    "9e215faf3dea7ba699f2860784e67063c287c38c11d1dc4f78b7c6b69b236d2c": {
+      "batch": "survey-v582",
+      "collector": {
+        "answers": "64e97944531cbaa2f112c9e442a049d6d2dc8c5a8e69c0fa1bdd92cb6d045dfc",
+        "collector": "d93041ec2a86a1236e1a7fc98a652784bda8b95ba8fcb279e1b96d86120ea10b",
+        "meter": "74128d429f3d2ad932e32331e265f64d40bd8ec52c3113e3d7b03d78dca90cf7",
+        "python": "4d4c42c0ebf9bf42e9aa2c0e56843632347a1f1c22d4a9f680b4f87fb241d0e6",
+        "runner": "e8ec11e0d962adb98872eef3bd1d017e73fd1d35edee5e6cabfb024c2e7eee98"
+      },
+      "collector_provenance": "hash bound at admission",
+      "day": 10,
+      "public_plan": {
+        "adaptive_cost_basis": "maximum of historical launch plus resident cost and measured admission cost, before measured rounds",
+        "alternate_expected_sha256": "e8fb08a3d2797df184436daca00ed29d3f22364d46c29d419bfefa4878067594",
+        "alternate_input_sha256": "25682c9102f4f01d14a24725ee5fe88a536a28730f26f47a45a7e5305615c24d",
+        "batch": "survey-v582",
+        "cases": [
+          {
+            "admission_collector_sha256": "d93041ec2a86a1236e1a7fc98a652784bda8b95ba8fcb279e1b96d86120ea10b",
+            "identity": "5ebe02e4e829483d67ff7be0884e62a7bd811bf5613ef5a1476c70549334c8cd",
+            "key": "10/tranjeroex/roc",
+            "rounds": 4,
+            "transport": [
+              "pipe"
+            ],
+            "windows": [
+              "launch",
+              "resident"
+            ]
+          }
+        ],
+        "controls": [],
+        "day": 10,
+        "expected_sha256": "91b3a1d2c9774f8842388628b8189a93a94a8c48feec2fe3f7ff62e97f8e6dc5",
+        "input_sha256": "a70ab2b19ba68d3888327792d5f441180c06bea31d1b8fbc53d9d62c8307eb06",
+        "order": "random permutation then reverse",
+        "resumed_admission": false,
+        "seed": 20261220,
+        "warmups": 2
+      },
+      "public_plan_sha256": "b25b92069c455a9e6a23df0a12268245174ea7e3b9ae511382c29064b59667c5"
+    },
     "9e32c45fbd4f3206c198a44f67b8ba5f5d8c20600ff1f2594f7c34253a343395": {
       "batch": "survey-v160",
       "collector": {
@@ -1467395,6 +1467437,175 @@
     {
       "adapter_provenance": {
         "archived_records": [],
+        "kind": "performance adaptation"
+      },
+      "author": "tranjeroex",
+      "day": 10,
+      "key": "10/tranjeroex/roc",
+      "language": "Roc",
+      "loc": 195,
+      "loc_provenance": "archived sources",
+      "measurements": {
+        "launch": {
+          "alternate_input_sha256": "25682c9102f4f01d14a24725ee5fe88a536a28730f26f47a45a7e5305615c24d",
+          "artifacts": [
+            {
+              "bytes": 2586176,
+              "sha256": "f1807a49fb1e0db8c700eefd2eda8fdf3c123611a3e7620cd2fb191589c7e6e0",
+              "target": "native"
+            }
+          ],
+          "batch": "survey-v582",
+          "binary_bytes": 2586176,
+          "build_steps": [
+            {
+              "compiler_sha256": "6ef8767fc1f220d21d368dbefa794689f2d5b86275e6f6b53cffe6be86dca223",
+              "ns": 6211343875,
+              "toolchain_files_sha256": [
+                "875d7f7de7c45bcbe063648020908473049b33ae9b202bf7e99896d1324ec9c4",
+                "03c462daa3a252e6a5acc4bf1b9d1b3df7ae33b1d58d3bbad5bab128003043d4"
+              ]
+            }
+          ],
+          "compile_build": {
+            "alternate_input_sha256": "25682c9102f4f01d14a24725ee5fe88a536a28730f26f47a45a7e5305615c24d",
+            "artifacts": [
+              {
+                "bytes": 2586176,
+                "original_sha256": "f1807a49fb1e0db8c700eefd2eda8fdf3c123611a3e7620cd2fb191589c7e6e0",
+                "sha256": "f1807a49fb1e0db8c700eefd2eda8fdf3c123611a3e7620cd2fb191589c7e6e0",
+                "target": "native"
+              }
+            ],
+            "input_sha256": "a70ab2b19ba68d3888327792d5f441180c06bea31d1b8fbc53d9d62c8307eb06",
+            "key": "10/tranjeroex/roc",
+            "matching_artifact": true,
+            "ns": 5431795125,
+            "runtime_identity": "5ebe02e4e829483d67ff7be0884e62a7bd811bf5613ef5a1476c70549334c8cd",
+            "seal": "a01f0dd204e0af5117394ddb4d367e7bb449955ef8eb54227227f3ababdf6f5c",
+            "source_sha256": [
+              "611c4e0988b56bf26044b1bfb18edf9ca8e13c063e81ac6b59874c7068f10068"
+            ],
+            "steps": [
+              {
+                "compiler_sha256": "6ef8767fc1f220d21d368dbefa794689f2d5b86275e6f6b53cffe6be86dca223",
+                "environment_sha256": "7967b13224235f839742201b080443728b9ade30815c5b4fbf584a0bd35fecda",
+                "ns": 5431795125,
+                "toolchain_files_sha256": [
+                  "875d7f7de7c45bcbe063648020908473049b33ae9b202bf7e99896d1324ec9c4",
+                  "03c462daa3a252e6a5acc4bf1b9d1b3df7ae33b1d58d3bbad5bab128003043d4"
+                ]
+              }
+            ]
+          },
+          "compile_ns": 5431795125,
+          "compile_provenance": "fresh isolated build matching artifact",
+          "files_sha256": [
+            "68c893a96b132caf5d3fba0d590b2e1b07fbee0b19a9dff02648c138b98c8e8b",
+            "f1807a49fb1e0db8c700eefd2eda8fdf3c123611a3e7620cd2fb191589c7e6e0"
+          ],
+          "identity": "5ebe02e4e829483d67ff7be0884e62a7bd811bf5613ef5a1476c70549334c8cd",
+          "input_sha256": "a70ab2b19ba68d3888327792d5f441180c06bea31d1b8fbc53d9d62c8307eb06",
+          "median_ns": 1372316854.5,
+          "median_peak_rss_bytes": 22093824.0,
+          "output_sha256": [
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ],
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ],
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ],
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ]
+          ],
+          "peak_rss_bytes": [
+            20660224,
+            22937600,
+            21659648,
+            22528000
+          ],
+          "plan": "9e215faf3dea7ba699f2860784e67063c287c38c11d1dc4f78b7c6b69b236d2c",
+          "sample_seals": [
+            "d9315029cb6587d4b5fe188e3d8aecc4de91510cd2159de284370c0b8815f6f6",
+            "42b1af5c5602a570d7d441fa58c6ed27b22b86021e93c2e6083e82aac4201539",
+            "96a2ee7a9bde12483b28636bc4e9034b0062351cc68763ed329e258fd1045d2c",
+            "d9a9d717b14ef91389f36ca6706940444d6ce91cdcf421a8bd5424478d342197"
+          ],
+          "samples_ns": [
+            1366510042,
+            1374184959,
+            1375245042,
+            1370448750
+          ],
+          "transport": [
+            "pipe"
+          ],
+          "warmup_ns": [
+            1370400041,
+            1376721041
+          ]
+        },
+        "resident": {
+          "alternate_input_sha256": "25682c9102f4f01d14a24725ee5fe88a536a28730f26f47a45a7e5305615c24d",
+          "batch": "survey-v582",
+          "files_sha256": [
+            "68c893a96b132caf5d3fba0d590b2e1b07fbee0b19a9dff02648c138b98c8e8b",
+            "f1807a49fb1e0db8c700eefd2eda8fdf3c123611a3e7620cd2fb191589c7e6e0"
+          ],
+          "identity": "5ebe02e4e829483d67ff7be0884e62a7bd811bf5613ef5a1476c70549334c8cd",
+          "input_sha256": "a70ab2b19ba68d3888327792d5f441180c06bea31d1b8fbc53d9d62c8307eb06",
+          "median_ns": 1362056979.5,
+          "output_sha256": [
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ],
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ],
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ],
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ]
+          ],
+          "plan": "9e215faf3dea7ba699f2860784e67063c287c38c11d1dc4f78b7c6b69b236d2c",
+          "sample_seals": [
+            "0d863d8882b78b626223fc835fbc8550d6a59aee78002d8f385a2c2c007a8ce1",
+            "2819218ec2145805489147052a75647eed48dc835aa4a21baa8591034fc9d9cd",
+            "4293e54f043e6cb17ea70f18f1c9d9c2958b2f91aa811d4aa1e398df8239c021",
+            "381bce22d727ef12bbcc0360e10173d3076afbcb8c72e788d4f1c6319a238c38"
+          ],
+          "samples_ns": [
+            1351355083,
+            1364912458,
+            1362998417,
+            1361115542
+          ],
+          "transport": [
+            "pipe"
+          ],
+          "warmup_ns": [
+            1362281666,
+            1355733083
+          ]
+        }
+      },
+      "provenance": "https://www.reddit.com/r/adventofcode/comments/1yhai5g/2026_day_10_solutions/19u29lqk2a0rm/",
+      "source_files": [
+        {
+          "loc": 195,
+          "sha256": "611c4e0988b56bf26044b1bfb18edf9ca8e13c063e81ac6b59874c7068f10068"
+        }
+      ]
+    },
+    {
+      "adapter_provenance": {
+        "archived_records": [],
         "descriptions": [
           "Use the archived authored solver and its existing input/output adapter. On equal estimated A* total cost, prefer larger accumulated path cost. This general priority-queue tie-break preserves the objective and original heuristic; label as a performance adaptation."
         ],
@@ -1527399,14 +1527610,6 @@
       ]
     },
     {
-      "key": "10/tranjeroex/roc",
-      "loc": 195,
-      "provenance": "Posted source, exact hash verified; execution not yet validated",
-      "source_sha256": [
-        "611c4e0988b56bf26044b1bfb18edf9ca8e13c063e81ac6b59874c7068f10068"
-      ]
-    },
-    {
       "key": "02/bofstein/excel",
       "loc": 9,
       "provenance": "Author-linked workbook; nonblank formula source lines, one representative per relative-copy template on each solution sheet; shared formula followers omitted. Google Sheets formula wrappers restored from the export. Sample workbook, execution unverified.",
@@ -1540698,6 +1540901,13 @@
       "loc": 202,
       "source_sha256": [
         "de81c9cc89bf2028a4ce3421951466887b1cb353f2b2df1dcdb35ef89ceff395"
+      ]
+    },
+    {
+      "key": "10/tranjeroex/roc",
+      "loc": 195,
+      "source_sha256": [
+        "611c4e0988b56bf26044b1bfb18edf9ca8e13c063e81ac6b59874c7068f10068"
       ]
     },
     {

@@ -59150,6 +59150,48 @@
       },
       "public_plan_sha256": "b3e5ba7c17403cb7ccb1e7dfa839da2aae3240caac681616a4cb02fe98412cc7"
     },
+    "c4fcd2f5c82c840f7f505a1728c799545bd6b7c50891e4322dcdca3d3ea5f33e": {
+      "batch": "survey-v471",
+      "collector": {
+        "answers": "64e97944531cbaa2f112c9e442a049d6d2dc8c5a8e69c0fa1bdd92cb6d045dfc",
+        "collector": "d93041ec2a86a1236e1a7fc98a652784bda8b95ba8fcb279e1b96d86120ea10b",
+        "meter": "74128d429f3d2ad932e32331e265f64d40bd8ec52c3113e3d7b03d78dca90cf7",
+        "python": "4d4c42c0ebf9bf42e9aa2c0e56843632347a1f1c22d4a9f680b4f87fb241d0e6",
+        "runner": "e8ec11e0d962adb98872eef3bd1d017e73fd1d35edee5e6cabfb024c2e7eee98"
+      },
+      "collector_provenance": "hash bound at admission",
+      "day": 11,
+      "public_plan": {
+        "adaptive_cost_basis": "maximum of historical launch plus resident cost and measured admission cost, before measured rounds",
+        "alternate_expected_sha256": "f1caad1bedde1926c49bad1d68aef39f0f15626e86ad0a7d46cd2ccd185e19cf",
+        "alternate_input_sha256": "841f56e42e9090f26e2ee79978151881025c3c5c4c5c2a8eb296c430ed3aad0f",
+        "batch": "survey-v471",
+        "cases": [
+          {
+            "admission_collector_sha256": "d93041ec2a86a1236e1a7fc98a652784bda8b95ba8fcb279e1b96d86120ea10b",
+            "identity": "9aaad9816b3d5534d0aeb5ba2a693c2ee4801456a6f52c299c06f83c35205c3b",
+            "key": "11/andreasnl/uiua",
+            "rounds": 10,
+            "transport": [
+              "pipe"
+            ],
+            "windows": [
+              "launch",
+              "resident"
+            ]
+          }
+        ],
+        "controls": [],
+        "day": 11,
+        "expected_sha256": "3bc086a8b375ea94b08643db9e263b7aa74206a2c6a4fae91eeeba5c7f0b1a9d",
+        "input_sha256": "e390dea8167cab7d5eedcecfb7b2a84b99e03eddab4a4a99a9450322b2826e10",
+        "order": "random permutation then reverse",
+        "resumed_admission": false,
+        "seed": 20261220,
+        "warmups": 2
+      },
+      "public_plan_sha256": "a962b89d4f59c8751f0164fdfa5b96e22fc11bde15c0d5b2f8c8da4d039bc5a4"
+    },
     "c5037b93d39ff15b87db1dccc622e10f7233e915c52438e66d18e42dc7e3d120": {
       "batch": "survey-precision-v361",
       "collector": {
@@ -91463,6 +91505,54 @@
       "category": "preparation or validation failed",
       "day": 11,
       "key": "11/andreasnl/uiua",
+      "phase": "preparation",
+      "round": null
+    },
+    {
+      "batch": "mathics-symbols470",
+      "category": "preparation or validation failed",
+      "day": 7,
+      "key": "07/dfreiberg/wolfram%20language",
+      "phase": "preparation",
+      "round": null
+    },
+    {
+      "batch": "mathics-symbols470",
+      "category": "preparation or validation failed",
+      "day": 7,
+      "key": "07/dkdkfiennwls/wolfram%20language",
+      "phase": "preparation",
+      "round": null
+    },
+    {
+      "batch": "livejournal-478",
+      "category": "linked source unavailable",
+      "day": 4,
+      "key": "04/_rabbitfarm_/prolog",
+      "phase": "preparation",
+      "round": null
+    },
+    {
+      "batch": "livejournal-478",
+      "category": "linked source unavailable",
+      "day": 5,
+      "key": "05/_rabbitfarm_/prolog",
+      "phase": "preparation",
+      "round": null
+    },
+    {
+      "batch": "rockstar-buttons479",
+      "category": "preparation or validation failed",
+      "day": 5,
+      "key": "05/ccc_037/rockstar",
+      "phase": "preparation",
+      "round": null
+    },
+    {
+      "batch": "rockstar-grid481",
+      "category": "preparation or validation failed",
+      "day": 6,
+      "key": "06/ccc_037/rockstar",
       "phase": "preparation",
       "round": null
     },
@@ -1424397,6 +1424487,204 @@
       "adapter_provenance": {
         "archived_records": [],
         "descriptions": [
+          "The submitted interval sweep computes prefix sums over event coordinates. Sort the coordinate and signed delta pairs after merging equal coordinates, and filter zero-weight event rows by their weights rather than discarding events whose coordinates are zero. Preserve the original cut/update/merge operations and prefix-count formulas."
+        ],
+        "kind": "logic repair"
+      },
+      "author": "Andreasnl",
+      "day": 11,
+      "key": "11/andreasnl/uiua",
+      "language": "Uiua",
+      "loc": 13,
+      "loc_provenance": "archived sources",
+      "measurements": {
+        "launch": {
+          "alternate_input_sha256": "841f56e42e9090f26e2ee79978151881025c3c5c4c5c2a8eb296c430ed3aad0f",
+          "batch": "survey-v471",
+          "files_sha256": [
+            "154fe4f0933647fccfdec4a7e4aa91a0bceae3d61ce8800511d8a9bed487e1d3",
+            "be354b97dd377d9880042dc01e798861d3f943689ced66d901d73a2c02f4455d",
+            "eff4be36c9008e13fdc8045ac6b1fe410e1cfac8dd90ee3044d93934a44f8c07"
+          ],
+          "identity": "9aaad9816b3d5534d0aeb5ba2a693c2ee4801456a6f52c299c06f83c35205c3b",
+          "input_sha256": "e390dea8167cab7d5eedcecfb7b2a84b99e03eddab4a4a99a9450322b2826e10",
+          "median_ns": 30415812.0,
+          "median_peak_rss_bytes": 74809344.0,
+          "output_sha256": [
+            [
+              "915779549e469eea024293f39152c27939f729327456651a120f35c84490d71c"
+            ],
+            [
+              "915779549e469eea024293f39152c27939f729327456651a120f35c84490d71c"
+            ],
+            [
+              "915779549e469eea024293f39152c27939f729327456651a120f35c84490d71c"
+            ],
+            [
+              "915779549e469eea024293f39152c27939f729327456651a120f35c84490d71c"
+            ],
+            [
+              "915779549e469eea024293f39152c27939f729327456651a120f35c84490d71c"
+            ],
+            [
+              "915779549e469eea024293f39152c27939f729327456651a120f35c84490d71c"
+            ],
+            [
+              "915779549e469eea024293f39152c27939f729327456651a120f35c84490d71c"
+            ],
+            [
+              "915779549e469eea024293f39152c27939f729327456651a120f35c84490d71c"
+            ],
+            [
+              "915779549e469eea024293f39152c27939f729327456651a120f35c84490d71c"
+            ],
+            [
+              "915779549e469eea024293f39152c27939f729327456651a120f35c84490d71c"
+            ]
+          ],
+          "peak_rss_bytes": [
+            74661888,
+            74874880,
+            74874880,
+            74678272,
+            74842112,
+            74743808,
+            74792960,
+            74825728,
+            74661888,
+            74842112
+          ],
+          "plan": "c4fcd2f5c82c840f7f505a1728c799545bd6b7c50891e4322dcdca3d3ea5f33e",
+          "sample_seals": [
+            "8ec38aecfbd57bb6b1014cca015ac90620d69a9a53ad4e8a0c5fc38e833a5d3f",
+            "67a8de8b95465266d2c42ed1271e3cdc5920398de461ecefbf56646cf62f4b7f",
+            "e195fb4cfafb1f8c2d631e5f0698e2260e4e0f55b610dc0901f4e9bd3d0ce2f4",
+            "b44ba71d122033b1b9af0b77cc42f40485f132ec45085f217ca47442464ed8b7",
+            "4dcff91c646072179f9e92640a5dfcea2820a1a1578d66676d08bf6795e27b68",
+            "a52310b9e2cf58931a46c8929c585bb2848f1394f421fde7b102bbcd2a04557d",
+            "37e8b4f1efbbda5e29d3a1bf686604e24ba1949043d11323ba3fca95008133f1",
+            "b131edbf20afb70b908a27734f5cf55170e3d707a59ee71c3ec62e49c35c921f",
+            "69cb2c337ca9fa483e0f3dd90321337cbe8fdb1e5f6180635f725611fdc588f7",
+            "75a68d0ce4bbb18910a4159209e07ccefbb0c036500db2d686093fedf9dcf3c0"
+          ],
+          "samples_ns": [
+            30354083,
+            30725167,
+            30349291,
+            30471583,
+            30412833,
+            30418791,
+            30379125,
+            30304792,
+            30421667,
+            30495250
+          ],
+          "transport": [
+            "pipe"
+          ],
+          "warmup_ns": [
+            30559959,
+            30367916
+          ]
+        },
+        "resident": {
+          "alternate_input_sha256": "841f56e42e9090f26e2ee79978151881025c3c5c4c5c2a8eb296c430ed3aad0f",
+          "batch": "survey-v471",
+          "files_sha256": [
+            "154fe4f0933647fccfdec4a7e4aa91a0bceae3d61ce8800511d8a9bed487e1d3",
+            "be354b97dd377d9880042dc01e798861d3f943689ced66d901d73a2c02f4455d",
+            "eff4be36c9008e13fdc8045ac6b1fe410e1cfac8dd90ee3044d93934a44f8c07"
+          ],
+          "identity": "9aaad9816b3d5534d0aeb5ba2a693c2ee4801456a6f52c299c06f83c35205c3b",
+          "input_sha256": "e390dea8167cab7d5eedcecfb7b2a84b99e03eddab4a4a99a9450322b2826e10",
+          "median_ns": 11689687.5,
+          "output_sha256": [
+            [
+              "915779549e469eea024293f39152c27939f729327456651a120f35c84490d71c"
+            ],
+            [
+              "915779549e469eea024293f39152c27939f729327456651a120f35c84490d71c"
+            ],
+            [
+              "915779549e469eea024293f39152c27939f729327456651a120f35c84490d71c"
+            ],
+            [
+              "915779549e469eea024293f39152c27939f729327456651a120f35c84490d71c"
+            ],
+            [
+              "915779549e469eea024293f39152c27939f729327456651a120f35c84490d71c"
+            ],
+            [
+              "915779549e469eea024293f39152c27939f729327456651a120f35c84490d71c"
+            ],
+            [
+              "915779549e469eea024293f39152c27939f729327456651a120f35c84490d71c"
+            ],
+            [
+              "915779549e469eea024293f39152c27939f729327456651a120f35c84490d71c"
+            ],
+            [
+              "915779549e469eea024293f39152c27939f729327456651a120f35c84490d71c"
+            ],
+            [
+              "915779549e469eea024293f39152c27939f729327456651a120f35c84490d71c"
+            ]
+          ],
+          "plan": "c4fcd2f5c82c840f7f505a1728c799545bd6b7c50891e4322dcdca3d3ea5f33e",
+          "sample_seals": [
+            "0db09b175e2cdb3e6b62fb5c23dc8ffeb3722c46bdac9eff4f2dbf0c60d02e2f",
+            "0c85e3347334f5d93381ebc61c03960d95c2e562e87b8a779562db97d5998db4",
+            "6d8651f89c7e8d738704d6eee131eed9e8ab5e098b8dd4a7913043968c9d2c71",
+            "933e4cf48133f5dfd4051a2df358692bfabf8d25bd21845a127ee57b07d0e3d1",
+            "4aca5da2a474db3d78717d75456ee62869f8923a03e37aa156740834b37a3cc5",
+            "b69eae866fdf5594f799387b6a8c845bec2d2a251e5125454915bd458689f3a7",
+            "e25452b2d201b7fcae8083c67b5522163b7561aea4b595a3314dbbf7dcdd0fdf",
+            "be902e8c84d6285e458c2ca7e75822b6632c6481fcc868d9ebd1e9a8b4519c58",
+            "fc494bbb68a41eb414f2d0eb55a517e3bdf2a94fe773f201bdbf5bf79b210c90",
+            "064580e2b4d147cb4754a0df77038081ee2c82487bb8719c5eb9f782c0933405"
+          ],
+          "samples_ns": [
+            11641084,
+            11815125,
+            11710500,
+            11695750,
+            11653125,
+            11683625,
+            11746958,
+            11704542,
+            11627666,
+            11635834
+          ],
+          "transport": [
+            "pipe"
+          ],
+          "warmup_ns": [
+            11802708,
+            11661708
+          ]
+        }
+      },
+      "provenance": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19u0d1s6jgf8g/",
+      "source_files": [
+        {
+          "loc": 13,
+          "sha256": "9db5b86861eb574178c2d86f54a3c3f91c4c06a37e95f42d92cc3502d0a91ef9"
+        }
+      ],
+      "source_revision": {
+        "files": [
+          {
+            "provenance": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19u0d1s6jgf8g/",
+            "source_sha256": "9db5b86861eb574178c2d86f54a3c3f91c4c06a37e95f42d92cc3502d0a91ef9"
+          }
+        ],
+        "status": "recovered source variant from the same submission"
+      }
+    },
+    {
+      "adapter_provenance": {
+        "archived_records": [],
+        "descriptions": [
           "Recover the earlier reviewed submission adapter",
           "Bind the published entry point to runtime input"
         ],
@@ -1479596,14 +1479884,6 @@
       ]
     },
     {
-      "key": "07/dkdkfiennwls/wolfram%20language",
-      "loc": 10,
-      "provenance": "Posted source, exact hash verified; execution not yet validated",
-      "source_sha256": [
-        "d2b1fe365d1c80c7db0cbe0f83bdd382f8b347d4746c0b6eb326668dd6713e87"
-      ]
-    },
-    {
       "key": "08/xoronth/hack",
       "loc": 66,
       "provenance": "Posted source, exact hash verified; execution not yet validated",
@@ -1479653,6 +1479933,23 @@
       ]
     },
     {
+      "key": "02/bofstein/excel",
+      "loc": 9,
+      "provenance": "Author-linked workbook; nonblank formula source lines, one representative per relative-copy template on each solution sheet; shared formula followers omitted. Google Sheets formula wrappers restored from the export. Sample workbook, execution unverified.",
+      "source_sha256": [
+        "ed4a8d1b908fe3b6ee4913d3b9f56e4cb67f924f5c16988fcb97ea157c5646dd"
+      ]
+    },
+    {
+      "key": "03/bofstein/excel",
+      "loc": 25,
+      "provenance": "Author-linked workbook; nonblank formula source lines, one representative per relative-copy template on each solution sheet; shared formula followers omitted. Google Sheets formula wrappers restored from the export. Sample workbook, execution unverified.",
+      "source_sha256": [
+        "28bcb3b0e633e9134981ca7c9f0064eecc3b745fd3825410a0e5386814ae2748",
+        "609b58f4f3180804bf4c10088dca65903aa0b4825e22aaf7af3d9e675cbade94"
+      ]
+    },
+    {
       "key": "03/imperfect-fourth/nix",
       "loc": 63,
       "provenance": "Exact posted source reviewed for both parts; duplicate excerpt or separate supporting transcript excluded. Execution not yet validated.",
@@ -1479661,36 +1479958,11 @@
       ]
     },
     {
-      "key": "05/adimcohen/sql",
-      "loc": 128,
-      "provenance": "Exact posted source reviewed for both parts; duplicate excerpt or separate supporting transcript excluded. Execution not yet validated.",
+      "key": "03/jhandros/excel",
+      "loc": 1,
+      "provenance": "Exact posted source reviewed for both parts; execution not yet validated.",
       "source_sha256": [
-        "e29492fefd1f3b53b1b15bde9ce2f9270c5504a17312f5c12a375a82f8806ab3"
-      ]
-    },
-    {
-      "key": "05/ccc_037/rockstar",
-      "loc": 224,
-      "provenance": "Exact posted source reviewed for both parts; duplicate excerpt or separate supporting transcript excluded. Execution not yet validated.",
-      "source_sha256": [
-        "678e00e617ae8b3b2887e34e5394905c6ffa0e30a94f6ce1c499c38b238ab290",
-        "e427b7be4204b06cfad009978a698f80e13271abe94cdd74ee5209cbe167be18"
-      ]
-    },
-    {
-      "key": "06/adimcohen/sql",
-      "loc": 146,
-      "provenance": "Exact posted source reviewed for both parts; duplicate excerpt or separate supporting transcript excluded. Execution not yet validated.",
-      "source_sha256": [
-        "a0f9d28666bf21206dbce2c80173b722b0ea45a8852b2fe3899e6a155255fd34"
-      ]
-    },
-    {
-      "key": "10/tch69/c%2B%2B",
-      "loc": 134,
-      "provenance": "Exact posted source reviewed for both parts; duplicate excerpt or separate supporting transcript excluded. Execution not yet validated.",
-      "source_sha256": [
-        "1844d89bb995d413f17dea18b973f3d52c71657b7e0027fc8c5c9d278342e7a8"
+        "d479990e756c0e66424717f4b0fc7fb1d223d7fbc03c0e57aa7b373eabfa97a7"
       ]
     },
     {
@@ -1479703,6 +1479975,15 @@
       ]
     },
     {
+      "key": "04/musifter/dc",
+      "loc": 2,
+      "provenance": "Both exact one-line dc pipeline commands from the archived author comment; the second explicitly joins all input lines.",
+      "source_sha256": [
+        "a0eba0833b1ef5bfe42b635e1c143c0a6fe9962e8ac154ef605bf7c303c3e455",
+        "aec31ca5d5b10532854f7944877cbd4499dcde36e6b6e147faac3c042ea6dffb"
+      ]
+    },
+    {
       "key": "04/trick_extension9400/batchfile",
       "loc": 154,
       "provenance": "Exact posted source reviewed for both parts; duplicate excerpt or separate supporting transcript excluded. Execution not yet validated.",
@@ -1479712,37 +1479993,28 @@
       ]
     },
     {
-      "key": "05/trick_extension9400/batchfile",
-      "loc": 188,
+      "key": "05/adimcohen/sql",
+      "loc": 128,
       "provenance": "Exact posted source reviewed for both parts; duplicate excerpt or separate supporting transcript excluded. Execution not yet validated.",
       "source_sha256": [
-        "70bc9b3f4043284c2143f45770b4066a5e8e3bc3049c9f7b7a8b35deb3d8e343",
-        "6e50018f7cf03ac6ad9abb7f0cf8792fc02752bd9fdeeb7e9446a1ecde97521e"
+        "e29492fefd1f3b53b1b15bde9ce2f9270c5504a17312f5c12a375a82f8806ab3"
       ]
     },
     {
-      "key": "06/trick_extension9400/batchfile",
-      "loc": 460,
+      "key": "05/boredompwndu/excel",
+      "loc": 22,
+      "provenance": "Exact posted Excel formula computes both parts through successive iterations described by the author.",
+      "source_sha256": [
+        "a83cec48c48f3ae1b8e9418beec4de62e81c47839b9ba36498ee6ca1cc2b6582"
+      ]
+    },
+    {
+      "key": "05/ccc_037/rockstar",
+      "loc": 224,
       "provenance": "Exact posted source reviewed for both parts; duplicate excerpt or separate supporting transcript excluded. Execution not yet validated.",
       "source_sha256": [
-        "808cbfbc95d317a6d97e4589f6c8cc62e05b95feb89e52678d814f57aa5394bb",
-        "859de21ad649624d096b0ecffe9a2a208017834caaca2c6b8a0ff730071f6c69"
-      ]
-    },
-    {
-      "key": "07/adimcohen/sql",
-      "loc": 170,
-      "provenance": "Recovered the author-linked public repository source from the archived Reddit post. Both parts reviewed; exact downloaded file hashes recorded.",
-      "source_sha256": [
-        "30022c89e02df48356d1358f86b6980ae97a61ecfd3326d9691e41080590629c"
-      ]
-    },
-    {
-      "key": "03/jhandros/excel",
-      "loc": 1,
-      "provenance": "Exact posted source reviewed for both parts; execution not yet validated.",
-      "source_sha256": [
-        "d479990e756c0e66424717f4b0fc7fb1d223d7fbc03c0e57aa7b373eabfa97a7"
+        "678e00e617ae8b3b2887e34e5394905c6ffa0e30a94f6ce1c499c38b238ab290",
+        "e427b7be4204b06cfad009978a698f80e13271abe94cdd74ee5209cbe167be18"
       ]
     },
     {
@@ -1479764,11 +1480036,29 @@
       ]
     },
     {
-      "key": "06/hottop7260/kotlin",
-      "loc": 178,
-      "provenance": "Exact posted source reviewed for both parts; execution not yet validated.",
+      "key": "05/trick_extension9400/batchfile",
+      "loc": 188,
+      "provenance": "Exact posted source reviewed for both parts; duplicate excerpt or separate supporting transcript excluded. Execution not yet validated.",
       "source_sha256": [
-        "20db3a0987894c306cf2bb76c1d917f5f63ed635be29f96a2f1ddb04b7066b69"
+        "70bc9b3f4043284c2143f45770b4066a5e8e3bc3049c9f7b7a8b35deb3d8e343",
+        "6e50018f7cf03ac6ad9abb7f0cf8792fc02752bd9fdeeb7e9446a1ecde97521e"
+      ]
+    },
+    {
+      "key": "06/adimcohen/sql",
+      "loc": 146,
+      "provenance": "Exact posted source reviewed for both parts; duplicate excerpt or separate supporting transcript excluded. Execution not yet validated.",
+      "source_sha256": [
+        "a0f9d28666bf21206dbce2c80173b722b0ea45a8852b2fe3899e6a155255fd34"
+      ]
+    },
+    {
+      "key": "06/ccc_037/rockstar",
+      "loc": 239,
+      "provenance": "Both exact author-posted Rockstar paste payloads decoded from the archived Reddit post and same-author Part 2 reply; count nonblank source lines, even if execution remains unavailable.",
+      "source_sha256": [
+        "7091c0e6b6ee098b960b6e028d755a5f5825277c08bf3a74d1d411a4b6ce2f18",
+        "00c92c13ec56e7a795aa80b97379d3963db536ee433cc44ff14c02906dffc641"
       ]
     },
     {
@@ -1479780,13 +1480070,45 @@
       ]
     },
     {
-      "key": "07/dfreiberg/wolfram%20language",
-      "loc": 23,
-      "provenance": "Exact posted source reviewed for both parts; execution not yet validated.",
+      "key": "06/trick_extension9400/batchfile",
+      "loc": 460,
+      "provenance": "Exact posted source reviewed for both parts; duplicate excerpt or separate supporting transcript excluded. Execution not yet validated.",
       "source_sha256": [
-        "2cadc3bef0cb38546ea5d846988de2c1ccc384462f9492bf5f21ce9303f470d1",
-        "d6231d3b3f79ff8bd974f27b6b95321bb0fe8c9b7f937118b3d173a6bc227e1e",
-        "4f5a48e2bd56b003b545e206fedf1fe92ae48e9b6f8eafdfebf14acd636f1a18"
+        "808cbfbc95d317a6d97e4589f6c8cc62e05b95feb89e52678d814f57aa5394bb",
+        "859de21ad649624d096b0ecffe9a2a208017834caaca2c6b8a0ff730071f6c69"
+      ]
+    },
+    {
+      "key": "07/adimcohen/sql",
+      "loc": 170,
+      "provenance": "Recovered the author-linked public repository source from the archived Reddit post. Both parts reviewed; exact downloaded file hashes recorded.",
+      "source_sha256": [
+        "30022c89e02df48356d1358f86b6980ae97a61ecfd3326d9691e41080590629c"
+      ]
+    },
+    {
+      "key": "07/neilnjae/haskell",
+      "loc": 125,
+      "provenance": "Exact author Codeberg 2026 source, matched all 90 noncomment lines from the Reddit-linked article. Shared AoC utilities are excluded. Full source replaces incomplete 92-line historical article excerpts.",
+      "source_sha256": [
+        "509dd8d930f0e12d39b094cdebdd384ade97b1e0df73e3475950a923445c715c"
+      ]
+    },
+    {
+      "key": "08/jhandros/excel",
+      "loc": 1,
+      "provenance": "One combined two-part Excel formula from the archived author comment; Reddit Markdown escapes decoded.",
+      "source_sha256": [
+        "860dad11a5154736d16d24342730b73db7d7a7fa76183513d0ed07e8c7d2331f"
+      ]
+    },
+    {
+      "key": "08/trick_extension9400/batchfile",
+      "loc": 136,
+      "provenance": "Both original Windows Batch files recovered from the two links in the archived Reddit comment.",
+      "source_sha256": [
+        "7ed6c2360ee76e11a0c5598b290745e72a45ea6a18dba6eafe5f1bf368ccb53a",
+        "51fd8db841cf82772924792bf7844d346eb1ca67e17a647a3d1586501fa6c029"
       ]
     },
     {
@@ -1479822,40 +1480144,6 @@
       ]
     },
     {
-      "key": "11/andreasnl/uiua",
-      "loc": 13,
-      "provenance": "Exact posted source reviewed for both parts; execution not yet validated.",
-      "source_sha256": [
-        "9db5b86861eb574178c2d86f54a3c3f91c4c06a37e95f42d92cc3502d0a91ef9"
-      ]
-    },
-    {
-      "key": "08/trick_extension9400/batchfile",
-      "loc": 136,
-      "provenance": "Both original Windows Batch files recovered from the two links in the archived Reddit comment.",
-      "source_sha256": [
-        "7ed6c2360ee76e11a0c5598b290745e72a45ea6a18dba6eafe5f1bf368ccb53a",
-        "51fd8db841cf82772924792bf7844d346eb1ca67e17a647a3d1586501fa6c029"
-      ]
-    },
-    {
-      "key": "08/jhandros/excel",
-      "loc": 1,
-      "provenance": "One combined two-part Excel formula from the archived author comment; Reddit Markdown escapes decoded.",
-      "source_sha256": [
-        "860dad11a5154736d16d24342730b73db7d7a7fa76183513d0ed07e8c7d2331f"
-      ]
-    },
-    {
-      "key": "04/musifter/dc",
-      "loc": 2,
-      "provenance": "Both exact one-line dc pipeline commands from the archived author comment; the second explicitly joins all input lines.",
-      "source_sha256": [
-        "a0eba0833b1ef5bfe42b635e1c143c0a6fe9962e8ac154ef605bf7c303c3e455",
-        "aec31ca5d5b10532854f7944877cbd4499dcde36e6b6e147faac3c042ea6dffb"
-      ]
-    },
-    {
       "key": "10/runnerx4/scheme",
       "loc": 124,
       "provenance": "Combined posted Scheme source supplies both parts, with separately linked third-party priority queue dependency excluded from solution LOC.",
@@ -1479864,36 +1480152,11 @@
       ]
     },
     {
-      "key": "05/boredompwndu/excel",
-      "loc": 22,
-      "provenance": "Exact posted Excel formula computes both parts through successive iterations described by the author.",
+      "key": "10/tch69/c%2B%2B",
+      "loc": 134,
+      "provenance": "Exact posted source reviewed for both parts; duplicate excerpt or separate supporting transcript excluded. Execution not yet validated.",
       "source_sha256": [
-        "a83cec48c48f3ae1b8e9418beec4de62e81c47839b9ba36498ee6ca1cc2b6582"
-      ]
-    },
-    {
-      "key": "02/bofstein/excel",
-      "loc": 9,
-      "provenance": "Author-linked workbook; nonblank formula source lines, one representative per relative-copy template on each solution sheet; shared formula followers omitted. Google Sheets formula wrappers restored from the export. Sample workbook, execution unverified.",
-      "source_sha256": [
-        "ed4a8d1b908fe3b6ee4913d3b9f56e4cb67f924f5c16988fcb97ea157c5646dd"
-      ]
-    },
-    {
-      "key": "03/bofstein/excel",
-      "loc": 25,
-      "provenance": "Author-linked workbook; nonblank formula source lines, one representative per relative-copy template on each solution sheet; shared formula followers omitted. Google Sheets formula wrappers restored from the export. Sample workbook, execution unverified.",
-      "source_sha256": [
-        "28bcb3b0e633e9134981ca7c9f0064eecc3b745fd3825410a0e5386814ae2748",
-        "609b58f4f3180804bf4c10088dca65903aa0b4825e22aaf7af3d9e675cbade94"
-      ]
-    },
-    {
-      "key": "07/neilnjae/haskell",
-      "loc": 125,
-      "provenance": "Exact author Codeberg 2026 source, matched all 90 noncomment lines from the Reddit-linked article. Shared AoC utilities are excluded. Full source replaces incomplete 92-line historical article excerpts.",
-      "source_sha256": [
-        "509dd8d930f0e12d39b094cdebdd384ade97b1e0df73e3475950a923445c715c"
+        "1844d89bb995d413f17dea18b973f3d52c71657b7e0027fc8c5c9d278342e7a8"
       ]
     },
     {
@@ -1488751,6 +1489014,13 @@
       ]
     },
     {
+      "key": "06/hottop7260/kotlin",
+      "loc": 178,
+      "source_sha256": [
+        "20db3a0987894c306cf2bb76c1d917f5f63ed635be29f96a2f1ddb04b7066b69"
+      ]
+    },
+    {
       "key": "06/house_carpenter/python",
       "loc": 114,
       "source_sha256": [
@@ -1489814,6 +1490084,22 @@
       "loc": 208,
       "source_sha256": [
         "63c3a55f6fc58f3b17a72056e8f701aeca1c93bffea55977ceff0c6218a00495"
+      ]
+    },
+    {
+      "key": "07/dfreiberg/wolfram%20language",
+      "loc": 23,
+      "source_sha256": [
+        "2cadc3bef0cb38546ea5d846988de2c1ccc384462f9492bf5f21ce9303f470d1",
+        "d6231d3b3f79ff8bd974f27b6b95321bb0fe8c9b7f937118b3d173a6bc227e1e",
+        "4f5a48e2bd56b003b545e206fedf1fe92ae48e9b6f8eafdfebf14acd636f1a18"
+      ]
+    },
+    {
+      "key": "07/dkdkfiennwls/wolfram%20language",
+      "loc": 10,
+      "source_sha256": [
+        "d2b1fe365d1c80c7db0cbe0f83bdd382f8b347d4746c0b6eb326668dd6713e87"
       ]
     },
     {
@@ -1492994,6 +1493280,13 @@
         "62ef94b385b6fe95f93608474b6acee689cbea75a95a086d1cb25c05bbbb4b9f",
         "85d21e2aaa419469992d946d2b2707305e03883da981f8e909bc6a7374f0795d",
         "a46ecc878e3245aacc3318578628f5da0f353fc38323f69c654e1d684f067efa"
+      ]
+    },
+    {
+      "key": "11/andreasnl/uiua",
+      "loc": 13,
+      "source_sha256": [
+        "9db5b86861eb574178c2d86f54a3c3f91c4c06a37e95f42d92cc3502d0a91ef9"
       ]
     },
     {

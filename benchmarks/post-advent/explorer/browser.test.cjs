@@ -785,6 +785,21 @@ test("percentile scale and shareable language overview", async t=>{
   await page.click('#languages [data-language-overview="Mech"]');
   assert.equal(await page.locator("#overview-table tr").count(),12);
   assert.equal(await page.locator("#overview-chart .overview-point").count(),12);
+  const overviewStats=await page.evaluate(()=>{
+    const values=overviewRows.map(r=>r.ms).filter(v=>v>0);
+    const mean=values.reduce((a,b)=>a+b,0)/values.length;
+    const expectedDeviation=Math.sqrt(values.reduce((a,b)=>a+(b-mean)**2,0)/(values.length-1));
+    return {text:overviewStat('ms',time,'0 ms'),expectedDeviation,
+      actual:overviewStatistics(observations(overviewRows,'ms')),empty:overviewStatistics([]),
+      singleton:overviewStatistics([2]),constant:overviewStatistics([2,2]),example:overviewStatistics([2,4,6])};
+  });
+  assert.equal(overviewStats.actual.sd,overviewStats.expectedDeviation);
+  assert.deepEqual(overviewStats.empty,{median:null,sd:null});
+  assert.deepEqual(overviewStats.singleton,{median:2,sd:null});
+  assert.deepEqual(overviewStats.constant,{median:2,sd:0});
+  assert.deepEqual(overviewStats.example,{median:4,sd:2});
+  assert.match(await page.innerText('#overview-summary'),/Median ± sample standard deviation/);
+  assert.ok((await page.innerText('#overview-summary')).includes(overviewStats.text));
   assert.equal(new URL(page.url()).searchParams.get("language"),"Mech");
   await page.reload();
   assert.ok(await page.locator("#language-overview").isVisible());

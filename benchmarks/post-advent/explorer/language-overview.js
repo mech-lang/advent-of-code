@@ -61,7 +61,17 @@ function closeLanguageOverview(push=true){
   if(push)overviewURL(true);
   draw();window.scrollTo(0,0);
 }
-function overviewMedian(field){return median(observations(overviewRows,field));}
+function overviewStatistics(values){
+  if(!values.length)return {median:null,sd:null};
+  const mean=values.reduce((sum,value)=>sum+value,0)/values.length;
+  return {median:median(values),sd:values.length<2?null:Math.sqrt(values.reduce((sum,value)=>sum+(value-mean)**2,0)/(values.length-1))};
+}
+function overviewStat(field,format,zero){
+  const stats=overviewStatistics(observations(overviewRows,field));
+  if(stats.median===null)return '—';
+  const spread=stats.sd===null?'—':stats.sd===0?zero:format(stats.sd);
+  return format(stats.median)+' ± '+spread;
+}
 function overviewHasRuntime(row){return runtimeStrategies.has(overviewLanguage)?runtimeAlias(row)===overviewLanguage:row.lang===overviewLanguage}
 function renderLanguageOverview(){
   overviewField=overviewPopulation();
@@ -69,11 +79,11 @@ function renderLanguageOverview(){
   const measured=overviewRows.filter(r=>r.ms>0&&r.residentMs>0);
   $('overview-coverage').textContent=plural(overviewRows.length,'submission')+' · '+new Set(overviewRows.map(r=>r.day)).size+'/12 days · '+measured.length+' with both timing windows';
   $('overview-summary').innerHTML='<h2>Across measured days</h2>'+infoStats([
-    ['Median launch',time(overviewMedian('ms'))],['Median launch ratio',ratio(overviewMedian('speed'))],
-    ['Median resident',time(overviewMedian('residentMs'))],['Median resident ratio',ratio(overviewMedian('residentRatio'))],
-    ['Median LOC',overviewMedian('loc')??'—'],['Median peak RSS',memory(overviewMedian('rss'))],
-    ['Median compile time',buildTime(overviewMedian('compileMs'))],['Median binary size',fileSize(overviewMedian('bytes'))]
-  ])+'<p class="quiet">Median of daily medians. Ratios use the day’s minimum in the selected dataset. All build targets are included.</p>';
+    ['Launch time',overviewStat('ms',time,'0 ms')],['Launch / fastest',overviewStat('speed',ratio,'0.00×')],
+    ['Resident time',overviewStat('residentMs',time,'0 ms')],['Resident / fastest',overviewStat('residentRatio',ratio,'0.00×')],
+    ['LOC',overviewStat('loc',num,'0')],['Peak RSS',overviewStat('rss',memory,'0 MiB')],
+    ['Compile time',overviewStat('compileMs',buildTime,'0 ms')],['Binary size',overviewStat('bytes',fileSize,'0 KiB')]
+  ])+'<p class="quiet">Median ± sample standard deviation of daily medians. A single measured day has no standard deviation (—). Ratios use the day’s minimum in the selected dataset. All build targets are included.</p>';
   renderOverviewChart();renderOverviewTable();
 }
 function overviewPlotRows(){

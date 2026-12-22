@@ -90,6 +90,26 @@ class SurveyTest(unittest.TestCase):
         case['rounds']=10
         with self.assertRaises(ValueError):measured_window(data,key,'resident',cohorts)
 
+    def test_long_single_requires_sealed_minute_scale_policy(self):
+        from explorer.survey import measured_window
+        key=self.sample['key']
+        data=self.window | dict(samples_ns=[90_000_000_000],median_ns=90_000_000_000,warmup_ns=[],input_sha256='f'*64,output_sha256=[['c'*64]])
+        case=dict(key=key,identity=data['identity'],rounds=1,windows=['resident'])
+        plan=dict(controls=[],input_sha256=data['input_sha256'],cases=[case],sampling_policy='long-single-v1',warmups=0,minimum_window_ns=60_000_000_000)
+        def seal(window):
+            return window | dict(sample_seals=[checksum(dict(key=key,window='resident',round=0,ns=window['samples_ns'][0],identity=window['identity'],plan=window['plan'],input_sha256=window['input_sha256'],stdout=['c'*64],peak_rss_bytes=None))])
+        data=seal(data)
+        cohorts={data['plan']:dict(public_plan=plan)}
+        self.assertEqual(measured_window(data,key,'resident',cohorts)['runs'],1)
+        with self.assertRaises(ValueError):measured_window(data,key,'resident',{})
+        with self.assertRaises(ValueError):measured_window(seal(data | dict(samples_ns=[1_000_000],median_ns=1_000_000)),key,'resident',cohorts)
+        with self.assertRaises(ValueError):measured_window(data | dict(warmup_ns=[1]),key,'resident',cohorts)
+        case['rounds']=4
+        with self.assertRaises(ValueError):measured_window(data,key,'resident',cohorts)
+        case['rounds']=1
+        del plan['sampling_policy']
+        with self.assertRaises(ValueError):measured_window(data,key,'resident',cohorts)
+
     def test_recovered_adapter_details_and_source_counts(self):
         sample=self.sample | dict(adapter_provenance={'descriptions':['Restore the author input entrypoint.']},
                                   source_files=[{'sha256':'a'*64,'loc':9}])

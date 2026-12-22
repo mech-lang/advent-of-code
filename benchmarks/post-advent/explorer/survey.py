@@ -22,7 +22,7 @@ def checksum(value):
 
 def measured_window(value,key,window,cohorts):
     ns=value['samples_ns']
-    if len(ns) not in (4,6,10,256) or any(type(n) is not int or n<=0 for n in ns):
+    if len(ns) not in (1,4,6,10,256) or any(type(n) is not int or n<=0 for n in ns):
         raise ValueError('Invalid retiming vector')
     if median(ns)!=value['median_ns'] or not valid_digest(value['identity']) or not valid_digest(value['plan']):
         raise ValueError('Retiming sample identity or median mismatch')
@@ -30,6 +30,13 @@ def measured_window(value,key,window,cohorts):
         raise ValueError('Retiming output identity mismatch')
     cohort=cohorts.get(value['plan'],{})
     public_plan=cohort.get('public_plan')
+    long_single=public_plan and public_plan.get('sampling_policy')=='long-single-v1'
+    if len(ns)==1:
+        if (not long_single or public_plan.get('warmups')!=0 or value.get('warmup_ns')!=[]
+                or public_plan.get('minimum_window_ns')!=60_000_000_000 or ns[0]<public_plan['minimum_window_ns']):
+            raise ValueError('Single observations require the sealed long-running protocol')
+    elif long_single:
+        raise ValueError('Long-running protocol requires exactly one observation')
     if len(ns)==256 and not public_plan:
         raise ValueError('Extended vectors require a sealed plan')
     if public_plan:
@@ -157,6 +164,8 @@ def retiming_rows(root, entries, current=None):
         if launch:
             window=measured_window(launch,key,'launch',cohorts)
             row.update(ms=window['ms'],runs=window['runs'],runtimeIdentity=launch['identity'])
+            if window['runs']==1:
+                row['notes'].append('Long-running submission: one measured execution per window; no warmups or estimate of run-to-run variation. Both puzzle and alternate inputs passed exact validation.')
             if key in variants:
                 variant=variants.pop(key)
                 if variant['identity']!=launch['identity'] or RUNTIMES.get(row['lang'],{}).get(variant['runtime'])!=variant['strategy']:

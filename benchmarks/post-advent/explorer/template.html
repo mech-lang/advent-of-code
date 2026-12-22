@@ -42,6 +42,11 @@
         <div class="row"><h2>Language filters</h2><button id="reset-groups" class="link">Clear filters</button></div>
         <details id="execution-filter"><summary>Execution strategy <span id="execution-selection"></span></summary><div id="execution-groups" class="group-options"></div></details>
       </section>
+      <section id="strategy-controls" class="languages strategy-controls" aria-label="Execution strategy medians" hidden>
+        <div class="row"><h2>Strategy medians</h2><div><button class="link" data-strategy-action="all">All</button><button class="link" data-strategy-action="none">None</button></div></div>
+        <div class="row strategy-list-head"><span>Show median</span><span>Pin σ</span></div>
+        <div id="strategy-list"></div>
+      </section>
       <section class="languages">
         <div class="row"><h2>Languages <span id="language-count"></span></h2><div><button class="link" id="all-lang">All</button><button class="link" id="no-lang">None</button><button class="link" id="mech-only">Mech</button></div></div>
         <div class="search"><svg viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="6"/><path d="m13 13 5 5"/></svg><input id="search" type="search" placeholder="Find a language" aria-label="Find a language"></div>
@@ -51,7 +56,7 @@
     </aside>
     <article>
       <section class="chart-card">
-        <div class="title"><div><h2 id="plot-title"></h2><div id="subtitle"></div><small id="standalone-summary" hidden></small></div><div class="chart-actions"><a id="chart-open-explorer" class="link standalone-open" target="_blank" rel="noopener noreferrer" hidden>Open explorer ↗</a><button id="share-chart" class="bordered" title="Link or embed this chart"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 12l4-4m-6 5-2 2a3 3 0 0 1-4-4l4-4a3 3 0 0 1 4 0m6-1 2-2a3 3 0 0 1 4 4l-4 4a3 3 0 0 1-4 0" transform="translate(1 1) scale(.9)"/></svg>Share</button><button id="enlarge" class="bordered" title="Expand chart" aria-label="Expand chart" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="M2 8V2h6m4 0h6v6m0 4v6h-6m-4 0H2v-6"/></svg></button></div></div>
+        <div class="title"><div><h2 id="plot-title"></h2><div id="subtitle"></div><small id="standalone-summary" hidden></small></div><div class="chart-actions"><a id="chart-open-explorer" class="link standalone-open" target="_blank" rel="noopener noreferrer" hidden>Open explorer ↗</a><button id="share-chart" class="bordered" title="Link or embed this chart"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 12l4-4m-6 5-2 2a3 3 0 0 1-4-4l4-4a3 3 0 0 1 4 0m6-1 2-2a3 3 0 0 1 4 4l-4 4a3 3 0 0 1-4 0" transform="translate(1 1) scale(.9)"/></svg>Share</button><button id="fullscreen-controls" type="button" class="bordered" aria-pressed="false" hidden>Controls</button><button id="enlarge" class="bordered" title="Fullscreen chart" aria-label="Fullscreen chart" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 8V2h6m4 0h6v6m0 4v6h-6m-4 0H2v-6"/></svg><span id="fullscreen-label" hidden>Exit fullscreen</span></button></div></div>
         <div id="study-note">
           <span id="study-caption" aria-live="polite"></span>
           <button type="button" id="evidence" class="link">Compare builds</button>

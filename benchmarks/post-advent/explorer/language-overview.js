@@ -34,7 +34,8 @@ function openLanguageOverview(lang,key=null,push=true,params=null){
   }
   clearHover();
   if($('inspector').open)$('inspector').close();
-  document.body.classList.remove('expanded','open');
+  if(document.body.classList.contains('expanded'))setFullscreen(false);
+  document.body.classList.remove('open');
   overviewLanguage=lang;overviewSelected=key;
   for(const control of overviewControls){
     const select=$('overview-'+control);

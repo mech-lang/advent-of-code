@@ -18,8 +18,9 @@ function showInfo(el){
   clearHover();
   if(!el)return;
   hovered=el;
-  if(el.dataset.strategy){
-    const g=scatterState?.strategyGroups.get(el.dataset.strategy)?.summary;
+  const strategy=el.dataset.strategy??el.dataset.strategyRail;
+  if(strategy){
+    const g=scatterState?.strategyGroups.get(strategy)?.summary;
     if(!g)return;
     highlight(null,g.id);
     const info=axisRatios(g),note=plural(g.members.length,'language')+' · '+plural(g.submissions,'submission')+' · median of language medians';
@@ -83,7 +84,7 @@ function showInfo(el){
 }
 function placeTip(x,y){
   const tip=$('tooltip');
-  if(!hovered||hovered.dataset.rail)return;
+  if(!hovered||hovered.dataset.rail||hovered.closest('#strategy-list'))return;
   tip.hidden=false;
   const w=tip.offsetWidth,h=tip.offsetHeight;
   tip.style.left=Math.max(6,x+w+20>innerWidth?x-w-12:x+14)+'px';
@@ -169,7 +170,7 @@ function inspectRow(r,fromPlot){
   dialog('Day '+r.day+' · '+r.lang,html);
 }
 function inspectStrategy(id){
-  const g=scatterState?.strategyGroups.get(id)?.summary;if(!g)return;
+  const g=scatterState?.strategyGroups.get(id)?.summary??executionStrategySummaries(model.summaries).find(s=>s.id===id);if(!g)return;
   const members=g.members.slice().sort((a,b)=>a.lang.localeCompare(b.lang));
   dialog(g.label,infoStats([[model.x.title,ratio(g.x)],[model.y.title,ratio(g.y)],['Languages',members.length],['Submissions',g.submissions]])+
     '<p>Each represented language runtime contributes one median. The covariance ellipses show the spread of these medians.</p><h3>Language runtimes</h3>'+
@@ -226,7 +227,7 @@ function methodology(){
     <p>Only directly measured submissions enter a timing view. No startup time is subtracted. A 1× result is relative to the available sample on that day, which can be a single entry. Missing timings never count as zero. Memory is the original whole-process peak in every view.</p>
     <h3>Compile time</h3><p>Wall time for a fresh build of the selected program, including required linking and packaging. The clock covers compiler commands, excluding source staging, downloads, execution and answer checks. Separate part builds are summed. Preinstalled libraries and toolchain caches may be reused. Mech includes Cranelift compilation, retained project export and linking a prebuilt host. Export runs alongside linking, which also strips symbols. The host ships with the compiler. JVM and .NET builds emit managed code. The RISC-V build produces an ELF file that runs under an emulator. Standard builds include native, JVM, .NET, RISC-V and JavaScript output. TypeScript timing measures Node type stripping, without type checking. Choose All targets or an individual runtime to include optional bytecode compilation. These builds are measured separately from launching a script. Optional targets include Clojure JVM classes, PHP OPcache files and signed Node single executables with a V8 code cache. Julia package builds precompile the entry point and use strict module loading. Size includes the Julia module cache and shared library. These are separate builds of the submitted scripts. Uiua compiles to text assembly. JavaScript and Uiua text outputs have no binary size. Runtime JIT work is excluded. Compiled files can come from a separate answer-checked build of the same submission. The detail view identifies these files. Each entry has one answer-checked sample. Box plots and Scatter divide by the fastest measured build for each day.</p>
     <h3>Binary size</h3><p>Native executables are selected by default. Choose a target to see the sizes of JVM JAR, CAR or class files, .NET entry assemblies, RISC-V ELF files or runtime-specific compiled files. Node executables include the runtime. PHP bytecode and Clojure classes require a separate runtime. All targets pools these formats, whose runtime dependencies and packaging differ. Separate executables for each part are added together. Repeated calls to the same file count once. Rebuilt programs were checked against the puzzle answers. Files retain their build settings, including any embedded input, symbols or statically linked runtime. Shared libraries, separate debug files, text scripts and interpreters are excluded. JavaScript output has no binary size. Build and size ratios use the daily minimum for the selected output group. Missing measurements are omitted. Box plots and Scatter divide by the smallest measured total for each day.</p>
-    <h3>Language groups and rankings</h3><p>Language colors can be switched to execution strategy colors. Execution strategy describes the benchmark implementation family, using a mixed group where multiple approaches are represented and an unverified group when the backend has not been established. The strategy describes the measured implementation family. Rankings use one value per language and dimension, taking the median across daily ratios. Choose the best measured result for each dimension per day to compare best entries. The log₂ distance from the reference is divided by the sample standard deviation of the selected language values in that dimension. Missing values are omitted and coverage is displayed in the details.</p><h3>Daily baselines</h3><p>Both replays and the raw survey divide by the lowest median for the day within the active dataset. Survey · adjusted divides launch medians by the Mech control from the same batch, then by the lowest adjusted value. Resident times use raw medians. The two survey windows, memory, build time and binary size can refer to different builds. Do not subtract windows to estimate startup time. Peak memory uses the day’s smallest median peak RSS. We collect RSS during launch trials or in dedicated runs, separately from resident timing. Source length uses nonblank solution lines. For the scatter, divide each length by that day’s shortest measured source. Only entries with both axis values appear in Scatter. Hiding languages leaves baselines unchanged.</p>
+    <h3>Language groups and rankings</h3><p>Language colors can be switched to execution strategy colors. Execution strategy describes the measured implementation family. Where a language uses multiple runtimes in this survey, those runtimes appear separately in execution-strategy mode. Specialized engines execute queries, constraints, formulas or graphical models. Each strategy median gives one equal observation to every visible language runtime; hover its median or pin its covariance ellipses in the sidebar. Rankings use one value per language and dimension, taking the median across daily ratios. Choose the best measured result for each dimension per day to compare best entries. The log₂ distance from the reference is divided by the sample standard deviation of the selected language values in that dimension. Missing values are omitted and coverage is displayed in the details.</p><h3>Daily baselines</h3><p>Both replays and the raw survey divide by the lowest median for the day within the active dataset. Survey · adjusted divides launch medians by the Mech control from the same batch, then by the lowest adjusted value. Resident times use raw medians. The two survey windows, memory, build time and binary size can refer to different builds. Do not subtract windows to estimate startup time. Peak memory uses the day’s smallest median peak RSS. We collect RSS during launch trials or in dedicated runs, separately from resident timing. Source length uses nonblank solution lines. For the scatter, divide each length by that day’s shortest measured source. Only entries with both axis values appear in Scatter. Hiding languages leaves baselines unchanged.</p>
     <p>The original and updated Mech builds ran alongside the finalists for 1,001 rounds on Day 2 and 501 rounds on Days 7 and 9. Earlier batches use the measured ratio between the two Mech builds to put them on the current scale. Their raw times are unchanged.</p>
     <h3>Code golf</h3><p>We flag submissions whose authors describe golfing the solution or minimizing bytes, characters or keystrokes. A short line count alone does not qualify. The count beside the filter opens the reviewed posts. Some unmarked entries may also be golfed.</p>
     <p>Choose <b>Golfed only</b> to compare flagged submissions or <b>No golf</b> to exclude them. Both modes recalculate the daily baselines for every metric before language filters. Raw measurements stay the same.</p>
@@ -307,17 +308,41 @@ $('no-days').onclick=()=>{state.days.clear();render()};
 $('all-lang').onclick=()=>{state.langs=new Set(names);render()};
 $('no-lang').onclick=()=>{state.langs.clear();render()};
 $('mech-only').onclick=()=>{state.groupFilters=defaultLanguageGroups();selectLanguage('Mech','only')};
-$('color-mode').onchange=()=>{state.colorMode=$('color-mode').value;if(state.colorMode==='execution')$('execution-filter').open=true;render(false,false)};
+$('color-mode').onchange=()=>{state.colorMode=$('color-mode').value;render(false,false)};
 $('reset-groups').onclick=()=>{state.groupFilters=defaultLanguageGroups();render()};
 for(const dimension of Object.keys(languageGroups)){
   const panel=$(dimension+'-groups');
   panel.addEventListener('change',e=>{const id=e.target.dataset.category;if(!id)return;const selected=state.groupFilters[dimension];if(e.target.checked)selected.add(id);else selected.delete(id);render()});
   panel.addEventListener('click',e=>{const action=e.target.closest('[data-group-action]')?.dataset.groupAction;if(!action)return;state.groupFilters[dimension]=new Set(action==='all'?Object.keys(languageGroups[dimension]):[]);render()});
 }
+function updateStrategyPresentation(){strategyRail();draw();syncLocation()}
+$('strategy-controls').addEventListener('change',e=>{
+  const id=e.target.dataset.strategyVisible;if(!id)return;
+  if(e.target.checked)state.strategyMedians.add(id);
+  else state.strategyMedians.delete(id);
+  updateStrategyPresentation();
+  $('strategy-list').querySelector(`[data-strategy-visible="${id}"]`)?.focus({preventScroll:true});
+});
+$('strategy-controls').addEventListener('click',e=>{
+  const action=e.target.closest('[data-strategy-action]')?.dataset.strategyAction;
+  if(action){state.strategyMedians=new Set(action==='all'?Object.keys(languageGroups.execution):[]);updateStrategyPresentation();return;}
+  const id=e.target.closest('[data-strategy-pin]')?.dataset.strategyPin;if(!id)return;
+  if(!state.pinnedStrategies.delete(id)){state.pinnedStrategies.add(id);state.strategyMedians.add(id);if($('show-medians').value==='off')$('show-medians').value='highlight';if($('sigma').value==='off')$('sigma').value='both';}
+  updateStrategyPresentation();
+  $('strategy-list').querySelector(`[data-strategy-pin="${id}"]`)?.focus({preventScroll:true});
+});
 $('group-legend').onclick=e=>{const button=e.target.closest('[data-toggle-group]');if(!button)return;const dimension=button.dataset.toggleGroup,id=button.dataset.category,set=state.groupFilters[dimension];if(e.shiftKey)state.groupFilters[dimension]=new Set([id]);else if(!set.delete(id))set.add(id);render()};
 $('ranking-statistic').onchange=()=>render();
 $('ranking-reference').onchange=()=>{state.rankingReference=$('ranking-reference').value;draw();syncLocation()};
 $('languages').onchange=e=>{
+  const parent=e.target.dataset.runtimeParent;
+  if(parent){
+    const related=[parent,...[...runtimeStrategies].filter(([,v])=>v.parent===parent).map(([k])=>k)];
+    for(const name of related){if(e.target.checked)state.langs.add(name);else state.langs.delete(name)}
+    render();
+    [...$('languages').querySelectorAll('[data-runtime-parent]')].find(b=>b.dataset.runtimeParent===parent)?.focus({preventScroll:true});
+    return;
+  }
   const lang=e.target.dataset.lang;
   if(!lang)return;
   selectLanguage(lang);
@@ -379,15 +404,30 @@ $('inspector').addEventListener('click',e=>{
 });
 $('reset').onclick=reset;
 $('filters-toggle').onclick=e=>e.currentTarget.setAttribute('aria-expanded',document.body.classList.toggle('open'));
-$('enlarge').onclick=()=>{
-  const on=document.body.classList.toggle('expanded');
-  $('enlarge').setAttribute('aria-pressed',on);
-  const msg=on?'Restore chart':'Expand chart';$('enlarge').title=msg;$('enlarge').setAttribute('aria-label',msg);
+function setFullscreen(on){
+  document.body.classList.toggle('expanded',on);
+  document.body.classList.remove('expanded-controls');
+  $('fullscreen-controls').hidden=!on;
+  $('fullscreen-controls').setAttribute('aria-pressed','false');
+  $('fullscreen-controls').textContent='Controls';
+  $('fullscreen-label').hidden=!on;
+  $('enlarge').setAttribute('aria-pressed',String(on));
+  const msg=on?'Exit fullscreen':'Fullscreen chart';$('enlarge').title=msg;$('enlarge').setAttribute('aria-label',msg);
+  for(const id of ['filters','filters-toggle','tabs'])$(id).inert=on;
+  clearHover();
+}
+$('enlarge').onclick=()=>setFullscreen(!document.body.classList.contains('expanded'));
+$('fullscreen-controls').onclick=()=>{
+  const on=document.body.classList.toggle('expanded-controls');
+  $('fullscreen-controls').setAttribute('aria-pressed',String(on));
+  $('fullscreen-controls').textContent=on?'Hide controls':'Controls';
+  $('filters').inert=!on;
+  clearHover();
 };
-for(const parent of [$('chart-wrap'),$('languages')]){
+for(const parent of [$('chart-wrap'),$('languages'),$('strategy-list')]){
   parent.addEventListener('pointermove',e=>{
     if(e.pointerType==='touch'||scatterState?.gesturing)return;
-    showInfo(e.target.closest('[data-inspect],[data-key],[data-rail],[data-strategy]'));
+    showInfo(e.target.closest('[data-inspect],[data-key],[data-rail],[data-strategy],[data-strategy-rail]'));
     placeTip(e.clientX,e.clientY);
   });
   parent.addEventListener('pointerleave',clearHover);
@@ -401,6 +441,8 @@ $('chart-wrap').addEventListener('focusin',e=>{
   const b=el.getBoundingClientRect();showInfo(el);placeTip(b.left+b.width/2,b.top+b.height/2);
 });
 $('chart-wrap').addEventListener('focusout',clearHover);
+$('strategy-list').addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))showInfo(e.target.closest('[data-strategy-rail]'))});
+$('strategy-list').addEventListener('focusout',clearHover);
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&!$('inspector').open&&document.body.classList.contains('expanded'))$('enlarge').click();
   if(['Enter',' '].includes(e.key)&&e.target.matches('svg [role="button"]')){
@@ -466,6 +508,8 @@ function chartURL(){
   setChartParameter(url,'days',state.days.size===DAYS.length?'all':[...state.days].sort((a,b)=>a-b).join(',')||'none','all');
   setChartParameter(url,'languages',state.langs.size===names.length?'all':[...state.langs].sort().join(',')||'none','all');
   setChartParameter(url,'pinned',[...state.pinned].sort().join(','),'');
+  setChartParameter(url,'strategy-medians',state.strategyMedians.size===Object.keys(languageGroups.execution).length?'all':[...state.strategyMedians].sort().join(',')||'none','all');
+  setChartParameter(url,'strategy-pins',[...state.pinnedStrategies].sort().join(','),'');
   setChartParameter(url,'minimum',requestedMinimum,1);
   setChartParameter(url,'top',+$('top-n').value,10);
   setChartParameter(url,'other',state.view==='pie'&&state.other?1:0,0);
@@ -529,7 +573,6 @@ for(const [dimension,groups] of Object.entries(languageGroups)){
     $(dimension+'-filter').open=true;
   }
 }
-if(state.colorMode==='execution')$('execution-filter').open=true;
 if(initial.get('ranking-statistic')==='best')$('ranking-statistic').value='best';
 if(names.includes(initial.get('ranking-reference')))state.rankingReference=initial.get('ranking-reference');
 for(const k of ['x','y'])if(Object.hasOwn(metrics,initial.get(k)))$('axis-'+k).value=initial.get(k);
@@ -553,6 +596,9 @@ function selectedFromURL(key,available,convert=x=>x){
 state.days=selectedFromURL('days',DAYS,Number)??state.days;
 state.langs=selectedFromURL('languages',names)??state.langs;
 state.pinned=selectedFromURL('pinned',names)??state.pinned;
+const strategyIds=Object.keys(languageGroups.execution);
+state.strategyMedians=selectedFromURL('strategy-medians',strategyIds)??state.strategyMedians;
+state.pinnedStrategies=selectedFromURL('strategy-pins',strategyIds)??state.pinnedStrategies;
 if(initial.has('minimum'))requestedMinimum=Math.max(1,Math.min(50,Math.round(+initial.get('minimum'))||1));
 if(initial.has('top')){
   state.top=Math.max(1,Math.min(+$('top-n').max,Math.round(+initial.get('top'))||10));

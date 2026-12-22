@@ -65435,6 +65435,48 @@
       },
       "public_plan_sha256": "fdfc0535d36012b13ce20884cfc869f5a4703fb754d5cd432db093a7e7845d7a"
     },
+    "de29b3ba7a00742e99cca0e353d25578fafc3bcc3e0c6b57411565a15c0d3cdf": {
+      "batch": "survey-v434",
+      "collector": {
+        "answers": "64e97944531cbaa2f112c9e442a049d6d2dc8c5a8e69c0fa1bdd92cb6d045dfc",
+        "collector": "b7ef66e57653d42b627fcf14ff769e46b6df5a6fdd241117e79ff04a0e342f02",
+        "meter": "74128d429f3d2ad932e32331e265f64d40bd8ec52c3113e3d7b03d78dca90cf7",
+        "python": "4d4c42c0ebf9bf42e9aa2c0e56843632347a1f1c22d4a9f680b4f87fb241d0e6",
+        "runner": "e8ec11e0d962adb98872eef3bd1d017e73fd1d35edee5e6cabfb024c2e7eee98"
+      },
+      "collector_provenance": "hash bound at admission",
+      "day": 11,
+      "public_plan": {
+        "adaptive_cost_basis": "historical launch and resident when available; otherwise measured admission cost",
+        "alternate_expected_sha256": "f1caad1bedde1926c49bad1d68aef39f0f15626e86ad0a7d46cd2ccd185e19cf",
+        "alternate_input_sha256": "841f56e42e9090f26e2ee79978151881025c3c5c4c5c2a8eb296c430ed3aad0f",
+        "batch": "survey-v434",
+        "cases": [
+          {
+            "admission_collector_sha256": "b7ef66e57653d42b627fcf14ff769e46b6df5a6fdd241117e79ff04a0e342f02",
+            "identity": "8bc498f3b408d4306db315c4af082510d517b3de4d2f9f0f33f3c60da4cfa50f",
+            "key": "11/flwyd/r",
+            "rounds": 10,
+            "transport": [
+              "pipe"
+            ],
+            "windows": [
+              "launch",
+              "resident"
+            ]
+          }
+        ],
+        "controls": [],
+        "day": 11,
+        "expected_sha256": "3bc086a8b375ea94b08643db9e263b7aa74206a2c6a4fae91eeeba5c7f0b1a9d",
+        "input_sha256": "e390dea8167cab7d5eedcecfb7b2a84b99e03eddab4a4a99a9450322b2826e10",
+        "order": "random permutation then reverse",
+        "resumed_admission": false,
+        "seed": 20261220,
+        "warmups": 2
+      },
+      "public_plan_sha256": "525c77095b2a8ce0d53962b2d21cd0103136f2a7d4f2c7da37fc5c059efc1224"
+    },
     "de461909326f52857bb1cc08fa806772e23e7fe1f0e3d1d426a3d2393655e452": {
       "batch": "survey-precision-v13",
       "collector": {
@@ -1406643,6 +1406685,222 @@
         {
           "loc": 222,
           "sha256": "c7301d23345a0f5f27a40c751281345b4e6902baef2bb045c238176ba356a632"
+        }
+      ]
+    },
+    {
+      "adapter_provenance": {
+        "archived_records": [],
+        "descriptions": [
+          "Run both authored R functions with a stdin driver. Repair strict greater-than endpoints, empty preimages, two-interval merges and containment. Clamp endpoints with the standard vectorized pmin/pmax functions, preserving the posted inverse interval algorithm and ordered union."
+        ],
+        "kind": "logic repair"
+      },
+      "author": "flwyd",
+      "day": 11,
+      "historical_variant_adaptation": "logic repair + performance adaptation",
+      "key": "11/flwyd/r",
+      "language": "R",
+      "loc": 110,
+      "loc_provenance": "archived sources",
+      "measurements": {
+        "launch": {
+          "alternate_input_sha256": "841f56e42e9090f26e2ee79978151881025c3c5c4c5c2a8eb296c430ed3aad0f",
+          "batch": "survey-v434",
+          "files_sha256": [
+            "9e9a83d71ca2936fe3421823c43a3b8b3bd4c2f26599362d75d3f0955df13e1e",
+            "b09699d54839c3539f0e7c232b402e6609c3080336b337787aac0460ea504dd0"
+          ],
+          "identity": "8bc498f3b408d4306db315c4af082510d517b3de4d2f9f0f33f3c60da4cfa50f",
+          "input_sha256": "e390dea8167cab7d5eedcecfb7b2a84b99e03eddab4a4a99a9450322b2826e10",
+          "median_ns": 29542388208.0,
+          "median_peak_rss_bytes": 287293440.0,
+          "output_sha256": [
+            [
+              "915779549e469eea024293f39152c27939f729327456651a120f35c84490d71c"
+            ],
+            [
+              "915779549e469eea024293f39152c27939f729327456651a120f35c84490d71c"
+            ],
+            [
+              "915779549e469eea024293f39152c27939f729327456651a120f35c84490d71c"
+            ],
+            [
+              "915779549e469eea024293f39152c27939f729327456651a120f35c84490d71c"
+            ],
+            [
+              "915779549e469eea024293f39152c27939f729327456651a120f35c84490d71c"
+            ],
+            [
+              "915779549e469eea024293f39152c27939f729327456651a120f35c84490d71c"
+            ],
+            [
+              "915779549e469eea024293f39152c27939f729327456651a120f35c84490d71c"
+            ],
+            [
+              "915779549e469eea024293f39152c27939f729327456651a120f35c84490d71c"
+            ],
+            [
+              "915779549e469eea024293f39152c27939f729327456651a120f35c84490d71c"
+            ],
+            [
+              "915779549e469eea024293f39152c27939f729327456651a120f35c84490d71c"
+            ]
+          ],
+          "peak_rss_bytes": [
+            299909120,
+            289374208,
+            304267264,
+            305987584,
+            286343168,
+            285917184,
+            284475392,
+            286195712,
+            288243712,
+            284491776
+          ],
+          "plan": "de29b3ba7a00742e99cca0e353d25578fafc3bcc3e0c6b57411565a15c0d3cdf",
+          "sample_seals": [
+            "e407637721120d31ade9fc5de651591c65195c64a19638d329a168191eed6fed",
+            "8e3f8920afcdcec7aaa510c52dd395e3bdf102a9e0f113322c20f65bb7f1336c",
+            "5a138d2e6dbfc573b29a908e64a4ac899e6d9b3db3079962cce7ae396a2a03cc",
+            "5e7b8de36ffbf8217a3a11c79cdc2b1295fd9ea1b8fd8cc7a2bb750512ac32cc",
+            "0cf0143c148ce5a19f7bd5cec847199486b780b77e0621ea0f2f4fbee2707bef",
+            "d0ff64fa59ebbe7b665f813fca641198f5b7d468b2513f2470e4c0e387084d04",
+            "b5b71938b1033d8e469633734925116d9fa6c56079094685ca6fb1810409f58b",
+            "1bcc2f278633484ed15bf9a962d23a5e015a06efc728c0f972432ca229265170",
+            "9c1d0601aa5cc3f6d84422f1c5dcd5c38844c40d1702e1229027014bfb5ac81b",
+            "9ccdac971a8b30cb92480312fcc03a4aa3bf075123c2a722e664a25571e39ed8"
+          ],
+          "samples_ns": [
+            30028571667,
+            29453300084,
+            29441673000,
+            29600360958,
+            29484415458,
+            29941179416,
+            29460070833,
+            29901089250,
+            29481842583,
+            29909093666
+          ],
+          "transport": [
+            "pipe"
+          ],
+          "warmup_ns": [
+            29969895041,
+            29871575167
+          ]
+        },
+        "resident": {
+          "alternate_input_sha256": "841f56e42e9090f26e2ee79978151881025c3c5c4c5c2a8eb296c430ed3aad0f",
+          "batch": "survey-v434",
+          "files_sha256": [
+            "9e9a83d71ca2936fe3421823c43a3b8b3bd4c2f26599362d75d3f0955df13e1e",
+            "b09699d54839c3539f0e7c232b402e6609c3080336b337787aac0460ea504dd0"
+          ],
+          "identity": "8bc498f3b408d4306db315c4af082510d517b3de4d2f9f0f33f3c60da4cfa50f",
+          "input_sha256": "e390dea8167cab7d5eedcecfb7b2a84b99e03eddab4a4a99a9450322b2826e10",
+          "median_ns": 29359811646.0,
+          "output_sha256": [
+            [
+              "915779549e469eea024293f39152c27939f729327456651a120f35c84490d71c"
+            ],
+            [
+              "915779549e469eea024293f39152c27939f729327456651a120f35c84490d71c"
+            ],
+            [
+              "915779549e469eea024293f39152c27939f729327456651a120f35c84490d71c"
+            ],
+            [
+              "915779549e469eea024293f39152c27939f729327456651a120f35c84490d71c"
+            ],
+            [
+              "915779549e469eea024293f39152c27939f729327456651a120f35c84490d71c"
+            ],
+            [
+              "915779549e469eea024293f39152c27939f729327456651a120f35c84490d71c"
+            ],
+            [
+              "915779549e469eea024293f39152c27939f729327456651a120f35c84490d71c"
+            ],
+            [
+              "915779549e469eea024293f39152c27939f729327456651a120f35c84490d71c"
+            ],
+            [
+              "915779549e469eea024293f39152c27939f729327456651a120f35c84490d71c"
+            ],
+            [
+              "915779549e469eea024293f39152c27939f729327456651a120f35c84490d71c"
+            ]
+          ],
+          "plan": "de29b3ba7a00742e99cca0e353d25578fafc3bcc3e0c6b57411565a15c0d3cdf",
+          "sample_seals": [
+            "66ee46f5f5afb72c70be07b0753462f4c20f089d173164e61f4da28e8fb10a6e",
+            "34cccf840e88a6d8cf4f6d25e3cc82a7c657a7e2e261c683726fef240fe36339",
+            "05626282841535ef07e81b27976e376ad5f6fb8bab43f285cd171c470e58ca05",
+            "b623bf8a4b592f9434569757a2f75546b39d14a8d5ddf2520848ac9fde9255c7",
+            "5d11842038b6c219c0551fa5d29d35761d94a7ec551236832077b426445d531d",
+            "089b84cc7542f12779b9198ceb7f9c7f65989d9e276d8fa24abd4bdcec853255",
+            "38c4c5305856f30bcad008717e5bf49c7ffd5a9a30e4a88c862c8a310b8f44f7",
+            "cc93e36c8b7c0c8b545f3a9d1315582638fa4afeeeb4fe87e2caa4097a8f23f1",
+            "58981599833949585d1e22bcaa5cd581972a4e032e73a61cacf8aa722a3e548e",
+            "5ebe5136854ee504a4764b329db83c8118c2ba50dd4605fe0fe886c6f0acf622"
+          ],
+          "samples_ns": [
+            29357951167,
+            29324501000,
+            29788165375,
+            29429249750,
+            29801656833,
+            29341999750,
+            29361672125,
+            29994473750,
+            29298229459,
+            29349735541
+          ],
+          "transport": [
+            "pipe"
+          ],
+          "warmup_ns": [
+            30095776625,
+            29847090750
+          ]
+        }
+      },
+      "provenance": "https://www.reddit.com/r/adventofcode/comments/1yi39mj/2026_day_11_solutions/19tya9se74dgg/",
+      "retained_build_metrics": {
+        "binary": {
+          "files": [
+            {
+              "bytes": 45085,
+              "sha256": "a3d1421d6954c072a355784e8c120621bddaeb8859e40702ae056585666809a0"
+            }
+          ],
+          "id": "19tya9se74dgg",
+          "key": "11/flwyd/r",
+          "method": "rebuilt",
+          "target": "R bytecode",
+          "variant": 31
+        },
+        "compile": {
+          "id": "19tya9se74dgg",
+          "key": "11/flwyd/r",
+          "ns": 72667917,
+          "sha256": [
+            "a3d1421d6954c072a355784e8c120621bddaeb8859e40702ae056585666809a0"
+          ],
+          "steps": 1,
+          "target": "R bytecode",
+          "variant": 31
+        },
+        "provenance": "historical separate build for this submission variant",
+        "same_build_digest_for_size_and_compile": true
+      },
+      "source_files": [
+        {
+          "loc": 110,
+          "sha256": "3ddfb03310c7d90fb84a11331f2c28ffd0760cb49b5d28096c3c7618f9436d42"
         }
       ]
     },

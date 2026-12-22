@@ -186,11 +186,28 @@ dialog::backdrop{background:#05090dc9}
 .item span:first-child{flex:1}
 .item span:last-child{text-align:right; color:var(--muted)}
 .mobile{display:none}
-body.expanded{overflow:hidden}
-.expanded .chart-card{position:fixed; inset:6px; z-index:7; display:flex; flex-direction:column; overflow:auto}
-.expanded #plot-area{flex:1; min-height:260px}
-.expanded #chart-wrap{position:absolute; inset:0; height:auto}
-.expanded #enlarge{color:var(--accent); border-color:var(--accent)}
+body.expanded{overflow:hidden;background:var(--panel)}
+.expanded header,.expanded #explorer-home>.headline,.expanded #tabs,.expanded #filters-toggle,.expanded .index{display:none!important}
+.expanded main{max-width:none;padding:0}
+.expanded .workspace{position:fixed;inset:0;z-index:7;display:grid;grid-template-columns:minmax(0,1fr);gap:0;align-items:stretch;background:var(--panel)}
+.expanded .workspace>article{display:flex;flex-direction:column;min-width:0;min-height:0}
+.expanded .chart-card{flex:1;min-height:0;display:flex;flex-direction:column;overflow:auto;border:0;border-radius:0;padding:12px 16px}
+.expanded #filters{display:none!important}
+.expanded.expanded-controls .workspace{grid-template-columns:clamp(257px,20vw,304px) minmax(0,1fr)}
+.expanded.expanded-controls #filters{display:flex!important;position:relative;top:auto;height:100%;max-height:none;border-radius:0;min-height:0}
+.expanded:not(.expanded-controls) .toolbar:not(#scatter-tools),.expanded:not(.expanded-controls) #study-note,.expanded:not(.expanded-controls) #scatter-tools>label,.expanded:not(.expanded-controls) #caption{display:none!important}
+.expanded:not(.expanded-controls) #scatter-tools{padding:4px 0;justify-content:flex-end}
+.expanded #plot-area{flex:1;min-height:180px}
+.expanded #chart-wrap{position:absolute;inset:0;height:auto!important;max-height:none;margin-top:0}
+.expanded #enlarge{color:var(--accent);border-color:var(--accent)}
+.expanded #fullscreen-controls[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+@media(max-width:650px){
+  .expanded.expanded-controls .workspace{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,38dvh) minmax(0,1fr)}
+  .expanded.expanded-controls #filters{position:relative;width:100%;margin:0;border-bottom:1px solid var(--edge)}
+  .expanded.expanded-controls .chart-card{padding-left:10px;padding-right:10px}
+  .expanded .title h2{font-size:16px}
+  .expanded #fullscreen-label{font-size:12px}
+}
 @media(max-width:1100px){
 .tabs{gap:6px}
 .tabs button{padding-inline:6px; font-size:13px}
@@ -374,3 +391,15 @@ nav{gap:10px; font-size:12px}
 .strategy-median:hover>circle:first-child,.strategy-median:focus-visible>circle:first-child{stroke-width:4}
 .strategy-label{cursor:pointer}
 .strategy-name{font-weight:750;font-size:13px;paint-order:stroke;stroke:var(--panel);stroke-width:3;stroke-linejoin:round}
+
+.strategy-controls{flex:none;min-height:0;padding-bottom:10px}
+.strategy-list-head{font-size:11px;color:var(--muted);margin:5px 0 2px}
+.strategy-row .language-name{font-size:12px}
+.strategy-row.off .language-name{opacity:.55}
+.strategy-row .count{font-size:11px}
+.strategy-row .oval{flex:none}
+
+.runtime-parent .language-name{font-weight:650}
+.runtime-parent .count{padding-right:7px}
+.runtime-children{margin-left:14px;padding-left:7px;border-left:1px solid var(--edge)}
+.runtime-child .language-name{font-size:12px}

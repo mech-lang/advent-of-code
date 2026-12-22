@@ -77,7 +77,8 @@ const tabs={
 };
 const standaloneChart=new URLSearchParams(location.search).get('embed')==='1';
 const state={view:'scatter',days:new Set(DAYS),langs:new Set(names),pinned:new Set(),byCount:true,
- other:false,top:10,page:0,order:'day',asc:true,colorMode:'language',groupFilters:defaultLanguageGroups(),rankingReference:''};
+ other:false,top:10,page:0,order:'day',asc:true,colorMode:'language',groupFilters:defaultLanguageGroups(),
+ strategyMedians:new Set(Object.keys(languageGroups.execution)),pinnedStrategies:new Set(),rankingReference:''};
 let model,scatterState,baseHint='';
 const countView=()=>['histogram','pie'].includes(state.view);
 const boxView=()=>['speed','memory','compile','binary','loc'].includes(state.view);
@@ -169,27 +170,65 @@ function makeModel(){
 function rail(){
   const q=$('search').value.toLowerCase().trim(),isPlot=state.view==='scatter';
   const counts=new Map([...model.all].map(([lang,rows])=>[lang,sampleCount(rows,model.daily)]));
-  let langs=names.filter(l=>model.all.has(l)&&l.toLowerCase().includes(q));
-  if(state.byCount) langs.sort((a,b)=>counts.get(b)-counts.get(a)||a.localeCompare(b));
-  $('language-count').textContent=`${model.active.size}/${model.all.size}`;
+  const groups=new Map();
+  for(const lang of names){
+    if(!model.all.has(lang))continue;
+    const parent=baseLanguage(lang),list=groups.get(parent)??[];
+    list.push(lang);groups.set(parent,list);
+  }
+  const total=members=>sampleCount(members.flatMap(l=>model.all.get(l)),model.daily);
+  const sorted=[...groups].filter(([parent,members])=>parent.toLowerCase().includes(q)||members.some(l=>l.toLowerCase().includes(q)));
+  if(state.byCount)sorted.sort((a,b)=>total(b[1])-total(a[1])||a[0].localeCompare(b[0]));
+  else sorted.sort((a,b)=>a[0].localeCompare(b[0]));
+  $('language-count').textContent=`${new Set([...model.active.keys()].map(baseLanguage)).size}/${groups.size}`;
   $('sort-lang').textContent=state.byCount?'By entries ↓':'Name A–Z';
   $('list-hint').textContent=model.daily?'Measured days':isPlot?'Entries · pin σ':'Entries';
   const list=$('languages'),pos=list.scrollTop;
-  const html=langs.map(l=>{
-    const checked=state.langs.has(l),rs=model.all.get(l),a=esc(l);
-    return `<div class="lang ${checked?'':'off'}" data-rail="${a}" style="--c:${col(l)}">
+  function languageRow(l,label=l,child=false){
+    const checked=state.langs.has(l),rs=model.all.get(l),a=esc(l),name=esc(label);
+    return `<div class="lang ${checked?'':'off'} ${child?'runtime-child':''}" data-rail="${a}" style="--c:${col(l)}">
       <input type="checkbox" data-lang="${a}" aria-label="Show ${a}" ${checked?'checked':''}>
-      <button class="language-name" data-language-overview="${a}" title="Explore ${a}">${dot(l)}<span>${a}</span></button>
+      <button class="language-name" data-language-overview="${a}" title="Explore ${a}">${dot(l)}<span>${name}</span></button>
       <button class="count" data-inspect="${a}" aria-label="Inspect ${a} submissions" title="View submissions">${counts.get(l)}</button>
       ${isPlot?`<button class="oval" aria-pressed="${state.pinned.has(l)}" aria-label="Pin ${a} ellipses" title="${rs.filter(r=>r.x).length<2?'Needs two points':'Pin covariance ellipses'}" data-pin="${a}" ${rs.filter(r=>r.x).length<2?'disabled':''}><svg viewBox="0 0 22 18"><ellipse cx="11" cy="9" rx="9" ry="5"/></svg></button>`:''}</div>`;
-  }).join('')||'<p class="quiet">No languages match these filters.</p>';
+  }
+  const grouped=sorted.map(([parent,members])=>{
+    if(members.length===1&&members[0]===parent)return languageRow(parent);
+    const name=esc(parent),shown=members.filter(l=>parent.toLowerCase().includes(q)||l.toLowerCase().includes(q));
+    const checked=members.every(l=>state.langs.has(l)),mixed=!checked&&members.some(l=>state.langs.has(l));
+    return `<div class="runtime-group" data-runtime-group="${name}"><div class="lang runtime-parent ${!checked&&!mixed?'off':''}">
+      <input type="checkbox" data-runtime-parent="${name}" data-mixed="${mixed}" aria-label="Show all ${name} runtimes" ${checked?'checked':''}>
+      <button class="language-name" data-language-overview="${name}" title="Explore all ${name} runtimes"><i class="swatch" style="--c:${palette[parent]??'#7e909e'}"></i><span>${name}</span></button>
+      <span class="count" title="Total measured entries">${total(members)}</span></div>
+      <div class="runtime-children">${shown.map(l=>languageRow(l,l===parent?'Default':l.slice(parent.length+3),true)).join('')}</div></div>`;
+  });
+  const html=grouped.join('')||'<p class="quiet">No languages match these filters.</p>';
   if(html!==rail.last){
     list.innerHTML=html;
     rail.last=html;
     if(pos)list.scrollTop=pos;
   }
+  for(const el of list.querySelectorAll('[data-runtime-parent]'))el.indeterminate=el.dataset.mixed==='true';
+}
+function strategyRail(){
+  const panel=$('strategy-controls');
+  panel.hidden=state.view!=='scatter'||state.colorMode!=='execution';
+  if(panel.hidden)return;
+  const strategies=executionStrategySummaries(model.summaries);
+  const byId=new Map(strategies.map(s=>[s.id,s]));
+  const html=Object.entries(languageGroups.execution).map(([id,g])=>{
+    const summary=byId.get(id),checked=state.strategyMedians.has(id),pinned=state.pinnedStrategies.has(id);
+    const label=esc(g.label),enabled=!!summary;
+    return `<div class="lang strategy-row ${checked?'':'off'}" data-strategy-rail="${id}" style="--c:${g.color}">
+      <input type="checkbox" data-strategy-visible="${id}" aria-label="Show ${label} median" ${checked?'checked':''} ${enabled?'':'disabled'}>
+      <button class="language-name" data-strategy="${id}" ${enabled?'':'disabled'} title="Inspect ${label} median"><i class="swatch"></i><span>${label}</span></button>
+      <span class="count" title="Language runtimes">${summary?.members.length??0}</span>
+      <button class="oval" data-strategy-pin="${id}" aria-pressed="${pinned}" aria-label="Pin ${label} ellipses" title="${(summary?.members.length??0)<2?'Needs two language medians':'Pin covariance ellipses'}" ${(summary?.members.length??0)<2?'disabled':''}><svg viewBox="0 0 22 18" aria-hidden="true"><ellipse cx="11" cy="9" rx="9" ry="5"/></svg></button></div>`;
+  }).join('');
+  const list=$('strategy-list');if(list.innerHTML!==html)list.innerHTML=html;
 }
 function renderGroups(){
+  strategyRail();
   for(const [dimension,groups] of Object.entries(languageGroups)){
     const enabled=state.groupFilters[dimension];
     $(dimension+'-selection').textContent=`${enabled.size}/${Object.keys(groups).length}`;
@@ -303,7 +342,7 @@ function setMinimum(n){
 }
 function reset(){
   requestedMinimum=1;
-  Object.assign(state,{days:new Set(DAYS),langs:new Set(names),pinned:new Set(),byCount:true,top:10,order:'day',asc:true,colorMode:'language',groupFilters:defaultLanguageGroups(),rankingReference:''});
+  Object.assign(state,{days:new Set(DAYS),langs:new Set(names),pinned:new Set(),byCount:true,top:10,order:'day',asc:true,colorMode:'language',groupFilters:defaultLanguageGroups(),strategyMedians:new Set(Object.keys(languageGroups.execution)),pinnedStrategies:new Set(),rankingReference:''});
   for(const el of document.querySelectorAll('select,input')){
     if(el.id==='series')continue; // Reset filters within the selected study.
     if(el.tagName==='SELECT')el.selectedIndex=Math.max(0,[...el.options].findIndex(o=>o.defaultSelected));

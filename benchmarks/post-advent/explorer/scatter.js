@@ -292,7 +292,8 @@ function renderScatter(previous){
   const inFrame=r=>X(r.x)>=margins.left&&X(r.x)<=margins.left+w&&Y(r.y)>=margins.top&&Y(r.y)<=margins.top+h;
   const cropped=model.rows.filter(r=>!inFrame(r)).length;
   const missing=model.omitted;
-  $('caption').innerHTML=`<span><b>${ax.better} left · ${ay.better} below</b> · ${fit?'Median':'Selection'} · ${percentile?'percentile':'log₂'} axes</span><span>${cropped?num(cropped)+' outside frame · ':''}${missing?missing+' missing an axis value · ':''}${state.pinned.size?state.pinned.size+' pinned · ':''}Pin σ with the oval beside a language</span>`;
+  const pinnedCount=state.pinned.size+(state.colorMode==='execution'?[...state.pinnedStrategies].filter(id=>state.strategyMedians.has(id)).length:0);
+  $('caption').innerHTML=`<span><b>${ax.better} left · ${ay.better} below</b> · ${fit?'Median':'Selection'} · ${percentile?'percentile':'log₂'} axes</span><span>${cropped?num(cropped)+' outside frame · ':''}${missing?missing+' missing an axis value · ':''}${pinnedCount?pinnedCount+' pinned · ':''}Hover or pin σ with the oval in the sidebar</span>`;
   if(w<=0||h<=0)return;
   if(hasData&&!Object.values(layers).some(l=>l.visible)&&!$('show-global').checked){
     empty('Enable points, medians, density or the global layer.');return;
@@ -365,7 +366,7 @@ function renderScatter(previous){
   const labels=node('g',{'data-layer':'names'},plot);
   const strategyPlot=node('g',{'data-layer':'strategy-medians'},plot);
   const strategyLabels=node('g',{'data-layer':'strategy-names'},plot);
-  const strategies=state.colorMode==='execution'?executionStrategySummaries(entries):[];
+  const strategies=state.colorMode==='execution'?executionStrategySummaries(entries).filter(s=>state.strategyMedians.has(s.id)):[];
   const strategyGroups=new Map(strategies.map(summary=>[summary.id,{summary}]));
   const groups=new Map(),summaryByLanguage=new Map(entries.map(s=>[s.lang,s]));
   const marks=[],points=new Map();
@@ -399,11 +400,13 @@ function renderScatter(previous){
   }
   if(layers.medians.visible)for(const strategy of strategies){
     const x=X(strategy.x),y=Y(strategy.y),radius=compact?7:9;
+    const marker=node('g',{opacity:layers.medians.opacity},strategyPlot);
     const el=node('g',{'data-strategy':strategy.id,'data-ratio-x':strategy.x,'data-ratio-y':strategy.y,
-      class:'strategy-median',tabindex:0,role:'button','aria-label':`${strategy.label} strategy median, ${ratio(strategy.x)} ${ax.unit} and ${ratio(strategy.y)} ${ay.unit}`},strategyPlot);
+      class:'strategy-median',tabindex:0,role:'button','aria-label':`${strategy.label} strategy median, ${ratio(strategy.x)} ${ax.unit} and ${ratio(strategy.y)} ${ay.unit}`},marker);
     node('circle',{cx:x,cy:y,r:radius,fill:'var(--panel)',stroke:strategy.color,'stroke-width':2.6},el);
     node('circle',{cx:x,cy:y,r:radius*.34,fill:strategy.color},el);
     strategyGroups.get(strategy.id).el=el;
+    strategyGroups.get(strategy.id).marker=marker;
     points.set('strategy:'+strategy.id,{x,y,strategy:strategy.id,el,median:true,radius,alpha:1});
   }
   if(layers.medians.visible&&$('labels').checked){
@@ -416,7 +419,7 @@ function renderScatter(previous){
     for(const e of visibleStrategies){
       const a={x:X(e.x),y:Y(e.y)},bw=Math.ceil(ctx.measureText(e.label).width)+6;
       const b=place({a,b:a},{width:bw,height:17});
-      const g=node('g',{'data-strategy':e.id,class:'strategy-label'},strategyLabels);
+      const g=node('g',{'data-strategy':e.id,class:'strategy-label',opacity:layers.medians.opacity},strategyLabels);
       strategyGroups.get(e.id).label=g;
       if(b.score>18)node('line',{x1:a.x,y1:a.y,x2:b.x+bw/2,y2:b.y+8,stroke:e.color,'stroke-opacity':.75,'pointer-events':'none'},g);
       text(g,e.label,b.x+bw/2,b.y+13,{fill:e.color,class:'plot-label strategy-name','text-anchor':'middle'});
@@ -475,6 +478,7 @@ function drawEllipses(focus,strategyFocus=null){
   }
   if($('show-global').checked)add(null,entries,reference(entries),'#88ddcb',(focus||strategyFocus) ? .25 : 1);
   for(const [id,g] of strategyGroups){
+    if(id!==strategyFocus&&!state.pinnedStrategies.has(id))continue;
     const e=g.summary;
     const relevant=strategyFocus?id===strategyFocus:!focus||languageGroup(focus,'execution')===id;
     add('strategy:'+id,e.members,e,e.color,relevant?1:.12,id);
@@ -495,7 +499,7 @@ function highlight(lang,strategy=null){
   }
   for(const [id,g] of s.strategyGroups){
     const match=strategy?id===strategy:!lang||languageGroup(lang,'execution')===id;
-    for(const el of [g.el,g.label])if(el)el.setAttribute('opacity',active&&!match ? .18 : 1);
+    for(const el of [g.marker,g.label])if(el)el.setAttribute('opacity',active?(match?1:.18):s.layers.medians.opacity);
   }
   drawEllipses(lang,strategy);
 }

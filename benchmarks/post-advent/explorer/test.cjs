@@ -342,6 +342,11 @@ test('execution strategy covers every language exactly once',()=>{
   for(const lang of Object.keys(colors))assert.ok(names.includes(lang),lang);
   assert.equal(languageGroup('Mech','execution'),'native');
   assert.equal(languageGroup('Goose','execution'),'native');
+  assert.equal(languageGroup('Smalltalk','execution'),'vm');
+  assert.equal(languageGroup('Wolfram Language','execution'),'interpreted');
+  assert.equal(languageGroup('Scratch','execution'),'interpreted');
+  assert.equal(languageGroup('SQL','execution'),'other');
+  assert.equal(languageGroups.execution.other.label,'Specialized engines');
   const filters=defaultLanguageGroups();filters.execution=new Set(['interpreted']);
   assert.ok(matchesLanguageGroups('APL',filters));
   assert.ok(!matchesLanguageGroups('Mech',filters));

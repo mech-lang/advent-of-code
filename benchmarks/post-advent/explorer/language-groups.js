@@ -1,10 +1,10 @@
 // Execution strategies describe the survey's measured implementation families.
 const languageGroups = {
   execution: {
-    native: {label:'Native AOT', color:'#36d9f3', languages:['Ada','Admiran','Assembly','C','C++','COBOL','Crystal','D','Dart','Eiffel','Elle','Futhark','Fuzion','Go','Goose','Haskell','Jou','Mech','Mojo','Nim','OCaml','Odin','Pascal','PonieScript','Quest','Roc','Rust','Swift','Zig']},
-    vm: {label:'Managed VM / JIT', color:'#ffad43', languages:['C#','Ceylon','Common Lisp','Elixir','F#','Factor','Gleam','Java','JavaScript','Julia','Kotlin','Lobster','Racket','Raku','Scala','Tinsel','TypeScript']},
-    interpreted: {label:'Interpreted', color:'#8bdb59', languages:['APL','Amber','Anathame','Andy C++','BQN','Bash','Batchfile','Befunge','Chatter','Easylang','Emacs Lisp','Forth','Goal','Intcode','Ivy','J','K','Lisp','Nilang','Nix','PFCL','PHP','Perl','PowerShell','Prolog','R','Rockstar','Ruby','Sabre','Shell','Tcl','Uiua','Vim','awk','dc','jq','m4']},
-    other: {label:'Specialized / unverified', color:'#b9c2ce', languages:['Clojure','Lean 4','Lua','Python','Scheme','Blender Geometry Nodes','Desmos','Excel','Graphviz','Hack','IBM RPG IV','LaTeX','SQL','Scratch','Smalltalk','Wolfram Language','Z3','almac']}
+    native: {label:'Native AOT', color:'#36d9f3', languages:['Ada','Admiran','Assembly','C','C++','COBOL','Crystal','D','Dart','Eiffel','Elle','Futhark','Fuzion','Go','Goose','Haskell','IBM RPG IV','Lean 4','Jou','Mech','Mojo','Nim','OCaml','Odin','Pascal','PonieScript','Quest','Roc','Rust','Swift','Zig']},
+    vm: {label:'Managed VM / JIT', color:'#ffad43', languages:['C#','Ceylon','Clojure','Common Lisp','Elixir','F#','Factor','Gleam','Hack','Java','JavaScript','Julia','Kotlin','Lobster','Racket','Raku','Scala','Scheme','Smalltalk','Tinsel','TypeScript','almac']},
+    interpreted: {label:'Interpreted', color:'#8bdb59', languages:['APL','Amber','Anathame','Andy C++','BQN','Bash','Batchfile','Befunge','Chatter','Easylang','Emacs Lisp','Forth','Goal','Intcode','Ivy','J','K','LaTeX','Lisp','Lua','Nilang','Nix','PFCL','PHP','Perl','PowerShell','Python','Prolog','R','Rockstar','Ruby','Sabre','Scratch','Shell','Tcl','Uiua','Vim','Wolfram Language','awk','dc','jq','m4']},
+    other: {label:'Specialized engines', color:'#b9c2ce', languages:['Blender Geometry Nodes','Desmos','Excel','Graphviz','SQL','Z3']}
   }
 };
 const groupLookup=Object.fromEntries(Object.entries(languageGroups).map(([dimension,groups])=>[dimension,

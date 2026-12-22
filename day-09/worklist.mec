@@ -1,0 +1,46 @@
++> text/*
++> bits/*
++> @input := cli/stdin
++> @output := cli/stdout
+
+<grid> := <[u64]:1, _>
+tiles := {"#":0, ".":15, "|":85, "-":170, "F":102, "7":204, "L":51, "J":153}
+rows := lines(@input/text)
+w := byte-length(rows[1]) + 2
+wall := join(["#" | i <- 1..=w], "")
+board := [tiles{c} | c <- wall + "#" + join(rows, "##") + "#" + wall]
+(sites, moves) := ([p | (p, m) <- enumerate(board), m != 0], [wrapping-sub(0, w) 1u64 0u64 w 0u64 0u64 0u64 wrapping-sub(0, 1)])
+cost<[u64]> := [0 0 0 11 0 2 5 0 0 13 3 0 7 0 0 0]
+pick := [((cost[b + 1] > 0)? | true => 17 * b | * => ((cost[a + 1] > 0)? | true => 17 * a | * => a)) | i <- 0u64..=255u64, a := i % 16, b := i / 16]
+
+walk(g<grid>, q<u64>, back<u64>, start<u64>, n<u64>) => tip<u64> := d := (g[q] % 16) ⊕ back
+  tip := ((g[q] ∧ back) == 0, g[q] < 16, q == start, n == 1)? | (false, false, false, false) => walk(g, wrapping-add(q, moves[d]), (d * 4 ∧ 15) ∨ d / 4, start, n - 1)
+    | (false, true, *, *) => q | (false, *, true, true) => q | * => 0.
+trim(g<grid>, p<u64>, pair<u64>, limit<u64>) => m<u64> := q := walk(g, wrapping-add(p, moves[pair / 16]), (pair / 16 * 4) % 15, p, limit)
+  m := pick[1 + (pair ∧ (q? | v, v == p - w => 254u64 | v, v == p + 1 => 253 | v, v == p + w => 251 | v, v == p - 1 => 247 | * => 255))].
+
+price(g<grid>, i<u64>, s<u64>) => total<u64> := a := s + wrapping-mul(cost[g[i] % 16 + 1], wrapping-sub((i - 1) / w + 1000 * ((i - 1) % w), 1000))
+  total := (i == g_length)? | true => a | * => price(g, i + 1, a).
+
+pass(g<grid>, work<grid>, i<u64>, last<u64>, k<u64>, dirty<bool>, limit<u64>, step<u64>, base<u64>, one<u64>) => state<(grid, u64, u64)> := p := work[i]
+  pair := (((g[wrapping-sub(p, w)] ∧ 68) ∨ (g[wrapping-add(p, 1)] ∧ 136)) / 4 ∨ shift-left-wrap((g[wrapping-add(p, w)] ∧ 17) ∨ (g[wrapping-sub(p, 1)] ∧ 34), 2)) ∧ wrapping-mul(17, g[p])
+  m := pick[wrapping-add(pair, 1)]? | c, limit > 0 ∧ pair >= 16 ∧ c < 16 ∧ count-ones(pair / 16) == 1 => trim(g, p, pair, limit) | c => c.
+  ~next := g
+  next[p] = m
+  ~todo := work
+  todo[k] = p
+  (end, tail, changed) := wrapping-add(k, wrapping-mul(step, shift-right-wrap(wrapping-sub(m, 16), 63)))? | n => (n, wrapping-sub(n, step), dirty ∨ m != g[p]).
+  state := (i == last, end == base, changed, limit == 0)? | (false, *, *, *) => pass(next, todo, wrapping-add(i, step), last, end, changed, limit, step, base, one)
+    | (*, true, *, *) => (next, ((limit == 0)? | true => price(next, 1, 0) | * => one), 0u64) | (*, *, false, *), limit >= sites_length => (next, one, todo[tail])
+    | (*, *, false, true) => pass(next, todo, tail, base, tail, false, 48, wrapping-sub(0, step), tail, price(next, 1, 0))
+    | * => pass(next, todo, tail, base, tail, false, ((changed)? | true => limit | * => limit * 4), wrapping-sub(0, step), tail, one).
+
+solve(g<grid>, pending<grid>, first<u64>, limit<u64>) => result<(u64, u64)> := holes := [p | (p, m) <- enumerate(g), m != 0, m < 16]
+  (h, a, p) := (holes_length == 0)? | true => (g, ((first > 0)? | true => first | * => price(g, 1, 0)), 0u64) | * => pass(g, holes, 1, holes_length, 1, false, limit, 1, 1, first).
+  todo := [[((i == p)? | true => m * 17 | * => v) | p > 0, m <- 1u64..=15u64, cost[m + 1] > 0, (h[p] ∧ m) == m, (i, v) <- enumerate(h)] pending]
+  result := (p == 0, todo_length == 0)? | (true, *), h[sites[1]] == 102 ∧ walk(h, sites[1] + 1, 8, sites[1], sites_length) == sites[1] => (a, price(h, 1, 0))
+    | (*, true) => (a, 0u64) | * => solve([todo[i] | i <- 1..=board_length], [v | (i, v) <- enumerate(todo), i > board_length], a, sites_length).
+
+(first, second) := solve(board, [p | p <- board, false], 0, 0)
+valid! := second > 0 ∧ [1 | row <- rows, byte-length(row) + 2 != w]_length == 0
+@output/line <- first<string> + "\n" + second<string>

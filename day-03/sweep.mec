@@ -1,0 +1,47 @@
++> text/*
++> bits/*
++> reduce/maximum
++> stats/sum
++> @input := cli/stdin
++> @output := cli/stdout
+
+rows := lines(@input/text)
+(width, height) := (maximum([row_length | row <- rows]), rows_length)
+pixel := {"#": 1, ".": 0}
+flat := [pixel{c} | c <- join(rows, "")]
+cells := (flat_length == width * height)? | true => flat
+  | * => [((x <= row_length)? | true => pixel{row[x]} | * => 0u64) | row <- rows, x <- 1..=width].
+
+span := cells_length + width + 1
+(east-base, far) := (2 * span, span + width + 1)
+scan(rays<[u64]:1, _>, i<u64>, east<u64>) => packed<[u64]:1, _> :=
+  (bit, down, slope) := (cells[i], rays[wrapping-add(i, width)], rays[wrapping-add(i, far)])
+  ~next := rays
+  next[i] = bit ∨ shift-left-wrap(down, 1)
+  next[wrapping-add(i, span)] = bit ∨ shift-left-wrap(slope, 1)
+  word := bit ∨ shift-left-wrap(east, 1)
+  next[wrapping-add(i, east-base)] = word
+  packed := (i == 1)? | true => next | * => scan(next, wrapping-sub(i, 1), word).
+
+rays := (cells_length == 0)? | true => [0u64 | i <- 1..=(3 * span)] | * => scan([0u64 | i <- 1..=(3 * span)], cells_length, 0).
+
+mask(n<u64>) => <u64> := (n >= 64)? | true => not(0u64) | * => shift-left-wrap(1, n) - 1.
+
+match-rays(a<u64>, b<u64>, c<u64>, clip<u64>) => <u64> := (rays[a] ∧ rays[b]) ∧ (rays[c] ∧ clip).
+delta := wrapping-sub(width, 1)
+sweep(a<u64>, b<u64>, c<u64>, clip<u64>, n<u64>, total<u64>) => count<u64> :=
+  x := match-rays(a, b, c, clip)
+  next := wrapping-add(total, count-ones(x))
+  count := (n == 0)? | true => next | * => sweep(wrapping-add(a, width), wrapping-sub(b, 1), wrapping-add(c, delta), clip, wrapping-sub(n, 1), next).
+
+trees := [p | (p, bit) <- enumerate(cells), bit == 1]
+count-tree(a<u64>, b<u64>, c<u64>, left<u64>, below<u64>, right<u64>, aligned<u64>, rotated<u64>) => result<(u64, u64)> :=
+  (clip, limit) := (mask(right), ((left < below)? | true => left | * => below))
+  axis := count-ones(match-rays(a, b, c, clip))
+  block := (limit == 0)? | true => axis | * => sweep(wrapping-add(a, width), wrapping-sub(b, 1), wrapping-add(c, delta), clip, wrapping-sub(limit, 1), axis).
+  (one, two) := (aligned + axis, rotated + block)
+  result := (right > 64 ∧ below >= 64)? | true => count-tree(a + 64, b + 64 * width, c + 64 * (width + 1), left, below - 64, right - 64, one, two) | * => (one, two).
+hits := [count-tree(p + east-base + 1, p + width, p + far, x, height - y - 2, width - x - 1, 0, 0) | p <- trees, x := (p - 1) % width, y := (p - 1) / width, x + 1 < width, y + 1 < height]
+
+@output/line <- (sum([n | (n, *) <- hits]))<string>
+@output/line <- (sum([n | (*, n) <- hits]))<string>

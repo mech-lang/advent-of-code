@@ -5,6 +5,7 @@ from pathlib import Path
 import sys
 
 RUNTIMES = {
+    'Assembly': {'Native binary': 'native', 'libriscv RV64': 'vm'},
     'Python': {'CPython': 'interpreted', 'PyPy': 'vm'},
     'Lua': {'PUC Lua': 'interpreted', 'LuaJIT': 'vm', 'LuaJIT interpreter': 'interpreted'},
     'Scheme': {'Chez Scheme': 'vm', 'Guile': 'interpreted'},
@@ -20,6 +21,9 @@ def checksum(value):
 def identify(language, identity):
     runner = Path(identity['executable']).name
     argv = identity['argv']
+    if language == 'Assembly':
+        if runner == 'rvlinux': return 'libriscv RV64'
+        if runner.startswith(('solver','part','program','recovered')): return 'Native binary'
     if language == 'Python':
         if runner.startswith('pypy'): return 'PyPy'
         if runner.startswith('python'): return 'CPython'

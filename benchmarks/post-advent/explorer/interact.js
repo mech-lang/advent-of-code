@@ -114,6 +114,11 @@ function inspectGolf(){
     '<p>These posts match the selected days, view and submission scope before language filters. Select a row to check the original post.</p>'+items);
 }
 function languageClassification(lang){
+  const variants=[...runtimeStrategies].filter(([,entry])=>entry.parent===lang);
+  if(variants.length){
+    const labels=variants.map(([name,entry])=>`${name.slice(lang.length+3)} (${languageGroups.execution[entry.strategy].label})`);
+    return `<p class="classification"><b>Execution ${variants.length===1?'strategy':'strategies'}</b> ${esc(labels.join(', '))}</p>`;
+  }
   return `<p class="classification"><b>Execution strategy</b> ${esc(groupLabel(lang,'execution'))}</p>`;
 }
 function inspectRow(r,fromPlot){

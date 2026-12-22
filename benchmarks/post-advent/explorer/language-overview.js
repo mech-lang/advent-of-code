@@ -132,7 +132,7 @@ function inspectOverviewEntry(key){
   const r=overviewRows.find(r=>r.key===key);if(!r)return;
   overviewSelected=key;overviewURL(false);renderOverviewChart();renderOverviewTable();
   dialog('Day '+r.day+' · '+r.lang,`<p>${esc(r.author)} · ${overviewLink(r.url,'Reddit post')} ${overviewLink(r.source,'Source')}</p>`+
-    languageClassification(r.lang)+infoStats([
+    languageClassification(r.runtime?runtimeAlias(r):r.lang)+infoStats([
       ['LOC',lines(r.loc)],['Launch to exit',time(r.ms)+' · '+ratio(r.speed)],['Launch samples',r.runs??'—'],
       ['Resident execution',time(r.residentMs)+' · '+ratio(r.residentRatio)],['Resident samples',r.residentRuns??'—'],
       ['Peak RSS',memory(r.rss)+' · '+ratio(r.memory)],['Compile time',buildTime(r.compileMs)+' · '+ratio(r.compile)],

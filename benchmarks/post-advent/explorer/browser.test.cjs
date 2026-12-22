@@ -969,6 +969,9 @@ test("strategy medians, ellipses and verified runtime variants",async t=>{
   assert.deepEqual(await page.evaluate(()=>model.rows.map(r=>r.key).sort()),original);
   assert.ok(await page.locator('[data-lang="Python · CPython"]').count());
   assert.ok(await page.locator('[data-lang="Python · PyPy"]').count());
+  assert.ok(await page.locator('[data-runtime-group="Assembly"] [data-lang="Assembly · libriscv RV64"]').count());
+  assert.equal(await page.evaluate(()=>languageGroup('Assembly · libriscv RV64','execution')),'vm');
+  assert.equal(await page.evaluate(()=>languageGroup('Assembly · Native binary','execution')),'native');
   const clojure=page.locator('[data-runtime-group="Clojure"]');
   assert.equal(await clojure.locator('.runtime-parent .language-name').innerText(),'Clojure');
   assert.deepEqual((await clojure.locator('.runtime-child .language-name').allTextContents()).map(s=>s.trim()).sort(),['Babashka','JVM']);
@@ -1036,5 +1039,10 @@ test("strategy medians, ellipses and verified runtime variants",async t=>{
   await page.click('[data-language-overview="Python · PyPy"]');
   assert.ok(await page.locator('#overview-table tr').count()>0);
   assert.ok(await page.evaluate(()=>overviewRows.every(r=>r.lang==='Python'&&r.runtime==='PyPy')));
+  await page.click('#overview-back');
+  await page.click('[data-runtime-group="Clojure"] .runtime-parent [data-language-overview="Clojure"]');
+  assert.ok(await page.evaluate(()=>new Set(overviewRows.map(r=>r.runtime)).size===2));
+  assert.match(await page.innerText('#overview-classification'),/Babashka \(Interpreted\)/);
+  assert.match(await page.innerText('#overview-classification'),/JVM \(Managed VM \/ JIT\)/);
   assert.deepEqual(errors,[]);
 });

@@ -8,11 +8,13 @@ const replayRows=pairedRows(entries,replay.rows);
 const releaseRows=Object.fromEntries(Object.entries(release.inputs).map(([key,rows])=>[key,pairedRows(entries,rows)]));
 const defaultSeries=retimeSurvey.length?'retiming':'release';
 let preferredSeries=defaultSeries;
-const names=Object.keys(colors).sort((a,b)=>a.localeCompare(b));
+registerRuntimeVariants(retiming);
+const baseNames=Object.keys(colors).sort((a,b)=>a.localeCompare(b));
+const names=[...baseNames,...runtimeStrategies.keys()].sort((a,b)=>a.localeCompare(b));
 const golfMode=()=>$('golf-filter').querySelector('input:checked').value;
 const nonGolf=filterGolf(entries,'exclude');
 const golfed=filterGolf(entries,'only').sort((a,b)=>a.day-b.day||a.lang.localeCompare(b.lang));
-const palette=Object.fromEntries(names.map(k=>[k,darkColor(colors[k])]));
+const palette=Object.fromEntries(names.map(k=>[k,darkColor(colors[baseLanguage(k)])]));
 const col=k=>k==='Other'?'#7e909e':state.colorMode==='language'?(palette[k]??'#7e909e'):(languageGroupColor(k,'execution')??'#7e909e');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Reuse formatters when replacing the visible table during a transition.
@@ -73,6 +75,7 @@ const tabs={
  histogram:['Histogram',tabIcon('M2 17h16M4 15V9h2v6m3 0V3h2v12m3 0V6h2v9')],
  pie:['Pie',tabIcon('M8 2a8 8 0 1 0 10 10H8V2zm3 0v7h7a8 8 0 0 0-7-7z')]
 };
+const standaloneChart=new URLSearchParams(location.search).get('embed')==='1';
 const state={view:'scatter',days:new Set(DAYS),langs:new Set(names),pinned:new Set(),byCount:true,
  other:false,top:10,page:0,order:'day',asc:true,colorMode:'language',groupFilters:defaultLanguageGroups(),rankingReference:''};
 let model,scatterState,baseHint='';
@@ -120,7 +123,12 @@ function makeModel(){
   const reviewed=series==='adjusted'?golfed:filterGolf(population,'only');
   const days=r=>state.days.has(r.day);
   const metricScope=retimed&&!countView()?'eligible':scope;
-  const base=eligibleRows(source,metricScope);
+  const splitRuntimes=state.colorMode==='execution';
+  const split=r=>splitRuntimes&&r.runtime?{...r,lang:runtimeAlias(r)}:r;
+  const base=eligibleRows(source,metricScope).map(split);
+  const inGroups=r=>state.groupFilters.execution.has(rowLanguageGroup(r));
+  const filteredBase=base.filter(inGroups);
+  const filtered=state.groupFilters.execution.size!==Object.keys(languageGroups.execution).length;
   const measurements=group=>selectBuilds(timingRows(group,window),target);
   const measured=measurements(base);
   const required=boxView()?state.view:null;
@@ -143,9 +151,10 @@ function makeModel(){
     input.max=maximum;
     input.value=minimum;
   }
-  const ranks=ranking?rankingSeries(base,state.days,minimum,$('full-season').checked,choice,$('ranking-statistic').value):null;
-  const ungrouped=ranking?rankingLanguages(ranks,base,state.days):byLanguage(pool,state.days,minimum,$('full-season').checked,daily);
-  const all=new Map([...ungrouped].filter(([lang])=>matchesLanguageGroups(lang,state.groupFilters)));
+  const rankAll=ranking?rankingSeries(base,state.days,minimum,$('full-season').checked,choice,$('ranking-statistic').value):null;
+  const ranks=ranking&&filtered?rankingSeries(base,state.days,minimum,$('full-season').checked,choice,$('ranking-statistic').value,inGroups):rankAll;
+  const ungrouped=ranking?rankingLanguages(rankAll,base,state.days):byLanguage(pool,state.days,minimum,$('full-season').checked,daily);
+  const all=!filtered?ungrouped:ranking?rankingLanguages(ranks,filteredBase,state.days):byLanguage(visible(select(measured.filter(inGroups))),state.days,minimum,$('full-season').checked,daily);
   const active=new Map([...all].filter(([lang])=>state.langs.has(lang)));
   const rows=[...active.values()].flat();
   const summaries=[...active].map(([lang,bucket])=>summarize(lang,bucket,scatter));
@@ -185,7 +194,9 @@ function renderGroups(){
     const enabled=state.groupFilters[dimension];
     $(dimension+'-selection').textContent=`${enabled.size}/${Object.keys(groups).length}`;
     const counts=Object.fromEntries(Object.keys(groups).map(id=>[id,0]));
-    for(const lang of model.ungrouped.keys())counts[languageGroup(lang,dimension)]++;
+    for(const [lang,rows] of model.ungrouped){
+      for(const group of new Set(rows.map(r=>rowLanguageGroup(r))))counts[group]++;
+    }
     const options=Object.entries(groups).map(([id,g])=>`<label class="group-option" title="${esc(g.label)}"><input type="checkbox" data-group="${dimension}" data-category="${id}" ${enabled.has(id)?'checked':''}><i class="swatch" style="--c:${g.color}"></i><span>${esc(g.label)}</span><small>${counts[id]}</small></label>`).join('');
     const html=`<div class="row group-actions"><span>Strategies</span><div><button class="link" data-group-action="all" data-dimension="${dimension}">All</button><button class="link" data-group-action="none" data-dimension="${dimension}">None</button></div></div>${options}`;
     const elem=$(dimension+'-groups');if(elem.innerHTML!==html)elem.innerHTML=html;
@@ -200,14 +211,15 @@ function renderGroups(){
 }
 function render(resetPage=true,resetCamera=true){
   if(resetPage){state.page=0;state.other=false}
-  if(resetCamera)scatterViewport=null;
   clearHover();model=makeModel();
+  if(resetCamera&&(state.view!=='scatter'||model.rows.length))scatterViewport=null;
   const {rows,active,all}=model;
   $('golf-count').textContent=model.flagged.length;
   $('golf-count').disabled=!model.flagged.length;
-  const langCount=new Set(rows.map(r=>r.lang)).size;
+  const langCount=new Set(rows.map(r=>baseLanguage(r.lang))).size;
   const represented=new Set(rows.map(r=>r.day)).size;
   $('summary').innerHTML=`<b>${num(rows.length)}</b> ${countView()||rankingView()?'submissions':'measurements'}<i>·</i><b>${langCount}</b> language${langCount===1?'':'s'}<i>·</i><b>${represented}</b> of ${DAYS.length} days`;
+  $('standalone-summary').textContent=$('summary').textContent+' · Days '+(state.days.size===12?'1–12':[...state.days].sort((a,b)=>a-b).join(', '));
   $('filters-toggle').textContent=`Filters · ${state.days.size} days · ${active.size} languages`;
   for(const button of $('days').children)button.setAttribute('aria-pressed',state.days.has(+button.dataset.day));
   for(const button of $('tabs').children)button.setAttribute('aria-pressed',state.view===button.dataset.view);
@@ -275,12 +287,13 @@ function draw(keep=false,animate=true){
   if(prev)wrap.scrollTop=keep?prev:0;
 }
 function selectLanguage(lang,action){
-  if(action==='only') state.langs=new Set([lang]);
+  const related=runtimeStrategies.has(lang)?[lang]:[lang,...[...runtimeStrategies].filter(([,v])=>v.parent===lang).map(([k])=>k)];
+  if(action==='only') state.langs=new Set(related);
   else if(action==='pin'){
     if(state.pinned.has(lang))state.pinned.delete(lang);
     else {state.pinned.add(lang);state.langs.add(lang);if($('sigma').value==='off')$('sigma').value='both'}
-  }else if(state.langs.has(lang)) state.langs.delete(lang);
-  else state.langs.add(lang);
+  }else if(state.langs.has(lang)) related.forEach(k=>state.langs.delete(k));
+  else related.forEach(k=>state.langs.add(k));
   render();
 }
 function setMinimum(n){

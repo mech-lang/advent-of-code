@@ -18,6 +18,16 @@ function showInfo(el){
   clearHover();
   if(!el)return;
   hovered=el;
+  if(el.dataset.strategy){
+    const g=scatterState?.strategyGroups.get(el.dataset.strategy)?.summary;
+    if(!g)return;
+    highlight(null,g.id);
+    const info=axisRatios(g),note=plural(g.members.length,'language')+' · '+plural(g.submissions,'submission')+' · median of language medians';
+    $('readout').textContent=g.label+' · '+info+' · '+note;
+    $('readout').classList.add('active');
+    $('tooltip').innerHTML=`<b><i class="dotkey" style="background:${g.color}"></i>${esc(g.label)} · Median</b><div>${esc(info)}</div><small>${esc(note)}</small>`;
+    return;
+  }
   const r=model.byKey.get(el.dataset.key);
   const lang=r?.lang??el.dataset.inspect??el.dataset.rail;
   let title=colorName(lang),info='',note='',summary='';
@@ -109,7 +119,7 @@ function inspectRow(r,fromPlot){
   const link=(url,title)=>url?`<a target="_blank" rel="noopener noreferrer" href="${esc(url)}">${title} ↗</a>`:'';
   let html=`<div class="row"><span>${colorName(r.lang)} · ${esc(r.author)}</span>
     <span>${link(r.url,'Reddit post')} &nbsp; ${link(r.source,'Source')}</span></div>`;
-  html+=languageClassification(r.lang);
+  html+=languageClassification(r.runtime?runtimeAlias({...r,lang:baseLanguage(r.lang)}):r.lang);
   if(r.notes?.length)html+='<p class="case-note">'+esc(r.notes.join(' · '))+'</p>';
   if(r.replay)html+='<p>'+(model.current?releaseLabel():'Dec 15 replay')+' · Same executable in both windows</p><code class="build-hash">SHA-256 '+esc(r.replay.executable)+'</code>';
   else if(r.ms&&model.retimed)html+='<p class="case-note">Fresh survey · strict puzzle and alternate-input checks.</p><code class="build-hash">Observation identity '+esc(r.runtimeIdentity)+'</code>';
@@ -157,6 +167,13 @@ function inspectRow(r,fromPlot){
     if(near.length)html+='<h3>Nearby and overlapping points</h3>'+near.map(m=>item(m.r)).join('');
   }
   dialog('Day '+r.day+' · '+r.lang,html);
+}
+function inspectStrategy(id){
+  const g=scatterState?.strategyGroups.get(id)?.summary;if(!g)return;
+  const members=g.members.slice().sort((a,b)=>a.lang.localeCompare(b.lang));
+  dialog(g.label,infoStats([[model.x.title,ratio(g.x)],[model.y.title,ratio(g.y)],['Languages',members.length],['Submissions',g.submissions]])+
+    '<p>Each represented language runtime contributes one median. The covariance ellipses show the spread of these medians.</p><h3>Language runtimes</h3>'+
+    members.map(e=>`<button class="item" data-language-overview="${esc(e.lang)}"><span>${colorName(e.lang)}</span><span>${esc(axisRatios(e))} ›</span></button>`).join(''));
 }
 function inspectLanguage(lang,fromPlot){
   const rows=model.all.get(lang);
@@ -341,17 +358,18 @@ for(const [self,other] of [['axis-x','axis-y'],['axis-y','axis-x']]){
     setAxes($('axis-x').value,$('axis-y').value);
   };
 }
-$('scatter-tools').onchange=e=>{if(['scatter-scale','chart-axes'].includes(e.target.id))scatterViewport=null;draw();if(e.target.id==='scatter-scale')syncLocation()};
+$('scatter-tools').onchange=e=>{if(['scatter-scale','chart-axes'].includes(e.target.id))scatterViewport=null;draw();syncLocation()};
 $('zoom-in').onclick=()=>zoomScatter(1.5);
 $('zoom-out').onclick=()=>zoomScatter(1/1.5);
-$('zoom-reset').onclick=()=>{scatterViewport=null;draw(true,false)};
-$('scale-tool').onchange=()=>draw();
-$('box-tools').onchange=e=>e.target.id==='aggregation'?render():draw();
-$('top-n').oninput=e=>{state.top=+e.target.value;state.other=false;state.page=0;draw();renderTable()};
+$('zoom-reset').onclick=()=>{scatterViewport=null;draw(true,false);syncLocation()};
+$('scale-tool').onchange=()=>{draw();syncLocation()};
+$('box-tools').onchange=e=>{if(e.target.id==='aggregation')render();else{draw();syncLocation()}};
+$('top-n').oninput=e=>{state.top=+e.target.value;state.other=false;state.page=0;draw();renderTable();syncLocation()};
 $('find-row').oninput=()=>{state.page=0;renderTable()};
 $('prev').onclick=()=>{state.page--;renderTable()};
 $('next').onclick=()=>{state.page++;renderTable()};
 $('export').onclick=download;
+$('share-chart').onclick=$('overview-share-chart').onclick=shareChart;
 $('help').onclick=methodology;
 $('close').onclick=()=>$('inspector').close();
 $('inspector').addEventListener('click',e=>{
@@ -369,7 +387,7 @@ $('enlarge').onclick=()=>{
 for(const parent of [$('chart-wrap'),$('languages')]){
   parent.addEventListener('pointermove',e=>{
     if(e.pointerType==='touch'||scatterState?.gesturing)return;
-    showInfo(e.target.closest('[data-inspect],[data-key],[data-rail]'));
+    showInfo(e.target.closest('[data-inspect],[data-key],[data-rail],[data-strategy]'));
     placeTip(e.clientX,e.clientY);
   });
   parent.addEventListener('pointerleave',clearHover);
@@ -378,7 +396,7 @@ for(const parent of [$('chart-wrap'),$('languages')]){
 window.addEventListener('scroll',clearHover,{passive:true});
 $('chart-wrap').addEventListener('focusin',e=>{
   if(!e.target.matches(':focus-visible'))return;
-  const el=e.target.closest('[data-inspect],[data-key]');
+  const el=e.target.closest('[data-inspect],[data-key],[data-strategy]');
   if(!el)return;
   const b=el.getBoundingClientRect();showInfo(el);placeTip(b.left+b.width/2,b.top+b.height/2);
 });
@@ -391,10 +409,11 @@ document.addEventListener('keydown',e=>{
 });
 document.addEventListener('click',e=>{
   if(e.target.closest('#chart-wrap')&&performance.now()<suppressScatterClickUntil)return;
-  const target=e.target.closest('[data-order],[data-inspect],[data-key],[data-only],[data-back],[data-pin],[data-language-overview],[data-overview-entry]');
+  const target=e.target.closest('[data-order],[data-inspect],[data-key],[data-only],[data-back],[data-pin],[data-language-overview],[data-overview-entry],[data-strategy]');
   if(!target)return;
   const {order,inspect,key,only,back,pin}=target.dataset;
   const plot=!!target.closest('#chart-wrap');
+  if(target.dataset.strategy){inspectStrategy(target.dataset.strategy);return;}
   if(target.dataset.overviewEntry){inspectOverviewEntry(target.dataset.overviewEntry);return;}
   if(target.dataset.languageOverview){openLanguageOverview(target.dataset.languageOverview);return;}
   if(order){
@@ -406,7 +425,7 @@ document.addEventListener('click',e=>{
   else if(pin)selectLanguage(pin,'pin');
   else if(only){$('inspector').close();selectLanguage(only,'only')}
   else if(back!==undefined||inspect==='Other'){
-    state.other=inspect==='Other';state.page=0;draw();renderTable();
+    state.other=inspect==='Other';state.page=0;draw();renderTable();syncLocation();
   }else if(inspect){if(plot)openLanguageOverview(inspect);else inspectLanguage(inspect,false);}
 });
 let resizeFrame;
@@ -414,7 +433,17 @@ new ResizeObserver(()=>{
   cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(()=>{if(!overviewLanguage)draw(true)});
 }).observe($('chart-wrap'));
 const previousAxes={};
-function syncLocation(){
+// Chart presentation parameters are shared by the full explorer and chart-only view.
+const chartOptions=[
+  ['frame','chart-axes','samples'],['points','show-samples','dim'],['medians','show-medians','highlight'],
+  ['density','show-density','off'],['sigma','sigma','both'],['aggregation','aggregation','day'],
+  ['box-order','box-order','low'],['scope','scope','eligible'],['count-scale','scale','log']
+];
+const chartChecks=[['full-season','full-season',false],['labels','labels',true],['global','show-global',false],['outliers','outliers',true]];
+function setChartParameter(url,key,value,initial){
+  if(value===initial)url.searchParams.delete(key);else url.searchParams.set(key,String(value));
+}
+function chartURL(){
   const url=new URL(location.href);
   for(const key of ['tag','paradigm'])url.searchParams.delete(key);
   for(const [key,id,value,initial] of [
@@ -426,13 +455,57 @@ function syncLocation(){
   ]){
     const v=id?$(id).value:value;
     if(id==='axis-x'||id==='axis-y')previousAxes[id]=v;
-    if(v===initial)url.searchParams.delete(key);else url.searchParams.set(key,v);
+    setChartParameter(url,key,v,initial);
   }
+  for(const [key,id,initial] of chartOptions)setChartParameter(url,key,$(id).value,initial);
+  for(const [key,id,initial] of chartChecks)setChartParameter(url,key,$(id).checked?1:0,initial?1:0);
   for(const [dimension,groups] of Object.entries(languageGroups)){
     const selected=state.groupFilters[dimension];
-    if(selected.size===Object.keys(groups).length)url.searchParams.delete(dimension);else url.searchParams.set(dimension,[...selected].join(',')||'none');
+    setChartParameter(url,dimension,selected.size===Object.keys(groups).length?'all':[...selected].join(',')||'none','all');
   }
+  setChartParameter(url,'days',state.days.size===DAYS.length?'all':[...state.days].sort((a,b)=>a-b).join(',')||'none','all');
+  setChartParameter(url,'languages',state.langs.size===names.length?'all':[...state.langs].sort().join(',')||'none','all');
+  setChartParameter(url,'pinned',[...state.pinned].sort().join(','),'');
+  setChartParameter(url,'minimum',requestedMinimum,1);
+  setChartParameter(url,'top',+$('top-n').value,10);
+  setChartParameter(url,'other',state.view==='pie'&&state.other?1:0,0);
+  const zoom=state.view==='scatter'&&scatterViewport;
+  setChartParameter(url,'zoom',zoom?[zoom.xMin,zoom.xMax,zoom.yMin,zoom.yMax].map(v=>Number(v.toPrecision(12))).join(','):'','');
+  return url;
+}
+function updateStandaloneLinks(){
+  const url=new URL(location.href);url.searchParams.delete('embed');
+  for(const id of ['chart-open-explorer','overview-open-explorer'])$(id).href=url.href;
+}
+function syncLocation(){
+  const url=chartURL();
   if(url.href!==location.href)try{history.replaceState(null,'',url)}catch{/* Local previews can disallow URL changes. */}
+  updateStandaloneLinks();
+}
+async function copyChartField(field,status){
+  try{
+    if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(field.value);}
+    else{field.focus();field.select();if(!document.execCommand('copy'))throw Error('Clipboard unavailable');}
+    status.textContent='Copied';
+  }catch{field.focus();field.select();status.textContent='Selected. Use your copy shortcut.';}
+}
+function shareChart(){
+  const url=chartURL();
+  if(overviewLanguage){
+    url.searchParams.set('language',overviewLanguage);
+    if(overviewSelected)url.searchParams.set('submission',overviewSelected);else url.searchParams.delete('submission');
+    for(const key of overviewControls)url.searchParams.set('language-'+key,$('overview-'+key).value);
+  }else for(const key of ['language','submission',...overviewControls.map(k=>'language-'+k)])url.searchParams.delete(key);
+  url.searchParams.set('embed','1');
+  const title=overviewLanguage?overviewLanguage+' · Advent of Code 2026':$('plot-title').textContent+' · Advent of Code 2026';
+  dialog('Share chart',`<p>Open the chart on its own or embed this view in another page.</p>
+    <label class="share-label" for="chart-link">Chart link</label><div class="share-field"><input id="chart-link" type="url" readonly><button class="bordered" id="copy-chart-link">Copy</button></div>
+    <p><a id="open-shared-chart" target="_blank" rel="noopener noreferrer">Open chart ↗</a></p>
+    <label class="share-label" for="chart-iframe">HTML embed</label><div class="share-field"><textarea id="chart-iframe" rows="4" readonly></textarea><button class="bordered" id="copy-chart-iframe">Copy</button></div>
+    <p id="chart-copy-status" role="status" class="quiet"></p>`);
+  $('chart-link').value=url.href;$('open-shared-chart').href=url.href;
+  $('chart-iframe').value=`<iframe src="${esc(url.href)}" title="${esc(title)}" width="100%" height="640" loading="lazy" style="border:0"></iframe>`;
+  for(const [id,field] of [['copy-chart-link','chart-link'],['copy-chart-iframe','chart-iframe']])$(id).onclick=()=>copyChartField($(field),$('chart-copy-status'));
 }
 const targetNames={native:'Native executables',Emacs:'Emacs Lisp bytecode'};
 const buildRows=[...entries,...retiming];
@@ -466,7 +539,36 @@ for(const radio of $('golf-filter').querySelectorAll('input')){
   if(radio.value===initial.get('golf'))radio.checked=true;
 }
 if(initial.get('scatter-scale')==='percentile')$('scatter-scale').value='percentile';
-render();
+for(const [key,id] of chartOptions){
+  const value=initial.get(key);if([...$(id).options].some(o=>o.value===value))$(id).value=value;
+}
+for(const [key,id] of chartChecks)if(['0','1'].includes(initial.get(key)))$(id).checked=initial.get(key)==='1';
+function selectedFromURL(key,available,convert=x=>x){
+  if(!initial.has(key))return null;
+  const value=initial.get(key);
+  if(value==='none')return new Set();
+  const selected=value.split(',').map(convert).filter(x=>available.includes(x));
+  return selected.length?new Set(selected):null;
+}
+state.days=selectedFromURL('days',DAYS,Number)??state.days;
+state.langs=selectedFromURL('languages',names)??state.langs;
+state.pinned=selectedFromURL('pinned',names)??state.pinned;
+if(initial.has('minimum'))requestedMinimum=Math.max(1,Math.min(50,Math.round(+initial.get('minimum'))||1));
+if(initial.has('top')){
+  state.top=Math.max(1,Math.min(+$('top-n').max,Math.round(+initial.get('top'))||10));
+  $('top-n').value=state.top;
+}
+state.other=state.view==='pie'&&initial.get('other')==='1';
+if(state.view==='scatter'&&initial.has('zoom')){
+  const values=initial.get('zoom').split(',').map(Number);
+  if(values.length===4&&values.every(Number.isFinite)){
+    const [xMin,xMax,yMin,yMax]=values;
+    if(xMax>xMin&&yMax>yMin)scatterViewport={xMin,xMax,yMin,yMax};
+  }
+}
+document.body.classList.toggle('chart-only',standaloneChart);
+for(const id of ['chart-open-explorer','overview-open-explorer','standalone-summary'])$(id).hidden=!standaloneChart;
+render(false,false);
 initLanguageOverview();
 if(initial.has('language'))openLanguageOverview(initial.get('language'),initial.get('submission'),false,initial);
 

@@ -106,8 +106,14 @@ The Comparison selector includes a Fastest per language/day mode for the scatter
 
 ## Language groups and rankings
 
-Color by language or execution strategy throughout the explorer. The execution strategy filter selects measured implementation families, including mixed and unverified strategies. Hiding a strategy leaves the per-day ratios unchanged.
+Color by language or execution strategy throughout the explorer. In execution-strategy mode the scatter shows each strategy’s median of language medians and its 1σ/2σ covariance ellipses across those language medians. Each language has equal weight; the existing Medians and Ellipses controls apply. The execution strategy filter selects measured implementation families, including mixed and unverified strategies. Hiding a strategy leaves the per-day ratios unchanged.
 
 The Rankings tab shows launch speed, resident speed, peak RSS, relative source length, compile time and binary size. Each metric uses its own available data and full-day ratio baseline. Each language first obtains a median of measured values within each day, or its best value per metric/day, and then a median across those daily values. Each measured day and each language has equal weight at its respective aggregation step. The chart center is the median across selected languages, or the selected reference language. Horizontal position is the log₂ difference from the reference divided by the sample standard deviation of the log₂ values. All six cards share a symmetric σ extent. Missing measurements remain absent, and hover details show measured days and submission counts. Default build targets are standard compiler outputs for compile time and native executables for binary size.
 
 Example links include `?view=rankings&color=execution&execution=native`. The controls also store the selected execution strategies and rankings reference in the URL.
+
+### Standalone charts
+
+The Share button above any chart creates a chart-only URL and an HTML iframe snippet. The link keeps the selected dataset, filters, axes, timing window, colors, chart layers and scatter zoom. For example, `?embed=1&view=speed&timing=resident` opens the resident-speed chart without the explorer controls and submission table. The same link works in an iframe; the chart retains its interactive marks and zoom. The Open explorer link opens the corresponding full view. Language overview charts have a Share button as well.
+
+Execution-strategy coloring uses the verified runtime of each fresh sample when available. Python, Lua, Scheme, Lean and Clojure runtime variants appear separately in strategy mode while retaining one original submission key. The language coloring retains language aggregates. Strategy medians weight each represented language runtime equally; their covariance ellipses describe variation across those medians. Runtime labels are derived from the measured executable and command, and their identities are checked when joining the checkpoint.

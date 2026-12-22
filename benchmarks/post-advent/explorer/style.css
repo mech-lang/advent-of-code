@@ -339,3 +339,38 @@ nav{gap:10px; font-size:12px}
 #chart.scatter-chart[data-gesturing] *{cursor:grabbing}
 .zoom-tools{display:flex;align-items:center;gap:5px}
 .zoom-tools button{min-width:30px;height:28px;padding:3px 8px}
+
+/* Shareable standalone chart and embeddable presentation. */
+.chart-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.share-label{font-size:13px;font-weight:600;margin-top:14px}
+.share-field{display:flex;align-items:flex-start;gap:8px;margin:5px 0 9px}
+.share-field input,.share-field textarea{flex:1;min-width:0;width:100%;font:12px/1.5 var(--mono);color:var(--ink);background:var(--inset);border:1px solid var(--edge);border-radius:6px;padding:8px}
+.share-field textarea{resize:vertical}
+.share-field button{flex-shrink:0}
+.chart-only header,.chart-only #explorer-home>.headline,.chart-only #tabs,.chart-only #filters,.chart-only #filters-toggle,.chart-only .index,
+.chart-only #measure-tools,.chart-only #rankings-tools,.chart-only #box-tools,.chart-only #count-tools,.chart-only #evidence,
+.chart-only #share-chart,.chart-only #enlarge,.chart-only #overview-back,.chart-only #overview-summary,.chart-only #overview-classification,
+.chart-only #overview-submissions-panel,.chart-only #overview-share-chart,.chart-only #overview-chart-panel label{display:none!important}
+.chart-only main{padding:0;max-width:none}
+.chart-only .workspace{display:block}
+.chart-only .chart-card{height:100dvh;min-height:340px;border:0;border-radius:0;display:flex;flex-direction:column;padding:12px 14px}
+.chart-only #plot-area{flex:1;min-height:180px}
+.chart-only #chart-wrap{position:absolute;inset:0;height:auto!important;max-height:none;overflow:auto;margin-top:0}
+.chart-only #scatter-tools{padding:6px 0}
+.chart-only #scatter-tools>label{display:none}
+.chart-only .color-tools>label{display:none}
+.chart-only .color-tools:has(#group-legend[hidden]){display:none}
+.chart-only #standalone-summary{color:var(--muted);font-size:11px;display:block;margin-top:2px}
+.chart-only #study-note{margin:6px 0}
+.chart-only #caption{padding-top:6px}
+.chart-only #language-overview{padding:12px;max-width:none}
+.chart-only #language-overview .headline{margin:0}
+.chart-only #overview-chart-panel{margin-top:8px;border:0;padding:0}
+.chart-only .overview-controls{display:none}
+.chart-only #overview-chart{min-height:0}
+@media(max-width:500px){.chart-only .chart-card{padding:8px}.chart-only .title h2{font-size:16px}.chart-only #readout{min-height:24px}}
+
+.strategy-median{cursor:pointer;outline:none}
+.strategy-median:hover>circle:first-child,.strategy-median:focus-visible>circle:first-child{stroke-width:4}
+.strategy-label{cursor:pointer}
+.strategy-name{font-weight:750;font-size:13px;paint-order:stroke;stroke:var(--panel);stroke-width:3;stroke-linejoin:round}

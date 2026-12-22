@@ -1,5 +1,6 @@
 // Mech Benchmark Explorer scatter layers, adapted to author/day submissions.
 let scatterViewport=null,suppressScatterClickUntil=0;
+const lastScatterFrames=new Map();
 function scatterCoordinates(domain,bounds){
   const {left,top,w,h}=bounds;
   return {
@@ -20,11 +21,20 @@ function cameraDomain(domain,fitted,limits,bounds,from,to,factor=1){
   const yMax=Math.max(limits.yMin+nextY,Math.min(limits.yMax,y));
   return {xMin,xMax:Math.min(limits.xMax,xMin+nextX),yMin:Math.max(limits.yMin,yMax-nextY),yMax};
 }
+function clampScatterDomain(domain,limits){
+  if(!domain||![domain.xMin,domain.xMax,domain.yMin,domain.yMax].every(Number.isFinite)||domain.xMax<=domain.xMin||domain.yMax<=domain.yMin)return null;
+  if(domain.xMin>=limits.xMin&&domain.xMax<=limits.xMax&&domain.yMin>=limits.yMin&&domain.yMax<=limits.yMax)return domain;
+  const width=Math.min(domain.xMax-domain.xMin,limits.xMax-limits.xMin);
+  const height=Math.min(domain.yMax-domain.yMin,limits.yMax-limits.yMin);
+  const xMin=Math.max(limits.xMin,Math.min(limits.xMax-width,domain.xMin));
+  const yMin=Math.max(limits.yMin,Math.min(limits.yMax-height,domain.yMin));
+  return {xMin,xMax:Math.min(limits.xMax,xMin+width),yMin,yMax:Math.min(limits.yMax,yMin+height)};
+}
 function zoomScatter(factor){
   const s=scatterState;if(!s)return;
   const {left,top,w,h}=s.bounds,center={x:left+w/2,y:top+h/2};
   scatterViewport=cameraDomain(s.domain,s.fitted,s.limits,s.bounds,center,center,factor);
-  draw(true,false);
+  draw(true,false);syncLocation();
 }
 function attachScatterGestures(s){
   const {svg,domain,fitted,limits,bounds,plotContent,heat,updateTicks}=s;
@@ -64,7 +74,7 @@ function attachScatterGestures(s){
     if(frame!==null)cancelAnimationFrame(frame);
     if(!active||scatterState!==s)return;
     active=s.gesturing=false;
-    draw(true,false);
+    draw(true,false);syncLocation();
   }
   svg.addEventListener('wheel',e=>{
     const p=local(e);if(!inside(p))return;
@@ -132,7 +142,7 @@ function motionSample(entries,limit=120){
 // painted positions so a second filter can interrupt the first immediately.
 function moveScatter(previous,current,bounds){
   if(!previous||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  const {points,groups,svg,samplePlot,entries,ticks}=current;
+  const {points,groups,strategyGroups,svg,samplePlot,entries,ticks}=current;
   const {width,height,left,top,w,h}=bounds;
   const medians=[],samples=[];
   function add(key,median){
@@ -141,11 +151,12 @@ function moveScatter(previous,current,bounds){
     const from=prior||previous.points.get('median:'+p.lang)||p;
     const m={p,x:p.x,y:p.y,dx:from.x-p.x,dy:from.y-p.y,alpha:prior?.alpha??0,end:p.alpha};
     if(median){
-      m.label=groups.get(p.lang).label;
+      m.label=p.strategy?strategyGroups.get(p.strategy)?.label:groups.get(p.lang)?.label;
       medians.push(m);
     }else samples.push(m);
   }
   for(const e of entries)add('median:'+e.lang,true);
+  for(const id of strategyGroups.keys())add('strategy:'+id,true);
   if(current.layers.samples.visible)for(const key of motionSample(entries))add(key,false);
   const changed=m=>m.dx||m.dy||m.alpha!==m.end;
   const sameScale=previous.scale===current.scale;
@@ -259,9 +270,16 @@ function renderScatter(previous){
   const scale=$('scatter-scale').value,percentile=scale==='percentile';
   const transformX=percentile?percentileRank(model.rows.map(r=>r.x)):Math.log2;
   const transformY=percentile?percentileRank(model.rows.map(r=>r.y)):Math.log2;
-  const limits=percentile?{xMin:0,xMax:100,yMin:0,yMax:100}:ratioDomainLimits(model.rows);
-  const fitted=fit?(percentile?percentileDomain(entries,true,transformX,transformY):domainFor(model.rows,true,entries)):limits;
+  const frameKey=JSON.stringify([scale,$('axis-x').value,$('axis-y').value,model.series,model.window,model.dataset]);
+  const last=lastScatterFrames.get(frameKey),hasData=model.rows.length>0;
+  const limits=percentile?{xMin:0,xMax:100,yMin:0,yMax:100}:hasData?ratioDomainLimits(model.rows):
+    last?.limits||(scatterViewport?{xMin:0,xMax:Math.max(1/1024,scatterViewport.xMax),yMin:0,yMax:Math.max(1/1024,scatterViewport.yMax)}:
+      model.coverageRows.length?ratioDomainLimits(model.coverageRows):{xMin:0,xMax:2,yMin:0,yMax:2});
+  const fitted=hasData?(fit?(percentile?percentileDomain(entries,true,transformX,transformY):domainFor(model.rows,true,entries)):limits):last?.fitted||limits;
+  if(!hasData&&!scatterViewport&&last)scatterViewport=last.domain;
+  scatterViewport=clampScatterDomain(scatterViewport,limits);
   const domain=scatterViewport||fitted,bounds={width,height,...margins,w,h};
+  if(hasData)lastScatterFrames.set(frameKey,{limits,fitted,domain});
   const coordinates=scatterCoordinates(domain,bounds);
   const CX=coordinates.x,CY=coordinates.y;
   const X=x=>CX(transformX(x)),Y=y=>CY(transformY(y));
@@ -275,12 +293,12 @@ function renderScatter(previous){
   const cropped=model.rows.filter(r=>!inFrame(r)).length;
   const missing=model.omitted;
   $('caption').innerHTML=`<span><b>${ax.better} left · ${ay.better} below</b> · ${fit?'Median':'Selection'} · ${percentile?'percentile':'log₂'} axes</span><span>${cropped?num(cropped)+' outside frame · ':''}${missing?missing+' missing an axis value · ':''}${state.pinned.size?state.pinned.size+' pinned · ':''}Pin σ with the oval beside a language</span>`;
-  if(!entries.length||w<=0||h<=0)return;
-  if(!Object.values(layers).some(l=>l.visible)&&!$('show-global').checked){
+  if(w<=0||h<=0)return;
+  if(hasData&&!Object.values(layers).some(l=>l.visible)&&!$('show-global').checked){
     empty('Enable points, medians, density or the global layer.');return;
   }
   let heat;
-  if(layers.density.visible){
+  if(hasData&&layers.density.visible){
     const field=densityGrid(model.rows.map(r=>({x:r.x,y:r.y,weight:1,language:r.lang,program:r.key})),
       domain,{columns:60,rows:40,bandwidthCells:1.4,transformX,transformY});
     const heatClip=node('g',{'clip-path':'url(#plot-clip)'},svg);
@@ -345,10 +363,14 @@ function renderScatter(previous){
   const samplePlot=node('g',{'data-layer':'samples'},plot);
   const medianPlot=node('g',{'data-layer':'medians'},plot);
   const labels=node('g',{'data-layer':'names'},plot);
+  const strategyPlot=node('g',{'data-layer':'strategy-medians'},plot);
+  const strategyLabels=node('g',{'data-layer':'strategy-names'},plot);
+  const strategies=state.colorMode==='execution'?executionStrategySummaries(entries):[];
+  const strategyGroups=new Map(strategies.map(summary=>[summary.id,{summary}]));
   const groups=new Map(),summaryByLanguage=new Map(entries.map(s=>[s.lang,s]));
   const marks=[],points=new Map();
-  scatterState={scale,transformX,transformY,CX,CY,svg,axes,ticks,domain,samplePlot,points,groups,entries,summaryByLanguage,marks,layers,contours,X,Y,active:null,regions:new Map(),bounds,fitted,limits,plotContent:plot,heat,updateTicks};
-  if($('show-global').checked){
+  scatterState={scale,transformX,transformY,CX,CY,svg,axes,ticks,domain,samplePlot,points,groups,strategyGroups,entries,summaryByLanguage,marks,layers,contours,X,Y,active:null,regions:new Map(),bounds,fitted,limits,plotContent:plot,heat,updateTicks};
+  if(entries.length&&$('show-global').checked){
     // Each visible language contributes once. Dispersion is in log coordinates.
     const p=reference(entries),x=X(p.x),y=Y(p.y);
     node('line',{class:'guide',x1:x,x2:x,y1:margins.top,y2:margins.top+h},plot);
@@ -375,11 +397,31 @@ function renderScatter(previous){
       :node('circle',{...attrs,cx:x,cy:y,r:d},medians);
     points.set('median:'+e.lang,{x,y,lang:e.lang,el,median:true,radius:e.lang==='Mech'?d+2:d,alpha:1});
   }
+  if(layers.medians.visible)for(const strategy of strategies){
+    const x=X(strategy.x),y=Y(strategy.y),radius=compact?7:9;
+    const el=node('g',{'data-strategy':strategy.id,'data-ratio-x':strategy.x,'data-ratio-y':strategy.y,
+      class:'strategy-median',tabindex:0,role:'button','aria-label':`${strategy.label} strategy median, ${ratio(strategy.x)} ${ax.unit} and ${ratio(strategy.y)} ${ay.unit}`},strategyPlot);
+    node('circle',{cx:x,cy:y,r:radius,fill:'var(--panel)',stroke:strategy.color,'stroke-width':2.6},el);
+    node('circle',{cx:x,cy:y,r:radius*.34,fill:strategy.color},el);
+    strategyGroups.get(strategy.id).el=el;
+    points.set('strategy:'+strategy.id,{x,y,strategy:strategy.id,el,median:true,radius,alpha:1});
+  }
   if(layers.medians.visible&&$('labels').checked){
-    const visible=entries.filter(inFrame);
+    const visible=entries.filter(inFrame),visibleStrategies=strategies.filter(inFrame);
     const obstacles=visible.map(e=>({x:X(e.x)-6,y:Y(e.y)-6,width:12,height:12}));
+    for(const e of visibleStrategies)obstacles.push({x:X(e.x)-10,y:Y(e.y)-10,width:20,height:20});
     const place=createLabelPlacer({...margins,width:w,height:h,obstacles});
-    const ctx=document.createElement('canvas').getContext('2d');ctx.font=`600 ${compact?11:12}px system-ui`;
+    const ctx=document.createElement('canvas').getContext('2d');
+    ctx.font=`750 ${compact?11:13}px system-ui`;
+    for(const e of visibleStrategies){
+      const a={x:X(e.x),y:Y(e.y)},bw=Math.ceil(ctx.measureText(e.label).width)+6;
+      const b=place({a,b:a},{width:bw,height:17});
+      const g=node('g',{'data-strategy':e.id,class:'strategy-label'},strategyLabels);
+      strategyGroups.get(e.id).label=g;
+      if(b.score>18)node('line',{x1:a.x,y1:a.y,x2:b.x+bw/2,y2:b.y+8,stroke:e.color,'stroke-opacity':.75,'pointer-events':'none'},g);
+      text(g,e.label,b.x+bw/2,b.y+13,{fill:e.color,class:'plot-label strategy-name','text-anchor':'middle'});
+    }
+    ctx.font=`600 ${compact?11:12}px system-ui`;
     for(const e of visible){
       const a={x:X(e.x),y:Y(e.y)},bw=Math.ceil(ctx.measureText(e.lang).width)+3;
       const b=place({a,b:a},{width:bw,height:15});
@@ -398,6 +440,7 @@ function renderScatter(previous){
     while(ready<count){
       const {x,y,r,p,samples}=marks[ready++];
       const el=p.el??=node('circle',{'data-key':r.key,'data-language':r.lang,class:'mark hoverable'});
+      el.setAttribute('data-language',r.lang);
       el.setAttribute('r',p.radius);
       el.setAttribute('cx',x);el.setAttribute('cy',y);
       el.setAttribute('data-ratio-x',r.x);el.setAttribute('data-ratio-y',r.y);
@@ -409,13 +452,13 @@ function renderScatter(previous){
   if(scatterState.frame==null)scatterState.prepareSamples(1);
   attachScatterGestures(scatterState);
 }
-function drawEllipses(focus){
+function drawEllipses(focus,strategyFocus=null){
   if(!scatterState)return;
-  const {contours,summaryByLanguage,CX,CY,transformX,transformY,entries,regions}=scatterState;
+  const {contours,summaryByLanguage,strategyGroups,CX,CY,transformX,transformY,entries,regions}=scatterState;
   contours.replaceChildren();
   const mode=$('sigma').value;
   if(mode==='off')return;
-  function add(lang,points,center,color,opacity){
+  function add(lang,points,center,color,opacity,strategy=null){
     if(points.length<2)return;
     for(const sigma of mode==='both'?[2,1]:[+mode]){
       const key=JSON.stringify([lang,sigma]);
@@ -425,25 +468,34 @@ function drawEllipses(focus){
           `${i?'L':'M'}${CX(p.x+transformX(center.x)-region.center.x).toFixed(2)},${CY(p.y+transformY(center.y)-region.center.y).toFixed(2)}`).join('')+'Z';
         regions.set(key,path);
       }
-      node('path',{d:regions.get(key),class:'sigma','data-sigma':sigma,'data-language':lang||'global',
-        fill:color,'fill-opacity':sigma===1 ? .1 : .035,stroke:color,'stroke-opacity':sigma===1 ? .89 : .64,
+      node('path',{d:regions.get(key),class:strategy?'sigma strategy-sigma':'sigma','data-sigma':sigma,'data-language':strategy?null:(lang||'global'),'data-strategy-ellipse':strategy,
+        fill:color,'fill-opacity':strategy?(sigma===1?.095:.025):(sigma===1?.1:.035),stroke:color,'stroke-opacity':sigma===1 ? .89 : .64,'stroke-width':strategy?1.8:null,
         'stroke-dasharray':sigma===2?'6 4':null,opacity},contours);
     }
   }
-  if($('show-global').checked)add(null,entries,reference(entries),'#88ddcb',focus ? .25 : 1);
+  if($('show-global').checked)add(null,entries,reference(entries),'#88ddcb',(focus||strategyFocus) ? .25 : 1);
+  for(const [id,g] of strategyGroups){
+    const e=g.summary;
+    const relevant=strategyFocus?id===strategyFocus:!focus||languageGroup(focus,'execution')===id;
+    add('strategy:'+id,e.members,e,e.color,relevant?1:.12,id);
+  }
   for(const k of new Set([...state.pinned,focus])){
     const s=summaryByLanguage.get(k);
-    if(s)add(k,s.points,s,col(k),focus&&k!==focus ? .14 : 1);
+    if(s)add(k,s.points,s,col(k),((focus&&k!==focus)||(strategyFocus&&languageGroup(k,'execution')!==strategyFocus)) ? .14 : 1);
   }
 }
-function highlight(lang){
-  const s=scatterState;
-  if(!s||s.active===lang)return;
-  s.active=lang;
+function highlight(lang,strategy=null){
+  const s=scatterState,active=strategy?'strategy:'+strategy:lang;
+  if(!s||s.active===active)return;
+  s.active=active;
   for(const [name,g] of s.groups){
-    const match=lang===name;
-    g.samples.setAttribute('opacity',lang?(match?1:.035):s.layers.samples.opacity);
-    for(const el of [g.medians,g.label])if(el)el.setAttribute('opacity',lang?(match?1:.13):s.layers.medians.opacity);
+    const match=strategy?languageGroup(name,'execution')===strategy:lang===name;
+    g.samples.setAttribute('opacity',active?(match?1:.035):s.layers.samples.opacity);
+    for(const el of [g.medians,g.label])if(el)el.setAttribute('opacity',active?(match?1:.13):s.layers.medians.opacity);
   }
-  drawEllipses(lang);
+  for(const [id,g] of s.strategyGroups){
+    const match=strategy?id===strategy:!lang||languageGroup(lang,'execution')===id;
+    for(const el of [g.el,g.label])if(el)el.setAttribute('opacity',active&&!match ? .18 : 1);
+  }
+  drawEllipses(lang,strategy);
 }

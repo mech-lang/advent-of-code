@@ -8,13 +8,13 @@ const rankingMetrics=[
   {key:'compile',title:'Compile time',field:'compile',better:'Faster builds',worse:'Slower builds',baseline:'fastest build'},
   {key:'binary',title:'Binary size',field:'binary',better:'Smaller binaries',worse:'Larger binaries',baseline:'smallest output'}
 ];
-function rankingSeries(base,days,min,every,target,statistic){
+function rankingSeries(base,days,min,every,target,statistic,selected=()=>true){
   return rankingMetrics.map(metric=>{
     const {key,field}=metric;
     const rows=key==='resident'?timingRows(base,'resident'):
       key==='compile'?selectBuilds(base,target==='default'?'standard':target):
       key==='binary'?selectBuilds(base,target==='default'?'native':target):base;
-    const measured=rows.filter(r=>Number.isFinite(r[field])&&r[field]>0);
+    const measured=rows.filter(r=>Number.isFinite(r[field])&&r[field]>0&&selected(r));
     const languages=byLanguage(measured,days,min,every,true);
     const entries=[...languages].map(([lang,bucket])=>{
       const daily=[...group(bucket,'day').values()].map(rs=>{

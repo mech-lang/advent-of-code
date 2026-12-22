@@ -51,7 +51,7 @@
     </aside>
     <article>
       <section class="chart-card">
-        <div class="title"><div><h2 id="plot-title"></h2><div id="subtitle"></div></div><button id="enlarge" class="bordered" title="Expand chart" aria-label="Expand chart" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="M2 8V2h6m4 0h6v6m0 4v6h-6m-4 0H2v-6"/></svg></button></div>
+        <div class="title"><div><h2 id="plot-title"></h2><div id="subtitle"></div><small id="standalone-summary" hidden></small></div><div class="chart-actions"><a id="chart-open-explorer" class="link standalone-open" target="_blank" rel="noopener noreferrer" hidden>Open explorer ↗</a><button id="share-chart" class="bordered" title="Link or embed this chart"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 12l4-4m-6 5-2 2a3 3 0 0 1-4-4l4-4a3 3 0 0 1 4 0m6-1 2-2a3 3 0 0 1 4 4l-4 4a3 3 0 0 1-4 0" transform="translate(1 1) scale(.9)"/></svg>Share</button><button id="enlarge" class="bordered" title="Expand chart" aria-label="Expand chart" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="M2 8V2h6m4 0h6v6m0 4v6h-6m-4 0H2v-6"/></svg></button></div></div>
         <div id="study-note">
           <span id="study-caption" aria-live="polite"></span>
           <button type="button" id="evidence" class="link">Compare builds</button>
@@ -130,8 +130,8 @@
   <div class="headline"><h1 id="overview-heading" tabindex="-1"></h1><div id="overview-coverage"></div></div>
   <div id="overview-classification"></div>
   <div id="overview-summary"></div>
-  <section class="overview-panel">
-    <div class="row"><h2>All submissions</h2><label>Dataset<select id="overview-series"></select></label></div>
+  <section class="overview-panel" id="overview-chart-panel">
+    <div class="row"><h2>All submissions</h2><div class="chart-actions"><label>Dataset<select id="overview-series"></select></label><button id="overview-share-chart" class="bordered" title="Link or embed this chart">Share</button><a id="overview-open-explorer" class="link standalone-open" target="_blank" rel="noopener noreferrer" hidden>Open explorer ↗</a></div></div>
     <div class="overview-controls">
       <label>X axis<select id="overview-x"></select></label>
       <label>Y axis<select id="overview-y"></select></label>
@@ -141,7 +141,7 @@
     <p id="overview-caption" class="quiet"></p>
     <div id="overview-chart"></div>
   </section>
-  <section class="overview-panel">
+  <section class="overview-panel" id="overview-submissions-panel">
     <div class="row"><h2 id="overview-table-heading">Submissions</h2><label>Find author or day<input type="search" id="overview-search"></label></div>
     <div class="table-scroll"><table><thead><tr><th>Day</th><th>Author</th><th>LOC</th><th>Launch</th><th>Resident</th><th>Peak RSS</th><th>Compile time</th><th>Binary size</th><th>Status</th><th>Source</th></tr></thead><tbody id="overview-table"></tbody></table></div>
   </section>

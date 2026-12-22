@@ -38,7 +38,7 @@ test("interactive Advent report", async t => {
   await page.click('[data-group-action="none"][data-dimension="execution"]');
   await page.check('[data-group="execution"][data-category="native"]');
   await settled(page);
-  assert.ok(await page.evaluate(()=>model.rows.length>0&&model.rows.every(r=>languageGroup(r.lang,'execution')==='native')));
+  assert.ok(await page.evaluate(()=>model.rows.length>0&&model.rows.every(r=>rowLanguageGroup(r)==='native')));
   assert.equal(await page.evaluate(()=>col('Mech')),await page.evaluate(()=>palette.Mech));
   await page.click('#reset-groups');
   await page.click('[data-view="rankings"]');
@@ -629,9 +629,12 @@ test("scatter motion follows submissions and medians through interruptions", asy
     const before=snapshot(),total=scatterState.marks.length;
     const select=document.getElementById("chart-axes");
     select.value="means";select.dispatchEvent(new Event("change",{bubbles:true}));
-    await frame();await frame();
-    const middle=snapshot();
-    while(document.querySelector("#chart[data-moving]"))await frame();
+    let middle=before;
+    while(document.querySelector("#chart[data-moving]")){
+      await frame();
+      const value=snapshot();
+      if(middle===before&&value!==before&&document.querySelector("#chart[data-moving]"))middle=value;
+    }
     const end=snapshot();
     return {before,middle,end,total,restored:document.querySelectorAll("#chart .mark").length};
   });
@@ -864,4 +867,113 @@ test("scatter camera supports trackpad pinch, mouse drag, touch pinch and reset"
   await page.click('#zoom-reset');
   assert.deepEqual(await page.evaluate(()=>scatterState.domain),percentile);
   assert.deepEqual(failures,[]);
+});
+
+test("chart sharing restores selected state and renders a real cross-origin iframe", async t => {
+  const http=require('node:http'),fs=require('node:fs');
+  const html=fs.readFileSync(join(__dirname,"../cumulative/explorer.html"));
+  const server=http.createServer((req,res)=>{res.setHeader('Content-Type','text/html; charset=utf-8');res.end(html)});
+  const parent=http.createServer((req,res)=>{res.setHeader('Content-Type','text/html; charset=utf-8');res.end('<!doctype html><title>External chart embed</title>')});
+  for(const s of [server,parent]){
+    await new Promise(resolve=>s.listen(0,'127.0.0.1',resolve));t.after(()=>s.close());
+  }
+  const base='http://127.0.0.1:'+server.address().port+'/';
+  const external='http://127.0.0.1:'+parent.address().port+'/';
+  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined});
+  t.after(()=>browser.close());
+  const page=await browser.newPage({viewport:{width:1440,height:950}});
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.goto(base);
+  await settled(page);
+  const initial=await page.evaluate(()=>scatterState.domain);
+  await page.click('#no-lang');await settled(page);
+  assert.deepEqual(await page.evaluate(()=>scatterState.domain),initial);
+  assert.ok(await page.locator('#chart [data-axis="x"]').count()>0);
+  assert.ok(await page.locator('#empty').isVisible());
+  await page.click('#all-lang');await settled(page);
+  await page.click('#no-days');await settled(page);
+  assert.deepEqual(await page.evaluate(()=>scatterState.domain),initial);
+  await page.click('#all-days');await settled(page);
+  await page.click('[data-day="1"]',{modifiers:['Shift']});
+  await page.click('[data-day="2"]');
+  await page.click('#mech-only');
+  await page.check('[data-lang="Python"]');
+  await page.selectOption('#axis-x','memory');
+  await page.selectOption('#timing','resident');
+  await page.selectOption('#color-mode','execution');
+  await page.selectOption('#show-samples','highlight');
+  await page.uncheck('#labels');
+  await settled(page);
+  await page.click('#zoom-in');
+  const current=await page.evaluate(()=>({keys:model.rows.map(r=>r.key).sort(),domain:scatterState.domain}));
+  assert.ok(current.keys.length>2);
+  await page.click('#share-chart');
+  const url=await page.inputValue('#chart-link'),iframe=await page.inputValue('#chart-iframe');
+  const shared=new URL(url);
+  assert.equal(shared.searchParams.get('embed'),'1');
+  assert.equal(shared.searchParams.get('x'),'memory');
+  assert.equal(shared.searchParams.get('timing'),'resident');
+  assert.equal(shared.searchParams.get('days'),'1,2');
+  assert.deepEqual(new Set(shared.searchParams.get('languages').split(',')),new Set(['Mech','Python','Python · CPython','Python · PyPy']));
+  assert.equal(shared.searchParams.get('color'),'execution');
+  assert.equal(shared.searchParams.get('labels'),'0');
+  assert.equal(shared.searchParams.get('points'),'highlight');
+  assert.ok(shared.searchParams.has('zoom'));
+  assert.equal(await page.evaluate(html=>new DOMParser().parseFromString(html,'text/html').querySelector('iframe').src,iframe),url);
+  await page.click('#close');
+  const embedded=await browser.newPage({viewport:{width:1000,height:700}});
+  embedded.on('pageerror',e=>errors.push(e.message));
+  await embedded.goto(url);
+  await settled(embedded);
+  assert.equal(await embedded.locator('body').evaluate(b=>b.classList.contains('chart-only')),true);
+  for(const selector of ['#filters','#tabs','.index','header','#measure-tools'])assert.equal(await embedded.locator(selector).isVisible(),false);
+  assert.ok(await embedded.locator('#chart').isVisible());
+  assert.ok(await embedded.locator('#group-legend').isVisible());
+  const restored=await embedded.evaluate(()=>({keys:model.rows.map(r=>r.key).sort(),domain:scatterState.domain}));
+  assert.deepEqual(restored.keys,current.keys);
+  for(const k of Object.keys(current.domain))assert.ok(Math.abs(restored.domain[k]-current.domain[k])<1e-8);
+  assert.equal(new URL(await embedded.locator('#chart-open-explorer').getAttribute('href')).searchParams.has('embed'),false);
+  await embedded.goto(external);await embedded.setContent(iframe);
+  const frame=embedded.frameLocator('iframe');
+  await frame.locator('#chart').waitFor({state:'visible'});
+  await frame.locator('#chart .mark').nth(current.keys.length-1).waitFor({state:'attached'});
+  assert.equal(await frame.locator('#filters').isVisible(),false);
+  assert.equal(await frame.locator('#chart .mark').count(),current.keys.length);
+  // Every main chart type can be loaded on its own.
+  for(const view of ['speed','memory','compile','binary','loc','histogram','pie','rankings']){
+    await embedded.goto(base+'?embed=1&view='+view);
+    assert.ok(await embedded.locator('#chart-wrap').isVisible(),view);
+    assert.equal(await embedded.locator('.index').isVisible(),false,view);
+    const selector=view==='pie'?'.slice-row':view==='rankings'?'.ranking-card':'.rank-row';
+    assert.ok(await embedded.locator(selector).count()>0,view);
+  }
+  await page.click('#languages [data-language-overview="Mech"]');
+  await page.click('#overview-share-chart');
+  const overviewUrl=await page.inputValue('#chart-link');
+  assert.equal(new URL(overviewUrl).searchParams.get('language'),'Mech');
+  await embedded.goto(overviewUrl);
+  assert.ok(await embedded.locator('#overview-chart .overview-point').count()>0);
+  assert.equal(await embedded.locator('#overview-submissions-panel').isVisible(),false);
+  assert.ok(await embedded.locator('#overview-open-explorer').isVisible());
+  assert.deepEqual(errors,[]);
+});
+
+
+test("strategy medians, ellipses and verified runtime variants",async t=>{
+  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined});t.after(()=>browser.close());
+  const page=await browser.newPage({viewport:{width:1440,height:950}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.goto(pathToFileURL(join(__dirname,'../cumulative/explorer.html')).href);await settled(page);
+  const original=await page.evaluate(()=>model.rows.map(r=>r.key).sort());
+  await page.selectOption('#color-mode','execution');await settled(page);
+  assert.deepEqual(await page.evaluate(()=>model.rows.map(r=>r.key).sort()),original);
+  assert.ok(await page.locator('[data-lang="Python · CPython"]').count());
+  assert.ok(await page.locator('[data-lang="Python · PyPy"]').count());
+  assert.ok(await page.locator('#chart .strategy-median').count()>=3);
+  assert.ok(await page.locator('#chart [data-strategy-ellipse="native"][data-sigma="1"]').count());
+  assert.ok(await page.locator('#chart [data-strategy-ellipse="native"][data-sigma="2"]').count());
+  const points=await page.evaluate(()=>model.rows.filter(r=>r.lang==='Python · PyPy').length);assert.ok(points>0);
+  await page.click('[data-language-overview="Python · PyPy"]');
+  assert.ok(await page.locator('#overview-table tr').count()>0);
+  assert.ok(await page.evaluate(()=>overviewRows.every(r=>r.lang==='Python'&&r.runtime==='PyPy')));
+  assert.deepEqual(errors,[]);
 });

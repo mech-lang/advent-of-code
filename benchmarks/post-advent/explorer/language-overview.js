@@ -23,9 +23,15 @@ function overviewURL(push){
     for(const key of overviewControls)url.searchParams.set('language-'+key,$('overview-'+key).value);
   }
   if(url.href!==location.href)try{history[push?'pushState':'replaceState'](null,'',url)}catch{}
+  updateStandaloneLinks();
 }
 function openLanguageOverview(lang,key=null,push=true,params=null){
   if(!names.includes(lang))return;
+  if(standaloneChart&&push){
+    const url=chartURL();url.searchParams.delete('embed');url.searchParams.set('language',lang);
+    if(key)url.searchParams.set('submission',key);else url.searchParams.delete('submission');
+    window.open(url.href,'_blank','noopener');return;
+  }
   clearHover();
   if($('inspector').open)$('inspector').close();
   document.body.classList.remove('expanded','open');
@@ -43,7 +49,7 @@ function openLanguageOverview(lang,key=null,push=true,params=null){
   $('overview-classification').innerHTML=languageClassification(lang);
   document.title=lang+' · Advent of Code 2026 · Mech Benchmark Explorer';
   renderLanguageOverview();
-  if(push)overviewURL(true);
+  if(push)overviewURL(true);else updateStandaloneLinks();
   window.scrollTo(0,0);$('overview-heading').focus({preventScroll:true});
 }
 function closeLanguageOverview(push=true){
@@ -55,9 +61,10 @@ function closeLanguageOverview(push=true){
   draw();window.scrollTo(0,0);
 }
 function overviewMedian(field){return median(observations(overviewRows,field));}
+function overviewHasRuntime(row){return runtimeStrategies.has(overviewLanguage)?runtimeAlias(row)===overviewLanguage:row.lang===overviewLanguage}
 function renderLanguageOverview(){
   overviewField=overviewPopulation();
-  overviewRows=overviewField.filter(r=>r.lang===overviewLanguage).sort((a,b)=>a.day-b.day||a.author.localeCompare(b.author));
+  overviewRows=overviewField.filter(overviewHasRuntime).sort((a,b)=>a.day-b.day||a.author.localeCompare(b.author));
   const measured=overviewRows.filter(r=>r.ms>0&&r.residentMs>0);
   $('overview-coverage').textContent=plural(overviewRows.length,'submission')+' · '+new Set(overviewRows.map(r=>r.day)).size+'/12 days · '+measured.length+' with both timing windows';
   $('overview-summary').innerHTML='<h2>Across measured days</h2>'+infoStats([
@@ -75,7 +82,7 @@ function overviewPlotRows(){
 }
 function renderOverviewChart(){
   const wrap=$('overview-chart');wrap.replaceChildren();
-  const field=overviewPlotRows(),points=field.filter(r=>r.lang===overviewLanguage);
+  const field=overviewPlotRows(),points=field.filter(overviewHasRuntime);
   const x=$('overview-x').value,y=$('overview-y').value,percentile=$('overview-scale').value==='percentile';
   $('overview-caption').textContent=plural(points.length,'plotted submission')+' · '+plural(overviewRows.length-points.length,'missing axis measurement')+
     (percentile?' · Percentiles among all eligible submissions with both measurements.':' · Ratios to each day’s minimum.');

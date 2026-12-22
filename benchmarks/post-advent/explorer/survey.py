@@ -5,6 +5,7 @@ import json
 import re
 from statistics import median
 from urllib.parse import urlsplit
+from .runtime_variants import RUNTIMES
 
 
 def https(url):
@@ -89,6 +90,12 @@ def retiming_rows(root, entries, current=None):
             base[r['key']]=dict(key=r['key'],day=int(r['day']),author=r['author'],lang=r['language'],url=https(r['post_url']),
                 source=next((https(u) for u in r['source_urls'].split(' | ') if https(u) and u!=r['post_url']),None),eligible=True,scope='pending validation')
     data=json.loads((directory/'measurements.json').read_text())
+    variants_path=directory/'runtime-variants.json'
+    variants={}
+    if variants_path.exists():
+        for item in json.loads(variants_path.read_text())['rows']:
+            if item['key'] in variants:raise ValueError('Duplicate runtime variant')
+            variants[item['key']]=item
     cohorts=data.get('cohorts',{})
     for record in cohorts.values():
         if record.get('public_plan') and checksum(record['public_plan'])!=record['public_plan_sha256']:
@@ -148,6 +155,13 @@ def retiming_rows(root, entries, current=None):
         if launch:
             window=measured_window(launch,key,'launch',cohorts)
             row.update(ms=window['ms'],runs=window['runs'],runtimeIdentity=launch['identity'])
+            if key in variants:
+                variant=variants.pop(key)
+                if variant['identity']!=launch['identity'] or RUNTIMES.get(row['lang'],{}).get(variant['runtime'])!=variant['strategy']:
+                    raise ValueError('Runtime metadata does not match measured identity for '+key)
+                row.update(runtime=variant['runtime'],strategy=variant['strategy'])
+            elif variants_path.exists() and row['lang'] in RUNTIMES:
+                raise ValueError('Missing runtime metadata for '+key)
             rss=launch.get('peak_rss_bytes')
             if rss:
                 if len(rss)!=window['runs'] or any(type(n) is not int or n<=0 for n in rss) or median(rss)!=launch['median_peak_rss_bytes']:
@@ -188,6 +202,7 @@ def retiming_rows(root, entries, current=None):
         elif launch and 'compileMs' not in row and launch.get('compile_provenance') in ('historical matching artifact','fresh isolated build matching artifact'):
             row.update(compileMs=launch['compile_ns']/1_000_000,compileSteps=1,compileTarget=launch['artifacts'][0]['target'])
             row['notes'].append('Compile time with matching artifact digest · '+launch['compile_provenance'])
+    if variants:raise ValueError('Unexpected runtime metadata keys')
     result=list(base.values())
     for day in range(1,13):
         rows=[r for r in result if r['day']==day]

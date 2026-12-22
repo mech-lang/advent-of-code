@@ -341,6 +341,7 @@ test('execution strategy covers every language exactly once',()=>{
   assert.equal(new Set(names).size,names.length);
   for(const lang of Object.keys(colors))assert.ok(names.includes(lang),lang);
   assert.equal(languageGroup('Mech','execution'),'native');
+  assert.equal(languageGroup('Goose','execution'),'native');
   const filters=defaultLanguageGroups();filters.execution=new Set(['interpreted']);
   assert.ok(matchesLanguageGroups('APL',filters));
   assert.ok(!matchesLanguageGroups('Mech',filters));
@@ -388,4 +389,20 @@ test('percentile ranks preserve ties and spread distinct ratios',()=>{
   const values=projected.map(p=>p.x);
   const percentile=context.percentileRank(values);
   assert.ok(projected.every(p=>percentile(p.x)>=0&&percentile(p.x)<=100));
+});
+
+
+test('verified runtime variants and strategy medians use separate language observations',()=>{
+  const {registerRuntimeVariants,runtimeAlias,languageGroup,rowLanguageGroup,baseLanguage,executionStrategySummaries}=context;
+  const rows=[{lang:'Python',runtime:'CPython',strategy:'interpreted'}, {lang:'Python',runtime:'PyPy',strategy:'vm'}];
+  registerRuntimeVariants(rows);
+  assert.equal(languageGroup(runtimeAlias(rows[0]),'execution'),'interpreted');
+  assert.equal(languageGroup(runtimeAlias(rows[1]),'execution'),'vm');
+  assert.equal(rowLanguageGroup(rows[1]),'vm');
+  assert.equal(baseLanguage(runtimeAlias(rows[0])),'Python');
+  const result=executionStrategySummaries([{lang:'Python · CPython',x:10,y:4,points:Array(40).fill({})},
+    {lang:'Bash',x:2,y:6,points:[{}]},{lang:'Python · PyPy',x:4,y:8,points:[{}]}]);
+  const interpreter=result.find(g=>g.id==='interpreted');
+  assert.equal(interpreter.x,6);assert.equal(interpreter.y,5);assert.equal(interpreter.submissions,41);
+  assert.equal(result.find(g=>g.id==='vm').x,4);
 });

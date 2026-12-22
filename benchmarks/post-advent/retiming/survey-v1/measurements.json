@@ -52482,6 +52482,48 @@
       },
       "public_plan_sha256": "10d9a71cbb506c5197a95d7b73c8f98efb76e49b49750ab5177a49bf2282ae15"
     },
+    "acff706ad28f3b356f1a667c46ecd6f8f445d29271486513604287090f51a6fd": {
+      "batch": "survey-v541",
+      "collector": {
+        "answers": "64e97944531cbaa2f112c9e442a049d6d2dc8c5a8e69c0fa1bdd92cb6d045dfc",
+        "collector": "d93041ec2a86a1236e1a7fc98a652784bda8b95ba8fcb279e1b96d86120ea10b",
+        "meter": "74128d429f3d2ad932e32331e265f64d40bd8ec52c3113e3d7b03d78dca90cf7",
+        "python": "4d4c42c0ebf9bf42e9aa2c0e56843632347a1f1c22d4a9f680b4f87fb241d0e6",
+        "runner": "e8ec11e0d962adb98872eef3bd1d017e73fd1d35edee5e6cabfb024c2e7eee98"
+      },
+      "collector_provenance": "hash bound at admission",
+      "day": 10,
+      "public_plan": {
+        "adaptive_cost_basis": "maximum of historical launch plus resident cost and measured admission cost, before measured rounds",
+        "alternate_expected_sha256": "e8fb08a3d2797df184436daca00ed29d3f22364d46c29d419bfefa4878067594",
+        "alternate_input_sha256": "25682c9102f4f01d14a24725ee5fe88a536a28730f26f47a45a7e5305615c24d",
+        "batch": "survey-v541",
+        "cases": [
+          {
+            "admission_collector_sha256": "d93041ec2a86a1236e1a7fc98a652784bda8b95ba8fcb279e1b96d86120ea10b",
+            "identity": "e6f705f78d367b7db4f63e6040a4c4b5283deecd19cbd96e9d12fadddb1f5835",
+            "key": "10/thezigerionscammer/python",
+            "rounds": 4,
+            "transport": [
+              "pipe"
+            ],
+            "windows": [
+              "launch",
+              "resident"
+            ]
+          }
+        ],
+        "controls": [],
+        "day": 10,
+        "expected_sha256": "91b3a1d2c9774f8842388628b8189a93a94a8c48feec2fe3f7ff62e97f8e6dc5",
+        "input_sha256": "a70ab2b19ba68d3888327792d5f441180c06bea31d1b8fbc53d9d62c8307eb06",
+        "order": "random permutation then reverse",
+        "resumed_admission": false,
+        "seed": 20261220,
+        "warmups": 2
+      },
+      "public_plan_sha256": "401a6dc67087d06ead6755a2abd8ea81e51e686cf9daa91da85793004a9748ec"
+    },
     "adbfa5ae1ac36f490e9cae794ba06730b74339614ff1ebd733334be7611ca60b": {
       "batch": "survey-v13",
       "collector": {
@@ -1460074,6 +1460116,158 @@
       "adapter_provenance": {
         "archived_records": [],
         "descriptions": [
+          "Retain the author\u2019s parsed grid, robot and region grouping, single-robot and shelter BFS, and heuristic-guided broadcast-state search. Use the maximum of individual nearest-shelter distances as an admissible lower bound on remaining broadcasts, and a priority queue with best known command counts. This replaces the original unsafe queue truncation and progress-only pruning while retaining exact broadcast transitions. Cache each grid position\u2019s four moves."
+        ],
+        "kind": "logic repair and performance adaptation"
+      },
+      "author": "TheZigerionScammer",
+      "day": 10,
+      "historical_variant_adaptation": "logic repair",
+      "key": "10/thezigerionscammer/python",
+      "language": "Python",
+      "loc": 145,
+      "loc_provenance": "archived sources",
+      "measurements": {
+        "launch": {
+          "alternate_input_sha256": "25682c9102f4f01d14a24725ee5fe88a536a28730f26f47a45a7e5305615c24d",
+          "batch": "survey-v541",
+          "files_sha256": [
+            "0c4a1621b3b8c1dccaaa8f79da0cc2ad27c2d00fe99dcdf71dc820e32734a8b3",
+            "4d4c42c0ebf9bf42e9aa2c0e56843632347a1f1c22d4a9f680b4f87fb241d0e6",
+            "c7c427644e5c7e4895aee309f0a56310028343818af8696f98d0cdc41d7fcb67"
+          ],
+          "identity": "e6f705f78d367b7db4f63e6040a4c4b5283deecd19cbd96e9d12fadddb1f5835",
+          "input_sha256": "a70ab2b19ba68d3888327792d5f441180c06bea31d1b8fbc53d9d62c8307eb06",
+          "median_ns": 1257530271.0,
+          "median_peak_rss_bytes": 42893312.0,
+          "output_sha256": [
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ],
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ],
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ],
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ]
+          ],
+          "peak_rss_bytes": [
+            42975232,
+            42893312,
+            42696704,
+            42893312
+          ],
+          "plan": "acff706ad28f3b356f1a667c46ecd6f8f445d29271486513604287090f51a6fd",
+          "sample_seals": [
+            "6b25c72cd2ec929a3e2e4119d6a989805287e27512261a69e22d09326b2a3947",
+            "a20633792a7d22e70a532a35124d00f04dc21027640188a543b3de919207d74f",
+            "c965cd03ea745eb38f7c272d014b941dab30fc2c10ab7b817fbf78c336f0876a",
+            "2d80404f174bbf0b6e4f7fcb10bf5b4d1bc7ed9ea6afa54950ef91a4f9689e41"
+          ],
+          "samples_ns": [
+            1252145875,
+            1258391375,
+            1261727834,
+            1256669167
+          ],
+          "transport": [
+            "pipe"
+          ],
+          "warmup_ns": [
+            1258144250,
+            1260419750
+          ]
+        },
+        "resident": {
+          "alternate_input_sha256": "25682c9102f4f01d14a24725ee5fe88a536a28730f26f47a45a7e5305615c24d",
+          "batch": "survey-v541",
+          "files_sha256": [
+            "0c4a1621b3b8c1dccaaa8f79da0cc2ad27c2d00fe99dcdf71dc820e32734a8b3",
+            "4d4c42c0ebf9bf42e9aa2c0e56843632347a1f1c22d4a9f680b4f87fb241d0e6",
+            "c7c427644e5c7e4895aee309f0a56310028343818af8696f98d0cdc41d7fcb67"
+          ],
+          "identity": "e6f705f78d367b7db4f63e6040a4c4b5283deecd19cbd96e9d12fadddb1f5835",
+          "input_sha256": "a70ab2b19ba68d3888327792d5f441180c06bea31d1b8fbc53d9d62c8307eb06",
+          "median_ns": 1229624187.5,
+          "output_sha256": [
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ],
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ],
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ],
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ]
+          ],
+          "plan": "acff706ad28f3b356f1a667c46ecd6f8f445d29271486513604287090f51a6fd",
+          "sample_seals": [
+            "f3e387541bfec3671b6f6b720b51a432821fdc1b653ee5af55d1f7bd68673f99",
+            "01bad3cb8a93439845e2905b082bfe88c36a019829001451ee5e2c5dd660e040",
+            "ae47f594a9f1f9c4c1a3f3899b3ca569630639f33bda949c1c8d5de97e378b0c",
+            "4320c58f1a6739f64d95a24702b71a15b00e9d79fa8504a94543341dd9516fef"
+          ],
+          "samples_ns": [
+            1229628250,
+            1229620125,
+            1230651667,
+            1229157667
+          ],
+          "transport": [
+            "pipe"
+          ],
+          "warmup_ns": [
+            1233373875,
+            1228749167
+          ]
+        }
+      },
+      "provenance": "https://www.reddit.com/r/adventofcode/comments/1yhai5g/2026_day_10_solutions/19tx0uasiuh5u/",
+      "retained_build_metrics": {
+        "binary": {
+          "files": [
+            {
+              "bytes": 5926,
+              "sha256": "f76c11d905a181a05fbca48f38233e5c95770e12f36eda1b7bfdb53f25a66d8f"
+            }
+          ],
+          "id": "19tx0uasiuh5u",
+          "key": "10/thezigerionscammer/python",
+          "method": "rebuilt",
+          "target": "CPython",
+          "variant": 57
+        },
+        "compile": {
+          "id": "19tx0uasiuh5u",
+          "key": "10/thezigerionscammer/python",
+          "ns": 36101666,
+          "sha256": [
+            "f76c11d905a181a05fbca48f38233e5c95770e12f36eda1b7bfdb53f25a66d8f"
+          ],
+          "steps": 1,
+          "target": "CPython",
+          "variant": 57
+        },
+        "provenance": "historical separate build for this submission variant",
+        "same_build_digest_for_size_and_compile": true
+      },
+      "source_files": [
+        {
+          "loc": 145,
+          "sha256": "2e3d6c3f2295ee3445c9ab3a52c505fb0550418d47c7e7833fd71b4ee53fa71a"
+        }
+      ]
+    },
+    {
+      "adapter_provenance": {
+        "archived_records": [],
+        "descriptions": [
           "Retain the exact published solver and author\u2019s hash-verified Python helper package; read stdin and omit the internal timing diagnostic"
         ],
         "kind": "recovered original adapter"
@@ -1533132,6 +1533326,13 @@
       "loc": 197,
       "source_sha256": [
         "22feb9e226d1a1c52f35a8cd576ed7e6348275c694ad9d7bf3f8653aab5e720b"
+      ]
+    },
+    {
+      "key": "10/thezigerionscammer/python",
+      "loc": 145,
+      "source_sha256": [
+        "2e3d6c3f2295ee3445c9ab3a52c505fb0550418d47c7e7833fd71b4ee53fa71a"
       ]
     },
     {

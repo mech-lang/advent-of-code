@@ -16,11 +16,11 @@ class SurveyTest(unittest.TestCase):
         self.directory.mkdir(parents=True)
         intake = self.root / 'refresh-2026-12-20'
         intake.mkdir()
-        fields = ['key', 'day', 'author', 'language', 'post_url', 'source_urls', 'status']
+        fields = ['key', 'day', 'author', 'language', 'post_url', 'source_urls', 'status', 'golf_reason']
         with (intake / 'new-submissions.csv').open('w') as stream:
             writer = csv.DictWriter(stream, fieldnames=fields)
             writer.writeheader()
-            writer.writerow(dict(key='01/b/python', day=1, author='B', language='Python', post_url='https://example.com/b', source_urls='', status='pending validation'))
+            writer.writerow(dict(key='01/b/python', day=1, author='B', language='Python', post_url='https://example.com/b', source_urls='', status='pending validation', golf_reason='Author-described one-line code golf'))
             writer.writerow(dict(key='01/c/python', day=1, author='C', language='Python', post_url='https://example.com/c', source_urls='', status='single part'))
         self.entries = [dict(key='01/a/c', day=1, author='A', lang='C', eligible=True, scope='verified', ms=100, rss=999, loc=9)]
         self.window = dict(samples_ns=[10, 20, 30, 40], median_ns=25, identity='a'*64, plan='b'*64,
@@ -38,6 +38,7 @@ class SurveyTest(unittest.TestCase):
         self.assertNotIn('windows', a)
         self.assertNotIn('ms', b)
         self.assertEqual(b['scope'], 'pending validation')
+        self.assertEqual(b['golf'], 'Author-described one-line code golf')
         self.assertEqual([a['key'], b['key']], ['01/a/c', '01/b/python'])
 
     def test_seal_rejects_changed_sample_even_with_same_median(self):

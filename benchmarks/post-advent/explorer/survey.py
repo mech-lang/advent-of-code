@@ -89,6 +89,8 @@ def retiming_rows(root, entries, current=None):
         if r['key'] not in base:
             base[r['key']]=dict(key=r['key'],day=int(r['day']),author=r['author'],lang=r['language'],url=https(r['post_url']),
                 source=next((https(u) for u in r['source_urls'].split(' | ') if https(u) and u!=r['post_url']),None),eligible=True,scope='pending validation')
+            if r.get('golf_reason', '').strip():
+                base[r['key']]['golf']=r['golf_reason'].strip()
     data=json.loads((directory/'measurements.json').read_text())
     variants_path=directory/'runtime-variants.json'
     variants={}

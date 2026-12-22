@@ -235,3 +235,7 @@ Day 1 almac runs in Aldan 0.7.0 on QEMU. Peak RSS includes QEMU, and resident ti
 Day 9 Uiua keeps the original backtracking search and rejects premature cycles before branching. The component and cycle calculations were checked on 80 generated graphs.
 
 The most recent comment archive request returned server errors for eleven days, including Day 12. The retained roster uses the prior successful sweep. This checkpoint adds timing pairs without changing the earlier observations.
+
+The [checkpoint 704 reconciliation](audit-704.json) flagged a missing isolated build for Day 10 Jou. The first rebuild copied object files from preparation. Inspection found the same problem in ten earlier isolated Jou builds.
+
+Checkpoint 708 rebuilt those 11 submissions with empty Jou project caches, using the original compiler commands in isolated directories. Both frozen inputs passed for each rebuild. Their executable hashes differ from the launch builds, so compile time identifies a separately validated build of the same source variant. Day 4 retained its independent build record. All launch, resident and memory observations remain unchanged across [checkpoint 704](https://github.com/mech-lang/advent-of-code/commit/3cdbb6e43858a0164b1fc93e537c50e7eb1ae98d) and this correction.

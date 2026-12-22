@@ -300,7 +300,7 @@ function renderScatter(previous){
   }
   let heat;
   if(hasData&&layers.density.visible){
-    const field=densityGrid(model.rows.map(r=>({x:r.x,y:r.y,weight:1,language:r.lang,program:r.key})),
+    const field=densityGrid(densityPoints(model.rows,$('density-weight').value),
       domain,{columns:60,rows:40,bandwidthCells:1.4,transformX,transformY});
     const heatClip=node('g',{'clip-path':'url(#plot-clip)'},svg);
     heat=node('g',{'data-layer':'density','pointer-events':'none',opacity:layers.density.opacity},heatClip);

@@ -21,6 +21,17 @@ const historical = Object.values(JSON.parse(read('../cumulative/submissions.json
   .filter(r=>r.timed).map(r=>({day:r.day,lang:r.language,speed:r.measurement.time_times_fastest}));
 const historicalByLanguage = byLanguage(historical,days,1,false);
 
+test('density offers equal total weight per language or per submission',()=>{
+  const {densityPoints,registerRuntimeVariants}=context;
+  registerRuntimeVariants([{lang:'Density test',runtime:'A',strategy:'native'},{lang:'Density test',runtime:'B',strategy:'vm'}]);
+  const rows=[{lang:'Density test · A',x:1,y:2,key:'a'},{lang:'Density test · A',x:2,y:3,key:'b'},
+    {lang:'Density test · B',x:3,y:4,key:'c'},{lang:'Other test',x:4,y:5,key:'d'}];
+  const weighted=densityPoints(rows,'language');
+  assert.deepEqual(Array.from(weighted,p=>p.weight),[1/3,1/3,1/3,1]);
+  assert.equal(weighted.reduce((sum,p)=>sum+p.weight,0),2);
+  assert.deepEqual(Array.from(densityPoints(rows,'submission'),p=>p.weight),[1,1,1,1]);
+});
+
 test('build target menu includes only distinct multi-language measured targets',()=>{
   const rows=[{compileTarget:'native',lang:'C',compileMs:1,bytes:3},
     {compileTarget:'native',lang:'Rust',compileMs:2,bytes:5},

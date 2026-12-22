@@ -15,6 +15,14 @@ function registerRuntimeVariants(rows){
 }
 function runtimeAlias(row){return row.runtime?`${row.lang} · ${row.runtime}`:row.lang}
 function baseLanguage(lang){return runtimeStrategies.get(lang)?.parent??lang}
+function densityPoints(rows,mode){
+  const points=rows.map(r=>({x:r.x,y:r.y,weight:1,language:baseLanguage(r.lang),program:r.key}));
+  if(mode==='submission')return points;
+  const counts=new Map();
+  for(const point of points)counts.set(point.language,(counts.get(point.language)??0)+1);
+  for(const point of points)point.weight=1/counts.get(point.language);
+  return points;
+}
 function rowLanguageGroup(row){return row.strategy??languageGroup(row.lang,'execution')}
 function languageGroup(lang,dimension){return runtimeStrategies.get(lang)?.strategy??groupLookup[dimension]?.get(lang)??'other'}
 function groupLabel(lang,dimension){return languageGroups[dimension][languageGroup(lang,dimension)].label}

@@ -24,6 +24,18 @@ test("interactive Advent report", async t => {
   assert.equal(await page.locator(".mark").count(),await page.evaluate(()=>model.rows.length));
   assert.equal(new URL(page.url()).searchParams.get('series'),null);
   const originalCount=await page.locator('.mark').count();
+  assert.equal(await page.inputValue('#density-weight'),'language');
+  await page.selectOption('#show-density','highlight');
+  const equalDensity=await page.locator('[data-layer="density"]').innerHTML();
+  await page.selectOption('#density-weight','submission');
+  assert.equal(new URL(page.url()).searchParams.get('density-weight'),'submission');
+  assert.notEqual(await page.locator('[data-layer="density"]').innerHTML(),equalDensity);
+  await page.reload();
+  await settled(page);
+  assert.equal(await page.inputValue('#density-weight'),'submission');
+  await page.selectOption('#density-weight','language');
+  assert.equal(new URL(page.url()).searchParams.get('density-weight'),null);
+  await page.selectOption('#show-density','off');
   assert.equal(await page.locator('#paradigm-filter,#paradigm-tag').count(),0);
   assert.deepEqual(await page.locator('#color-mode option').evaluateAll(options=>options.map(o=>o.value)),['language','execution']);
   await page.selectOption('#color-mode','execution');

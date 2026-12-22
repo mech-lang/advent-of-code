@@ -1,0 +1,70 @@
+{
+  "adaptive_cost_basis": "maximum of historical launch plus resident cost and measured admission cost, before measured rounds",
+  "audit_dataset": "changed",
+  "cases": [
+    {
+      "answers": [
+        7966856582,
+        8632973240
+      ],
+      "identity": "d4cbcf48353516a84263ea58fd0c8056ed47477a34ef5dd82053e143cab40db2",
+      "key": "09/cmontella/mech",
+      "transport": [
+        [
+          "pipe",
+          null
+        ]
+      ],
+      "windows": [
+        "launch",
+        "resident"
+      ]
+    },
+    {
+      "answers": [
+        7966856582,
+        8632973240
+      ],
+      "identity": "0209c516bf1b2f45ef2033bac1f02deb5a1c23cb638fda8d9e68daa57e5379bc",
+      "key": "09/gorbit99/c",
+      "transport": [
+        [
+          "pipe",
+          null
+        ]
+      ],
+      "windows": [
+        "launch",
+        "resident"
+      ]
+    }
+  ],
+  "changed_expected": [
+    8076606231,
+    8701421210
+  ],
+  "changed_input": "4a30ceb35f4dcb486a4099bca22ea65b42ee451b1b631f2cf813ae5950682c15",
+  "collector": {
+    "answers": "64e97944531cbaa2f112c9e442a049d6d2dc8c5a8e69c0fa1bdd92cb6d045dfc",
+    "collector": "d93041ec2a86a1236e1a7fc98a652784bda8b95ba8fcb279e1b96d86120ea10b",
+    "meter": "74128d429f3d2ad932e32331e265f64d40bd8ec52c3113e3d7b03d78dca90cf7",
+    "python": "4d4c42c0ebf9bf42e9aa2c0e56843632347a1f1c22d4a9f680b4f87fb241d0e6",
+    "runner": "e8ec11e0d962adb98872eef3bd1d017e73fd1d35edee5e6cabfb024c2e7eee98"
+  },
+  "controls": [],
+  "day": 9,
+  "expected": [
+    7966856582,
+    8632973240
+  ],
+  "input": "25e118e3a08f99f406e7d4ece74bba2dc9055971cf75806a9a6e357035096a5f",
+  "order": "random permutation then reverse",
+  "resumed_admission": false,
+  "rounds": 256,
+  "rounds_by_case": {
+    "09/cmontella/mech": 256,
+    "09/gorbit99/c": 256
+  },
+  "seed": 20261220,
+  "warmups": 2
+}

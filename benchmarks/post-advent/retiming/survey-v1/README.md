@@ -245,3 +245,7 @@ The [checkpoint 708 reconciliation](audit.json) matched 2,391 launch and residen
 All 79 eligible submissions from the [refresh intake](../../refresh-2026-12-20/new-submissions.csv) now have both timings, including six from Day 12. The intake status records the original collection decision. The five single-part entries are excluded from the denominator.
 
 Of the [39 outstanding entries](outstanding.csv), 33 use environments set aside for this survey. Five lack recoverable source and the Day 8 Hack submission requires HHVM, which was unavailable on the measurement host. All six had no earlier timing. No historical duration was substituted for a missing run.
+
+### Checkpoint 710
+
+The [Day 3 and Day 9 recheck](recheck-710/) replaces four timing pairs, with 256 measured rounds per window. The separate Day 9 follow-up used 2,048 rounds per input. The explorer keeps the 256-round results, including the inconclusive Day 9 launch comparison. The [reconciliation](recheck-710/audit-710.json) matched 2,391 timing pairs across 92 languages, 197,508 timed observations and 9,560 warmups. All 603 windows below 1 ms have at least 256 measured rounds. Historical records include 727 windows without a collector digest and 7,184 observations without a private record seal. The roster and the 39 outstanding submissions are unchanged.

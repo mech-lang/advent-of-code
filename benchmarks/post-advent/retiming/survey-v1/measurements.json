@@ -304,6 +304,49 @@
       },
       "public_plan_sha256": "e99dcaa904a24cbc48aab189323e8153beb0106f3a763f929b9ea33afa1b1e3b"
     },
+    "028d97f21620578c0a08b8fcaa769c2c3728a6a6e6403d0bf1037389d0009739": {
+      "batch": "survey-v502",
+      "collector": {
+        "answers": "64e97944531cbaa2f112c9e442a049d6d2dc8c5a8e69c0fa1bdd92cb6d045dfc",
+        "collector": "d93041ec2a86a1236e1a7fc98a652784bda8b95ba8fcb279e1b96d86120ea10b",
+        "meter": "74128d429f3d2ad932e32331e265f64d40bd8ec52c3113e3d7b03d78dca90cf7",
+        "python": "4d4c42c0ebf9bf42e9aa2c0e56843632347a1f1c22d4a9f680b4f87fb241d0e6",
+        "runner": "e8ec11e0d962adb98872eef3bd1d017e73fd1d35edee5e6cabfb024c2e7eee98"
+      },
+      "collector_provenance": "hash bound at admission",
+      "day": 6,
+      "public_plan": {
+        "adaptive_cost_basis": "maximum of historical launch plus resident cost and measured admission cost, before measured rounds",
+        "alternate_expected_sha256": "e8b642eb5406d898133529b11bd3d141b2dfbc2dbd9617e9dce07f6ac08400dd",
+        "alternate_input_sha256": "02c566ad029a7955e07c61d4195a9849a11e6c3a64e6d7c5b34fc0857a5e684f",
+        "batch": "survey-v502",
+        "cases": [
+          {
+            "admission_collector_sha256": "d93041ec2a86a1236e1a7fc98a652784bda8b95ba8fcb279e1b96d86120ea10b",
+            "identity": "e5cb031ba6ca66a17707648098697b44258573f891308a1c1319285bac9894b0",
+            "key": "06/ccc_037/rockstar",
+            "rounds": 4,
+            "transport": [
+              "pipe",
+              "pipe"
+            ],
+            "windows": [
+              "launch",
+              "resident"
+            ]
+          }
+        ],
+        "controls": [],
+        "day": 6,
+        "expected_sha256": "a58d0982f67e88d30a4c6069c72f26d99745ee143c074c78aef48ac26904004a",
+        "input_sha256": "b72679fb47a3309c1009f645dd483496af2c10b83ef1fdb594ecfdf4c2601148",
+        "order": "random permutation then reverse",
+        "resumed_admission": false,
+        "seed": 20261220,
+        "warmups": 2
+      },
+      "public_plan_sha256": "1c38e3b606afda2d7710a9804d910561e0a9a8ec0473e4af646361ff42f23df2"
+    },
     "02c0e462b36bbbb490f7f23db513c656d225c28224b7c9f600b5da661a99f809": {
       "batch": "survey-v90",
       "collector": {
@@ -91716,6 +91759,46 @@
       "category": "preparation or validation failed",
       "day": 5,
       "key": "05/andreasnl/uiua",
+      "phase": "preparation",
+      "round": null
+    },
+    {
+      "batch": "uiua-buttons495",
+      "category": "preparation or validation failed",
+      "day": 5,
+      "key": "05/andreasnl/uiua",
+      "phase": "preparation",
+      "round": null
+    },
+    {
+      "batch": "rockstar-buttons497",
+      "category": "preparation or validation failed",
+      "day": 5,
+      "key": "05/ccc_037/rockstar",
+      "phase": "preparation",
+      "round": null
+    },
+    {
+      "batch": "rockstar-grid497",
+      "category": "preparation or validation failed",
+      "day": 6,
+      "key": "06/ccc_037/rockstar",
+      "phase": "preparation",
+      "round": null
+    },
+    {
+      "batch": "uiua-buttons513",
+      "category": "preparation or validation failed",
+      "day": 5,
+      "key": "05/andreasnl/uiua",
+      "phase": "preparation",
+      "round": null
+    },
+    {
+      "batch": "rockstar-buttons515",
+      "category": "preparation resource exhaustion",
+      "day": 5,
+      "key": "05/ccc_037/rockstar",
       "phase": "preparation",
       "round": null
     },
@@ -1082714,6 +1082797,144 @@
       ]
     },
     {
+      "adapter_provenance": {
+        "archived_records": [],
+        "descriptions": [
+          "Recover the actual second-part paste from the original author\u2019s reply. Apply the author\u2019s own shared distance-map bug fix from that paste to Part 1, then retain the original center predicate and Part 2 coordinate calculation. The installed runtime enumerates map keys first and values second. Correct the two destructuring clauses accordingly. Terminate final lines to accommodate the Rockstar interpreter."
+        ],
+        "kind": "runtime compatibility repair"
+      },
+      "author": "CCC_037",
+      "day": 6,
+      "historical_variant_adaptation": "dialect or library port",
+      "key": "06/ccc_037/rockstar",
+      "language": "Rockstar",
+      "loc": 239,
+      "loc_provenance": "archived sources",
+      "measurements": {
+        "launch": {
+          "alternate_input_sha256": "02c566ad029a7955e07c61d4195a9849a11e6c3a64e6d7c5b34fc0857a5e684f",
+          "batch": "survey-v502",
+          "files_sha256": [
+            "caac65ae3da956f50beac9ff6071013fe1b7409a858ca8166f17a1e7cbc0e1eb",
+            "d2de7e322b84c9a65acd43d07db9ed401392c219be9904c03e6b9362711cafad",
+            "fb3bd3e18fc0ed916d80888fd501eb3cf93b381f9060ee76f9c9682b9a739ad6"
+          ],
+          "identity": "e5cb031ba6ca66a17707648098697b44258573f891308a1c1319285bac9894b0",
+          "input_sha256": "b72679fb47a3309c1009f645dd483496af2c10b83ef1fdb594ecfdf4c2601148",
+          "median_ns": 16060553104.5,
+          "median_peak_rss_bytes": 22372352.0,
+          "output_sha256": [
+            [
+              "356609c815c9833409f046d6eb2bb8bb4daad33504562147a88c838a989216b6",
+              "2670d5aa2fa6d4b9607a7dcc073a1a22166d26009bb34ef74dce31d772c67392"
+            ],
+            [
+              "356609c815c9833409f046d6eb2bb8bb4daad33504562147a88c838a989216b6",
+              "2670d5aa2fa6d4b9607a7dcc073a1a22166d26009bb34ef74dce31d772c67392"
+            ],
+            [
+              "356609c815c9833409f046d6eb2bb8bb4daad33504562147a88c838a989216b6",
+              "2670d5aa2fa6d4b9607a7dcc073a1a22166d26009bb34ef74dce31d772c67392"
+            ],
+            [
+              "356609c815c9833409f046d6eb2bb8bb4daad33504562147a88c838a989216b6",
+              "2670d5aa2fa6d4b9607a7dcc073a1a22166d26009bb34ef74dce31d772c67392"
+            ]
+          ],
+          "peak_rss_bytes": [
+            22380544,
+            22396928,
+            22364160,
+            22364160
+          ],
+          "plan": "028d97f21620578c0a08b8fcaa769c2c3728a6a6e6403d0bf1037389d0009739",
+          "sample_seals": [
+            "957ae69da78dd4e62b1c4f6d3f2e8ce8e8723330b1bb068e75762d26993c6482",
+            "8ffcb00b4d880684668feb664290f1c4873b25abe0e5db8f7d64f834768eeb2d",
+            "aa28e7508f01c1407883bd9cc935563689682d0280f339c1614cca08b40b0b0b",
+            "454a3ce8933e88edeee14410c94e2803edb351f561fc51b1611a1d08d5672749"
+          ],
+          "samples_ns": [
+            16051265875,
+            16069840334,
+            16087416332,
+            16048107584
+          ],
+          "transport": [
+            "pipe",
+            "pipe"
+          ],
+          "warmup_ns": [
+            16046803957,
+            16093467500
+          ]
+        },
+        "resident": {
+          "alternate_input_sha256": "02c566ad029a7955e07c61d4195a9849a11e6c3a64e6d7c5b34fc0857a5e684f",
+          "batch": "survey-v502",
+          "files_sha256": [
+            "caac65ae3da956f50beac9ff6071013fe1b7409a858ca8166f17a1e7cbc0e1eb",
+            "d2de7e322b84c9a65acd43d07db9ed401392c219be9904c03e6b9362711cafad",
+            "fb3bd3e18fc0ed916d80888fd501eb3cf93b381f9060ee76f9c9682b9a739ad6"
+          ],
+          "identity": "e5cb031ba6ca66a17707648098697b44258573f891308a1c1319285bac9894b0",
+          "input_sha256": "b72679fb47a3309c1009f645dd483496af2c10b83ef1fdb594ecfdf4c2601148",
+          "median_ns": 15993268249.5,
+          "output_sha256": [
+            [
+              "356609c815c9833409f046d6eb2bb8bb4daad33504562147a88c838a989216b6",
+              "2670d5aa2fa6d4b9607a7dcc073a1a22166d26009bb34ef74dce31d772c67392"
+            ],
+            [
+              "356609c815c9833409f046d6eb2bb8bb4daad33504562147a88c838a989216b6",
+              "2670d5aa2fa6d4b9607a7dcc073a1a22166d26009bb34ef74dce31d772c67392"
+            ],
+            [
+              "356609c815c9833409f046d6eb2bb8bb4daad33504562147a88c838a989216b6",
+              "2670d5aa2fa6d4b9607a7dcc073a1a22166d26009bb34ef74dce31d772c67392"
+            ],
+            [
+              "356609c815c9833409f046d6eb2bb8bb4daad33504562147a88c838a989216b6",
+              "2670d5aa2fa6d4b9607a7dcc073a1a22166d26009bb34ef74dce31d772c67392"
+            ]
+          ],
+          "plan": "028d97f21620578c0a08b8fcaa769c2c3728a6a6e6403d0bf1037389d0009739",
+          "sample_seals": [
+            "236d99670166fe1fec2f560d6ffc40b0d3c8c2cb3f39e23de083f0c242826809",
+            "16b8c5de2499ffad78bad9feb243f01b094d54f9a556b392f5ba18c4365dfd55",
+            "cfc11fc3515f5e39c2b25a26a3bf5708a546e4262bacd80d1f6602fbe091ddad",
+            "76dcf3f99358220b33f172fc75d3ae417a26122c4a148b9dd5df7dfe85acb385"
+          ],
+          "samples_ns": [
+            16006437291,
+            15982556917,
+            15993099791,
+            15993436708
+          ],
+          "transport": [
+            "pipe",
+            "pipe"
+          ],
+          "warmup_ns": [
+            15974134667,
+            16017451917
+          ]
+        }
+      },
+      "provenance": "https://www.reddit.com/r/adventofcode/comments/1ye1n5c/2026_day_6_solutions/19tq89heea9pc/",
+      "source_files": [
+        {
+          "loc": 74,
+          "sha256": "7091c0e6b6ee098b960b6e028d755a5f5825277c08bf3a74d1d411a4b6ce2f18"
+        },
+        {
+          "loc": 165,
+          "sha256": "00c92c13ec56e7a795aa80b97379d3963db536ee433cc44ff14c02906dffc641"
+        }
+      ]
+    },
+    {
       "author": "CEOnism",
       "day": 6,
       "key": "06/ceonism/javascript",
@@ -1519122,15 +1519343,6 @@
       ]
     },
     {
-      "key": "06/ccc_037/rockstar",
-      "loc": 239,
-      "provenance": "Both exact author-posted Rockstar paste payloads decoded from the archived Reddit post and same-author Part 2 reply; count nonblank source lines, even if execution remains unavailable.",
-      "source_sha256": [
-        "7091c0e6b6ee098b960b6e028d755a5f5825277c08bf3a74d1d411a4b6ce2f18",
-        "00c92c13ec56e7a795aa80b97379d3963db536ee433cc44ff14c02906dffc641"
-      ]
-    },
-    {
       "key": "06/jhandros/excel",
       "loc": 1,
       "provenance": "Exact posted source reviewed for both parts; execution not yet validated.",
@@ -1527781,6 +1527993,14 @@
       "loc": 191,
       "source_sha256": [
         "8e54dbc015f8c6d5827dd92234d3a84dda9501ca9aef463cb85e0332a55c719b"
+      ]
+    },
+    {
+      "key": "06/ccc_037/rockstar",
+      "loc": 239,
+      "source_sha256": [
+        "7091c0e6b6ee098b960b6e028d755a5f5825277c08bf3a74d1d411a4b6ce2f18",
+        "00c92c13ec56e7a795aa80b97379d3963db536ee433cc44ff14c02906dffc641"
       ]
     },
     {

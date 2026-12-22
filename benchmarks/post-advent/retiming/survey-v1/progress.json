@@ -7,7 +7,7 @@
     "no historical variant to reconstruct": 1,
     "no local runner": 22,
     "prepare error": 7,
-    "runtime error": 17,
+    "runtime error": 16,
     "source missing from historical variant": 2,
     "source missing from historical variant and ledger": 4,
     "validation_failed": 5
@@ -10965,17 +10965,28 @@
       "planned_samples": 8,
       "sample_completion_percent": 100.0,
       "sample_count": 12
+    },
+    {
+      "admitted": 1,
+      "batch": "survey-v502",
+      "collected_samples": 8,
+      "day": 6,
+      "elapsed_seconds": 192.92552638053894,
+      "measured_seconds": 192.364018873,
+      "planned_samples": 8,
+      "sample_completion_percent": 100.0,
+      "sample_count": 12
     }
   ],
   "completion_percent": {
     "attempted": 100.0,
-    "launch": 97.09,
+    "launch": 97.14,
     "loc": 99.66,
-    "memory": 97.09,
-    "preflight_checked": 97.09,
-    "preflight_passed": 97.09,
-    "prepared": 97.09,
-    "resident": 97.09
+    "memory": 97.14,
+    "preflight_checked": 97.14,
+    "preflight_passed": 97.14,
+    "prepared": 97.14,
+    "resident": 97.14
   },
   "discovery": {
     "additional_candidates": 22,
@@ -10990,8 +11001,8 @@
     "newly_excluded_single_part": 5,
     "newly_reviewed_incomplete": 19
   },
-  "fully_retimed": 2305,
-  "fully_retimed_percent": 97.09,
+  "fully_retimed": 2306,
+  "fully_retimed_percent": 97.14,
   "historical": {
     "binary": 1915,
     "compile": 1993,
@@ -11103,17 +11114,17 @@
       "binary": 97,
       "compile": 93,
       "eligible": 200,
-      "fully_retimed": 194,
-      "fully_retimed_percent": 97.0,
-      "launch": 194,
+      "fully_retimed": 195,
+      "fully_retimed_percent": 97.5,
+      "launch": 195,
       "loc": 199,
-      "memory": 194,
-      "preflight_checked": 194,
-      "preflight_passed": 194,
-      "prepared": 194,
+      "memory": 195,
+      "preflight_checked": 195,
+      "preflight_passed": 195,
+      "prepared": 195,
       "ready_execution_seconds_estimate": 0,
-      "remaining_execution_seconds_estimate": 104.8,
-      "resident": 194
+      "remaining_execution_seconds_estimate": 4.5,
+      "resident": 195
     },
     "7": {
       "attempted": 118,
@@ -11981,11 +11992,11 @@
     },
     "Rockstar": {
       "binary_coverage": 0,
-      "launch": 5,
+      "launch": 6,
       "loc": 7,
-      "memory": 5,
-      "prepared": 5,
-      "resident": 5,
+      "memory": 6,
+      "prepared": 6,
+      "resident": 6,
       "retained_compile": 0,
       "total": 7
     },
@@ -12200,7 +12211,7 @@
       "total": 9
     }
   },
-  "preflight_seconds_estimate": 172.5,
+  "preflight_seconds_estimate": 170.0,
   "preparation_history": {
     "adaio91-prepared.ndjson": {
       "attempts": 3,
@@ -14007,6 +14018,11 @@
       "span_seconds": 6.7,
       "successes": 4
     },
+    "rockstar-grid498-prepared.ndjson": {
+      "attempts": 1,
+      "span_seconds": 0.0,
+      "successes": 1
+    },
     "rockstar-square440-prepared.ndjson": {
       "attempts": 1,
       "span_seconds": 0.0,
@@ -14445,73 +14461,73 @@
   },
   "ready_incomplete_pairs": 0,
   "ready_seconds_from_historical_cost": 0,
-  "remaining_seconds_from_historical_cost": 544.714526824,
+  "remaining_seconds_from_historical_cost": 444.40462357,
   "resident_driver_needed": 0,
   "retained_independent_build_metrics": {
     "binary": 1892,
     "compile": 1970,
     "paired_hashes": 1609
   },
-  "source_only_loc": 41,
-  "time": "2026-12-22T06:09:43.762298+00:00",
+  "source_only_loc": 40,
+  "time": "2026-12-22T06:18:36.526104+00:00",
   "total": {
     "attempted": 2374,
     "binary": 1123,
     "compile": 963,
     "eligible": 2374,
-    "launch": 2305,
+    "launch": 2306,
     "loc": 2366,
-    "memory": 2305,
-    "preflight_checked": 2305,
-    "preflight_passed": 2305,
-    "prepared": 2305,
-    "resident": 2305
+    "memory": 2306,
+    "preflight_checked": 2306,
+    "preflight_passed": 2306,
+    "prepared": 2306,
+    "resident": 2306
   },
   "work_estimate": {
-    "conditional_preparation_seconds_at_recent_rate": 392,
+    "conditional_preparation_seconds_at_recent_rate": 387,
     "estimate_note": "Execution estimate from historical costs and the frozen adaptive sampling policy. Preparation projection assumes the recent recovery rate persists; unresolved tools and source problems may extend it.",
-    "estimated_execution_work_percent": 95.34,
+    "estimated_execution_work_percent": 95.85,
     "estimated_isolated_compile_seconds": 29,
-    "estimated_remaining_collection_wall_seconds": 1039,
+    "estimated_remaining_collection_wall_seconds": 924,
     "estimated_total_execution_seconds": 19492,
     "isolated_fresh_compile_measurements": 66,
     "missing_binary_measurements": 51,
     "missing_compile_measurements": 72,
-    "observed_collection_measured_seconds": 37381,
+    "observed_collection_measured_seconds": 37573,
     "observed_collection_wall_multiplier": 1.14,
-    "observed_collection_wall_seconds": 42751,
+    "observed_collection_wall_seconds": 42944,
     "observed_end_to_end": {
       "120": {
-        "completed_pairs": 10,
-        "conditional_remaining_wall_seconds": 52847,
-        "newly_prepared": 9,
-        "observed_span_seconds": 7659,
-        "pairs_per_minute": 0.08,
-        "prepared_per_minute": 0.07
+        "completed_pairs": 6,
+        "conditional_remaining_wall_seconds": 84970,
+        "newly_prepared": 6,
+        "observed_span_seconds": 7497,
+        "pairs_per_minute": 0.05,
+        "prepared_per_minute": 0.05
       },
       "30": {
-        "completed_pairs": 3,
-        "conditional_remaining_wall_seconds": 122562,
-        "newly_prepared": 0,
-        "observed_span_seconds": 5329,
-        "pairs_per_minute": 0.03,
-        "prepared_per_minute": 0.0
+        "completed_pairs": 4,
+        "conditional_remaining_wall_seconds": 99646,
+        "newly_prepared": 1,
+        "observed_span_seconds": 5862,
+        "pairs_per_minute": 0.04,
+        "prepared_per_minute": 0.01
       },
       "60": {
-        "completed_pairs": 3,
-        "conditional_remaining_wall_seconds": 122562,
-        "newly_prepared": 0,
-        "observed_span_seconds": 5329,
-        "pairs_per_minute": 0.03,
-        "prepared_per_minute": 0.0
+        "completed_pairs": 4,
+        "conditional_remaining_wall_seconds": 99646,
+        "newly_prepared": 1,
+        "observed_span_seconds": 5862,
+        "pairs_per_minute": 0.04,
+        "prepared_per_minute": 0.01
       }
     },
     "recent_preparation_seconds": 1586,
     "recent_preparation_successes": 279,
     "recent_preparation_successes_per_minute": 10.56,
-    "remaining_eligible_cases": 69,
-    "remaining_execution_seconds": 908,
-    "remaining_preflight_seconds": 172,
-    "remaining_preparation_cases": 69
+    "remaining_eligible_cases": 68,
+    "remaining_execution_seconds": 808,
+    "remaining_preflight_seconds": 170,
+    "remaining_preparation_cases": 68
   }
 }

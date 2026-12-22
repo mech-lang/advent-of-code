@@ -12,3 +12,7 @@ The twelve community megathreads were refreshed from the Arctic Shift comment tr
 The [refresh ledger](megathread-refresh.csv) records the scope and latest timestamps for each day. The [new submissions](new-submissions.csv) and [source-bearing replies](new-source-replies.csv) record the public provenance and source digests. Third-party source code stays in private local caches.
 
 These entries are an intake roster for remeasurement. The earlier 2,249 historical timing vectors and the 34-program qualification remain pinned to their original datasets. No fresh timing or proof of both puzzle parts is implied by a source being available.
+
+## December 21 recheck
+
+The latest Day 12 live Reddit JSON request returned HTTP 403. Eight of the twelve Arctic Shift comment trees were available again, with no added, missing, or edited comments relative to December 20. Days 1, 2, 5 and 7 returned HTTP 500 after retries. Day 12 still ends at December 14, 03:11 UTC. The intake is provisional. See [the recheck metadata](recheck-2026-12-21.json).

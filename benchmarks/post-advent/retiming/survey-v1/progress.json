@@ -2,7 +2,6 @@
   "blockers": {
     "adapter needed": 6,
     "adapter_or_build_needed": 1,
-    "build failed": 1,
     "no historical variant to reconstruct": 1,
     "no local runner": 20,
     "not attempted": 1,
@@ -11812,17 +11811,28 @@
       "planned_samples": 8,
       "sample_completion_percent": 100.0,
       "sample_count": 12
+    },
+    {
+      "admitted": 1,
+      "batch": "survey-v677",
+      "collected_samples": 12,
+      "day": 7,
+      "elapsed_seconds": 7.2152345180511475,
+      "measured_seconds": 6.256253668,
+      "planned_samples": 12,
+      "sample_completion_percent": 100.0,
+      "sample_count": 16
     }
   ],
   "completion_percent": {
     "attempted": 99.96,
-    "launch": 97.94,
+    "launch": 97.98,
     "loc": 99.67,
-    "memory": 97.94,
-    "preflight_checked": 97.94,
-    "preflight_passed": 97.94,
-    "prepared": 98.02,
-    "resident": 97.94
+    "memory": 97.98,
+    "preflight_checked": 97.98,
+    "preflight_passed": 97.98,
+    "prepared": 98.07,
+    "resident": 97.98
   },
   "discovery": {
     "additional_candidates": 78,
@@ -11837,8 +11847,8 @@
     "newly_excluded_single_part": 5,
     "newly_reviewed_incomplete": 19
   },
-  "fully_retimed": 2380,
-  "fully_retimed_percent": 97.94,
+  "fully_retimed": 2381,
+  "fully_retimed_percent": 97.98,
   "historical": {
     "binary": 1915,
     "compile": 1993,
@@ -11964,20 +11974,20 @@
     },
     "7": {
       "attempted": 124,
-      "binary": 60,
-      "compile": 56,
+      "binary": 61,
+      "compile": 57,
       "eligible": 124,
-      "fully_retimed": 122,
-      "fully_retimed_percent": 98.39,
-      "launch": 122,
+      "fully_retimed": 123,
+      "fully_retimed_percent": 99.19,
+      "launch": 123,
       "loc": 124,
-      "memory": 122,
-      "preflight_checked": 122,
-      "preflight_passed": 122,
-      "prepared": 122,
+      "memory": 123,
+      "preflight_checked": 123,
+      "preflight_passed": 123,
+      "prepared": 123,
       "ready_execution_seconds_estimate": 0,
-      "remaining_execution_seconds_estimate": 2.8,
-      "resident": 122
+      "remaining_execution_seconds_estimate": 0,
+      "resident": 123
     },
     "8": {
       "attempted": 196,
@@ -12468,12 +12478,12 @@
     },
     "Haskell": {
       "binary_coverage": 82,
-      "launch": 81,
+      "launch": 82,
       "loc": 82,
-      "memory": 81,
-      "prepared": 81,
-      "resident": 81,
-      "retained_compile": 76,
+      "memory": 82,
+      "prepared": 82,
+      "resident": 82,
+      "retained_compile": 75,
       "total": 82
     },
     "IBM RPG IV": {
@@ -13047,7 +13057,7 @@
       "total": 12
     }
   },
-  "preflight_seconds_estimate": 1386.058,
+  "preflight_seconds_estimate": 1383.558,
   "preparation_history": {
     "adaio91-prepared.ndjson": {
       "attempts": 3,
@@ -13860,6 +13870,11 @@
       "successes": 1
     },
     "haskell-axis427-prepared.ndjson": {
+      "attempts": 1,
+      "span_seconds": 0.0,
+      "successes": 1
+    },
+    "haskell-z3-dep677-prepared.ndjson": {
       "attempts": 1,
       "span_seconds": 0.0,
       "successes": 1
@@ -15457,79 +15472,79 @@
   },
   "ready_incomplete_pairs": 2,
   "ready_seconds_from_historical_cost": 5068.32,
-  "remaining_seconds_from_historical_cost": 132.968076574,
+  "remaining_seconds_from_historical_cost": 130.198391578,
   "resident_driver_needed": 0,
   "retained_independent_build_metrics": {
-    "binary": 1891,
-    "compile": 1969,
-    "paired_hashes": 1608
+    "binary": 1890,
+    "compile": 1968,
+    "paired_hashes": 1607
   },
   "selected_runtime_metrics": {
-    "binary_available": 1991,
-    "compile_available": 2068,
+    "binary_available": 1992,
+    "compile_available": 2069,
     "historical_compile_only": 1909,
-    "loc": 2380,
+    "loc": 2381,
     "missing_selected_artifact_compile": [],
     "note": "Selected-runtime artifact coverage uses execution evidence. Compile and size availability additionally includes separately declared historical builds. The language-level applicability estimate remains a broader inventory estimate.",
-    "same_artifact_compile": 120,
-    "selected_artifact_compile_available": 1168,
-    "selected_artifact_size_available": 1168,
-    "selected_runtime_build_artifacts": 1168,
-    "timed_pairs": 2380
+    "same_artifact_compile": 121,
+    "selected_artifact_compile_available": 1169,
+    "selected_artifact_size_available": 1169,
+    "selected_runtime_build_artifacts": 1169,
+    "timed_pairs": 2381
   },
-  "source_only_loc": 23,
-  "time": "2026-12-22T12:07:51.606292+00:00",
+  "source_only_loc": 22,
+  "time": "2026-12-22T12:11:55.077985+00:00",
   "total": {
     "attempted": 2429,
-    "binary": 1168,
-    "compile": 1008,
+    "binary": 1169,
+    "compile": 1009,
     "eligible": 2430,
-    "launch": 2380,
+    "launch": 2381,
     "loc": 2422,
-    "memory": 2380,
-    "preflight_checked": 2380,
-    "preflight_passed": 2380,
-    "prepared": 2382,
-    "resident": 2380
+    "memory": 2381,
+    "preflight_checked": 2381,
+    "preflight_passed": 2381,
+    "prepared": 2383,
+    "resident": 2381
   },
   "work_estimate": {
-    "conditional_preparation_seconds_at_recent_rate": 273,
+    "conditional_preparation_seconds_at_recent_rate": 267,
     "estimate_note": "Execution estimates use source-matched elapsed validation where available, otherwise historical costs and the frozen adaptive sampling policy. Collection wall time excludes admission, listed separately. Preparation projection assumes the recent recovery rate persists; unresolved tools and source problems may extend it.",
-    "estimated_execution_work_percent": 78.66,
+    "estimated_execution_work_percent": 78.67,
     "estimated_isolated_compile_seconds": 24,
-    "estimated_remaining_collection_wall_seconds": 5972,
+    "estimated_remaining_collection_wall_seconds": 5969,
     "estimated_total_execution_seconds": 24871,
-    "isolated_fresh_compile_measurements": 111,
+    "isolated_fresh_compile_measurements": 112,
     "missing_binary_measurements": 59,
     "missing_compile_measurements": 80,
-    "observed_collection_measured_seconds": 43851,
+    "observed_collection_measured_seconds": 43857,
     "observed_collection_wall_multiplier": 1.13,
-    "observed_collection_wall_seconds": 49338,
+    "observed_collection_wall_seconds": 49345,
     "observed_end_to_end": {
       "30": {
-        "completed_pairs": 9,
-        "conditional_remaining_wall_seconds": 13590,
-        "newly_prepared": 5,
-        "observed_span_seconds": 2446,
-        "pairs_per_minute": 0.22,
-        "prepared_per_minute": 0.12
+        "completed_pairs": 8,
+        "conditional_remaining_wall_seconds": 11047,
+        "newly_prepared": 3,
+        "observed_span_seconds": 1804,
+        "pairs_per_minute": 0.27,
+        "prepared_per_minute": 0.1
       },
       "60": {
-        "completed_pairs": 29,
-        "conditional_remaining_wall_seconds": 6352,
-        "newly_prepared": 5,
-        "observed_span_seconds": 3684,
-        "pairs_per_minute": 0.47,
-        "prepared_per_minute": 0.08
+        "completed_pairs": 30,
+        "conditional_remaining_wall_seconds": 6415,
+        "newly_prepared": 6,
+        "observed_span_seconds": 3928,
+        "pairs_per_minute": 0.46,
+        "prepared_per_minute": 0.09
       }
     },
     "recent_preparation_seconds": 1586,
     "recent_preparation_successes": 279,
     "recent_preparation_successes_per_minute": 10.56,
-    "remaining_eligible_cases": 50,
-    "remaining_execution_seconds": 5308,
-    "remaining_preflight_seconds": 1386,
-    "remaining_preparation_cases": 48,
+    "remaining_eligible_cases": 49,
+    "remaining_execution_seconds": 5305,
+    "remaining_preflight_seconds": 1384,
+    "remaining_preparation_cases": 47,
     "validated_remaining_costs": {
       "05/birdnardo/wolfram%20language": {
         "changed_seconds": 213.098,

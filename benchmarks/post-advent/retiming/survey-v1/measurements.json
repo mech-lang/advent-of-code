@@ -70395,6 +70395,48 @@
       },
       "public_plan_sha256": "5b6cb21881de50b82030d27fc746b94ed34b3b31731d0e4ac5320ff434219312"
     },
+    "e46c42d7b25a863e71fbc9e6fe1af1f674113fe0c6f301eba7ca92de60fc1c24": {
+      "batch": "survey-v677",
+      "collector": {
+        "answers": "64e97944531cbaa2f112c9e442a049d6d2dc8c5a8e69c0fa1bdd92cb6d045dfc",
+        "collector": "d93041ec2a86a1236e1a7fc98a652784bda8b95ba8fcb279e1b96d86120ea10b",
+        "meter": "74128d429f3d2ad932e32331e265f64d40bd8ec52c3113e3d7b03d78dca90cf7",
+        "python": "4d4c42c0ebf9bf42e9aa2c0e56843632347a1f1c22d4a9f680b4f87fb241d0e6",
+        "runner": "e8ec11e0d962adb98872eef3bd1d017e73fd1d35edee5e6cabfb024c2e7eee98"
+      },
+      "collector_provenance": "hash bound at admission",
+      "day": 7,
+      "public_plan": {
+        "adaptive_cost_basis": "maximum of historical launch plus resident cost and measured admission cost, before measured rounds",
+        "alternate_expected_sha256": "f9473541205b7ad95b3dcd392aa9ce16010892451fb25097dd4570a97672dfce",
+        "alternate_input_sha256": "b9d9939dd32c84be57dc26d3ec20f1fcb0f070832b9071d09a127d9c9fac7ca2",
+        "batch": "survey-v677",
+        "cases": [
+          {
+            "admission_collector_sha256": "d93041ec2a86a1236e1a7fc98a652784bda8b95ba8fcb279e1b96d86120ea10b",
+            "identity": "9d4e1b645d0e47965eeadc06bad69df2c0671d302c7df85a58165c78a7bb672a",
+            "key": "07/neilnjae/haskell",
+            "rounds": 6,
+            "transport": [
+              "pipe"
+            ],
+            "windows": [
+              "launch",
+              "resident"
+            ]
+          }
+        ],
+        "controls": [],
+        "day": 7,
+        "expected_sha256": "a0a9c8c0333ea0ef3522effe4af2d665400f53d142210fc3f71882844e997459",
+        "input_sha256": "cc040668377cab818e1c070b0e96ea43e73a925eb56296f62444b7a6df258ab0",
+        "order": "random permutation then reverse",
+        "resumed_admission": false,
+        "seed": 20261220,
+        "warmups": 2
+      },
+      "public_plan_sha256": "7d74d65b42e194561f0f691c974925377773d717f55e4880e9f5fa3d68be6cd9"
+    },
     "e477e6b543b6be6828e337ab2baf41fb616bad3dd2b36bab58e791923e5c10d9": {
       "batch": "survey-v145",
       "collector": {
@@ -1249070,6 +1249112,223 @@
     {
       "adapter_provenance": {
         "archived_records": [],
+        "kind": "runtime compatibility repair"
+      },
+      "author": "NeilNjae",
+      "day": 7,
+      "key": "07/neilnjae/haskell",
+      "language": "Haskell",
+      "loc": 125,
+      "loc_provenance": "archived sources",
+      "measurements": {
+        "launch": {
+          "alternate_input_sha256": "b9d9939dd32c84be57dc26d3ec20f1fcb0f070832b9071d09a127d9c9fac7ca2",
+          "artifacts": [
+            {
+              "bytes": 34560808,
+              "sha256": "b3ba663026126fcd9743163a6f5c08dc53400bbadc9d6bf3f53161a535600a2d",
+              "target": "native"
+            }
+          ],
+          "batch": "survey-v677",
+          "binary_bytes": 34560808,
+          "build_steps": [
+            {
+              "compiler_sha256": "4e97926eb054b99731019bb906eca958a9905ed781ebb8fc95b28bb92184bea8",
+              "ns": 1429790875,
+              "toolchain_files_sha256": [
+                "acfe2b1be5acc5679c30189f4d927fd55785f60056673a94235b3882198f9e54"
+              ]
+            }
+          ],
+          "compile_build": {
+            "alternate_input_sha256": "b9d9939dd32c84be57dc26d3ec20f1fcb0f070832b9071d09a127d9c9fac7ca2",
+            "artifacts": [
+              {
+                "bytes": 34560808,
+                "original_sha256": "b3ba663026126fcd9743163a6f5c08dc53400bbadc9d6bf3f53161a535600a2d",
+                "sha256": "b3ba663026126fcd9743163a6f5c08dc53400bbadc9d6bf3f53161a535600a2d",
+                "target": "native"
+              }
+            ],
+            "input_sha256": "cc040668377cab818e1c070b0e96ea43e73a925eb56296f62444b7a6df258ab0",
+            "key": "07/neilnjae/haskell",
+            "matching_artifact": true,
+            "ns": 1941064792,
+            "runtime_identity": "9d4e1b645d0e47965eeadc06bad69df2c0671d302c7df85a58165c78a7bb672a",
+            "seal": "53d3513f40040f13f45464effe70d8d4ff38853c190d933f5f25d8fb3e6b768a",
+            "source_sha256": [
+              "509dd8d930f0e12d39b094cdebdd384ade97b1e0df73e3475950a923445c715c"
+            ],
+            "steps": [
+              {
+                "compiler_sha256": "4e97926eb054b99731019bb906eca958a9905ed781ebb8fc95b28bb92184bea8",
+                "environment_sha256": "5790bf058c35e5625feaa2ce77c63692ad29126896a3fc3f9f4153b8da2020f2",
+                "ns": 1941064792,
+                "toolchain_files_sha256": [
+                  "acfe2b1be5acc5679c30189f4d927fd55785f60056673a94235b3882198f9e54"
+                ]
+              }
+            ]
+          },
+          "compile_ns": 1941064792,
+          "compile_provenance": "fresh isolated build matching artifact",
+          "files_sha256": [
+            "166a1167ec1b2773e9fe062af5b3dc2fdeb4eb7eb6c2afc0f4d43b80206b786d",
+            "2022c0d65202c28229660b302e48f278537670acb9824e149189098cb7489d95",
+            "497c54b2df53f6c498519345f3728a7003ea817f17af223a997a0289d79fa93e",
+            "60fce3c9d67fff8cc5a3000c9542d939a5ede76b1f96943b076ad4811e5e5b6f",
+            "7850bbaaa5c80eb57ca8a7bbc02a9a4ae75a932b9297d25261de904a6c47524e",
+            "acfe2b1be5acc5679c30189f4d927fd55785f60056673a94235b3882198f9e54",
+            "b3ba663026126fcd9743163a6f5c08dc53400bbadc9d6bf3f53161a535600a2d",
+            "c05de2958d7de392e7966cdbce594f5939cb156702b560159adcf7d5a1ce5ce0",
+            "cdfba65fd075167a1d697103472c9b9e805d41439b0d441960ac0491a7145f9d",
+            "d46e292572185b7833978b8f4635a4fe097f7cd1ac3d02c595118c9d0f143fa6",
+            "f363d6e12c7b7f760e1ebae25bb18075911dc893102ff92b6eea6302dd8101d5"
+          ],
+          "identity": "9d4e1b645d0e47965eeadc06bad69df2c0671d302c7df85a58165c78a7bb672a",
+          "input_sha256": "cc040668377cab818e1c070b0e96ea43e73a925eb56296f62444b7a6df258ab0",
+          "median_ns": 400150104.5,
+          "median_peak_rss_bytes": 307036160.0,
+          "output_sha256": [
+            [
+              "03b70e98c9b749d65e644d9a54379c0ba45c18dd9d1cc54420c2ceecbc3845fa"
+            ],
+            [
+              "03b70e98c9b749d65e644d9a54379c0ba45c18dd9d1cc54420c2ceecbc3845fa"
+            ],
+            [
+              "03b70e98c9b749d65e644d9a54379c0ba45c18dd9d1cc54420c2ceecbc3845fa"
+            ],
+            [
+              "03b70e98c9b749d65e644d9a54379c0ba45c18dd9d1cc54420c2ceecbc3845fa"
+            ],
+            [
+              "03b70e98c9b749d65e644d9a54379c0ba45c18dd9d1cc54420c2ceecbc3845fa"
+            ],
+            [
+              "03b70e98c9b749d65e644d9a54379c0ba45c18dd9d1cc54420c2ceecbc3845fa"
+            ]
+          ],
+          "peak_rss_bytes": [
+            307036160,
+            307036160,
+            307036160,
+            307036160,
+            307036160,
+            307036160
+          ],
+          "plan": "e46c42d7b25a863e71fbc9e6fe1af1f674113fe0c6f301eba7ca92de60fc1c24",
+          "sample_seals": [
+            "9c57e992e119a80a3ebc7bf90d1c5d627bb252eccb3c03e096d3df27a530ff20",
+            "d8ba5c7ddc6c41e68cc557a0d09c2c94ddbba53c1546ca4a532e58ca355d6167",
+            "54c94f53d97e6f82f3be929c69305170666e7b237c238fe5dba0d99593aaf933",
+            "eb9145ca8801d862773a0533527508a0a117dabed68b38b29c10029795fec783",
+            "b6ed742e33eb98d77c0240127b7550d8ec63d6d1ffefc6d29c5ce249c14880b6",
+            "f7da97e88cff36ff18a71335f632528a4061b4d915f9a118bb57b4b68d911453"
+          ],
+          "samples_ns": [
+            400170917,
+            436097625,
+            399995167,
+            400081875,
+            400270250,
+            400129292
+          ],
+          "transport": [
+            "pipe"
+          ],
+          "warmup_ns": [
+            400297709,
+            399894292
+          ]
+        },
+        "resident": {
+          "alternate_input_sha256": "b9d9939dd32c84be57dc26d3ec20f1fcb0f070832b9071d09a127d9c9fac7ca2",
+          "batch": "survey-v677",
+          "files_sha256": [
+            "166a1167ec1b2773e9fe062af5b3dc2fdeb4eb7eb6c2afc0f4d43b80206b786d",
+            "2022c0d65202c28229660b302e48f278537670acb9824e149189098cb7489d95",
+            "497c54b2df53f6c498519345f3728a7003ea817f17af223a997a0289d79fa93e",
+            "60fce3c9d67fff8cc5a3000c9542d939a5ede76b1f96943b076ad4811e5e5b6f",
+            "7850bbaaa5c80eb57ca8a7bbc02a9a4ae75a932b9297d25261de904a6c47524e",
+            "acfe2b1be5acc5679c30189f4d927fd55785f60056673a94235b3882198f9e54",
+            "b3ba663026126fcd9743163a6f5c08dc53400bbadc9d6bf3f53161a535600a2d",
+            "c05de2958d7de392e7966cdbce594f5939cb156702b560159adcf7d5a1ce5ce0",
+            "cdfba65fd075167a1d697103472c9b9e805d41439b0d441960ac0491a7145f9d",
+            "d46e292572185b7833978b8f4635a4fe097f7cd1ac3d02c595118c9d0f143fa6",
+            "f363d6e12c7b7f760e1ebae25bb18075911dc893102ff92b6eea6302dd8101d5"
+          ],
+          "identity": "9d4e1b645d0e47965eeadc06bad69df2c0671d302c7df85a58165c78a7bb672a",
+          "input_sha256": "cc040668377cab818e1c070b0e96ea43e73a925eb56296f62444b7a6df258ab0",
+          "median_ns": 377329083.0,
+          "output_sha256": [
+            [
+              "03b70e98c9b749d65e644d9a54379c0ba45c18dd9d1cc54420c2ceecbc3845fa"
+            ],
+            [
+              "03b70e98c9b749d65e644d9a54379c0ba45c18dd9d1cc54420c2ceecbc3845fa"
+            ],
+            [
+              "03b70e98c9b749d65e644d9a54379c0ba45c18dd9d1cc54420c2ceecbc3845fa"
+            ],
+            [
+              "03b70e98c9b749d65e644d9a54379c0ba45c18dd9d1cc54420c2ceecbc3845fa"
+            ],
+            [
+              "03b70e98c9b749d65e644d9a54379c0ba45c18dd9d1cc54420c2ceecbc3845fa"
+            ],
+            [
+              "03b70e98c9b749d65e644d9a54379c0ba45c18dd9d1cc54420c2ceecbc3845fa"
+            ]
+          ],
+          "plan": "e46c42d7b25a863e71fbc9e6fe1af1f674113fe0c6f301eba7ca92de60fc1c24",
+          "sample_seals": [
+            "36e69484961d66a3ef0939ab3380fbafa61a4412498e04752af40123c091f648",
+            "3a49fc5a37b2ed1fb6890ce4d30a261ef64f5a9ca28c9ecab16a616b3d9a1e08",
+            "bda91d915bc1c9ee9a7325b66dd6362accf60bd3b97fc3cb00db09392b757a07",
+            "3e539856ff937da5710524c4abb5668c9f5e83c768ae6aa02da3bb919efc02e4",
+            "4f41fe15925da918a33e587ea2eaf38e07a5add061431b1affce6f5faa8d7d74",
+            "3dc33773df5af3b17dd3a2b91b6baec712157783edb64439b587bae1a325ffa1"
+          ],
+          "samples_ns": [
+            376134417,
+            376344250,
+            377641875,
+            377947375,
+            378213708,
+            377016291
+          ],
+          "transport": [
+            "pipe"
+          ],
+          "warmup_ns": [
+            378888125,
+            377130500
+          ]
+        }
+      },
+      "provenance": "https://www.reddit.com/r/adventofcode/comments/1yeuk5m/2026_day_7_solutions/19tth3milk680/",
+      "source_files": [
+        {
+          "loc": 125,
+          "sha256": "509dd8d930f0e12d39b094cdebdd384ade97b1e0df73e3475950a923445c715c"
+        }
+      ],
+      "source_revision": {
+        "files": [
+          {
+            "provenance": "https://codeberg.org/NeilNjae/advent-of-code-26/src/commit/1f1451d699a74159ebc8b7cf0a2d3178b7a5a387/advent07/Main.hs",
+            "replaces_sha256": null,
+            "source_sha256": "509dd8d930f0e12d39b094cdebdd384ade97b1e0df73e3475950a923445c715c"
+          }
+        ],
+        "status": "current posted revision; historical snapshot unavailable"
+      }
+    },
+    {
+      "adapter_provenance": {
+        "archived_records": [],
         "descriptions": [
           "Restore the author\u2019s custom Prelude and exact parsing/list/point modules, and invoke only the original part functions with stdin."
         ],
@@ -1578197,14 +1578456,6 @@
       ]
     },
     {
-      "key": "07/neilnjae/haskell",
-      "loc": 125,
-      "provenance": "Exact author Codeberg 2026 source, matched all 90 noncomment lines from the Reddit-linked article. Shared AoC utilities are excluded. Full source replaces incomplete 92-line historical article excerpts.",
-      "source_sha256": [
-        "509dd8d930f0e12d39b094cdebdd384ade97b1e0df73e3475950a923445c715c"
-      ]
-    },
-    {
       "key": "08/jhandros/excel",
       "loc": 1,
       "provenance": "One combined two-part Excel formula from the archived author comment; Reddit Markdown escapes decoded.",
@@ -1588772,6 +1589023,13 @@
       "loc": 70,
       "source_sha256": [
         "e5b83a0310758ae8dd4127bafccc2319b058b5c9bfb08105bc6e47e3911d1463"
+      ]
+    },
+    {
+      "key": "07/neilnjae/haskell",
+      "loc": 125,
+      "source_sha256": [
+        "509dd8d930f0e12d39b094cdebdd384ade97b1e0df73e3475950a923445c715c"
       ]
     },
     {

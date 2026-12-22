@@ -121,6 +121,10 @@
           <label id="pie-tool">Top <output id="top-value">10</output><input id="top-n" type="range" min="1" max="98" step="1" value="10" aria-label="Top languages"></label>
         </div>
         <div id="readout" role="status"></div>
+        <div id="density-legend" hidden>
+          <div class="density-scale"><span>Relative density</span><span>Low</span><span id="density-colorbar" aria-hidden="true"></span><span>High</span></div>
+          <p id="density-population"></p>
+        </div>
         <div id="plot-area"><div id="chart-wrap"></div><div id="empty" hidden></div></div>
         <div id="caption"></div>
       </section>

@@ -106,6 +106,10 @@ aside h2{font-size:13px}
 #top-value{font:600 14px var(--mono); color:var(--accent); min-width:23px}
 #readout{border-block:1px solid var(--edge); font-size:12px; min-height:35px; display:flex; align-items:center; color:var(--muted); padding:6px 0}
 #readout.active{color:var(--ink)}
+#density-legend{padding:10px 0 4px;color:var(--muted)}
+.density-scale{display:flex;align-items:center;gap:9px;font-size:11px}
+#density-colorbar{width:min(240px,50%);height:10px;border:1px solid var(--edge);border-radius:2px}
+#density-population{margin-top:6px;font-size:12px;line-height:1.5}
 #readout{display:block; line-height:21px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
 #plot-area{position:relative}
 #chart-wrap{position:relative;height:clamp(450px,calc(100dvh - 432px),1050px); margin-top:5px; overflow:auto; scrollbar-width:thin}
@@ -376,6 +380,7 @@ nav{gap:10px; font-size:12px}
 .chart-only #plot-area{flex:1;min-height:180px}
 .chart-only #chart-wrap{position:absolute;inset:0;height:auto!important;max-height:none;overflow:auto;margin-top:0}
 .chart-only #scatter-tools{padding:6px 0}
+.chart-only .chart-card:has(#density-legend.density-only:not([hidden])) :is(#readout,#scatter-tools){display:none}
 .chart-only #scatter-tools>label{display:none}
 .chart-only .color-tools>label{display:none}
 .chart-only .color-tools:has(#group-legend[hidden]){display:none}

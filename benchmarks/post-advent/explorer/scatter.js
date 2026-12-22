@@ -257,6 +257,32 @@ function moveScatter(previous,current,bounds){
   current.frame=requestAnimationFrame(step);
 }
 
+function renderDensity(svg,domain,bounds,layer,transformX,transformY,percentile){
+  const {left,top,w,h}=bounds,mode=$('density-weight').value;
+  const field=densityGrid(densityPoints(model.rows,mode),domain,{transformX,transformY});
+  const clip=node('g',{'clip-path':'url(#plot-clip)'},svg);
+  const heat=node('g',{'data-layer':'density','pointer-events':'none',opacity:layer.opacity,
+    'data-density-weight':mode,'data-density-submissions':field.programs,
+    'data-density-languages':field.variants,'data-density-peak':field.peak},clip);
+  const dx=w/field.columns,dy=h/field.rows;
+  for(const cell of field.cells){
+    node('rect',{x:left+cell.column*dx,y:top+h-(cell.row+1)*dy,width:dx+.25,height:dy+.25,
+      fill:densityColor(cell.value,field.peak)},heat);
+  }
+  const colors=densityStops.map(stop=>'rgb('+stop.join(',')+')');
+  $('density-colorbar').style.backgroundImage='linear-gradient(to right,'+colors.join(',')+')';
+  const population=[plural(field.programs,'submission'),plural(field.variants,'language')];
+  // A position is a submission, even if it has more timing rounds than its peers.
+  if(model.speed&&model.rows.every(r=>Number.isInteger(r.runs)&&r.runs>0)){
+    population.unshift(plural(model.rows.reduce((n,r)=>n+r.runs,0),'timed run'));
+  }
+  const bandwidth=n=>Number(n.toPrecision(2));
+  population.push(mode==='language'?'equal language weights':'equal submission weights',
+    'smoothing '+bandwidth(field.bandwidth_x)+' × '+bandwidth(field.bandwidth_y)+(percentile?' percentile points':' log₂ doublings'));
+  $('density-population').textContent=population.join(' · ')+'. Hiding dots leaves density unchanged.';
+  return heat;
+}
+
 function renderScatter(previous){
   const wrap=$('chart-wrap'),width=wrap.clientWidth,height=wrap.clientHeight;
   const compact=width<610,{x:ax,y:ay}=model;
@@ -288,30 +314,22 @@ function renderScatter(previous){
   node('rect',{x:margins.left,y:margins.top,width:w,height:h},clip);
   $('plot-title').textContent=ax.title+' vs. '+ay.title.toLowerCase();
   $('subtitle').textContent=(model.speed?model.timing.description+' ':'')+'1× is the day’s '+ax.base+' or '+ay.base+'.'+(percentile?' Percentiles rank visible submissions.':'');
-  hint('Pinch to zoom · Drag or scroll to pan · Select a point to explore its language.');
+  const densityOnly=layers.density.visible&&!layers.samples.visible&&!layers.medians.visible;
+  $('density-legend').classList.toggle('density-only',densityOnly);
+  hint('Pinch to zoom · Drag or scroll to pan'+(densityOnly?'':' · Select a point to explore its language.'));
   const inFrame=r=>X(r.x)>=margins.left&&X(r.x)<=margins.left+w&&Y(r.y)>=margins.top&&Y(r.y)<=margins.top+h;
   const cropped=model.rows.filter(r=>!inFrame(r)).length;
   const missing=model.omitted;
   const pinnedCount=state.pinned.size+(state.colorMode==='execution'?[...state.pinnedStrategies].filter(id=>state.strategyMedians.has(id)).length:0);
-  $('caption').innerHTML=`<span><b>${ax.better} left · ${ay.better} below</b> · ${fit?'Median':'Selection'} · ${percentile?'percentile':'log₂'} axes</span><span>${cropped?num(cropped)+' outside frame · ':''}${missing?missing+' missing an axis value · ':''}${pinnedCount?pinnedCount+' pinned · ':''}Hover or pin σ with the oval in the sidebar</span>`;
+  const detail=[cropped&&num(cropped)+' outside frame',missing&&missing+' missing an axis value',
+    !densityOnly&&pinnedCount&&pinnedCount+' pinned',!densityOnly&&!document.body.classList.contains('chart-only')&&'Hover or pin σ with the oval in the sidebar'];
+  $('caption').innerHTML=`<span><b>${ax.better} left · ${ay.better} below</b> · ${fit?'Median':'Selection'} · ${percentile?'percentile':'log₂'} axes</span><span>${detail.filter(Boolean).join(' · ')}</span>`;
   if(w<=0||h<=0)return;
   if(hasData&&!Object.values(layers).some(l=>l.visible)&&!$('show-global').checked){
     empty('Enable points, medians, density or the global layer.');return;
   }
-  let heat;
-  if(hasData&&layers.density.visible){
-    const field=densityGrid(densityPoints(model.rows,$('density-weight').value),
-      domain,{columns:60,rows:40,bandwidthCells:1.4,transformX,transformY});
-    const heatClip=node('g',{'clip-path':'url(#plot-clip)'},svg);
-    heat=node('g',{'data-layer':'density','pointer-events':'none',opacity:layers.density.opacity},heatClip);
-    for(const cell of field.cells){
-      if(cell.value<.002*field.peak)continue;
-      const v=Math.sqrt(cell.value/field.peak);
-      node('rect',{x:margins.left+w*cell.column/field.columns,y:margins.top+h*(1-(cell.row+1)/field.rows),
-        width:w/field.columns+.2,height:h/field.rows+.2,fill:v>.75?'#e2bc59':v>.4?'#4fc6a4':'#4598cd',
-        opacity:.59*v},heat);
-    }
-  }
+  const heat=hasData&&layers.density.visible?
+    renderDensity(svg,domain,bounds,layers.density,transformX,transformY,percentile):null;
   const axes={x:{origin:CX(0),step:CX(1)-CX(0)},y:{origin:CY(0),step:CY(1)-CY(0)}},ticks=[];
   const axisGrid=node('g',{'data-layer':'axes','pointer-events':'none'},svg);
   function tickGroup(axis,exponent,at){
@@ -320,7 +338,7 @@ function renderScatter(previous){
     return el;
   }
   function tick(v){
-    const digits=v.toLocaleString('en-US',{maximumSignificantDigits:4});
+    const digits=Number.isInteger(v)?num(v):v.toLocaleString('en-US',{maximumSignificantDigits:4});
     return digits.length>(compact?5:8)?'2^'+Math.log2(v)+'×':digits+'×';
   }
   function updateTicks(d,interactive=false){

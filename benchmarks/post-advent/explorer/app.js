@@ -315,6 +315,7 @@ function draw(keep=false,animate=true){
   const wrap=$('chart-wrap'),prev=wrap.scrollTop;
   wrap.replaceChildren();$('empty').hidden=true;$('caption').replaceChildren();
   const view=state.view;
+  $('density-legend').hidden=view!=='scatter'||$('show-density').value==='off'||!model.rows.length;
   if(view==='scatter') renderScatter(animate?previous:null);
   else if(rankingView()) renderRankings();
   else if(boxView()) renderRanks(view);

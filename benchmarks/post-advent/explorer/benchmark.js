@@ -10,6 +10,14 @@ function layerPresentation(mode){
   return {visible:mode!=='off',opacity:mode==='off'?0:mode==='dim'?.15:1};
 }
 
+// Same relative intensity scale as the Benchmarks Game explorer. Use these
+// stops for both the heatmap and its legend, including in standalone charts.
+const densityStops=[[21,27,33],[30,92,122],[48,176,160],[246,192,78]];
+function densityColor(value,peak){
+  const scaled=peak?Math.sqrt(value/peak)*(densityStops.length-1):0;
+  const index=Math.min(densityStops.length-2,Math.floor(scaled)),fraction=scaled-index;
+  return 'rgb('+densityStops[index].map((v,i)=>Math.round(v+(densityStops[index+1][i]-v)*fraction)).join(',')+')';
+}
 function densityGrid(points,domain,{columns=48,rows=36,bandwidthCells=1.25,transformX=Math.log2,transformY=Math.log2}={}){
   const {xMin,xMax,yMin,yMax}=domain;
   if(![xMin,xMax,yMin,yMax].every(Number.isFinite)||xMax<=xMin||yMax<=yMin||

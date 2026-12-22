@@ -21,6 +21,18 @@ const historical = Object.values(JSON.parse(read('../cumulative/submissions.json
   .filter(r=>r.timed).map(r=>({day:r.day,lang:r.language,speed:r.measurement.time_times_fastest}));
 const historicalByLanguage = byLanguage(historical,days,1,false);
 
+test('density matches the Benchmarks Game grid, kernel and relative color scale',()=>{
+  const {densityGrid,densityColor}=context;
+  const field=densityGrid([{x:2,y:4,language:'A',program:'a',weight:1}],{xMin:0,xMax:4,yMin:0,yMax:9});
+  assert.equal(field.cells.length,48*36);
+  assert.equal(field.bandwidth_x,4/48*1.25);
+  assert.equal(field.bandwidth_y,9/36*1.25);
+  assert.equal(densityColor(0,0),'rgb(21,27,33)');
+  assert.equal(densityColor(1,9),'rgb(30,92,122)');
+  assert.equal(densityColor(4,9),'rgb(48,176,160)');
+  assert.equal(densityColor(9,9),'rgb(246,192,78)');
+});
+
 test('density offers equal total weight per language or per submission',()=>{
   const {densityPoints,registerRuntimeVariants}=context;
   registerRuntimeVariants([{lang:'Density test',runtime:'A',strategy:'native'},{lang:'Density test',runtime:'B',strategy:'vm'}]);

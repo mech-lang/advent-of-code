@@ -15605,6 +15605,49 @@
       },
       "public_plan_sha256": "0f6b4e078ed22132a12b652def343952e929dee04ad75eddc452dd59406b4bdd"
     },
+    "3162bbc3c3d3c3fc5ed9f5f8c79b506426d78407476a163a947c70f06630f80d": {
+      "batch": "survey-v528",
+      "collector": {
+        "answers": "64e97944531cbaa2f112c9e442a049d6d2dc8c5a8e69c0fa1bdd92cb6d045dfc",
+        "collector": "d93041ec2a86a1236e1a7fc98a652784bda8b95ba8fcb279e1b96d86120ea10b",
+        "meter": "74128d429f3d2ad932e32331e265f64d40bd8ec52c3113e3d7b03d78dca90cf7",
+        "python": "4d4c42c0ebf9bf42e9aa2c0e56843632347a1f1c22d4a9f680b4f87fb241d0e6",
+        "runner": "e8ec11e0d962adb98872eef3bd1d017e73fd1d35edee5e6cabfb024c2e7eee98"
+      },
+      "collector_provenance": "hash bound at admission",
+      "day": 5,
+      "public_plan": {
+        "adaptive_cost_basis": "maximum of historical launch plus resident cost and measured admission cost, before measured rounds",
+        "alternate_expected_sha256": "78b210e100550a347faa2b4c4b9103d1ca6c12724034611914ba4dac6208d303",
+        "alternate_input_sha256": "06be77e3eb56f35817841443088ab2fba9cf30e2d5f72e02e87616596046bcb4",
+        "batch": "survey-v528",
+        "cases": [
+          {
+            "admission_collector_sha256": "d93041ec2a86a1236e1a7fc98a652784bda8b95ba8fcb279e1b96d86120ea10b",
+            "identity": "2d5181a8b746cff693bfb47791a520d8dba7c1737a8016e656225d9e2a7efc32",
+            "key": "05/ccc_037/rockstar",
+            "rounds": 4,
+            "transport": [
+              "pipe",
+              "pipe"
+            ],
+            "windows": [
+              "launch",
+              "resident"
+            ]
+          }
+        ],
+        "controls": [],
+        "day": 5,
+        "expected_sha256": "8aeb65856b0d4032aad5e7ab858868c096c194206766a8af3f74b75246080759",
+        "input_sha256": "089d5176997902e609684f12a0ea7c38fbdf10f24c0a95f61de309202b1fae92",
+        "order": "random permutation then reverse",
+        "resumed_admission": false,
+        "seed": 20261220,
+        "warmups": 2
+      },
+      "public_plan_sha256": "7f049e33a7e12541b085d5f0c4869ef4c14dee8bfbd24e602a4054bcfd939bbc"
+    },
     "317c171487581064501869e67b71349e9ff8f7fa3948ffbc3d66abf23fb86772": {
       "batch": "survey-v367",
       "collector": {
@@ -19519,6 +19562,48 @@
         "warmups": 2
       },
       "public_plan_sha256": "34e94aa45e712a3ac93a50d9581e67748f8d276ae9126be5e1042c4f2cce31c8"
+    },
+    "3e8812be1acd8ee913ad1126a75a1f169966e27455ae14161abd5ee94cf7ebbd": {
+      "batch": "survey-v525",
+      "collector": {
+        "answers": "64e97944531cbaa2f112c9e442a049d6d2dc8c5a8e69c0fa1bdd92cb6d045dfc",
+        "collector": "d93041ec2a86a1236e1a7fc98a652784bda8b95ba8fcb279e1b96d86120ea10b",
+        "meter": "74128d429f3d2ad932e32331e265f64d40bd8ec52c3113e3d7b03d78dca90cf7",
+        "python": "4d4c42c0ebf9bf42e9aa2c0e56843632347a1f1c22d4a9f680b4f87fb241d0e6",
+        "runner": "e8ec11e0d962adb98872eef3bd1d017e73fd1d35edee5e6cabfb024c2e7eee98"
+      },
+      "collector_provenance": "hash bound at admission",
+      "day": 5,
+      "public_plan": {
+        "adaptive_cost_basis": "maximum of historical launch plus resident cost and measured admission cost, before measured rounds",
+        "alternate_expected_sha256": "78b210e100550a347faa2b4c4b9103d1ca6c12724034611914ba4dac6208d303",
+        "alternate_input_sha256": "06be77e3eb56f35817841443088ab2fba9cf30e2d5f72e02e87616596046bcb4",
+        "batch": "survey-v525",
+        "cases": [
+          {
+            "admission_collector_sha256": "d93041ec2a86a1236e1a7fc98a652784bda8b95ba8fcb279e1b96d86120ea10b",
+            "identity": "13ccc990ee2a4b97db7171fe0a91874c95025a4b0a1786c0901f64d5482e200f",
+            "key": "05/andreasnl/uiua",
+            "rounds": 4,
+            "transport": [
+              "pipe"
+            ],
+            "windows": [
+              "launch",
+              "resident"
+            ]
+          }
+        ],
+        "controls": [],
+        "day": 5,
+        "expected_sha256": "8aeb65856b0d4032aad5e7ab858868c096c194206766a8af3f74b75246080759",
+        "input_sha256": "089d5176997902e609684f12a0ea7c38fbdf10f24c0a95f61de309202b1fae92",
+        "order": "random permutation then reverse",
+        "resumed_admission": false,
+        "seed": 20261220,
+        "warmups": 2
+      },
+      "public_plan_sha256": "e71eb90fe8bbeb9e139a70f3bb665e85f94dcce615474719865d4d474f986fcf"
     },
     "3e8f8202efa87464c7fe8414889e9c16cd578ef67b64c8230f82d9ae01081978": {
       "batch": "survey-v2",
@@ -91799,6 +91884,46 @@
       "category": "preparation resource exhaustion",
       "day": 5,
       "key": "05/ccc_037/rockstar",
+      "phase": "preparation",
+      "round": null
+    },
+    {
+      "batch": "uiua-buttons516",
+      "category": "preparation or validation failed",
+      "day": 5,
+      "key": "05/andreasnl/uiua",
+      "phase": "preparation",
+      "round": null
+    },
+    {
+      "batch": "mathics-memo499",
+      "category": "preparation timeout",
+      "day": 5,
+      "key": "05/birdnardo/wolfram%20language",
+      "phase": "preparation",
+      "round": null
+    },
+    {
+      "batch": "mathics-memo499",
+      "category": "preparation timeout",
+      "day": 5,
+      "key": "05/dfreiberg/wolfram%20language",
+      "phase": "preparation",
+      "round": null
+    },
+    {
+      "batch": "noble-intervals523",
+      "category": "preparation resource exhaustion",
+      "day": 11,
+      "key": "11/noble_mushtak/python",
+      "phase": "preparation",
+      "round": null
+    },
+    {
+      "batch": "noble-packed-intervals529",
+      "category": "preparation resource exhaustion",
+      "day": 11,
+      "key": "11/noble_mushtak/python",
       "phase": "preparation",
       "round": null
     },
@@ -986585,6 +986710,156 @@
       "adapter_provenance": {
         "archived_records": [],
         "descriptions": [
+          "Parameterize the author\u2019s hardcoded sample-button switch with the actual input tokens and operands, using the same native digit manipulation and operation dispatcher. Use the unbounded B switch for the original Part 1 instruction combinations, because the four-digit cap is introduced only in Part 2. Ensure the zero display has one decimal digit before replacement. Preserve F, N and the Part 2 fixed-point reachability."
+        ],
+        "kind": "logic repair"
+      },
+      "author": "Andreasnl",
+      "day": 5,
+      "key": "05/andreasnl/uiua",
+      "language": "Uiua",
+      "loc": 13,
+      "loc_provenance": "archived sources",
+      "measurements": {
+        "launch": {
+          "alternate_input_sha256": "06be77e3eb56f35817841443088ab2fba9cf30e2d5f72e02e87616596046bcb4",
+          "batch": "survey-v525",
+          "files_sha256": [
+            "2e6d31a5983a91251bfae5aefa1c0a19d8ba3cf601d0e8a706b4cfa9661a6b8a",
+            "44120fd61eaa3078fae09ad7d63eff8558edce6dcf1af9b7f496c4f6cccec643",
+            "44b95dd9acd54e0c26714a556996840de8f92c245f7bf5779c9261e76c078c9e",
+            "74f66d5fadcbda4a53869a258fa0dcd353e1b8702691a59f4b5fb15a4d4b5454",
+            "9e1e07a5b7661381e53b4abc630eccffb23a89ee709dbac08598a81d316272b8",
+            "c3263ffea064d53fcd5ef229edf84d90a285907104b07a4fc39d0a9c6102ff02",
+            "d58082b2121e998acef7f9de0689514e002cd4ea0d145e5c867692ac2dafab3b",
+            "d69015bbc8cd933da0cc79949113a93fdc20ebc7be626560a38ed98d8a0c29d1",
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "eff4be36c9008e13fdc8045ac6b1fe410e1cfac8dd90ee3044d93934a44f8c07",
+            "f7f0777dd511d307149d0555bd7da98dd4d553d94ddacbff3fecb7b79bdf1ad0",
+            "f933f74fa978637eff3591519bf56b2ffb5a565b1e009992e08e415742ff5ebf"
+          ],
+          "identity": "13ccc990ee2a4b97db7171fe0a91874c95025a4b0a1786c0901f64d5482e200f",
+          "input_sha256": "089d5176997902e609684f12a0ea7c38fbdf10f24c0a95f61de309202b1fae92",
+          "median_ns": 1127566104.0,
+          "median_peak_rss_bytes": 113524736.0,
+          "output_sha256": [
+            [
+              "b23db01b12b237ed31f4eaf9311677cf93dd9a3bc4dc35edcb73403f7ac743e5"
+            ],
+            [
+              "b23db01b12b237ed31f4eaf9311677cf93dd9a3bc4dc35edcb73403f7ac743e5"
+            ],
+            [
+              "b23db01b12b237ed31f4eaf9311677cf93dd9a3bc4dc35edcb73403f7ac743e5"
+            ],
+            [
+              "b23db01b12b237ed31f4eaf9311677cf93dd9a3bc4dc35edcb73403f7ac743e5"
+            ]
+          ],
+          "peak_rss_bytes": [
+            113541120,
+            113491968,
+            113508352,
+            113541120
+          ],
+          "plan": "3e8812be1acd8ee913ad1126a75a1f169966e27455ae14161abd5ee94cf7ebbd",
+          "sample_seals": [
+            "867961c3c8b4d952cac75d43426f3b6de979086f8d9e04f1f5974f1827a64166",
+            "29f8f83a93d3a378426cd0d8de36fbb00ae94777f9a44bc7be3f6d634062a97c",
+            "97f05caf4e0a9e1f94124aa50c4400364c1bb04876f233f64353b0697a50bbe9",
+            "fdd3fba4ad7f0cc3f56c4122c8b9744c453f08efbe12c484004d7fd994ca4808"
+          ],
+          "samples_ns": [
+            1126101208,
+            1129031000,
+            1124682000,
+            1135908750
+          ],
+          "transport": [
+            "pipe"
+          ],
+          "warmup_ns": [
+            1109424000,
+            1107628417
+          ]
+        },
+        "resident": {
+          "alternate_input_sha256": "06be77e3eb56f35817841443088ab2fba9cf30e2d5f72e02e87616596046bcb4",
+          "batch": "survey-v525",
+          "files_sha256": [
+            "2e6d31a5983a91251bfae5aefa1c0a19d8ba3cf601d0e8a706b4cfa9661a6b8a",
+            "44120fd61eaa3078fae09ad7d63eff8558edce6dcf1af9b7f496c4f6cccec643",
+            "44b95dd9acd54e0c26714a556996840de8f92c245f7bf5779c9261e76c078c9e",
+            "74f66d5fadcbda4a53869a258fa0dcd353e1b8702691a59f4b5fb15a4d4b5454",
+            "9e1e07a5b7661381e53b4abc630eccffb23a89ee709dbac08598a81d316272b8",
+            "c3263ffea064d53fcd5ef229edf84d90a285907104b07a4fc39d0a9c6102ff02",
+            "d58082b2121e998acef7f9de0689514e002cd4ea0d145e5c867692ac2dafab3b",
+            "d69015bbc8cd933da0cc79949113a93fdc20ebc7be626560a38ed98d8a0c29d1",
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "eff4be36c9008e13fdc8045ac6b1fe410e1cfac8dd90ee3044d93934a44f8c07",
+            "f7f0777dd511d307149d0555bd7da98dd4d553d94ddacbff3fecb7b79bdf1ad0",
+            "f933f74fa978637eff3591519bf56b2ffb5a565b1e009992e08e415742ff5ebf"
+          ],
+          "identity": "13ccc990ee2a4b97db7171fe0a91874c95025a4b0a1786c0901f64d5482e200f",
+          "input_sha256": "089d5176997902e609684f12a0ea7c38fbdf10f24c0a95f61de309202b1fae92",
+          "median_ns": 1108576062.5,
+          "output_sha256": [
+            [
+              "b23db01b12b237ed31f4eaf9311677cf93dd9a3bc4dc35edcb73403f7ac743e5"
+            ],
+            [
+              "b23db01b12b237ed31f4eaf9311677cf93dd9a3bc4dc35edcb73403f7ac743e5"
+            ],
+            [
+              "b23db01b12b237ed31f4eaf9311677cf93dd9a3bc4dc35edcb73403f7ac743e5"
+            ],
+            [
+              "b23db01b12b237ed31f4eaf9311677cf93dd9a3bc4dc35edcb73403f7ac743e5"
+            ]
+          ],
+          "plan": "3e8812be1acd8ee913ad1126a75a1f169966e27455ae14161abd5ee94cf7ebbd",
+          "sample_seals": [
+            "838d0528bf7a66cb521ba1432127e56acf83ffc0cab230734cd47608955236da",
+            "562f4bb7e46bf2ec487bc8f9bcab9b62dea818000b4089dcd80d6122116424d0",
+            "ea8411011d8ed6e9a62ba77fd841de1cd992f650174455776a4d140b0237ed31",
+            "b1cdbb4db0cdd753088ab963a1445d85966dcd544d0bd8f874ce9e625e8f15e8"
+          ],
+          "samples_ns": [
+            1110415667,
+            1108721125,
+            1085223125,
+            1108431000
+          ],
+          "transport": [
+            "pipe"
+          ],
+          "warmup_ns": [
+            1095070875,
+            1093534042
+          ]
+        }
+      },
+      "provenance": "https://www.reddit.com/r/adventofcode/comments/1yd9869/2026_day_5_solutions/19tng7v2esxls/",
+      "source_files": [
+        {
+          "loc": 13,
+          "sha256": "d60d1eed62c3961094a69ef87978dbaea2ba6e50e1dece2fab065f1a7a5e1802"
+        }
+      ],
+      "source_revision": {
+        "files": [
+          {
+            "provenance": "https://www.reddit.com/r/adventofcode/comments/1yd9869/2026_day_5_solutions/19tng7v2esxls/",
+            "source_sha256": "d60d1eed62c3961094a69ef87978dbaea2ba6e50e1dece2fab065f1a7a5e1802"
+          }
+        ],
+        "status": "recovered source variant from the same submission"
+      }
+    },
+    {
+      "adapter_provenance": {
+        "archived_records": [],
+        "descriptions": [
           "Recover the earlier reviewed submission adapter",
           "Call both original C# solver methods using the shared file"
         ],
@@ -991504,6 +991779,156 @@
           "sha256": "6fedb7bf7ff814fc015ad48561b8c0e9b2b0a3d4ebc8388fab8e393b00b0d239"
         }
       ]
+    },
+    {
+      "adapter_provenance": {
+        "archived_records": [],
+        "descriptions": [
+          "Execute both exact submitted Rockstar programs with the actual Rockstar interpreter. Initialize the two working arrays explicitly as mysterious before Rock, which creates an empty array in the installed runtime. Remove their dummy-element Roll operations. This prevents the previous numeric poetic initializer from leaking into subsequent calls as a real digit or transition. Terminate pasted source lines and omit the fixed-point progress print."
+        ],
+        "kind": "runtime compatibility repair"
+      },
+      "author": "CCC_037",
+      "day": 5,
+      "key": "05/ccc_037/rockstar",
+      "language": "Rockstar",
+      "loc": 224,
+      "loc_provenance": "archived sources",
+      "measurements": {
+        "launch": {
+          "alternate_input_sha256": "06be77e3eb56f35817841443088ab2fba9cf30e2d5f72e02e87616596046bcb4",
+          "batch": "survey-v528",
+          "files_sha256": [
+            "54d78e15d7d297982fb0b8159cf7b70943e5954018a769570272ad7643f2cf33",
+            "a26354f0c4f3f1183b289e8b05c62e93450382e8adc9951668ecbf28bc29ad37",
+            "d2de7e322b84c9a65acd43d07db9ed401392c219be9904c03e6b9362711cafad"
+          ],
+          "identity": "2d5181a8b746cff693bfb47791a520d8dba7c1737a8016e656225d9e2a7efc32",
+          "input_sha256": "089d5176997902e609684f12a0ea7c38fbdf10f24c0a95f61de309202b1fae92",
+          "median_ns": 4507297250.0,
+          "median_peak_rss_bytes": 33275904.0,
+          "output_sha256": [
+            [
+              "eb589f8dbda1094b7a2b03032f367f4825f0d105945aaf6d6cae1dce8d77cdc6",
+              "fe8b7f8c2ee387b5e9b30c141343ae71973111586e6a593b7e8c89a64243962d"
+            ],
+            [
+              "eb589f8dbda1094b7a2b03032f367f4825f0d105945aaf6d6cae1dce8d77cdc6",
+              "fe8b7f8c2ee387b5e9b30c141343ae71973111586e6a593b7e8c89a64243962d"
+            ],
+            [
+              "eb589f8dbda1094b7a2b03032f367f4825f0d105945aaf6d6cae1dce8d77cdc6",
+              "fe8b7f8c2ee387b5e9b30c141343ae71973111586e6a593b7e8c89a64243962d"
+            ],
+            [
+              "eb589f8dbda1094b7a2b03032f367f4825f0d105945aaf6d6cae1dce8d77cdc6",
+              "fe8b7f8c2ee387b5e9b30c141343ae71973111586e6a593b7e8c89a64243962d"
+            ]
+          ],
+          "peak_rss_bytes": [
+            33292288,
+            33259520,
+            33275904,
+            33275904
+          ],
+          "plan": "3162bbc3c3d3c3fc5ed9f5f8c79b506426d78407476a163a947c70f06630f80d",
+          "sample_seals": [
+            "91b60ee8bb6ba871d2d958e1e75b798e14d7f1c1c23d41b46cec7309cb0edc0b",
+            "57e835195f0116586ded80a7a77a48b0ce1ab262c8230c902e0ec5c11d88a3a3",
+            "55fcff8191f8bfdb9cce3a26521e1cace6eb0ebc3a411d49051dad8b28315fe2",
+            "d3f3a5f5577605d8e48ab256e05c75578b4e19182fc73a48b0bcb5e3b99faadd"
+          ],
+          "samples_ns": [
+            4522779416,
+            4502529916,
+            4493909749,
+            4512064584
+          ],
+          "transport": [
+            "pipe",
+            "pipe"
+          ],
+          "warmup_ns": [
+            4500039708,
+            4509975001
+          ]
+        },
+        "resident": {
+          "alternate_input_sha256": "06be77e3eb56f35817841443088ab2fba9cf30e2d5f72e02e87616596046bcb4",
+          "batch": "survey-v528",
+          "files_sha256": [
+            "54d78e15d7d297982fb0b8159cf7b70943e5954018a769570272ad7643f2cf33",
+            "a26354f0c4f3f1183b289e8b05c62e93450382e8adc9951668ecbf28bc29ad37",
+            "d2de7e322b84c9a65acd43d07db9ed401392c219be9904c03e6b9362711cafad"
+          ],
+          "identity": "2d5181a8b746cff693bfb47791a520d8dba7c1737a8016e656225d9e2a7efc32",
+          "input_sha256": "089d5176997902e609684f12a0ea7c38fbdf10f24c0a95f61de309202b1fae92",
+          "median_ns": 4448457249.5,
+          "output_sha256": [
+            [
+              "eb589f8dbda1094b7a2b03032f367f4825f0d105945aaf6d6cae1dce8d77cdc6",
+              "fe8b7f8c2ee387b5e9b30c141343ae71973111586e6a593b7e8c89a64243962d"
+            ],
+            [
+              "eb589f8dbda1094b7a2b03032f367f4825f0d105945aaf6d6cae1dce8d77cdc6",
+              "fe8b7f8c2ee387b5e9b30c141343ae71973111586e6a593b7e8c89a64243962d"
+            ],
+            [
+              "eb589f8dbda1094b7a2b03032f367f4825f0d105945aaf6d6cae1dce8d77cdc6",
+              "fe8b7f8c2ee387b5e9b30c141343ae71973111586e6a593b7e8c89a64243962d"
+            ],
+            [
+              "eb589f8dbda1094b7a2b03032f367f4825f0d105945aaf6d6cae1dce8d77cdc6",
+              "fe8b7f8c2ee387b5e9b30c141343ae71973111586e6a593b7e8c89a64243962d"
+            ]
+          ],
+          "plan": "3162bbc3c3d3c3fc5ed9f5f8c79b506426d78407476a163a947c70f06630f80d",
+          "sample_seals": [
+            "38bbf5c9cc4775cd8e05ced75bd27161f4778e7ea027a04af13171b83390c8dd",
+            "7dd3a6880d909d3295624927c9322631b370f9b8987b6efdfc9655829c6e186a",
+            "b2f389fd8c49ebc6471f5559b380385a8979324eb2687ae8f697bcf55d3d01bb",
+            "9270e749977173a522967fe17b0904c908e47256ae1e2fe0cd3dfb42ca103730"
+          ],
+          "samples_ns": [
+            4448081624,
+            4456834958,
+            4431887542,
+            4448832875
+          ],
+          "transport": [
+            "pipe",
+            "pipe"
+          ],
+          "warmup_ns": [
+            4430602042,
+            4441855251
+          ]
+        }
+      },
+      "provenance": "https://www.reddit.com/r/adventofcode/comments/1yd9869/2026_day_5_solutions/19toivl1jdnhh/",
+      "source_files": [
+        {
+          "loc": 113,
+          "sha256": "678e00e617ae8b3b2887e34e5394905c6ffa0e30a94f6ce1c499c38b238ab290"
+        },
+        {
+          "loc": 111,
+          "sha256": "e427b7be4204b06cfad009978a698f80e13271abe94cdd74ee5209cbe167be18"
+        }
+      ],
+      "source_revision": {
+        "files": [
+          {
+            "provenance": "https://www.reddit.com/r/adventofcode/comments/1yd9869/2026_day_5_solutions/19toivl1jdnhh/",
+            "source_sha256": "678e00e617ae8b3b2887e34e5394905c6ffa0e30a94f6ce1c499c38b238ab290"
+          },
+          {
+            "provenance": "https://www.reddit.com/r/adventofcode/comments/1yd9869/2026_day_5_solutions/19toizkjen12a/",
+            "source_sha256": "e427b7be4204b06cfad009978a698f80e13271abe94cdd74ee5209cbe167be18"
+          }
+        ],
+        "status": "recovered source variant from the same submission"
+      }
     },
     {
       "adapter_provenance": {
@@ -1519134,14 +1519559,6 @@
       ]
     },
     {
-      "key": "05/andreasnl/uiua",
-      "loc": 13,
-      "provenance": "Posted source, exact hash verified; execution not yet validated",
-      "source_sha256": [
-        "d60d1eed62c3961094a69ef87978dbaea2ba6e50e1dece2fab065f1a7a5e1802"
-      ]
-    },
-    {
       "key": "05/tqzd/excel",
       "loc": 15,
       "provenance": "Posted source, exact hash verified; execution not yet validated",
@@ -1519296,15 +1519713,6 @@
       "provenance": "Exact posted Excel formula computes both parts through successive iterations described by the author.",
       "source_sha256": [
         "a83cec48c48f3ae1b8e9418beec4de62e81c47839b9ba36498ee6ca1cc2b6582"
-      ]
-    },
-    {
-      "key": "05/ccc_037/rockstar",
-      "loc": 224,
-      "provenance": "Exact posted source reviewed for both parts; duplicate excerpt or separate supporting transcript excluded. Execution not yet validated.",
-      "source_sha256": [
-        "678e00e617ae8b3b2887e34e5394905c6ffa0e30a94f6ce1c499c38b238ab290",
-        "e427b7be4204b06cfad009978a698f80e13271abe94cdd74ee5209cbe167be18"
       ]
     },
     {
@@ -1526124,6 +1526532,13 @@
       ]
     },
     {
+      "key": "05/andreasnl/uiua",
+      "loc": 13,
+      "source_sha256": [
+        "d60d1eed62c3961094a69ef87978dbaea2ba6e50e1dece2fab065f1a7a5e1802"
+      ]
+    },
+    {
       "key": "05/andrewsredditstuff/c%23",
       "loc": 33,
       "source_sha256": [
@@ -1526278,6 +1526693,14 @@
       "loc": 59,
       "source_sha256": [
         "6fedb7bf7ff814fc015ad48561b8c0e9b2b0a3d4ebc8388fab8e393b00b0d239"
+      ]
+    },
+    {
+      "key": "05/ccc_037/rockstar",
+      "loc": 224,
+      "source_sha256": [
+        "678e00e617ae8b3b2887e34e5394905c6ffa0e30a94f6ce1c499c38b238ab290",
+        "e427b7be4204b06cfad009978a698f80e13271abe94cdd74ee5209cbe167be18"
       ]
     },
     {

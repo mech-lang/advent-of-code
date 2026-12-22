@@ -29,7 +29,7 @@ function showInfo(el){
     $('tooltip').innerHTML=`<b><i class="dotkey" style="background:${g.color}"></i>${esc(g.label)} · Median</b><div>${esc(info)}</div><small>${esc(note)}</small>`;
     return;
   }
-  const r=model.byKey.get(el.dataset.key);
+  const r=el.dataset.point===undefined?model.byKey.get(el.dataset.key):null;
   const lang=r?.lang??el.dataset.inspect??el.dataset.rail;
   let title=colorName(lang),info='',note='',summary='';
   if(r){
@@ -69,14 +69,28 @@ function showInfo(el){
     summary=lang+' · '+info;
   }else{
     const stats=rankSummary.get(lang),v=n=>valueOf(state.view,n)+(state.view==='loc'?' LOC':'');
-    if(stats.dots){
+    const point=stats.points?.[el.dataset.point];
+    if(point){
+      el.classList.add('lit');
+      const {day,items,value}=point;
+      const daily=!model.fastest&&$('aggregation').value==='day';
+      title+=' · Day '+day+(daily?' · Median':' · '+esc(items[0].author));
+      const unit={speed:['ms',time],memory:['rss',memory],compile:['compileMs',buildTime],binary:['bytes',fileSize]}[state.view];
+      const raw=unit?median(items.map(r=>r[unit[0]]).filter(n=>n>0)):null;
+      info=v(value)+(raw?' · '+unit[1](raw):'');
+      note=daily?plural(items.length,'submission')+(items.length===1?' · '+items[0].author:''):
+        model.fastest?'Fastest submission for this language and day':'Individual submission';
+    }else if(stats.points){
+      info=`n = ${stats.n} · Median ${v(stats.mid)}`;
+      note='Range '+v(stats.points[0].value)+' – '+v(stats.points.at(-1).value);
+    }else if(stats.dots){
       info=`n = ${stats.n} · Median ${v(stats.mid)}`;
       note=stats.dots.map(v).join(' · ');
     }else{
       info=`Median ${v(stats.mid)} · Q1 ${v(stats.q1)} · Q3 ${v(stats.q3)}`;
       note=`Whiskers ${v(stats.low)} – ${v(stats.high)} · ${plural(stats.outliers.length,'outlier')}`;
     }
-    summary=lang+' · '+info+' · '+note;
+    summary=lang+(point?' · Day '+point.day:'')+' · '+info+' · '+note;
   }
   $('readout').textContent=summary;
   $('readout').classList.add('active');
@@ -240,7 +254,8 @@ function methodology(){
     <p>Colored contours show sample covariance in log₂ units around the coordinate median. Inner solid and outer dashed contours are 1σ and 2σ. Two observations can give a line. A single point has no spread. Hover or pin a language to see its contours. Density can give each visible language equal total weight, including its runtime variants, or give each submission equal weight.</p>
     <h3>Fastest submissions</h3><p>Select Fastest per language/day to retain the single fastest measured submission for each language and puzzle, using the chosen timing window and active dataset. All other measures come from that same program. Each language contributes at most 12 observations. Daily baselines and coverage use the field before selecting the winners. The histogram and pie continue to count submissions.</p>
     <h3>Percentile scale</h3><p>Percentiles rank visible submission ratios independently on each axis, with equal values sharing their average rank. The underlying ratios remain available in point details. Ellipses and density use the active coordinates. The language overview ranks against the full eligible field in its dataset.</p>
-    <h3>Distributions</h3><p>With one to four observations, each solid dot represents one value. Boxes start at five observations. By default each day contributes its median. The pooled option counts individual submissions. Boxes show the middle half using inclusive quartiles before log scaling. Whiskers reach the most extreme observations within 1.5 interquartile ranges of the box. Each language counts once in the dashed reference.</p>
+    <h3>Distributions</h3><p>Choose Data points to see all observations, including outliers. Each dot represents a daily median or an individual submission, depending on Values. Nearby dots stack vertically to keep their horizontal values exact. The white tick marks the language median. The dashed reference counts each language once.</p>
+    <p>Box plots start at five observations. Smaller groups show individual dots. Boxes show the middle half using inclusive quartiles before log scaling. Whiskers reach the most extreme observations within 1.5 interquartile ranges of the box.</p>
     <h3>Filters and counts</h3><p>The minimum uses the observations in the current chart. Daily medians count distinct days with measurements. All submissions counts each matching result. Scatter requires both axis values. The language list uses the same counts. All 12 days requires an entry on every day in that group before filtering by day. Click a day to toggle it or Shift-click to isolate it. Click a language count to inspect its entries. CSV exports include all pages matching the table search.</p>
     <p>The histogram and pie share a population selector. Select Other to see its component languages. Percentages inside Other use its own total.</p>
     <small>Adapted from <a target="_blank" rel="noopener" href="https://github.com/mech-lang/benchmarks/tree/main/site/src">Mech Benchmark Explorer</a>. Apache License 2.0. This file contains public metadata and no solution code.</small>`);
@@ -400,7 +415,20 @@ $('zoom-in').onclick=()=>zoomScatter(1.5);
 $('zoom-out').onclick=()=>zoomScatter(1/1.5);
 $('zoom-reset').onclick=()=>{scatterViewport=null;draw(true,false);syncLocation()};
 $('scale-tool').onchange=()=>{draw();syncLocation()};
-$('box-tools').onchange=e=>{if(e.target.id==='aggregation')render();else{draw();syncLocation()}};
+$('box-tools').onchange=e=>{
+  if(e.target.id==='aggregation'){render();return;}
+  // Switching displays can change row heights. Keep the same language in view.
+  const wrap=$('chart-wrap');
+  let anchor,offset;
+  if(e.target.id==='distribution'&&wrap.scrollTop){
+    const rows=[...wrap.querySelectorAll('.rank-row')];
+    anchor=rows.findIndex(row=>row.offsetTop>=wrap.scrollTop+wrap.querySelector('.rank-head').offsetHeight);
+    if(anchor>=0)offset=rows[anchor].offsetTop-wrap.scrollTop;
+  }
+  draw(e.target.id==='outliers');
+  if(anchor>=0)wrap.scrollTop=wrap.querySelectorAll('.rank-row')[anchor].offsetTop-offset;
+  syncLocation();
+};
 $('top-n').oninput=e=>{state.top=+e.target.value;state.other=false;state.page=0;draw();renderTable();syncLocation()};
 $('find-row').oninput=()=>{state.page=0;renderTable()};
 $('prev').onclick=()=>{state.page--;renderTable()};
@@ -491,7 +519,7 @@ const previousAxes={};
 const chartOptions=[
   ['frame','chart-axes','samples'],['points','show-samples','dim'],['medians','show-medians','highlight'],
   ['density','show-density','off'],['density-weight','density-weight','language'],['sigma','sigma','both'],['aggregation','aggregation','day'],
-  ['box-order','box-order','low'],['scope','scope','eligible'],['count-scale','scale','log']
+  ['distribution','distribution','box'],['box-order','box-order','low'],['scope','scope','eligible'],['count-scale','scale','log']
 ];
 const chartChecks=[['full-season','full-season',false],['labels','labels',true],['global','show-global',false],['outliers','outliers',true]];
 function setChartParameter(url,key,value,initial){

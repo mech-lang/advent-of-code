@@ -9,6 +9,88 @@ const { chromium } = require("playwright");
 // layer only after the transition, including any interrupted transition.
 const settled=page=>page.waitForSelector("#chart[data-moving]",{state:"detached"});
 
+test('metric distributions expose all points and preserve grouping, medians and share links',async t=>{
+  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined});
+  t.after(()=>browser.close());
+  const page=await browser.newPage({viewport:{width:1350,height:900}});
+  const errors=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  page.setDefaultTimeout(5000);
+  await page.goto(pathToFileURL(join(__dirname,'../cumulative/explorer.html')).href+'?view=speed');
+  assert.equal(await page.inputValue('#distribution'),'box');
+  await page.uncheck('#outliers');
+  const labels=()=>page.locator('.rank-row').evaluateAll(rows=>rows.map(r=>r.innerText));
+  for(const metric of ['speed','memory','compile','binary','loc']){
+    await page.click('[data-view="'+metric+'"]');
+    for(const aggregation of ['day','submission']){
+      await page.selectOption('#aggregation',aggregation);
+      const before=await labels();
+      assert.ok(before.length>1);
+      await page.selectOption('#distribution','points');
+      assert.deepEqual(await labels(),before);
+      assert.equal(await page.locator('#outliers').isVisible(),false);
+      assert.equal(await page.locator('.rank-row rect').count(),0);
+      const ticks=await page.locator('.rank-head text').evaluateAll(labels=>labels.map(el=>el.getBoundingClientRect().toJSON()));
+      assert.ok(ticks.length&&ticks.every((t,i)=>!i||t.left>=ticks[i-1].right+4));
+      const match=await page.evaluate(()=>{
+        const rows=[...document.querySelectorAll('.rank-row')];
+        return rows.every(row=>{
+          const values=observations(model.active.get(row.dataset.inspect),state.view,$('aggregation').value).sort((a,b)=>a-b);
+          const dots=[...row.querySelectorAll('circle.distribution-point')];
+          return dots.length===values.length&&dots.every((dot,i)=>+dot.dataset.value===values[i]&&
+            +dot.dataset.day>=1&&+dot.dataset.day<=12&&dot.cy.baseVal.value>0&&dot.cy.baseVal.value<row.clientHeight);
+        });
+      });
+      assert.equal(match,true);
+      await page.selectOption('#distribution','box');
+      assert.equal(await page.isChecked('#outliers'),false);
+    }
+  }
+  await page.click('[data-view="speed"]');
+  await page.selectOption('#aggregation','day');
+  await page.selectOption('#distribution','points');
+  const daily=page.locator('.rank-row .distribution-point:not([data-key])').first();
+  await daily.evaluate(dot=>dot.scrollIntoView({block:'center'}));
+  await daily.hover();
+  assert.match(await page.innerText('#tooltip'),/Day \d+ · Median/);
+  assert.match(await page.innerText('#tooltip'),/\d+ submissions/);
+  const language=await daily.getAttribute('data-inspect');
+  await daily.click();
+  assert.equal(new URL(page.url()).searchParams.get('language'),language);
+  assert.equal(new URL(page.url()).searchParams.has('submission'),false);
+  await page.click('#overview-back');
+  await page.selectOption('#aggregation','submission');
+  await page.selectOption('#distribution','box');
+  const anchor=page.locator('.rank-row').nth(24);
+  await anchor.evaluate(row=>row.scrollIntoView({block:'center'}));
+  assert.ok(await page.locator('#chart-wrap').evaluate(el=>el.scrollTop>0));
+  await page.selectOption('#distribution','points');
+  assert.ok(await anchor.evaluate(row=>{
+    const visible=row.closest('#chart-wrap').getBoundingClientRect(),bounds=row.getBoundingClientRect();
+    return bounds.top>=visible.top&&bounds.bottom<=visible.bottom;
+  }));
+  await page.selectOption('#timing','resident');
+  const dot=page.locator('.rank-row[data-inspect="Mech"] .distribution-point').first();
+  const key=await dot.getAttribute('data-key');
+  assert.ok(key);
+  await dot.hover();
+  const tip=await page.innerText('#tooltip');
+  assert.match(tip,/Day \d+/);
+  assert.match(tip,/cmontella/);
+  assert.match(tip,/×/);
+  await dot.click();
+  assert.equal(new URL(page.url()).searchParams.get('submission'),key);
+  await page.click('#overview-back');
+  await page.click('#share-chart');
+  const link=new URL(await page.inputValue('#chart-link'));
+  assert.equal(link.searchParams.get('distribution'),'points');
+  assert.equal(link.searchParams.get('aggregation'),'submission');
+  assert.equal(link.searchParams.get('embed'),'1');
+  await page.goto(link.href);
+  assert.equal(await page.locator('.rank-row .distribution-point').count(),await page.evaluate(()=>model.rows.length));
+  assert.deepEqual(errors,[]);
+});
+
 test("interactive Advent report", async t => {
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
   t.after(() => browser.close());

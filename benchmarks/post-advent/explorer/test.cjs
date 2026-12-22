@@ -142,6 +142,35 @@ test('each day has equal weight, even when authors and lengths vary',()=>{
   assert.equal(spread([{x:1,y:1}]),null);
   assert.equal(spread([{x:1,y:1},{x:2,y:2}]).area,0);
 });
+test('distribution dots preserve the selected population and the box median',()=>{
+  const {distributionPoints}=context;
+  const rows=[{day:1,speed:1},{day:1,speed:5},{day:2,speed:null},{day:3,speed:3}];
+  const daily=distributionPoints(rows,'speed','day');
+  assert.deepEqual(Array.from(daily,p=>[p.day,p.value,p.items.length]),[[1,3,2],[3,3,1]]);
+  const pooled=distributionPoints(rows,'speed','submission');
+  assert.equal(pooled[2].items[0],rows[1]);
+  for(const series of all.values())for(const metric of ['speed','memory','compile','binary','loc']){
+    for(const mode of ['day','submission']){
+      const points=distributionPoints(series,metric,mode);
+      const values=observations(series,metric,mode).sort((a,b)=>a-b);
+      assert.deepEqual(points.map(p=>p.value),values);
+      assert.equal(boxStats(points.map(p=>p.value)).mid,boxStats(values).mid);
+    }
+  }
+});
+test('dot stacks have bounded height, preserve exact x and separate repeated measurements',()=>{
+  for(const n of [1,4,5,12,80,500]){
+    const points=Array.from({length:n},()=>({value:2}));
+    const layout=context.stripLayout(points,v=>v*10);
+    assert.equal(layout.dots.length,n);
+    assert.equal(new Set(layout.dots.map(p=>p.cy)).size,n);
+    assert.ok(layout.height<=72.001);
+    assert.ok(layout.dots.every(p=>p.cx===20&&p.cy>=layout.radius&&p.cy+layout.radius<=layout.height));
+  }
+  const {dots}=context.stripLayout([{value:1},{value:1.1},{value:1.9}],v=>v*10);
+  assert.notEqual(dots[0].cy,dots[1].cy);
+  assert.equal(dots[0].cy,dots[2].cy);
+});
 test('show one dot per observation below five, including ties',()=>{
   for(let n=1;n<=4;n++){
     const values=Array(n).fill(2);

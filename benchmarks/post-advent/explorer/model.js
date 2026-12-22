@@ -142,6 +142,31 @@ function dotPositions(values,position){
   }
   return points;
 }
+// Preserve the day and contributing rows for inspection, even when values tie.
+function distributionPoints(rows,field,mode){
+  const measured=rows.filter(r=>r[field]>0);
+  const sets=mode==='day'?[...group(measured,'day').values()]:measured.map(r=>[r]);
+  return sets.map(items=>({day:items[0].day,items,value:median(items.map(r=>r[field]))}))
+    .sort((a,b)=>a.value-b.value||a.day-b.day);
+}
+// Pack sorted observations into the nearest free lane on either side of
+// the center. Dense stacks share the available height. Never jitter the x value.
+function stripLayout(points,position){
+  const spacing=points.length>50?5:7;
+  const ends=[];
+  const dots=points.map(({value})=>{
+    const cx=position(value);
+    let i=0;
+    while(i<ends.length&&cx-ends[i]<spacing)i++;
+    ends[i]=cx;
+    return {cx,lane:i%2?-(i+1)/2:i/2};
+  });
+  const depth=Math.floor(ends.length/2);
+  const pitch=Math.min(spacing,30/Math.max(depth,1));
+  const height=Math.max(32,2*depth*pitch+12);
+  const radius=Math.max(1.6,Math.min(spacing/2-.3,pitch/2));
+  return {height,radius,dots:dots.map(({cx,lane})=>({cx,cy:height/2+pitch*lane}))};
+}
 function countsByLanguage(groups){
   return [...groups].map(([lang,rows])=>({lang,rows,n:rows.length}))
     .sort((a,b)=>b.n-a.n||a.lang.localeCompare(b.lang));

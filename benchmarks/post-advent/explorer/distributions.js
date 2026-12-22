@@ -5,15 +5,18 @@ const share=(n,total)=>total?(n/total*100).toFixed(n/total<.01?2:1)+'%':'—';
 let rankSummary=new Map(),pieTotal=0;
 function renderRanks(metric){
   const isCount=metric==='histogram',mode=model.fastest?'day':$('aggregation').value,wrap=$('chart-wrap');
+  const showPoints=!isCount&&$('distribution').value==='points';
+  $('outliers').parentElement.hidden=showPoints;
   const binary=metric==='binary',compile=metric==='compile';
   const measured=compile?'1× is the fastest measured build for the day':binary?'1× is the smallest measured output for the day':metric==='loc'?'nonblank source lines':metric==='memory'?'1× is the smallest median peak RSS for the day':'1× is the '+model.timing.base+' for the day';
   const title=metric==='speed'?model.timing.title:namesByView[metric];
-  $('plot-title').textContent=isCount?title:title+' · box plot';
+  $('plot-title').textContent=isCount?title:title+(showPoints?' · data points':' · box plot');
   $('subtitle').textContent=isCount?populations[model.scope]+' · One entry per author, day and language.':
     (metric==='speed'?model.timing.description+' ':'')+(model.fastest?'One winning submission per measured day':mode==='day'?'Each day has equal weight':'Each submission has equal weight')+' · '+measured+'.';
   const ranks=isCount?model.counts:model.summaries.map(s=>{
-    const values=observations(s.rows,metric,mode);
-    return values.length?{lang:s.lang,...boxStats(values)}:null;
+    const points=showPoints?distributionPoints(s.rows,metric,mode):null;
+    const values=points?points.map(p=>p.value):observations(s.rows,metric,mode);
+    return values.length?{lang:s.lang,points,...boxStats(values)}:null;
   }).filter(Boolean);
   if(!isCount)ranks.sort((a,b)=>{
     const compare=$('box-order').value;
@@ -22,8 +25,12 @@ function renderRanks(metric){
   rankSummary=new Map(ranks.map(r=>[r.lang,r]));
   const base=median(ranks.map(r=>isCount?r.n:r.mid));
   const log=!isCount||$('scale').value==='log';
-  hint(isCount?'Select a bar to see every submission in that language.':'1–4 observations appear as solid dots. Boxes start at 5. Hollow dots are outliers.');
+  const unit=model.fastest?'fastest submission per day':mode==='day'?'daily median':'submission';
+  hint(isCount?'Select a bar to see every submission in that language.':showPoints?
+    'One dot per '+unit+'. Hover for the day and value. Select a row to see its submissions.':
+    '1–4 observations appear as solid dots. Boxes start at 5. Hollow dots are outliers.');
   $('caption').innerHTML=`<span>${log?'Log₂':'Linear'} scale · ${isCount?'Entries per language':mode==='day'?'n = measured days':'n = measured submissions'}</span>`+
+    (showPoints?'<span>● One '+unit+' &nbsp; │ Language median</span>':'')+
     (base?`<span style="color:var(--cyan)">┄ Median across languages · ${valueOf(metric,base)}${metric==='loc'?' LOC':''}</span>`:'');
   if(!ranks.length)return;
   const values=isCount?ranks.map(r=>r.n):model.rows.map(r=>r[metric]);
@@ -48,6 +55,15 @@ function renderRanks(metric){
     text(ticks,tick+(isCount||metric==='loc'?'':'×'),x,25,{
       'text-anchor':x<34?'start':x>width-34?'end':'middle'});
   }
+  // Anchoring the last tick at the edge can push a wide label into its
+  // neighbor. Keep the endpoints and omit only colliding interior labels.
+  const labels=[...ticks.children].map(el=>({el,box:el.getBBox()}));
+  let edge=-Infinity;
+  for(const {el,box} of labels){
+    const last=labels.at(-1);
+    if(box.x<edge||edge>-Infinity&&el!==last.el&&box.x+box.width+6>last.box.x)el.remove();
+    else edge=box.x+box.width+6;
+  }
   for(const row of ranks){
     const {lang,n}=row,button=document.createElement('button');
     button.className='rank-row'+(lang==='Mech'?' highlight':'');
@@ -56,11 +72,25 @@ function renderRanks(metric){
       <svg aria-hidden="true"></svg><span>${valueOf(metric,isCount?n:row.mid)}</span>`;
     const svg=button.querySelector('svg'),color=col(lang);
     const line=(x1,x2,y1,y2,stroke,sw=1)=>node('line',{x1,x2,y1,y2,stroke,'stroke-width':sw},svg);
-    for(const x of guides)line(x,x,0,34,'#2f3944');
-    const guide=line(pos(base),pos(base),0,34,'#8ce4d1',1.55);
+    const strip=showPoints?stripLayout(row.points,pos):null;
+    const height=strip?.height??32;
+    for(const x of guides)line(x,x,0,height+1,'#2f3944');
+    const guide=line(pos(base),pos(base),0,height+1,'#8ce4d1',1.55);
     guide.setAttribute('stroke-dasharray','4 4');
     if(isCount){
       node('rect',{x:0,y:8,width:Math.max(2,pos(n)),height:16,rx:2,fill:color,opacity:.86},svg);
+    } else if(strip){
+      button.style.height=(height+1)+'px';
+      svg.style.height=height+'px';
+      button.setAttribute('aria-label',lang+', '+plural(n,mode==='day'?'measured day':'submission')+', median '+valueOf(metric,row.mid)+(metric==='loc'?' LOC':''));
+      const mid=pos(row.mid);
+      strip.dots.forEach(({cx,cy},i)=>{
+        const p=row.points[i];
+        node('circle',{class:'observation distribution-point',cx,cy,r:strip.radius,fill:color,
+          'data-inspect':lang,'data-point':i,'data-day':p.day,'data-value':p.value,
+          'data-key':p.items.length===1?p.items[0].key:null},svg);
+      });
+      line(mid,mid,height/2-10,height/2+10,'#fff',1.35);
     } else if(row.dots){
       button.setAttribute('aria-label',lang+', n = '+n+', median '+valueOf(metric,row.mid)+', observations '+row.dots.map(v=>valueOf(metric,v)).join(', '));
       for(const {cx,cy,value} of dotPositions(row.dots,pos)){
@@ -82,7 +112,7 @@ function renderRanks(metric){
         }
       }
     }
-    if(!row.dots)svg.append(guide);
+    if(!row.dots&&!strip)svg.append(guide);
     container.append(button);
   }
 }

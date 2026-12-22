@@ -16,11 +16,19 @@ function registerRuntimeVariants(rows){
 function runtimeAlias(row){return row.runtime?`${row.lang} · ${row.runtime}`:row.lang}
 function baseLanguage(lang){return runtimeStrategies.get(lang)?.parent??lang}
 function densityPoints(rows,mode){
-  const points=rows.map(r=>({x:r.x,y:r.y,weight:1,language:baseLanguage(r.lang),program:r.key}));
+  const points=rows.map(r=>({x:r.x,y:r.y,day:r.day,weight:1,language:baseLanguage(r.lang),program:r.key}));
   if(mode==='submission')return points;
-  const counts=new Map();
-  for(const point of points)counts.set(point.language,(counts.get(point.language)??0)+1);
-  for(const point of points)point.weight=1/counts.get(point.language);
+  // Only populated days and languages participate. Runtime variants share
+  // their parent language's allocation, even when displayed separately.
+  const balanced=mode==='balanced';
+  const buckets=balanced?[...group(points,'day').values()]:[points];
+  for(const bucket of buckets){
+    const languages=group(bucket,'language');
+    const share=balanced?1/(buckets.length*languages.size):1;
+    for(const submissions of languages.values()){
+      for(const point of submissions)point.weight=share/submissions.length;
+    }
+  }
   return points;
 }
 function rowLanguageGroup(row){return row.strategy??languageGroup(row.lang,'execution')}

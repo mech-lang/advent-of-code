@@ -271,13 +271,15 @@ function renderDensity(svg,domain,bounds,layer,transformX,transformY,percentile)
   }
   const colors=densityStops.map(stop=>'rgb('+stop.join(',')+')');
   $('density-colorbar').style.backgroundImage='linear-gradient(to right,'+colors.join(',')+')';
-  const population=[plural(field.programs,'submission'),plural(field.variants,'language')];
+  const population=[plural(field.programs,'submission'),plural(field.variants,'language'),plural(new Set(model.rows.map(r=>r.day)).size,'day')];
   // A position is a submission, even if it has more timing rounds than its peers.
   if(model.speed&&model.rows.every(r=>Number.isInteger(r.runs)&&r.runs>0)){
     population.unshift(plural(model.rows.reduce((n,r)=>n+r.runs,0),'timed run'));
   }
   const bandwidth=n=>Number(n.toPrecision(2));
-  population.push(mode==='language'?'equal language weights':'equal submission weights',
+  const weighting={language:'equal language weights',submission:'equal submission weights',
+    balanced:'equal days, then equal language shares within each day'};
+  population.push(weighting[mode],
     'smoothing '+bandwidth(field.bandwidth_x)+' × '+bandwidth(field.bandwidth_y)+(percentile?' percentile points':' log₂ doublings'));
   $('density-population').textContent=population.join(' · ')+'. Hiding dots leaves density unchanged.';
   return heat;

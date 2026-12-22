@@ -110,7 +110,7 @@ test("interactive Advent report", async t => {
   assert.equal(await page.isVisible('#density-legend'),false);
   await page.selectOption('#show-density','highlight');
   assert.ok(await page.isVisible('#density-legend'));
-  assert.match(await page.innerText('#density-population'),/submissions · [\d,]+ languages · equal language weights · smoothing .* log₂ doublings/);
+  assert.match(await page.innerText('#density-population'),/submissions · [\d,]+ languages · 12 days · equal language weights · smoothing .* log₂ doublings/);
   assert.equal(await page.locator('[data-layer="density"] rect').count(),48*36);
   assert.ok(await page.locator('[data-layer="density"] rect[fill="rgb(246,192,78)"]').count()>0);
   assert.equal(await page.locator('[data-layer="density"]').getAttribute('data-density-submissions'),String(originalCount));
@@ -118,6 +118,24 @@ test("interactive Advent report", async t => {
   await page.selectOption('#show-samples','off');
   await page.selectOption('#show-medians','off');
   assert.equal(await page.locator('[data-layer="density"]').innerHTML(),equalDensity);
+  await page.selectOption('#density-weight','balanced');
+  assert.equal(new URL(page.url()).searchParams.get('density-weight'),'balanced');
+  assert.match(await page.innerText('#density-population'),/equal days, then equal language shares within each day/);
+  const balanced=await page.locator('[data-layer="density"]').innerHTML();
+  assert.notEqual(balanced,equalDensity);
+  await page.reload();
+  await settled(page);
+  assert.equal(await page.inputValue('#density-weight'),'balanced');
+  assert.equal(await page.locator('[data-layer="density"]').innerHTML(),balanced);
+  assert.ok(await page.evaluate(()=>{
+    const days=group(densityPoints(model.rows,'balanced'),'day');
+    const total=points=>points.reduce((s,p)=>s+p.weight,0);
+    return days.size===12&&[...days.values()].every(points=>{
+      const langs=group(points,'language');
+      return Math.abs(total(points)-1/days.size)<1e-12&&[...langs.values()].every(bucket=>
+        Math.abs(total(bucket)-1/(days.size*langs.size))<1e-12);
+    });
+  }));
   await page.selectOption('#scatter-scale','percentile');
   assert.match(await page.innerText('#density-population'),/percentile points/);
   await page.selectOption('#scatter-scale','log');
@@ -127,6 +145,7 @@ test("interactive Advent report", async t => {
   assert.match(await page.innerText('#density-population'),/equal submission weights/);
   assert.equal(new URL(page.url()).searchParams.get('density-weight'),'submission');
   assert.notEqual(await page.locator('[data-layer="density"]').innerHTML(),equalDensity);
+  assert.notEqual(await page.locator('[data-layer="density"]').innerHTML(),balanced);
   await page.reload();
   await settled(page);
   assert.equal(await page.inputValue('#density-weight'),'submission');

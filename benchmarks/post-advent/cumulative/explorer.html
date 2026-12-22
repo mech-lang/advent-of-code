@@ -643,7 +643,7 @@ nav{gap:10px; font-size:12px}
 </head>
 <body>
 <header>
-  <div class="brand">MECH <span>/</span> <b>Benchmarks</b><small id="build-id" title="Explorer build">va96a1e86</small></div>
+  <div class="brand">MECH <span>/</span> <b>Benchmarks</b><small id="build-id" title="Explorer build">vd0ab5d6d</small></div>
   <nav><button id="help">Method</button><button id="export" class="bordered"><svg viewBox="0 0 20 20"><path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/></svg>Export CSV</button></nav>
 </header>
 <main>
@@ -731,7 +731,11 @@ nav{gap:10px; font-size:12px}
           <label>Points<select id="show-samples"><option value="off">Off</option><option value="dim" selected>Dim</option><option value="highlight">Highlight</option></select></label>
           <label>Medians<select id="show-medians"><option value="off">Off</option><option value="dim">Dim</option><option value="highlight" selected>Highlight</option></select></label>
           <label>Density<select id="show-density"><option value="off">Off</option><option value="dim">Dim</option><option value="highlight">Highlight</option></select></label>
-          <label>Density weight<select id="density-weight"><option value="language">Equal languages</option><option value="submission">Equal submissions</option></select></label>
+          <label>Density weight<select id="density-weight">
+            <option value="language">Equal languages</option>
+            <option value="balanced">Equal days &amp; languages</option>
+            <option value="submission">Equal submissions</option>
+          </select></label>
           <label>Ellipses<select id="sigma"><option value="both">1σ + 2σ</option><option value="1">1σ</option><option value="2">2σ</option><option value="off">Off</option></select></label>
           <label><input id="labels" type="checkbox" checked>Labels</label>
           <label><input id="show-global" type="checkbox">Global median &amp; SD</label>
@@ -1480,11 +1484,19 @@ function registerRuntimeVariants(rows){
 function runtimeAlias(row){return row.runtime?`${row.lang} · ${row.runtime}`:row.lang}
 function baseLanguage(lang){return runtimeStrategies.get(lang)?.parent??lang}
 function densityPoints(rows,mode){
-  const points=rows.map(r=>({x:r.x,y:r.y,weight:1,language:baseLanguage(r.lang),program:r.key}));
+  const points=rows.map(r=>({x:r.x,y:r.y,day:r.day,weight:1,language:baseLanguage(r.lang),program:r.key}));
   if(mode==='submission')return points;
-  const counts=new Map();
-  for(const point of points)counts.set(point.language,(counts.get(point.language)??0)+1);
-  for(const point of points)point.weight=1/counts.get(point.language);
+  // Only populated days and languages participate. Runtime variants share
+  // their parent language's allocation, even when displayed separately.
+  const balanced=mode==='balanced';
+  const buckets=balanced?[...group(points,'day').values()]:[points];
+  for(const bucket of buckets){
+    const languages=group(bucket,'language');
+    const share=balanced?1/(buckets.length*languages.size):1;
+    for(const submissions of languages.values()){
+      for(const point of submissions)point.weight=share/submissions.length;
+    }
+  }
   return points;
 }
 function rowLanguageGroup(row){return row.strategy??languageGroup(row.lang,'execution')}
@@ -2222,13 +2234,15 @@ function renderDensity(svg,domain,bounds,layer,transformX,transformY,percentile)
   }
   const colors=densityStops.map(stop=>'rgb('+stop.join(',')+')');
   $('density-colorbar').style.backgroundImage='linear-gradient(to right,'+colors.join(',')+')';
-  const population=[plural(field.programs,'submission'),plural(field.variants,'language')];
+  const population=[plural(field.programs,'submission'),plural(field.variants,'language'),plural(new Set(model.rows.map(r=>r.day)).size,'day')];
   // A position is a submission, even if it has more timing rounds than its peers.
   if(model.speed&&model.rows.every(r=>Number.isInteger(r.runs)&&r.runs>0)){
     population.unshift(plural(model.rows.reduce((n,r)=>n+r.runs,0),'timed run'));
   }
   const bandwidth=n=>Number(n.toPrecision(2));
-  population.push(mode==='language'?'equal language weights':'equal submission weights',
+  const weighting={language:'equal language weights',submission:'equal submission weights',
+    balanced:'equal days, then equal language shares within each day'};
+  population.push(weighting[mode],
     'smoothing '+bandwidth(field.bandwidth_x)+' × '+bandwidth(field.bandwidth_y)+(percentile?' percentile points':' log₂ doublings'));
   $('density-population').textContent=population.join(' · ')+'. Hiding dots leaves density unchanged.';
   return heat;
@@ -3266,7 +3280,8 @@ function methodology(){
     <h3>Code golf</h3><p>We flag submissions whose authors describe golfing the solution or minimizing bytes, characters or keystrokes. A short line count alone does not qualify. The count beside the filter opens the reviewed posts. Some unmarked entries may also be golfed.</p>
     <p>Choose <b>Golfed only</b> to compare flagged submissions or <b>No golf</b> to exclude them. Both modes recalculate the daily baselines for every metric before language filters. Raw measurements stay the same.</p>
     <h3>Scatter and spread</h3><p>Choose any two distinct metrics. Picking the other axis’s metric swaps them. On each log₂ axis, doubling the ratio moves one tick at full scale. Lower and further left is better. Each language marker is the median of its daily medians, separately for the two axes. Raw values in the details are summarized independently. The global marker uses one vote per visible language. Axes zoom to the selected points or their language medians. During movement the plot shows the medians and a sample of up to 120 submissions. The full selection returns when the axes settle.</p>
-    <p>Colored contours show sample covariance in log₂ units around the coordinate median. Inner solid and outer dashed contours are 1σ and 2σ. Two observations can give a line. A single point has no spread. Hover or pin a language to see its contours. Density can give each visible language equal total weight, including its runtime variants, or give each submission equal weight.</p>
+    <p>Colored contours show sample covariance in log₂ units around the coordinate median. Inner solid and outer dashed contours are 1σ and 2σ. Two observations can give a line. A single point has no spread. Hover or pin a language to see its contours.</p>
+    <h3>Density weights</h3><p>Each point represents one submission. <b>Equal languages</b> gives each language the same total weight across the selection. <b>Equal days &amp; languages</b> first divides the weight equally among days with data. Within each day, it divides that day's weight equally among the languages present, then among their submissions. Runtime variants share their parent language's allocation. <b>Equal submissions</b> gives every submission the same weight. Filters recalculate the shares using measurements on both axes. Hiding dots has no effect.</p>
     <h3>Fastest submissions</h3><p>Select Fastest per language/day to retain the single fastest measured submission for each language and puzzle, using the chosen timing window and active dataset. All other measures come from that same program. Each language contributes at most 12 observations. Daily baselines and coverage use the field before selecting the winners. The histogram and pie continue to count submissions.</p>
     <h3>Percentile scale</h3><p>Percentiles rank visible submission ratios independently on each axis, with equal values sharing their average rank. The underlying ratios remain available in point details. Ellipses and density use the active coordinates. The language overview ranks against the full eligible field in its dataset.</p>
     <h3>Distributions</h3><p>Choose Data points to see all observations, including outliers. Each dot represents a daily median or an individual submission, depending on Values. Nearby dots stack vertically to keep their horizontal values exact. The white tick marks the language median. The dashed reference counts each language once.</p>

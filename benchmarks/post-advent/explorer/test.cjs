@@ -44,6 +44,24 @@ test('density offers equal total weight per language or per submission',()=>{
   assert.deepEqual(Array.from(densityPoints(rows,'submission'),p=>p.weight),[1,1,1,1]);
 });
 
+test('balanced density divides by day, base language, then submission',()=>{
+  const {densityPoints,registerRuntimeVariants}=context;
+  registerRuntimeVariants([{lang:'Common',runtime:'A',strategy:'native'},{lang:'Common',runtime:'B',strategy:'vm'}]);
+  const rows=[
+    {day:1,lang:'Common · A',key:'1a'},{day:1,lang:'Common · B',key:'1b'},
+    {day:1,lang:'Rare',key:'1c'},{day:3,lang:'Common · A',key:'3a'}
+  ].map((r,i)=>({...r,x:1+i,y:2+i}));
+  const weights=rs=>Array.from(densityPoints(rs,'balanced'),p=>p.weight);
+  assert.deepEqual(weights(rows),[1/8,1/8,1/4,1/2]);
+  assert.deepEqual(weights(rows.slice(0,3)),[1/4,1/4,1/2]);
+  assert.deepEqual(weights(rows.filter(r=>r.lang!=='Rare')),[1/4,1/4,1/2]);
+  assert.deepEqual(weights([]),[]);
+  const duplicate={...rows[3],key:'3b'};
+  assert.deepEqual(weights([...rows,duplicate]),[1/8,1/8,1/4,1/4,1/4]);
+  assert.deepEqual(Array.from(densityPoints(rows,'language'),p=>p.weight),[1/3,1/3,1,1/3]);
+  assert.deepEqual(Array.from(densityPoints(rows,'submission'),p=>p.weight),[1,1,1,1]);
+});
+
 test('build target menu includes only distinct multi-language measured targets',()=>{
   const rows=[{compileTarget:'native',lang:'C',compileMs:1,bytes:3},
     {compileTarget:'native',lang:'Rust',compileMs:2,bytes:5},

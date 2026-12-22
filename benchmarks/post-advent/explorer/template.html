@@ -99,7 +99,11 @@
           <label>Points<select id="show-samples"><option value="off">Off</option><option value="dim" selected>Dim</option><option value="highlight">Highlight</option></select></label>
           <label>Medians<select id="show-medians"><option value="off">Off</option><option value="dim">Dim</option><option value="highlight" selected>Highlight</option></select></label>
           <label>Density<select id="show-density"><option value="off">Off</option><option value="dim">Dim</option><option value="highlight">Highlight</option></select></label>
-          <label>Density weight<select id="density-weight"><option value="language">Equal languages</option><option value="submission">Equal submissions</option></select></label>
+          <label>Density weight<select id="density-weight">
+            <option value="language">Equal languages</option>
+            <option value="balanced">Equal days &amp; languages</option>
+            <option value="submission">Equal submissions</option>
+          </select></label>
           <label>Ellipses<select id="sigma"><option value="both">1σ + 2σ</option><option value="1">1σ</option><option value="2">2σ</option><option value="off">Off</option></select></label>
           <label><input id="labels" type="checkbox" checked>Labels</label>
           <label><input id="show-global" type="checkbox">Global median &amp; SD</label>

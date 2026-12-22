@@ -37428,6 +37428,61 @@
       },
       "public_plan_sha256": "3828f9e18986f8f05619f34d0449a18dd8fbc1f3ab1bee7c68ab1f0dfd897664"
     },
+    "7c84b5de79df5163dd6bc8253df84b823d0e0b7f621353a1353e5dadfaaabf5e": {
+      "batch": "survey-v574",
+      "collector": {
+        "answers": "64e97944531cbaa2f112c9e442a049d6d2dc8c5a8e69c0fa1bdd92cb6d045dfc",
+        "collector": "d93041ec2a86a1236e1a7fc98a652784bda8b95ba8fcb279e1b96d86120ea10b",
+        "meter": "74128d429f3d2ad932e32331e265f64d40bd8ec52c3113e3d7b03d78dca90cf7",
+        "python": "4d4c42c0ebf9bf42e9aa2c0e56843632347a1f1c22d4a9f680b4f87fb241d0e6",
+        "runner": "e8ec11e0d962adb98872eef3bd1d017e73fd1d35edee5e6cabfb024c2e7eee98"
+      },
+      "collector_provenance": "hash bound at admission",
+      "day": 10,
+      "public_plan": {
+        "adaptive_cost_basis": "maximum of historical launch plus resident cost and measured admission cost, before measured rounds",
+        "alternate_expected_sha256": "e8fb08a3d2797df184436daca00ed29d3f22364d46c29d419bfefa4878067594",
+        "alternate_input_sha256": "25682c9102f4f01d14a24725ee5fe88a536a28730f26f47a45a7e5305615c24d",
+        "batch": "survey-v574",
+        "cases": [
+          {
+            "admission_collector_sha256": "d93041ec2a86a1236e1a7fc98a652784bda8b95ba8fcb279e1b96d86120ea10b",
+            "identity": "ae1dd598bfddc06c69430e8cb3f0782929c69f83985d8d0cf0fb51be8545a314",
+            "key": "10/flwyd/r",
+            "rounds": 4,
+            "transport": [
+              "pipe"
+            ],
+            "windows": [
+              "launch",
+              "resident"
+            ]
+          },
+          {
+            "admission_collector_sha256": "d93041ec2a86a1236e1a7fc98a652784bda8b95ba8fcb279e1b96d86120ea10b",
+            "identity": "8f85bfd4229f2b906097e4c77a1047e3a7e2afed260b7a8d88a1d168b6f82a70",
+            "key": "10/runnerx4/scheme",
+            "rounds": 4,
+            "transport": [
+              "pipe"
+            ],
+            "windows": [
+              "launch",
+              "resident"
+            ]
+          }
+        ],
+        "controls": [],
+        "day": 10,
+        "expected_sha256": "91b3a1d2c9774f8842388628b8189a93a94a8c48feec2fe3f7ff62e97f8e6dc5",
+        "input_sha256": "a70ab2b19ba68d3888327792d5f441180c06bea31d1b8fbc53d9d62c8307eb06",
+        "order": "random permutation then reverse",
+        "resumed_admission": false,
+        "seed": 20261220,
+        "warmups": 2
+      },
+      "public_plan_sha256": "c7eb96f7c3e543142337c48b13bdf2fc740265e39e5b8993a0b95a8f75f37ebd"
+    },
     "7c862954b3bea8d309960f3102393a28e41f7a1014a29ea6dc7f5157ab427984": {
       "batch": "survey-v4",
       "collector": {
@@ -1446797,6 +1446852,153 @@
       ]
     },
     {
+      "adapter_provenance": {
+        "archived_records": [],
+        "kind": "logic repair and performance adaptation"
+      },
+      "author": "flwyd",
+      "day": 10,
+      "historical_variant_adaptation": "performance adaptation",
+      "key": "10/flwyd/r",
+      "language": "R",
+      "loc": 128,
+      "loc_provenance": "archived sources",
+      "measurements": {
+        "launch": {
+          "alternate_input_sha256": "25682c9102f4f01d14a24725ee5fe88a536a28730f26f47a45a7e5305615c24d",
+          "batch": "survey-v574",
+          "files_sha256": [
+            "851e6d864421c47595902f1bacbef3f35b848cf8c783f0a59aefa4472415bea9",
+            "9e9a83d71ca2936fe3421823c43a3b8b3bd4c2f26599362d75d3f0955df13e1e"
+          ],
+          "identity": "ae1dd598bfddc06c69430e8cb3f0782929c69f83985d8d0cf0fb51be8545a314",
+          "input_sha256": "a70ab2b19ba68d3888327792d5f441180c06bea31d1b8fbc53d9d62c8307eb06",
+          "median_ns": 7246705333.5,
+          "median_peak_rss_bytes": 385261568.0,
+          "output_sha256": [
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ],
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ],
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ],
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ]
+          ],
+          "peak_rss_bytes": [
+            385269760,
+            385253376,
+            385368064,
+            384991232
+          ],
+          "plan": "7c84b5de79df5163dd6bc8253df84b823d0e0b7f621353a1353e5dadfaaabf5e",
+          "sample_seals": [
+            "be3ad16acc779c4bc2e1638ad17cceee295f084d925895ad900a61c5d66aacb3",
+            "f324ba9c35a77f4bfffc2e79cc26d2e090e2aa41eeac0420c0da5880dbd94708",
+            "70b023f8e71557e4998664c3f6695208c6d7160f518fa0e4aa32b91399d4dbb5",
+            "1a24af8539d7c12f7d074584301c60980d842cfa4b33f9285145d55637ef2251"
+          ],
+          "samples_ns": [
+            7254302292,
+            7208390542,
+            7239108375,
+            7300235375
+          ],
+          "transport": [
+            "pipe"
+          ],
+          "warmup_ns": [
+            7271260333,
+            7217688042
+          ]
+        },
+        "resident": {
+          "alternate_input_sha256": "25682c9102f4f01d14a24725ee5fe88a536a28730f26f47a45a7e5305615c24d",
+          "batch": "survey-v574",
+          "files_sha256": [
+            "851e6d864421c47595902f1bacbef3f35b848cf8c783f0a59aefa4472415bea9",
+            "9e9a83d71ca2936fe3421823c43a3b8b3bd4c2f26599362d75d3f0955df13e1e"
+          ],
+          "identity": "ae1dd598bfddc06c69430e8cb3f0782929c69f83985d8d0cf0fb51be8545a314",
+          "input_sha256": "a70ab2b19ba68d3888327792d5f441180c06bea31d1b8fbc53d9d62c8307eb06",
+          "median_ns": 7142947875.0,
+          "output_sha256": [
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ],
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ],
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ],
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ]
+          ],
+          "plan": "7c84b5de79df5163dd6bc8253df84b823d0e0b7f621353a1353e5dadfaaabf5e",
+          "sample_seals": [
+            "676b8d040af4019780d9f1833a1dde1f7960bf7b285ee24c278a7afd6c0f2e8c",
+            "2ab3a5e84f1ce1404612498ea74abd0d7067f229045e25cb05074d2cc1f1540d",
+            "46b1f4112612fa90a4ebb79dbf36a794065dacdeeea4cc95cc4cdd1a14786087",
+            "973580f8936a4ab82721d1526a884050291dc7cca570efe258bb97e68d56db0c"
+          ],
+          "samples_ns": [
+            7137601125,
+            7144182667,
+            7152892250,
+            7141713083
+          ],
+          "transport": [
+            "pipe"
+          ],
+          "warmup_ns": [
+            7128459417,
+            7195539125
+          ]
+        }
+      },
+      "provenance": "https://www.reddit.com/r/adventofcode/comments/1yhai5g/2026_day_10_solutions/19twr3xudman6/",
+      "retained_build_metrics": {
+        "binary": {
+          "files": [
+            {
+              "bytes": 65856,
+              "sha256": "205d4cb3d26d05ca1c93a5c76e0a956d75677acba942466c7af9c523f8fcb3d5"
+            }
+          ],
+          "id": "19twr3xudman6",
+          "key": "10/flwyd/r",
+          "method": "rebuilt",
+          "target": "R bytecode",
+          "variant": 48
+        },
+        "compile": {
+          "id": "19twr3xudman6",
+          "key": "10/flwyd/r",
+          "ns": 82451875,
+          "sha256": [
+            "205d4cb3d26d05ca1c93a5c76e0a956d75677acba942466c7af9c523f8fcb3d5"
+          ],
+          "steps": 1,
+          "target": "R bytecode",
+          "variant": 48
+        },
+        "provenance": "historical separate build for this submission variant",
+        "same_build_digest_for_size_and_compile": true
+      },
+      "source_files": [
+        {
+          "loc": 128,
+          "sha256": "156cf2ff521c15c49e8ce18d3fa023caaeca6c28ae5ea6980be7625035cc4613"
+        }
+      ]
+    },
+    {
       "author": "hbvhuwe",
       "day": 10,
       "key": "10/hbvhuwe/python",
@@ -1458307,6 +1458509,182 @@
         {
           "loc": 212,
           "sha256": "af53849c1dc5fd2b7af3531d4f03b713c302479cb12e9c5e2e6e485e433a0aec"
+        }
+      ]
+    },
+    {
+      "adapter_provenance": {
+        "archived_records": [],
+        "descriptions": [
+          "Compile the source-matched Guile solver to genuine Guile bytecode using guild. Preserve the author\u2019s priority search queue, reverse BFS, higher-path-cost tie-break, parsing, movement and scoring. Encode positions as exact row-major integers with a stride derived from the maximum input width, preserving coordinate order and neighbor offsets without repeated inexact-complex arithmetic and hashing."
+        ],
+        "kind": "performance adaptation"
+      },
+      "author": "runnerx4",
+      "day": 10,
+      "key": "10/runnerx4/scheme",
+      "language": "Scheme",
+      "loc": 124,
+      "loc_provenance": "archived sources",
+      "measurements": {
+        "launch": {
+          "alternate_input_sha256": "25682c9102f4f01d14a24725ee5fe88a536a28730f26f47a45a7e5305615c24d",
+          "artifacts": [
+            {
+              "bytes": 81133,
+              "sha256": "533dd2a5c81f8468efc0cf6a2c81ebe0cf1bebf3bf555f0cfbf914627ce76269",
+              "target": "Guile bytecode"
+            }
+          ],
+          "batch": "survey-v574",
+          "binary_bytes": 81133,
+          "build_steps": [
+            {
+              "compiler_sha256": "8d5a3c0b77703d7cfcdcc7d197e038fa3e237c3580df3c6a63d145f6c0e733d2",
+              "ns": 544149458,
+              "toolchain_files_sha256": [
+                "7dee0b0cf261f8e7b2be1b3c3b1ecb746ee340766c5e93a60647d56d377f1efc",
+                "def1a194eb29fb729eddece78ab85dac6ba71ff5380541b8fa764153a7e9c6d5"
+              ]
+            }
+          ],
+          "compile_build": {
+            "alternate_input_sha256": "25682c9102f4f01d14a24725ee5fe88a536a28730f26f47a45a7e5305615c24d",
+            "artifacts": [
+              {
+                "bytes": 81133,
+                "original_sha256": "533dd2a5c81f8468efc0cf6a2c81ebe0cf1bebf3bf555f0cfbf914627ce76269",
+                "sha256": "533dd2a5c81f8468efc0cf6a2c81ebe0cf1bebf3bf555f0cfbf914627ce76269",
+                "target": "Guile bytecode"
+              }
+            ],
+            "input_sha256": "a70ab2b19ba68d3888327792d5f441180c06bea31d1b8fbc53d9d62c8307eb06",
+            "key": "10/runnerx4/scheme",
+            "matching_artifact": true,
+            "ns": 484459959,
+            "runtime_identity": "8f85bfd4229f2b906097e4c77a1047e3a7e2afed260b7a8d88a1d168b6f82a70",
+            "seal": "9adb0c70b3ff5d785f62916f6f04721a7fbaedc69c6376fe0973516b9fcdde92",
+            "source_sha256": [
+              "60f3b996966555ca4e9e7873555f6ba6f4579a54a7f1d9f1ee7d8820fe87ce0a"
+            ],
+            "steps": [
+              {
+                "compiler_sha256": "8d5a3c0b77703d7cfcdcc7d197e038fa3e237c3580df3c6a63d145f6c0e733d2",
+                "environment_sha256": "41987984d02b9bde60b2d19aa17ac78c6f7ebd34840d356133aa6752b9e2e963",
+                "ns": 484459959,
+                "toolchain_files_sha256": [
+                  "7dee0b0cf261f8e7b2be1b3c3b1ecb746ee340766c5e93a60647d56d377f1efc",
+                  "def1a194eb29fb729eddece78ab85dac6ba71ff5380541b8fa764153a7e9c6d5"
+                ]
+              }
+            ]
+          },
+          "compile_ns": 484459959,
+          "compile_provenance": "fresh isolated build matching artifact",
+          "files_sha256": [
+            "13c5f74a234a727c347a093ad79b478050a15260e7143837e455df79b16be05e",
+            "533dd2a5c81f8468efc0cf6a2c81ebe0cf1bebf3bf555f0cfbf914627ce76269",
+            "7dee0b0cf261f8e7b2be1b3c3b1ecb746ee340766c5e93a60647d56d377f1efc",
+            "def1a194eb29fb729eddece78ab85dac6ba71ff5380541b8fa764153a7e9c6d5"
+          ],
+          "identity": "8f85bfd4229f2b906097e4c77a1047e3a7e2afed260b7a8d88a1d168b6f82a70",
+          "input_sha256": "a70ab2b19ba68d3888327792d5f441180c06bea31d1b8fbc53d9d62c8307eb06",
+          "median_ns": 25663336437.5,
+          "median_peak_rss_bytes": 141656064.0,
+          "output_sha256": [
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ],
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ],
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ],
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ]
+          ],
+          "peak_rss_bytes": [
+            141672448,
+            141623296,
+            141639680,
+            141672448
+          ],
+          "plan": "7c84b5de79df5163dd6bc8253df84b823d0e0b7f621353a1353e5dadfaaabf5e",
+          "sample_seals": [
+            "34352a28602ddc76cfcdc1050e46d64dfc197bc39002c6abf2232eba37933174",
+            "624137465dcc781d9eb93c10049b957550913e37697669ba90331220a719b651",
+            "823f8232da29964f0ba194c260f39c646a0b68f37c7d0af6ec910f04a923171d",
+            "44bad90b161c7e0f9fda8e19815fe29745bd61f32850390c070a276f793f8ab7"
+          ],
+          "samples_ns": [
+            25661099625,
+            25743762125,
+            25581087208,
+            25665573250
+          ],
+          "transport": [
+            "pipe"
+          ],
+          "warmup_ns": [
+            25662845416,
+            25630734875
+          ]
+        },
+        "resident": {
+          "alternate_input_sha256": "25682c9102f4f01d14a24725ee5fe88a536a28730f26f47a45a7e5305615c24d",
+          "batch": "survey-v574",
+          "files_sha256": [
+            "13c5f74a234a727c347a093ad79b478050a15260e7143837e455df79b16be05e",
+            "533dd2a5c81f8468efc0cf6a2c81ebe0cf1bebf3bf555f0cfbf914627ce76269",
+            "7dee0b0cf261f8e7b2be1b3c3b1ecb746ee340766c5e93a60647d56d377f1efc",
+            "def1a194eb29fb729eddece78ab85dac6ba71ff5380541b8fa764153a7e9c6d5"
+          ],
+          "identity": "8f85bfd4229f2b906097e4c77a1047e3a7e2afed260b7a8d88a1d168b6f82a70",
+          "input_sha256": "a70ab2b19ba68d3888327792d5f441180c06bea31d1b8fbc53d9d62c8307eb06",
+          "median_ns": 25543912916.5,
+          "output_sha256": [
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ],
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ],
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ],
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ]
+          ],
+          "plan": "7c84b5de79df5163dd6bc8253df84b823d0e0b7f621353a1353e5dadfaaabf5e",
+          "sample_seals": [
+            "d1892cac9709330b454c078f5e54ee7cedb80176fca104dd67605f162f2693ed",
+            "63f192263527f56348500fd1aced12315652bd829d0b61b7bc274c10e808b822",
+            "c2cf3509ff6a3fb699d057f28c11e11acd534eb2cdea75fba0305119a295b8cf",
+            "8c876651407bfed691a9f9b9e6cc92bee1c3062a59bb2e4da723ffdc9d86d552"
+          ],
+          "samples_ns": [
+            25557503208,
+            25633774708,
+            25523003708,
+            25530322625
+          ],
+          "transport": [
+            "pipe"
+          ],
+          "warmup_ns": [
+            25719150709,
+            25530369125
+          ]
+        }
+      },
+      "provenance": "https://www.reddit.com/r/adventofcode/comments/1yhai5g/2026_day_10_solutions/19twj4ni3msf5/",
+      "source_files": [
+        {
+          "loc": 124,
+          "sha256": "60f3b996966555ca4e9e7873555f6ba6f4579a54a7f1d9f1ee7d8820fe87ce0a"
         }
       ]
     },

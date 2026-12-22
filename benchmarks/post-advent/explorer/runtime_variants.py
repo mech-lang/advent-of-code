@@ -8,7 +8,7 @@ RUNTIMES = {
     'Assembly': {'Native binary': 'native', 'libriscv RV64': 'vm'},
     'Python': {'CPython': 'interpreted', 'PyPy': 'vm'},
     'Lua': {'PUC Lua': 'interpreted', 'LuaJIT': 'vm', 'LuaJIT interpreter': 'interpreted'},
-    'Scheme': {'Chez Scheme': 'vm', 'Guile': 'interpreted'},
+    'Scheme': {'Chez Scheme': 'vm', 'Guile': 'interpreted', 'Guile bytecode': 'vm'},
     'Lean 4': {'Native': 'native', 'lean --run': 'interpreted'},
     'Clojure': {'Babashka': 'interpreted', 'JVM': 'vm'},
 }
@@ -32,7 +32,9 @@ def identify(language, identity):
         if runner == 'lua': return 'PUC Lua'
     if language == 'Scheme':
         if runner == 'chez': return 'Chez Scheme'
-        if runner == 'guile' and '--no-auto-compile' in argv: return 'Guile'
+        if runner == 'guile' and '--no-auto-compile' in argv:
+            if any(arg.startswith('(load-compiled ') for arg in argv): return 'Guile bytecode'
+            return 'Guile'
     if language == 'Lean 4':
         if runner == 'lean' and '--run' in argv: return 'lean --run'
         if runner == 'solver': return 'Native'

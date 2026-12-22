@@ -1,0 +1,236 @@
+{
+  "method": "Independent exhaustive BFS over single-robot or simultaneous ordered robot configurations. All generated regions have one robot and one shelter per isolated component. Compare both typed results for every generated input. The synthetic seed is independent of the frozen puzzle and changed inputs.",
+  "generator_seed": 20261222,
+  "cases": [
+    {
+      "input_sha256": "4ab06d5a337a0e36015f095069f986dcd5f98a13a482436263bf9c4b8c6132ee",
+      "input": "#########\n#@..#@#.#\n#..##..##\n#.###.###\n#..S#..S#\n#########\n",
+      "answers": [
+        10,
+        5
+      ]
+    },
+    {
+      "input_sha256": "283a2bb3e82b5ee9612f775989a697de0e49a68625b298777f51d049230c6448",
+      "input": "#########\n#@..#@#.#\n#...#..##\n#..S#..S#\n#########\n\n#######\n#@...##\n#.##.##\n#....S#\n#######\n",
+      "answers": [
+        48,
+        24
+      ]
+    },
+    {
+      "input_sha256": "552b00e9ccf2c4834cf1c2b13c38fb2193d2ed8a73a9641f43e0b182d27acee3",
+      "input": "###########\n#@...#@#..#\n#....#...##\n#.#.##..#.#\n#..#.#..#.#\n#....#..#.#\n#...S#...S#\n###########\n",
+      "answers": [
+        16,
+        8
+      ]
+    },
+    {
+      "input_sha256": "3dd38d186bad6a29dc4fc4b9450ad206bb5cc4847a32fd43dfeeec833bcc9f49",
+      "input": "#####\n#@.##\n#.###\n#...#\n#..S#\n#####\n\n#####\n#@..#\n#...#\n#...#\n#.#.#\n#.#.#\n#..S#\n#####\n",
+      "answers": [
+        35,
+        35
+      ]
+    },
+    {
+      "input_sha256": "81d0a58a4011cbf9c5aabca9e736cdc917329bb5469681da2a47b9e78847faae",
+      "input": "######\n#@#..#\n#....#\n#...##\n#...S#\n######\n",
+      "answers": [
+        6,
+        6
+      ]
+    },
+    {
+      "input_sha256": "a1871053a80b1f0cdd0651899a89ebb3638ca0b0813f9e2335e167fc0af396bf",
+      "input": "######\n#@.#.#\n#...##\n#..###\n#.##.#\n#..#.#\n#...S#\n######\n\n################\n#@..##@.###@.#.#\n#.####.#..#.####\n#..###....#....#\n#...S#...S#...S#\n################\n",
+      "answers": [
+        144,
+        48
+      ]
+    },
+    {
+      "input_sha256": "cc3a2ce1044213fb5412c3e84ec57db0be3f407f8997a87a2a7395f61be438a2",
+      "input": "#######\n#@....#\n#.#..##\n#....##\n#.#...#\n#....S#\n#######\n",
+      "answers": [
+        8,
+        8
+      ]
+    },
+    {
+      "input_sha256": "994dae1ca5b366f25cca412131c2193417bc4d32d06e727bfa564302140aabca",
+      "input": "#########\n#@..#@..#\n#..##.#.#\n#.#.#...#\n#..S#..S#\n#########\n\n#############\n#@#..##@.####\n#...#.#.#...#\n#.##.##..#.##\n#..#..#..#.##\n#....S#....S#\n#############\n",
+      "answers": [
+        160,
+        40
+      ]
+    },
+    {
+      "input_sha256": "43fb7c6ce5c29ffe642f2ee4c0035ad12a6806e700889187872212f425c12e35",
+      "input": "###########\n#@..##@.#.#\n#..#.#.##.#\n#...S#...S#\n###########\n",
+      "answers": [
+        10,
+        5
+      ]
+    },
+    {
+      "input_sha256": "fad3d256160a5b1ebec0b33388a5775e644567331c8e629900c6a55d44935abc",
+      "input": "################\n#@...#@..##@...#\n#.####...##....#\n#...##..#.#...##\n#.#..#.####.#.##\n#...S#...S#...S#\n################\n\n###################\n#@#.###@....#@.#.##\n#.....#.##..#.....#\n#....##..####...#.#\n#.##.##.#...#..#..#\n#...#.#...#.#.....#\n#....S#....S#....S#\n###################\n",
+      "answers": [
+        567,
+        63
+      ]
+    },
+    {
+      "input_sha256": "d25f61da1b5cfe554aa1efb3d8bb43b19ac5d9886a9db3d7273432ed7385f99a",
+      "input": "###########\n#@####@...#\n#.##.#...##\n#.#..#.##.#\n#...S#...S#\n###########\n",
+      "answers": [
+        12,
+        6
+      ]
+    },
+    {
+      "input_sha256": "c3b7fe7c4a1abf613766ab079c8c03664c527969d2a52078e5cd7b926888ce84",
+      "input": "#############\n#@##..#@...##\n#.###.#.....#\n#..#.##.....#\n#..#..#.....#\n#....S#....S#\n#############\n\n#####\n#@#.#\n#.#.#\n#...#\n#..S#\n#####\n",
+      "answers": [
+        80,
+        40
+      ]
+    },
+    {
+      "input_sha256": "959a48cb23078cc52d9a714ef305908315b7740d81cff2814943f0ee14605a14",
+      "input": "################\n#@.#.#@####@..##\n#....#.##.#..#.#\n#...S#...S#...S#\n################\n",
+      "answers": [
+        15,
+        5
+      ]
+    },
+    {
+      "input_sha256": "2dd34b74dbb2e2926996d0dd5c190777da7eed790639f6bb59c877339c329e9b",
+      "input": "#############\n#@#.#.#@..#.#\n#.....#.....#\n#....S#....S#\n#############\n\n#############\n#@.#..#@...##\n#...#.#...#.#\n#.....#..####\n#..##.#.....#\n#....S#....S#\n#############\n",
+      "answers": [
+        192,
+        48
+      ]
+    },
+    {
+      "input_sha256": "496ac0647408d4e35d649abe4db75e033df319e1bc5eeb59463a870ebec5461d",
+      "input": "#########\n#@..#@.##\n#.#.#..##\n#..##.#.#\n#..##..##\n#...#.#.#\n#..S#..S#\n#########\n",
+      "answers": [
+        14,
+        7
+      ]
+    },
+    {
+      "input_sha256": "6f3bedccbe59deb21b81b4c712712cf91bfb24e0bf257f951f3b5b335ff13268",
+      "input": "#########\n#@.##@#.#\n#...#.#.#\n#.#.#...#\n#..##..##\n#..S#..S#\n#########\n\n#######\n#@...##\n#.##..#\n#.....#\n#.....#\n#.....#\n#....S#\n#######\n",
+      "answers": [
+        108,
+        54
+      ]
+    },
+    {
+      "input_sha256": "218a5f280c11751d091d7eb1c8e0c68366f3019d4b49c2771334dcfd64ed3ccf",
+      "input": "######\n#@.#.#\n#....#\n#...##\n#.#.##\n#...S#\n######\n",
+      "answers": [
+        7,
+        7
+      ]
+    },
+    {
+      "input_sha256": "f6b0d5667866834302621afdc5238ba23c7595d7b2ac99d62367c8832d180bf6",
+      "input": "#########\n#@###@..#\n#..##...#\n#..S#..S#\n#########\n\n######\n#@.###\n#....#\n#....#\n#.#.##\n#...S#\n######\n",
+      "answers": [
+        56,
+        28
+      ]
+    },
+    {
+      "input_sha256": "2f8706d3c32fe37dab34688830c90d4448a314143e1ac4939a004ab692f3eb79",
+      "input": "###################\n#@.#.##@..###@##..#\n#.....#..#.##.#...#\n#.....#.###.#..#.##\n#.#...#.##.##.....#\n#.#.###....##..##.#\n#....S#....S#....S#\n###################\n",
+      "answers": [
+        27,
+        9
+      ]
+    },
+    {
+      "input_sha256": "bf89981016f54f6b2a763403c2265bffb9855c2e0d72571b94657e5a5d60aaab",
+      "input": "#######\n#@....#\n#...#.#\n#....S#\n#######\n\n#####\n#@.##\n#..##\n#..S#\n#####\n",
+      "answers": [
+        24,
+        24
+      ]
+    }
+  ],
+  "checked": [
+    {
+      "key": "10/tch69/c%2B%2B",
+      "passed": 20,
+      "artifact_files_post_check": [
+        {
+          "file": "program.cpp",
+          "sha256": "bdaedd6fe6b7e080e8ed35c03e52bc7bfec939b6e134ecc8dab86b1da4104a02"
+        },
+        {
+          "file": "solver",
+          "sha256": "d916779e0977ea4b9b21695d78ecba0ba5a68453d4822d7ae656d8ef2734a61e"
+        }
+      ],
+      "timing_identity": "6e9ce29d294e631e6401b72340934ce490e35394f745cade9aa909d4b156e43f"
+    },
+    {
+      "key": "10/morphon/odin",
+      "passed": 20,
+      "artifact_files_post_check": [
+        {
+          "file": "program.odin",
+          "sha256": "f59387349d3b2baec7dfe6058fb216acb2845f81f0489d814f6cff56a6840462"
+        },
+        {
+          "file": "solver",
+          "sha256": "e10285c255101e34334b577a9f045452987dd91788a71c041612d147e73bffdc"
+        }
+      ],
+      "timing_identity": "7113d3aee2eec210d9682bc7f03151f39d4bc42e0be1b82acbff40987774e981"
+    },
+    {
+      "key": "10/thezigerionscammer/python",
+      "passed": 20,
+      "artifact_files_post_check": [
+        {
+          "file": "program.py",
+          "sha256": "c7c427644e5c7e4895aee309f0a56310028343818af8696f98d0cdc41d7fcb67"
+        }
+      ],
+      "timing_identity": "e6f705f78d367b7db4f63e6040a4c4b5283deecd19cbd96e9d12fadddb1f5835"
+    },
+    {
+      "key": "10/runnerx4/scheme",
+      "passed": 20,
+      "artifact_files_post_check": [
+        {
+          "file": "program.scm",
+          "sha256": "7dee0b0cf261f8e7b2be1b3c3b1ecb746ee340766c5e93a60647d56d377f1efc"
+        },
+        {
+          "file": "program.go",
+          "sha256": "533dd2a5c81f8468efc0cf6a2c81ebe0cf1bebf3bf555f0cfbf914627ce76269"
+        }
+      ],
+      "timing_identity": null
+    },
+    {
+      "key": "10/flwyd/r",
+      "passed": 20,
+      "artifact_files_post_check": [
+        {
+          "file": "program.R",
+          "sha256": "851e6d864421c47595902f1bacbef3f35b848cf8c783f0a59aefa4472415bea9"
+        }
+      ],
+      "timing_identity": null
+    }
+  ],
+  "artifact_hash_note": "Artifact files were hashed after validation. Timing identities are present for already admitted rows; Scheme and R are awaiting timing. No third-party source or private puzzle inputs are included."
+}

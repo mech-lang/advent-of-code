@@ -64512,6 +64512,48 @@
       },
       "public_plan_sha256": "10844fcc7c9b0cd7a6851d9a919c0368a13eb388c631f2601802fd771d733bac"
     },
+    "d80b276833dd020b796e3a1996cc72aa4bfcabac4fb4c0d5922982f7a688a581": {
+      "batch": "survey-v553",
+      "collector": {
+        "answers": "64e97944531cbaa2f112c9e442a049d6d2dc8c5a8e69c0fa1bdd92cb6d045dfc",
+        "collector": "d93041ec2a86a1236e1a7fc98a652784bda8b95ba8fcb279e1b96d86120ea10b",
+        "meter": "74128d429f3d2ad932e32331e265f64d40bd8ec52c3113e3d7b03d78dca90cf7",
+        "python": "4d4c42c0ebf9bf42e9aa2c0e56843632347a1f1c22d4a9f680b4f87fb241d0e6",
+        "runner": "e8ec11e0d962adb98872eef3bd1d017e73fd1d35edee5e6cabfb024c2e7eee98"
+      },
+      "collector_provenance": "hash bound at admission",
+      "day": 10,
+      "public_plan": {
+        "adaptive_cost_basis": "maximum of historical launch plus resident cost and measured admission cost, before measured rounds",
+        "alternate_expected_sha256": "e8fb08a3d2797df184436daca00ed29d3f22364d46c29d419bfefa4878067594",
+        "alternate_input_sha256": "25682c9102f4f01d14a24725ee5fe88a536a28730f26f47a45a7e5305615c24d",
+        "batch": "survey-v553",
+        "cases": [
+          {
+            "admission_collector_sha256": "d93041ec2a86a1236e1a7fc98a652784bda8b95ba8fcb279e1b96d86120ea10b",
+            "identity": "7113d3aee2eec210d9682bc7f03151f39d4bc42e0be1b82acbff40987774e981",
+            "key": "10/morphon/odin",
+            "rounds": 10,
+            "transport": [
+              "pipe"
+            ],
+            "windows": [
+              "launch",
+              "resident"
+            ]
+          }
+        ],
+        "controls": [],
+        "day": 10,
+        "expected_sha256": "91b3a1d2c9774f8842388628b8189a93a94a8c48feec2fe3f7ff62e97f8e6dc5",
+        "input_sha256": "a70ab2b19ba68d3888327792d5f441180c06bea31d1b8fbc53d9d62c8307eb06",
+        "order": "random permutation then reverse",
+        "resumed_admission": false,
+        "seed": 20261220,
+        "warmups": 2
+      },
+      "public_plan_sha256": "62227e86954e4fffecc783e58c509002de82a111b9fba43945c818fa87ef4cbd"
+    },
     "d825d18c4530eed01c26996a652f2ab9e426d8078c87ee41b4605aee7cfef608": {
       "batch": "survey-v13",
       "collector": {
@@ -92091,6 +92133,102 @@
       "category": "dependency build blocked by storage",
       "day": 7,
       "key": "07/neilnjae/haskell",
+      "phase": "preparation",
+      "round": null
+    },
+    {
+      "batch": "fuzion-cursor546",
+      "category": "preparation or validation failed",
+      "day": 9,
+      "key": "09/fridi_s/fuzion",
+      "phase": "preparation",
+      "round": null
+    },
+    {
+      "batch": "fuzion-cursor547",
+      "category": "preparation timeout",
+      "day": 9,
+      "key": "09/fridi_s/fuzion",
+      "phase": "preparation",
+      "round": null
+    },
+    {
+      "batch": "rio550",
+      "category": "preparation or validation failed",
+      "day": 10,
+      "key": "10/flwyd/r",
+      "phase": "preparation",
+      "round": null
+    },
+    {
+      "batch": "jio551",
+      "category": "preparation timeout",
+      "day": 10,
+      "key": "10/xoronth/j",
+      "phase": "preparation",
+      "round": null
+    },
+    {
+      "batch": "rio552",
+      "category": "preparation timeout",
+      "day": 10,
+      "key": "10/flwyd/r",
+      "phase": "preparation",
+      "round": null
+    },
+    {
+      "batch": "rocio556",
+      "category": "preparation or validation failed",
+      "day": 10,
+      "key": "10/tranjeroex/roc",
+      "phase": "preparation",
+      "round": null
+    },
+    {
+      "batch": "jio559",
+      "category": "preparation timeout",
+      "day": 10,
+      "key": "10/xoronth/j",
+      "phase": "preparation",
+      "round": null
+    },
+    {
+      "batch": "mathics-barcode561",
+      "category": "preparation or validation failed",
+      "day": 4,
+      "key": "04/birdnardo/wolfram%20language",
+      "phase": "preparation",
+      "round": null
+    },
+    {
+      "batch": "uiua-maze-distance563",
+      "category": "preparation resource exhaustion",
+      "day": 10,
+      "key": "10/andreasnl/uiua",
+      "phase": "preparation",
+      "round": null
+    },
+    {
+      "batch": "uiua-maze-distance563",
+      "category": "preparation resource exhaustion",
+      "day": 10,
+      "key": "10/daniikk1012/uiua",
+      "phase": "preparation",
+      "round": null
+    },
+    {
+      "batch": "rocio565",
+      "category": "preparation timeout",
+      "day": 10,
+      "key": "10/tranjeroex/roc",
+      "phase": "preparation",
+      "round": null
+    },
+    {
+      "batch": "mathics-sparse566",
+      "category": "preparation timeout",
+      "day": 3,
+      "key": "03/birdnardo/wolfram%20language",
       "phase": "preparation",
       "round": null
     },
@@ -1451044,6 +1451182,247 @@
       "adapter_provenance": {
         "archived_records": [],
         "descriptions": [
+          "Retain the author\u2019s grid, robot grouping, fixed coordinate-array states, goal checks, broadcast moves and scoring. Replace level-wide recursive frontier expansion with a best-cost map and exact A-star priority queue, using the maximum individual nearest-shelter distance from reverse grid BFS as the admissible lower bound. Check neighbor bounds and preserve the original movement rules."
+        ],
+        "kind": "performance adaptation"
+      },
+      "author": "Morphon",
+      "day": 10,
+      "key": "10/morphon/odin",
+      "language": "Odin",
+      "loc": 125,
+      "loc_provenance": "archived sources",
+      "measurements": {
+        "launch": {
+          "alternate_input_sha256": "25682c9102f4f01d14a24725ee5fe88a536a28730f26f47a45a7e5305615c24d",
+          "artifacts": [
+            {
+              "bytes": 284136,
+              "sha256": "e10285c255101e34334b577a9f045452987dd91788a71c041612d147e73bffdc",
+              "target": "native"
+            }
+          ],
+          "batch": "survey-v553",
+          "binary_bytes": 284136,
+          "build_steps": [
+            {
+              "compiler_sha256": "c7933a88b519382661ce0eedd7fa078b0c5bd5b8a736d9cb0f83f006b33b7355",
+              "ns": 2669708208,
+              "toolchain_files_sha256": []
+            }
+          ],
+          "compile_build": {
+            "alternate_input_sha256": "25682c9102f4f01d14a24725ee5fe88a536a28730f26f47a45a7e5305615c24d",
+            "artifacts": [
+              {
+                "bytes": 284136,
+                "original_sha256": "e10285c255101e34334b577a9f045452987dd91788a71c041612d147e73bffdc",
+                "sha256": "bc9cc3d8f90ce1f03f6844d4e57c0c6f06138ee3c7c370aebc0a91896bb1a432",
+                "target": "native"
+              }
+            ],
+            "input_sha256": "a70ab2b19ba68d3888327792d5f441180c06bea31d1b8fbc53d9d62c8307eb06",
+            "key": "10/morphon/odin",
+            "matching_artifact": false,
+            "ns": 2673593500,
+            "runtime_identity": "7113d3aee2eec210d9682bc7f03151f39d4bc42e0be1b82acbff40987774e981",
+            "seal": "7ef8f11fdc727e06b6fa1ac141235b04d5755f73866112203ee8cec140e8a92e",
+            "source_sha256": [
+              "84b2dcfac4c7ae43646d71f7561c2e61b6495f2462fe7dcb8b611b91563a930f"
+            ],
+            "steps": [
+              {
+                "compiler_sha256": "c7933a88b519382661ce0eedd7fa078b0c5bd5b8a736d9cb0f83f006b33b7355",
+                "environment_sha256": "ecfb953ad809d79defe6631efc493f02fe236a8e148507e3bd014b6225154163",
+                "ns": 2673593500,
+                "toolchain_files_sha256": []
+              }
+            ]
+          },
+          "compile_ns": 2673593500,
+          "compile_provenance": "fresh isolated build of verified source variant",
+          "files_sha256": [
+            "e10285c255101e34334b577a9f045452987dd91788a71c041612d147e73bffdc",
+            "f59387349d3b2baec7dfe6058fb216acb2845f81f0489d814f6cff56a6840462"
+          ],
+          "identity": "7113d3aee2eec210d9682bc7f03151f39d4bc42e0be1b82acbff40987774e981",
+          "input_sha256": "a70ab2b19ba68d3888327792d5f441180c06bea31d1b8fbc53d9d62c8307eb06",
+          "median_ns": 113161500.5,
+          "median_peak_rss_bytes": 27983872.0,
+          "output_sha256": [
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ],
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ],
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ],
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ],
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ],
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ],
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ],
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ],
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ],
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ]
+          ],
+          "peak_rss_bytes": [
+            27983872,
+            27983872,
+            27983872,
+            27983872,
+            27983872,
+            27983872,
+            27983872,
+            27983872,
+            27983872,
+            27983872
+          ],
+          "plan": "d80b276833dd020b796e3a1996cc72aa4bfcabac4fb4c0d5922982f7a688a581",
+          "sample_seals": [
+            "6dd8c235becbda6fea5fc7461f5f09d864356383fc0a8be68787c43fa21790ea",
+            "9a6b07571dcbd590b4986e6ae468e049fba13433d1f605448c66ced36a10199d",
+            "7a0a251164782a00a1fe61fc8118570900e8f6189a3eda911a6542538716e56f",
+            "971fe6b9eda0c247dc63b76c1d93529d11972a9b0561edfa99ae5bbdfd997c16",
+            "77eec2c6664f511b36f07f26649c1e46d9574f87c9babd96bdabe46e68fbadc4",
+            "3dbbfb4c96274f990fc70c224dbf4d9e9fe05bef76134d8d6b720a0f173d70c5",
+            "fbd0639ea795973969ec58556e2d6ca9d032933aade8b9606e1c2253f318d4f8",
+            "d0030cdc2d3b21ae3803528e9de308c95f38eda5f53a2d1a8dc7200d35337ece",
+            "79ef307a0699b73a133a776d6ab1e664a36d05d2ee3998567d2a5a2d9b2b1034",
+            "369e7c6c8ac5d75d54abfbe536631b95b3f6b5bb3e48c6eed5dd42ac10929673"
+          ],
+          "samples_ns": [
+            113348334,
+            112562458,
+            117164584,
+            112974667,
+            114284417,
+            114005375,
+            113490459,
+            112624333,
+            112446041,
+            112601833
+          ],
+          "transport": [
+            "pipe"
+          ],
+          "warmup_ns": [
+            113720208,
+            113166041
+          ]
+        },
+        "resident": {
+          "alternate_input_sha256": "25682c9102f4f01d14a24725ee5fe88a536a28730f26f47a45a7e5305615c24d",
+          "batch": "survey-v553",
+          "files_sha256": [
+            "e10285c255101e34334b577a9f045452987dd91788a71c041612d147e73bffdc",
+            "f59387349d3b2baec7dfe6058fb216acb2845f81f0489d814f6cff56a6840462"
+          ],
+          "identity": "7113d3aee2eec210d9682bc7f03151f39d4bc42e0be1b82acbff40987774e981",
+          "input_sha256": "a70ab2b19ba68d3888327792d5f441180c06bea31d1b8fbc53d9d62c8307eb06",
+          "median_ns": 109630000.5,
+          "output_sha256": [
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ],
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ],
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ],
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ],
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ],
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ],
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ],
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ],
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ],
+            [
+              "845f95fd1c132057f19a88e4500ae606b94e63fcad693dc3adaa85df385ef25d"
+            ]
+          ],
+          "plan": "d80b276833dd020b796e3a1996cc72aa4bfcabac4fb4c0d5922982f7a688a581",
+          "sample_seals": [
+            "c17c4a7a4a120344cc4b61c8be5e7f4803ef7cf4cab740b1cb311dcc0d35a1af",
+            "8a3e94275636497386330b1ec9f9367dff37071f54bb57f8f911f6fcff1c3476",
+            "c5f5aeea6785365c2d3d7f9a2b859a33da741b7a924fd186c3889d4188e22b70",
+            "dd9406f6d212bf6c19bbdc5276602b5b990a148a6d08905a5fc0ee7ca24f0da4",
+            "f197299e304dfac728e90c089b194a9c217fe9b819ade450fcc84a07c1590275",
+            "d54bc3ef56f0bde6385f2c3bd12a50b0f891b465f3fbf9380332b7d01c1035d0",
+            "d5d0e88c96c1d282abdb0a29e096fafe2eda637f970dbbc63b68791747ae1f16",
+            "623f3eb7eee754d2af1599b3dbfc91ec43130d62fb027052f49413e8d67d7e5a",
+            "e9008d2e4e38188619218fc04e4edb774603a59dec1118d8539f386703d30464",
+            "4885183619ed9a24bbfd99ea5142a9b398afff464ac20574f0825f9c2c2fd0e9"
+          ],
+          "samples_ns": [
+            110376208,
+            110969042,
+            109553625,
+            109597542,
+            109617542,
+            109106834,
+            109642459,
+            111194708,
+            109265791,
+            110019959
+          ],
+          "transport": [
+            "pipe"
+          ],
+          "warmup_ns": [
+            109844208,
+            110247166
+          ]
+        }
+      },
+      "provenance": "https://www.reddit.com/r/adventofcode/comments/1yhai5g/2026_day_10_solutions/19txyjas8117l/",
+      "source_files": [
+        {
+          "loc": 125,
+          "sha256": "84b2dcfac4c7ae43646d71f7561c2e61b6495f2462fe7dcb8b611b91563a930f"
+        }
+      ],
+      "source_revision": {
+        "files": [
+          {
+            "provenance": "https://www.reddit.com/r/adventofcode/comments/1yhai5g/2026_day_10_solutions/19txyjas8117l/",
+            "source_sha256": "84b2dcfac4c7ae43646d71f7561c2e61b6495f2462fe7dcb8b611b91563a930f"
+          }
+        ],
+        "status": "recovered source variant from the same submission"
+      }
+    },
+    {
+      "adapter_provenance": {
+        "archived_records": [],
+        "descriptions": [
           "Use the exact original Day 10 graph search and author utility files, plus the published GNU ELPA heap package. Feed stdin into the original scratch buffer and print only the two answers. Retain the submitted A-star state transitions and GNU ELPA heap. Use a reverse BFS distance table for each fixed shelter instead of the Manhattan estimate, taking the same maximum across robots. Break equal priority ties in favor of higher accumulated cost. Use the modern names for the heap library\u2019s obsolete cl macros to eliminate its deprecation warning."
         ],
         "kind": "performance adaptation"
@@ -1459950,8 +1460329,37 @@
               "toolchain_files_sha256": []
             }
           ],
-          "compile_ns": 1595336084,
-          "compile_provenance": "preparation build; concurrent preparation may affect time",
+          "compile_build": {
+            "alternate_input_sha256": "25682c9102f4f01d14a24725ee5fe88a536a28730f26f47a45a7e5305615c24d",
+            "artifacts": [
+              {
+                "bytes": 62536,
+                "original_sha256": "d916779e0977ea4b9b21695d78ecba0ba5a68453d4822d7ae656d8ef2734a61e",
+                "sha256": "d916779e0977ea4b9b21695d78ecba0ba5a68453d4822d7ae656d8ef2734a61e",
+                "target": "native"
+              }
+            ],
+            "input_sha256": "a70ab2b19ba68d3888327792d5f441180c06bea31d1b8fbc53d9d62c8307eb06",
+            "key": "10/tch69/c%2B%2B",
+            "matching_artifact": true,
+            "ns": 1262949500,
+            "runtime_identity": "6e9ce29d294e631e6401b72340934ce490e35394f745cade9aa909d4b156e43f",
+            "seal": "38da2cfe4b7a38afa16513c8f82af2ccd1608d1f12f68e679819c240f8bd72c2",
+            "source_sha256": [
+              "1844d89bb995d413f17dea18b973f3d52c71657b7e0027fc8c5c9d278342e7a8",
+              "90304f0fbb3ecd3c3f5ca852841cc6e2814a6704fcc7f5660a3d2839563e291c"
+            ],
+            "steps": [
+              {
+                "compiler_sha256": "ed6f5284033aa2aae6a58427c25ba3ab119947b40365627b24e5d51a4b70a1cd",
+                "environment_sha256": "850b3894db0d2a421225eaa05571595785eb8ba3e8fcdff43661a8a1d5eb23dc",
+                "ns": 1262949500,
+                "toolchain_files_sha256": []
+              }
+            ]
+          },
+          "compile_ns": 1262949500,
+          "compile_provenance": "fresh isolated build matching artifact",
           "files_sha256": [
             "bdaedd6fe6b7e080e8ed35c03e52bc7bfec939b6e134ecc8dab86b1da4104a02",
             "d916779e0977ea4b9b21695d78ecba0ba5a68453d4822d7ae656d8ef2734a61e"
@@ -1520364,14 +1520772,6 @@
       ]
     },
     {
-      "key": "10/morphon/odin",
-      "loc": 125,
-      "provenance": "Posted source, exact hash verified; execution not yet validated",
-      "source_sha256": [
-        "84b2dcfac4c7ae43646d71f7561c2e61b6495f2462fe7dcb8b611b91563a930f"
-      ]
-    },
-    {
       "key": "10/tranjeroex/roc",
       "loc": 195,
       "provenance": "Posted source, exact hash verified; execution not yet validated",
@@ -1520578,14 +1520978,6 @@
       "provenance": "Exact posted source reviewed for both parts; execution not yet validated.",
       "source_sha256": [
         "a9aee0c142eff3075c447d3cdab9500ba189dc9bb5a289a0e8d3ddedc67d61a4"
-      ]
-    },
-    {
-      "key": "10/runnerx4/scheme",
-      "loc": 124,
-      "provenance": "Combined posted Scheme source supplies both parts, with separately linked third-party priority queue dependency excluded from solution LOC.",
-      "source_sha256": [
-        "60f3b996966555ca4e9e7873555f6ba6f4579a54a7f1d9f1ee7d8820fe87ce0a"
       ]
     },
     {
@@ -1533216,6 +1533608,13 @@
       ]
     },
     {
+      "key": "10/flwyd/r",
+      "loc": 128,
+      "source_sha256": [
+        "156cf2ff521c15c49e8ce18d3fa023caaeca6c28ae5ea6980be7625035cc4613"
+      ]
+    },
+    {
       "key": "10/hbvhuwe/python",
       "loc": 155,
       "source_sha256": [
@@ -1533392,6 +1533791,13 @@
       ]
     },
     {
+      "key": "10/morphon/odin",
+      "loc": 125,
+      "source_sha256": [
+        "84b2dcfac4c7ae43646d71f7561c2e61b6495f2462fe7dcb8b611b91563a930f"
+      ]
+    },
+    {
       "key": "10/mrjakobsen/emacs%20lisp",
       "loc": 138,
       "source_sha256": [
@@ -1533525,6 +1533931,13 @@
       "loc": 212,
       "source_sha256": [
         "af53849c1dc5fd2b7af3531d4f03b713c302479cb12e9c5e2e6e485e433a0aec"
+      ]
+    },
+    {
+      "key": "10/runnerx4/scheme",
+      "loc": 124,
+      "source_sha256": [
+        "60f3b996966555ca4e9e7873555f6ba6f4579a54a7f1d9f1ee7d8820fe87ce0a"
       ]
     },
     {

@@ -113,6 +113,14 @@ class SurveyTest(unittest.TestCase):
         self.assertIn('Logic repair and performance adaptation to submitted source',result['notes'])
         self.assertIn('Skip algebraically zero factors.',result['notes'])
 
+    def test_guile_runtime_distinguishes_compiled_bytecode(self):
+        from explorer.runtime_variants import RUNTIMES, identify
+        identity = dict(executable='/usr/bin/guile', argv=['guile', '--no-auto-compile', 'program.scm'])
+        self.assertEqual(identify('Scheme', identity), 'Guile')
+        identity['argv'] = ['guile', '--no-auto-compile', '-c', '(load-compiled "program.go")']
+        self.assertEqual(identify('Scheme', identity), 'Guile bytecode')
+        self.assertEqual(RUNTIMES['Scheme']['Guile bytecode'], 'vm')
+
     def test_reject_mixed_window_identities(self):
         resident=self.window | dict(identity='d'*64)
         with self.assertRaises(ValueError):
